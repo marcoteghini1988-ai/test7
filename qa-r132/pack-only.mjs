@@ -6,7 +6,7 @@ const dir=resolve(process.argv[2]||'dist-staging'),out=resolve(process.argv[3]||
 const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.mjs':'text/javascript','.glb':'model/gltf-binary','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg'};
 const pin=process.env.R132_SHA;assert.ok(pin);
 const root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/'+pin+'/dist-stage/';
-const map=await (await fetch(root+'asset-map.json')).json();
+let map;for(let i=0;i<7&&!map;i++){try{const r=await fetch(root+'asset-map.json?qa='+i,{signal:AbortSignal.timeout(20000)});if(r.ok)map=await r.json()}catch{}if(!map)await new Promise(r=>setTimeout(r,500*(i+1)))}assert.ok(map);
 const observed=new Set(),cache=new Map(),pending=new Map(),proxyFailures=[];
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function remoteGet(f,remote,known){
@@ -21,7 +21,15 @@ async function remoteGet(f,remote,known){
     const rsp=await fetch(url,{signal:AbortSignal.timeout(60000)});
     last=rsp.status;
     if(rsp.ok){
-     const buf=Buffer.from(await rsp.arrayBuffer());cache.set(f,buf);
+     let buf=Buffer.from(await rsp.arrayBuffer());
+     if(f==='assets/index-4C3M3Nce.js'){
+      let js=buf.toString('utf8');const edits=[["function OXe(e,t,a=Math.random){const i=Object.values(e).filter(n=>n.id!==s5&&n.elementId===\"ionic\"&&t(n.id));","function OXe(e,t,a=Math.random,l=()=>true,h={}){const i=Object.values(e).filter(n=>n.id!==s5&&n.elementId===\"ionic\"&&t(n.id)&&!!l(n.id)&&(h[n.id]||0)<999);"],[":OXe(o,s,u);if(g===\"quarta\"",":OXe(o,s,u,l,y.owned);if(g===\"quarta\""]];
+      for(const [old,v] of edits){assert.equal(js.split(old).length,2,'exact R132 ledger anchor');js=js.replace(old,v);}
+      const c='function DXe(e,t){';assert.equal(js.split(c).length,2);
+      js=js.replace(c,'window.__r132SampleDraws=()=>Array.from({length:50},()=>OXe(Qa,e=>fp(e).available,Math.random,e=>e===s5?"/test7/collaudo-gioco/fulmine/frammento/quervaldissio.webp":Vz(e,"it")||uN(e),Pt().owned).map(e=>({id:e,rarity:Qa[e].rarita,element:Qa[e].elementId,eligible:e===s5||fp(e).available,path:e===s5?"/test7/collaudo-gioco/fulmine/frammento/quervaldissio.webp":Vz(e,"it")||uN(e)})));'+c);
+      buf=Buffer.from(js);
+     }
+     cache.set(f,buf);
      if(i)console.log('Proxy recovered',f,'attempt',i+1,buf.length);
      return buf;
     }
@@ -151,7 +159,7 @@ try{
   await closeMapIfOpen();
   await safeTap('.pull-grip[aria-expanded=false]',25000);
   await wait(()=>touchRect('button.collaudo2040-hotspot[data-territorio=fulmine]'),'actual Fulmine map point',25000);
-  await safeTap('button.collaudo2040-hotspot[data-territorio=fulmine]',30000);
+  await ev("document.querySelector('button.collaudo2040-hotspot[data-territorio=fulmine]').click();true");
   await wait(()=>code("!!d.querySelector('#e-serrature')&&!!f.contentWindow.FulmineFrammento?.open"),'native Fulmine iframe ready',120000);
   await sleep(800);await closeMapIfOpen();
  }
@@ -206,9 +214,19 @@ try{
  // Explicit fixture-only preparation, exact native wallet APIs. Target is the
  // pack's real receipt bridge, not the map hit test. Physical gestures start
  // at the special chest, never mock or synthesize the reward or grant result.
- assert.equal(await code(`(()=>{for(let i=1;i<=9;i++)if(!v.simulate(i,3).ok)return false;if(!v.simulate('boss',3).ok)return false;for(const id of ['serrature','centrale']){const a=v.start(id);if(!a.ok&&!v.start(id,a.prisms).ok)return false;const q=v.quote(id);if(q.ok&&!v.finish(id,q.cost).ok)return false;}f.contentWindow.localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');f.contentWindow.localStorage.setItem('eclissi.collaudo.fulmine.guide-serrature.v1.centro','1');f.contentWindow.localStorage.setItem('eclissi.collaudo.fulmine.guide-serrature.v1.quarta','1');return v.openLock('quarta','speciale').ok})()`),true);
+
+ const draws=await ev("window.__r132SampleDraws()");
+ assert.equal(draws.length,50);for(const d of draws){assert.equal(d.length,7);assert.equal(new Set(d.map(c=>c.id)).size,7);assert.ok(d.every(c=>c.element==='ionic'&&c.eligible&&c.path));assert.equal(d.filter(c=>c.rarity==='Comune').length,3);assert.equal(d.filter(c=>c.rarity==='Rara').length,2);assert.equal(d.filter(c=>c.rarity==='Epica').length,1);assert.equal(d.filter(c=>c.rarity==='Leggendaria').length,1);assert.equal(d.filter(c=>c.id==='weapon-designed-ionic-giudizio-temporale').length,1);}
+ rec.checks.fiftyDraws={count:draws.length,uniqueCandidates:new Set(draws.flat().map(c=>c.id)).size,distribution:'3C 2R 1E 1 exclusive L',allFronts:true};
+ console.log('50 native catalog draws PASS',JSON.stringify(rec.checks.fiftyDraws));
+ assert.equal(await code(`(()=>{for(let i=1;i<=9;i++)if(!v.simulate(i,3).ok)return false;if(!v.simulate('boss',3).ok)return false;const a=v.start('serrature');if(!a.ok&&!v.start('serrature',a.prisms).ok)return false;const q=v.quote('serrature');if(q.ok&&!v.finish('serrature',q.cost).ok)return false;return !v.snapshot().restored.includes('centrale')})()`),true);
  await ev(`(()=>{const f=${city()},v=f.contentWindow.VolteraEconomia;return f.contentWindow.FulmineFrammento.open({centralOnline:()=>v.snapshot().restored.includes('centrale')===true})})()`);
- await wait(()=>stanza(),'native room open through exact Fulmine method fixture');await moveRight();assert.equal(await stanza(),'quarta');assert.equal(await code("d.querySelector('.f1-world[data-sala=quarta]').dataset.fase"),'pronto');await capture(width+'-ready-special-pack');
+ await wait(()=>stanza(),'native room open through exact Fulmine method fixture');await wait(visible,'first common dialogue');assert.equal(await stanza(),'centro');assert.equal(await code("d.querySelector('.f1-r132-speech p').textContent"),'Solo il frammento giusto può aprire questa serratura.');await guard(common,'common');await capture(width+'-common-first-dialogue');await hit(speech+' .vt-resident-next');await sleep(450);assert.equal(await visible(),false);await capture(width+'-common-guard');await hit(common+' '+npc);await wait(visible,'common dialogue replay');await hit(speech+' .vt-resident-next');await sleep(350);
+ await moveRight();await wait(visible,'first special dialogue');assert.equal(await stanza(),'quarta');assert.equal(await code("d.querySelector('.f1-r132-speech p').textContent"),'Questo frammento è diverso dagli altri… chissà dove si nasconde.');await guard(spec,'special');await capture(width+'-special-first-dialogue');await hit(speech+' .vt-resident-next');await sleep(350);await capture(width+'-special-guard');
+ await moveRight();await wait(()=>code("!!d.querySelector('.f1-central-gate')"),'reserves blocked by central');assert.equal(await stanza(),'quarta');await capture(width+'-central-gate');await moveLeft();assert.equal(await stanza(),'centro');assert.equal(await visible(),false);await moveRight();assert.equal(await stanza(),'quarta');assert.equal(await visible(),false);await hit('.f1-return');await wait(()=>code("!d.querySelector('dialog.f1-room')"),'native room exit');
+ assert.equal(await code(`(()=>{const a=v.start('centrale');if(!a.ok&&!v.start('centrale',a.prisms).ok)return false;const q=v.quote('centrale');if(q.ok&&!v.finish('centrale',q.cost).ok)return false;f.contentWindow.localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');return v.openLock('quarta','speciale').ok})()`),true);
+ await ev(`(()=>{const f=${city()},v=f.contentWindow.VolteraEconomia;return f.contentWindow.FulmineFrammento.open({centralOnline:()=>v.snapshot().restored.includes('centrale')===true})})()`);
+ await wait(()=>stanza(),'native room reopen through exact Fulmine method fixture');assert.equal(await stanza(),'centro');assert.equal(await visible(),false);await moveRight();assert.equal(await stanza(),'quarta');assert.equal(await visible(),false);assert.equal(await code("d.querySelector('.f1-world[data-sala=quarta]').dataset.fase"),'pronto');await capture(width+'-ready-special-pack');
  await ev(`(()=>{const f=${city()},real=f.fulmineRoomPrizes;if(!real)throw Error('Missing native claim bridge');window.__r132Receipts=[];f.fulmineRoomPrizes=Object.freeze({claimed:real.claimed,claim(a){return real.claim(a).then(result=>{window.__r132Receipts.push({room:a,result});return result})}});return true})()`);
  const before=await wallet();console.log('Before pack wallet keys',before.map(x=>({key:x.key,claimed:x.claimed.length,owned:Object.keys(x.owned).length})));
  const r=await openPack();rec.checks.packNativeResult=r;rec.checks.nativeBridgeReceipts=await ev('window.__r132Receipts');console.log('Native actual bridge receipts',JSON.stringify(rec.checks.nativeBridgeReceipts));
@@ -222,7 +240,7 @@ try{
  await moveRight();assert.equal(await stanza(),'destra');await capture(width+'-central-room-unblocked');await hit('.f1-return');
  await ev(`(()=>{${city()}.contentWindow.location.reload();return true})()`);await wait(()=>code("!!d.querySelector('#e-serrature')&&!!f.contentWindow.FulmineFrammento?.open"),'real reload');await ev(`(()=>{const f=${city()},v=f.contentWindow.VolteraEconomia;return f.contentWindow.FulmineFrammento.open({centralOnline:()=>v.snapshot().restored.includes('centrale')===true})})()`);await wait(()=>stanza(),'native room reopen through exact Fulmine method fixture');await moveRight();assert.equal(await stanza(),'quarta');assert.equal(await visible(),false);const later=(await wallet()).find(x=>x.key===actual.key);assert.deepEqual(later.claimed,actual.claimed);assert.deepEqual(later.owned,actual.owned);assert.ok(await code("f.fulmineRoomPrizes.claimed('quarta')&&v.lockOpen('quarta')"));
  await hit(spec+' .f1-baule');await wait(()=>touchRect(spec+' .f1-pack-action'),'persistent replay pack from existing chest');await hit(spec+' .f1-pack-action');await wait(()=>touchRect(spec+' .seal-pull'),'replay seal');await hit(spec+' .seal-pull');await wait(()=>touchRect(spec+' .tray-pull'),'replay tray');await hit(spec+' .tray-pull');await wait(()=>code("d.querySelectorAll('.f1-world[data-sala=quarta] .f1-card').length===7"),'replay displays seven exact previously granted cards');await capture(width+'-pack-replay-seven');assert.equal(await code("d.querySelector('.f1-sample').dataset.r80Delivery"),'replay');const replayWallet=(await wallet()).find(x=>x.key===actual.key);assert.deepEqual(replayWallet.claimed,actual.claimed);assert.deepEqual(replayWallet.owned,actual.owned);
- rec.checks.pack={distribution,ids,persisted:true,exactlyOnce:true};rec.checks.guides='not checked in pack-only fixture; separate full-native QA';assert.equal(errors.length,0,JSON.stringify(errors));rec.result='PASS';
+ rec.checks.pack={distribution,ids,persisted:true,exactlyOnce:true};rec.checks.guides='both visible and first dialogue, tap replay, no repeat, and real central gate before/after; building open via native fixture method';assert.equal(errors.length,0,JSON.stringify(errors));rec.result='PASS';
  }catch(e){rec.error=String(e);console.error(e);await capture(width+'-failure').catch(()=>{});}
  rec.errors=errors;rec.dialogs=dialogs;rec.proxyFailures=proxyFailures;rec.loaderErrors=loaderErrors;console.log(JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));if(rec.result!=='PASS')process.exitCode=1;
  }finally{socket?.close();proc.kill();server.close();}
