@@ -1,0 +1,51 @@
+name: R127 shop entry starts packages
+on:
+  push:
+    branches: [qa-r127-shop-start]
+    paths: ['.github/workflows/r127-shop-start.yml','qa-r127-shop-start/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        scope: [home,regions]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r127-shop-start
+          filter: blob:none
+      - name: Prepare exact stage overlay
+        run: |
+          mkdir -p candidate/assets
+          BASE=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/446630bbf2854b4cbe6568816c554adbe9b6bcdb/dist-stage
+          for f in index.html asset-map.json assets/index-4C3M3Nce.js;do curl -fsSL --retry 5 "$BASE/$f" -o "candidate/$f";done
+          ECLISSI_STAGE_ONLY=1 python3 qa-r127-shop-start/install.py candidate
+          sha256sum candidate/assets/index-4C3M3Nce.js > before.sha
+          ECLISSI_STAGE_ONLY=1 python3 qa-r127-shop-start/install.py candidate
+          sha256sum candidate/assets/index-4C3M3Nce.js > after.sha
+          diff -u before.sha after.sha
+          node --input-type=module --check < candidate/assets/index-4C3M3Nce.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native first/reentry and ledger return in real shop
+        env:
+          R127_WIDTH: ${{ matrix.width }}
+          R127_SCOPE: ${{ matrix.scope }}
+        run: |
+          set -o pipefail
+          node qa-r127-shop-start/native.mjs candidate native-${{ matrix.width }}-${{ matrix.scope }} | tee native-${{ matrix.width }}-${{ matrix.scope }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r127-shop-start-${{ matrix.width }}-${{ matrix.scope }}
+          path: |
+            native-${{ matrix.width }}-${{ matrix.scope }}/
+            native-${{ matrix.width }}-${{ matrix.scope }}.log
+            before.sha
+          retention-days: 10
