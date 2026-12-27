@@ -1,0 +1,43 @@
+name: QA R113 Fulmine audio percorso nativo
+on:
+  push:
+    branches: [qa/r113-fulmine-audio]
+    paths: ['scripts/qa-r113-fulmine-audio/**', '.github/workflows/qa-r113-fulmine-audio.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-r113-fulmine-audio
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Percorso custode e temporale nel collaudo
+        run: |
+          set -euo pipefail
+          mkdir -p qa-report
+          export R112_PUBLIC_URL='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=qa-r113-fulmine-audio'
+          export R112_AUDIO_WIDTH=${{ matrix.width }}
+          curl -fsSL --retry 2 "$R112_PUBLIC_URL" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 > qa-report/worker-before.txt
+          cat qa-report/worker-before.txt
+          set +e
+          timeout 420s node scripts/qa-r113-fulmine-audio/qa-fulmine-audio.mjs unused-stage qa-report 2>&1 | tee qa-report/execution.log
+          status=${PIPESTATUS[0]}
+          set -e
+          curl -fsSL --retry 2 "$R112_PUBLIC_URL" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 > qa-report/worker-after.txt
+          cat qa-report/worker-after.txt
+          cmp qa-report/worker-before.txt qa-report/worker-after.txt
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r113-fulmine-audio-${{ matrix.width }}
+          path: qa-report
+          retention-days: 7
