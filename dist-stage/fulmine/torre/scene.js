@@ -231,7 +231,7 @@ const stairZones=[
  {down:[[0,56],[17,58],[28,62],[41,66],[45,75],[41,88],[34,94],[0,95]]}
 ];
 const src=name=>new URL(name+'.webp',base).href;
-const poses=['reader','tech','window','roof'].map((role,i)=>{const pose='r80-'+role+'-'+(i===3?'activity':'guard')+'-poster';return [pose,pose]});
+const poses=['reader','tech','window','roof'].map((role,i)=>{const pose='r118-'+role+'-'+(i===3?'activity':'guard')+'-poster';return [pose,pose]});
 const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.map(x=>x.portrait),...poses.flat(),'baule-vetta-r71','r73-clue','r73-chest-base','r73-chest-lid-closed','r73-chest-lid-open','r73-chest-cavity'].map(name=>{const img=new Image();img.decoding='async';img.src=src(name);return img;});
 let session=null;
 const create=(name,cls,value)=>{
@@ -285,7 +285,7 @@ function open({onClose}={}){
   panel.append(art(room.art,'tf-backdrop'));
   const actor=button('tf-presenza','Parla: '+room.keeper);
   const fallback=art(poses[i][i===0?0:1],'tf-presidio-posa');
-  const actorCanvas=create('canvas','tf-r80-frame'),reflectCanvas=create('canvas','tf-r80-reflect');actorCanvas.width=reflectCanvas.width=192;actorCanvas.height=reflectCanvas.height=240;
+  const actorCanvas=create('canvas','tf-r80-frame'),reflectCanvas=create('canvas','tf-r80-reflect');actorCanvas.width=reflectCanvas.width=384;actorCanvas.height=reflectCanvas.height=480; // R118 native 2x raster, exact same CSS footprint
   actor.dataset.azione=[
    'Presidia in piedi il passaggio per la scala',
    'Legge il tester accanto al condotto',
@@ -293,6 +293,7 @@ function open({onClose}={}){
    'Mette a fuoco il binocolo'
   ][i];
   actor.setAttribute('aria-expanded','false');
+  fallback.addEventListener('error',()=>{if(fallback.src.includes('/r118-'))fallback.src=fallback.src.replace('/r118-','/r80-');});
   actor.append(reflectCanvas,fallback,actorCanvas);
   actor.addEventListener('click',()=>{if(!inOptic&&!ended&&i===floor){if(i<3&&trialState[i]!=='done')challengeGuard(i);else setSpeech(!speechOpen);}});
   // The R67 painted civilian is the visible resident on every floor; no old astronaut atlas.
@@ -488,12 +489,28 @@ function open({onClose}={}){
    // mobile memory bounded; the browser can still reuse its HTTP cache.
    const p=roles[i]+'-';for(const [k,v] of cache)if(!k.startsWith(p)&&v.done)cache.delete(k);
  }
+ // R118: original skeletal animation remains the authoritative base. The
+ // registered 2x upper-body patch adds the same model's portrait texture only
+ // where its original head faces the camera; rear/profile frames are refined
+ // from their own raster and never use a pasted front face. Narrow tiles
+ // avoid duplicating the full-body sheets in mobile memory.
+ function ensureDetail(m,key){
+   const im=new Image();im.decoding='async';
+   return new Promise(resolve=>{
+     let settled=false;const finish=v=>{if(settled)return;settled=true;clearTimeout(timer);im.onload=im.onerror=null;resolve(v)};
+     const timer=setTimeout(()=>finish(null),5500);
+     im.onload=async()=>{try{if(im.decode)await im.decode();finish(im.naturalWidth===m.cols*224&&im.naturalHeight===m.rows*180?im:null);}catch{finish(null)}};
+     im.onerror=()=>finish(null);
+     im.src=src('r118-'+key);
+   });
+ }
  function ensureAtlas(i,mode){
    const key=atlasKey(i,mode);let value=cache.get(key);if(value)return value.promise;
    const im=new Image();im.decoding='async';const m=R80[roles[i]][mode];
    value={im,done:false,promise:null};cache.set(key,value);
+   const detailPromise=ensureDetail(m,key);
    value.promise=new Promise((resolve,reject)=>{
-     im.onload=async()=>{try{if(im.decode)await im.decode();value.done=true;resolve(im);}catch(e){cache.delete(key);reject(e);}};
+     im.onload=async()=>{try{if(im.decode)await im.decode();im.__r118Detail=await detailPromise;value.done=true;resolve(im);}catch(e){cache.delete(key);reject(e);}};
      im.onerror=()=>{cache.delete(key);reject(new Error('Atlante torre non disponibile '+key));};
      im.src=src('r80-'+key);
      if(im.complete&&im.naturalWidth&&im.onload)im.onload();
@@ -509,7 +526,7 @@ function open({onClose}={}){
    }).catch(()=>{});
  }
  function showPoster(i,mode){
-   const actor=floors[i].querySelector('.tf-presenza');const img=actor.querySelector('.tf-presidio-posa');const p=src('r80-'+atlasKey(i,mode)+'-poster');
+   const actor=floors[i].querySelector('.tf-presenza');const img=actor.querySelector('.tf-presidio-posa');const p=src('r118-'+atlasKey(i,mode)+'-poster');
    if(img.src!==p)img.src=p;actor.dataset.r80Mode='poster-'+mode;delete actor.dataset.r80Canvas;actor.dataset.frame='0';
  }
  function paintAt(i,mode,im,k){
@@ -517,8 +534,17 @@ function open({onClose}={}){
    if(actor.dataset.r80Mode===mode&&actor.dataset.frame===String(k)&&actor.dataset.r80Canvas==='true')return;
    const cvs=actor.querySelector('.tf-r80-frame'),ref=actor.querySelector('.tf-r80-reflect'),g=cvs.getContext('2d',{alpha:true});
    const sx=(k%m.cols)*m.w,sy=Math.floor(k/m.cols)*m.h;
-   g.clearRect(0,0,m.w,m.h);g.drawImage(im,sx,sy,m.w,m.h,0,0,m.w,m.h);
-   const rg=ref.getContext('2d',{alpha:true});rg.clearRect(0,0,m.w,m.h);rg.drawImage(cvs,0,0);
+   g.clearRect(0,0,cvs.width,cvs.height);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+   g.drawImage(im,sx,sy,m.w,m.h,0,0,cvs.width,cvs.height);
+   const detail=im.__r118Detail;
+   if(detail){
+     // The patch occupies exactly x36..148, y16..106 of the old logical
+     // frame. Replace this region (no cumulative alpha or doubled outline).
+     g.clearRect(72,32,224,180);
+     g.drawImage(detail,(k%m.cols)*224,Math.floor(k/m.cols)*180,224,180,72,32,224,180);
+   }
+   actor.dataset.r118Detail=detail?'registered-2x':'base-fallback';
+   const rg=ref.getContext('2d',{alpha:true});rg.clearRect(0,0,ref.width,ref.height);rg.drawImage(cvs,0,0);
    actor.dataset.r80Mode=mode;actor.dataset.r80Canvas='true';actor.dataset.frame=String(k);actor.dataset.frameCount=String(m.count);
    actor.dataset.r80Action=mode==='route'?(k<m.turnN?'si gira':k<m.turnN+m.walkN?'cammina':k<m.turnN+m.walkN+m.endN?'si orienta':'raggiunge il compito'):mode==='activity'?activityTitles[i]:'presidia';
    cvs.classList.toggle('tf-r73-activity',mode==='activity');cvs.classList.toggle('tf-r73-walk',mode==='route');
