@@ -162,7 +162,7 @@ try{
   await safeTap('button.enter',30000);
   await wait(()=>stanza(),'actual lock room open',20000);await sleep(600);
  }
- async function hit(sel){await safeTap(sel,25000);await sleep(180)}
+
  async function moveRight(){await hit('.f1-nav-des');await sleep(420)}
  async function moveLeft(){await hit('.f1-nav-sin');await sleep(420)}
  async function guard(room,expected){
