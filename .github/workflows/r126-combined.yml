@@ -1,0 +1,42 @@
+name: R126 combined Home native smoke
+on:
+  push:
+    branches: [qa-r126-combined]
+    paths: ['.github/workflows/r125-hangar.yml','qa-r126-combined/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r126-combined
+          filter: blob:none
+      - name: Prepare exact stage overlay
+        run: |
+          mkdir -p candidate/assets
+          BASE=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/446630bbf2854b4cbe6568816c554adbe9b6bcdb/dist-stage
+          for f in index.html asset-map.json assets/index-4C3M3Nce.js;do curl -fsSL --retry 5 "$BASE/$f" -o "candidate/$f";done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test actual Home, Terminale, Shop, Arena, Hangar and Crypt
+        env:
+          R126_WIDTH: ${{ matrix.width }}
+        run: |
+          set -o pipefail
+          node qa-r126-combined/qa.mjs candidate native-${{ matrix.width }} | tee native-${{ matrix.width }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r126-combined-${{ matrix.width }}
+          path: |
+            native-${{ matrix.width }}/
+            native-${{ matrix.width }}.log
+          retention-days: 10
