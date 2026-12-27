@@ -1,4 +1,4 @@
-name: Audit pratico città Fulmine e Luce
+name: Audit Fulmine dopo boss in profilo di prova
 on:
   push:
     branches: ['qa/20261227-fulmine-luce']
@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        city: [fulmine, luce]
+        city: [fulmine]
         width: [393, 720]
     steps:
       - uses: actions/checkout@v4
@@ -24,9 +24,9 @@ jobs:
           node-version: '22'
       - run: |
           mkdir -p "$RUNNER_TEMP/qa" qa-report
-          tar -xzf scripts/qa-full-region-20261227/bundle.tgz -C "$RUNNER_TEMP/qa"
+          tar -xzf scripts/qa-full-region-20261227/post-boss.tgz -C "$RUNNER_TEMP/qa"
           node --check "$RUNNER_TEMP/qa/region-f-l.mjs"
-          export R95_PUBLIC_URL='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=qa-20261227-region'
+          export R95_PUBLIC_URL='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=qa-20261227-fulmine-postboss'
           export REGION_CITY='${{ matrix.city }}'
           export REGION_WIDTH='${{ matrix.width }}'
           curl -fsSL "$R95_PUBLIC_URL" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 | tee qa-report/worker-before.txt || true
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: "${{ matrix.city }}-${{ matrix.width }}-native"
+          name: "${{ matrix.city }}-${{ matrix.width }}-postboss"
           path: qa-report
           retention-days: 7
           if-no-files-found: warn
