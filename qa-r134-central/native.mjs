@@ -102,7 +102,12 @@ try{
    assert(opened?.open,city+' native open '+JSON.stringify(opened));
    await wait(()=>raw('d.dataset.r134Crews==="true"'),city+' mounted',50000);
    for(const [index,side] of ['crediti','energia'].entries()){
-     if(index){await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});}
+     if(index){
+       const y=height*.40;await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:width*.76,y,id:7}]});
+       for(let f=1;f<=8;f++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:width*(.76-f*.065),y,id:7}]});await sleep(35)}
+       await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+       await wait(()=>raw('d.dataset.chamber==="energia"'),city+' native right swipe',12000);
+     }
      const normal=await sample(side,'work','deposito');assert.equal(await raw('Array.from(d.querySelectorAll(".r7-deposito-operator,.r7-foundry-npc")).filter(n=>n.getBoundingClientRect().width>0&&n.closest(".cdt-pane")?.dataset.r134Current==="true").length'),0,city+' duplicate legacy actor');
      if(city==='luce')assert(await raw('(()=>{const v=d.querySelector(".luce-art-pane[data-r134-current=true]"),rack=v?.querySelector(".luce-moduli")?.getBoundingClientRect(),hud=d.querySelector(".cgc-meter")?.getBoundingClientRect();return rack&&hud&&rack.bottom<hud.top-4})()'),city+' rack under HUD');assert(+normal.r134ContactGap<36,'contact gap '+JSON.stringify(normal));assert(normal.box.b>0&&normal.box.y<height&&normal.box.w>20&&normal.box.h>60,'visual actor '+JSON.stringify(normal));await capture(width+'-'+city+'-'+side+'-work');
      const walk=await sample(side,'walk','deposito');await capture(width+'-'+city+'-'+side+'-walk');const motion=await motionProof(side);
