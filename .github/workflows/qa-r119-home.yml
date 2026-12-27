@@ -24,7 +24,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p qa-report mirror
-          export R119_SHA=6d8cf0f7ea1d1aba6ae96303a46e3e8cde62757b
+          export R119_SHA=679f9abb35125f6301ae780d30704515b711574c
           export R119_WIDTH=${{ matrix.width }}
           timeout 420s node scripts/qa-r119/qa-native.mjs mirror qa-report 2>&1 | tee qa-report/execution.log
       - uses: actions/upload-artifact@v4

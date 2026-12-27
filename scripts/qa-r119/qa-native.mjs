@@ -14,7 +14,7 @@ const server=createServer(async(req,res)=>{try{
  const remote=map.shared[f]?.[0]||root+f.split('/').map(encodeURIComponent).join('/');
  const mime=map.shared[f]?.[1]||map.paths[f]||type[extname(f)]||'application/octet-stream';
  let rsp;for(let i=0;i<3;i++){rsp=await fetch(remote,{signal:AbortSignal.timeout(30000)}).catch(()=>null);if(rsp?.ok||rsp?.status===404)break}
- if(!rsp?.ok){res.writeHead(rsp?.status||502).end();return}
+ if(!rsp?.ok){console.warn('Mirror failure',rsp?.status||502,f);res.writeHead(rsp?.status||502).end();return}
  const buf=Buffer.from(await rsp.arrayBuffer());observed.add(f);res.setHeader('content-type',mime);res.end(buf)
 }catch(e){res.writeHead(502).end()}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;
@@ -64,7 +64,7 @@ try{
  await send('Page.enable');await send('Runtime.enable');
  const report=[];
  async function skipGuides(){for(let n=0;n<8;n++){const q=await byText('^Salta$|^Skip$');if(!q)break;await tap(q);await sleep(450);}}
- async function boot(width,height){await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});await send('Page.navigate',{url:baseURL});await tap(await wait(()=>byText('ENTRA ALLA BASE|ENTER.*BASE'),'base splash',45000));const t=Date.now();while(Date.now()-t<55000){await closeMapIfOpen();if(await projectedHome())break;const input=await rect('input[type="text"]:not([hidden]),input:not([type]):not([hidden])');if(input){await tap(input);await send('Input.insertText',{text:'Collaudo QA dettaglio'});const conf=await byText('CONFERMA.*ENTRA|CONFIRM.*ENTER');if(conf)await tap(conf);}const skip=await byText('^Salta$|^Skip$|^Avanti$|^Next$|^Continua$|^Continue$');if(skip)await tap(skip);await sleep(350)}await waitHomeProjection();}
+ async function boot(width,height){await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});let splash;for(let attempt=0;attempt<3;attempt++){await send('Page.navigate',{url:baseURL});try{splash=await wait(()=>byText('ENTRA ALLA BASE|ENTER.*BASE'),'base splash',45000);break}catch(e){console.warn('Retrying initial navigation',attempt,String(e))}}assert.ok(splash,'missing splash after 3 attempts');await tap(splash);const t=Date.now();while(Date.now()-t<55000){await closeMapIfOpen();if(await projectedHome())break;const input=await rect('input[type="text"]:not([hidden]),input:not([type]):not([hidden])');if(input){await tap(input);await send('Input.insertText',{text:'Collaudo QA dettaglio'});const conf=await byText('CONFERMA.*ENTRA|CONFIRM.*ENTER');if(conf)await tap(conf);}const skip=await byText('^Salta$|^Skip$|^Avanti$|^Next$|^Continua$|^Continue$');if(skip)await tap(skip);await sleep(350)}await waitHomeProjection();}
  async function swipe(sel,left){const r=await wait(()=>rect(sel),sel);const x1=r.x+(left?.27:-.27)*r.w,x2=r.x+(left?-.27:.27)*r.w,y=r.y;await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x1,y,id:1}]});for(let i=1;i<=12;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x1+(x2-x1)*i/12,y,id:1}]});await sleep(35)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
  await send('Page.addScriptToEvaluateOnNewDocument',{source:`if(window!==top)window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='eclissi:village-state'&&!e.data.state.__r112PresentationOnly)window.__r112Village=e.data.state});`});
  const width=Number(process.env.R119_WIDTH||393),height=width===393?852:920;
@@ -88,7 +88,7 @@ try{
  await hit('button.enter,button#enter');await wait(()=>rect('.arena-room, [data-arena-room], .arena-corridor, [data-arena-carousel]'),'native Arena',45000);await skipGuides();await capture(width+'-arena-inside');res.entered=true;
  const back=await wait(()=>touchRect('button.eclissi-room-return'),'native return',30000);
  await tap(back);await waitHomeProjection();await capture(width+'-arena-returned');res.returned=true;
- assert.ok(observed.has('world2475/scripts/overhaul/helios-arena-r119.webp'),'terrain asset received via native renderer');
+ assert.ok(observed.has('world2475/scripts/overhaul/helios-arena-r119.webp'),'terrain asset received via native renderer'); for(const name of ['arena-base-facciata.webp','sez-arena-2-facciata.webp','sez-arena-3-facciata.webp','sez-arena-4-facciata.webp']) assert.ok(observed.has('world2475/scripts/overhaul/volumi/'+name),'new glass facade asset received '+name);
  assert.ok(observed.has('soundscape-r81/assets/r92-home-outdoors.ogg'),'Home ambience requested');
  }catch(e){res.error=String(e);await capture(width+'-failure').catch(()=>{});}
  writeFileSync(join(out,'report.json'),JSON.stringify({report,errors,dialogs,assetReceived:[...observed].filter(x=>x.includes('r119')||x.includes('home-outdoors')),presentationOnly:true},null,2));
