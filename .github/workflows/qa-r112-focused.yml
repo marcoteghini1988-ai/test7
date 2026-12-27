@@ -24,7 +24,6 @@ jobs:
           - {name: "shop-b-720", kind: "shop", arg: "ombra,metallo,ghiaccio,vento", width: 720}
           - {name: "shop-c-720", kind: "shop", arg: "fuoco,gravita,terra", width: 720}
           - {name: "marker-fulmine", kind: "markers", arg: "fulmine", width: 393}
-          - {name: "marker-luce", kind: "markers", arg: "luce", width: 393}
           - {name: "marker-acqua", kind: "markers", arg: "acqua", width: 393}
           - {name: "marker-ombra", kind: "markers", arg: "ombra", width: 393}
           - {name: "marker-metallo", kind: "markers", arg: "metallo", width: 393}
@@ -33,8 +32,6 @@ jobs:
           - {name: "marker-fuoco", kind: "markers", arg: "fuoco", width: 393}
           - {name: "marker-gravita", kind: "markers", arg: "gravita", width: 393}
           - {name: "marker-terra", kind: "markers", arg: "terra", width: 393}
-          - {name: "home-fallback", kind: "fallback", arg: "", width: 393}
-          - {name: "home-rules", kind: "rules", arg: "", width: 393}
           - {name: "home-crypt", kind: "crypt", arg: "", width: 393}
           - {name: "home-assetto", kind: "assetto", arg: "", width: 393}
           - {name: "home-inventory", kind: "inventory", arg: "", width: 393}

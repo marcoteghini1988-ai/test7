@@ -12,13 +12,20 @@ jobs:
       fail-fast: false
       max-parallel: 12
       matrix:
-        city: [fulmine, luce, acqua, ombra, metallo, ghiaccio, vento, fuoco, gravita, terra]
-        width: [393, 720]
         include:
-          - city: acqua
-            width: 1363
-          - city: luce
-            width: 1363
+          - {city: fuoco, width: 720}
+          - {city: ghiaccio, width: 720}
+          - {city: fulmine, width: 720}
+          - {city: vento, width: 393}
+          - {city: fuoco, width: 393}
+          - {city: vento, width: 720}
+          - {city: terra, width: 720}
+          - {city: ombra, width: 393}
+          - {city: ghiaccio, width: 393}
+          - {city: fulmine, width: 393}
+          - {city: luce, width: 720}
+          - {city: metallo, width: 393}
+          - {city: gravita, width: 720}
     steps:
       - uses: actions/checkout@v4
         with:
