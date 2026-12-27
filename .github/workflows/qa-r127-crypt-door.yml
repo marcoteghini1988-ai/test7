@@ -10,8 +10,13 @@ jobs:
         include:
           - width: 393
             compat: 1
+            smoke: 0
           - width: 720
             compat: 0
+            smoke: 0
+          - width: 393
+            compat: 0
+            smoke: 1
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -27,6 +32,7 @@ jobs:
         env:
           QA_WIDTH: ${{ matrix.width }}
           QA_COMPAT: ${{ matrix.compat }}
+          QA_SMOKE: ${{ matrix.smoke }}
         run: node scripts/staging/r127-crypt/qa.mjs dist-stage native-r127-crypt
       - uses: actions/upload-artifact@v4
         if: always()
