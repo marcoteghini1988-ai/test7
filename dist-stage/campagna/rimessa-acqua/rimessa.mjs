@@ -103,7 +103,7 @@ function open({onClose}={}){
  const premium=node('div','rai-premi');
  const islandChests=[0,1].map(i=>{
   const b=button('',()=>openIslandChest(i),'rai-island-chest','Apri il baule '+(i+1)+' dell’isolotto');
-  b.append(entryImage('baule-chiuso.webp','rai-chest-closed'),entryImage('baule-aperto.webp','rai-chest-open'));
+  b.dataset.chest='island-'+i;b.append(entryImage('baule-chiuso.webp','rai-chest-closed'),entryImage('baule-aperto.webp','rai-chest-open'));
   premium.append(b);return b;
  });
  world.append(mural,caustics,tide,rope,dockLock,...chests,gem,premium,traveler);

@@ -1,4 +1,5 @@
-name: R134 physical chest surfaces and room interactions
+
+name: R134 physical chest surfaces and room interactions final
 on:
   workflow_dispatch:
   push:
@@ -33,6 +34,34 @@ jobs:
             dist-stage/campagna/scelte-luce/luce-chest1-r134-closed.webp
             dist-stage/campagna/scelte-luce/luce-chest2-r134-closed.webp
             dist-stage/campagna/scelte-luce/luce-room-base-r134.webp
+            dist-stage/campagna/r134-chests/atlas/metallo-0.webp
+            dist-stage/campagna/r134-chests/atlas/ombra-1.webp
+            dist-stage/campagna/r134-chests/atlas/acqua-0.webp
+            dist-stage/campagna/r134-chests/atlas/ombra-0.webp
+            dist-stage/campagna/r134-chests/atlas/acqua-1.webp
+            dist-stage/campagna/r134-chests/atlas/metallo-1.webp
+            dist-stage/campagna/r134-chests/atlas/ghiaccio-1.webp
+            dist-stage/campagna/r134-chests/atlas/ghiaccio-0.webp
+            dist-stage/campagna/r134-chests/atlas/vento-0.webp
+            dist-stage/campagna/r134-chests/atlas/vento-1.webp
+            dist-stage/campagna/r134-chests/atlas/fuoco-0.webp
+            dist-stage/campagna/r134-chests/atlas/fuoco-1.webp
+            dist-stage/campagna/r134-chests/atlas/gravita-0.webp
+            dist-stage/campagna/r134-chests/atlas/gravita-1.webp
+            dist-stage/campagna/r134-chests/atlas/terra-0.webp
+            dist-stage/campagna/r134-chests/atlas/luce0-0.webp
+            dist-stage/campagna/r134-chests/atlas/luce0-1.webp
+            dist-stage/campagna/r134-chests/atlas/luce1-0.webp
+            dist-stage/campagna/r134-chests/atlas/luce1-1.webp
+            dist-stage/campagna/r134-chests/atlas/terra-1.webp
+            dist-stage/campagna/r134-chests/atlas/luce2-0.webp
+            dist-stage/campagna/r134-chests/atlas/fulmine0-0.webp
+            dist-stage/campagna/r134-chests/atlas/luce2-1.webp
+            dist-stage/campagna/r134-chests/atlas/fulmine1-0.webp
+            dist-stage/campagna/r134-chests/atlas/fulmine0-1.webp
+            dist-stage/campagna/r134-chests/atlas/fulmine2-0.webp
+            dist-stage/campagna/r134-chests/atlas/fulmine1-1.webp
+            dist-stage/campagna/r134-chests/atlas/fulmine2-1.webp
           filter: blob:none
       - uses: actions/setup-node@v4
         with:
@@ -41,12 +70,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r134-visual-v3
+          name: r134-visual-v6
           path: native-out/
           retention-days: 10
   native:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 18
     strategy:
       fail-fast: false
       matrix:
@@ -76,6 +105,34 @@ jobs:
             dist-stage/campagna/scelte-luce/luce-chest1-r134-closed.webp
             dist-stage/campagna/scelte-luce/luce-chest2-r134-closed.webp
             dist-stage/campagna/scelte-luce/luce-room-base-r134.webp
+            dist-stage/campagna/r134-chests/atlas/metallo-0.webp
+            dist-stage/campagna/r134-chests/atlas/ombra-1.webp
+            dist-stage/campagna/r134-chests/atlas/acqua-0.webp
+            dist-stage/campagna/r134-chests/atlas/ombra-0.webp
+            dist-stage/campagna/r134-chests/atlas/acqua-1.webp
+            dist-stage/campagna/r134-chests/atlas/metallo-1.webp
+            dist-stage/campagna/r134-chests/atlas/ghiaccio-1.webp
+            dist-stage/campagna/r134-chests/atlas/ghiaccio-0.webp
+            dist-stage/campagna/r134-chests/atlas/vento-0.webp
+            dist-stage/campagna/r134-chests/atlas/vento-1.webp
+            dist-stage/campagna/r134-chests/atlas/fuoco-0.webp
+            dist-stage/campagna/r134-chests/atlas/fuoco-1.webp
+            dist-stage/campagna/r134-chests/atlas/gravita-0.webp
+            dist-stage/campagna/r134-chests/atlas/gravita-1.webp
+            dist-stage/campagna/r134-chests/atlas/terra-0.webp
+            dist-stage/campagna/r134-chests/atlas/luce0-0.webp
+            dist-stage/campagna/r134-chests/atlas/luce0-1.webp
+            dist-stage/campagna/r134-chests/atlas/luce1-0.webp
+            dist-stage/campagna/r134-chests/atlas/luce1-1.webp
+            dist-stage/campagna/r134-chests/atlas/terra-1.webp
+            dist-stage/campagna/r134-chests/atlas/luce2-0.webp
+            dist-stage/campagna/r134-chests/atlas/fulmine0-0.webp
+            dist-stage/campagna/r134-chests/atlas/luce2-1.webp
+            dist-stage/campagna/r134-chests/atlas/fulmine1-0.webp
+            dist-stage/campagna/r134-chests/atlas/fulmine0-1.webp
+            dist-stage/campagna/r134-chests/atlas/fulmine2-0.webp
+            dist-stage/campagna/r134-chests/atlas/fulmine1-1.webp
+            dist-stage/campagna/r134-chests/atlas/fulmine2-1.webp
           filter: blob:none
       - uses: actions/setup-node@v4
         with:
@@ -84,6 +141,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r134-native-v3-${{ matrix.width }}-${{ matrix.group }}
+          name: r134-native-v6-${{ matrix.width }}-${{ matrix.group }}
           path: native-out/
           retention-days: 10

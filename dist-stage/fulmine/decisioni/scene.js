@@ -435,7 +435,7 @@ const R70_BAULI=(()=>{
  const clamp=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
  function prepare(base){
   if(!loaded)loaded=Promise.all(spec.map(async (_,i)=>{
-   const map={};await Promise.all(parts.map(async name=>{const im=new Image();im.src=new URL('r70-chest'+i+'-'+name+'.webp',base).href;await im.decode();map[name]=im;}));imgs[i]=map;
+   const map={};await Promise.all(parts.map(async name=>{const im=new Image();im.src=new URL('r70-chest'+i+'-'+name+'.webp',base).href;await im.decode();map[name]=im;}));await window.EclissiRigidChests.prepare('fulmine'+i);imgs[i]=map;
   }));
   return loaded;
  }

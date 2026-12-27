@@ -453,7 +453,7 @@ function load(){
 async function open({onClose,onError}={}){
  if(opening||dialog?.isConnected)return false;opening=true;
  try{
-  await paint.decode();await Promise.all(Array.from({length:3},(_,i)=>['r134-closed','open'].map(x=>window.EclissiRigidChests.img(new URL('luce-chest'+i+'-'+x+'.webp',base).href).decode())).flat());if(!paint.naturalWidth)throw Error('Missing room');
+  await paint.decode();await Promise.all([0,1,2].map(i=>window.EclissiRigidChests.prepare('luce'+i)));await Promise.all(Array.from({length:3},(_,i)=>['r134-closed','open'].map(x=>window.EclissiRigidChests.img(new URL('luce-chest'+i+'-'+x+'.webp',base).href).decode())).flat());if(!paint.naturalWidth)throw Error('Missing room');
   const el=node('dialog','lsc-room');el.dataset.luceScelte='';el.setAttribute('aria-label','Sala delle Scelte');
   const letters=playerLetters();
   const world=node('div','lsc-world'), scene=paint.cloneNode();scene.className='lsc-art';scene.draggable=false;scene.alt='';
