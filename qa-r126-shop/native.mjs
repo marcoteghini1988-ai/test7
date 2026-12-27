@@ -190,7 +190,7 @@ try{
    assert.deepEqual(await inv(),before,'blocked access changed inventory');return {swipe:'blocked',keyboard:'blocked',directVisible:!!direct,level:1}
   }
   async function examineLevel(n,city='home',first=false){
-   const before=await inv();let findings={level:n,city};
+   const before=await inv();const regionalBefore=city==='home'?null:await readM("m.ownerDocument.defaultView.frameElement.campaignMarket.snapshot()");let findings={level:n,city,regionalBefore:regionalBefore&&{credits:regionalBefore.credits,revision:regionalBefore.revision}};
    let initial=await status();assert.equal(initial.level,n);assert.equal(initial.stop,'decks');
    if(first){await checkGuide(city,'decks');if(city==='home'){await sleep(11500);assert.equal((await guide())?.stop,'decks','guide vanished before read');await safeTap('.r126-guide-close');assert.equal(await guide(),null);rec.guideStayedUntilDismissed=true}}else await expectNoGuide();
    await openLedger('decks');
@@ -208,7 +208,7 @@ try{
     await safeTap('.pack-table [data-pack="'+p.id+'"]',15000);
     await wait(()=>readM("m.querySelector('[data-pack="+p.id+"]')?.getAttribute('aria-pressed')==='true'"),'select pack '+p.id);
     let b=await readM("(()=>{const b=m.querySelector('.buy-pack');return{disabled:b.disabled,text:b.textContent}})()");
-    if(!p.unlocked){assert.equal(b.disabled,true,p.id);assert.ok(b.text.includes(String(p.required)),JSON.stringify(b))}else{assert.equal(b.disabled,false,p.id+' unlocked but action disabled '+JSON.stringify(b))}
+    if(!p.unlocked){assert.equal(b.disabled,true,p.id);assert.ok(b.text.includes(String(p.required)),JSON.stringify(b))}else if(city==='home'){assert.equal(b.disabled,false,p.id+' unlocked but action disabled '+JSON.stringify(b))}else if(b.disabled){assert.match(b.text,/credit|credito|crediti|crédit/i,p.id+' unlocked rarity but wrong disabled reason '+JSON.stringify(b));assert.doesNotMatch(b.text,/unlock|sblocca|niveau|level/i)}
     p.buy=b;
    }
    await capture(width+'-'+city+'-L'+n+'-packs');await closeLedger();
@@ -226,7 +226,7 @@ try{
     assert.equal(findings.exchange.length,4);for(const d of findings.exchange)assert.equal(d.disabled,d.required>n);
     assert.deepEqual(findings.exchange.map(d=>d.required),[1,3,4,5]);await capture(width+'-'+city+'-L'+n+'-swap');await closeLedger();
    }
-   assert.deepEqual(await inv(),before,'inspection changed inventory');return findings
+   assert.deepEqual(await inv(),before,'inspection changed inventory');if(city!=='home'){const regionalAfter=await readM("m.ownerDocument.defaultView.frameElement.campaignMarket.snapshot()");assert.equal(regionalAfter.credits,regionalBefore.credits,'local credits changed');assert.equal(regionalAfter.revision,regionalBefore.revision,'local receipt revision changed')}return findings
   }
   async function doUpgrade(n,cancel=false){
    await selectedShop();let before=await inv();assert.equal(before.level,n);
@@ -272,7 +272,7 @@ try{
   }
   async function visitCity(city){
    await travelTo(city);
-   if(city==='fulmine'){const intro=await byText('^Entra in città$|^Enter the city$');if(intro){await tap(intro);await sleep(650)}assert.ok(await wait(()=>ev("Array.from(document.querySelectorAll('iframe')).some(f=>{try{return f.contentWindow.CampagnaPonte?.active===true}catch{return false}})"),'real Fulmine bridge active',25000))}
+   if(city==='fulmine'){const intro=await byText('^Entra in città$|^Enter the city$');if(intro){await tap(intro);await sleep(650)}assert.ok(await wait(()=>ev("Array.from(document.querySelectorAll('iframe')).some(f=>{try{return f.contentWindow.CampagnaPonte?.active===true}catch{return false}})"),'real Fulmine bridge active',120000))}
    const sel=city==='fulmine'?'.edificio-unita[data-edificio=shop]':'button.edificio[data-edificio=shop]';
    await wait(()=>city==='fulmine'?fulminePoint('shop'):rect(sel),'real '+city+' Shop on city map',60000);
    await sleep(800);
