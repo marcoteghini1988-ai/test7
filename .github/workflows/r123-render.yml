@@ -18,8 +18,15 @@ jobs:
           filter: blob:none
       - name: Install proven Blender 4.x renderer
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq blender python3-pil python3-numpy ffmpeg
+          # Avoid a hung mirror or package index refresh delaying the visual trial.
+          sudo timeout 100 apt-get install -y -qq blender python3-pil python3-numpy ffmpeg || true
+          if ! blender --version >/dev/null 2>&1;then
+            mkdir -p "$RUNNER_TEMP/blender-official"
+            curl -fsSL --retry 2 --max-time 180 'https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz' -o "$RUNNER_TEMP/blender-official/blender.tar.xz"
+            tar -xJf "$RUNNER_TEMP/blender-official/blender.tar.xz" -C "$RUNNER_TEMP/blender-official" --strip-components=1
+            echo "$RUNNER_TEMP/blender-official" >> "$GITHUB_PATH"
+          fi
+          python3 -c 'import PIL,numpy' || python3 -m pip install --quiet Pillow numpy
       - name: Download exact licensed Adult07 and original R33 mocap
         run: |
           mkdir -p modelproof/source modelproof/reference modelproof/frames
@@ -47,7 +54,7 @@ jobs:
           tar -xOzf reference/r33.tgz "$file" > reference/native-motion.json
       - name: Align hand-authored UV with original actual 2048 map
         run: |
-          /usr/bin/python3 - <<'PY'
+          python3 - <<'PY'
           from PIL import Image,ImageFilter
           import numpy as np
           from pathlib import Path
@@ -102,7 +109,7 @@ jobs:
       - name: Pack exact original atlas layout and consistent fallback portrait
         run: |
           cd modelproof
-          /usr/bin/python3 ../qa-r123-hangar-art/pack.py
+          python3 ../qa-r123-hangar-art/pack.py
       - name: Preserve trial native artwork and visual proof
         if: always()
         uses: actions/upload-artifact@v4
