@@ -1,0 +1,45 @@
+name: R127 puzzle native inventory
+on:
+  push:
+    branches: [qa/r127-puzzle-inventory]
+    paths: ['qa-r127-puzzle/**','.github/workflows/qa-r127-puzzle.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r127-puzzle
+          filter: blob:none
+      - name: Prepare exact stage overlay, actual ledger and puzzle
+        run: |
+          mkdir -p candidate-staging/assets candidate-staging/campagna/anello-cripta
+          BASE=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/446630bbf2854b4cbe6568816c554adbe9b6bcdb/dist-stage
+          for f in index.html asset-map.json assets/index-4C3M3Nce.js; do curl -fsSL --retry 5 "$BASE/$f" -o "candidate-staging/$f";done
+          cp qa-r127-puzzle/ledger.js candidate-staging/campagna/anello-cripta/completo.js
+          sed -i 's@</head>@<script src="./campagna/anello-cripta/completo.js"></script></head>@' candidate-staging/index.html
+          node qa-r127-puzzle/install.mjs candidate-staging
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Real inventory touch, owned clue puzzles, drag and persistent solve
+        env:
+          R127_WIDTH: ${{ matrix.width }}
+        run: |
+          set -o pipefail
+          node qa-r127-puzzle/qa-native.mjs candidate-staging native-${{ matrix.width }} | tee native-${{ matrix.width }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r127-puzzle-${{ matrix.width }}
+          path: |
+            native-${{ matrix.width }}/
+            native-${{ matrix.width }}.log
+          retention-days: 10
