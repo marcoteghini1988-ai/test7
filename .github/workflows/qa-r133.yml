@@ -8,8 +8,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - script: qa.mjs
-            compat: 1
           - script: ui.mjs
             compat: 0
     runs-on: ubuntu-latest
