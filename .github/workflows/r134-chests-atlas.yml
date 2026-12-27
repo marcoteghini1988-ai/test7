@@ -1,0 +1,58 @@
+name: R134 physical chest raster atlases
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa-r134-chests-atlas]
+permissions:
+  contents: read
+jobs:
+  raster:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: 1
+            names: "acqua,ombra,metallo,ghiaccio"
+          - id: 2
+            names: "vento,gravita,fuoco,terra"
+          - id: 3
+            names: "luce 0,luce 1,luce 2"
+          - id: 4
+            names: "fulmine 0,fulmine 1,fulmine 2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/qa-r134-chests/atlas.mjs
+            dist-stage/r134-preview.html
+            dist-stage/campagna/custode-ombra/custode.js
+            dist-stage/campagna/cantiere-metallo/cantiere.js
+            dist-stage/campagna/ghiaccio-interni/salvage/scene.js
+            dist-stage/campagna/vento-interni/salvage.js
+            dist-stage/campagna/cantiere-masse-erranti/scene.js
+            dist-stage/campagna/cantiere-fuoco/cantiere.js
+            dist-stage/campagna/rimessa-acqua/rimessa.mjs
+            dist-stage/campagna/terra-interiors/other.js
+            dist-stage/fulmine/decisioni/scene.js
+            dist-stage/campagna/scelte-luce/scene.js
+            dist-stage/campagna/territorio.html
+            dist-stage/fulmine/index.html
+            dist-stage/campagna/r134-chests/runtime.js
+            dist-stage/campagna/scelte-luce/luce-chest0-r134-closed.webp
+            dist-stage/campagna/scelte-luce/luce-chest1-r134-closed.webp
+            dist-stage/campagna/scelte-luce/luce-chest2-r134-closed.webp
+            dist-stage/campagna/scelte-luce/luce-room-base-r134.webp
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: R134_ATLAS="${{ matrix.names }}" node scripts/qa-r134-chests/atlas.mjs dist-stage native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r134-atlas-${{ matrix.id }}
+          path: native-out/
+          retention-days: 10
