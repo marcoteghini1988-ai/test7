@@ -139,7 +139,7 @@ try{
 
 
  const width=Number(process.env.R126_WIDTH||393),height=width===393?852:920;
- const rec={width,height,fixtureOnly:true,levels:{},guides:{},regions:{},upgrades:[],errors:[],result:'FAIL'};
+ const scope=process.env.R126_SCOPE||'home';const rec={width,height,scope,fixtureOnly:true,levels:{},guides:{},regions:{},upgrades:[],errors:[],result:'FAIL'};
  try{
   await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
@@ -154,7 +154,7 @@ try{
   const seen=()=>ev("Object.keys(localStorage).filter(k=>k.startsWith('eclissi-r126-shop-guide:')).sort()");
   async function checkGuide(city,stop){
    const g=await wait(async()=>{let v=await guide();return v?.city===city&&v?.stop===stop?v:null},city+' '+stop+' first guide',35000);
-   assert.ok(g.text.length>24,g.text);assert.ok(g.rect.x>=-3&&g.rect.x+g.rect.w<=g.viewport.w+3,JSON.stringify(g));assert.ok(g.rect.y>=-3&&g.rect.y+g.rect.h<=g.viewport.h+3,JSON.stringify(g));
+   assert.ok(g.text.length>24,g.text);assert.ok(g.rect.x>=7&&g.rect.x+g.rect.w<=g.viewport.w-7,JSON.stringify(g));assert.ok(g.rect.y>=-3&&g.rect.y+g.rect.h<=g.viewport.h+3,JSON.stringify(g));
    rec.guides[city+':'+stop]=g;await capture(width+'-'+city+'-'+stop+'-guide');
   }
   async function expectNoGuide(){await wait(async()=>{let v=await status();return v?.clerk==='true'},'clerk parked',35000);assert.equal(await guide(),null,'unexpected repeat guide')}
@@ -172,7 +172,7 @@ try{
    assert.equal(v.level,n);assert.equal(v.stop,'decks');assert.equal(v.page,'');assert.equal(v.rarity,['','Comune','Comune','Rara','Epica','Leggendaria'][n]);
    return v
   }
-  async function closeShop(){await safeTap('.approved-village-panel-head .eclissi-room-return');await wait(async()=>!(await status()),'shop room closed',18000)}
+  async function closeShop(){await safeTap('.approved-village-panel-head .eclissi-room-return');await wait(async()=>!(await status()),'shop room closed',18000);await sleep(800)}
   async function gateProof(city){
    const before=await inv();
    await swipe('.market-walk',true,15000);
@@ -208,7 +208,7 @@ try{
     await safeTap('.pack-table [data-pack="'+p.id+'"]',15000);
     await wait(()=>readM("m.querySelector('[data-pack="+p.id+"]')?.getAttribute('aria-pressed')==='true'"),'select pack '+p.id);
     let b=await readM("(()=>{const b=m.querySelector('.buy-pack');return{disabled:b.disabled,text:b.textContent}})()");
-    if(!p.unlocked){assert.equal(b.disabled,true,p.id);assert.ok(b.text.includes(String(p.required)),JSON.stringify(b))}
+    if(!p.unlocked){assert.equal(b.disabled,true,p.id);assert.ok(b.text.includes(String(p.required)),JSON.stringify(b))}else{assert.equal(b.disabled,false,p.id+' unlocked but action disabled '+JSON.stringify(b))}
     p.buy=b;
    }
    await capture(width+'-'+city+'-L'+n+'-packs');await closeLedger();
@@ -240,39 +240,73 @@ try{
    assert.deepEqual(after.owned,before.owned);assert.equal(after.packsOpened,before.packsOpened);rec.upgrades.push({from:n,to:n+1,quote,beforeCredits:before.credits,afterCredits:after.credits});
    await wait(async()=>!(await rect('dialog.r109-home-upgrade[open]')),'confirmation closed')
   }
-  async function visitCity(city){
-   await closeMapIfOpen();await safeTap('.pull-grip[aria-expanded=false]',18000);
-   await safeTap('.collaudo2040-hotspot[data-territorio="'+city+'"]',25000);
-   const sel=city==='fulmine'?'.edificio-unita[data-edificio=shop]':'button.edificio[data-edificio=shop]';
-   await wait(()=>touchRect(sel),'real '+city+' Shop on city map',60000);
+
+  async function openMap(){
+   await sleep(700);
+   if(!(await rect('.pull-grip[aria-expanded=true]')))await safeTap('.pull-grip[aria-expanded=false]',18000);
+   await wait(()=>touchRect('.pull-sheet[data-open=true][data-moving=false] .collaudo2040-hotspot'),'map open stable',18000);
    await sleep(500);
-   await safeTap(sel,25000);
+  }
+  async function travelTo(city){
+   const target=city===null?'.map-village-in-scene':'.collaudo2040-hotspot[data-territorio="'+city+'"]';
+   const arrived=()=>city===null?ev("!!document.querySelector('iframe.approved-village-city:not([data-away=true])')&&!document.querySelector('#collaudo-fulmine:not([hidden])')"):ev('!!document.querySelector('+JSON.stringify('#collaudo-fulmine:not([hidden]) iframe[data-territorio="'+city+'"]:not([hidden])')+')');
+   for(let j=0;j<3;j++){
+    await openMap();const q=await wait(()=>touchRect(target),target,18000);console.log('MAP_TOUCH',city,q);await tap(q);
+    let ok=await wait(arrived,'active map territory '+city,5000).catch(()=>false);if(ok){await sleep(600);return}
+    await sleep(900)
+   }
+   throw Error('Map native travel did not activate '+city)
+  }
+ const fulminePoint=(id,offset=0)=>ev(`(()=>{const id=${JSON.stringify(id)},offset=${offset};function scan(d,dx=0,dy=0,sx=1,sy=1){const img=d.querySelector('#strutture img.edificio[data-edificio="'+id+'"]');if(img&&img.complete&&img.naturalWidth){const b=img.parentElement.getBoundingClientRect(),c=d.createElement('canvas');c.width=Math.max(16,Math.round(b.width*3));c.height=Math.max(16,Math.round(b.height*3));const x=c.getContext('2d',{willReadFrequently:true});const canvases=[...img.parentElement.querySelectorAll('.corpo-fulmine canvas')];
+ if(canvases.length){for(const plane of canvases){const r=plane.getBoundingClientRect();x.drawImage(plane,(r.x-b.x)*c.width/b.width,(r.y-b.y)*c.height/b.height,r.width*c.width/b.width,r.height*c.height/b.height)}}else x.drawImage(img,0,0,c.width,c.height);const a=x.getImageData(0,0,c.width,c.height).data;
+ let points=[];for(const fy of [.48,.36,.25,.60,.7,.13,.8,.53,.42,.3,.2,.65,.76])for(const fx of [.5,.4,.6,.3,.7,.2,.8,.45,.55,.35,.65]){const xx=b.left+b.width*fx,yy=b.top+b.height*fy,t=d.elementFromPoint(xx,yy);if(xx>4&&yy>4&&xx<d.defaultView.innerWidth-4&&yy<d.defaultView.innerHeight-4&&a[(Math.floor(c.height*fy)*c.width+Math.floor(c.width*fx))*4+3]>100&&t&&!t.closest('button,#azioni-pannello'))points.push({x:dx+xx*sx,y:dy+yy*sy});}return points[offset]||null;}
+ for(const fr of d.querySelectorAll('iframe'))try{if(fr.closest('[inert],[hidden],[aria-hidden=true]'))continue;const r=fr.getBoundingClientRect(),x=r.width/fr.offsetWidth||1,y=r.height/fr.offsetHeight||1;const ans=scan(fr.contentDocument,dx+(r.x+fr.clientLeft*x)*sx,dy+(r.y+fr.clientTop*y)*sy,sx*x,sy*y);if(ans)return ans;}catch{}return null;}return scan(document)})()`);
+
+  async function fulminePlot(){
+   if(await ev("document.querySelector('#collaudo-fulmine iframe[data-territorio=fulmine]')?.contentDocument?.querySelector('#app')?.dataset.selezione==='shop'"))return true;
+   for(let j=0;j<7;j++){
+    const q=await wait(()=>fulminePoint('shop',j*3),'opaque Fulmine shop pixel '+j,15000);await tap(q);
+    let ok=await wait(()=>ev("document.querySelector('#collaudo-fulmine iframe[data-territorio=fulmine]')?.contentDocument?.querySelector('#app')?.dataset.selezione==='shop'"),'actual Fulmine shop selected',1600).catch(()=>false);if(ok)return true;
+    const c=await byText('^Chiudi$');if(c)await tap(c);await sleep(250)
+   }return false
+  }
+  async function visitCity(city){
+   await travelTo(city);
+   if(city==='fulmine'){const intro=await byText('^Entra in città$|^Enter the city$');if(intro){await tap(intro);await sleep(650)}assert.ok(await wait(()=>ev("Array.from(document.querySelectorAll('iframe')).some(f=>{try{return f.contentWindow.CampagnaPonte?.active===true}catch{return false}})"),'real Fulmine bridge active',25000))}
+   const sel=city==='fulmine'?'.edificio-unita[data-edificio=shop]':'button.edificio[data-edificio=shop]';
+   await wait(()=>city==='fulmine'?fulminePoint('shop'):rect(sel),'real '+city+' Shop on city map',60000);
+   await sleep(800);
+   if(city==='fulmine')assert.ok(await wait(fulminePlot,'Fulmine alpha plot selected',22000),'Fulmine plot selection failed');
+   else await safeTap(sel,25000);
    await sleep(450);
    await tap(await wait(()=>byText('^Entra$|^Enter$')||touchRect('button[data-action=enter]'),'city Shop entry action',20000));
    const v=await wait(async()=>{let z=await status();return z?.city===city?z:null},'native '+city+' Shop lazy room',40000);
    assert.equal(v.stop,'decks');assert.equal(v.landmark,city);return v
   }
   async function homeFromCity(){
-   await closeShop();await closeMapIfOpen();await safeTap('.pull-grip[aria-expanded=false]',18000);await safeTap('.map-village-in-scene',25000);await waitHomeProjection();
+   await closeShop();await travelTo(null);await waitHomeProjection();
   }
 
   assert.equal((await inv()).level,1,'fresh genuine level expected');
-  await openHome(1);rec.levels.L1=await examineLevel(1,'home',true);await closeShop();
-  assert.ok((await seen()).includes('eclissi-r126-shop-guide:home:singles'));assert.ok(!(await seen()).includes('eclissi-r126-shop-guide:home:swap'));
-  // Separate native Fulmine entry before common upgrade; local first visit not shared.
-  await visitCity('fulmine');rec.regions.fulmineL1=await examineLevel(1,'fulmine',true);await homeFromCity();
-  await doUpgrade(1,true);
-  for(let n=1;n<5;n++){
-   await doUpgrade(n,false);await openHome(n+1);rec.levels['L'+(n+1)]=await examineLevel(n+1);await closeShop();
+  if(scope==='home'){
+   await openHome(1);rec.levels.L1=await examineLevel(1,'home',true);await closeShop();
+   assert.ok((await seen()).includes('eclissi-r126-shop-guide:home:singles'));assert.ok(!(await seen()).includes('eclissi-r126-shop-guide:home:swap'));
+   await doUpgrade(1,true);
+   for(let n=1;n<5;n++){
+    await doUpgrade(n,false);await openHome(n+1);rec.levels['L'+(n+1)]=await examineLevel(n+1);await closeShop();
+   }
+   assert.equal((await inv()).level,5);
+   await selectedShop();const max=await touchRect('button.up,button#upgrade');if(max){const a=await rect('button.up,button#upgrade');assert.match((a.text||a.aria||'').trim(),/max/i)}rec.max={level:5,noActiveUpgrade:!max};
+   await boot();await openHome(5);await expectNoGuide();rec.seen=await seen();assert.equal(rec.seen.length,4);await capture(width+'-reopen-home-no-guide');
+  }else{
+   await visitCity('fulmine');rec.regions.fulmineL1=await examineLevel(1,'fulmine',true);await homeFromCity();
+   await doUpgrade(1,false);
+   await visitCity('fulmine');rec.regions.fulmineL2=await examineLevel(2,'fulmine',false);await homeFromCity();
+   await visitCity('acqua');rec.regions.acquaL2=await examineLevel(2,'acqua',true);await homeFromCity();
+   for(let n=2;n<5;n++)await doUpgrade(n,false);
+   await visitCity('acqua');rec.regions.acquaL5=await examineLevel(5,'acqua',false);await homeFromCity();
+   rec.seen=await seen();assert.equal(rec.seen.length,8);
   }
-  assert.equal((await inv()).level,5);
-  await selectedShop();const max=await touchRect('button.up,button#upgrade');if(max){const a=await rect('button.up,button#upgrade');assert.match((a.text||a.aria||'').trim(),/max/i)}rec.max={level:5,noActiveUpgrade:!max};
-  // Native generic territory implementation in Acqua (different market artwork/bridge).
-  await visitCity('acqua');rec.regions.acquaL5=await examineLevel(5,'acqua',true);await homeFromCity();
-  await visitCity('fulmine');rec.regions.fulmineL5=await examineLevel(5,'fulmine',false);await homeFromCity();
-  // Guide storage must persist after a full real reload (not simply React unmount).
-  await boot();await openHome(5);await expectNoGuide();rec.seen=await seen();
-  assert.equal(rec.seen.length,12);await capture(width+'-reopen-home-no-guide');
   assert.equal(errors.length,0,'runtime errors '+errors.join(';'));assert.equal(proxyFailures.length,0,'proxy errors');rec.result='PASS'
  }catch(e){rec.error=String(e);console.error(e);await capture(width+'-failure').catch(()=>{});try{rec.details=await details()}catch{}}
  rec.errors=errors;rec.dialogs=dialogs;rec.proxyFailures=proxyFailures;rec.loaderErrors=loaderErrors;console.log(JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));if(rec.result!=='PASS')process.exitCode=1;
