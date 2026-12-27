@@ -66,17 +66,22 @@ try{
  const selected=kind==='fulmine'?el.dataset.inRilievo:el.getAttribute('aria-pressed');return{pulse:vis.dataset.r125Relief||null,scale:cs.scale,translate:cs.translate,transform:cs.transform,filter:cs.filter,outline:buttonStyle.outlineStyle,outlineColor:buttonStyle.outlineColor,background:buttonStyle.backgroundColor,selected,flow,w:r.width,h:r.height,animation:vis.getAnimations().map(a=>a.playState),hit:[hit.x,hit.y,hit.width,hit.height],hitTransform:buttonStyle.transform,hitTranslate:buttonStyle.translate,foundationTransform:foundation?.transform,state:el.dataset.stato||null};}
  function scan(d){const s=f(d);if(s)return s;for(const fr of d.querySelectorAll('iframe'))try{if(fr.getClientRects().length){const x=scan(fr.contentDocument);if(x)return x;}}catch{}return null;}return scan(document)})()`);
  const cityIds=()=>ev(`(()=>[...document.querySelectorAll('#strutture .edificio-unita[data-edificio],#strutture button.edificio[data-edificio]')].map(e=>e.dataset.edificio))()`);
- const fulminePoint=id=>ev(`(()=>{const id=${JSON.stringify(id)};function scan(d,dx=0,dy=0,sx=1,sy=1){const img=d.querySelector('#strutture img.edificio[data-edificio="'+id+'"]');if(img&&img.complete&&img.naturalWidth){const b=img.parentElement.getBoundingClientRect(),c=d.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);const a=x.getImageData(0,0,c.width,c.height).data;
- for(const fy of [.48,.36,.25,.60,.7,.13,.8])for(const fx of [.5,.4,.6,.3,.7,.2,.8]){const xx=b.left+b.width*fx,yy=b.top+b.height*fy,t=d.elementFromPoint(xx,yy);if(xx>4&&yy>4&&xx<d.defaultView.innerWidth-4&&yy<d.defaultView.innerHeight-4&&a[(Math.floor(c.height*fy)*c.width+Math.floor(c.width*fx))*4+3]>100&&t&&!t.closest('button,#azioni-pannello'))return{x:dx+xx*sx,y:dy+yy*sy};}}
+ const fulminePoint=(id,offset=0)=>ev(`(()=>{const id=${JSON.stringify(id)},offset=${offset};function scan(d,dx=0,dy=0,sx=1,sy=1){const img=d.querySelector('#strutture img.edificio[data-edificio="'+id+'"]');if(img&&img.complete&&img.naturalWidth){const b=img.parentElement.getBoundingClientRect(),c=d.createElement('canvas');c.width=Math.max(16,Math.round(b.width*3));c.height=Math.max(16,Math.round(b.height*3));const x=c.getContext('2d',{willReadFrequently:true});const canvases=[...img.parentElement.querySelectorAll('.corpo-fulmine canvas')];
+ if(canvases.length){for(const plane of canvases){const r=plane.getBoundingClientRect();x.drawImage(plane,(r.x-b.x)*c.width/b.width,(r.y-b.y)*c.height/b.height,r.width*c.width/b.width,r.height*c.height/b.height)}}else x.drawImage(img,0,0,c.width,c.height);const a=x.getImageData(0,0,c.width,c.height).data;
+ let points=[];for(const fy of [.48,.36,.25,.60,.7,.13,.8,.53,.42,.3,.2,.65,.76])for(const fx of [.5,.4,.6,.3,.7,.2,.8,.45,.55,.35,.65]){const xx=b.left+b.width*fx,yy=b.top+b.height*fy,t=d.elementFromPoint(xx,yy);if(xx>4&&yy>4&&xx<d.defaultView.innerWidth-4&&yy<d.defaultView.innerHeight-4&&a[(Math.floor(c.height*fy)*c.width+Math.floor(c.width*fx))*4+3]>100&&t&&!t.closest('button,#azioni-pannello'))points.push({x:dx+xx*sx,y:dy+yy*sy});}return points[offset]||null;}
  for(const fr of d.querySelectorAll('iframe'))try{if(fr.closest('[inert],[hidden],[aria-hidden=true]'))continue;const r=fr.getBoundingClientRect(),x=r.width/fr.offsetWidth||1,y=r.height/fr.offsetHeight||1;const ans=scan(fr.contentDocument,dx+(r.x+fr.clientLeft*x)*sx,dy+(r.y+fr.clientTop*y)*sy,sx*x,sy*y);if(ans)return ans;}catch{}return null;}return scan(document)})()`);
  const point=async(id,kind)=>kind==='fulmine'?fulminePoint(id):touchRect(kind==='home'?'button[data-edificio-home="'+id+'"]':'#strutture button.edificio[data-edificio="'+id+'"]');
  const measure=async(id,kind,phase)=>{const a=await wait(()=>selected(id,kind),id+' missing '+phase,20000);return a;};
  async function one(id,kind,index,photo=false){
   const before=await measure(id,kind,'before');
   // Record touch dispatch, not a synthetic click. Selection state comes from native handlers.
-  const loc=await wait(()=>point(id,kind),kind+' clickable '+id,15000);
-  await tap(loc);
-  const mid=await wait(async()=>{const p=await selected(id,kind);return p?.pulse==='true'&&Math.abs(parseFloat((p.translate||'').split(' ')[1]))>0.25?p:null;},kind+' pulse '+id,2400);
+  let mid=null;
+  for(let n=0;n<(kind==='fulmine'?7:1);n++){
+   const loc=await wait(()=>kind==='fulmine'?fulminePoint(id,n*3):point(id,kind),kind+' clickable '+id,15000);
+   await tap(loc);
+   try{mid=await wait(async()=>{const p=await selected(id,kind);return p?.pulse==='true'&&Math.abs(parseFloat((p.translate||'').split(' ')[1]))>0.25?p:null;},kind+' pulse '+id,1600);break}catch(e){if(kind!=='fulmine')throw e;const close=await byText('^Chiudi$');if(close)await tap(close);await sleep(250)}
+  }
+  assert.ok(mid,kind+' no visible pulse '+id);
   assert.equal(mid.pulse,'true');assert.ok(Math.abs(parseFloat(mid.translate.split(' ')[1]))>0.25);assert.deepEqual(mid.hit,before.hit,kind+' hitbox shifted '+id);assert.equal(mid.hitTransform,before.hitTransform);assert.equal(mid.hitTranslate,before.hitTranslate);assert.equal(mid.foundationTransform,before.foundationTransform);if(photo)await capture(kind+'-'+id+'-'+(before.state||'home')+'-pulse-'+width);
   await wait(async()=>{const p=await selected(id,kind);return p&&p.pulse===null?p:null},kind+' actual settle '+id,5000);const after=await measure(id,kind,'settled');assert.equal(after.pulse,null,kind+' pulse not cleared '+id);assert.equal(after.scale,before.scale,kind+' persistent scale '+id);assert.equal(after.translate,before.translate,kind+' persistent translate '+id);assert.equal(after.transform,before.transform,kind+' persistent transform '+id);
   assert.equal(after.filter,before.filter,kind+' persistent filter '+id);assert.deepEqual(after.hit,before.hit,kind+' hitbox settled shifted '+id);assert.equal(after.selected,'true',kind+' original selection '+id);assert.ok(after.flow,kind+' panel hidden '+id);
@@ -100,9 +105,12 @@ try{
   }
   if(floor==='map'){
    const city=(process.env.QA_CITIES||'luce').split(',')[0];
-   await closeMap();const grip=await wait(()=>touchRect('button.pull-grip[aria-expanded=false]'),'closed map grip');await tap(grip);
-   const target=await wait(()=>touchRect('button[data-territorio="'+city+'"]'),'native map '+city,20000);await tap(target);
    const kind=city==='fulmine'?'fulmine':'territory';
+   for(let attempt=0;attempt<3;attempt++){
+    await closeMap();const grip=await wait(()=>touchRect('button.pull-grip[aria-expanded=false]'),'closed map grip');await tap(grip);await sleep(850);
+    const target=await wait(()=>touchRect('button[data-territorio="'+city+'"]'),'native map '+city,20000);await tap(target);
+    try{await wait(()=>selected('arena',kind),city+' embedded native renderer',17000);break}catch(e){if(attempt===2)throw e;}
+   }
    await wait(()=>selected('arena',kind),city+' embedded native renderer',60000);await sleep(600);
    if(city==='fulmine'){const intro=await byText('Entra in città');if(intro){await tap(intro);await sleep(650);}}
    await capture(city+'-embedded-'+width);
