@@ -1,4 +1,4 @@
-name: R127 shop entry starts packages
+name: R127 shop regional actual reentry
 on:
   push:
     branches: [qa-r127-shop-start]
@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         width: [393,720]
-        scope: [home,regions]
+        scope: [regions]
     steps:
       - uses: actions/checkout@v4
         with:

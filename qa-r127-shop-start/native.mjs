@@ -271,15 +271,22 @@ try{
    }return false
   }
   async function visitCity(city){
-   await travelTo(city);
+   const active=await ev('!!document.querySelector('+JSON.stringify('#collaudo-fulmine:not([hidden]) iframe[data-territorio="'+city+'"]:not([hidden])')+')');
+   if(!active)await travelTo(city);
+   await closeMapIfOpen();await sleep(650);
    if(city==='fulmine'){const intro=await byText('^Entra in città$|^Enter the city$');if(intro){await tap(intro);await sleep(650)}assert.ok(await wait(()=>ev("Array.from(document.querySelectorAll('iframe')).some(f=>{try{return f.contentWindow.CampagnaPonte?.active===true}catch{return false}})"),'real Fulmine bridge active',120000))}
    const sel=city==='fulmine'?'.edificio-unita[data-edificio=shop]':'button.edificio[data-edificio=shop]';
    await wait(()=>city==='fulmine'?fulminePoint('shop'):rect(sel),'real '+city+' Shop on city map',60000);
    await sleep(800);
    if(city==='fulmine')assert.ok(await wait(fulminePlot,'Fulmine alpha plot selected',22000),'Fulmine plot selection failed');
-   else await safeTap(sel,25000);
+   else{
+    // Returning from the same regional shop can leave its building selected.
+    // Avoid toggling the existing selection off, and wait for actual contextual UI.
+    if(!(await rect(sel+'[aria-pressed="true"]')))await safeTap(sel,25000);
+    await wait(()=>rect(sel+'[aria-pressed="true"]'),'actual '+city+' Shop selected',10000);
+   }
    await sleep(450);
-   await tap(await wait(()=>touchRect('button.enter,button#enter,button[data-action=enter]')||byText('^Entra$|^Enter$'),'city Shop entry action',20000));
+   await tap(await wait(async()=>await touchRect('button.enter,button#enter,button[data-action=enter]')||await byText('^Entra$|^Enter$'),'city Shop entry action',20000));
    const v=await wait(async()=>{let z=await status();return z?.city===city?z:null},'native '+city+' Shop lazy room',40000);
    assert.equal(v.stop,'packs');assert.equal(v.landmark,city);return v
   }
