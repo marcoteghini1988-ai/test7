@@ -215,6 +215,10 @@ try{
  await wait(()=>rect('dialog.fc-room[open]'),'real native central',45000);
  const state=()=>ev(`(()=>{const f=${frameExpr('fulmine')},d=f?.contentDocument,p=d?.querySelector('.fc-pane[aria-hidden=false]'),b=p?.querySelector('.cf68-worker'),c=b?.querySelector('canvas'),r=b?.getBoundingClientRect(),fr=f?.getBoundingClientRect();if(!b||!r||!c||c.hidden||b.closest('[hidden]')||r.width<15||r.height<30)return null;return{room:p.dataset.room,name:b.title,kind:p.dataset.cf68Action,frame:b.dataset.frame,x:r.x+fr.x,y:r.y+fr.y,width:r.width,height:r.height,contact:p.dataset.cf75Contact,cache:+p.dataset.cf79AtlasCache,canvas:c.toDataURL(),visible:true}})()`);
  const got={};await capture(width+'-entry');
+ // The first visit has an actual native greeting, which intentionally pauses
+ // the resident route. Capture the portrait then use the real Continue button.
+ const greetingProbe=()=>ev(`(()=>{const d=${docExpr('fulmine')},dlg=d?.querySelector('.vt-centrale-dialogue:not([hidden])'),im=dlg?.querySelector('img.vt-resident-portrait');return im?.complete&&im.naturalWidth===240&&dlg.innerText.includes('Mira Valli')?{text:dlg.innerText,src:im.src,width:im.naturalWidth,height:im.naturalHeight}:null})()`);let greeting;try{greeting=await wait(greetingProbe,'first native Mira greeting',5500)}catch{await safeTap('.fc-pane[aria-hidden="false"] .cf68-worker',15000);greeting=await wait(greetingProbe,'first native Mira portrait',15000)}
+ rec.firstPortrait=greeting;await capture(width+'-mira-greeting');await safeTap('.vt-centrale-dialogue:not([hidden]) button.vt-resident-next');
  const wanted=['work','push','tool','walk'], deadline=Date.now()+95000;
  while(Date.now()<deadline&&Object.keys(got).length<wanted.length){
   const v=await state();const k=v?.frame?.split(':')[0];
@@ -224,10 +228,7 @@ try{
   await sleep(100)
  }
  rec.states=got;assert.ok(got.work&&got.push&&got.tool&&got.walk);
- // Native worker dialogue, not a loaded asset proof alone.
- const touch=await wait(()=>touchRect('.fc-pane[aria-hidden="false"] .cf68-worker'),'actual worker hit target',15000);
- await tap(touch);const portrait=await wait(()=>ev(`(()=>{const d=${docExpr('fulmine')},dlg=d?.querySelector('.vt-centrale-dialogue:not([hidden])'),im=dlg?.querySelector('img.vt-resident-portrait');return im?.complete&&im.naturalWidth===240&&dlg.innerText.includes('Mira Valli')?{text:dlg.innerText,src:im.src,width:im.naturalWidth,height:im.naturalHeight}:null})()`),'native Mira portrait',15000);
- rec.portrait=portrait;await capture(width+'-mira-dialogue');await safeTap('.vt-centrale-dialogue:not([hidden]) button.vt-resident-next');
+ rec.portrait=rec.firstPortrait;
  await safeTap('button.fc-return,button[aria-label="Torna a Città Fulmine"]');await wait(()=>ev(`!!${docExpr('fulmine')}?.querySelector('#e-centrale')&&!Array.from(${docExpr('fulmine')}?.querySelectorAll('dialog[open]')||[]).length`),'return city',16000);
  rec.returned=true;await capture(width+'-returned');rec.result='PASS';
  }catch(e){rec.result='FAIL';rec.error=String(e);await capture(width+'-failure').catch(()=>{});}
