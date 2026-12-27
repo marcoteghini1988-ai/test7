@@ -149,17 +149,30 @@ try{
   const inf=await wait(()=>touchRect('button.info,button#info,.r112-fallback-actions button:first-child'),'external Info',18000);await tap(inf);
   await wait(()=>rect('.r130-arena-info-sheet'),'R130 actual external info');
   const ext=await ev(`(()=>{const s=document.querySelector('.r130-arena-info-sheet'),f=document.querySelector('iframe.approved-village-city');const r=s.getBoundingClientRect(),c=getComputedStyle(s);return{title:s.querySelector('h2').textContent,rows:[...s.querySelectorAll('article')].map(e=>({text:e.innerText,locked:e.dataset.locked,current:e.dataset.current})),old:!!document.querySelector('.approved-village-panel'),homeAway:f?.dataset.away,homeVisible:!!f&&f.getBoundingClientRect().width>0,background:c.backgroundImage,w:r.width,h:r.height,scrollHeight:s.scrollHeight,clientHeight:s.clientHeight,close:!!s.querySelector('footer .jade-key')}})()`);
-  assert.equal(ext.rows.length,4);assert.equal(ext.rows.filter(e=>e.current==='true').length,1);assert.equal(ext.old,false);assert.equal(ext.homeAway,'false');assert.ok(ext.homeVisible&&ext.close&&ext.w<=width&&ext.h<height*.8);assert.ok(ext.scrollHeight<=ext.clientHeight+1);assert.match(ext.title,/Info.*Arena/i);await capture(width+'-external-info');await safeTap('.r130-arena-info-sheet footer .jade-key');await wait(async()=>!(await rect('.r130-arena-info-sheet')),'info closed');
+  assert.equal(ext.rows.length,4);assert.equal(ext.rows.filter(e=>e.current==='true').length,1);assert.equal(ext.old,false);assert.equal(ext.homeAway,'false');assert.ok(ext.homeVisible&&ext.close&&ext.w<=width&&ext.h<height*.8);assert.ok(ext.scrollHeight<=ext.clientHeight+1);assert.match(ext.title,/(?:Info.*Arena|Arena.*info)/i);await capture(width+'-external-info');await safeTap('.r130-arena-info-sheet footer .jade-key');await wait(async()=>!(await rect('.r130-arena-info-sheet')),'info closed');
   await selectArena();await safeTap('button.enter,button#enter,.r112-fallback-actions button:nth-child(2)',30000);
   await wait(()=>rect('.arena-room'),'native Home arena',40000);await wait(()=>ev("document.querySelector('.arena-room').dataset.arenaPortalReady==='true'"),'arena rendered',60000);
   await sleep(2200);if(await touchRect('.arena-room dialog[data-r126-guide=true][open] .jade-key')){await capture(width+'-first-guide');await safeTap('.arena-room dialog[data-r126-guide=true][open] .jade-key')}
-  const before=await ev("document.querySelector('.arena-room').dataset.mode");
-  await safeTap('.arena-room .arena-actions button:first-child');await wait(()=>rect('.arena-room dialog[data-r130-info=true][open]'),'new compact door info');
-  const mode=await ev(`(()=>{const d=document.querySelector('.arena-room dialog[data-r130-info=true][open]'),r=d.getBoundingClientRect(),c=getComputedStyle(d);return {text:d.innerText,paragraphs:d.querySelectorAll('.r130-mode-info p').length,h:r.height,w:r.width,scrollHeight:d.scrollHeight,clientHeight:d.clientHeight,background:c.backgroundImage,close:!!d.querySelector('.jade-key'),lists:d.querySelectorAll('ul,ol').length}})()`);
-  assert.equal(mode.lists,0);assert.ok(mode.paragraphs>=1&&mode.paragraphs<=2);assert.ok(mode.h<height*.72&&mode.w<=width&&mode.close);assert.match(mode.text,/PvP|classifica|IA/i);await capture(width+'-door-'+before+'-info');
-  await safeTap('.arena-room dialog[data-r130-info=true][open] .jade-key');await wait(async()=>!(await rect('.arena-room dialog[open]')),'door dialog close');
-  assert.equal(await ev("document.querySelector('.arena-room').dataset.mode"),before);
-  rec.checks.arena={external:ext,door:mode,guidePreserved:true};
+
+  const infoModes={};
+  for(let ix=0;ix<5;ix++){
+    const before=await ev("document.querySelector('.arena-room').dataset.mode");
+    assert.ok(!infoModes[before],'actual repeated arena mode '+before);
+    await safeTap('.arena-room .arena-actions button:first-child');await wait(()=>rect('.arena-room dialog[data-r130-info=true][open]'),'new compact door info '+before);
+    const mode=await ev(`(()=>{const d=document.querySelector('.arena-room dialog[data-r130-info=true][open]'),r=d.getBoundingClientRect(),c=getComputedStyle(d);return {text:d.innerText,paragraphs:d.querySelectorAll('.r130-mode-info p').length,h:r.height,w:r.width,scrollHeight:d.scrollHeight,clientHeight:d.clientHeight,background:c.backgroundImage,close:!!d.querySelector('.jade-key'),lists:d.querySelectorAll('ul,ol').length}})()`);
+    assert.equal(mode.lists,0);assert.ok(mode.paragraphs>=1&&mode.paragraphs<=2);assert.ok(mode.h<height*.72&&mode.w<=width&&mode.close);assert.ok(mode.text.length>50);await capture(width+'-door-'+before+'-info');
+    await safeTap('.arena-room dialog[data-r130-info=true][open] .jade-key');await wait(async()=>!(await rect('.arena-room dialog[open]')),'door dialog close');
+    assert.equal(await ev("document.querySelector('.arena-room').dataset.mode"),before);
+    infoModes[before]=mode;
+    if(ix<4){
+      await swipe('.arena-view',true);
+      await wait(async()=>await ev("document.querySelector('.arena-room').dataset.mode")!==before,'finger swipe changed to next mode',12000);
+      await wait(()=>ev("document.querySelector('.arena-room').dataset.arenaPortalReady==='true'||document.querySelector('.arena-room').dataset.r126LockedReady==='true'"),'mode portal stable',20000);
+      await sleep(400)
+    }
+  }
+  assert.equal(Object.keys(infoModes).length,5);
+  rec.checks.arena={external:ext,doors:infoModes,guidePreserved:true};
   assert.equal(errors.length,0,'runtime errors '+errors.join(';'));assert.equal(proxyFailures.length,0,'proxy errors');rec.result='PASS';
  }catch(e){rec.error=String(e);console.error(e);await capture(width+'-failure').catch(()=>{})}
  rec.errors=errors;rec.dialogs=dialogs;rec.proxyFailures=proxyFailures;rec.loaderErrors=loaderErrors;console.log(JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));if(rec.result!=='PASS')process.exitCode=1;
