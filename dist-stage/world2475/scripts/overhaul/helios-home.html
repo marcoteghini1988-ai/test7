@@ -574,3 +574,10 @@ main:not(.interior) button[data-edificio-home="hangar"]:has(img[data-plot="hanga
 main:not(.interior) button[data-edificio-home="shop"]:has(img[data-plot="shop"]:is([src$="shop-2.webp"],[src$="shop-3.webp"],[src$="shop-4.webp"],[src$="shop-5.webp"]))[aria-pressed=true],main:not(.interior) button[data-edificio-home="hangar"]:has(img[data-plot="hangar"]:is([src$="hangar-2.webp"],[src$="hangar-3.webp"]))[aria-pressed=true]{--r112-apron-lift:.93;}
 @media (max-width:430px){main:not(.interior) button[data-edificio-home][aria-pressed=true]{--r112-apron-lift:.948;}}
 </style>
+
+<style id="eclissi-r117-hangar-ground">
+/* The revised terrace owns the ground. No movable fake grass strip or apron. */
+main[data-hangar-ground="r117"]:not(.interior) button[data-edificio-home="hangar"]::before,
+main[data-hangar-ground="r117"]:not(.interior) button[data-edificio-home="hangar"]::after{display:none!important}
+main[data-hangar-ground="r117"]:not(.interior) button[data-edificio-home="hangar"] .volume-edificio{filter:drop-shadow(0 1px 1px #342b1e80)}
+</style>
