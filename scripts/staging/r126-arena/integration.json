@@ -1,0 +1,152 @@
+{
+  "candidate": "393f9aaad0826e684c5b5b21f375269448d0b3a6",
+  "stage_elements": [
+    {
+      "path": "dist-stage/assets/index-4C3M3Nce.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "062a8efeb78c722683d4df0be5adc1bf25e5be42"
+    },
+    {
+      "path": "dist-stage/assets/r126-arena-normal.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "193d9d68ee82a3bcf4596b5e17cc1a3079a38a0c"
+    },
+    {
+      "path": "dist-stage/assets/r126-arena-normal-portrait.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7a04e192f5fb8aee91b350d4180322d5e7f411d"
+    },
+    {
+      "path": "dist-stage/assets/r126-arena-wagers.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dba24e28c5d619466e369c2790ddea4674c2f3b7"
+    },
+    {
+      "path": "dist-stage/assets/r126-arena-wagers-portrait.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cd7ab316c827559a2220f1e3a8a26628f676560"
+    },
+    {
+      "path": "dist-stage/assets/r126-arena-arenas.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "947ced1756a44df1b586e979196373d61b4ad3b6"
+    },
+    {
+      "path": "dist-stage/assets/r126-arena-arenas-portrait.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40b93b1ff9d1fd1b0b7ea2f4546131b22f9da107"
+    },
+    {
+      "path": "dist-stage/assets/r126-arena-daily.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf674219450153171e00fefeb3e8b3aa00538baa"
+    },
+    {
+      "path": "dist-stage/assets/r126-arena-daily-portrait.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0158690b22e8f072e633e318c77ac524884e1ced"
+    },
+    {
+      "path": "dist-stage/assets/r126-arena-elite.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a1f0f4d34e0da24fc46214a3da7daa5bdc88580"
+    },
+    {
+      "path": "dist-stage/assets/r126-arena-elite-portrait.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d459abc4471f25e1671102b6a6efc0db4582a8d5"
+    }
+  ],
+  "main_elements": [
+    {
+      "path": "scripts/staging/r126-arena/install.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55a7a76a56553e801798fbea6803884f05d5dc8e"
+    },
+    {
+      "path": "scripts/staging/r126-arena/assets/r126-arena-normal.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "193d9d68ee82a3bcf4596b5e17cc1a3079a38a0c"
+    },
+    {
+      "path": "scripts/staging/r126-arena/assets/r126-arena-normal-portrait.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7a04e192f5fb8aee91b350d4180322d5e7f411d"
+    },
+    {
+      "path": "scripts/staging/r126-arena/assets/r126-arena-wagers.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dba24e28c5d619466e369c2790ddea4674c2f3b7"
+    },
+    {
+      "path": "scripts/staging/r126-arena/assets/r126-arena-wagers-portrait.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cd7ab316c827559a2220f1e3a8a26628f676560"
+    },
+    {
+      "path": "scripts/staging/r126-arena/assets/r126-arena-arenas.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "947ced1756a44df1b586e979196373d61b4ad3b6"
+    },
+    {
+      "path": "scripts/staging/r126-arena/assets/r126-arena-arenas-portrait.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40b93b1ff9d1fd1b0b7ea2f4546131b22f9da107"
+    },
+    {
+      "path": "scripts/staging/r126-arena/assets/r126-arena-daily.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf674219450153171e00fefeb3e8b3aa00538baa"
+    },
+    {
+      "path": "scripts/staging/r126-arena/assets/r126-arena-daily-portrait.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0158690b22e8f072e633e318c77ac524884e1ced"
+    },
+    {
+      "path": "scripts/staging/r126-arena/assets/r126-arena-elite.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a1f0f4d34e0da24fc46214a3da7daa5bdc88580"
+    },
+    {
+      "path": "scripts/staging/r126-arena/assets/r126-arena-elite-portrait.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d459abc4471f25e1671102b6a6efc0db4582a8d5"
+    }
+  ],
+  "added_paths": {
+    "assets/r126-arena-normal.webp": "image/webp",
+    "assets/r126-arena-normal-portrait.webp": "image/webp",
+    "assets/r126-arena-wagers.webp": "image/webp",
+    "assets/r126-arena-wagers-portrait.webp": "image/webp",
+    "assets/r126-arena-arenas.webp": "image/webp",
+    "assets/r126-arena-arenas-portrait.webp": "image/webp",
+    "assets/r126-arena-daily.webp": "image/webp",
+    "assets/r126-arena-daily-portrait.webp": "image/webp",
+    "assets/r126-arena-elite.webp": "image/webp",
+    "assets/r126-arena-elite-portrait.webp": "image/webp"
+  },
+  "app_patch": "Apply install.mjs to merged canonical index-4C3M3Nce.js; do not overwrite other app changes with this candidate blob."
+}

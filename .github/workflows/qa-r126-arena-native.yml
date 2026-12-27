@@ -1,0 +1,30 @@
+name: R126 Arena native collaudo
+on:
+  push:
+    branches: ['qa/r126-arena-lock-actors']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/staging/r126-arena
+      - run: |
+          curl -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/393f9aaad0826e684c5b5b21f375269448d0b3a6/dist-stage/assets/index-4C3M3Nce.js" -o /tmp/r126-arena-app.mjs
+          node --check /tmp/r126-arena-app.mjs
+          export QA_WIDTH=${{ matrix.width }}
+          export QA_COMPAT=1
+          node scripts/staging/r126-arena/native-qa.mjs . qa-out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r126-arena-native-${{ matrix.width }}
+          path: qa-out
