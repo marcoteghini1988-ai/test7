@@ -1,0 +1,46 @@
+name: R113 Acqua desktop native retry
+on:
+  push:
+    branches: ['qa/20261227-r113-acqua-desktop']
+    paths:
+      - '.github/workflows/qa-r113-acqua-desktop.yml'
+      - 'scripts/qa-full-r112/puzzles-acqua-desktop.mjs'
+permissions:
+  contents: read
+jobs:
+  acqua-desktop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-full-r112
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native QA on exact public worker
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qa-report
+          export R112_PUBLIC_URL='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=qa-20261227-r113-acqua-desktop'
+          export R112_WIDTHS='1363'
+          expected='stage-worker-c0e954dbe5320df4addde65f5dc1d2e3774b0421.js'
+          curl -fsSL "$R112_PUBLIC_URL" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 | tee qa-report/worker-before.txt
+          grep -Fx "$expected" qa-report/worker-before.txt
+          set +e
+          timeout 800s node scripts/qa-full-r112/puzzles-acqua-desktop.mjs qa-report qa-report 2>&1 | tee qa-report/execution.log
+          code=${PIPESTATUS[0]}
+          set -e
+          curl -fsSL "$R112_PUBLIC_URL" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 | tee qa-report/worker-after.txt
+          grep -Fx "$expected" qa-report/worker-after.txt
+          cmp -s qa-report/worker-before.txt qa-report/worker-after.txt
+          exit "$code"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r113-acqua-desktop-native
+          path: qa-report
+          retention-days: 7
+          if-no-files-found: warn
