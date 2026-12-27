@@ -511,7 +511,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
   chest.addEventListener('click',()=>{
    if(state!=='pronto')return;
    unlockSound();chest.disabled=true;set('solleva','Il baule si apre.');if(!window.EclissiRewardFx?.chestOpen('fulmine'))play(spec.index,'baule');
-   later(reduced?160:560,()=>{set('aperto','Baule aperto.');if(spec.index===2)revealFoil();else void receive();});
+   later(reduced?160:560,()=>{set('aperto','Baule aperto.');if(spec.index===2){window.EclissiRewardFx?.play('reveal');revealFoil();}else void receive();});
   });
   set('inizio');choose(false);
   if(rewardClaimed(spec)&&wallet.lockOpen(spec.id)){set('aperto');piece.hidden=true;seat.disabled=chest.disabled=true;chest.setAttribute('aria-label','Baule già aperto');}

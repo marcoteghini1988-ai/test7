@@ -648,7 +648,7 @@ const bus=(()=>{try{return window.top.__eclissiR81Bus}catch{return window.__ecli
 const slug=new URLSearchParams(location.search).get('c');
 const profiles={acqua:'water',luce:'glass',ombra:'shadow',metallo:'metal',ghiaccio:'ice',vento:'wind',fuoco:'fire',terra:'earth',gravita:'gravity'};
 const effect=profiles[slug];if(!effect)return;bus.preload(slug==='acqua'?['r86-weather-water-instabile','r86-weather-water-stabile']:['r86-weather-'+effect+'-instabile','r86-weather-'+effect+'-stabile']);
-const owner={};let dead=false,active=false,lastCue=-Infinity,phase='',timer;const stats={cues:0,loops:0};
+const owner={};let dead=false,active=false,lastCue=-Infinity,phase='',timer,phaseSince=0;const stats={cues:0,loops:0};
 const sfx=()=>{try{const p=localStorage.getItem('eclissi_volume_sfx');return p!==null&&p!==''&&Number.isFinite(Number(p))?Number(p)>0:localStorage.getItem('eclissi_muted_sfx')!=='true'}catch{return false}};
 function visible(){try{if(dead||document.hidden||stage.hidden||app.dataset.scena!=='citta'||app.hasAttribute('data-mercato-aperto')||document.querySelector('dialog[open]'))return false;
  let w=window;while(w!==w.top){const f=w.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"],[data-away="true"]')||!f.getBoundingClientRect().width)return false;w=w.parent;}return !w.document.hidden&&stage.getBoundingClientRect().width>0;
@@ -656,10 +656,14 @@ function visible(){try{if(dead||document.hidden||stage.hidden||app.dataset.scena
 const valid=()=>sfx()&&visible();
 function refresh(){const go=valid(),p=app.dataset.r86Weather==='stabile'?'stabile':'instabile';
  if(!go){if(active)bus.release(owner);active=false;phase='';return;}
- if(!active||phase!==p){bus.release(owner);lastCue=-Infinity;stats.loops+=slug==='acqua'?1:0;}
+ if(!active||phase!==p){bus.release(owner);lastCue=-Infinity;phaseSince=performance.now();stats.loops+=slug==='acqua'?1:0;}
  active=true;phase=p;
  // A real, mask-bounded continuously flowing river, not a bed applied to rooms.
  if(slug==='acqua')bus.loop(owner,'r86-weather-water-'+p,valid);
+ // R116: the wind is still present in settled weather. Natural canvas gusts remain the primary trigger;
+ // if low frame rate or reduced motion delays them indefinitely, render-independent ambient cue
+ // after 18.5 s stable / 8.5 s unstable. Reuses existing clip, level, owner, and shared throttle.
+ else if(slug==='vento'&&performance.now()-Math.max(lastCue,phaseSince)>=(p==='stabile'?18500:8500))cue({detail:{city:slug,kind:effect}});
 }
 function unlock(){if(valid()){bus.ensure();bus.warm(slug==='acqua'?['r86-weather-water-instabile','r86-weather-water-stabile']:['r86-weather-'+effect+'-instabile','r86-weather-'+effect+'-stabile']);refresh();}}
 function cue(e){if(!valid()||slug==='acqua'||e.detail?.city!==slug||e.detail?.kind!==effect)return;

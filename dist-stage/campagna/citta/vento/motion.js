@@ -25,10 +25,10 @@ export function mount({app,stage,plane,weather}) {
     for(let i=0;i<5;i++){
       const x=(((t*(.018+i*.002)+i*.302)%1)*1.6-.3)*w;
       const y=(.102+i*.029+Math.sin(t*.37+i)*.005)*h;
-      const r=w*(.11+i*.016);
+      const r=w*(.11+i*.016)*(.86+.44*power);
       c.save();c.translate(x,y);c.scale(1,.125+i*.01);
       const grad=c.createRadialGradient(0,0,0,0,0,r);
-      grad.addColorStop(0,'rgba(226,239,235,'+(.055+.105*power)+')');grad.addColorStop(1,'rgba(226,239,235,0)');
+      grad.addColorStop(0,'rgba(226,239,235,'+(.055+.260*power*power)+')');grad.addColorStop(1,'rgba(226,239,235,0)');
       c.fillStyle=grad;c.fillRect(-r,-r,r*2,r*2);c.restore();
     }
     for(const m of motes){

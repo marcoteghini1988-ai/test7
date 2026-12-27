@@ -717,7 +717,7 @@ function panel(app,plate,refresh){
  app.append(host);
  host.addEventListener('click',e=>e.stopPropagation());
  const tag=document.createElement('span');
- tag.setAttribute('aria-hidden','true');
+ tag.dataset.r116CityTag='';tag.setAttribute('aria-hidden','true');
  tag.style.cssText='position:fixed;z-index:120;pointer-events:none;max-width:min(220px,52vw);text-align:center;font:bold 13px/16px Georgia,serif;background:#071c24e6;color:#ffe7ae;border:1px solid #d7b878;border-radius:12px;padding:2px 9px';
  tag.hidden=true;
  app.append(tag);
@@ -840,6 +840,19 @@ function panel(app,plate,refresh){
     const box=hud.getBoundingClientRect();
     if(left<box.right&&left+w>box.left&&top<box.bottom&&top+h>box.top)top=box.bottom+2;
    }
+   // Actual player HUD is rendered by the parent app, not this city.
+   // Translate only the intersecting tooltip; building and bottom dock stay.
+   try{
+    if(parent!==window&&window.frameElement){
+     const f=window.frameElement,fr=f.getBoundingClientRect(),sx=fr.width/f.offsetWidth||1,sy=fr.height/f.offsetHeight||1;
+     const dx=fr.left+f.clientLeft*sx,dy=fr.top+f.clientTop*sy;
+     const obstacles=[...parent.document.querySelectorAll('.pull-home-hud .helios-thread,.pull-grip[aria-expanded]')].filter(n=>{
+      const b=n.getBoundingClientRect(),cs=parent.getComputedStyle(n);
+      return b.width>0&&b.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&!n.closest('[hidden],[inert],[aria-hidden=true]');
+     }).map(n=>{const b=n.getBoundingClientRect();return{left:(b.left-dx)/sx,right:(b.right-dx)/sx,top:(b.top-dy)/sy,bottom:(b.bottom-dy)/sy};}).sort((a,b)=>a.top-b.top);
+     for(const box of obstacles)if(left<box.right+3&&left+w>box.left-3&&top<box.bottom+3&&top+h>box.top-3)top=Math.max(top,box.bottom+6);
+    }
+   }catch{}
    const pos='translate('+Math.round(left)+'px,'+Math.round(top)+'px)';
    if(tag.style.transform!==pos)tag.style.transform=pos;
    frame=requestAnimationFrame(position);

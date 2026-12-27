@@ -430,7 +430,7 @@ function open({onClose,eco,reward,onUpdate}={}){
   busy=true;refresh();
   steps[i].el.dataset.motion='apertura';say('Il baule si apre.');
   timer=setTimeout(()=>{if(dead)return;
-   if(i===1){steps[i].el.dataset.motion='premio';refresh();say('Il pacchetto emerge dal baule.');
+   if(i===1){steps[i].el.dataset.motion='premio';refresh();window.EclissiRewardFx?.play('reveal');say('Il pacchetto emerge dal baule.');
     timer=setTimeout(()=>{if(dead)return;busy=false;delete steps[i].el.dataset.motion;refresh();steps[i].foil.focus({preventScroll:true});},reduced.matches?30:480);return;
    }
    busy=false;delete steps[i].el.dataset.motion;refresh();void claim(i);

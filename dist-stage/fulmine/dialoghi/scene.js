@@ -227,7 +227,7 @@ function settings(){
   {label:'Rivedi introduzioni',secondary:true,run:()=>{window.VolteraResidents?.reset();seen=fresh();try{localStorage.removeItem(key);}catch{}if(!after)arrival();}},
  ]});
 }
-function arrival(){if(!seen.arrivo&&!after)speak({name:guide,title:'Arrivo a Voltèra',text:start,close:'Entra in città',onClose:()=>remember('arrivo')});}
+function arrival(){if(window.__eclissiStageStorage===true&&window.parent!==window&&window.CampagnaPonte?.active===true)return;if(!seen.arrivo&&!after)speak({name:guide,title:'Arrivo a Voltèra',text:start,close:'Entra in città',onClose:()=>remember('arrivo')});}
 function mount({app,people,select}){
  city=app;roster=people;navigate=select;
  city.dataset.dialoghi='prima';

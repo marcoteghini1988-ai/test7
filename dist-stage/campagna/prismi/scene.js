@@ -453,7 +453,7 @@ function open(params={}){
    later(reduced?25:820,()=>{
     if(active!==spec.index){revealStarted=false;spinning=false;delete world.dataset.r9Spin;set('pronto');return;}
     set('aperto','La rotazione dello specchio lancia il premio.');
-    if(spec.index===2)revealFoil();else void receive();
+    if(spec.index===2){window.EclissiRewardFx?.play('reveal');revealFoil();}else void receive();
    });
   }
   set('inizio');choose(false);
