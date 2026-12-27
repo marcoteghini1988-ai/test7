@@ -144,14 +144,14 @@ function open({onClose}={}){
   dockLock.hidden=state.unlocked&&!d.hasAttribute('data-sgancio');dockLock.disabled=!canInteract||!pier;
   chests.forEach((c,i)=>{
    const accessible=state.count>=THRESHOLDS[i];
-   c.disabled=!canInteract||!pier;c.dataset.aperto=String(accessible);
+   c.disabled=!canInteract||!pier;c.dataset.aperto=String(accessible);window.EclissiRigidChests.attach(c,'acqua',c.querySelector('.rai-chest-closed').src,c.querySelector('.rai-chest-open').src,accessible,c.querySelector('.rai-letter'));
    c.querySelector('.rai-letter').textContent=accessible?state.code[i]:'';
    c.setAttribute('aria-label','Baule degli amici '+(i+1)+(accessible?' · lettera '+state.code[i]:' · chiuso'));
   });
   const claimed=['trovato','usato'].includes(fragmentStatus(localStorage));
   gem.hidden=claimed;gem.disabled=!canInteract||!island||claimed;
   islandChests.forEach((b,i)=>{
-   b.disabled=!canInteract||!island;b.dataset.aperto=String(state.islandChests[i]===true);
+   b.disabled=!canInteract||!island;b.dataset.aperto=String(state.islandChests[i]===true);window.EclissiRigidChests.attach(b,'acqua',b.querySelector('.rai-chest-closed').src,b.querySelector('.rai-chest-open').src,state.islandChests[i]===true);
    b.setAttribute('aria-label',(state.islandChests[i]?'Esamina':'Apri')+' il baule '+(i+1)+' dell’isolotto');
   });
   if(!cue.hasAttribute('data-notice'))cue.textContent=panelMode?'':moving?'':island?(claimed?'Esplora i bauli o risali sulla barca':'Raccogli il frammento sull’isolotto'):state.unlocked?'La barca è libera. Tocca per salire.':'Le lettere dei tre bauli aprono il lucchetto.';

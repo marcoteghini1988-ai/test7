@@ -424,7 +424,7 @@ const EclissiTravelR7=(()=>{
 
 if(window.__eclissiStageStorage!==true)return;
 const base=new URL('./',document.currentScript.src),app=document.querySelector('#app');
-const source=new URL('luce-room-base-r10.webp',base).href, demoKey='eclissi.collaudo.luce.decisioni.amici.v1';
+const source=new URL('luce-room-base-r134.webp',base).href, demoKey='eclissi.collaudo.luce.decisioni.amici.v1';
 const paint=new Image();paint.decoding='async';paint.src=source;
 let dialog=null,opening=false;
 const positions=[[209,725,146,111],[450,725,141,111],[688,725,149,111]];
@@ -453,7 +453,7 @@ function load(){
 async function open({onClose,onError}={}){
  if(opening||dialog?.isConnected)return false;opening=true;
  try{
-  await paint.decode();if(!paint.naturalWidth)throw Error('Missing room');
+  await paint.decode();await Promise.all(Array.from({length:3},(_,i)=>['r134-closed','open'].map(x=>window.EclissiRigidChests.img(new URL('luce-chest'+i+'-'+x+'.webp',base).href).decode())).flat());if(!paint.naturalWidth)throw Error('Missing room');
   const el=node('dialog','lsc-room');el.dataset.luceScelte='';el.setAttribute('aria-label','Sala delle Scelte');
   const letters=playerLetters();
   const world=node('div','lsc-world'), scene=paint.cloneNode();scene.className='lsc-art';scene.draggable=false;scene.alt='';
@@ -481,21 +481,21 @@ async function open({onClose,onError}={}){
     b.style.setProperty('--'+key,(value*100)+'%');
    const accent=node('span','lsc-seam');
    const label=node('span','lsc-letter r30-letter');label.hidden=true;label.setAttribute('aria-hidden','true');
-   const art=node('img','r9-chest-art');art.alt='';art.draggable=false;art.hidden=true;b.append(art,accent,label);world.append(b);
+   const art=node('canvas','r9-chest-art');art.setAttribute('aria-hidden','true');art.hidden=false;b.append(art,accent,label);world.append(b);
    return {b,label,art,opened:i<s.count,settled:false,timer:0,letterTimer:0,revealing:false};
   });
   const hatch=pos(button('',showLock,'lsc-hatch'),[126,1020,764,424]);
   const hatchHit=node('span','lsc-hatch-hit');hatchHit.setAttribute('aria-hidden','true');hatch.append(hatchHit);
   const hatchMark=node('span','lsc-hatch-mark');hatch.append(hatchMark);
-  const r8Hatch=node('img','r8-hatch-art');r8Hatch.alt='';r8Hatch.draggable=false;hatch.prepend(r8Hatch);
+  const r8Hatch=node('canvas','r8-hatch-art');r8Hatch.setAttribute('aria-hidden','true');hatch.prepend(r8Hatch);
   const r8OpenPaint=EclissiTravelR7.img(new URL('luce-room-open-r10.webp',base).href);let r8WasOpen=s.unlocked,r8OpenTimer=0;
+  async function r134Travel(){await paint.decode();const c=document.createElement('canvas');c.width=1024;c.height=1536;const g=c.getContext('2d');g.drawImage(paint,0,0);const spots=[[201,655,162,183],[442,662,157,176],[680,653,165,185]];chests.forEach((v,i)=>g.drawImage(v.art,...spots[i]));g.drawImage(r8Hatch,126,1020,764,424);const im=new Image();im.src=c.toDataURL('image/webp',.94);await im.decode();return im;}
   const r10Flights={down:EclissiTravelR7.img(new URL('luce-down-stairs-r30.webp',base).href),up:EclissiTravelR7.img(new URL('luce-up-stairs-r30.webp',base).href),landing:EclissiTravelR7.img(new URL('luce-landing-r30.webp',base).href)};
   const r39Door={open:EclissiTravelR7.img(new URL('luce-open-r39.webp',base).href),left:EclissiTravelR7.img(new URL('luce-left-r39.webp',base).href),right:EclissiTravelR7.img(new URL('luce-right-r39.webp',base).href)};
   const r9HatchRevision=true;
-  const r8ShowHatch=()=>{const open=s.unlocked;const src=suffix=>new URL('luce-hatch-'+suffix+'.webp',base).href;
-   r8Hatch.hidden=false;if(!open){clearTimeout(r8OpenTimer);if(r8Hatch.src!==src('closed'))r8Hatch.src=src('closed');r8WasOpen=false;return;}
-   if(!r8WasOpen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const motionSrc=src('motion'),finish=()=>{r8Hatch.src=src('open');};clearTimeout(r8OpenTimer);r8Hatch.addEventListener('load',()=>{if(s.unlocked&&!closing&&r8Hatch.src===motionSrc){clearTimeout(r8OpenTimer);window.__eclissiR104Foley?.play(el,'hatch',1.372,.97);r8OpenTimer=setTimeout(finish,1372);}},{once:true});r8Hatch.src=motionSrc;r8OpenTimer=setTimeout(finish,5000);}
-   else if(!r8Hatch.getAttribute('src')||r8Hatch.src===src('closed')){r8Hatch.src=src('open');if(!r8WasOpen)window.__eclissiR104Foley?.play(el,'hatch',.24,.85);}r8WasOpen=true;
+  const r8ShowHatch=()=>{const open=s.unlocked,src=suffix=>new URL('luce-hatch-'+suffix+'.webp',base).href;
+   r8Hatch.hidden=false;window.EclissiRigidChests.hatchAttach(r8Hatch,'luce',src('closed'),src('open'),open);
+   if(open&&!r8WasOpen)window.__eclissiR104Foley?.play(el,'hatch',matchMedia('(prefers-reduced-motion: reduce)').matches?.24:1.372,.97);r8WasOpen=open;
   };
   const mounted=makeLock('lsc-mounted-lock');
   hatch.append(mounted);
@@ -561,11 +561,10 @@ async function open({onClose,onError}={}){
    output.textContent=s.count+' / 3 amici';
    simulate.hidden=s.count===3;reset.hidden=s.count===0;el.dataset.r10Ready=String(s.count===3);
    chests.forEach((c,i)=>{const {b,label,art}=c;const opened=i<s.count,uri=(suffix)=>new URL('luce-chest'+i+'-'+suffix+'.webp',base).href;
-    if(!opened){clearTimeout(c.timer);clearTimeout(c.letterTimer);art.hidden=true;label.hidden=true;label.classList.remove('r30-rise');c.opened=false;c.settled=false;c.revealing=false;}
-    else if(!c.opened){art.hidden=false;c.opened=true;c.revealing=true;
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches){art.src=uri('open');c.settled=true;revealLetter(c,i);}
-      else{art.src=uri('motion');c.timer=setTimeout(()=>{art.src=uri('open');c.settled=true;revealLetter(c,i);},1184);}
-    }else if(!c.settled&&!art.getAttribute('src')){art.hidden=false;art.src=uri('open');c.settled=true;}
+    art.hidden=false;const target=opened?1:0;const cfg=window.EclissiRigidChests.CONFIG['luce'+i];const render=p=>window.EclissiRigidChests.draw(art,cfg,window.EclissiRigidChests.img(uri('r134-closed')),window.EclissiRigidChests.img(uri('open')),p,'luce'+i);
+    if(!opened){clearTimeout(c.timer);clearTimeout(c.letterTimer);label.hidden=true;label.classList.remove('r30-rise');if(c.opened||art.dataset.progress===undefined)window.EclissiRigidChests.anim(art,render,Number(art.dataset.progress??0),0,1000);c.opened=false;c.settled=false;c.revealing=false;}
+    else if(!c.opened){c.opened=true;c.revealing=true;window.EclissiRigidChests.anim(art,render,Number(art.dataset.progress??0),1,1120);c.timer=setTimeout(()=>{c.settled=true;revealLetter(c,i);},matchMedia('(prefers-reduced-motion: reduce)').matches?30:1184);}
+    else if(!c.settled&&art.dataset.progress===undefined){render(1);c.settled=true;}
     b.dataset.state=i<s.count?'open':i===s.count?'next':'locked';
     if(!c.revealing){label.hidden=true;label.textContent='';}
     b.setAttribute('aria-label','Baule '+(i+1)+(i<s.count?' aperto, lettera '+letters[i]:' chiuso'));
@@ -710,12 +709,12 @@ async function open({onClose,onError}={}){
    }catch{toast('Impossibile salvare il frammento. Riprova.');}
   }
   async function descend(){
-   if(!s.unlocked||mode!=='owner'||closing||r8Hatch.src.endsWith('-hatch-motion.webp'))return;
+   if(!s.unlocked||mode!=='owner'||closing||Number(r8Hatch.dataset.progress)<.999)return;
    mode='descend';update();const c=cellar();
    try{await c.picture.decode();}catch{if(!closing){mode='owner';update();hatch.focus();toast('Non riesco ad aprire il sotterraneo. Riprova.');}return;}
    if(closing)return;
    world.inert=true;footer.hidden=true;exit.hidden=true;
-   await EclissiTravelR7.stairs10({host:el,upper:r8OpenPaint,lower:c.picture,style:'light',city:'luce',mouth:[[253,1172],[755,1172],[841,1410],[176,1410]],flight:r10Flights.down,up:false,valid:()=>!closing&&el.isConnected,onFinish:()=>{
+   await EclissiTravelR7.stairs10({host:el,upper:await r134Travel(),lower:c.picture,style:'light',city:'luce',mouth:[[253,1172],[755,1172],[841,1410],[176,1410]],flight:r10Flights.down,up:false,valid:()=>!closing&&el.isConnected,onFinish:()=>{
     c.fragment.hidden=fragmentCollected();c.layer.hidden=false;c.resizeBelow();
     el.dataset.cellar='open';title.querySelector('h2').textContent='Sotterraneo';mode='underground';c.stairs.focus({preventScroll:true});
    }});
@@ -723,7 +722,7 @@ async function open({onClose,onError}={}){
   async function ascend(){
    if(mode!=='underground'||closing)return;
    const c=cellar();mode='ascend';c.layer.inert=true;
-   await EclissiTravelR7.stairs10({host:el,upper:r8OpenPaint,lower:c.travelPicture,turnStart:c.picture,style:'light',city:'luce',mouth:[[253,1172],[755,1172],[841,1410],[176,1410]],flight:r10Flights.up,landing:r10Flights.landing,up:true,valid:()=>!closing&&el.isConnected,onFinish:()=>{
+   await EclissiTravelR7.stairs10({host:el,upper:await r134Travel(),lower:c.travelPicture,turnStart:c.picture,style:'light',city:'luce',mouth:[[253,1172],[755,1172],[841,1410],[176,1410]],flight:r10Flights.up,landing:r10Flights.landing,up:true,valid:()=>!closing&&el.isConnected,onFinish:()=>{
     delete el.dataset.cellar;c.layer.hidden=true;c.layer.inert=false;exit.hidden=false;
     title.querySelector('h2').textContent='Sala delle Scelte';showRearLanding();
    }});
