@@ -1,0 +1,44 @@
+name: R126 Terminale Operativo native touch QA
+on:
+  push:
+    branches: [qa/r126-terminale]
+    paths: ['.github/workflows/r126-terminale.yml','qa-r126-terminale/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r126-terminale
+          filter: blob:none
+      - name: Prepare exact stage overlay
+        run: |
+          mkdir -p candidate/assets candidate/world2475/scripts/overhaul
+          BASE=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/57f502964ada1fc27ea914220e470b6c92a196e9/dist-stage
+          for f in index.html asset-map.json assets/index-4C3M3Nce.js assets/index-NOLCrPSa.css world2475/scripts/overhaul/helios-home.bundle.js world2475/scripts/overhaul/helios-home.html;do curl -fsSL --retry 5 "$BASE/$f" -o "candidate/$f";done
+          ECLISSI_STAGE_ONLY=1 node qa-r126-terminale/install.mjs candidate
+          node --check candidate/assets/index-4C3M3Nce.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test Home monitor real touch entry and all four Arena levels
+        env:
+          R126_WIDTH: ${{ matrix.width }}
+        run: |
+          set -o pipefail
+          node qa-r126-terminale/qa.mjs candidate native-${{ matrix.width }} | tee native-${{ matrix.width }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r126-terminale-${{ matrix.width }}
+          path: |
+            native-${{ matrix.width }}/
+            native-${{ matrix.width }}.log
+          retention-days: 10
