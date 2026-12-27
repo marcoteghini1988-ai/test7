@@ -1,0 +1,54 @@
+name: R114 isolated access visits
+on:
+  push:
+    branches: ['qa/r114-inspection-access']
+permissions:
+  contents: read
+jobs:
+  inspection:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+        group: [fulmine, generic]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/fulmine/index.html
+            dist-stage/fulmine/prova.js
+            dist-stage/fulmine/dialoghi/scene.js
+            dist-stage/campagna/territorio.js
+            qa/r114-inspection
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Apply exact worker staging-only access patch
+        run: |
+          mkdir -p "$RUNNER_TEMP/r114-inspection" evidence
+          base64 --decode qa/r114-inspection/qa-access.tgz.b64 > "$RUNNER_TEMP/r114-inspection/bundle.tgz"
+          echo "e33c6d8f032fa99034b48f8612ac883aee18707f5691aab67c09e98d454e868d  $RUNNER_TEMP/r114-inspection/bundle.tgz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/r114-inspection/bundle.tgz" -C "$RUNNER_TEMP/r114-inspection"
+          ECLISSI_STAGE_ONLY=1 node "$RUNNER_TEMP/r114-inspection/install-stage-unified.mjs" dist-stage
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'r114-inspection'/'qa-access.mjs'
+          s=p.read_text()
+          s=s.replace("if(process.env.R113_CITY&&process.env.R113_CITY!==city)continue;","if(process.env.R113_CITY==='generic'?city==='fulmine':process.env.R113_CITY&&process.env.R113_CITY!==city)continue;")
+          p.write_text(s)
+          PY
+      - name: Native Chrome visit and state parity
+        env:
+          R113_WIDTH: ${{ matrix.width }}
+          R113_CITY: ${{ matrix.group }}
+        run: node "$RUNNER_TEMP/r114-inspection/qa-access.mjs" dist-stage evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r114-inspection-${{ matrix.group }}-${{ matrix.width }}
+          path: evidence
+          retention-days: 3
