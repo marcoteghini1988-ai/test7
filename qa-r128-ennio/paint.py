@@ -69,8 +69,8 @@ def paint(tile,face):
  R,G,B=src.transpose((2,0,1))
  # The R100 orange vest is the exact current visible garment surface. Mask its hue,
  # exclude head, feet, and use only the principal connected torso component.
- zone=(Y>=by0+max(7,bh*.135))&(Y<=by0+bh*.66)
- orange=solid&zone&(R-G>25)&(R-B>35)&(R>65)&(G>B*1.10)
+ zone=(Y>=by0+max(7,bh*.13))&(Y<=by0+bh*.82)
+ orange=solid&zone&(R-G>25)&(R-B>35)&(R>65)&(G>B*1.10)&((R-G)/(R+1)>.25)
  c=cv2.morphologyEx(orange.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((3,3),np.uint8))>0
  # The two vest panels are physically separated by the dark central zipper.
  # Keep both sizeable orange components, but drop unrelated hand/face flecks.
@@ -85,7 +85,10 @@ def paint(tile,face):
  vest=solid&dil&zone&(R-G>12)&(R-B>23)&(R>45)
  vest|=main&solid
  # Also replace old vest material in all dark seams between two panels; preserve sleeve/hands.
- vest |= solid&zone&(X>=vx0)&(X<vx1)&(Y>=vy0)&(Y<vy1)&(R-G>8)&(R-B>14)&(R>34)
+ vest |= solid&zone&(X>=vx0)&(X<vx1)&(Y>=vy0)&(Y<vy1)&(R-G>8)&(R-B>14)&(R>34)&(R<140)
+ # Exclude skin: source hands and exposed face are lighter and desaturated.
+ skin=(R>105)&(G>70)&(G/R.clip(1)>0.62)&(R-B<85)
+ vest &= ~skin
  # Body texture projected row-by-row, following existing silhouette and torso squash.
  # Blend neighboring reference views continuously through recorded turns.
  u=np.zeros_like(X); v=np.clip((Y-vy0)/max(1,vh-1),0,1)
@@ -129,6 +132,8 @@ def paint(tile,face):
   rr,gg,bb=tex2.transpose((2,0,1)); bad=(rr-gg>32)|(bb>rr+5)
   tex2[bad]=[61,47,37]
   aw=cv2.GaussianBlur(apron.astype(np.float32),(3,3),.60)*alpha*.83
+  aw *= np.clip((yy1-Y)/max(4,length*.42),0,1)
+  aw *= 0 if back or bh<148 else 1.
   targ2=tone(src,tex2,np.clip(.91+(lum-42)/150,.67,1.15)[:,:,None])
   rgb=rgb*(1-aw[:,:,None])+targ2*aw[:,:,None]
  else:apron=np.zeros_like(solid)
