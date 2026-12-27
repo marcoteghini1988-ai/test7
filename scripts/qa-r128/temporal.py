@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check all R128 native frame geometry and motion-compensated temporal consistency."""
-import io,sys,json,urllib.request
+import io,sys,json,urllib.request,time,os
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw
@@ -10,10 +10,11 @@ BASE='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c9e5316fe311cc
 NEW='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/065b86ce75627150b8da9032101cb715c58409bd/scripts/staging/r128-torre/assets/'
 OUT=Path(sys.argv[1]);OUT.mkdir(exist_ok=True,parents=True)
 def get(url):
- for i in range(3):
+ for i in range(7):
   try:return urllib.request.urlopen(url,timeout=70).read()
   except Exception:
-   if i==2:raise
+   if i==6:raise
+   time.sleep(1.5*(i+1))
 meta=json.loads(get(NEW+'r128-motion.json'))
 X0,Y0=np.meshgrid(np.arange(384,dtype=np.float32),np.arange(480,dtype=np.float32))
 def img(url):return np.array(Image.open(io.BytesIO(get(url))).convert('RGBA'))
@@ -56,8 +57,8 @@ def test(item):
  data={'frames':n,'minSilhouetteIoU':min(iou),'minAlphaPixelEqual':min(alpha_equal),'meanResidual':float(np.mean(res)),'p95Residual':float(np.percentile(res,95)),'maxResidual':max(res),'maxFramePair':pairs[worst],'meanBaselineResidual':float(np.mean(base))}
  print(role,mode,data,flush=True)
  return role,mode,data
-items=[(r,m,q) for r,ms in meta.items() for m,q in ms.items()]
-with ThreadPoolExecutor(max_workers=4) as ex:done=list(ex.map(test,items))
+items=[(r,m,q) for r,ms in meta.items() for m,q in ms.items() if not os.environ.get('QA_ONLY') or r+'-'+m==os.environ.get('QA_ONLY')]
+with ThreadPoolExecutor(max_workers=2) as ex:done=list(ex.map(test,items))
 report={r+'-'+m:d for r,m,d in done};(OUT/'report.json').write_text(json.dumps(report,indent=2))
 assert all(d['maxResidual']<25 for d in report.values()),'Temporal residual above visual risk threshold'
 print('R128 all silhouette and motion-compensated temporal checks PASS')
