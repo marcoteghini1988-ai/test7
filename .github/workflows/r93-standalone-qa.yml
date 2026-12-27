@@ -1,0 +1,40 @@
+name: Collaudo touch mazzi R93
+on:
+  push:
+    branches:
+      - qa/r93-touch-check
+permissions:
+  contents: read
+jobs:
+  native-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/staging/r93-decks
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verifica il worker pubblico
+        run: |
+          curl -fsSL 'https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=1' -o /tmp/r93-entry.html
+          grep -q '02d096af601d1e6a0c1a05af1325567999998789' /tmp/r93-entry.html
+      - name: Estrai e verifica il test
+        run: |
+          mkdir -p "$RUNNER_TEMP/r93"
+          tar -xzf scripts/staging/r93-decks/bundle.tar.gz -C "$RUNNER_TEMP/r93"
+          node --check "$RUNNER_TEMP/r93/qa-native.mjs"
+      - name: Collaudo touch sul sito già pubblicato
+        run: |
+          mkdir -p qa-r93
+          R93_QA_URL='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=1' timeout 420s node "$RUNNER_TEMP/r93/qa-native.mjs" . qa-r93
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r93-live-screenshots
+          path: qa-r93
+          retention-days: 7
+          if-no-files-found: warn
