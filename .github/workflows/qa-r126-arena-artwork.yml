@@ -1,0 +1,22 @@
+name: R126 arena artwork crop QA
+on:
+  push:
+    branches: ['qa/r126-arena-lock-actors']
+permissions:
+  contents: read
+jobs:
+  artwork:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/staging/r126-arena
+      - run: |
+          python -m pip install Pillow -q
+          python scripts/staging/r126-arena/crop-assets.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r126-arena-artwork
+          path: qa-r126-assets
