@@ -1,0 +1,44 @@
+name: QA R113 weather AudioBuffer playback
+on:
+  push:
+    branches: [qa/r116-weather-audio]
+    paths: ['scripts/qa-r116-weather-audio/**', '.github/workflows/qa-r116-weather-audio.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [acqua,vento]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-r116-weather-audio
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native trial phase toggle and per-element ambient comparison
+        run: |
+          set -euo pipefail
+          mkdir -p qa-report mirror
+          export R114_STAGE_SHA=c0e954dbe5320df4addde65f5dc1d2e3774b0421
+          export R116_QA_WIDTH=393
+          export R116_CITY=${{ matrix.city }}
+          PUBLIC='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=qa-r116-weather-audio'
+          curl -fsSL --retry 2 "$PUBLIC" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 > qa-report/worker-before.txt
+          set +e
+          timeout 420s node scripts/qa-r116-weather-audio/qa-native.mjs mirror qa-report 2>&1 | tee qa-report/execution.log
+          status=${PIPESTATUS[0]}
+          set -e
+          curl -fsSL --retry 2 "$PUBLIC" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 > qa-report/worker-after.txt
+          cmp qa-report/worker-before.txt qa-report/worker-after.txt || echo 'Public stage updated independently while pinned mirror tested'
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r116-weather-audio-${{ matrix.city }}
+          path: qa-report
+          retention-days: 7
