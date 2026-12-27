@@ -86,7 +86,7 @@ function open({onClose}={}){
   upperScene.inert=!upstairs;lowerScene.inert=mode!=='lower';upperScene.setAttribute('aria-hidden',String(!upstairs));lowerScene.setAttribute('aria-hidden',String(mode!=='lower'));
   exit.hidden=!upstairs;exit.disabled=!upstairs;footer.hidden=!upstairs||s.count>=5||!!panelMode;count.textContent=s.count+' / 5 amici';
   lock.hidden=!upstairs||s.unlocked;lock.disabled=!can;
-  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);b.querySelector('.gvcs-letter').textContent=yes?s.code[i]:'';b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
+  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);window.EclissiRigidChests.attach(b,'gravita',b.querySelector('.gvcs-closed').src,b.querySelector('.gvcs-open').src,yes,b.querySelector('.gvcs-letter'));b.querySelector('.gvcs-letter').textContent=yes?s.code[i]:'';b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
   lift.hidden=mode==='moving'||!s.unlocked;lift.disabled=!can||!s.unlocked||gateOpening;
   lift.setAttribute('aria-label',upstairs?'Sali sulla pedana e attraversa il vuoto':'Sali sulla pedana e torna al Cantiere');
   gem.hidden=(mode!=='lower'&&mode!=='moving')||isClaimed();gem.disabled=!can;

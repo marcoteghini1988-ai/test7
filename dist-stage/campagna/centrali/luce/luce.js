@@ -45,11 +45,8 @@ function open({slug,eco,onClose,onUpdate,payment}){
   const stream=el('img','luce-optics luce-flusso-moto');
   stream.src=new URL('flusso-'+id+'.webp',here);stream.alt='';stream.draggable=false;
   registration.append(optics,stream);
-  const operator=el('div','luce-operatore');operator.dataset.lavoro=id==='crediti'?'controlla la cartuccia dei crediti':'regola il prisma del deposito';
-  operator.style.setProperty('--tech-atlas','url('+new URL('operatori.webp',here).href+')');
-  operator.append(el('span','luce-tecnico luce-tecnico-corpo'),
-   el('span','luce-tecnico luce-tecnico-testa'),el('span','luce-tecnico luce-tecnico-mano'));
-  registration.append(operator);
+  // R134 replaces the old separate head/hand crops with one complete
+  // native-motion worker, attached to the existing painted surface.
   const bay=el('div','luce-moduli');
   bay.setAttribute('role','img');
   for(let n=0;n<4;n++){
@@ -84,6 +81,7 @@ function open({slug,eco,onClose,onUpdate,payment}){
  const pName=n=>n+(n===1?' Prisma':' Prismi');
  meter.append(nav,level,amount,rate,growth,timer,upgrade,speed,maxLevel,notice);
  dialog.append(art,top,back,meter);
+ void import(new URL('../r134-crew.mjs',here).href).then(m=>m.mountRegionalCrews(dialog,views,'luce')).catch(error=>{dialog.dataset.r134CrewError=String(error);console.warn('Tecnici della Centrale delle Tre Lampade',error)});
  let i=0,tick,gesture,lastState;
  const seenKey='eclissi-stage-luce-art-levels-v1';
  let seen={};try{seen=JSON.parse(localStorage.getItem(seenKey)||'{}')||{};}catch{}
@@ -102,6 +100,9 @@ function open({slug,eco,onClose,onUpdate,payment}){
   const phase=!status.active?'spento':d.remaining?'lavori':d.balance>=d.capacity?'pieno':'produzione';
   for(let j=0;j<plantId.length;j++){
     const which=plantId[j], deposit=status.deposits[which],rack=views[j].depositRack;
+    views[j].dataset.r134Level=String(deposit.level);
+    views[j].dataset.r134Build=deposit.remaining&&status.active?String(deposit.level):'';
+    views[j].dataset.r134Current=String(j===i);
     const label=(which==='crediti'?'Cartucce crediti':'Prismi energia')+': '+deposit.level+' di 4 installati';
     if(rack.getAttribute('aria-label')!==label)rack.setAttribute('aria-label',label);
     [...rack.children].forEach((slot,n)=>{

@@ -398,3 +398,32 @@ dialog.f1-room .f1-world[data-sala=destra]:has(.f1-resources) .f1-plate{overflow
 [data-luce-prismi] .lp-preview-note{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 103px)}
 @media(max-height:630px){[data-luce-prismi] .lp-status{bottom:46px}[data-luce-prismi] .lp-preview-note{bottom:89px}}
 
+
+/* R134 unbox layout: while the sealed box/tray is active, suppress the
+   underlying navigation hit targets and keep the instructions fully inside
+   the device, including a Fold. Normal room navigation returns on receipt. */
+dialog.f1-room:has(.f1-unbox) :is(.f1-nav,.lp-steps,.lp-preview,.lp-status),
+dialog.cc-scena:has(.cc-native-pack .f1-unbox) :is(.cc-nav,.cc-status,.cc-count) {
+ visibility:hidden!important;
+ pointer-events:none!important;
+}
+dialog.f1-room:has(.f1-unbox) .f1-unbox footer,
+dialog.cc-scena:has(.cc-native-pack .f1-unbox) .f1-unbox footer {
+ position:absolute!important;
+ top:auto!important;
+ bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px))!important;
+ left:50%!important;
+ transform:translateX(-50%)!important;
+ width:min(calc(100vw - 28px),540px)!important;
+ min-height:44px;
+ margin:0;
+ padding:5px 8px;
+ box-sizing:border-box;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ white-space:normal!important;
+ text-wrap:balance;
+ text-align:center;
+ line-height:1.26;
+}
