@@ -1,0 +1,43 @@
+name: R113 Voltèra marker isolation
+on:
+  push:
+    branches: ['qa/r113-fulmine-markers-override']
+permissions:
+  contents: read
+jobs:
+  markers:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/fulmine/index.html
+            qa/r113-fulmine-markers
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check public worker and apply isolated display override
+        run: |
+          mkdir -p "$RUNNER_TEMP/r113-fulmine-markers" evidence
+          base64 --decode qa/r113-fulmine-markers/qa-markers.tgz.b64 > "$RUNNER_TEMP/r113-fulmine-markers/bundle.tgz"
+          echo "5ea1ad07886d051dfbcdc314888eae9dea79b66499dd007f15e136a729b96797  $RUNNER_TEMP/r113-fulmine-markers/bundle.tgz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/r113-fulmine-markers/bundle.tgz" -C "$RUNNER_TEMP/r113-fulmine-markers"
+          ECLISSI_STAGE_ONLY=1 node "$RUNNER_TEMP/r113-fulmine-markers/install-stage.mjs" dist-stage
+      - name: Native Chrome direct marker checks
+        env:
+          R112_WIDTH: ${{ matrix.width }}
+          R112_PUBLIC_URL: https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html
+        run: |
+          R113_OVERRIDE_HTML="$PWD/dist-stage/fulmine/index.html" node "$RUNNER_TEMP/r113-fulmine-markers/qa-markers.mjs" dist-stage evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r113-fulmine-markers-${{ matrix.width }}
+          path: evidence
+          retention-days: 3
