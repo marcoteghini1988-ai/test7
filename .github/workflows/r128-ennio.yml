@@ -1,4 +1,4 @@
-name: R128 Ennio artwork reference and native frames preview
+name: R128 Ennio complete native atlas reconstruction and QA
 on:
   push:
     branches: [qa-r128-ennio]
@@ -6,9 +6,9 @@ on:
 permissions:
   contents: read
 jobs:
-  preview:
+  render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,13 +16,87 @@ jobs:
           filter: blob:none
       - run: |
           python -m pip install pillow numpy opencv-python-headless
-          mkdir -p source/cf79
+          mkdir -p source/{cf74,cf79,cf80}
           BASE=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/c9e5316fe311cc575e519bdbe20641225e0d4707/dist-stage/fulmine/residenti/arte
-          for n in idle-0 idle-1 idle-2 idle-4 kneel work turn-plus-2 walk-2; do curl -fsSL --retry 5 "$BASE/cf79/ennio-$n.webp" -o "source/cf79/ennio-$n.webp"; done
-          python qa-r128-ennio/paint.py --root source --reference qa-r128-ennio/reference.png --manifest qa-r128-ennio/motion.json --output preview --preview
+          export BASE
+          cat > names.txt <<'EOF'
+          cf74/ennio-idle-walk.webp
+          cf74/ennio-idle.webp
+          cf74/ennio-kneel.webp
+          cf74/ennio-tool.webp
+          cf74/ennio-walk-idle.webp
+          cf74/ennio-walk-kneel.webp
+          cf74/ennio-walk-tool.webp
+          cf74/ennio-walk-work.webp
+          cf74/ennio-walk.webp
+          cf74/ennio-work.webp
+          cf79/ennio-kneel.webp
+          cf79/ennio-idle-1.webp
+          cf79/ennio-turn-plus-5.webp
+          cf79/ennio-turn-minus-0.webp
+          cf79/ennio-turn-minus-5.webp
+          cf79/ennio-turn-minus-7.webp
+          cf79/ennio-idle-3.webp
+          cf79/ennio-turn-plus-1.webp
+          cf79/ennio-walk-3.webp
+          cf79/ennio-turn-minus-1.webp
+          cf79/ennio-turn-minus-6.webp
+          cf79/ennio-work.webp
+          cf79/ennio-turn-plus-2.webp
+          cf79/ennio-idle-6.webp
+          cf79/ennio-idle-5.webp
+          cf79/ennio-idle-7.webp
+          cf79/ennio-walk-0.webp
+          cf79/ennio-idle-0.webp
+          cf79/ennio-idle-4.webp
+          cf79/ennio-lower.webp
+          cf79/ennio-walk-5.webp
+          cf79/ennio-turn-minus-3.webp
+          cf79/ennio-walk-7.webp
+          cf79/ennio-turn-plus-0.webp
+          cf79/ennio-turn-plus-7.webp
+          cf79/ennio-tool.webp
+          cf79/ennio-turn-plus-4.webp
+          cf79/ennio-turn-minus-4.webp
+          cf79/ennio-walk-2.webp
+          cf79/ennio-turn-plus-3.webp
+          cf79/ennio-walk-6.webp
+          cf79/ennio-turn-plus-6.webp
+          cf79/ennio-turn-minus-2.webp
+          cf79/ennio-walk-1.webp
+          cf79/ennio-idle-2.webp
+          cf79/ennio-rise.webp
+          cf79/ennio-walk-4.webp
+          cf80/ennio-bridge-turn-minus-0-6-walk.webp
+          cf80/ennio-bridge-turn-minus-2-0-walk.webp
+          cf80/ennio-bridge-turn-minus-2-7-walk.webp
+          cf80/ennio-bridge-turn-minus-3-0-walk.webp
+          cf80/ennio-bridge-turn-minus-4-3-idle.webp
+          cf80/ennio-bridge-turn-minus-4-3-walk.webp
+          cf80/ennio-bridge-turn-minus-6-4-walk.webp
+          cf80/ennio-bridge-turn-minus-7-4-walk.webp
+          cf80/ennio-bridge-turn-plus-0-1-walk.webp
+          cf80/ennio-bridge-turn-plus-0-2-walk.webp
+          cf80/ennio-bridge-turn-plus-1-4-walk.webp
+          cf80/ennio-bridge-turn-plus-2-3-idle.webp
+          cf80/ennio-bridge-turn-plus-2-4-walk.webp
+          cf80/ennio-bridge-turn-plus-2-6-walk.webp
+          cf80/ennio-bridge-turn-plus-3-7-walk.webp
+          cf80/ennio-bridge-turn-plus-4-0-walk.webp
+          cf80/ennio-bridge-turn-plus-7-0-walk.webp
+          cf80/ennio-stop-0.webp
+          cf80/ennio-stop-1.webp
+          cf80/ennio-stop-2.webp
+          cf80/ennio-stop-3.webp
+          cf80/ennio-stop-4.webp
+          cf80/ennio-stop-6.webp
+          cf80/ennio-stop-7.webp
+          EOF
+          cat names.txt | xargs -P 8 -I '{}' bash -c 'curl -fsSL --retry 5 --retry-delay 2 "$BASE/$1" -o "source/$1"' _ '{}'
+          python qa-r128-ennio/paint.py --root source --reference qa-r128-ennio/reference.png --manifest qa-r128-ennio/motion.json --output painted
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r128-ennio-preview
-          path: preview/
+          name: r128-ennio-complete
+          path: painted/
           retention-days: 10

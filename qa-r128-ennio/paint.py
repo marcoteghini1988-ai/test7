@@ -175,12 +175,13 @@ def files():
 stats=[];comparisons=[]
 for folder,p,name in files():
  im=Image.open(p).convert('RGBA');w,h=im.size
- if w%192 or h%230:raise RuntimeError(('Unexpected atlas tile',p,im.size))
- cols=w//192;rows=h//230
+ tw,th=(160,192) if folder=='cf74' else (192,230)
+ if w%tw or h%th:raise RuntimeError(('Unexpected atlas tile',p,im.size))
+ cols=w//tw;rows=h//th
  n=manifest[folder.replace('cf','r')]['types'].get(name,{}).get('count',cols*rows) if folder!='cf74' else cols*rows
  target=Image.new('RGBA',im.size); counts=[]
  for i in range(cols*rows):
-  x=(i%cols)*192;y=(i//cols)*230;old=im.crop((x,y,x+192,y+230))
+  x=(i%cols)*tw;y=(i//cols)*th;old=im.crop((x,y,x+tw,y+th))
   if np.asarray(old.getchannel('A')).max()==0:target.paste(old,(x,y));continue
   new,info=paint(old,direction(folder,name,i));target.paste(new,(x,y));counts.append(info)
   if args.preview and i in {0,min(n-1,n//3),min(n-1,2*n//3)}:comparisons.append((folder+'/'+name+' f'+str(i),old,new))
