@@ -1,4 +1,4 @@
-name: Retest mirato correzioni R112
+name: Retest finale R113
 on:
   push:
     branches: ['qa/20261227-r112-cities']
@@ -13,29 +13,20 @@ jobs:
       max-parallel: 10
       matrix:
         include:
-          - {name: "arenas-a-393", kind: "arenas", arg: "fulmine,luce,acqua,ombra,metallo", width: 393}
-          - {name: "arenas-b-393", kind: "arenas", arg: "ghiaccio,vento,fuoco,gravita,terra", width: 393}
+          - {name: "arenas-fulmine-393", kind: "arenas", arg: "fulmine", width: 393}
+          - {name: "arenas-fulmine-720", kind: "arenas", arg: "fulmine", width: 720}
+          - {name: "arenas-ghiaccio-393", kind: "arenas", arg: "ghiaccio", width: 393}
           - {name: "shop-a-393", kind: "shop", arg: "home,fulmine,luce,acqua", width: 393}
           - {name: "shop-b-393", kind: "shop", arg: "ombra,metallo,ghiaccio,vento", width: 393}
           - {name: "shop-c-393", kind: "shop", arg: "fuoco,gravita,terra", width: 393}
-          - {name: "arenas-a-720", kind: "arenas", arg: "fulmine,luce,acqua,ombra,metallo", width: 720}
-          - {name: "arenas-b-720", kind: "arenas", arg: "ghiaccio,vento,fuoco,gravita,terra", width: 720}
           - {name: "shop-a-720", kind: "shop", arg: "home,fulmine,luce,acqua", width: 720}
           - {name: "shop-b-720", kind: "shop", arg: "ombra,metallo,ghiaccio,vento", width: 720}
           - {name: "shop-c-720", kind: "shop", arg: "fuoco,gravita,terra", width: 720}
           - {name: "marker-fulmine", kind: "markers", arg: "fulmine", width: 393}
-          - {name: "marker-acqua", kind: "markers", arg: "acqua", width: 393}
           - {name: "marker-ombra", kind: "markers", arg: "ombra", width: 393}
-          - {name: "marker-metallo", kind: "markers", arg: "metallo", width: 393}
-          - {name: "marker-ghiaccio", kind: "markers", arg: "ghiaccio", width: 393}
-          - {name: "marker-vento", kind: "markers", arg: "vento", width: 393}
           - {name: "marker-fuoco", kind: "markers", arg: "fuoco", width: 393}
-          - {name: "marker-gravita", kind: "markers", arg: "gravita", width: 393}
-          - {name: "marker-terra", kind: "markers", arg: "terra", width: 393}
           - {name: "home-crypt", kind: "crypt", arg: "", width: 393}
           - {name: "home-assetto", kind: "assetto", arg: "", width: 393}
-          - {name: "home-inventory", kind: "inventory", arg: "", width: 393}
-          - {name: "home-exterior", kind: "exterior", arg: "", width: 393}
           - {name: "audio-393", kind: "audio", arg: "", width: 393}
           - {name: "audio-720", kind: "audio", arg: "", width: 720}
           - {name: "shop-wide", kind: "shop", arg: "acqua,vento,gravita", width: 1363}

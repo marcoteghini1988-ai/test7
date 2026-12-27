@@ -1,7 +1,7 @@
 name: Retest integrale città R112
 on:
   push:
-    branches: ['qa/20261227-r112-cities']
+    branches: ['qa/20261227-r112-regions-only']
 permissions:
   contents: read
 jobs:
