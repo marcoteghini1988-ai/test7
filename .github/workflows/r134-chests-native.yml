@@ -17,6 +17,7 @@ jobs:
           sparse-checkout: |
             scripts/qa-r134-chests/native.mjs
             dist-stage/r134-preview.html
+            dist-stage/asset-map.json
             dist-stage/campagna/custode-ombra/custode.js
             dist-stage/campagna/cantiere-metallo/cantiere.js
             dist-stage/campagna/ghiaccio-interni/salvage/scene.js
@@ -70,7 +71,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r134-visual-v6
+          name: r134-visual-final
           path: native-out/
           retention-days: 10
   native:
@@ -88,6 +89,7 @@ jobs:
           sparse-checkout: |
             scripts/qa-r134-chests/native.mjs
             dist-stage/r134-preview.html
+            dist-stage/asset-map.json
             dist-stage/campagna/custode-ombra/custode.js
             dist-stage/campagna/cantiere-metallo/cantiere.js
             dist-stage/campagna/ghiaccio-interni/salvage/scene.js
@@ -141,6 +143,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r134-native-v6-${{ matrix.width }}-${{ matrix.group }}
+          name: r134-native-final-${{ matrix.width }}-${{ matrix.group }}
           path: native-out/
           retention-days: 10

@@ -64,6 +64,13 @@ function model(g,c,closed,opened,p,city){
 
 }
 
+// Authored offline raster frames of the same physical hinge mesh above.
+ // Predecoded when the room mounts. Gameplay uses one raster blit per frame.
+ const atlasRoot=new URL('./atlas/',document.currentScript.src),atlasSpec={"acqua":[240,270,469,528],"ombra":[270,189,450,315],"metallo":[220,270,357,438],"ghiaccio":[270,269,377,375],"vento":[260,270,423,439],"gravita":[266,270,422,429],"fuoco":[269,270,447,449],"terra":[265,270,433,442],"luce0":[162,183,162,183],"luce1":[157,176,157,176],"luce2":[165,185,165,185],"fulmine0":[219,248,219,248],"fulmine1":[236,261,236,261],"fulmine2":[152,270,167,296]},atlasCache=new Map();
+ function prepare(city){if(!atlasSpec[city])return Promise.resolve(false);if(!atlasCache.has(city)){const banks=[0,1].map(n=>img(new URL(city+'-'+n+'.webp',atlasRoot).href));const record={banks,ready:false,promise:null};record.promise=Promise.all(banks.map(im=>im.decode())).then(()=>{record.ready=true;return true}).catch(()=>false);atlasCache.set(city,record)}return atlasCache.get(city).promise}
+ function atlasFrame(g,city,p,w,h){const r=atlasCache.get(city),spec=atlasSpec[city];if(!r?.ready||!spec)return false;const i=Math.max(0,Math.min(35,Math.round(p*35))),k=i%18,bank=r.banks[Math.floor(i/18)],[fw,fh]=spec;g.drawImage(bank,(k%6)*fw,Math.floor(k/6)*fh,fw,fh,0,0,w,h);g.canvas.dataset.frame=String(i);return true;}
+
+
 function draw(canvas,c,closed,opened,p,city){p=clamp(p);if(canvas.width!==c.O[0]||canvas.height!==c.O[1]){canvas.width=c.O[0];canvas.height=c.O[1]}const g=canvas.getContext('2d');g.clearRect(0,0,canvas.width,canvas.height);g.imageSmoothingQuality='high';if(atlasFrame(g,city,p,canvas.width,canvas.height)){canvas.dataset.progress=p.toFixed(3);return}if(p>=.999){g.drawImage(opened,0,0)}else if(p<=.001){const s=c.O[0]/c.C[0];g.drawImage(closed,0,c.O[1]-c.C[1]*s,c.C[0]*s,c.C[1]*s)}else{model(g,c,closed,opened,p,city)}canvas.dataset.progress=p.toFixed(3);}
 const jobs=new WeakMap(),images=new Map(),reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function img(url){if(!images.has(url)){const im=new Image();im.src=url;images.set(url,im)}return images.get(url)}
