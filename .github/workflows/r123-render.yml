@@ -1,0 +1,128 @@
+name: R123 first Hangar Tessa render
+on:
+  push:
+    branches: [qa-r123-hangar-first]
+    paths: ['qa-r123-hangar-art/**','.github/workflows/r123-render.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout only original prototype art and renderer
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r123-hangar-art
+          sparse-checkout-cone-mode: true
+          filter: blob:none
+      - name: Install proven Blender 4.x renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender python3-pil python3-numpy ffmpeg
+      - name: Download exact licensed Adult07 and original R33 mocap
+        run: |
+          mkdir -p modelproof/source modelproof/reference modelproof/frames
+          cd modelproof
+          python3 - <<'PY'
+          import urllib.request,pathlib
+          R='https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/'
+          S=pathlib.Path('source')
+          def get(name,p):
+           print(name,p,flush=True)
+           S.joinpath(name).write_bytes(urllib.request.urlopen(R+p,timeout=120).read())
+          P='Assets/Avatars/Adults/Female_Adult_07/'
+          get('adult07.fbx',P+'Export/Female_Adult_07.fbx')
+          for n in ('body_color','body_normal','head_color','head_normal','opacity_color'):
+           get('f007_'+n+'.tga',P+'Textures/f007_'+n+'.tga')
+          M='Assets/Animations/all_animations_max_motextr_'
+          for n,p in [('work','static/f_work_table.max.fbx'),('turn','xyz/f_turn_right_180.max.fbx'),('start','xy/f_walk_start.max.fbx'),('walk','xy/f_walk_neutral.max.fbx'),('stop','xy/f_walk_stop.max.fbx')]:
+           get(n+'.fbx',M+p)
+          get('LICENSE','LICENSE')
+          PY
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/5c44df35373f355812449206582664b6a76d36d0/dist-stage/assets/tecnico-tessa-C1bGSA8o.webp' -o reference/tecnico-tessa.webp
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/4ce3967afbdbd07398a398f6e0bf793af6ce22ad/scripts/staging/r33-hangar/bundle.tar.gz' -o reference/r33.tgz
+          tar -tzf reference/r33.tgz | grep 'native-motion.json$'
+          file=$(tar -tzf reference/r33.tgz | grep 'native-motion.json$' | head -1)
+          tar -xOzf reference/r33.tgz "$file" > reference/native-motion.json
+      - name: Align hand-authored UV with original actual 2048 map
+        run: |
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image,ImageFilter
+          import numpy as np
+          from pathlib import Path
+          S=Path('modelproof/source');A=Path('qa-r123-hangar-art')
+          def fit(path,sz):return Image.open(path).convert('RGB').resize(sz,Image.Resampling.LANCZOS)
+          def align(src,art,out,kind):
+           orig=Image.open(S/src).convert('RGB'); authored=fit(A/art,orig.size)
+           a=np.asarray(orig).astype(float);b=np.asarray(authored).astype(float)
+           sm=a.max(2)>10;gm=b.max(2)>10;cov=(sm&gm).sum()/sm.sum()
+           print(kind,'UV island coverage',round(cov,5),'shape IoU',round((sm&gm).sum()/(sm|gm).sum(),5))
+           assert cov>.92,(kind,cov)
+           repaired=np.asarray(authored.filter(ImageFilter.MaxFilter(7))).astype(float)
+           b=np.where((sm&~gm)[...,None],repaired,b)
+           if kind=='head':
+            Y,X=np.mgrid[0:a.shape[0],0:a.shape[1]]
+            X=X/(a.shape[1]-1);Y=Y/(a.shape[0]-1)
+            interior=(X<.193)&(Y>.60);iris=(X>.19)&(X<.36)&(Y>.84)
+            b[interior|iris]=a[interior|iris]
+           Image.fromarray(np.uint8(np.clip(b,0,255)),'RGB').save(S/out)
+          align('f007_body_color.tga','body-authored.webp','body-aligned.png','body')
+          align('f007_head_color.tga','head-authored.png','head-aligned.png','head')
+          hair=Image.open(S/'f007_opacity_color.tga').convert('RGBA')
+          h=np.asarray(hair).astype(float);h[:,:,:3]*=[1.06,1.015,.96]
+          Image.fromarray(np.uint8(np.clip(h,0,255)),'RGBA').save(S/'hair-aligned.png')
+          PY
+      - name: Render initial high-res actual geometry and exact-frame previews
+        run: |
+          cd modelproof
+          blender --version | head -2
+          blender -b -t 4 --python-exit-code 1 --python ../qa-r123-hangar-art/build_render.py -- preview > render-preview.log 2>&1 || { tail -100 render-preview.log; exit 1; }
+          tail -30 render-preview.log
+          test -f face-detail.png
+          test -f frames/0036.png
+      - name: Preserve early preview for visual inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r123-tessa-preview
+          path: |
+            modelproof/portrait-full.png
+            modelproof/face-detail.png
+            modelproof/frames/
+            modelproof/render-preview.log
+            modelproof/measured-mocap.json
+          retention-days: 10
+      - name: Render all 245 exact native frames at supersampled resolution
+        run: |
+          cd modelproof
+          blender -b -t 4 --python-exit-code 1 --python ../qa-r123-hangar-art/build_render.py -- all > render-all.log 2>&1 || { tail -100 render-all.log; exit 1; }
+          tail -25 render-all.log
+          test -f frames/0244.png
+      - name: Pack exact original atlas layout and consistent fallback portrait
+        run: |
+          cd modelproof
+          /usr/bin/python3 ../qa-r123-hangar-art/pack.py
+      - name: Preserve trial native artwork and visual proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r123-tessa-render
+          path: |
+            modelproof/output/
+            modelproof/portrait-full.png
+            modelproof/face-detail.png
+            modelproof/render-all.log
+            modelproof/measured-mocap.json
+          retention-days: 10
+      - name: Preserve reusable rigged model
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r123-reusable-model
+          path: |
+            modelproof/reusable-tessa.blend
+            modelproof/source/LICENSE
+            qa-r123-hangar-art/build_render.py
+            qa-r123-hangar-art/pack.py
+          retention-days: 10
