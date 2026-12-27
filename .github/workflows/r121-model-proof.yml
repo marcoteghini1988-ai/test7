@@ -62,6 +62,25 @@ jobs:
            d(n+'.fbx',opts[0])
           d('LICENSE',next(p for p in paths if p.lower() in ('license','license.md','license.txt')))
           PY
+      - name: Refine actual UV cloth materials to Fulmine amber and navy
+        run: |
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image
+          import numpy as np
+          from pathlib import Path
+          p=Path('modelproof/source/f101_body_color.tga')
+          img=Image.open(p).convert('RGB'); a=np.asarray(img.convert('HSV')).astype(float)/255
+          h,s,v=a[:,:,0],a[:,:,1],a[:,:,2]
+          yellow=(h>.10)&(h<.22)&(s>.35)&(v>.27)
+          blue=(h>.46)&(h<.78)&(s>.18)
+          tan=(h>.04)&(h<.17)&(s>.12)&(s<.44)&(v>.25)
+          # Preserve photographic fabric grain/normal map and native seams.
+          h[yellow]=.075;s[yellow]=np.clip(s[yellow]*.74+.11,.55,.88);v[yellow]*=.57
+          h[blue]=.59;s[blue]=np.clip(s[blue]*.45+.13,.30,.62);v[blue]*=.56
+          v[tan]*=.45;s[tan]*=.70
+          a=np.stack([h,s,v],axis=2)
+          Image.fromarray(np.uint8(np.clip(a*255,0,255)),'HSV').convert('RGB').save(p.with_name('workwear-refined.png'))
+          PY
       - name: Rebuild custom workwear and render authentic captured sequence
         shell: bash
         run: |
@@ -114,7 +133,7 @@ jobs:
             nn=n.new('ShaderNodeNormalMap');nn.inputs['Strength'].default_value=.7;l.new(nm.outputs['Color'],nn.inputs['Color']);l.new(nn.outputs['Normal'],pr.inputs['Normal'])
            if alpha:l.new(c.outputs['Alpha'],pr.inputs['Alpha'])
            return m
-          body.data.materials[0]=pbr('Workwear detailed UV',find('f101_body_color'),find('f101_body_normal'),.76)
+          body.data.materials[0]=pbr('Workwear detailed UV',find('workwear-refined'),find('f101_body_normal'),.76)
           head.data.materials[1]=pbr('Mira natural skin and eyes',find('f004_head_color'),find('f004_head_normal'),.52)
           head.data.materials[2]=pbr('Mira sculpted bun hair cards',find('f004_opacity_color'),None,.72,True)
           bpy.context.view_layer.update()
@@ -159,7 +178,7 @@ jobs:
           lamp('Crown',(-.4,.5,4.5),170,(1,.89,.7),2.3)
           sc.world=bpy.data.worlds.new('Dark studio');sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.16,.19,.23,1);sc.world.node_tree.nodes['Background'].inputs[1].default_value=.45
           c=bpy.data.cameras.new('Game orthographic');c.type='ORTHO';c.ortho_scale=2.05;cam=bpy.data.objects.new('Game orthographic',c);sc.collection.objects.link(cam);sc.camera=cam;cam.location=(3.1,-6.8,2.65);aim(cam,(0,0,.92))
-          sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=24;sc.cycles.use_denoising=False;sc.cycles.max_bounces=4
+          sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=40;sc.cycles.use_denoising=False;sc.cycles.max_bounces=4
           sc.render.resolution_x=480;sc.render.resolution_y=620;sc.render.resolution_percentage=100
           sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.render.film_transparent=True
           sc.view_settings.view_transform='Filmic';sc.view_settings.exposure=.5
@@ -195,8 +214,9 @@ jobs:
            rig.rotation_euler.z=yaw;bpy.context.view_layer.update()
           def render(fn):
            sc.render.filepath=str(D/fn);bpy.ops.render.render(write_still=True)
-          apply(local_pose(source_pose('work',1)));render('portrait-full.png')
-          cam.location=(3.1,-6.8,2.65);aim(cam,(0,0,1.52));c.ortho_scale=.63
+          apply(local_pose(source_pose('work',1)))
+          cam.location=(6.8,-1.7,2.4);aim(cam,(0,0,.92));render('portrait-full.png')
+          cam.location=(6.8,-1.7,2.4);aim(cam,(0,0,1.52));c.ortho_scale=.63
           render('face-detail.png')
           c.ortho_scale=2.05;cam.location=(6.8,-1.7,2.4);aim(cam,(0,0,.92))
           sc.render.resolution_x=280;sc.render.resolution_y=360;sc.cycles.samples=8
@@ -206,7 +226,7 @@ jobs:
            if i<28:p=local_pose(source_pose('walk',1+i*1.25));yaw=0
            elif i<38:
             t=(i-28)/9;t=t*t*(3-2*t);p=mix(a,b,t);yaw=-.55*t
-           else:p=local_pose(source_pose('work',1+(i-38)*4));yaw=-.55
+           else:p=local_pose(source_pose('work',1+(i-38)*1.25));yaw=-.55
            apply(p,yaw);render(f'frames/{i:03d}.png')
            print('FRAME',i,flush=True)
           print('MODEL_PROOF_OK',len(rig.data.bones),flush=True)
@@ -239,6 +259,10 @@ jobs:
           base.paste(other.crop((211,570,257,704)),(211,570))
           F=D/'scene_frames';F.mkdir(exist_ok=True)
           ax,ay=map(float,(D/'anchor.txt').read_text().split())
+          import statistics
+          factor=.40
+          stablefoot=statistics.median(Image.open(p).convert('RGBA').getbbox()[3] for p in sorted((D/'frames').glob('*.png'))[39:48])*factor
+          print('Ground anchor fixed at',stablefoot)
           for i,p in enumerate(sorted((D/'frames').glob('*.png'))):
            pic=base.copy();q=Image.open(p).convert('RGBA')
            factor=.40;w,h=round(q.width*factor),round(q.height*factor)
@@ -246,7 +270,7 @@ jobs:
            t=min(i/28,1);x=355+(233-355)*t;y=715+(695-715)*t
            shadow=Image.new('RGBA',pic.size);dr=ImageDraw.Draw(shadow);dr.ellipse((x-15,y-4,x+14,y+3),fill=(0,0,0,115))
            pic.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(2.5)))
-           pic.alpha_composite(q,(round(x-w*ax),round(y-h*(1-ay))))
+           pic.alpha_composite(q,(round(x-w*ax),round(y-stablefoot)))
            pic.convert('RGB').save(F/p.name)
           after=Image.open(F/'046.png').convert('RGB')
           # Comparison native pixels. Enlarged face/full-body separately.
