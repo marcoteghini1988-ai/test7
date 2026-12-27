@@ -153,7 +153,7 @@ function open({onClose}={}){
   panel.append(btn('Metti una moneta',()=>{
     if(panelMode!=='help'||s.count>=5)return;
     const before=s.count++;persist(s);play('incastro');
-    const i=thresholds.indexOf(s.count);
+    const i=thresholds.indexOf(s.count);if(i>=0)window.EclissiRewardFx?.chestOpen('ghiaccio');
     panelOpen('receipt',i>=0?'Baule '+(i+1)+' aperto':'Moneta depositata',i>=0?'Hai trovato la lettera '+s.code[i]+'.':'Hai ricevuto l’aiuto di un amico.');
     panel.append(mk('p','','Come negli altri villaggi, l’amico riceve una carta comune del luogo (qui Ghiaccio). Ricompensa simulata nella prova.'));
     dismiss('Torna alla sala');

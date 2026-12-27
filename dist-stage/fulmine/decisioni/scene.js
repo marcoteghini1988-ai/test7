@@ -1,3 +1,21 @@
+/* R104 authored mechanical contact and discrete footsteps */
+;(()=>{'use strict';if(window.__eclissiR104Foley)return;
+const W=window,D=document,voices=new Set(),cache=new Map(),stats={};let ac,master,armed=false;
+const volume=()=>{try{const v=localStorage.getItem('eclissi_volume_sfx');return localStorage.getItem('eclissi_muted_sfx')==='true'?0:v==null?100:Math.max(0,Math.min(100,Number(v)||0))}catch{return 0}};
+function valid(d){try{if(!d?.isConnected||!d.open||d.hidden||D.hidden||!volume())return false;let w=W;while(w!==w.top){const f=w.frameElement;if(!f?.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"]')||!f.getBoundingClientRect().width)return false;w=w.parent}return !w.document.hidden}catch{return false}}
+function ensure(){if(!armed||!volume())return false;try{if(!ac){const C=W.AudioContext||W.webkitAudioContext;if(!C)return false;ac=new C();master=ac.createGain();master.gain.value=.72;master.connect(ac.destination)}if(ac.state==='suspended')void ac.resume().catch(()=>{});return true}catch{return false}}
+function render(name,len){const key=name+':'+len;if(cache.has(key))return cache.get(key);const rate=24000,b=ac.createBuffer(1,Math.round(len*rate),rate),a=b.getChannelData(0);let seed=487391+name.length*191,lo=0,mid=0;const hit=(t,f,d)=>t<0?0:Math.sin(2*Math.PI*f*t)*Math.exp(-t*d),pulse=(t,d)=>t<0?0:Math.exp(-t*d);for(let i=0;i<a.length;i++){const t=i/rate,q=t/len;seed=(Math.imul(seed,1664525)+1013904223)>>>0;const n=seed/2147483648-1;lo=.965*lo+.035*n;mid=.70*mid+.30*n;const hi=n-mid;let x=0;
+ if(name==='lock'){for(const [at,v] of [[.018,1],[.116,.76]]){const z=t-at;x+=v*(.35*hi*pulse(z,80)+.23*hit(z,820,38)+.12*hit(z,1830,50)+.14*hit(z,315,30))}}
+ else if(name==='hatch'){const sweep=Math.sin(Math.PI*q)**1.4;const grain=.55+.45*Math.sin(2*Math.PI*(8*t+2*t*t));x+=sweep*(lo*1.6+mid*.28)*grain+.09*sweep*hit(t,83,1.3);let z=t-.91*len;x+=.42*hit(z,69,12)+.24*hit(z,165,25)+.38*mid*pulse(z,27)+.14*hi*pulse(z,58);x+=.17*hi*pulse(t-.008,70)}
+ else if(name==='door-wood'||name==='door-glass'){const glass=name==='door-glass',move=Math.sin(Math.PI*q)**1.2,z=t-.88*len;x=move*(glass?.38*mid+.32*hi:.95*lo+.32*mid)*(.78+.22*Math.sin(2*Math.PI*17*t))+.22*hit(t-.018,glass?1230:175,24)+.2*hit(z,glass?920:105,25)+.27*mid*pulse(z,28)+.15*hi*pulse(z,82)}
+ else {const z=t-.015,u=t-.077;const f=name==='step-up'?108:79;x=.38*hit(z,f,22)+.20*hit(z,192,32)+.54*lo*pulse(z,20)+.23*mid*pulse(z,38)+.14*hi*pulse(z,70)+.12*mid*pulse(u,64)+.08*hit(u,147,44)}
+ const edge=Math.min(1,t/.004,(len-t)/.018);a[i]=Math.max(-.86,Math.min(.86,x*edge));}cache.set(key,b);return b}
+function play(d,name,len,gain=.95){if(!valid(d)||!ensure())return false;const b=render(name,len),n=ac.createBufferSource(),g=ac.createGain();g.gain.value=gain;n.buffer=b;n.connect(g).connect(master);const v={n,d,name};voices.add(v);n.onended=()=>voices.delete(v);n.start();stats[name]=(stats[name]||0)+1;return true}
+function sweep(){for(const v of [...voices])if(!valid(v.d)){voices.delete(v);try{v.n.stop()}catch{}}}
+function arm(e){if(!e.isTrusted)return;armed=true;ensure()}
+D.addEventListener('pointerdown',arm,true);D.addEventListener('keydown',arm,true);D.addEventListener('visibilitychange',sweep);W.addEventListener('storage',sweep);W.addEventListener('eclissi:r90-volume',sweep);W.addEventListener('pagehide',()=>{for(const v of [...voices]){try{v.n.stop()}catch{}}voices.clear();try{ac?.suspend()}catch{}});new MutationObserver(sweep).observe(D.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['open','hidden','data-presente']});
+W.__eclissiR104Foley=Object.freeze({play,snapshot:()=>({cues:{...stats},active:[...voices].map(v=>v.name),volume:volume()})});})();
+
 /* R82-local original physical foley, no external recordings or music. */
 ;(()=>{'use strict';if(window.__eclissiR82Local)return;
 const profiles={glass:[.85,[1760,2471,3150],.25,4,0],mirror:[1,[1140,2130,3410],.21,6,0],splash:[2.17,[95,205],.75,7,0],trolley:[2.65,[71,286,515],.43,12,1],hoist:[4.1,[47,123,296],.38,15,1],ice:[2.55,[650,1270,2530],.52,8,2],canopy:[4.9,[88,205],.65,5,0],gravity:[3.6,[45,67,133],.23,4,1],copper:[3.6,[107,374,813],.32,12,2],rock:[3.6,[42,117,239],.65,8,2],shadow:[.76,[52,163],.46,3,0],gate:[1.8,[75,159,426],.53,6,2],magnet:[6.2,[48,210,585],.31,13,1],flame:[1.3,[82,211],.67,9,0],pendulum:[3.5,[38,91,170],.25,5,1],cable:[9.2,[73,150,313],.31,20,1],elevator:[8.95,[42,111,225],.34,18,1],well:[7.6,[57,132,260],.52,18,1],stairs:[5.1,[100,185,305],.67,11,2],lock:[.48,[480,838,1591],.22,3,2],chain:[.82,[186,523,992],.37,7,2],brake:[.45,[68,192,460],.29,3,2]};
@@ -258,7 +276,7 @@ const EclissiTravelR7=(()=>{
    return {x:(W-1024*ratio)/2,y:H-1536*ratio,w:1024*ratio,h:1536*ratio};
   }
   const sc=Math.max(W/iw,H/ih),w=iw*sc,h=ih*sc,crop=Math.max(0,(w-W)/2);
-  const stair=city==='fulmine'?.18:.20;
+  if(im.dataset?.r105Cellar==='true')return{x:(W-w)/2,y:(H-h)/2,w,h};const stair=city==='fulmine'?.18:.20;
   return{x:W/2+Math.min(crop,Math.max(0,W*.13-(w*stair-crop)))-w/2,y:(H-h)/2,w,h};
  }
  const r10point=(r,[x,y])=>[r.x+x*r.w,r.y+y*r.h];
@@ -358,22 +376,22 @@ const EclissiTravelR7=(()=>{
   r10drawFit(ctx,im,W,H,r);return r;
  }
  function r30blend(ctx,im,r,opacity){ctx.save();ctx.globalAlpha=smooth(opacity);r10drawFit(ctx,im,0,0,r);ctx.restore();}
- async function stairs10({host,upper,lower,landing,style,city,mouth,flight:preloaded,up=false,valid=()=>host.isConnected,onFinish,duration=5100}){
+ async function stairs10({host,upper,lower,landing,style,city,mouth,flight:preloaded,up=false,turnStart=null,valid=()=>host.isConnected,onFinish,duration=5100}){
   const flight=preloaded;
   const destination=up?landing:lower;
   if(reduced()){if(valid())onFinish?.();return true;}
-  await ready([upper,lower,flight,destination]);if(!valid())return false;
+  await ready([upper,lower,flight,destination,...(turnStart?[turnStart]:[])]);if(!valid())return false;
   if(![upper,lower,flight,destination].every(im=>im?.naturalWidth)){if(valid())onFinish?.();return true;}
   const view=sheet(host),ctx=view.ctx;if(!ctx){view.remove();if(valid())onFinish?.();return false;}
   const hatch=mouth.map(([x,y])=>[x/1024,y/1536]);
   const stair=city==='fulmine'?[[.015,.15],[.385,.145],[.337,.44],[.245,.72],[.015,.73]]:[[.005,.10],[.27,.10],[.29,.50],[.25,.66],[0,.66]];
   const entrance=up?stair:hatch,vanish=up?[.50,city==='fulmine'?.36:.29]:[.50,.49];
-  let startTime=null;
+  let startTime=null,r104Previous=0;
   return new Promise(resolve=>{
    function complete(ok){delete host.dataset.journeyProgress;delete host.dataset.r10Route;view.remove();if(ok&&valid())onFinish?.();resolve(ok);}
    function tick(now){
     if(!valid()){complete(false);return;}if(startTime===null){startTime=now;/* R84 HFL actual stair phase cue from runtime */}
-    const t=clamp((now-startTime)/duration),[W,H]=view.size();
+    const turnMs=up&&turnStart?.naturalWidth?380:0,elapsed=now-startTime,[W,H]=view.size();if(elapsed<turnMs){const a=smooth(elapsed/turnMs);ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;r10drawFit(ctx,turnStart,W,H,r10fit(host,turnStart,city,false,W,H));ctx.globalAlpha=a;r10drawFit(ctx,lower,W,H,r10fit(host,lower,city,false,W,H));ctx.globalAlpha=1;requestAnimationFrame(tick);return;}const t=clamp((elapsed-turnMs)/duration);
     const start=up?lower:upper, startFit=r10fit(host,start,city,!up,W,H), flightFit=r10flightFit(flight,W,H);
     const endFit=up?r10flightFit(destination,W,H):r10fit(host,destination,city,false,W,H);
     ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
@@ -395,7 +413,7 @@ const EclissiTravelR7=(()=>{
      r30step(ctx,flight,flightFit,W,H,1,up,vanish);r30blend(ctx,destination,endFit,q);
      host.dataset.r10Route=up?'emerge-opposite-wall':'arrive-pedestal';
     }
-    host.dataset.journeyProgress=String(Math.round(t*100));if(t<1)requestAnimationFrame(tick);else complete(true);
+    if(t>=.28&&t<=.82&&t-r104Previous<.12&&[.325,.415,.505,.595,.685,.775].some(k=>r104Previous<k&&t>=k))window.__eclissiR104Foley?.play(host,up?'step-up':'step-down',.23,.9);r104Previous=t;host.dataset.journeyProgress=String(Math.round(t*100));if(t<1)requestAnimationFrame(tick);else complete(true);
    }
    requestAnimationFrame(tick);
   });
@@ -543,8 +561,8 @@ async function open({onClose,onError}={}){
   const r9HatchRevision=true;
   const r8ShowHatch=()=>{const open=s.unlocked;const src=suffix=>new URL('fulmine-hatch-'+suffix+'.webp',base).href;
    r8Hatch.hidden=false;if(!open){clearTimeout(r8OpenTimer);if(r8Hatch.src!==src('closed'))r8Hatch.src=src('closed');r8WasOpen=false;return;}
-   if(!r8WasOpen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){r8Hatch.src=src('motion');clearTimeout(r8OpenTimer);r8OpenTimer=setTimeout(()=>{r8Hatch.src=src('open');},1372);}
-   else if(!r8Hatch.getAttribute('src')||r8Hatch.src===src('closed'))r8Hatch.src=src('open');r8WasOpen=true;
+   if(!r8WasOpen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const motionSrc=src('motion'),finish=()=>{r8Hatch.src=src('open');};clearTimeout(r8OpenTimer);r8Hatch.addEventListener('load',()=>{if(s.unlocked&&!closing&&r8Hatch.src===motionSrc){clearTimeout(r8OpenTimer);window.__eclissiR104Foley?.play(el,'hatch',1.372,.97);r8OpenTimer=setTimeout(finish,1372);}},{once:true});r8Hatch.src=motionSrc;r8OpenTimer=setTimeout(finish,5000);}
+   else if(!r8Hatch.getAttribute('src')||r8Hatch.src===src('closed')){r8Hatch.src=src('open');if(!r8WasOpen)window.__eclissiR104Foley?.play(el,'hatch',.24,.85);}r8WasOpen=true;
   };
   const mounted=makeLock('fd-mounted-lock');
   hatch.append(mounted);
@@ -653,7 +671,7 @@ async function open({onClose,onError}={}){
      chests[i].b.dataset.pulse='';status.textContent='Baule '+(i+1)+' aperto.';
      timer=setTimeout(()=>{if(closing)return;showPanel('receipt','Baule '+(i+1)+' aperto','L’amico riceve 1 carta comune Fulmine. Tu trovi '+rewards[i].toLowerCase()+' e la lettera '+letters[i]+'.');
      panel.append(node('p','fd-footnote','Premi simulati. Nessun credito o carta viene accreditato.'));
-     closePanel('Torna nella stanza',s.count===3?hatch:simulate).focus();},matchMedia('(prefers-reduced-motion: reduce)').matches?100:2760);
+     const done=closePanel('Torna nella stanza',s.count===3?hatch:simulate);window.EclissiRewardFx?.sharingPreview(panel,'fulmine',i,done);done.focus();},matchMedia('(prefers-reduced-motion: reduce)').matches?100:2760);
     },matchMedia('(prefers-reduced-motion: reduce)').matches?30:610);
    });
    panel.append(deposit);const cancel=closePanel('Annulla');deposit.focus();
@@ -719,10 +737,10 @@ async function open({onClose,onError}={}){
     if(values.map(v=>symbols[v]).join('')!==letters.join('')){problem.textContent='Combinazione errata. Il lucchetto resta chiuso.';return;}
     mode='unlocking';confirm.disabled=true;cancel.disabled=true;
     for(const control of bank.querySelectorAll('button,[role=spinbutton]')){control.disabled=true;control.tabIndex=-1;}
-    face.dataset.unlocked='true';mounted.dataset.unlocked='true';problem.textContent='Il lucchetto si apre.';ding('incastro');
+    face.dataset.unlocked='true';mounted.dataset.unlocked='true';problem.textContent='Il lucchetto si apre.';confirm.dataset.r104Mechanical='true';window.__eclissiR104Foley?.play(el,'lock',.44,.95);
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     timer=setTimeout(()=>{
-     s.unlocked=true;save();update();window.__eclissiR82Local.play(el,"chain",.8);hatch.dataset.pulse='';
+     s.unlocked=true;save();update();hatch.dataset.pulse='';
      face.dataset.cleared='true';
      if(!closing){clearPanel();hatch.focus({preventScroll:true});status.textContent='Botola aperta. Tocca l’apertura per scendere.';}
     },reduced?30:500);
@@ -734,14 +752,14 @@ async function open({onClose,onError}={}){
   function cellar(){
    if(el._cellar)return el._cellar;
    const layer=node('div','fd-cellar-r7');layer.hidden=true;layer.setAttribute('role','region');layer.setAttribute('aria-label','Sotterraneo della Stanza delle Decisioni');
-   const view=node('div','fd-cellar-view-r7'),picture=node('img','fd-cellar-picture-r7');picture.alt='Sotterraneo di Fulmine con scalinata e piedistallo';picture.src=new URL('sotterraneo-r7.webp',base).href;
-   const stairs=button('Risali',ascend,'fd-cellar-stairs-r7');stairs.setAttribute('aria-label','Risali le scale verso la Stanza delle Decisioni');
+   const view=node('div','fd-cellar-view-r7'),picture=node('img','fd-cellar-picture-r7');picture.alt='Sotterraneo con piedistallo';picture.dataset.r105Cellar='true';picture.src=new URL('sotterraneo-r105.webp',base).href;const travelPicture=EclissiTravelR7.img(new URL('sotterraneo-r7.webp',base).href);
+   const stairs=button('Torna sopra',ascend,'fd-cellar-stairs-r7');stairs.setAttribute('aria-label','Torna sopra');Object.assign(stairs.style,{position:'absolute',left:'50%',top:'auto',bottom:'max(18px, env(safe-area-inset-bottom))',transform:'translateX(-50%)',zIndex:'3',width:'max-content',maxWidth:'90%'});
    const gem=button('',collectFragment,'fd-cellar-gem-r7');gem.setAttribute('aria-label','Raccogli il frammento speciale di Fulmine');
    const art=node('img');art.alt='Frammento speciale di Fulmine';art.src=new URL('../frammento/quarta-frammento.webp',base).href;gem.append(art);
-   view.append(picture,stairs,gem);layer.append(view);el.insertBefore(layer,title);
-   const resizeBelow=()=>{const w=el.clientWidth,h=el.clientHeight,aw=picture.naturalWidth||810,ah=picture.naturalHeight||1440,scale=Math.max(w/aw,h/ah);view.style.width=aw*scale+'px';view.style.height=ah*scale+'px';const full=aw*scale,crop=Math.max(0,(full-w)/2);view.style.left=(w/2+Math.min(crop,Math.max(0,w*.13-(full*.18-crop))))+'px';};
+   view.append(picture,gem);layer.append(view,stairs);el.insertBefore(layer,title);
+   const resizeBelow=()=>{const w=el.clientWidth,h=el.clientHeight,aw=picture.naturalWidth||810,ah=picture.naturalHeight||1440,scale=Math.max(w/aw,h/ah);view.style.width=aw*scale+'px';view.style.height=ah*scale+'px';view.style.left='50%';};
    const observer=new ResizeObserver(resizeBelow);observer.observe(el);el.addEventListener('close',()=>observer.disconnect(),{once:true});
-   return el._cellar={layer,picture,stairs,gem,resizeBelow};
+   return el._cellar={layer,picture,travelPicture,stairs,gem,resizeBelow};
   }
   function collectFragment(){
    if(mode!=='underground'||fragmentCollected())return;
@@ -752,7 +770,7 @@ async function open({onClose,onError}={}){
    mode='descend';update();const c=cellar();
    try{await c.picture.decode();}catch{if(!closing){mode='owner';update();hatch.focus();toast('Non riesco ad aprire il sotterraneo. Riprova.');}return;}
    if(closing)return;
-   world.inert=true;footer.hidden=true;exit.hidden=true;ding('pavimento');
+   world.inert=true;footer.hidden=true;exit.hidden=true;
    await EclissiTravelR7.stairs10({host:el,upper:await R70_BAULI.travel(r8OpenPaint,chests),lower:c.picture,style:'lightning',city:'fulmine',mouth:[[262,1326],[763,1326],[846,1491],[178,1491]],flight:r10Flights.down,up:false,valid:()=>!closing&&el.isConnected,onFinish:()=>{
     c.gem.hidden=fragmentCollected();c.layer.hidden=false;c.resizeBelow();
     el.dataset.cellar='open';title.querySelector('h2').textContent='Sotterraneo';mode='underground';c.stairs.focus({preventScroll:true});
@@ -761,7 +779,7 @@ async function open({onClose,onError}={}){
   async function ascend(){
    if(mode!=='underground'||closing)return;
    const c=cellar();mode='ascend';c.layer.inert=true;
-   await EclissiTravelR7.stairs10({host:el,upper:await R70_BAULI.travel(r8OpenPaint,chests),lower:c.picture,style:'lightning',city:'fulmine',mouth:[[262,1326],[763,1326],[846,1491],[178,1491]],flight:r10Flights.up,landing:r10Flights.landing,up:true,valid:()=>!closing&&el.isConnected,onFinish:()=>{
+   await EclissiTravelR7.stairs10({host:el,upper:await R70_BAULI.travel(r8OpenPaint,chests),lower:c.travelPicture,turnStart:c.picture,style:'lightning',city:'fulmine',mouth:[[262,1326],[763,1326],[846,1491],[178,1491]],flight:r10Flights.up,landing:r10Flights.landing,up:true,valid:()=>!closing&&el.isConnected,onFinish:()=>{
     delete el.dataset.cellar;c.layer.hidden=true;c.layer.inert=false;exit.hidden=false;
     title.querySelector('h2').textContent='Stanza delle Decisioni';showRearLanding();
    }});
@@ -784,7 +802,7 @@ async function open({onClose,onError}={}){
     rear.dataset.r39State='preparing';
     try{await Promise.all(Object.values(r39Door).map(im=>im.decode()));}catch{finish();return;}
     if(!rear.isConnected||mode!=='rearExit')return;
-    rear.dataset.r39State='opening';window.__eclissiR84HFL?.contact(rear,'exit-door');
+    rear.dataset.r39State='opening';window.__eclissiR104Foley?.play(el,'door-wood',matchMedia('(prefers-reduced-motion: reduce)').matches?.18:.87,.95);
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){requestAnimationFrame(finish);return;}
     setTimeout(()=>{if(!rear.isConnected||mode!=='rearExit')return;rear.dataset.r39State='crossing';setTimeout(finish,420);},870);
    };

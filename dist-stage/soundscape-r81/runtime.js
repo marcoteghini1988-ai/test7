@@ -399,7 +399,7 @@ function steps(){for(const n of doc.querySelectorAll('.fd-room[open][data-journe
  // inside the flight (.28–.82 of the real scene transition).
  update(n,'stairs-'+n.dataset.r10Route,p,101,[[42,'footstone',.42],[60,'footstone',.41],[78,'footstone',.36]],5);
 }}
-function tick(t){if(dead)return;if(t>=next){next=t+28;clearInvalid();if(enabled()&&frameVisible()&&!reduced.matches){tower();crew();luce();steps()}else stopAll();}clock=requestAnimationFrame(tick)}
+function tick(t){if(dead)return;if(t>=next){next=t+28;clearInvalid();if(enabled()&&frameVisible()&&!reduced.matches){tower();crew();luce();/* R104 native stair painter owns each actual step */}else stopAll();}clock=requestAnimationFrame(tick)}
 // CSS animation clock for Home Hangar; target is the actual moving pedestal,
 // not the room carousel. Shutter moves at .08–.40; pedestal .40–1.
 function animation(e){const n=e.target;if(e.animationName!=='roll-in'||!n.matches?.('.bay-hauler'))return;
@@ -470,7 +470,7 @@ function approach(){for(const n of doc.querySelectorAll('canvas[data-arena-appro
 // Real, enabled interface controls only. Never a touch on an image, swipe,
 // wheel, camera, selected card, or transparent physical object hit region.
 const scope='#app[data-scena],dialog[open],.approved-village-panel,.market-room,.machine-bay,.arena-room,.rr-scene,.crypt-lab,.kit37-overlay,.inv53-overlay,.luce-plant,.cdt-room,#inside,.r76-settings-overlay,.approved-village-home,.helios-thread,.official-embedded main';
-const physical='.tf-presenza,.tf-stair,.tf-baule-vetta,.fd-chest,.lsc-chest,.fa-door,.fa-boss-hit,.arena-world-target,.bay-machine,[data-chest],.fd-letter-wheel,.lsc-letter-wheel,.specchi-mirror,.specchi-custode,.r80-reward-flight,.tf-r74-reward,.f1-piece,.f1-seat,.f1-chest,.feed-card,.official-board-card,.r76-setting-switch,[data-r76-close],.inv87-grip,[data-edificio-home],button:has(>img[data-plot]),.edificio[data-edificio],.kit40-arrow,[data-stall],.r8-monitor-power,.collaudo2040-zaino,.thread-repairs,[data-lift-handle]';
+const physical='.tf-presenza,.tf-stair,.tf-baule-vetta,.fd-chest,.lsc-chest,.fa-door,.fa-boss-hit,.arena-world-target,.bay-machine,[data-chest],.fd-letter-wheel,.lsc-letter-wheel,.specchi-mirror,.specchi-custode,.r80-reward-flight,.tf-r74-reward,.f1-piece,.f1-seat,.f1-chest,.feed-card,.official-board-card,.r76-setting-switch,[data-r76-close],.inv87-grip,[data-edificio-home],button:has(>img[data-plot]),.edificio[data-edificio],.kit40-arrow,[data-stall],.r8-monitor-power,.collaudo2040-zaino,.thread-repairs,[data-lift-handle],[data-r94-zoom="true"],.bay-arrow';
 function control(target){if(!target?.closest)return null;const n=target.closest('button,input[type="button"],input[type="submit"],[role="button"]');if(!n||!n.closest(scope)||n.matches(physical)||n.disabled||n.getAttribute('aria-disabled')==='true'||n.closest('[aria-disabled="true"]')||!visible(n)||getComputedStyle(n).pointerEvents==='none')return null;
  const text=(n.innerText||n.textContent||'').trim(),label=(n.getAttribute('aria-label')||n.title||'').trim();
  // Standard buttons and actual named UI controls. An aria-only hotspot on
@@ -486,7 +486,7 @@ function click(e){const n=control(e.target);if(!n||e.button!==0)return;const now
  if(now-(buttonTimes.get(n)||-1e9)<110)return;buttonTimes.set(n,now);
  // Existing native React handlers explicitly call playSound("click"). Their
  // replacement calls nativeClick synchronously; wait one tick to avoid double.
- const id=setTimeout(()=>{pending.delete(id);if(lastNative>=now-2&&lastNative-now<130)return;if(!frameVisible()||e.defaultPrevented)return;sound(doc.documentElement,'button',.48,true)},12);pending.add(id);
+ const id=setTimeout(()=>{pending.delete(id);if(lastNative>=now-2&&lastNative-now<130)return;if(!frameVisible()||e.defaultPrevented||n.dataset.r104Mechanical==='true')return;sound(doc.documentElement,'button',.48,true)},12);pending.add(id);
 }
 function nativeClick(){lastNative=performance.now();if(window.__eclissiR92?.suppressNativeClick())return true;return sound(doc.documentElement,'button',.48,true);}
 function keyboard(e){if(e.isTrusted&&['Enter',' ','ArrowLeft','ArrowRight'].includes(e.key)){press=null;warm();}}
@@ -589,7 +589,7 @@ window.__eclissiR86WeatherAudio=Object.freeze({snapshot:()=>({city:slug,phase,ac
 
 ;(()=>{'use strict';if(window.__eclissiR92)return;
 const w=window,d=document,host=(()=>{try{void w.top.document;return w.top}catch{return w}})(),bus=host.__eclissiR81Bus;if(!bus)return;
-const names=['home-outdoors','building','ui-button','monitor-on','monitor-off','hangar-diagnostic','hangar-tool','hangar-check','shop-decks','shop-packs','shop-singles','shop-swap','shop-move','assetto-open','assetto-close','machine-scroll','machine-seat','crypt-approach'].map(n=>'r92-'+n);
+const names=['home-outdoors','building','ui-button','monitor-on','monitor-off','hangar-diagnostic','hangar-tool','hangar-check','shop-decks','shop-packs','shop-singles','shop-swap','shop-move','assetto-open','assetto-close','machine-scroll','machine-seat','crypt-approach','crypt-retreat'].map(n=>'r92-'+n);
 const amb={},voice={},ledger=new WeakMap(),cues={};let dead=false,raf=0,next=0,lastSpecial=-1e9,ambient=false;
 function enabled(){try{return localStorage.getItem('eclissi_muted_sfx')!=='true'}catch{return false}}
 function visible(n){if(!n||!n.isConnected||n.closest('[hidden],[inert],[aria-hidden="true"]'))return false;const b=n.getBoundingClientRect(),s=n.ownerDocument.defaultView.getComputedStyle(n);return b.width>0&&b.height>0&&s.display!=='none'&&s.visibility!=='hidden'}
@@ -597,9 +597,9 @@ function frame(){try{if(dead||d.hidden)return false;let x=w;while(x!==host){if(!
 function exterior(){if(!frame())return false;try{const hd=host.document;if([...hd.querySelectorAll('.market-room,.machine-bay,.crypt-lab,.arena-view,.rr-scene.gallery,.kit37-overlay,.r76-settings-overlay,.inv53-overlay')].some(visible))return false;if(/\/helios-home\.html$/.test(location.pathname))return !visible(d.querySelector('main.interior'));return w===host&&visible(d.querySelector('.approved-village-home'))&&![...d.querySelectorAll('iframe[src*="helios-home.html"]')].some(visible)}catch{return false}}
 function play(n,p=.74){if(!enabled()||!frame())return;cues[n]=(cues[n]||0)+1;bus.play(voice,'r92-'+n,()=>frame()&&enabled(),p)}
 function warm(e){if(!e.isTrusted)return;bus.ensure();bus.warm(names)}
-function special(e){if(e.target?.closest?.('[data-edificio-home],.edificio[data-edificio],button:has(>img[data-plot]),[data-stall],.kit40-arrow,.r8-monitor-power,.collaudo2040-zaino,.thread-repairs,[data-lift-handle]'))lastSpecial=performance.now()}
+function special(e){if(e.target?.closest?.('[data-edificio-home],.edificio[data-edificio],button:has(>img[data-plot]),[data-stall],.kit40-arrow,.r8-monitor-power,.collaudo2040-zaino,.thread-repairs,[data-lift-handle],[data-r94-zoom="true"],.bay-arrow'))lastSpecial=performance.now()}
 function building(e){if(e.detail?.id&&e.detail.id!=='challenges')play('building',.76)}
-function action(e){const k=e.detail?.kind;if(['assetto-open','assetto-close','crypt-approach'].includes(k))play(k,.82)}
+function action(e){const k=e.detail?.kind;if(['assetto-open','assetto-close','crypt-approach','crypt-retreat'].includes(k))play(k,.82)}
 const pages=new Set(['decks','packs','singles','swap']);
 function observe(n,field,value,changed){if(!visible(n)){ledger.delete(n);return}let old=ledger.get(n);if(!old){old={};ledger.set(n,old)}if(Object.hasOwn(old,field)&&old[field]!==value)changed(old[field],value);old[field]=value}
 function scan(t){if(dead)return;if(t>=next){next=t+28;ambient=exterior()&&enabled();if(ambient)bus.loop(amb,'r92-home-outdoors',()=>exterior()&&enabled());else bus.release(amb);
@@ -609,4 +609,68 @@ for(const n of d.querySelectorAll('.kit40-machine-area')){const label=n.querySel
 raf=requestAnimationFrame(scan)}
 d.addEventListener('pointerdown',warm,true);d.addEventListener('keydown',warm,true);d.addEventListener('pointerdown',special,true);d.addEventListener('click',special,true);d.addEventListener('keydown',special,true);w.addEventListener('eclissi:r92-building',building);d.addEventListener('eclissi:r92-action',action);w.addEventListener('pagehide',()=>{dead=true;cancelAnimationFrame(raf);bus.release(amb);bus.release(voice)},{once:true});
 w.__eclissiR92=Object.freeze({suppressNativeClick:()=>performance.now()-lastSpecial<180,snapshot:()=>({cues:{...cues},ambient,enabled:enabled()})});raf=requestAnimationFrame(scan)
+})();
+
+/* R95: discrete native library category rail foley. No changes to input or game state. */
+;(()=>{'use strict';if(window.__eclissiR95Library)return;
+const w=window,d=document,host=(()=>{try{void w.top.document;return w.top}catch{return w}})();
+const bus=host.__eclissiR81Bus;if(!bus)return;
+// The Home Hangar panel alone renders a duplicate credits + prisms wallet.
+// Keep the global level/map/Assetto/Inventario/Settings HUD and exit untouched,
+// just as the previously confirmed Biblioteca treatment does.
+const walletStyle=d.createElement('style');walletStyle.id='eclissi-r95-hangar-wallet';
+walletStyle.textContent=`.approved-village-home[data-home-scenica="hangar"] .thread-interior:not(.thread-kit)>.approved-village-panel:has(section.machine-bay[data-bay])>.helios-tools:has(>dl.helios-wallet:only-child){display:none!important}`;
+(d.head||d.documentElement).append(walletStyle);
+
+const selector='.rr-scene.gallery nav.wall-index.wall6',name='r95-library-scroll',owner={},states=new WeakMap();
+let cues=0,up=0,down=0,closed=false;
+function enabled(){try{return localStorage.getItem('eclissi_muted_sfx')!=='true'}catch{return false}}
+function visible(n){if(closed||d.hidden||!n||!n.isConnected||n.closest('[hidden],[inert],[aria-hidden="true"]'))return false;
+ const b=n.getBoundingClientRect(),s=n.ownerDocument.defaultView.getComputedStyle(n);
+ if(!b.width||!b.height||s.display==='none'||s.visibility==='hidden')return false;
+ try{let x=w;while(x!==host){const f=x.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"]'))return false;
+ const bb=f.getBoundingClientRect(),ss=x.parent.getComputedStyle(f);if(!bb.width||!bb.height||ss.display==='none'||ss.visibility==='hidden')return false;x=x.parent;}return !host.document.hidden;}catch{return false}}
+function first(rail){const h=rail.firstElementChild?.getBoundingClientRect().height||0;
+ return h>0?Math.round(Math.max(0,rail.scrollTop)/h):null;}
+function railOf(target){return target?.closest?.(selector)||null;}
+function warm(){if(enabled()){bus.ensure();bus.warm?.([name]);}}
+function arm(e){
+ if(!e.isTrusted)return;const rail=railOf(e.target);if(!visible(rail))return;
+ if(e.type==='pointerdown'&&(!e.isPrimary||e.button!==0))return;
+ if(e.type==='keydown'&&!['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key))return;
+ const ix=first(rail);if(ix===null)return;
+ const t=performance.now(),pre=states.get(rail);
+ // One pulse per physical swipe, wheel burst, or vertical navigation key.
+ // Native touch pointercancel is expected on scroll and must not cancel the pulse.
+ if(e.type==='wheel'&&pre?.type==='wheel'&&t-pre.last<230){pre.last=t;return;}
+ states.set(rail,{type:e.type,last:t,index:ix,fired:false});warm();
+}
+function scrolling(e){
+ if(!e.isTrusted)return;const rail=e.target;if(!rail?.matches?.(selector)||!visible(rail))return;
+ const s=states.get(rail),ix=first(rail);if(!s||ix===null||s.fired||performance.now()-s.last>1800||s.index===ix)return;
+ // Only actual movement past a new visible icon, not taps, zero scroll or reposition on mount.
+ s.fired=true;const direction=ix>s.index?'down':'up';if(!enabled())return;
+ ++cues;if(direction==='down')++down;else ++up;
+ bus.play(owner,name,()=>visible(rail)&&enabled(),.62);
+}
+for(const type of ['pointerdown','wheel','keydown'])d.addEventListener(type,arm,{capture:true,passive:true});
+d.addEventListener('scroll',scrolling,{capture:true,passive:true});
+// Hangar's native state, not the drag distance, owns the transition.
+// data-bay is changed by the accepted swipe / arrow / keyboard selection.
+const hangarSelector='section.machine-bay[data-bay]',hangarName='r95-hangar-transit',hangarOwner={};let transitions=0;
+function warmHangar(e){if(!e.isTrusted)return;const bay=e.target?.closest?.(hangarSelector);if(!visible(bay)||!enabled())return;bus.ensure();bus.warm?.([hangarName]);}
+for(const type of ['pointerdown','keydown'])d.addEventListener(type,warmHangar,{capture:true,passive:true});
+const validBay=x=>typeof x==='string'&&/^[012]$/.test(x);
+const observer=new MutationObserver(records=>{
+ const changed=new Map();
+ for(const r of records){if(r.type==='attributes'&&r.attributeName==='data-bay'&&r.target.matches?.(hangarSelector)&&!changed.has(r.target))changed.set(r.target,r.oldValue);}
+ for(const [bay,from] of changed){const to=bay.dataset.bay;
+  if(!validBay(from)||!validBay(to)||from===to||!visible(bay)||!enabled())continue;
+  ++transitions;bus.play(hangarOwner,hangarName,()=>visible(bay)&&enabled(),.65);
+ }
+});
+observer.observe(d.documentElement,{subtree:true,attributes:true,attributeFilter:['data-bay'],attributeOldValue:true});
+w.__eclissiR95Hangar=Object.freeze({snapshot:()=>({transitions,enabled:enabled()})});
+w.addEventListener('pagehide',()=>{closed=true;observer.disconnect();bus.release(owner);bus.release(hangarOwner)},{once:true});
+w.__eclissiR95Library=Object.freeze({snapshot:()=>({cues,up,down,enabled:enabled()})});
 })();

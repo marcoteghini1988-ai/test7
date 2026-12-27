@@ -7,7 +7,7 @@
  const src=n=>new URL(n+'.ogg',base).href;
  const presence=()=>!document.hidden&&app.dataset.presente!=='false'&&app.dataset.scena!=='home';
  const room=()=>!presence()?null:app.dataset.torreInterno==='aperto'?'torre':app.dataset.salaFrammento==='aperta'?'serrature':null;
- const city=()=>presence()&&app.dataset.scena==='citta'&&!room()&&!app.hasAttribute('data-mercato-aperto')&&app.dataset.centraleInterno!=='aperto'&&app.dataset.arenaInterno!=='aperto'&&app.dataset.decisioniInterno!=='aperto';
+ const city=()=>presence()&&app.dataset.scena==='citta'&&!document.querySelector('dialog[open]')&&!room()&&!app.hasAttribute('data-mercato-aperto')&&app.dataset.centraleInterno!=='aperto'&&app.dataset.arenaInterno!=='aperto'&&app.dataset.decisioniInterno!=='aperto';
  const locksRoom=()=>({sinistra:1,centro:2,quarta:3,destra:4})[document.querySelector('dialog[open][data-stanza]')?.dataset.stanza]||0;
  let current=null,track=null,nonce=0,approved=parent===window,tornDown=false,ctx=null,bus=null,limiter=null;
  const binary=new Map(),buffers=new Map(),active=new Map();let lastAmbient=-Infinity,lastLockRoom=0;
@@ -41,14 +41,9 @@
    if(kind==='thunder')stats.thunder++;else stats.zaps++;
   }).catch(()=>{stats.skipped++;});
  }
- function sendRoom(value){if(parent===window){approved=true;return;}approved=false;parent.postMessage({type:'eclissi:r80-room-music',room:value,nonce},location.origin);}
+ function sendRoom(value){approved=false;/* R98 parent owns every room score; native SFX remain local. */}
  function disposeTrack(){if(!track)return;try{if(!track.paused)stats.musicStops++;track.pause();track.src='';track.load();}catch{}track=null;}
- function musicSync(){
-  const playable=!!current&&presence()&&allowed('bgm')&&approved;
-  if(!playable){if(track&&!track.paused){track.pause();stats.musicStops++;}return;}
-  if(!track){track=new Audio(src(current+'-loop'));track.preload='auto';track.loop=true;track.volume=current==='torre'?.36:.32;track.addEventListener('playing',()=>stats.musicStarted++);}
-  if(track.paused)void track.play().catch(()=>{});
- }
+ function musicSync(){disposeTrack();/* R98: only parent BGM; no native duplicate. */}
  function sync(){if(tornDown)return;const next=room();if(next!==current){disposeTrack();stopWhere();current=next;stats.room=next;nonce++;lastAmbient=-Infinity;sendRoom(current);}else if(!presence()||!allowed('sfx'))stopWhere();
   if(!allowed('sfx'))stopWhere();else if(!city())stopWhere(k=>k==='thunder');
   const shown=current==='serrature'?locksRoom():0;if(shown!==lastLockRoom){lastLockRoom=shown;lastAmbient=-Infinity;stopWhere(k=>k!=='thunder');}
@@ -56,10 +51,10 @@
   musicSync();
  }
  window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.type==='eclissi:r80-room-music-ack'&&e.data.nonce===nonce&&e.data.room===current){approved=true;musicSync();}});
- app.addEventListener('fulmine:meteo',e=>{if(e.detail?.tipo!=='tuono'||!city())return;const v=Math.min(2,Math.max(0,Number(e.detail.variante)||0));fire('tuono-'+v,'thunder',0,[.90,.82,.74][v]*(app.dataset.r86Weather==='stabile'?.62:1));});
+ app.addEventListener('fulmine:meteo',e=>{if(e.detail?.tipo!=='tuono'||!city())return;const v=Math.min(2,Math.max(0,Number(e.detail.variante)||0));fire('tuono-'+v,'thunder',0,[.90,.82,.74][v]);});
  window.addEventListener('eclissi:lock-lightning',e=>{const d=e.detail||{},n=Number(d.room),intensity=Math.min(1,Math.max(0,Number(d.intensity)||0));if(room()!=='serrature'||!Number.isInteger(n)||n<1||n>4)return;const kind=d.kind==='unlock'?'unlock':'ambient';if(kind==='ambient'){if(performance.now()-lastAmbient<420)return;lastAmbient=performance.now();}fire('scarica-'+n,kind,n,(kind==='unlock'?.74:.43)*(.52+.48*intensity));});
  const observer=new MutationObserver(sync);observer.observe(app,{attributes:true,attributeFilter:['data-scena','data-torre-interno','data-sala-frammento','data-presente','data-mercato-aperto','data-centrale-interno','data-arena-interno','data-decisioni-interno','data-dialoghi','data-r86-weather']});
- const lockObserver=new MutationObserver(()=>{if(current==='serrature')sync();});lockObserver.observe(document.documentElement||app,{subtree:true,attributes:true,attributeFilter:['data-stanza','open']});
+ const lockObserver=new MutationObserver(sync);lockObserver.observe(document.documentElement||app,{subtree:true,attributes:true,attributeFilter:['data-stanza','open']});
  app.addEventListener('fulmine:presenza',sync);window.addEventListener('storage',e=>{if(!e.key||e.key==='eclissi_muted_bgm'||e.key==='eclissi_muted_sfx')sync();});
  document.addEventListener('visibilitychange',sync);document.addEventListener('pointerdown',unlock,true);document.addEventListener('click',unlock,true);document.addEventListener('keydown',unlock,true);
  window.addEventListener('pagehide',()=>{tornDown=true;disposeTrack();stopWhere();nonce++;current=null;sendRoom(null);if(ctx)void ctx.suspend().catch(()=>{});});

@@ -57,15 +57,20 @@ function init(){
  new MutationObserver(panorama).observe(app,{attributes:true,attributeFilter:['data-scena','data-centrale-attiva','data-selezione','data-r86-weather','data-mercato-aperto','data-torre-interno','data-centrale-interno','data-arena-interno','data-decisioni-interno','data-sala-frammento','data-presente']});
 }
 let dinamo,ultimaScena;
-const presente=()=>!app.hasAttribute('data-mercato-aperto')&&app.dataset.salaFrammento!=='aperta'&&app.dataset.centraleInterno!=='aperto'&&app.dataset.torreInterno!=='aperto'&&app.dataset.arenaInterno!=='aperto'&&app.dataset.decisioniInterno!=='aperto'&&app.dataset.presente!=='false'&&!document.hidden&&app.dataset.scena!=='home';
+const r98Rooms=new MutationObserver(panorama);r98Rooms.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['open','hidden']});
+const presente=()=>app.dataset.scena==='citta'&&!document.querySelector('dialog[open]')&&!app.hasAttribute('data-mercato-aperto')&&app.dataset.salaFrammento!=='aperta'&&app.dataset.centraleInterno!=='aperto'&&app.dataset.torreInterno!=='aperto'&&app.dataset.arenaInterno!=='aperto'&&app.dataset.decisioniInterno!=='aperto'&&app.dataset.presente!=='false'&&!document.hidden&&app.dataset.scena!=='home';
 const attivo=()=>ctx&&acceso&&soundAllowed()&&presente()&&ctx.state==='running';
 function panorama(){
  if(!ctx)return;
  const t=ctx.currentTime, scena=app.dataset.scena;
  const stable=app.dataset.r86Weather==='stabile';
- env.gain.setTargetAtTime(!presente()?0:scena==='citta'?.82:scena==='binocolo'?.57:scena==='torre'?.43:.22,t,.58);
+ // R98 strict exterior bed; action SFX connect separately.
+ env.gain.cancelScheduledValues(t);if(!presente()){
+  for(const bus of [env,pioggia,tettoPioggia,vento,acqua,fronde,dinamo]){bus.gain.cancelScheduledValues(0);bus.gain.value=0;bus.gain.setValueAtTime(0,t);}ultimaScena=scena;return;
+ }
+ env.gain.setTargetAtTime(.82,t,.18);acqua.gain.setTargetAtTime(.073,t,.15);fronde.gain.setTargetAtTime(.017,t,.15);
  vento.gain.cancelScheduledValues(t);pioggia.gain.cancelScheduledValues(t);vento.gain.setTargetAtTime(stable?.10:.30,t,.45);
- pioggia.gain.setTargetAtTime(stable?0:.014,t,.2);tettoPioggia.gain.setTargetAtTime(stable?0:1.14,t,.29);
+ if(stable){pioggia.gain.cancelScheduledValues(t);pioggia.gain.value=0;pioggia.gain.setValueAtTime(0,t);tettoPioggia.gain.cancelScheduledValues(t);tettoPioggia.gain.value=0;tettoPioggia.gain.setValueAtTime(0,t);}else{pioggia.gain.setTargetAtTime(.014,t,.2);tettoPioggia.gain.setTargetAtTime(1.14,t,.29);}
  dinamo.gain.setTargetAtTime(app.dataset.centraleAttiva==='true'?(app.dataset.selezione==='centrale'?1:.27):0,t,.28);
  if(ultimaScena!==scena&&attivo()&&ultimaScena){
    if(scena==='binocolo'||(scena==='torre'&&ultimaScena==='binocolo'))scatto(650,.055,.12);
@@ -89,7 +94,7 @@ function presenza(){
  // Hiding the host iframe does not hide its document. Stop the context even
  // when the tab is still visible, with no deferred thunder after re-entry.
  master.gain.cancelScheduledValues(ctx.currentTime);
- if(!acceso||!presente()){
+ if(!acceso||document.hidden||app.dataset.presente==='false'||app.dataset.scena==='home'){
    master.gain.setValueAtTime(0,ctx.currentTime);
    for(const src of transitori){try{src.stop();}catch{}}
    transitori.clear();
@@ -115,7 +120,8 @@ document.addEventListener('click',primoTocco,true);
 document.addEventListener('visibilitychange',applicaPreferenza);
 window.addEventListener('storage',e=>{if(e.key===preference||!e.key)applicaPreferenza();});
 applicaPreferenza();
-app.addEventListener('fulmine:presenza',presenza);
+app.addEventListener('fulmine:presenza',()=>{panorama();presenza();});
+Object.defineProperty(window,'__eclissiR98Exterior',{value:Object.freeze({snapshot:()=>({outdoor:presente(),env:env?.gain.value??0,rain:pioggia?.gain.value??0,roof:tettoPioggia?.gain.value??0,wind:vento?.gain.value??0,state:ctx?.state||'uninitialized'})})});
 window.addEventListener('pagehide',()=>{if(ctx)void ctx.suspend().catch(()=>{});});
 window.addEventListener('pageshow',presenza);
 function tuono(id){

@@ -425,11 +425,11 @@
     if(!state.ground&&!reduced?.matches && app?.querySelector){
       try{state.ground=groundMaps(app.querySelector('#base'));}catch(e){if(e.name!=='SecurityError')throw e;}
     }
-    const stable=dry(app);if(state.stable!==stable){state.stable=stable;state.next=t+(stable?14:1.8);if(stable){state.flash=-10;state.strike=null;}}
+    const stable=dry(app);if(state.stable!==stable){state.stable=stable;state.next=t+(stable?2.4:1.8);if(stable){state.flash=-10;state.strike=null;}}
     if(t>=state.next){
       const index=state.index=[0,1,0,2,1][state.count%5];
       state.flash=t;state.seed=0x913b745e + state.count*2777;state.strike=buildStrike(index,state.seed,tower,state.count);
-      state.count++; state.next=t+(stable?[23,32,19,29]:[6.1,8.2,5.4,7.6])[(state.count-1)%4];
+      state.count++; state.next=t+(stable?[9.2,12.4,8.6,11.3]:[6.1,8.2,5.4,7.6])[(state.count-1)%4];
       if(app&&typeof CustomEvent==='function'){
         app.dispatchEvent(new CustomEvent('fulmine:meteo',{detail:{tipo:'tuono',variante:index}}));
       }

@@ -250,6 +250,31 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
    source.connect(gain);gain.connect(actx.destination);sources.add(source);source.addEventListener('ended',()=>sources.delete(source),{once:true});source.start();
   }).catch(()=>{});
  }
+
+ // R102 Original synchronous mechanical piston, exact visual interval.
+ function playLift(which,duration){
+  if(ended||which!==active||document.hidden||!foleyAllowed()||!actx||actx.state!=='running')return;
+  try{
+   const sr=actx.sampleRate,length=Math.ceil(sr*duration),buffer=actx.createBuffer(1,length,sr),pcm=buffer.getChannelData(0);
+   let seed=87331,low=0,phase=0;
+   const pulse=(p,tau)=>p>=0?Math.exp(-p/tau):0;
+   for(let i=0;i<length;i++){
+    const t=i/sr,u=t/duration;seed=(Math.imul(seed,1664525)+1013904223)|0;const white=(seed>>>0)/2147483648-1;low+=(white-low)*.12;
+    phase+=2*Math.PI*(52+16*Math.sin(Math.PI*u))/sr;
+    const motor=Math.min(1,u/.12)*Math.min(1,(1-u)/.16);
+    const gear=Math.pow(Math.max(0,Math.sin(2*Math.PI*13*t)),10);
+    const start=pulse(t,.05)*(Math.sin(2*Math.PI*121*t)+.44*Math.sin(2*Math.PI*341*t));
+    const d=t-duration*.90,lock=pulse(d,.025)*(Math.sin(2*Math.PI*190*d)+.38*Math.sin(2*Math.PI*580*d));
+    const end=Math.min(1,(1-u)/.035);
+    pcm[i]=Math.max(-.9,Math.min(.9,end*(motor*(.21*Math.sin(phase)+.08*Math.sin(phase*2)+low*(.27+.34*gear))+.28*start+.29*lock)));
+   }
+   const source=actx.createBufferSource(),gain=actx.createGain();source.buffer=buffer;
+   const stored=localStorage.getItem('eclissi_volume_sfx');const v=stored!==null&&Number.isFinite(Number(stored))?Math.max(0,Math.min(100,Number(stored)))/100:1;
+   if(v<=0)return;gain.gain.value=.78*(window.__eclissiR90Output?1:v);
+   source.connect(gain);gain.connect(actx.destination);sources.add(source);source.addEventListener('ended',()=>sources.delete(source),{once:true});source.start(actx.currentTime);
+   el.dataset.r102LiftCount=String(1+Number(el.dataset.r102LiftCount||0));el.dataset.r102LiftSeconds=String(duration);
+  }catch{}
+ }
  function later(ms,fn){const t=setTimeout(()=>{timeouts.delete(t);if(!ended)fn();},ms);timeouts.add(t);}
  function roomView(spec){
   const g={...geometry,...spec.geometry};
@@ -297,7 +322,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
    const scale=reduced?.52:1;
    later(235*scale,()=>{set('scarica');electric.unlock();});
    later(720*scale,()=>{set('apertura','Il portello nel pavimento si apre.');play(spec.index,'pavimento');});
-   later(1560*scale,()=>{set('salita');play(spec.index,'pedana');});
+   later(1560*scale,()=>{set('salita');playLift(spec.index,1.15*scale);});
    later(2710*scale,()=>{set('pronto','La pedana è salita. Il baule si può aprire.');chest.disabled=false;if(active===spec.index)chest.focus({preventScroll:true});});
   }
   const moveAt=e=>{const rect=plate.getBoundingClientRect();return {x:Math.min(.98,Math.max(.02,(e.clientX-rect.left)/rect.width)),y:Math.min(.98,Math.max(.02,(e.clientY-rect.top)/rect.height))};};
@@ -485,7 +510,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
   }
   chest.addEventListener('click',()=>{
    if(state!=='pronto')return;
-   unlockSound();chest.disabled=true;set('solleva','Il baule si apre.');play(spec.index,'baule');
+   unlockSound();chest.disabled=true;set('solleva','Il baule si apre.');if(!window.EclissiRewardFx?.chestOpen('fulmine'))play(spec.index,'baule');
    later(reduced?160:560,()=>{set('aperto','Baule aperto.');if(spec.index===2)revealFoil();else void receive();});
   });
   set('inizio');choose(false);

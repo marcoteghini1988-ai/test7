@@ -253,8 +253,8 @@ function open({onClose}={}){
   wait=setTimeout(()=>{if(closed||current!==token)return;cleared=index+1;if(!replay)save(cleared);busy=false;render();(index===2?container:path).focus({preventScroll:true});},reduce.matches?80:durations[index]);
  };
  path.onclick=()=>void nextRoom();
- container.onclick=()=>{if(index!==2||cleared!==3||busy)return;held=true;fx.play('gem');render();(claim.hidden?closePrize:claim).focus({preventScroll:true});};
- claim.onclick=()=>{if(cleared!==3||!held)return;if(replay){replayClaimed=true;render();closePrize.focus({preventScroll:true});return;}if(window.EclissiAnelloCripta?.read().fragments.metallo===true)return;const earned=window.EclissiAnelloCripta?.collect('metallo');if(earned?.first)fx.play('gem');render();closePrize.focus({preventScroll:true});};
+ container.onclick=()=>{if(index!==2||cleared!==3||busy)return;held=true;if(!window.EclissiRewardFx?.chestOpen('metallo'))fx.play('gem');render();window.EclissiRewardFx?.play('reveal');(claim.hidden?closePrize:claim).focus({preventScroll:true});};
+ claim.onclick=()=>{if(cleared!==3||!held)return;if(replay){replayClaimed=true;render();closePrize.focus({preventScroll:true});return;}if(window.EclissiAnelloCripta?.read().fragments.metallo===true)return;const earned=window.EclissiAnelloCripta?.collect('metallo');if(earned?.first&&!window.EclissiRewardFx?.pickup(container,'inventory'))fx.play('gem');render();closePrize.focus({preventScroll:true});};
  closePrize.onclick=()=>{held=false;render();container.focus({preventScroll:true});};
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);rig.destroy();observer?.disconnect();fx.close();d.close();d.remove();onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(held)closePrize.click();else if(story)dismiss.click();else close();});

@@ -235,11 +235,11 @@
 .tf-room .tf-presenza .tf-presidio-posa {visibility:visible;transform:none!important;filter:none!important;animation:none!important;}
 .tf-room .tf-presenza::before {left:50%;bottom:.3%;width:43%;height:5%;background:radial-gradient(ellipse,#11110dbd 0%,#19130fa0 24%,#19130f54 51%,transparent 73%);transform:translateX(-50%) skewX(-17deg);}
 .tf-room .tf-presenza .tf-r80-reflect {transform-origin:50% 98%;transform:scaleY(-.22);opacity:.11;filter:blur(.65px);mask-image:linear-gradient(to bottom,transparent 58%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 58%,#000 100%);z-index:-1;}
-.tf-room .tf-floor[data-piano="0"] .tf-presenza {--feet-x:56%;--feet-y:83%;--person-h:23cqh;}
-.tf-room .tf-floor[data-piano="0"][data-trial-custode="done"] .tf-presenza {--feet-x:42%;--feet-y:70.8%;--person-h:20cqh;}
-.tf-room .tf-floor[data-piano="1"] .tf-presenza {--feet-x:59%;--feet-y:71%;--person-h:22cqh;}
-.tf-room .tf-floor[data-piano="1"][data-trial-custode="done"] .tf-presenza {--feet-x:58.8%;--feet-y:55.8%;--person-h:19.1cqh;}
-.tf-room .tf-floor[data-piano="2"] .tf-presenza {--feet-x:64%;--feet-y:65%;--person-h:21cqh;}
-.tf-room .tf-floor[data-piano="2"][data-trial-custode="done"] .tf-presenza {--feet-x:42%;--feet-y:51.8%;--person-h:17.9cqh;}
-.tf-room .tf-floor[data-piano="3"] .tf-presenza {--feet-x:32%;--feet-y:49.5%;--person-h:20cqh;}
+.tf-room .tf-floor[data-piano="0"] .tf-presenza {--feet-x:56%;--feet-y:83%;--person-h:28.5cqh;}
+.tf-room .tf-floor[data-piano="0"][data-trial-custode="done"] .tf-presenza {--feet-x:42%;--feet-y:70.8%;--person-h:24.5cqh;}
+.tf-room .tf-floor[data-piano="1"] .tf-presenza {--feet-x:59%;--feet-y:71%;--person-h:27cqh;}
+.tf-room .tf-floor[data-piano="1"][data-trial-custode="done"] .tf-presenza {--feet-x:58.8%;--feet-y:55.8%;--person-h:23.5cqh;}
+.tf-room .tf-floor[data-piano="2"] .tf-presenza {--feet-x:64%;--feet-y:65%;--person-h:25.8cqh;}
+.tf-room .tf-floor[data-piano="2"][data-trial-custode="done"] .tf-presenza {--feet-x:42%;--feet-y:51.8%;--person-h:22cqh;}
+.tf-room .tf-floor[data-piano="3"] .tf-presenza {--feet-x:32%;--feet-y:49.5%;--person-h:24cqh;}
 

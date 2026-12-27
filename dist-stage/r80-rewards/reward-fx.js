@@ -7,7 +7,7 @@ const media=new URL('./assets/',script.src),motion=matchMedia('(prefers-reduced-
 const names=['seal-pull','seal','tray-pull','tray','deal','flip','reveal','takeoff','arrival'];
 const buffers=new Map(),pending=new Map(),active=new Set(),recent=new Map();
 let ctx,unlocked=false;
-function allowed(){try{return localStorage.getItem('eclissi_muted_sfx')!=='true';}catch{return false;}}
+function allowed(){try{const v=localStorage.getItem('eclissi_volume_sfx');return v!==null&&Number.isFinite(Number(v))?Number(v)>0:localStorage.getItem('eclissi_muted_sfx')!=='true';}catch{return false;}}
 function unlock(){
  if(!allowed())return;
  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{ctx=new AC()}catch{return}}
@@ -27,18 +27,35 @@ function buffer(name){
  })().finally(()=>pending.delete(name));pending.set(name,req);return req;
 }
 const volumes={'seal-pull':.18,seal:.28,'tray-pull':.20,tray:.30,deal:.19,flip:.25,reveal:.30,takeoff:.24,arrival:.22};
+/* R103 physical one-shot fallback, independent from fetch timing. */
+const synth=new Map();
+function physicalBuffer(name,kind=''){
+ if(!ctx||!['chest-open','reveal','takeoff','arrival'].includes(name))return null;
+ const key=name+':'+(name==='chest-open'?kind:'');if(synth.has(key))return synth.get(key);
+ const material={fulmine:138,ghiaccio:205,vento:82,gravita:103,fuoco:94,terra:67,metallo:171,acqua:90,ombra:62,luce:115}[kind]||112;
+ const dur={'chest-open':.67,reveal:.32,takeoff:.48,arrival:.29}[name],sr=ctx.sampleRate,b=ctx.createBuffer(1,Math.ceil(sr*dur),sr),a=b.getChannelData(0);
+ let seed=43397+material,low=0;const hit=(t,at,tau)=>t>=at?Math.exp(-(t-at)/tau):0;
+ for(let i=0;i<a.length;i++){const t=i/sr,u=t/dur;seed=(Math.imul(seed,1664525)+1013904223)|0;const n=(seed>>>0)/2147483648-1;low+=(n-low)*.13;const edge=n-low;let v=0;
+  if(name==='chest-open'){const latch=hit(t,.012,.018),hinge=Math.sin(Math.PI*u)**2,stop=hit(t,.54,.055);v=(.41*edge+.23*Math.sin(2*Math.PI*material*t))*latch+.33*low*hinge*(.55+.45*Math.sin(2*Math.PI*9*t)**2)+.18*Math.sin(2*Math.PI*material*1.41*t)*hinge+.28*stop*(low+Math.sin(2*Math.PI*material*.77*t));}
+  else if(name==='takeoff'){v=(.45*low+.24*edge)*(Math.sin(Math.PI*u)**2)*(.55+.45*u);}
+  else {const h1=hit(t,.018,.042),h2=hit(t,.072,.036);const f=name==='arrival'?620:980;v=(.33*Math.sin(2*Math.PI*f*t)+.18*Math.sin(2*Math.PI*f*1.71*t)+.16*edge)*h1+(.22*Math.sin(2*Math.PI*f*1.27*t)+.12*low)*h2;}
+  a[i]=Math.max(-.9,Math.min(.9,v*Math.min(1,(1-u)/.04)));
+ }
+ synth.set(key,b);return b;
+}
+
 function play(name,meta={}){
- if(!allowed()||document.hidden||!names.includes(name))return false;
+ if(!allowed()||document.hidden||(!names.includes(name)&&name!=='chest-open'))return false;
  // Distinguish shared DOM updates which describe the same transition.
  if(meta.once){const t=performance.now(),k=name+':'+meta.once;if(t-(recent.get(k)??-1e9)<180)return false;recent.set(k,t);}
  const t=performance.now();unlock();
  const event={name,kind:meta.kind||'',count:meta.count||0,time:t};
  window.dispatchEvent(new CustomEvent('eclissi:r80-reward-sfx',{detail:event}));
- void buffer(name).then(b=>{
+ const instant=buffers.get(name)||physicalBuffer(name,meta.kind);void (instant?Promise.resolve(instant):buffer(name)).then(b=>{
   if(!b||!ctx||ctx.state!=='running'||!allowed()||document.hidden||performance.now()-t>380)return;
   const src=ctx.createBufferSource(),gain=ctx.createGain();src.buffer=b;
-  src.playbackRate.value=meta.rate||1;gain.gain.value=(volumes[name]||.2)*(meta.volume||1);
-  src.connect(gain);gain.connect(ctx.destination);active.add(src);src.onended=()=>{active.delete(src);src.disconnect();gain.disconnect()};src.start();
+  src.playbackRate.value=meta.rate||1;gain.gain.value=(name==='chest-open'?.65:(volumes[name]||.2))*(meta.volume||1);
+  src.connect(gain);gain.connect(ctx.destination);active.add(src);src.onended=()=>{active.delete(src);src.disconnect();gain.disconnect()};src.start();window.dispatchEvent(new CustomEvent('eclissi:r103-reward-played',{detail:event}));
  });return true;
 }
 function stop(){for(const src of active)try{src.stop()}catch{}active.clear()}
@@ -107,7 +124,7 @@ observer.observe(document.documentElement,{subtree:true,childList:true,attribute
 // Travel over the actual city iFrame into the actual HUD. The assets are cloned
 // from the live receipt nodes, not approximated/reconstructed. No fallback target
 // exists: stand-alone previews without a HUD cannot pretend to collect a reward.
-const targetSelectors={assetto:'#filo-dotazione',inventory:'#filo-inventario,.kit53-inventory-trigger'};
+const targetSelectors={assetto:'.helios-thread .collaudo2040-zaino,#filo-dotazione',inventory:'.helios-thread .kit53-inventory-trigger,#filo-inventario'};
 function target(kind){
  let w=window,dx=0,dy=0;
  for(let i=0;i<5;i++){
@@ -115,7 +132,7 @@ function target(kind){
    const doc=w.document;
    for(const node of doc.querySelectorAll(targetSelectors[kind]||targetSelectors.inventory)){
     const r=node.getBoundingClientRect();
-    if(r.width>0&&r.height>0&&node.getAttribute('aria-hidden')!=='true')return {doc,node,rect:r,dx,dy};
+    if(r.width>0&&r.height>0&&!node.closest('[hidden],[aria-hidden=true],[inert]')&&w.getComputedStyle(node).visibility!=='hidden'&&w.getComputedStyle(node).display!=='none')return {doc,node,rect:r,dx,dy};
    }
    if(w===w.parent||!w.frameElement)break;
    const f=w.frameElement,r=f.getBoundingClientRect();dx+=r.left+f.clientLeft;dy+=r.top+f.clientTop;w=w.parent;
@@ -165,8 +182,8 @@ function gather(root){
   const a=art(source,'assetto');if(a)out.push(a);
  }
  for(const item of root.querySelectorAll('.f1-loot .f1-item')){
-  const kind=item.dataset.kind==='repair'?'assetto':'inventory',icon=item.querySelector('.f1-loot-art img,.f1-loot-art svg');
-  const a=art(icon,kind);if(a)out.push(a);
+  const kind=item.dataset.kind==='repair'?'assetto':'inventory',icon=item.querySelector('.f1-loot-art');
+  const a=icon?visualInside(icon,kind):null;if(a)out.push(a);
  }
  return out;
 }
@@ -180,7 +197,7 @@ function fly(items,meta={}){
   const max=Math.min(120,Math.max(28,Math.max(w,h))),scale0=Math.min(1,max/Math.max(w,h));let W=w*scale0,H=h*scale0;let ox=left+(w-W)/2,oy=top+(h-H)/2;
   const cx=ox+W/2,cy=oy+H/2,r=targetNode.getBoundingClientRect(),tx=r.left+r.width/2,ty=r.top+r.height/2,dx=tx-cx,dy=ty-cy;
   Object.assign(wrap.style,{position:'fixed',left:ox+'px',top:oy+'px',width:W+'px',height:H+'px',zIndex:'2147483647',pointerEvents:'none',transformOrigin:'center center',filter:'drop-shadow(0 3px 5px #0b1118aa)'});
-  wrap.append(item);doc.body.append(wrap);
+  wrap.append(item);(doc.fullscreenElement||doc.body).append(wrap);
   const duration=motion.matches?280:680,delay=motion.matches?index*24:index*62,finalScale=Math.min(.48,Math.max(.14,Math.min(r.width/W,r.height/H)*.78));
   const anim=wrap.animate([
    {transform:'translate(0px,0px) scale(1)',opacity:1,offset:0},
@@ -213,7 +230,7 @@ document.addEventListener('click',e=>{
  // Let existing native handler decide if receipt can finish (e.g. active flip
  // guard). Only the visually closed receipt can emit a flight.
  const committed=()=>!root.isConnected||root.hidden||root.closest('[hidden]')||getComputedStyle(root).display==='none';
- setTimeout(()=>{if(committed())fly(items,{preview:delivery==='preview'});else pendingDone.delete(button);},30);
+ const until=performance.now()+1200;const check=()=>{if(committed())fly(items,{preview:delivery==='preview'});else if(performance.now()<until)setTimeout(check,40);else pendingDone.delete(button)};setTimeout(check,30);
 },{capture:true,passive:true});
 
 function landmark(root,selector='img,svg',meta={}){
@@ -225,5 +242,14 @@ function towerFlight(){play('takeoff',{kind:'tower'});}
 function towerArrival(){play('arrival',{kind:'tower'});}
 function towerReveal(){play('reveal',{once:'tower'});}
 window.addEventListener('eclissi:r74-inventory-arrival',towerArrival);
-window.EclissiRewardFx=Object.freeze({play,landmark,pickup,towerFlight,towerArrival,towerReveal,gather,fly});
+
+function sharingPreview(panel,city,i,done){
+ const paths={fulmine:['../fulmine/centrale/modulo-crediti.webp','../fulmine/frammento/pacchetto.webp','../fulmine/centrale/modulo-risorsa.webp'],luce:['../campagna/centrali/luce/modulo-crediti-luce.webp','../campagna/prismi/pacchetto-luce.svg','../campagna/centrali/luce/modulo-energia-luce.webp']};
+ const file=paths[city]?.[i];if(!file||!done)return;
+ const icon=document.createElement('img');icon.src=new URL(file,script.src).href;icon.alt='';Object.assign(icon.style,{width:'min(28vw,112px)',height:'min(28vw,112px)',display:'block',objectFit:'contain',margin:'8px auto',filter:'drop-shadow(0 3px 4px #000a)'});
+ panel.insertBefore(icon,done);icon.animate([{transform:'translateY(25px) scale(.5)',opacity:0},{transform:'translateY(0) scale(1)',opacity:1}],{duration:motion.matches?120:480});play('reveal');
+ done.addEventListener('click',()=>{const item=art(icon,i===1?'assetto':'inventory');if(item)fly([item],{preview:true});},{capture:true,once:true});
+}
+
+window.EclissiRewardFx=Object.freeze({play,landmark,pickup,towerFlight,towerArrival,towerReveal,gather,fly,sharingPreview,chestOpen(kind){play('chest-open',{kind});return true}});
 })();
