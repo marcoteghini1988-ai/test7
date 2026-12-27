@@ -1,0 +1,816 @@
+name: Diagnostic source snapshot R112
+on:
+  push:
+    branches: ['qa/r112-source-replay']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      STAGING_REQUESTED: 'true'
+      R61_SOURCE: 'true'
+      VITE_PUBLIC_BASE: /test7/
+      VITE_ASSET_ROOT: https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/assets/
+      ECLISSI_WEB_LIGHT: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Replay approved staging source without deployment
+        run: |
+          mkdir -p dist-release
+          mv dist-release dist-production
+          # R61 deliberately replays on the verified 3eba source and asset pin.
+          # Other releases keep their existing R59 legacy branch; its adapter pair must match that source.
+          if [[ "$R61_SOURCE" == true ]]; then
+            [[ "$VITE_ASSET_ROOT" == *3eba50c514bfe0c212ac690123667e8730fe7da0* ]]
+          elif [[ "$VITE_ASSET_ROOT" == *3eba50c514bfe0c212ac690123667e8730fe7da0* ]]; then
+            stage_base=651924dda21f7a7c89bab02fbf7c14c36b6aa4e2
+            git fetch --no-tags --depth=1 origin "$stage_base"
+            git restore --source="$stage_base" --worktree -- src public scripts/copy-release-public.mjs scripts/staging/r40-assetto/install40.py scripts/staging/r55-original-models/install55-source.py
+            export VITE_ASSET_ROOT="https://raw.githubusercontent.com/marcoteghini1988-ai/test7/20002095ff5521968abc06248576c39e2bd9dccc/public/assets/"
+          fi
+          echo 'f8b25aa5916cd24828fd005eb73c56d76fd71d1abb335252f8a4e94a25421ef4  scripts/staging/rifiniture-20261222/assets.tar.gz' | sha256sum --check
+          tar -xzf scripts/staging/rifiniture-20261222/assets.tar.gz
+          echo 'd9e5d87a79a8a860f9ec52fa7d9334da5a0cf92d8aada476262af6e2c7374aad  scripts/staging/citta-volumi-r2-22/assets.tar.gz' | sha256sum --check
+          tar -xzf scripts/staging/citta-volumi-r2-22/assets.tar.gz
+          echo '5af73bcf0b7579a5a9f54b04de3e9dab62d1e5585a308a9c08c5ed8aa11e2996  scripts/staging/citta-r3-22/assets.tar.gz' | sha256sum --check
+          tar -xzf scripts/staging/citta-r3-22/assets.tar.gz
+          r4_bundle="$(mktemp)"
+          base64 --decode scripts/staging/metallo-conchiglia-r4/bundle.tar.gz.b64 > "$r4_bundle"
+          echo "221c0883da9bfecda2e4399a17c2829d0e97b12d3525389ad1b1e14f83cdaff8  $r4_bundle" | sha256sum --check
+          tar -xzf "$r4_bundle"
+          rm -f "$r4_bundle"
+          idrante_bundle="$(mktemp)"
+          base64 --decode scripts/staging/idrante-20261222/bundle.tar.gz.b64 > "$idrante_bundle"
+          echo "065f8f324feafdda6fe79bde619a3898f5d51d1c7de104b9b4fda5c3be3d7e54  $idrante_bundle" | sha256sum --check
+          tar -xzf "$idrante_bundle"
+          rm -f "$idrante_bundle"
+          hd_bundle="$(mktemp)"
+          base64 --decode scripts/staging/hd-citta-22/bundle-a.b64 > "$hd_bundle"
+          base64 --decode scripts/staging/hd-citta-22/bundle-b.b64 >> "$hd_bundle"
+          echo "7d83741f1def9e5fd2da5e97e4647ef36840784a94a07e91905c2c18c41b27fb  $hd_bundle" | sha256sum --check
+          tar -xzf "$hd_bundle"
+          rm -f "$hd_bundle"
+          ombra_bundle="$(mktemp)"
+          base64 --decode scripts/staging/ombra-r2/bundle.tar.gz.b64 > "$ombra_bundle"
+          echo "06845d2c2f3c89d5fd79ecd3e71e48c42b530ce3def1044149fe22b07bd1f4b1  $ombra_bundle" | sha256sum --check
+          tar -xzf "$ombra_bundle"
+          rm -f "$ombra_bundle"
+          metallo_bundle="$(mktemp)"
+          cat scripts/staging/metallo-r1/bundle-00.bin > "$metallo_bundle"
+          cat scripts/staging/metallo-r1/bundle-01.bin >> "$metallo_bundle"
+          echo "3d2fa1bf597c9d2013cfdf5094039412b2396d7d72c3ac35a6aec3dd335bcf1a  $metallo_bundle" | sha256sum --check
+          tar -xzf "$metallo_bundle"
+          rm -f "$metallo_bundle"
+          elementi_bundle="$(mktemp)"
+          cat scripts/staging/elementi-r1/bundle-00.bin scripts/staging/elementi-r1/bundle-01.bin > "$elementi_bundle"
+          echo "4b29a06a0cec7bb016856a37d599b1d23515ca35771f069d1fe45f8f5f0b5f61  $elementi_bundle" | sha256sum --check
+          tar -xzf "$elementi_bundle"
+          rm -f "$elementi_bundle"
+          refinements_bundle="$(mktemp)"
+          base64 --decode scripts/staging/raffinamenti-r2/bundle.tar.gz.b64 > "$refinements_bundle"
+          echo "02a9870bc945119615efe289fe8dc37c771610fea31f4581a8f41df0dfbc5434  $refinements_bundle" | sha256sum --check
+          tar -xzf "$refinements_bundle"
+          rm -f "$refinements_bundle"
+          r3_bundle="$(mktemp)"
+          base64 --decode scripts/staging/raffinamenti-r3/bundle.tar.gz.b64 > "$r3_bundle"
+          echo "e00b95d8dede84b02e054e61be8ef54de76ab0861a4fe2e51ca943c7a8fa496c  $r3_bundle" | sha256sum --check
+          tar -xzf "$r3_bundle"
+          rm -f "$r3_bundle"
+          python3 - <<'R3_TRANSITION_FINAL'
+          from pathlib import Path
+          p=Path('scripts/staging/raffinamenti-r3/cantiere/install.py')
+          s=p.read_text()
+          old="shaftOut=smooth((t-.72)/.15)"
+          if old in s:s=s.replace(old,"shaftOut=smooth((t-.72)/.10)")
+          assert s.count("shaftOut=smooth((t-.72)/.10)")==1
+          marker="s=s.replace('scale(${1+.33*distance})','scale(${1+.38*distance})')"
+          assert s.count(marker)==1
+          s=s.replace(marker,"s=s.replace('setScene(source,1-shaftIn,1+.15*board);setScene(destination,shaftOut,1+.10*(1-leave));','setScene(source,shaftOut>0?0:1,1+.15*board);setScene(destination,shaftOut>0?1:0,1+.10*(1-leave));')\n"+marker)
+          p.write_text(s)
+          R3_TRANSITION_FINAL
+          pressa_bundle="$(mktemp)"
+          base64 --decode scripts/staging/pressa-caveau/bundle.tar.gz.b64 > "$pressa_bundle"
+          echo "e42cbefbd5405edbd873e76bf02e584c26737b4a03190966031d3bfc1e34d04f  $pressa_bundle" | sha256sum --check
+          tar -xzf "$pressa_bundle"
+          rm -f "$pressa_bundle"
+          interiors_bundle="$(mktemp)"
+          base64 --decode scripts/staging/interiors-r1/ghiaccio-terra-mappa.tar.gz.b64 > "$interiors_bundle"
+          echo "5be2fa42a4e134fff15e4fb005db0e2f38d1d6c1cca4dc5ac8bf36d632760ea9  $interiors_bundle" | sha256sum --check
+          tar -xzf "$interiors_bundle"
+          rm -f "$interiors_bundle"
+          interiors_bundle="$(mktemp)"
+          base64 --decode scripts/staging/interiors-r1/vento-fuoco-gravita.tar.gz.b64 > "$interiors_bundle"
+          echo "c105409550f37c7102e8237d38521119090e9632c72510b51c38b045002c5e7d  $interiors_bundle" | sha256sum --check
+          tar -xzf "$interiors_bundle"
+          rm -f "$interiors_bundle"
+          staging_src="$(mktemp -d)"
+          cp -a src "$staging_src/src"
+          trap 'rm -rf src; mv "$staging_src/src" src; rmdir "$staging_src"' EXIT
+          # Adapt only the stage installer to the current native Falco rarity record.
+          python3 - <<'CRYPT_COMPAT_PY'
+          from pathlib import Path
+          p=Path('scripts/staging/sblocca-native.py')
+          s=p.read_text()
+          old='  const owned=(collection?.cards||[]).some(c=>c.shipId===g.motherId);'
+          new='  const card=(collection?.cards||[]).find(c=>c.shipId===g.motherId),owned=!!card;'
+          before='  const owned=stageAccess()&&!g.designPending||(collection?.cards||[]).some(c=>c.shipId===g.motherId);'
+          after='  const card=(collection?.cards||[]).find(c=>c.shipId===g.motherId),owned=stageAccess()&&!g.designPending||!!card;'
+          if new in Path('src/overhaul/cryptProgression.js').read_text():
+           assert s.count(old)==1 and s.count(before)==1
+           s=s.replace(old,new,1).replace(before,after,1)
+          else:
+           crypt=Path('src/overhaul/cryptProgression.js').read_text()
+           current=next((line for line in crypt.splitlines() if "const card=['N00','E02'].includes(g.motherId)?" in line and "owned=!!card;" in line),None)
+           if current:
+            assert s.count(old)==1 and s.count(before)==1
+            s=s.replace(old,current,1).replace(before,current.replace("owned=!!card;","owned=stageAccess()&&!g.designPending||!!card;"),1)
+          Path('/tmp/eclissi-sblocca-native-compatible.py').write_text(s)
+          CRYPT_COMPAT_PY
+          STAGE_NATIVE_UNLOCKS=1 python3 /tmp/eclissi-sblocca-native-compatible.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/sblocca-campagna.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/sblocca-modalita.py .
+          STAGE_NATIVE_UNLOCKS=1 python3 scripts/staging/sblocca-escalation.py .
+          STAGE_NATIVE_UNLOCKS=1 python3 scripts/staging/sblocca-collezione.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r50-crypt-gravity/install50.py .
+          STAGE_NATIVE_UNLOCKS=1 node scripts/staging/frammento/prepara.mjs .
+          STAGE_NATIVE_UNLOCKS=1 node scripts/staging/fulmine/quattro-serrature/limit-source.mjs .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/fulmine/arena/integra-prove.mjs .
+          STAGE_NATIVE_UNLOCKS=1 python3 scripts/staging/fulmine/voltera-premi/install.py .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/fulmine/voltera-scena/prepara.mjs .
+          STAGE_NATIVE_UNLOCKS=1 python3 scripts/staging/home-guide/install.py .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/home-guide/robot-simbolo.mjs .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/home-return/integra.mjs source .
+          node scripts/staging/verifica-sblocco.mjs .
+          STAGE_NATIVE_UNLOCKS=1 python3 scripts/staging/home-prism/install.py .
+          STAGE_NATIVE_UNLOCKS=1 node scripts/staging/fulmine/voltera-shop-prismi/integra.mjs .
+          STAGE_NATIVE_UNLOCKS=1 python3 scripts/staging/home-prism-direct/install.py .
+          STAGE_NATIVE_UNLOCKS=1 python3 scripts/staging/home-currency/install.py .
+          python3 - <<'CRYPT_200_COMPAT_PY'
+          from pathlib import Path
+          p=Path('scripts/staging/cripta-duecento/install.py')
+          s=p.read_text()
+          if 'motherRarity:' in Path('src/overhaul/cryptProgression.js').read_text():
+           changes=[
+            ('  const owned=stageAccess()&&!g.designPending||(collection?.cards||[]).some(c=>c.shipId===g.motherId);','  const card=(collection?.cards||[]).find(c=>c.shipId===g.motherId),owned=stageAccess()&&!g.designPending||!!card;'),
+            ('  const machineOwned=(collection?.cards||[]).some(c=>c.shipId===g.motherId);','  const card=(collection?.cards||[]).find(c=>c.shipId===g.motherId),machineOwned=!!card;'),
+            ('guardian,owned:record.owned,job:record.job,','guardian,owned:record.owned,motherRarity:record.motherRarity,job:record.job,'),
+            ('guardian,owned:record.owned,machineOwned:record.machineOwned,job:record.job,','guardian,owned:record.owned,machineOwned:record.machineOwned,motherRarity:record.motherRarity,job:record.job,')]
+           crypt=Path('src/overhaul/cryptProgression.js').read_text()
+           current=next((line for line in crypt.splitlines() if "const card=['N00','E02'].includes(g.motherId)?" in line and "owned=stageAccess()" in line),None)
+           for old,new in changes:
+            assert s.count(old)==1,(old,s.count(old))
+            if current and "owned=stageAccess()" in new and "const card=" in new:new=current
+            if current and "machineOwned=!!card;" in new and "const card=" in new:new=current.replace("owned=stageAccess()&&!g.designPending||!!card;","machineOwned=!!card;")
+            s=s.replace(old,new,1)
+          Path('/tmp/eclissi-cripta-duecento-compatible.py').write_text(s)
+          CRYPT_200_COMPAT_PY
+          STAGE_NATIVE_UNLOCKS=1 python3 /tmp/eclissi-cripta-duecento-compatible.py .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/fulmine/arena-premi-elemento/integra.mjs source .
+          STAGE_NATIVE_UNLOCKS=1 node scripts/staging/base-shop-citta/install.mjs .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/base-arene-citta/integra.mjs source .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/casa-specchi-duelli/integra.mjs .
+          STAGE_NATIVE_UNLOCKS=1 node scripts/staging/base-shop-citta/upgrade.mjs .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/shop-residenti-fix/install.mjs .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/shop-proporzioni-home/install.mjs .
+          STAGE_NATIVE_UNLOCKS=1 python3 scripts/staging/hangar-tecnici-locali/install.py .
+          STAGE_NATIVE_UNLOCKS=1 node scripts/staging/arena-ingressi-addetti/integra.mjs .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/arena-addetti-avanti/install.mjs .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/hangar-tecnici-banchi/install.mjs .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/biblioteca-finestra/integra.mjs .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/cripta-custode-anello/integra.mjs .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/cripta-guida-ingresso/install.mjs .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/centrale-luce-immersione/integra.mjs source .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/luce-hud-esterno/integra.mjs source .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/home-scene/revisione.mjs .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/stanze-hud/source.mjs .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/arene-r3/install.mjs source .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/cripta-iva/install.mjs .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/mappa-uscita-citta/install.mjs source .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/premi-luce/install.mjs .
+          node --test scripts/staging/conchiglia-wallet/core.test.mjs
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/conchiglia-wallet/install.mjs .
+          STAGE_NATIVE_UNLOCKS=1 python3 scripts/staging/conferme-home/install.py .
+          # The regional installer already uses the approved deck sleeve component.
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('scripts/staging/shop-menu/install.py')
+          s=p.read_text()
+          s=s.replace('display.map(d=><span className="deck-spine" key={d.id}><Face id={d.cards[0]} eager/></span>)','display.map(d=><TerritoryDeckSleeve key={d.id} market={market} id={d.cards[0]} eager/>)')
+          s=s.replace("caseDecks.map((d,i)=><span className=\"deck-spine\" key={d.id+'-'+i}><Face id={d.cards[0]} eager/></span>)","caseDecks.map((d,i)=><TerritoryDeckSleeve key={d.id+'-'+i} market={market} id={d.cards[0]} eager/>)")
+          p.write_text(s)
+          PY
+          STAGE_NATIVE_UNLOCKS=1 python3 scripts/staging/shop-menu/install.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/idrante/install.py .
+          # Idrante: actual battle presentation and player collection.
+          python3 - <<'IDRANTE_FX_PY'
+          from pathlib import Path
+          import sys
+          root=Path(sys.argv[1] if len(sys.argv)>1 else '.')
+          def edit(path,*pairs,prepend=''):
+           p=root/path;s=p.read_text()
+           for a,b in pairs:
+            if s.count(a)!=1:raise SystemExit(f'Idrante FX: anchor {path}: {a[:90]} ({s.count(a)})')
+            s=s.replace(a,b)
+           p.write_text(prepend+s)
+          # The player's real Assetto lists this separate collection array, not the
+          # generic acquisition registry. Never add it to the purchasable registry.
+          edit('src/fleetNext/nextDeckLoadout.js',
+           ("import {IDRANTE_ID} from './idranteCard.js';","import {IDRANTE,IDRANTE_ID} from './idranteCard.js';"),
+           ('export const NEXT_WEAPON_COLLECTION_CARDS=CURRENT_WEAPON_CARDS;','export const NEXT_WEAPON_COLLECTION_CARDS=Object.freeze([...CURRENT_WEAPON_CARDS,IDRANTE]);'))
+          edit('src/overhaul/bossDecks.js',
+           ("const valid=OFFICIAL_CARD_CATALOG.filter(c=>c.pool!=='boss'","const valid=OFFICIAL_CARD_CATALOG.filter(c=>c.id!==IDRANTE_ID&&c.pool!=='boss'"),
+           prepend="import {IDRANTE_ID} from '../fleetNext/idranteCard.js';\n")
+          # Keep historic 30-card Water variant counts unchanged.
+          edit('src/waterWeaponSpec.js',
+           ("isobar:'isobaric-water-pressure-pulse'});","isobar:'isobaric-water-pressure-pulse',hydrant:'hydrant-dual-nozzle-water'});"),
+           ("export const WATER_MOTIFS=Object.freeze({","export const WATER_MOTIFS=Object.freeze({\n [WATER_WEAPON_KINDS.hydrant]:[null,null,null,'hydrant-pressurized-pulse-and-spray'],"),
+           ("export const waterWeaponVariant=id=>WATER_WEAPON_VARIANTS.find(c=>c.id===id)||null;","const HYDRANT_VARIANT=Object.freeze({id:IDRANTE_ID,kind:'hydrant',tier:3,rarity:'Leggendaria',elementId:'refrigerant'});\nexport const waterWeaponVariant=id=>id===IDRANTE_ID?HYDRANT_VARIANT:WATER_WEAPON_VARIANTS.find(c=>c.id===id)||null;"),
+           ("export const WATER_TWIN_GAP_MS=430;","export const WATER_HYDRANT_GAP_MS=960;\nexport const WATER_TWIN_GAP_MS=430;"),
+           (" const c=waterWeaponVariant(id);if(!c)return null;",""" const c=waterWeaponVariant(id);if(!c)return null;
+           if(id===IDRANTE_ID)return Object.freeze({...c,cardId:id,familyId:id,kind:WATER_WEAPON_KINDS.hydrant,
+            approved:true,elementNature:'liquid-water',flowTier:0,chargeMs:180,flightMs:780,impactMs:920,scale:1,impactScale:1,
+            sequence:WATER_MOTIFS[WATER_WEAPON_KINDS.hydrant][3],core:'#ddfcff',glow:'#65d9e8',secondary:'#217a99',
+            sound:Object.fromEntries(['charge','fire','impact','block','contact'].map(phase=>[phase,'water-flow2-hydrant_'+phase+'_3']))});"""),
+           (" const abyss=p.kind===WATER_WEAPON_KINDS.abyss,",""" if(p.kind===WATER_WEAPON_KINDS.hydrant){
+            const k=(1-Math.exp(-age/15))*Math.exp(-age/170),dir=s.who==='A'?-1:1,side=(s.impactIndex||0)===0?-1:1;
+            return {...zero,x:reduced?0:side*k*3.1,y:reduced?0:dir*k*7.8,roll:reduced?0:side*k*3.7,
+             pitch:reduced?0:dir*k*3.6,light:Math.exp(-age/140)*(reduced?.035:.14),thrust:reduced?0:k*.31};
+           }
+           const abyss=p.kind===WATER_WEAPON_KINDS.abyss,"""),
+           prepend="import {IDRANTE_ID} from './fleetNext/idranteCard.js';\n")
+          edit('src/maglioBattleVisuals.js',
+           ("WATER_TWIN_GAP_MS,WATER_TRACKING_GAP_MS}","WATER_TWIN_GAP_MS,WATER_TRACKING_GAP_MS,WATER_HYDRANT_GAP_MS}"),
+           ("export function weaponEffectProfile(id,shot){\n const definition", "export function weaponEffectProfile(id,shot){\n if(id===IDRANTE_ID)return waterWeaponEffectProfile(id,shot);\n const definition"),
+           ("delayMs:windArea?groupStart:waterWeaponVariant(event.cardId)?.kind==='twin'?", "delayMs:windArea?groupStart:event.cardId===IDRANTE_ID?groupStart+impactIndex*WATER_HYDRANT_GAP_MS:waterWeaponVariant(event.cardId)?.kind==='twin'?"),
+           ("name:WEAPON_NEAR_FINAL_BY_ID[shot.cardId].name,","name:shot.cardId===IDRANTE_ID?IDRANTE.nome:WEAPON_NEAR_FINAL_BY_ID[shot.cardId].name,"),
+           prepend="import {IDRANTE,IDRANTE_ID} from './fleetNext/idranteCard.js';\n")
+          edit('src/weaponKinematics.js',
+           (" if(!['A','B'].includes(shot?.who))return null;",""" if(!['A','B'].includes(shot?.who))return null;
+           if(shot.cardId===IDRANTE_ID){
+            const index=(shot.impactIndex||0)%2,x=index===0?145:305;
+            return {x:shot.who==='A'?x:450-x,y:shot.who==='A'?812:-12,
+             edge:shot.who==='A'?'player-launch-band':'opponent-launch-band',port:index===0?1:3};
+           }"""),
+           prepend="import {IDRANTE_ID} from './fleetNext/idranteCard.js';\n")
+          # Two compact pressurised slugs of real liquid rather than a glow/laser:
+          # each event draws a separate turbulent water pulse, silver foam, spray and splash.
+          edit('src/waterWeaponRenderer.js',
+           ("const bend=h.family==='twin'?","const bend=h.family==='hydrant'?Math.sin(t*Math.PI)*(h.impactIndex%2?-1:1)*12:h.family==='twin'?"),
+           ("export function drawWaterWeaponFlight(ctx,h,age,to,{reduced=false}={}){","""function hydrantJet(ctx,h,age,to,reduced){
+           const seed=weaponVisualSeed(h),time=age*.017,n=reduced?15:36;
+           const direction={x:to.x-h.originX,y:to.y-h.originY},length=Math.hypot(direction.x,direction.y)||1;
+           const normal={x:-direction.y/length,y:direction.x/length};
+           const trail=Math.min(age,255);
+           const make=(offset=0,phase=0)=>Array.from({length:n},(_,i)=>{
+            const u=i/(n-1),ms=Math.max(0,age-trail*(1-u)),p=waterWeaponFlightPoint(h,ms,to);
+            const a=offset*(.28+u*.72)+Math.sin(u*19-time*2+phase)*(1.3+u*1.6)+Math.sin(u*37-time*3+phase)*.7;
+            return {x:p.x+normal.x*a,y:p.y+normal.y*a};
+           });
+           const spine=make(),width=u=>(3.2+Math.sin(Math.PI*u)**.62*14+u*2.7)*(1+.15*Math.sin(u*25-time));
+           ribbon(ctx,spine,width,'15,88,122',.7);
+           ribbon(ctx,make(-1.3,1),u=>width(u)*.79,'61,165,196',.66);
+           ribbon(ctx,make(1.2,2),u=>width(u)*.48,'173,231,247',.69);
+           // Moving specular pockets within the water, not parallel laser lines.
+           for(let j=0;j<(reduced?4:12);j++){
+            const pts=make((j-5.5)*2.1,j*.9),start=(Math.floor(age*.04)+j*5)%(n-7);
+            ribbon(ctx,pts.slice(start,start+7),u=>Math.sin(Math.PI*u)*(.65+j%3*.55),'233,252,252',.49);
+           }
+           for(let j=0;j<(reduced?14:84);j++){
+            const u=(seededUnit(seed,j+2110)+age*.0022)%1,p=spine[Math.min(n-1,Math.floor(u*n))];
+            const spread=(seededUnit(seed,j+2150)*2-1)*(6+u*21),r=.7+seededUnit(seed,j+2210)*2.1;
+            droplet(ctx,p.x+normal.x*spread,p.y+normal.y*spread,r,.22+u*.62,1.3+u*.6,Math.atan2(direction.y,direction.x));
+            if(j%3===0)foam(ctx,p.x+normal.x*spread*.46,p.y+normal.y*spread*.46,.8+r*.46,.55+u*.35);
+           }
+           const nose=spine.at(-1),angle=Math.atan2(direction.y,direction.x);
+           for(let j=0;j<(reduced?6:19);j++){const v=(j-9)*1.7;droplet(ctx,nose.x+normal.x*v,nose.y+normal.y*v,1.2+Math.sin(time+j)**2*2.3,.88,1.65,angle);}
+          }
+          export function drawWaterWeaponFlight(ctx,h,age,to,{reduced=false}={}){"""),
+           (" if(h.family==='tracking'){trackingJet(ctx,h,age,to,reduced);ctx.restore();return;}"," if(h.family==='hydrant'){hydrantJet(ctx,h,age,to,reduced);ctx.restore();return;}\n if(h.family==='tracking'){trackingJet(ctx,h,age,to,reduced);ctx.restore();return;}"),
+           ("export function drawWaterWeaponContact(ctx,h,age,p,{reduced=false}={}){","""function hydrantContact(ctx,h,age,r,fade,reduced){
+           const t=age/1000,k=1-Math.exp(-t*14),early=Math.exp(-t*3.4),seed=weaponVisualSeed(h);
+           // Heavy water hits the hull, bends outward and collapses into real spray.
+           for(let j=0;j<(reduced?3:8);j++){
+            const side=j%2?-1:1;
+            const pts=Array.from({length:22},(_,i)=>{const u=i/21;return {
+             x:side*u*(46+j*2.1)*k,
+             y:-(12+3*j)*Math.sin(u*Math.PI)*k*early+u*u*(18*t+14*t*t)+Math.sin(u*19-t*22+j)*1.7
+            };});
+            ribbon(ctx,pts,u=>(1-u)**.44*(6.4+j*.27)*early,'43,150,184',fade*.55);
+            ribbon(ctx,pts.slice(3,19),u=>Math.sin(Math.PI*u)*1.75,'218,251,250',fade*.68);
+            for(let i=3;i<21;i+=(reduced?5:3))foam(ctx,pts[i].x,pts[i].y,1.05+(i%3)*.65,fade*.8);
+           }
+           for(let i=0;i<(reduced?16:94);i++){
+            const a=seededUnit(seed,i+3500)*TAU,v=65+seededUnit(seed,i+3600)*82,
+             x=Math.cos(a)*v*t,y=Math.sin(a)*v*t*.45-(30+seededUnit(seed,i+3700)*42)*t+105*t*t;
+            droplet(ctx,x,y,.7+seededUnit(seed,i+3800)*2.3,fade*.92,1.4+early*.5,a);
+           }
+           ramContact(ctx,{...h,flowTier:0},age,r,fade*.7,reduced);
+          }
+          export function drawWaterWeaponContact(ctx,h,age,p,{reduced=false}={}){"""),
+           (" ['low','high','lateral','isobar'].includes(h.family)?tidalContact", " h.family==='hydrant'?hydrantContact(ctx,h,age,r,fade,reduced):['low','high','lateral','isobar'].includes(h.family)?tidalContact"))
+          edit('src/waterWeaponAudio.js',
+           (" if(['low','high','lateral','isobar'].includes(kind)){",""" if(kind==='hydrant'){
+            if(phase==='charge')return {haptic:[5,16,5],voices:[v('noise',400,1100,.18,.04)]};
+            if(phase==='fire')return {haptic:[14,8,7],voices:[v('noise',3200,740,.31,.085),v('sine',85,50,.09,.024)]};
+            if(phase==='impact')return {haptic:[23,12,8],voices:[v('noise',4100,420,.55,.09),v('noise',1800,390,.18,.043,.07)]};
+            if(phase==='block')return {haptic:[9,11,4],voices:[v('noise',3400,750,.23,.055)]};
+            return {haptic:[4],voices:[v('noise',1800,500,.11,.016)]};
+           }
+           if(['low','high','lateral','isobar'].includes(kind)){"""),
+           ("(abyss|twin|dualfeed|fan|tracking|ram|low|high|lateral|isobar)_(charge","(abyss|twin|dualfeed|fan|tracking|ram|low|high|lateral|isobar|hydrant)_(charge"),
+           (" const impact=plan.phase==='impact',launch=plan.phase==='fire',twin="," const hydrant=plan.family===WATER_WEAPON_KINDS.hydrant;\n const impact=plan.phase==='impact',launch=plan.phase==='fire',twin="),
+           ("+(tracking?16127:ram?21371:","+(hydrant?31921:tracking?16127:ram?21371:"),
+           ("const grain=tracking?","const grain=hydrant?.48+.52*Math.sin(t*89+Math.sin(t*161)*2)**2:tracking?"))
+          # Real source rendering path must not use a card-definition table that only
+          # holds the old historic families.
+          IDRANTE_FX_PY
+          cat > src/idranteFx.test.js <<'IDRANTE_FX_TEST'
+          import test from 'node:test';
+          import assert from 'node:assert/strict';
+          import {IDRANTE_ID,IDRANTE} from './fleetNext/idranteCard.js';
+          import {NEXT_WEAPON_COLLECTION_CARDS,NEXT_NEW_WEAPON_BY_ID} from './fleetNext/nextDeckLoadout.js';
+          import {BOSS_DECKS} from './overhaul/bossDecks.js';
+          import {createFleetNextBattle,resolveFleetNextTurn} from './fleetNext/combat.js';
+          import {HP_SYNC_RULESET} from './fleetNext/hpSynchronization.js';
+          import {fleetWeaponProjectiles,weaponEffectProfile,weaponResolutionMs,maglioPresentationBerths} from './maglioBattleVisuals.js';
+          import {waterWeaponEffectProfile,waterWeaponVisualHit,WATER_HYDRANT_GAP_MS,WATER_WEAPON_KINDS} from './waterWeaponSpec.js';
+          import {waterWeaponFlightPoint,drawWaterWeaponFlight,drawWaterWeaponContact} from './waterWeaponRenderer.js';
+          import {weaponLaunchOrigin} from './weaponKinematics.js';
+          import {cinematicStyle} from './weaponCinematicStyle.js';
+          import {waterWeaponSoundPlan,synthesizeWaterAudio} from './waterWeaponAudio.js';
+          import {weaponHapticPattern} from './weaponHaptics.js';
+          function battle(ids){
+           const b=createFleetNextBattle({shipA:'C02',shipB:'C01',raritaA:'Leggendaria',raritaB:'Leggendaria',supportRosterA:[],supportRosterB:[],mode:'pvp',ruleset:HP_SYNC_RULESET,deckA:[],deckB:[],seed:12912,nowMs:0,robotAttackOverhaul:true,robotIndependentHits:true});
+           b.sides.A.hand=ids;b.sides.B.ships[0].hp=5000;b.sides.B.ships[0].maxHp=5000;
+           const r=resolveFleetNextTurn(b,'A',{cards:ids.map((_,i)=>i),pass:true},b.turnStartedAtMs+1000);assert.equal(r.ok,true,r.reason);return {r,b};
+          }
+          test('Real Assetto lists the exclusive without making it buyable or granting it to bosses',()=>{
+           assert.ok(NEXT_WEAPON_COLLECTION_CARDS.includes(IDRANTE));assert.equal(NEXT_NEW_WEAPON_BY_ID[IDRANTE_ID],undefined);
+           assert.ok(!JSON.stringify(BOSS_DECKS).includes(IDRANTE_ID));
+          });
+          test('Actual battle event generates exactly one or two spaced water projectiles',()=>{
+           for(const ids of [[IDRANTE_ID],[IDRANTE_ID,'weapon-confirmed-refrigerant-gemellata']]){
+            const {r,b}=battle(ids),shots=fleetWeaponProjectiles(r.events).filter(s=>s.cardId===IDRANTE_ID);
+            assert.equal(shots.length,ids.length);assert.ok(shots.every(s=>s.nominalDamage===100&&s.fires));
+            const profile=weaponEffectProfile(IDRANTE_ID,shots[0]);assert.equal(profile.kind,WATER_WEAPON_KINDS.hydrant);
+            assert.equal(cinematicStyle(profile).motif,'hydrant-pressurized-pulse-and-spray');
+            assert.ok(weaponResolutionMs(r.events,ids)>shots.at(-1).delayMs+profile.flightMs);
+            if(shots.length===2){
+             assert.equal(shots[1].delayMs-shots[0].delayMs,WATER_HYDRANT_GAP_MS);
+             assert.ok(WATER_HYDRANT_GAP_MS>profile.flightMs);
+             assert.notEqual(weaponLaunchOrigin(shots[0]).x,weaponLaunchOrigin(shots[1]).x);
+            }
+            assert.ok(shots.every(s=>weaponLaunchOrigin(s).y>800));
+            assert.equal(weaponLaunchOrigin({...shots[0],who:'B'}).y,-12);
+            const berths=maglioPresentationBerths(b.sides.A,ids,b.ply,shots,r.battle.sides.A);
+            assert.ok(berths.some(x=>x?.sourceCardId===IDRANTE_ID));
+           }
+          });
+          test('Liquid flight and hull contact render changing geometry without phantom hits',()=>{
+           const shot={cardId:IDRANTE_ID,who:'A',impactIndex:0,actualDamage:100,fires:true,targetKind:'part',targetId:'weapons'};
+           const p=weaponEffectProfile(IDRANTE_ID,shot),from=weaponLaunchOrigin(shot),h=waterWeaponVisualHit(p,shot,from),to={x:225,y:190,radius:23};
+           assert.deepEqual(waterWeaponFlightPoint(h,0,to),{x:from.x,y:from.y});assert.deepEqual(waterWeaponFlightPoint(h,p.flightMs,to),{x:to.x,y:to.y});
+           const frames=[],make=()=>new Proxy({},{
+             get(_t,k){return (...a)=>{if(a.some(n=>typeof n==='number'&&!Number.isFinite(n)))throw Error('invalid canvas geometry');frames.push([k,...a]);}},
+             set(){return true;}
+           });
+           drawWaterWeaponFlight(make(),h,330,to);assert.ok(frames.filter(x=>x[0]==='ellipse').length>20);
+           const a=JSON.stringify(frames);frames.length=0;drawWaterWeaponFlight(make(),h,410,to);assert.notEqual(JSON.stringify(frames),a);
+           frames.length=0;drawWaterWeaponContact(make(),h,180,to);assert.ok(frames.filter(x=>x[0]==='ellipse').length>15);
+           frames.length=0;drawWaterWeaponContact(make(),{...h,blocked:true,actualDamage:0},120,to);assert.ok(frames.length>10);
+          });
+          test('Each launch and contact has a scoped water sound and haptic cue',()=>{
+           const p=waterWeaponEffectProfile(IDRANTE_ID);
+           for(const phase of ['charge','fire','impact','block','contact']){
+            const plan=waterWeaponSoundPlan(p.sound[phase]);assert.equal(plan.family,WATER_WEAPON_KINDS.hydrant);
+            const pcm=synthesizeWaterAudio(plan,{sampleRate:12000});
+            assert.ok(pcm.channels.every(c=>c.some(x=>Math.abs(x)>0)&&c.every(Number.isFinite)));
+            assert.ok(weaponHapticPattern(p.kind,phase,3).length>0);
+           }
+          });
+          IDRANTE_FX_TEST
+          node --test src/idrante.test.js src/idranteFx.test.js src/fleetNextMultiWeapons.test.js
+          python3 - <<'BOSS_TERRAIN_PY'
+          from pathlib import Path
+          p=Path('src/cardTextPresentation.js')
+          s=p.read_text()
+          a="export function localizedCardText(definition,locale=getCardTextLocale()){\n if(!definition)return null;"
+          b=a+"\n // Ambient terrains and some support records have a code/name but no card id.\n // Illustration registries accept string IDs; preserve the real catalog record.\n if(typeof definition.id!=='string')definition={...definition,id:''};"
+          if s.count(a)!=1: raise SystemExit('Missing terrain presentation anchor')
+          p.write_text(s.replace(a,b))
+          BOSS_TERRAIN_PY
+          cat > src/bossTerrainPresentation.test.js <<'BOSS_TERRAIN_TEST'
+          import test from 'node:test';
+          import assert from 'node:assert/strict';
+          import {localizedCardText,cardTextName,cardTextDescription} from './cardTextPresentation.js';
+          import {TERRAIN_CATALOG,bossTerrain,campaignTerrain} from './fleetNext/terrains.js';
+          test('every boss and ambient terrain can be rendered even without a card id',()=>{
+           for(const [key,record] of Object.entries(TERRAIN_CATALOG)){
+            const copy=Object.freeze({...record});
+            for(const locale of ['it','en']){
+             assert.doesNotThrow(()=>localizedCardText(copy,locale),key+' '+locale);
+             assert.ok(localizedCardText(copy,locale)?.name||copy.name,key+' name');
+             assert.doesNotThrow(()=>cardTextName(copy),key);
+             assert.doesNotThrow(()=>cardTextDescription(copy,copy.description),key);
+            }
+            assert.deepEqual(copy,record,key+' remains unchanged');
+           }
+           const fulmine=bossTerrain(1);
+           assert.equal(fulmine.id,'T05');
+           assert.ok(cardTextName(TERRAIN_CATALOG[fulmine.id]));
+           for(let i=1;i<=120;i++){
+            const t=campaignTerrain(i);
+            if(t?.id)assert.doesNotThrow(()=>cardTextName(TERRAIN_CATALOG[t.id]));
+           }
+          });
+          test('incomplete presentation records fall back safely and remain unchanged',()=>{
+           const sample=Object.freeze({name:'Nome di prova',description:'Descrizione'});
+           assert.equal(cardTextName(sample),'Nome di prova');
+           assert.equal(cardTextDescription(sample,sample.description),sample.description);
+           assert.equal(cardTextName(null),undefined);
+           assert.ok(!('id' in sample));
+          });
+          BOSS_TERRAIN_TEST
+          node --test src/bossTerrainPresentation.test.js
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/hd-citta-22/ombra-suggelli/install-source.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/ombra-r2/legendaria/install-source.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/metallo-r1/premi/install-source.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/metallo-r1/caveau/install-source.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/pressa-caveau/install-source.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/interiors-r1/common/install-source.py .
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/interiors-r1/map/install.mjs source .
+          python3 - <<'MAP_LOCATION_PY'
+          from pathlib import Path
+          path=Path('src/overhaul/CampagnaCollaudo.jsx')
+          s=path.read_text()
+          def one(a,b):
+              global s
+              if s.count(a)!=1: raise RuntimeError('Posizione mappa: raccordo non univoco: '+a)
+              s=s.replace(a,b,1)
+          one('function CollaudoMap({map,art,label,onEnter,official,home})','function CollaudoMap({map,art,label,onEnter,official,home,active,positionLabel})')
+          one('data-territorio={id} aria-label={mark','data-territorio={id} aria-current={active===id?"location":undefined} data-position-label={active===id?positionLabel:undefined} aria-label={mark')
+          # The approved map installer adds the in-scene Home hitbox.
+          import re
+          s,n=re.subn(r'(className="map-village(?: map-village-in-scene)?" aria-label=\{home\})',r'\1 aria-current={active===null?"location":undefined} data-position-label={active===null?positionLabel:undefined}',s)
+          if n!=1: raise RuntimeError('Posizione mappa: Home non univoca')
+          one('<li key={id}><button type="button" onClick={e=>onEnter(id,e.currentTarget)}>', '<li key={id}><button type="button" aria-current={active===id?"location":undefined} onClick={e=>onEnter(id,e.currentTarget)}>')
+          one('<CollaudoMap {...props} home={home}', '<CollaudoMap {...props} home={home} active={active} positionLabel={({"it":"Sei qui","en":"You are here","fr":"Vous êtes ici","es":"Estás aquí","de":"Du bist hier","zh":"你在这里"})[locale]||"Sei qui"}')
+          path.write_text(s)
+          css=Path('src/overhaul/CampagnaCollaudo.css')
+          css.write_text(css.read_text()+"""
+          /* Current location follows the active city; never modifies the parchment or touch areas. */
+          .collaudo2040-map nav button[aria-current="location"]{z-index:2}
+          .collaudo2040-map .collaudo2040-hotspot[aria-current="location"]{outline:2px solid #fff3a8;outline-offset:-5px;background:radial-gradient(circle,#fff6c92b 0%,transparent 68%);filter:drop-shadow(0 0 3px #f4c85d)}
+          .collaudo2040-map nav button[aria-current="location"]::after{content:attr(data-position-label);position:absolute;left:50%;bottom:calc(50% + 17px);transform:translateX(-50%);white-space:nowrap;pointer-events:none;color:#fff4c3;background:#32291ded;border:1px solid #d5b66b;border-radius:4px;padding:3px 6px;font:700 clamp(9px,2.1vmin,12px)/1.1 system-ui;box-shadow:0 2px 6px #21180c82}
+          .collaudo2040-map .map-village[aria-current="location"]::after{bottom:calc(50% + 12px)}
+          .collaudo2040-map nav button[aria-current="location"]>span{color:#fff3b4;text-shadow:0 1px 3px #21180b}
+          .collaudo2040-list button[aria-current="location"]{color:#ffe49e;font-weight:800}
+          """)
+          assert 'active={active}' in s and s.count('aria-current={active===')==3
+          print('Posizione mappa: citta attiva, Home e lista compatta collegate allo stato reale.')
+          MAP_LOCATION_PY
+          # R5 corrections are isolated from the official build.
+          r4work="$(mktemp -d)"
+          base64 --decode scripts/staging/permafrost-r6/correzioni-r6.tar.gz.b64 > "$r4work/correzioni-r5.tar.gz"
+          echo '8d9aefb90e23e47a261baee457cf2d7b1b1d3d23d173429fde19fe956cb92270  '"$r4work/correzioni-r5.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/correzioni-r5.tar.gz" -C "$r4work"
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/root-r4-fixture/map.py"
+          base64 --decode scripts/staging/r7-20261224/core.tar.gz.b64 > "$r4work/core.tar.gz"
+          echo '139f1c4b0ad5f0b4e51c233325339f01c6479b0abdfde32340d2a214f71afc4d  '"$r4work/core.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/core.tar.gz" -C "$r4work"
+          rm "$r4work/core.tar.gz"
+          base64 --decode scripts/staging/r7-20261224/motion-a.tar.gz.b64 > "$r4work/motion-a.tar.gz"
+          echo 'ba5e74f038292299dd5b80ae9ff089a21675d0f57713583e68ae60a31a3813d3  '"$r4work/motion-a.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/motion-a.tar.gz" -C "$r4work"
+          rm "$r4work/motion-a.tar.gz"
+          base64 --decode scripts/staging/r7-20261224/motion-b.tar.gz.b64 > "$r4work/motion-b.tar.gz"
+          echo 'ae58a3655d6215e3936c0e505abacd972cae97ed77b9509f34e89585059a375f  '"$r4work/motion-b.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/motion-b.tar.gz" -C "$r4work"
+          rm "$r4work/motion-b.tar.gz"
+          base64 --decode scripts/staging/r7-20261224/custodi.tar.gz.b64 > "$r4work/custodi.tar.gz"
+          echo 'b312c15600fe06aeb4eb428b5e52b2a4dc2b2b5f92b69d9944ff3a3bae9a7471  '"$r4work/custodi.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/custodi.tar.gz" -C "$r4work"
+          rm "$r4work/custodi.tar.gz"
+          base64 --decode scripts/staging/r8-20261224/core.tar.gz.b64 > "$r4work/r8-core.tar.gz"
+          echo '88a4cd049e3cc19f75d8d7d4184af30536d054709b6c22370ebff13fc9fa5136  '"$r4work/r8-core.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r8-core.tar.gz" -C "$r4work"
+          rm "$r4work/r8-core.tar.gz"
+          base64 --decode scripts/staging/r8-20261224/arena-art-a.tar.gz.b64 > "$r4work/r8-arena-art-a.tar.gz"
+          echo '6cdc6e33e43ed5c86db73830a0b19371fc3a02e8c071462f4c51e56392f22df2  '"$r4work/r8-arena-art-a.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r8-arena-art-a.tar.gz" -C "$r4work"
+          rm "$r4work/r8-arena-art-a.tar.gz"
+          base64 --decode scripts/staging/r8-20261224/arena-art-b.tar.gz.b64 > "$r4work/r8-arena-art-b.tar.gz"
+          echo '3c1f58541bc25ed7e045e9fd72205b6aa806baa4da091c108b16924bba9f311a  '"$r4work/r8-arena-art-b.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r8-arena-art-b.tar.gz" -C "$r4work"
+          rm "$r4work/r8-arena-art-b.tar.gz"
+          base64 --decode scripts/staging/r8-20261224/viaggi.tar.gz.b64 > "$r4work/r8-viaggi.tar.gz"
+          echo 'a415b18baa606ed43acfdaaf0df4fa676f4db0d60ca658f32f603e2b86aab5d8  '"$r4work/r8-viaggi.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r8-viaggi.tar.gz" -C "$r4work"
+          rm "$r4work/r8-viaggi.tar.gz"
+          base64 --decode scripts/staging/r8-20261224/npc-shop.tar.gz.b64 > "$r4work/r8-npc-shop.tar.gz"
+          echo '9a5991492c60a2f4fd7076dc02f9df26e06d030f078b3cbe8c69d6e53bcead9e  '"$r4work/r8-npc-shop.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r8-npc-shop.tar.gz" -C "$r4work"
+          rm "$r4work/r8-npc-shop.tar.gz"
+          base64 --decode scripts/staging/r8-20261224/arena-vento-code.tar.gz.b64 > "$r4work/r8-arena-vento-code.tar.gz"
+          echo '9be8df6c6ae04f16046e4e45ebb9c58c76e3dae4d501344d1e5e0f3f6fcd6efe  '"$r4work/r8-arena-vento-code.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r8-arena-vento-code.tar.gz" -C "$r4work"
+          rm "$r4work/r8-arena-vento-code.tar.gz"
+          base64 --decode scripts/staging/r8-20261224/npc-work-a.tar.gz.b64 > "$r4work/r8-npc-work-a.tar.gz"
+          echo '47b81aa09f7e84878317780dcb117667ec2e227de202177dfaaaba3e9050ddf6  '"$r4work/r8-npc-work-a.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r8-npc-work-a.tar.gz" -C "$r4work"
+          rm "$r4work/r8-npc-work-a.tar.gz"
+          base64 --decode scripts/staging/r8-20261224/npc-work-b.tar.gz.b64 > "$r4work/r8-npc-work-b.tar.gz"
+          echo '5b0c9044e3c170f50fbc2e999033dbbaca5ecb747207e7ad2aa340555d75a737  '"$r4work/r8-npc-work-b.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r8-npc-work-b.tar.gz" -C "$r4work"
+          rm "$r4work/r8-npc-work-b.tar.gz"
+          base64 --decode scripts/staging/r9-20261224/core.tar.gz.b64 > "$r4work/r9-core.tar.gz"
+          echo '74b774314741a0971ef92eb76961072fb8ec1d750f44789f8a6e5fe307f640b5  '"$r4work/r9-core.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r9-core.tar.gz" -C "$r4work"
+          rm "$r4work/r9-core.tar.gz"
+          cat scripts/staging/r9-20261224/viaggi-{0,1,2,3,4,5}.tar.gz.b64 | base64 --decode > "$r4work/r9-viaggi.tar.gz"
+          echo '34956b8a9d69468f1bcb8eed8781c27d5f4e5b019b7a2fd8bb86384c40d4207d  '"$r4work/r9-viaggi.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r9-viaggi.tar.gz" -C "$r4work"
+          rm "$r4work/r9-viaggi.tar.gz"
+          base64 --decode scripts/staging/r10-20261224/core.tar.gz.b64 > "$r4work/r10-core.tar.gz"
+          echo 'cde17b2f2c4029705743f3e6c3305cb4a2e74488097b75da1c5e8eb071af58ee  '"$r4work/r10-core.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r10-core.tar.gz" -C "$r4work"
+          rm "$r4work/r10-core.tar.gz"
+          base64 --decode scripts/staging/r10-20261224/vault.tar.gz.b64 > "$r4work/r10-vault.tar.gz"
+          echo 'e81e6ad0aa022684bae14f5e315126310c03dd5cc8bc8eb7a3f883868df0c428  '"$r4work/r10-vault.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r10-vault.tar.gz" -C "$r4work"
+          rm "$r4work/r10-vault.tar.gz"
+          cat scripts/staging/r10-20261224/pendolo-{0,1}.tar.gz.b64 | base64 --decode > "$r4work/r10-pendolo.tar.gz"
+          echo '27aa9895dbbc902fb0af0f67fe5075c99536ce7b3d2c5e23e2b2cb10c0e595db  '"$r4work/r10-pendolo.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r10-pendolo.tar.gz" -C "$r4work"
+          rm "$r4work/r10-pendolo.tar.gz"
+          cat scripts/staging/r10-20261224/ride-{0,1}.tar.gz.b64 | base64 --decode > "$r4work/r10-ride.tar.gz"
+          echo '7afe4661e0919ac76a1b2ee7c2176f0e7c6de86c93e47d2ac8895d021f4b62c0  '"$r4work/r10-ride.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r10-ride.tar.gz" -C "$r4work"
+          rm "$r4work/r10-ride.tar.gz"
+          cat scripts/staging/r10-20261224/botole-{0,1,2,3,4,5,6,7,8,9}.tar.gz.b64 | base64 --decode > "$r4work/r10-botole.tar.gz"
+          echo '1d28365afab2209515bab31a06eae6b269595a4a96b49c250f2ec2b53b97cc51  '"$r4work/r10-botole.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r10-botole.tar.gz" -C "$r4work"
+          rm "$r4work/r10-botole.tar.gz"
+          base64 --decode scripts/staging/r10-20261224/botole-final.tar.gz.b64 > "$r4work/r10-botole-final.tar.gz"
+          echo 'b8db3dd9b28e4d424b868a3dc8b1475b2797cd4e2254820f44109e3e01e6abb4  '"$r4work/r10-botole-final.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r10-botole-final.tar.gz" -C "$r4work"
+          rm "$r4work/r10-botole-final.tar.gz"
+          base64 --decode scripts/staging/r11-20261224/braciere.tar.gz.b64 > "$r4work/r11-braciere.tar.gz"
+          echo 'ddf8876aff46c4e3fe5fd034f120f36d6ef8403242503c44ae867fd07c35fcd0  '"$r4work/r11-braciere.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r11-braciere.tar.gz" -C "$r4work"
+          rm "$r4work/r11-braciere.tar.gz"
+          base64 --decode scripts/staging/r12-20261224/arena.tar.gz.b64 > "$r4work/r12-arena.tar.gz"
+          echo 'bc4e9874b30060371ec8a3527333494d3d89a8e085a9f4e1fca53463648b21eb  '"$r4work/r12-arena.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r12-arena.tar.gz" -C "$r4work"
+          rm "$r4work/r12-arena.tar.gz"
+          cat scripts/staging/r13-20261224/home-{0,1,2,3}.tar.gz.b64 | base64 --decode > "$r4work/r13-home.tar.gz"
+          echo '3cdc0e0c04063861289f75150b927e7e4290e23bff0bf1194f8f21bce47852bb  '"$r4work/r13-home.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r13-home.tar.gz" -C "$r4work"
+          rm "$r4work/r13-home.tar.gz"
+          base64 --decode scripts/staging/r14-20261224/home-walk.tar.gz.b64 > "$r4work/r14-home.tar.gz"
+          echo '40a21adbbd0e2e182bd911867e83b7bb18249a6f3908e69d5795d7766aaf5d9e  '"$r4work/r14-home.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r14-home.tar.gz" -C "$r4work"
+          rm "$r4work/r14-home.tar.gz"
+          base64 --decode scripts/staging/r15-20261224/center-walk.tar.gz.b64 > "$r4work/r15-home.tar.gz"
+          echo '5a91a194990d0fbab8523a263ce77e999ebb4e9e76d12feacbc381408c1c7d60  '"$r4work/r15-home.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r15-home.tar.gz" -C "$r4work"
+          rm "$r4work/r15-home.tar.gz"
+          base64 --decode scripts/staging/r16-20261224/swipe.tar.gz.b64 > "$r4work/r16-home.tar.gz"
+          echo 'fc6a527c9e97f40f4eea4adcc669eae4d6ebc861c32f5272e86def07609e6cc1  '"$r4work/r16-home.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r16-home.tar.gz" -C "$r4work"
+          rm "$r4work/r16-home.tar.gz"
+          base64 --decode scripts/staging/r18-20261224/home-refinement.tar.gz.b64 > "$r4work/r18-home-refinement.tar.gz"
+          echo 'aeee12b534399e261a2e32a8b8d8005fce1d2323ebcc04bd581f6d64680c1824  '"$r4work/r18-home-refinement.tar.gz" | sha256sum --check
+          tar -xzf "$r4work/r18-home-refinement.tar.gz" -C "$r4work"
+          rm "$r4work/r18-home-refinement.tar.gz"
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/home-fallback-r7/install-source.py" .
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/bet-r7/install-source.py" .
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/npc-r7/install-source.py" .
+          cp src/overhaul/ArenaOrbit.jsx "$r4work/ArenaOrbit-before-r7.jsx"
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/arena-tunnel-r7/install.py" source .
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/r8-home/install-source.py" .
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/r8-npc-backup/install.py" source .
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/arena-tunnel-r8-backup/install.py" source .
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/r9-arena/install.py" source .
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/r10-arena/install.py" source .
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/r12-arena/install.py" source .
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/r13-arena/install.py" .
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/r14-arena/install.py" .
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/r15-arena/install.py" .
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/r16-arena/install.py" .
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/r18-home/install.py" .
+          echo '5f1c74f1a02809209d0c80149bd0d673560a75606291793dfc88708a995db71a  scripts/staging/r29-arena-home/bundle.tar.gz' | sha256sum --check
+          mkdir -p "$r4work/r29-arena-home"
+          tar -xzf scripts/staging/r29-arena-home/bundle.tar.gz -C "$r4work/r29-arena-home"
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/r29-arena-home/install.py" .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r31-arena-glass/install.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r25-personaggi-fermi/install.py source .
+          echo 'aace180d1638035fde09fb59515906f6874fa1114d8173b75cd970f9ebbb6de1  scripts/staging/r33-hangar/bundle.tar.gz' | sha256sum --check
+          mkdir -p "$r4work/r33-hangar"
+          tar -xzf scripts/staging/r33-hangar/bundle.tar.gz -C "$r4work/r33-hangar"
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/r33-hangar/install.py" .
+          node "$r4work/r33-hangar/test.mjs"
+          echo '80a49a1b62e00839f78e5aa38475ea734c38db4874a0825015b3e081cc60bc32  scripts/staging/r34-shop/bundle.tar.gz' | sha256sum --check
+          mkdir -p "$r4work/r34-shop"
+          tar -xzf scripts/staging/r34-shop/bundle.tar.gz -C "$r4work/r34-shop"
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/r34-shop/install.py" .
+          node "$r4work/r34-shop/test.mjs"
+          echo '4c7449a4ad7da3e0adf981f11c7e1ba4fcba0d431ff3ec7e8289ff9267626d68  scripts/staging/r36-shop/bundle.tar.gz' | sha256sum --check
+          mkdir -p "$r4work/r36-shop"
+          tar -xzf scripts/staging/r36-shop/bundle.tar.gz -C "$r4work/r36-shop"
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/r36-shop/install.py" .
+          echo '13b25f507098a235e99d0d0d5766578bfcbdf59ef2ede45bbaae2b4828278a4f  scripts/staging/r36-hangar/bundle.tar.gz' | sha256sum --check
+          mkdir -p "$r4work/r36-hangar"
+          tar -xzf scripts/staging/r36-hangar/bundle.tar.gz -C "$r4work/r36-hangar"
+          ECLISSI_STAGE_ONLY=1 python3 "$r4work/r36-hangar/install.py" .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r35-arena-direction/install.py source .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r37-inventory/install.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r40-assetto/install40.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r44-shop/install44.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r46-lia/install46.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r48-commessa/install48.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r49-crypt-model/install49.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r53-assetto/install53-assetto.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r53-inventory/install53.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r53-kit/install53-hud.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r55-original-models/install55-source.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r55-shop/install55.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r58-clerk/install58.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r581-clerk/install581.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r59-shop/install59-shop.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r56-assetto/install56-assetto.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r56-decks/install56-decks.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r59-assetto/install59-assetto.py .
+          ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r60-valigetta/install60.py .
+          if [[ "$R61_SOURCE" == true ]]; then
+            ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r60-hangar/install60.py .
+            node --test scripts/staging/r60-hangar/r60-ledger.test.mjs
+            ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r62-machines/install62.py .
+            node --test scripts/staging/r62-machines/r62-seed.test.mjs
+            ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r62-lid/install62.py .
+            ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r65-kit-visual/install65.py .
+            node --test scripts/staging/r65-kit-visual/r65-visual.test.mjs
+            ECLISSI_STAGE_ONLY=1 python3 scripts/staging/r66-hangar-native/install66.py .
+            node --test scripts/staging/r66-hangar-native/r66-native.test.mjs
+            echo '9a1e27666fe632a5f4e8eabce077a9db3d9ca346bf9f685ec06971d7b6b30bf9  scripts/staging/r71-valigetta/bundle.tar.gz' | sha256sum --check
+            r71val="$RUNNER_TEMP/r71-valigetta"
+            mkdir -p "$r71val"
+            tar -xzf scripts/staging/r71-valigetta/bundle.tar.gz -C "$r71val"
+            ECLISSI_STAGE_ONLY=1 node "$r71val/install.mjs" .
+            node --check src/overhaul/kit71Painter.js
+            echo 'e721b9d4efeadf44ecd2645654046de14c93d68a7cc863854847ab4b517e9450  scripts/staging/r74-torre/bundle.tar.gz' | sha256sum --check
+            r74torre="$RUNNER_TEMP/r74-torre"
+            mkdir -p "$r74torre"
+            tar -xzf scripts/staging/r74-torre/bundle.tar.gz -C "$r74torre"
+            ECLISSI_STAGE_ONLY=1 node "$r74torre/install-source.mjs" .
+            node --check src/overhaul/Inventory53Objects.mjs
+            echo '0154be280eb65481644f889eed6d6ee34c9b4b5386f3bf2e0f456c0742a83660  scripts/staging/r76-settings/bundle.tar.gz' | sha256sum --check
+            r76settings="$RUNNER_TEMP/r76-settings"
+            mkdir -p "$r76settings"
+            tar -xzf scripts/staging/r76-settings/bundle.tar.gz -C "$r76settings"
+            ECLISSI_STAGE_ONLY=1 node "$r76settings/install-source.mjs" .
+            echo '19a019127a2a47e2bba03501aac07af8792a3e68616d2d9f11585f5ee892629a  scripts/staging/r76-inventory/bundle.tar.gz' | sha256sum --check
+            r76inventory="$RUNNER_TEMP/r76-inventory"
+            mkdir -p "$r76inventory"
+            tar -xzf scripts/staging/r76-inventory/bundle.tar.gz -C "$r76inventory"
+            ECLISSI_STAGE_ONLY=1 node "$r76inventory/install.mjs" .
+            node --check src/overhaul/inventory76Painter.js
+            echo '054e72ab50449b17403bc90efdefa882776df7df44117ac2a5f975a67eb6b302  scripts/staging/r80-audio/bundle.tar.gz' | sha256sum --check
+            r81audio="$RUNNER_TEMP/r81-audio"
+            mkdir -p "$r81audio"
+            tar -xzf scripts/staging/r80-audio/bundle.tar.gz -C "$r81audio"
+            ECLISSI_STAGE_ONLY=1 node "$r81audio/install-source.mjs" .
+            node "$r81audio/qa-logic.mjs" src/audio.js
+            r82common="$RUNNER_TEMP/r82-common"
+            mkdir -p "$r82common"
+            echo 'aaba6ac468121d7a10b27dd8bf8f5124aa50d00482682d9d44f90e4f34b95356  scripts/staging/r82-common/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r82-common/bundle.tar.gz -C "$r82common"
+            node --check "$r82common/common-foley.js"
+            node "$r82common/qa-logic.mjs"
+            ECLISSI_STAGE_ONLY=1 node "$r82common/install-source.mjs" .
+            r83battle="$RUNNER_TEMP/r83-battle"
+            mkdir -p "$r83battle"
+            echo '201df3c53deea11e55c502513099bc3f997c1088f8f38d1d4b78b3f6ddca1a29  scripts/staging/r83-battle-audio/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r83-battle-audio/bundle.tar.gz -C "$r83battle"
+            ECLISSI_STAGE_ONLY=1 node "$r83battle/install-source.mjs" .
+            node --check src/audio.js
+            node "$r83battle/qa-logic.mjs"
+            r83ui="$RUNNER_TEMP/r83-ui"
+            mkdir -p "$r83ui"
+            echo '0985e452cf82df2e5a17e753a54eae574c3e6d25d81e944e16478a0f342cb824  scripts/staging/r83-ui-audio/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r83-ui-audio/bundle.tar.gz -C "$r83ui"
+            ECLISSI_STAGE_ONLY=1 node "$r83ui/install-source.mjs" .
+            node "$r83ui/qa-logic.mjs"
+            r85music="$RUNNER_TEMP/r85-music"
+            mkdir -p "$r85music"
+            echo '703b94c9e8c57136fd020f45c6a3feaf9f962978c9f1a2e77d4785acc068ca9c  scripts/staging/r85-music/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r85-music/bundle.tar.gz -C "$r85music"
+            node "$r85music/qa-logic.mjs"
+            ECLISSI_STAGE_ONLY=1 node "$r85music/install-source.mjs" .
+            node --check src/musicRuntimeR85.js
+            r86music="$RUNNER_TEMP/r86-music"
+            mkdir -p "$r86music"
+            echo '0dc9bb1dfc2b9191a8cc8fc423dd2ddb95a494c9884c9e2434261b20405669e6  scripts/staging/r86-music/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r86-music/bundle.tar.gz -C "$r86music"
+            ECLISSI_STAGE_ONLY=1 node "$r86music/install-source.mjs" .
+            node "$r86music/qa-logic.mjs"
+            node --check src/musicRuntimeR85.js
+            node --check src/musicScoreR85.js
+            rm -rf "$r86music"
+            r87="$RUNNER_TEMP/r87-inventory"
+            mkdir -p "$r87"
+            echo '5941e8d34954e2ce106c7844a6920c5e45424067f80eacdb735a93bdd24927b4  scripts/staging/r87-inventory/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r87-inventory/bundle.tar.gz -C "$r87"
+            ECLISSI_STAGE_ONLY=1 node "$r87/install-source.mjs" .
+            node "$r87/qa-logic.mjs" .
+            r90="$RUNNER_TEMP/r90-audio"
+            mkdir -p "$r90"
+            echo '581c4963ef8fe2cc398efd27e6c0401cb68ed8a598156012caefa8592de7e498  scripts/staging/r90-audio/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r90-audio/bundle.tar.gz -C "$r90"
+            ECLISSI_STAGE_ONLY=1 node "$r90/install-source.mjs" .
+            node "$r90/qa-logic.mjs" .
+            r92="$RUNNER_TEMP/r92-home"
+            mkdir -p "$r92"
+            echo '79e3e68c36ffdb5874602117e72e44f4a2e336d91bcdac0a805adb6487c39f15  scripts/staging/r92-home/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r92-home/bundle.tar.gz -C "$r92" --strip-components=1
+            ECLISSI_STAGE_ONLY=1 node "$r92/install-source.mjs" .
+            node "$r92/qa-runtime.cjs"
+            node "$r92/qa-hinge.mjs"
+            r93="$RUNNER_TEMP/r93-decks"
+            mkdir -p "$r93"
+            echo 'dca146ccac106254fe5c0b521ce1185908c3f67a15e0f065700e1ca38076d0b3  scripts/staging/r93-decks/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r93-decks/bundle.tar.gz -C "$r93"
+            ECLISSI_STAGE_ONLY=1 node "$r93/install-source.mjs" .
+            r108="$RUNNER_TEMP/r108-fullscreen"
+            mkdir -p "$r108"
+            echo '1dd94ff050facd9edb773649293a2cfbd7d26ea0f390af95ff99020505d1c39e  scripts/staging/r108-fullscreen/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r108-fullscreen/bundle.tar.gz -C "$r108"
+            ECLISSI_STAGE_ONLY=1 node "$r108/install-source.mjs" .
+            r111="$RUNNER_TEMP/r111-deck-touch"
+            mkdir -p "$r111"
+            echo '0155419837213b73bbb09bdcf57e24c7ffd28bd29a54c236c8202c943acc7cd0  scripts/staging/r111-deck-touch/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r111-deck-touch/bundle.tar.gz -C "$r111"
+            ECLISSI_STAGE_ONLY=1 node "$r111/install-source.mjs" .
+            r109="$RUNNER_TEMP/r109-home-cost"
+            mkdir -p "$r109"
+            echo '8771ec0d41b8d6bde16b0c83b74cab62e23af15174669c0e87c02493b06041a9  scripts/staging/r109-home-cost/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r109-home-cost/bundle.tar.gz -C "$r109"
+            ECLISSI_STAGE_ONLY=1 node "$r109/install-source.mjs" .
+            r110="$RUNNER_TEMP/r110-improvements"
+            mkdir -p "$r110"
+            echo '141930409f5e9fdc0eebb1cf3e0da4f649f83691214d0ab7cd9578daeacca3cd  scripts/staging/r110-improvements/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r110-improvements/bundle.tar.gz -C "$r110"
+            ECLISSI_STAGE_ONLY=1 node "$r110/install-source.mjs" .
+            node "$r93/qa-logic.mjs" .
+            r94="$RUNNER_TEMP/r94-crypt"
+            mkdir -p "$r94"
+            echo '668b898f9a4cf9c14b970e5e9fd47bc1741429a75bad4c8a8967021933aebff3  scripts/staging/r94-crypt/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r94-crypt/bundle.tar.gz -C "$r94"
+            ECLISSI_STAGE_ONLY=1 node "$r94/install-source.mjs" .
+            node "$r94/qa-logic.mjs" .
+            r95="$RUNNER_TEMP/r95-library-hangar"
+            mkdir -p "$r95"
+            echo '3e4052c78e00c94abed20079cb8067a39cd0f8bbcebc34aa2be1dd0c9b43ff99  scripts/staging/r95-library-hangar/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r95-library-hangar/bundle.tar.gz -C "$r95" --strip-components=1
+            node "$r95/qa-runtime.cjs"
+            r97="$RUNNER_TEMP/r97-shop"
+            mkdir -p "$r97"
+            echo 'ba4d50361c3d7c6969b534f233294a396560fd33593d546c7dba99cad0eb6ba1  scripts/staging/r97-shop/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r97-shop/bundle.tar.gz -C "$r97"
+            ECLISSI_STAGE_ONLY=1 node "$r97/install-source.mjs" .
+            node "$r97/qa-logic.mjs" .
+            r98="$RUNNER_TEMP/r98-music"
+            mkdir -p "$r98"
+            echo 'f9a5c0ceb501a9356cfd04298387171af7792e87131e80160da03a2189bb8f9e  scripts/staging/r98-music/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r98-music/bundle.tar.gz -C "$r98"
+            ECLISSI_STAGE_ONLY=1 node "$r98/install.mjs" source .
+            node "$r98/qa-logic.mjs" .
+            node --check src/audio.js
+            r99="$RUNNER_TEMP/r99-tower"
+            mkdir -p "$r99"
+            echo '2d0743b741f97fc6d050d710fe08675c8edd96b6ca16222f82f2b8e4aff9c984  scripts/staging/r99-tower/bundle.tar.gz' | sha256sum -c -
+            tar -xzf scripts/staging/r99-tower/bundle.tar.gz -C "$r99"
+          
+            rm -rf "$r83battle"
+          fi
+          node "$r4work/bet-r7/test.mjs"
+          node --test src/veilbreaker.test.js src/vaultPress.test.js src/elementTreasure.test.js
+          if [[ "${GITHUB_EVENT_NAME:-}" == push ]] && grep -q 'pages-madri-potenti' "$GITHUB_EVENT_PATH"; then
+            node --test src/motherHeavyPresentation.test.js src/fleetNextMotherGeneratorBalance.test.js
+          fi
+          mkdir -p r112-source-snapshot
+          cp -a src r112-source-snapshot/
+          cp package.json package-lock.json r112-source-snapshot/
+          echo 'Source snapshot prepared'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r112-replayed-source
+          path: r112-source-snapshot
+          retention-days: 3
