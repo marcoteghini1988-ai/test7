@@ -121,13 +121,23 @@ def render_role(role):
   tile=sheet[round(y*hh/grid):round((y+1)*hh/grid),round(x*ww/grid):round((x+1)*ww/grid)]
   tiles.append(tile)
  frames={m:base_frames(role,m,c) for m,c in COUNTS[role].items()}
- reg={};ious=[];portrait=None
+ reg={};raw={};ious=[];portrait=None
  for idx,(mode,k) in enumerate(KEYS[role]):
   tile=tiles[idx]
   if mode=='portrait':
    if portrait is None:portrait=tile
    continue
-  art,iou=align(tile,frames[mode][k]);ious.append(iou);reg[(mode,k)]=art
+  raw[(mode,k)]=tile;art,iou=align(tile,frames[mode][k]);ious.append(iou);reg[(mode,k)]=art
+ # During the fast quarter-turn the front surface disappears between
+ # neighboring 24fps frames. A cross-fade of front/back paintings would
+ # leave a face on the rear for one or two frames. Register the existing
+ # same-person side/back artwork to those exact skeletal poses instead;
+ # no interpolation of occluded frontal surfaces across the turn.
+ turn_keys={'tech':{6:5,7:64,8:12,9:12,10:12,11:12},
+            'window':{6:5,7:12,8:12,9:12,10:12,11:12}}
+ for frame_idx,source_idx in turn_keys.get(role,{}).items():
+  art,iou=align(raw[('route',source_idx)],frames['route'][frame_idx])
+  reg[('route',frame_idx)]=art;ious.append(iou)
  assert portrait is not None
  px,py,px1,py1=bbox(portrait);pic=Image.fromarray(portrait[py:py1,px:px1])
  pic.thumbnail((512,512),Image.Resampling.LANCZOS);outp=Image.new('RGBA',(512,512));outp.alpha_composite(pic,((512-pic.width)//2,512-pic.height));outp.save(OUT/f'r128-{role}-portrait.webp',quality=91,method=6)

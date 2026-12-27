@@ -1,7 +1,7 @@
-name: R128 Tower character art registration
+name: R128 Tower orientation-aware art registration
 on:
   push:
-    branches: [qa/r128-torre-art]
+    branches: [qa/r128-torre-art-v2]
 permissions:
   contents: write
 jobs:
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Register original painted keyframes to actual game motion
+      - name: Register original painted keyframes including exact turn orientation
         run: |
           python -m pip install --quiet numpy scipy pillow opencv-python-headless
           python scripts/staging/r128-torre/register.py scripts/staging/r128-torre scripts/staging/r128-torre/assets
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r128-torre-painted-assets
+          name: r128-torre-painted-assets-v2
           path: scripts/staging/r128-torre/assets
       - name: Persist output only to isolated QA art branch
         continue-on-error: true
@@ -29,5 +29,5 @@ jobs:
           git config user.name "Eclissi QA"
           git config user.email "eclissi-qa@example.invalid"
           git add scripts/staging/r128-torre/assets
-          git commit -m "R128 original Tower full-body registered atlases"
-          git push origin HEAD:refs/heads/qa/r128-torre-assets-output
+          git commit -m "R128 orientation-aware Tower assets"
+          git push origin HEAD:refs/heads/qa/r128-torre-assets-output-v2
