@@ -1,0 +1,32 @@
+name: R130 Arena Info native QA
+on:
+  push:
+    branches: [qa/r130-arenainfo]
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euxo pipefail
+          mkdir -p dist-staging/assets
+          pin=82a9b6c465e30127dd11ada971d20ac12037c306
+          url="https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$pin/dist-stage"
+          for f in index.html asset-map.json assets/index-4C3M3Nce.js assets/index-NOLCrPSa.css; do curl -fsSL --retry 5 --retry-delay 2 "$url/$f" -o "dist-staging/$f"; done
+          ECLISSI_STAGE_ONLY=1 python3 qa-r130-arenainfo/apply.py dist-staging
+          node --check dist-staging/assets/index-4C3M3Nce.js
+          R128_COMBINED_PIN=$pin R128_WIDTH=${{ matrix.width }} node qa-r130-arenainfo/qa.mjs dist-staging qa-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r130-arena-info-${{ matrix.width }}
+          path: qa-output
+          if-no-files-found: warn
