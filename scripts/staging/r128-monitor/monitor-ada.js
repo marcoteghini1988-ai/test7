@@ -33,7 +33,7 @@ if(!plot||plot.closest('[hidden],[inert]')||plot.hidden||!plot.getClientRects().
 const b=plot.getBoundingClientRect(),bw=b.width*sx,bh=b.height*sy;if(bw<35||bh<25)return hide();
 const left=x0+b.left*sx,bottom=y0+b.bottom*sy;
 const imageH=Math.max(30,Math.min(55,bh*.58)),h=Math.max(44,imageH),w=Math.max(36,imageH*.58);
-const x=left-Math.max(w*.65,bw*.17),y=bottom+bh*(native?.20:.12);
+const x=left-Math.max(w*.65,bw*.17),y=bottom+bh*(native?.42:.12);
 if(x-w/2<0||y>innerHeight-8)return hide();
 const signature=[x,y,w,h,imageH,native].map(v=>typeof v==='number'?Math.round(v*10)/10:v).join();
 if(signature!==last){last=signature;Object.assign(actor.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});actor.style.setProperty('--ada-image-height',imageH+'px');actor.dataset.anchor=native?'native':'fallback'}
