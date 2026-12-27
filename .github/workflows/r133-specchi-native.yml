@@ -1,0 +1,33 @@
+name: R133 Casa degli Specchi native Android and Fold
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa-r133-specchi]
+    paths: ['scripts/qa-r133-specchi/**','.github/workflows/r133-specchi-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-r133-specchi
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check scripts/qa-r133-specchi/native.mjs
+          R133_WIDTH=${{ matrix.width }} node scripts/qa-r133-specchi/native.mjs scripts/qa-r133-specchi/overlay native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r133-specchi-native-${{ matrix.width }}
+          path: native-out/
+          retention-days: 10
