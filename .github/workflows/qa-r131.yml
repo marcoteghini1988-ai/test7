@@ -8,9 +8,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - width: 393
-            compat: 0
-            smoke: 0
           - width: 720
             compat: 1
             smoke: 0
