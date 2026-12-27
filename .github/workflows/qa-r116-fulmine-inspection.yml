@@ -53,7 +53,9 @@ jobs:
               assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
           rep("const f=decodeURIComponent(u.pathname.slice(prefix.length))||'index.html';let p=resolve(dir,f);","let f=decodeURIComponent(u.pathname.slice(prefix.length))||'index.html';if(f.endsWith('/'))f+='index.html';let p=resolve(dir,f);")
           rep("for(const [id,room,kind,exit] of visits[city]){const rec=","for(const [id,room,kind,exit] of visits[city]){if(process.env.R113_BUILDING&&process.env.R113_BUILDING!==id)continue;const rec=")
-          rep("await wait(()=>rect(room),'real interior '+id,40000);await sleep(1000);","await wait(()=>rect(room),'real interior '+id,40000);if(kind==='workshop')await wait(()=>touchRect(exit)||byText('^Esci dall.Officina$|^Return to city$|^Exit
+          rep("await wait(()=>rect(room),'real interior '+id,40000);await sleep(1000);","await wait(()=>rect(room),'real interior '+id,40000);if(kind==='workshop')await wait(()=>touchRect(exit),'actual workshop controls',40000);await sleep(1800);")
+          p.write_text(s)
+          PY
       - name: Native Chrome visit and state parity
         env:
           R113_WIDTH: ${{ matrix.width }}
@@ -64,20 +66,5 @@ jobs:
         if: always()
         with:
           name: r116-fulmine-inspection-${{ matrix.width }}-${{ matrix.building }}
-          path: evidence
-          retention-days: 3
-),'actual workshop controls',40000);await sleep(1800);")
-          rep("await tap(x);await wait(()=>ev(`!!${docExpr(city)}","await tap(x);await sleep(850);const again=await touchRect(exit);if(again){await tap(again);await sleep(600);}await wait(()=>ev(`!!${docExpr(city)}")
-          p.write_text(s)
-          PY
-      - name: Native Chrome visit and state parity
-        env:
-          R113_WIDTH: ${{ matrix.width }}
-          R113_CITY: fulmine
-        run: node "$RUNNER_TEMP/r116-fulmine/qa-access.mjs" dist-stage evidence
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: r116-fulmine-inspection-${{ matrix.width }}
           path: evidence
           retention-days: 3
