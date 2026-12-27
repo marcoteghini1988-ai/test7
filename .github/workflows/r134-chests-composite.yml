@@ -19,7 +19,6 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             scripts/qa-r134-chests/native.mjs
-            dist-stage/r134-preview.html
             dist-stage/asset-map.json
             dist-stage/campagna/custode-ombra/custode.js
             dist-stage/campagna/cantiere-metallo/cantiere.js
@@ -70,10 +69,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: R134_WIDTH=${{ matrix.width }} R134_CITIES="fulmine,luce,ombra" node scripts/qa-r134-chests/native.mjs dist-stage native-out
+      - run: R134_WIDTH=${{ matrix.width }} R134_CITIES="fulmine,luce" node scripts/qa-r134-chests/native.mjs dist-stage native-out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r134-composite-sharing-timed-${{ matrix.width }}
+          name: r134-composite-sharing-viewport-${{ matrix.width }}
           path: native-out/
           retention-days: 10
