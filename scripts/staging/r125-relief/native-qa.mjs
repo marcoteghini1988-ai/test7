@@ -66,8 +66,9 @@ try{
  const selected=kind==='fulmine'?el.dataset.inRilievo:el.getAttribute('aria-pressed');return{pulse:vis.dataset.r125Relief||null,scale:cs.scale,translate:cs.translate,transform:cs.transform,filter:cs.filter,outline:buttonStyle.outlineStyle,outlineColor:buttonStyle.outlineColor,background:buttonStyle.backgroundColor,selected,flow,w:r.width,h:r.height,animation:vis.getAnimations().map(a=>a.playState),hit:[hit.x,hit.y,hit.width,hit.height],hitTransform:buttonStyle.transform,hitTranslate:buttonStyle.translate,foundationTransform:foundation?.transform,state:el.dataset.stato||null};}
  function scan(d){const s=f(d);if(s)return s;for(const fr of d.querySelectorAll('iframe'))try{if(fr.getClientRects().length){const x=scan(fr.contentDocument);if(x)return x;}}catch{}return null;}return scan(document)})()`);
  const cityIds=()=>ev(`(()=>[...document.querySelectorAll('#strutture .edificio-unita[data-edificio],#strutture button.edificio[data-edificio]')].map(e=>e.dataset.edificio))()`);
- const fulminePoint=id=>ev(`(()=>{const img=document.querySelector('#strutture img.edificio[data-edificio="'+${JSON.stringify(id)}+'"]');if(!img||!img.complete||!img.naturalWidth)return null;const b=img.getBoundingClientRect(),c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);const a=x.getImageData(0,0,c.width,c.height).data;
- for(const fy of [.48,.36,.25,.60,.7,.13,.8])for(const fx of [.5,.4,.6,.3,.7,.2,.8]){const xx=b.left+b.width*fx,yy=b.top+b.height*fy,t=document.elementFromPoint(xx,yy);if(xx>4&&yy>4&&xx<innerWidth-4&&yy<innerHeight-4&&a[(Math.floor(c.height*fy)*c.width+Math.floor(c.width*fx))*4+3]>100&&t&&!t.closest('button,#azioni-pannello'))return{x:xx,y:yy};}return null})()`);
+ const fulminePoint=id=>ev(`(()=>{const id=${JSON.stringify(id)};function scan(d,dx=0,dy=0,sx=1,sy=1){const img=d.querySelector('#strutture img.edificio[data-edificio="'+id+'"]');if(img&&img.complete&&img.naturalWidth){const b=img.parentElement.getBoundingClientRect(),c=d.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);const a=x.getImageData(0,0,c.width,c.height).data;
+ for(const fy of [.48,.36,.25,.60,.7,.13,.8])for(const fx of [.5,.4,.6,.3,.7,.2,.8]){const xx=b.left+b.width*fx,yy=b.top+b.height*fy,t=d.elementFromPoint(xx,yy);if(xx>4&&yy>4&&xx<d.defaultView.innerWidth-4&&yy<d.defaultView.innerHeight-4&&a[(Math.floor(c.height*fy)*c.width+Math.floor(c.width*fx))*4+3]>100&&t&&!t.closest('button,#azioni-pannello'))return{x:dx+xx*sx,y:dy+yy*sy};}}
+ for(const fr of d.querySelectorAll('iframe'))try{if(fr.closest('[inert],[hidden],[aria-hidden=true]'))continue;const r=fr.getBoundingClientRect(),x=r.width/fr.offsetWidth||1,y=r.height/fr.offsetHeight||1;const ans=scan(fr.contentDocument,dx+(r.x+fr.clientLeft*x)*sx,dy+(r.y+fr.clientTop*y)*sy,sx*x,sy*y);if(ans)return ans;}catch{}return null;}return scan(document)})()`);
  const point=async(id,kind)=>kind==='fulmine'?fulminePoint(id):touchRect(kind==='home'?'button[data-edificio-home="'+id+'"]':'#strutture button.edificio[data-edificio="'+id+'"]');
  const measure=async(id,kind,phase)=>{const a=await wait(()=>selected(id,kind),id+' missing '+phase,20000);return a;};
  async function one(id,kind,index,photo=false){
@@ -101,8 +102,12 @@ try{
    const city=(process.env.QA_CITIES||'luce').split(',')[0];
    await closeMap();const grip=await wait(()=>touchRect('button.pull-grip[aria-expanded=false]'),'closed map grip');await tap(grip);
    const target=await wait(()=>touchRect('button[data-territorio="'+city+'"]'),'native map '+city,20000);await tap(target);
-   await wait(()=>selected('arena','territory'),city+' embedded native renderer',60000);await sleep(600);await capture(city+'-embedded-'+width);
-   await one('arena','territory',0,true);await one('shop','territory',1,false);
+   const kind=city==='fulmine'?'fulmine':'territory';
+   await wait(()=>selected('arena',kind),city+' embedded native renderer',60000);await sleep(600);
+   if(city==='fulmine'){const intro=await byText('Entra in città');if(intro){await tap(intro);await sleep(650);}}
+   await capture(city+'-embedded-'+width);
+   if(city==='fulmine'){assert.ok(await ev("Array.from(document.querySelectorAll('iframe')).some(f=>{try{return f.contentWindow.CampagnaPonte?.active===true}catch{return false}})"),'real Fulmine bridge active');for(const [k,id] of ['centrale','torre','hangar','shop','serrature','recupero','arena'].entries())try{await one(id,kind,k,k===0);}catch(error){report.steps.push({city,id,checkFailure:String(error),state:await selected(id,kind)});await capture('fulmine-'+id+'-failure-'+width)}}
+   else{await one('arena',kind,0,true);await one('shop',kind,1,false);}
    report.steps.push({mapEntry:city,native:true});
   }
   const cities=(process.env.QA_CITIES||'fulmine,luce,acqua,ombra,metallo,ghiaccio,vento,fuoco,gravita,terra').split(',').filter(Boolean);

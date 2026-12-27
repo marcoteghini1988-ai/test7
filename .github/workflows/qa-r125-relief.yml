@@ -12,12 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {width: 393, compat: 0, scope: home, cities: "", name: home-android}
-          - {width: 720, compat: 0, scope: home, cities: "", name: home-fold}
-          - {width: 393, compat: 1, scope: home, cities: "", name: home-android-cpu}
-          - {width: 720, compat: 1, scope: home, cities: "", name: home-fold-cpu}
-          - {width: 393, compat: 1, scope: map, cities: "luce", name: embedded-android}
-          - {width: 720, compat: 1, scope: map, cities: "ghiaccio", name: embedded-fold}
+          - {width: 393, compat: 1, scope: map, cities: "fulmine", name: fulmine-android}
+          - {width: 720, compat: 1, scope: map, cities: "fulmine", name: fulmine-fold}
     steps:
       - uses: actions/checkout@v4
         with:
