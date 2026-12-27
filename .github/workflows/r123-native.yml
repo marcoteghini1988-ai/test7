@@ -1,0 +1,152 @@
+name: R123 first Hangar native trial
+on:
+  push:
+    branches: [qa-r123-hangar-first]
+    paths: ['.github/workflows/r123-native.yml','qa-r123-native/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - name: Checkout only isolated overlay installer and native QA
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r123-native
+          sparse-checkout-cone-mode: true
+          filter: blob:none
+      - name: Wait for exact rendered atlas artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 200); do
+            status=$(gh run view 52137049335 --repo marcoteghini1988-ai/test7 --json status,conclusion -q '.status+" "+.conclusion')
+            echo "$status"
+            if [[ "$status" == "completed success" ]];then exit 0;fi
+            if [[ "$status" == completed* ]];then exit 1;fi
+            sleep 10
+          done
+          exit 1
+      - name: Download exact native Tessa rendered outputs
+        uses: actions/download-artifact@v4
+        with:
+          name: r123-tessa-render
+          github-token: ${{ github.token }}
+          run-id: 52137049335
+          path: rendered
+      - name: Prepare overlay only on the actual R120 game
+        run: |
+          mkdir -p candidate/assets replay
+          BASE='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/5c44df35373f355812449206582664b6a76d36d0/dist-stage'
+          for f in index.html asset-map.json assets/index-4C3M3Nce.js; do curl -fsSL --retry 3 "$BASE/$f" -o "candidate/$f";done
+          for n in tecnico-tessa tessa-banco ritratto-tessa;do
+            p=$(find rendered -name "${n}-r123.webp" -type f | head -1);test -n "$p";cp "$p" replay/
+          done
+          cp qa-r123-native/install.py qa-r123-native/README.md replay/
+          ECLISSI_STAGE_ONLY=1 python3 replay/install.py candidate
+          ls -lh candidate/assets
+      - name: Install current Node for real CDP and video
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test Home native Hangar entry, full Tessa loop, guide, other staff and pedestal swap
+        env:
+          R123_WIDTH: ${{ matrix.width }}
+        run: |
+          node --check qa-r123-native/qa-native.mjs
+          node qa-r123-native/qa-native.mjs candidate native-${{ matrix.width }} | tee native-${{ matrix.width }}.log
+      - name: Encode actual browser screencast (without altering native timing)
+        if: always()
+        run: |
+          cd native-${{ matrix.width }}
+          if test -f cast-list.txt;then
+            ffmpeg -y -v error -f concat -safe 0 -i cast-list.txt -vf "fps=24,scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart tessa-native-motion.mp4
+          fi
+      - name: Preserve native device evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r123-native-${{ matrix.width }}
+          path: |
+            native-${{ matrix.width }}/*.png
+            native-${{ matrix.width }}/report.json
+            native-${{ matrix.width }}/tessa-native-motion.mp4
+            native-${{ matrix.width }}.log
+          retention-days: 10
+      - name: Preserve exact tested stage overlay and main replay inputs
+        if: matrix.width == 393
+        uses: actions/upload-artifact@v4
+        with:
+          name: r123-stage-overlay
+          path: |
+            candidate/
+            replay/
+          retention-days: 10
+  candidate:
+    needs: native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Ensure only dedicated non-publication QA branch can receive candidate
+        run: test "${{ github.ref_name }}" = "qa-r123-hangar-first"
+      - name: Checkout exact tested branch sparse files
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            dist-stage/index.html
+            dist-stage/asset-map.json
+            dist-stage/assets/index-4C3M3Nce.js
+            qa-r123-native/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - name: Download exact overlay from Android native test
+        uses: actions/download-artifact@v4
+        with:
+          name: r123-stage-overlay
+          path: overlay
+      - name: Create QA candidate commit only; official main and collaudo untouched
+        run: |
+          cp -a overlay/candidate/. dist-stage/
+          mkdir -p scripts/staging/r123-hangar-tessa
+          cp -a overlay/replay/. scripts/staging/r123-hangar-tessa/
+          git add --sparse dist-stage/index.html dist-stage/asset-map.json dist-stage/assets/index-4C3M3Nce.js dist-stage/assets/tecnico-tessa-r123.webp dist-stage/assets/tessa-banco-r123.webp dist-stage/assets/ritratto-tessa-r123.webp
+          git add --sparse scripts/staging/r123-hangar-tessa/
+          git config user.name "Eclissi native QA"
+          git config user.email "eclissi-qa@example.invalid"
+          git commit -m "R123 candidate only: first Hangar Tessa original native motion, detailed original art"
+          git push origin HEAD:refs/heads/qa-r123-hangar-first
+          mkdir -p manifest
+          git rev-parse HEAD > manifest/commit.txt
+          python3 - <<'PY'
+          import json,subprocess,pathlib
+          stage=['dist-stage/index.html','dist-stage/asset-map.json','dist-stage/assets/index-4C3M3Nce.js','dist-stage/assets/tecnico-tessa-r123.webp','dist-stage/assets/tessa-banco-r123.webp','dist-stage/assets/ritratto-tessa-r123.webp']
+          main=['scripts/staging/r123-hangar-tessa/'+n for n in ['install.py','README.md','tecnico-tessa-r123.webp','tessa-banco-r123.webp','ritratto-tessa-r123.webp']]
+          def entries(paths):
+           out=[]
+           for p in paths:
+            s=subprocess.check_output(['git','ls-tree','HEAD','--',p],text=True).strip()
+            meta,path=s.split('\t',1);mode,kind,sha=meta.split();out.append(dict(path=path,mode=mode,type=kind,sha=sha))
+           return out
+          d=pathlib.Path('manifest')
+          (d/'stage-manifest.json').write_text(json.dumps(entries(stage),indent=2))
+          (d/'main-replay-manifest.json').write_text(json.dumps(entries(main),indent=2))
+          (d/'assetPaths.json').write_text(json.dumps({'assets/'+n:'image/webp' for n in ['tecnico-tessa-r123.webp','tessa-banco-r123.webp','ritratto-tessa-r123.webp']},indent=2))
+          print('STAGE_MANIFEST',json.dumps(entries(stage),separators=(',',':')))
+          print('MAIN_REPLAY_MANIFEST',json.dumps(entries(main),separators=(',',':')))
+          PY
+      - name: Preserve reproducible candidate manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: r123-candidate-manifest
+          path: manifest/
+          retention-days: 10
