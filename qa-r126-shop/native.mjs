@@ -279,39 +279,7 @@ try{
    if(city==='fulmine')assert.ok(await wait(fulminePlot,'Fulmine alpha plot selected',22000),'Fulmine plot selection failed');
    else await safeTap(sel,25000);
    await sleep(450);
-   await tap(await wait(()=>touchRect('button.enter,button#enter,button[data-action=enter]')||byText('^Entra$|^Enter,'city Shop entry action',20000));
-   const v=await wait(async()=>{let z=await status();return z?.city===city?z:null},'native '+city+' Shop lazy room',40000);
-   assert.equal(v.stop,'decks');assert.equal(v.landmark,city);return v
-  }
-  async function homeFromCity(){
-   await closeShop();await travelTo(null);await waitHomeProjection();
-  }
-
-  assert.equal((await inv()).level,1,'fresh genuine level expected');
-  if(scope==='home'){
-   await openHome(1);rec.levels.L1=await examineLevel(1,'home',true);await closeShop();
-   assert.ok((await seen()).includes('eclissi-r126-shop-guide:home:singles'));assert.ok(!(await seen()).includes('eclissi-r126-shop-guide:home:swap'));
-   await doUpgrade(1,true);
-   for(let n=1;n<5;n++){
-    await doUpgrade(n,false);await openHome(n+1);rec.levels['L'+(n+1)]=await examineLevel(n+1);await closeShop();
-   }
-   assert.equal((await inv()).level,5);
-   await selectedShop();const max=await touchRect('button.up,button#upgrade');if(max){const a=await rect('button.up,button#upgrade');assert.match((a.text||a.aria||'').trim(),/max/i)}rec.max={level:5,noActiveUpgrade:!max};
-   await boot();await openHome(5);await expectNoGuide();rec.seen=await seen();assert.equal(rec.seen.length,4);await capture(width+'-reopen-home-no-guide');
-  }else{
-   await visitCity('fulmine');rec.regions.fulmineL1=await examineLevel(1,'fulmine',true);await homeFromCity();
-   await doUpgrade(1,false);
-   await visitCity('fulmine');rec.regions.fulmineL2=await examineLevel(2,'fulmine',false);await homeFromCity();
-   await visitCity('acqua');rec.regions.acquaL2=await examineLevel(2,'acqua',true);await homeFromCity();
-   for(let n=2;n<5;n++)await doUpgrade(n,false);
-   await visitCity('acqua');rec.regions.acquaL5=await examineLevel(5,'acqua',false);await homeFromCity();
-   rec.seen=await seen();assert.equal(rec.seen.length,8);
-  }
-  assert.equal(errors.length,0,'runtime errors '+errors.join(';'));assert.equal(proxyFailures.length,0,'proxy errors');rec.result='PASS'
- }catch(e){rec.error=String(e);console.error(e);await capture(width+'-failure').catch(()=>{});try{rec.details=await details()}catch{}}
- rec.errors=errors;rec.dialogs=dialogs;rec.proxyFailures=proxyFailures;rec.loaderErrors=loaderErrors;console.log(JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));if(rec.result!=='PASS')process.exitCode=1;
- }finally{socket?.close();proc.kill();server.close();}
-),'city Shop entry action',20000));
+   await tap(await wait(()=>touchRect('button.enter,button#enter,button[data-action=enter]')||byText('^Entra$|^Enter$'),'city Shop entry action',20000));
    const v=await wait(async()=>{let z=await status();return z?.city===city?z:null},'native '+city+' Shop lazy room',40000);
    assert.equal(v.stop,'decks');assert.equal(v.landmark,city);return v
   }
