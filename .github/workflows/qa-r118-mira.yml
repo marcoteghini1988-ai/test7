@@ -1,0 +1,35 @@
+name: QA R118 Mira training-room art
+on:
+  push:
+    branches: [qa/r118-mira-refinement]
+    paths: ['scripts/qa-r118-mira/**', '.github/workflows/qa-r118-mira.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-r118-mira
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Fulmine entrance, captured activity and portrait
+        run: |
+          set -o pipefail
+          mkdir -p qa-report mirror
+          export R118_SHA=232cf7de91eb401e97a04d69d4d27afe8c60795f
+          export R118_WIDTH=${{ matrix.width }}
+          timeout 420s node scripts/qa-r118-mira/qa-native.mjs mirror qa-report 2>&1 | tee qa-report/execution.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r118-mira-${{ matrix.width }}
+          path: qa-report
+          retention-days: 7
