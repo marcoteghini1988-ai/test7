@@ -7,7 +7,7 @@ permissions:
   actions: read
 jobs:
   visual-proof:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Install renderer
@@ -77,7 +77,7 @@ jobs:
           bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
           def imp(path):
            old=set(bpy.data.objects)
-           bpy.ops.import_scene.fbx(filepath=str(path),use_anim=True)
+           bpy.ops.import_scene.fbx(filepath=str(path))
            new=[o for o in bpy.data.objects if o not in old]
            a=max((o for o in new if o.type=='ARMATURE'),key=lambda o:len(o.data.bones))
            meshes=[o for o in new if o.type=='MESH'];m=max(meshes,key=lambda o:len(o.data.vertices)) if meshes else None
@@ -211,7 +211,8 @@ jobs:
            print('FRAME',i,flush=True)
           print('MODEL_PROOF_OK',len(rig.data.bones),flush=True)
           PY
-          blender -b -t 4 --python build.py > render.log 2>&1 || { tail -100 render.log; exit 1; }
+          blender --version | head -2
+          blender -b -t 4 --python-exit-code 1 --python build.py > render.log 2>&1 || { tail -100 render.log; exit 1; }
           cat render.log | tail -15
           test -f frames/047.png
       - name: Encode portable video
