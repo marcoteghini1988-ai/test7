@@ -209,6 +209,13 @@ try{
   assert.deepEqual(await ev('[...document.querySelectorAll("[data-r127-order]")].map(e=>e.dataset.element)'),expectedSequence);
   assert.equal((await status()).ownedClues.length,10);assert.equal((await status()).tiles.filter(Boolean).length,10);
   rec.checks.solved='all ten physical taps, authentic image, correct serpentine symbols, no Mother or Door mutation, reopen exact sequence';rec.checks.receipts='only isolated collect() fixture; ledger authoritative for all placement';
+  // Separate fixture after all puzzle assertions: the real Door API must reflect its one gem in Inventory without consuming it.
+  await closePuzzle();assert.equal(await ev('document.querySelector(".inv80-clues").textContent.includes("Anello")'),false);
+  assert.ok(await ev('EclissiAnelloCripta.placeDoorGem("fulmine").ok'));await sleep(1300);
+  const gemSel='.inv53-peg[aria-label^="Gemma Fulmine"]';
+  await show(gemSel);await wait(()=>ev(`(()=>{const e=document.querySelector('${gemSel}'),im=e?.querySelector('img');return e?.dataset.inserted==='true'&&e.getAttribute('aria-label').includes('Inserita nella porta')&&im?.complete&&im.naturalWidth>0&&im.src.endsWith('/r127-gems/fulmine.webp')})()`),'same isolated gem and inserted marker',12000);
+  assert.equal((await status()).ownedClues.length,10);assert.equal((await status()).door.gems[0],'fulmine');
+  rec.checks.art='isolated common gem art and inserted Door badge; old ring text absent';await capture('gem-inserted-'+width);
   rec.result='PASS';
  }catch(e){rec.error=String(e);console.error(rec.error);try{await capture('failure-'+width)}catch{};}
  rec.errors=errors;rec.dialogs=dialogs;rec.observed=[...observed].filter(x=>x.includes('puzzle-inventario')||x.includes('cripta-retro')||x.includes('anello-cripta/completo'));

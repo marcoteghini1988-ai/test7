@@ -20,10 +20,11 @@ jobs:
           filter: blob:none
       - name: Prepare exact stage overlay, actual ledger and puzzle
         run: |
-          mkdir -p candidate-staging/assets candidate-staging/campagna/anello-cripta
+          mkdir -p candidate-staging/assets candidate-staging/campagna/anello-cripta candidate-staging/r127-gems
           BASE=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/446630bbf2854b4cbe6568816c554adbe9b6bcdb/dist-stage
           for f in index.html asset-map.json assets/index-4C3M3Nce.js; do curl -fsSL --retry 5 "$BASE/$f" -o "candidate-staging/$f";done
           cp qa-r127-puzzle/ledger.js candidate-staging/campagna/anello-cripta/completo.js
+          cp qa-r127-puzzle/gems/*.webp candidate-staging/r127-gems/
           sed -i 's@</head>@<script src="./campagna/anello-cripta/completo.js"></script></head>@' candidate-staging/index.html
           node qa-r127-puzzle/install.mjs candidate-staging
       - uses: actions/setup-node@v4

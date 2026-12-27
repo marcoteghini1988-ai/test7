@@ -8,6 +8,15 @@ let s=readFileSync(appPath,'utf8'), h=readFileSync(htmlPath,'utf8');
 const replace=(a,b)=>{if(s.includes(b))return;if(s.split(a).length!==2)throw Error('Anchor R127 assente/multiplo: '+a.slice(0,100));s=s.replace(a,b)};
 const oldRingline='m.jsxs("div",{className:"inv53-ringline",role:"status",children:[e.ringAssembled?"Anello assemblato":e.ringFound?"Anello trovato":"Anello da trovare",m.jsxs("span",{children:[e.gems.filter(E=>E.clue).length," indizi"]})]})';
 const newHint='m.jsxs("div",{className:"inv53-ringline r127-puzzle-compartment-hint",role:"status",children:["Ricomponi il mosaico",m.jsxs("span",{children:[e.gems.filter(E=>E.clue).length,"/10 indizi"]})]})';
+// Gem artwork shared with the actual door sockets, not the full reward scene (and not special fourth-lock fragments).
+const gems={
+ fulmine:'campagna/anello-cripta/fulmine.webp',luce:'campagna/anello-cripta/luce.webp',
+ acqua:'campagna/loggia/arte/altare.webp',ombra:'campagna/castello/arte/reperto.webp',
+ metallo:'campagna/terminale-metallo/arte/contenitore-aperto.webp',ghiaccio:'campagna/ghiaccio-interni/landmark/arte/gemma.webp',
+ vento:'campagna/vento-interni/arte/gemma.webp',fuoco:'campagna/braciere/arte/reperto.webp',
+ gravita:'campagna/pendolo-due-cieli/arte/reperto.webp',terra:'campagna/terra-interiors/art/gemma-terra.webp'
+};
+for(const [id,path] of Object.entries(gems))replace('gem:"'+path+'"','gem:"r127-gems/'+id+'.webp"');
 replace(oldRingline,newHint);
 replace('return{...f,got:A,clue:g,clueText:', 'return{...f,got:A,clue:g,inserted:a.version===1&&Array.isArray(a.door?.gems)&&a.door.gems.includes(f.id),clueText:');
 replace('"data-used":!!E.used,"aria-label":(v==="gem"?"Gemma ":"Frammento speciale ")+E.name+" · "+(E.used?"Utilizzato":E.got?"Raccolto":"Non raccolto")', '"data-used":!!E.used,"data-inserted":v==="gem"&&E.inserted,"aria-label":(v==="gem"?"Gemma ":"Frammento speciale ")+E.name+" · "+(v==="gem"&&E.inserted?"Inserita nella porta":E.used?"Utilizzato":E.got?"Raccolto":"Non raccolto")');
