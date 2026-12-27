@@ -52,7 +52,7 @@ jobs:
             except Exception:
              if i==4:raise
              time.sleep(2**i)
-          P='Assets/Avatars/Construction/Construction_Male_'+n+'/'
+          P='Assets/Avatars/Professions/Construction_Male_'+n+'/'
           get('character.fbx',P+'Export/Construction_Male_'+n+'.fbx')
           for k in ('body_color','body_normal','head_color','head_normal','tools_color','tools_normal'):
            get(p+'_'+k+'.tga',P+'Textures/'+p+'_'+k+'.tga')
