@@ -1,0 +1,312 @@
+{
+  "artSource": "original painted R131 20 regional workshop technicians",
+  "pixelDensity": 1.5,
+  "framesPerAtlas": 245,
+  "nativeAlphaPreserved": true,
+  "files": {
+    "collaudo/officine/crew-r55/r131/portrait-acqua-mother.webp": "7273d991a888538ef70cab87a3b7007e70d400c4c9e05a6f74ec589393d11aa9",
+    "collaudo/officine/crew-r55/r131/portrait-acqua-support.webp": "79772d0176ca28fd1a1270650d102812d04d7ecb643cdc29fbb0d541c2f16042",
+    "collaudo/officine/crew-r55/r131/portrait-fulmine-mother.webp": "72a041b8a3f58eabc5c108a776c2476a103738fb4e41e11a19c8ef9e5831d1ca",
+    "collaudo/officine/crew-r55/r131/portrait-fulmine-support.webp": "ce763777717c2dbbcca686432f776f7df4a59f804f9787475b30ba7920045e0b",
+    "collaudo/officine/crew-r55/r131/portrait-fuoco-mother.webp": "70c06f3c0ae28403021b66967b1f0f03c6e4e4e72fed274d2a66f84a3e9927da",
+    "collaudo/officine/crew-r55/r131/portrait-fuoco-support.webp": "d7275ee05e5b0555c23c2352f4378f256acf1bcb7d1841b83b91c6f71f4949f1",
+    "collaudo/officine/crew-r55/r131/portrait-ghiaccio-mother.webp": "1f02c73087766eb33bf25cfdbca78683183b8e12b9d7a50c0cec548f7c0158c2",
+    "collaudo/officine/crew-r55/r131/portrait-ghiaccio-support.webp": "3f9dc4bc5d0982a3cab44389e5ed591947238fa7e297233073ea729d1b206105",
+    "collaudo/officine/crew-r55/r131/portrait-gravita-mother.webp": "82f58f1f98a0f4beb9f02af9fc893924056576b727b0598479ba1c821bb8f5b2",
+    "collaudo/officine/crew-r55/r131/portrait-gravita-support.webp": "52eef9b1cc4d29f6e3547b27c964b4a92a22af78242e385458694e3be3101f53",
+    "collaudo/officine/crew-r55/r131/portrait-luce-mother.webp": "79a42d73351e5d18c8b7b90aeb6140fca37bf74a1d037271d95aad0583d59000",
+    "collaudo/officine/crew-r55/r131/portrait-luce-support.webp": "7d927575446f7d7298451020607d5d29d1bbce6155f9644fcd865650f77576a5",
+    "collaudo/officine/crew-r55/r131/portrait-metallo-mother.webp": "c43ba8572157faa1d9868691e137a0f31a5fa149097fef91862e37da7b59b8ac",
+    "collaudo/officine/crew-r55/r131/portrait-metallo-support.webp": "80dfa58e1c1992768e097c71a0dcd81c656a2b27818c396738a8d28888da830d",
+    "collaudo/officine/crew-r55/r131/portrait-ombra-mother.webp": "cafe4ec6ec189cadef404a15a8fcb33b69a268481619edb184ec1b69bc64dd4f",
+    "collaudo/officine/crew-r55/r131/portrait-ombra-support.webp": "18ec8a31e8dfef82dbe410e28705539f81976fe368b1846c2d948de7019baa27",
+    "collaudo/officine/crew-r55/r131/portrait-terra-mother.webp": "f6df684b2f9c4ec824ad7bd4097625ca5e7b36513e5a2fe7a4921d7d635e8ac8",
+    "collaudo/officine/crew-r55/r131/portrait-terra-support.webp": "6599293e4dbd6b1a92c3eb41f8fd54a24d591e57cf33e95008b22ffa67112ff7",
+    "collaudo/officine/crew-r55/r131/portrait-vento-mother.webp": "6e1bd64c5de10708d6aa9232e2e218609b49effcbb02c3ad4f0684d656eb8049",
+    "collaudo/officine/crew-r55/r131/portrait-vento-support.webp": "b722f2b5628bff35f7126115999bafa1990697d6f6b6bb2a9fd6f25dc59d6ada",
+    "collaudo/officine/crew-r55/r131/tecnico-acqua-mother.webp": "302bbb26a0c1046dcd74e0ab5ffb8f4acf77f78cd087178743f5cb43007c88f1",
+    "collaudo/officine/crew-r55/r131/tecnico-acqua-support.webp": "4a6532edc5a870e8f8f3e9e01e6ccbc94ea400b4e0acd1f321711b5167e2ca35",
+    "collaudo/officine/crew-r55/r131/tecnico-fulmine-mother.webp": "5371886d7f6c6303521683346af1dcd870ea7031c61fd56dfd6163bb1b35d250",
+    "collaudo/officine/crew-r55/r131/tecnico-fulmine-support.webp": "8bac691ee3f82fb83c1b8653e7f5a8fb00ce06c857ba3390f88ce9fa8bd9d71b",
+    "collaudo/officine/crew-r55/r131/tecnico-fuoco-mother.webp": "199840725cb78da43b9f6c0b8d20d45c1befcbb45fdb94f2dc37f8b1eac7e01b",
+    "collaudo/officine/crew-r55/r131/tecnico-fuoco-support.webp": "28130bec23a2c12edd7dd57bada99c7671d61f4ba1811ad6efa1671f3d3047f0",
+    "collaudo/officine/crew-r55/r131/tecnico-ghiaccio-mother.webp": "70e50c9cd79e06c4361286c2c9f2fa3af963eddccc9f62889b3cf83866e93618",
+    "collaudo/officine/crew-r55/r131/tecnico-ghiaccio-support.webp": "6791b5cb86f54dff9353d26722209da7c394fa77616c0eef67ae84883e2835e4",
+    "collaudo/officine/crew-r55/r131/tecnico-gravita-mother.webp": "fd855c06e9a88b6ceb7cee792d8ec9e3bdf329d2e49bfc22d0aa4ec12a7ab9f9",
+    "collaudo/officine/crew-r55/r131/tecnico-gravita-support.webp": "941ce943c7655ff618d7182242e54a1f1946db804c01782872f76a3aa6016cd5",
+    "collaudo/officine/crew-r55/r131/tecnico-luce-mother.webp": "a1138a1061bc6e16c57d5a58d0fe43b5a1a2e4ac05d0d783e1c434d2cf999dc1",
+    "collaudo/officine/crew-r55/r131/tecnico-luce-support.webp": "b943fd04eeacbc4c5ad0445f3a9664903565d50b65ea7943711cb74b1a21ee01",
+    "collaudo/officine/crew-r55/r131/tecnico-metallo-mother.webp": "9cf8fc547249e77057c33885f9347c82b7426037debccb8735f7986d2adc564b",
+    "collaudo/officine/crew-r55/r131/tecnico-metallo-support.webp": "0ec1776734b749946592655f32021741a2cdfb0f5bccdaf0f6974c0a251d22fe",
+    "collaudo/officine/crew-r55/r131/tecnico-ombra-mother.webp": "03b03fe923879cebf5ce77db0507be1520871741bed36adba4393151fa2ef723",
+    "collaudo/officine/crew-r55/r131/tecnico-ombra-support.webp": "56c21c3f431c9356813fa8915ecbfb37c5d70325ed538000c78f1cf8af63a97f",
+    "collaudo/officine/crew-r55/r131/tecnico-terra-mother.webp": "cb29f1b7f5e4e3ade641cc895f4cf444442b55aed7cc698667fc3bac2adfd67c",
+    "collaudo/officine/crew-r55/r131/tecnico-terra-support.webp": "e4e7709d88e0596dc399d12a557f65ec04f5eaaf76e66f0126117e629169b893",
+    "collaudo/officine/crew-r55/r131/tecnico-vento-mother.webp": "368a7707057f8e62475d215a2da20246a3d535f10c053e3c788ad9eb589c02d4",
+    "collaudo/officine/crew-r55/r131/tecnico-vento-support.webp": "2968f2e1b35a5d4118f085bbd63c57c76884ff5cb10bc3fc51845a1a3e62563d"
+  },
+  "results": [
+    {
+      "city": "luce",
+      "side": "support",
+      "frames": 245,
+      "referenceRegion": [
+        264,
+        68
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3096,
+      "referencePose": 238,
+      "atlasBytes": 2040616
+    },
+    {
+      "city": "luce",
+      "side": "mother",
+      "frames": 245,
+      "referenceRegion": [
+        270,
+        61
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3176,
+      "referencePose": 238,
+      "atlasBytes": 2021524
+    },
+    {
+      "city": "acqua",
+      "side": "support",
+      "frames": 245,
+      "referenceRegion": [
+        270,
+        65
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3184,
+      "referencePose": 238,
+      "atlasBytes": 2024462
+    },
+    {
+      "city": "acqua",
+      "side": "mother",
+      "frames": 245,
+      "referenceRegion": [
+        266,
+        66
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3065,
+      "referencePose": 238,
+      "atlasBytes": 2019086
+    },
+    {
+      "city": "metallo",
+      "side": "support",
+      "frames": 245,
+      "referenceRegion": [
+        270,
+        71
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3292,
+      "referencePose": 238,
+      "atlasBytes": 2036980
+    },
+    {
+      "city": "metallo",
+      "side": "mother",
+      "frames": 245,
+      "referenceRegion": [
+        271,
+        64
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3173,
+      "referencePose": 238,
+      "atlasBytes": 2022948
+    },
+    {
+      "city": "ombra",
+      "side": "support",
+      "frames": 245,
+      "referenceRegion": [
+        272,
+        63
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3181,
+      "referencePose": 238,
+      "atlasBytes": 2003996
+    },
+    {
+      "city": "ombra",
+      "side": "mother",
+      "frames": 245,
+      "referenceRegion": [
+        266,
+        67
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3076,
+      "referencePose": 238,
+      "atlasBytes": 2009994
+    },
+    {
+      "city": "fuoco",
+      "side": "support",
+      "frames": 245,
+      "referenceRegion": [
+        265,
+        62
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3106,
+      "referencePose": 238,
+      "atlasBytes": 2064630
+    },
+    {
+      "city": "fuoco",
+      "side": "mother",
+      "frames": 245,
+      "referenceRegion": [
+        272,
+        67
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3304,
+      "referencePose": 238,
+      "atlasBytes": 2051290
+    },
+    {
+      "city": "ghiaccio",
+      "side": "support",
+      "frames": 245,
+      "referenceRegion": [
+        269,
+        72
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3195,
+      "referencePose": 238,
+      "atlasBytes": 2021286
+    },
+    {
+      "city": "ghiaccio",
+      "side": "mother",
+      "frames": 245,
+      "referenceRegion": [
+        270,
+        83
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3295,
+      "referencePose": 238,
+      "atlasBytes": 2036216
+    },
+    {
+      "city": "vento",
+      "side": "support",
+      "frames": 245,
+      "referenceRegion": [
+        269,
+        71
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3118,
+      "referencePose": 238,
+      "atlasBytes": 2040062
+    },
+    {
+      "city": "vento",
+      "side": "mother",
+      "frames": 245,
+      "referenceRegion": [
+        264,
+        63
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3068,
+      "referencePose": 238,
+      "atlasBytes": 2031550
+    },
+    {
+      "city": "terra",
+      "side": "support",
+      "frames": 245,
+      "referenceRegion": [
+        271,
+        69
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3296,
+      "referencePose": 238,
+      "atlasBytes": 2034742
+    },
+    {
+      "city": "terra",
+      "side": "mother",
+      "frames": 245,
+      "referenceRegion": [
+        265,
+        67
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3065,
+      "referencePose": 238,
+      "atlasBytes": 2054080
+    },
+    {
+      "city": "gravita",
+      "side": "support",
+      "frames": 245,
+      "referenceRegion": [
+        267,
+        61
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3068,
+      "referencePose": 238,
+      "atlasBytes": 2010870
+    },
+    {
+      "city": "gravita",
+      "side": "mother",
+      "frames": 245,
+      "referenceRegion": [
+        271,
+        68
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3165,
+      "referencePose": 238,
+      "atlasBytes": 2008478
+    },
+    {
+      "city": "fulmine",
+      "side": "support",
+      "nativeRigSource": "luce-support",
+      "frames": 245,
+      "referenceRegion": [
+        263,
+        63
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3102,
+      "referencePose": 238,
+      "atlasBytes": 2065602
+    },
+    {
+      "city": "fulmine",
+      "side": "mother",
+      "nativeRigSource": "luce-mother",
+      "frames": 245,
+      "referenceRegion": [
+        269,
+        70
+      ],
+      "nativeAlphaPreserved": true,
+      "textureCoverage": 0.3175,
+      "referencePose": 238,
+      "atlasBytes": 2030634
+    }
+  ]
+}

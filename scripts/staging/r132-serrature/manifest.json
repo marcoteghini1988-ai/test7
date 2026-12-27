@@ -1,0 +1,101 @@
+{
+  "baseStage": "46545406321c76fdac50f3b1ee002e2bdad6c5e9",
+  "sceneCandidate": "b5ee3328ee9ca294cb466f1c33496ab7f5ae30b1",
+  "sceneCandidateTree": "e041a3a9faa809952b1ed090898a8dbe06010c27",
+  "replayOrder": [
+    "install.py",
+    "pack.py",
+    "ledger.py",
+    "refine.py"
+  ],
+  "stageFiles": {
+    "fulmine/frammento/scene.js": {
+      "gitBlob": "7f4d636116ff413b218d0decd3af12446ee8cd06",
+      "sha256": "a7e1decebf275870a6e8f7035fd038c33d37aabdefb42fc37af6d453d2c4dba1"
+    },
+    "fulmine/frammento/scene.css": {
+      "gitBlob": "88ce4a37acdb31e36151cba0b705509499fdbf99",
+      "sha256": "c3bb55ea82ff867fbec297527615dcd24321cef6b405f6b4d3d8e6e41d90439b"
+    },
+    "fulmine/frammento/custodi-r132.png": {
+      "gitBlob": "797d0e5c330fb66b509c7fa8686548a1817e200f",
+      "sha256": "6f1cc7422432dd84cbecd3c68586083bc5233a529d374ea9b59e4c9b0abae212",
+      "mime": "image/png"
+    },
+    "assets/index-4C3M3Nce.js": {
+      "replay": true,
+      "baseR130Only": {
+        "gitBlob": "3632543bf4c3a55bad5ed086aa7f9e37a748b296",
+        "sha256": "4cea18987c7d9afd5b0054741cd3ae661b03e67cb04dd45290a3498942340c00"
+      },
+      "note": "Apply the two anchored ledger substitutions on actual cumulative R131; this base-only hash is NOT a replacement for cumulative bundle.",
+      "integratedCandidate": {
+        "gitBlob": "4a184b69a8a9bb83bbee659f20e379cb4d051a11",
+        "sha256": "b09b15ec77e1be8608172cd31bc3f1f07715e8dc2f3c2d349809b530cbc85e75"
+      }
+    }
+  },
+  "sourceFiles": {
+    "install.py": {
+      "gitBlob": "d317adfb103210778924864e30147889cd49107d",
+      "sha256": "124579009f026e715edc3071739b7aeb052b2c679fafcd87b32c71510a036255"
+    },
+    "pack.py": {
+      "gitBlob": "c3d79860e3d2a19542045a21ea4857703fefa848",
+      "sha256": "a9998daf0d82755237562b371d6b763625efd64da1a794802d07eb594f4adc79"
+    },
+    "ledger.py": {
+      "gitBlob": "a5e1b1057eac3e7ee590699061f6ec7f19b97a9d",
+      "sha256": "1f2d6b8e6ab218cf1516a121e150741b5e79dc7f82f6d8466f8c69f9c5a529d6"
+    },
+    "refine.py": {
+      "gitBlob": "eec349d7d2ff5abb9bca589331951280247dcfda",
+      "sha256": "c3054b206adfe842f37081924ed4831e3baa03728471f70a892bc9d1b3cf1ef2"
+    },
+    "qa-integrated.mjs": {
+      "gitBlob": "fc89eb6e5b7e744a6d0a9ed6e0659889af60ce65",
+      "sha256": "a9de32910b55e02b7ef72d040fa5190f070379bbb2dc2b6490cad3a599d2b2bb"
+    },
+    "qa-replay.mjs": {
+      "gitBlob": "87555210d2904ac5a1b9526166bb5862fc454685",
+      "sha256": "7a4ed7d0786db6a724c450a2173cdeb5415e162c2c6d41abc440586d35dd6107"
+    }
+  },
+  "diagnosis": {
+    "run": 52180535554,
+    "error": "Fronte originale non disponibile: energy-ionic"
+  },
+  "assetMapNote": "Append fulmine/frammento/custodi-r132.png image/png; do not overwrite cumulative asset-map.json",
+  "integratedStage": "55f43a1df4b3a665747d3730f2964d3ffd65b65a",
+  "integratedTree": "71ba3a07aa8ca8c315d7b30c31926deeb0712549",
+  "verification": {
+    "core": {
+      "run": 52181003943,
+      "result": "PASS",
+      "checks": "50 actual compiled catalog draws; exact 3C/2R/1E/unique Quervaldissio L; every front; grant + replay same IDs, unchanged owned and receipt, zero exceptions."
+    },
+    "native": {
+      "run": 52180804398,
+      "result": "Both 393 and 720 passed first native guides, central gate, 50 draws, real pack opening, seven actual cards decoded and flipped, persisted claims. Replay tap was then nonresponsive; refined in next candidate."
+    },
+    "replay": {
+      "run": 52181325351,
+      "result": "720 completed physical replay of seven identical front paths and flipped, screenshot; wallet-before-entire-app-reload comparison caught two unrelated fixture boot cards. 393 replay rendered seven cards but CDN 503 affected image decode. Core replay exact wallet idempotence PASS; QA baseline updated to before replay after reload. Superseded by integrated PASS both sizes."
+    },
+    "integrated": {
+      "run": 52181469503,
+      "result": "PASS Android 393×852 and Fold 720×920",
+      "candidate": "55f43a1df4b3a665747d3730f2964d3ffd65b65a",
+      "jobs": {
+        "393": 161359745838,
+        "720": 161359745471
+      },
+      "artifacts": {
+        "393": 18004338158,
+        "720": 18004478269
+      },
+      "checks": "Each viewport 50 native catalog draws (28 original-front eligible candidates) with 7 distinct cards, 3C/2R/1E/sole Quervaldissio L; both custodians first dialogues, tap replay, no automatic repetition, native central gate before/after; actual special chest/seal/tray, 7 actual front/back images decoded, 7 flips, exact receipt ownership, persisted after iframe reload, replay via native controls, no duplicate ownership or receipt; zero exceptions, zero final proxy failures. Native building method fixture used in cumulative QA; physical city map entry separately verified earlier on Android.",
+      "limit": "Physical user device not tested; Android/Fold are Chromium touch emulations."
+    }
+  }
+}
