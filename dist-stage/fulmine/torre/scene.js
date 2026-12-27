@@ -159,13 +159,13 @@ const base=new URL('./',script.src);
 const figures=script.dataset.figures==='1';
 const app=document.querySelector('#app');
 const rooms=[
- {art:'piano-terra-r69',floor:'Piano terra',keeper:'Custode della salita',portrait:'r80-reader-portrait',figure:'custode-1',
+ {art:'piano-terra-r69',floor:'Piano terra',keeper:'Custode della salita',portrait:'r128-reader-portrait',figure:'custode-1',
   lines:'Tengo il passaggio della scala. L’abbiamo ricostruita dopo il blackout: da qui si sale, ma non lascio passare chiunque.'},
- {art:'piano-primo-r71',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'r80-tech-portrait',figure:'custode-2',
+ {art:'piano-primo-r71',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'r128-tech-portrait',figure:'custode-2',
   lines:'Sul mio tester controllo che il condotto porti corrente alla vetta. Se salta questo quadro, lassù resta tutto al buio.'},
- {art:'piano-secondo-r71',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'r80-window-portrait',figure:'custode-3',
+ {art:'piano-secondo-r71',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'r128-window-portrait',figure:'custode-3',
   lines:'Controllo il segnale di sicurezza alla finestra. Quando questa lanterna è accesa, chi sta in vetta sa che la scala è agibile.'},
- {art:'vetta-r73',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'r80-roof-portrait',lines:'Da questa postazione regolo il binocolo: punta al retro della Cripta. Il forziere qui accanto è custodito da chi presidia la torre.'},
+ {art:'vetta-r73',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'r128-roof-portrait',lines:'Da questa postazione regolo il binocolo: punta al retro della Cripta. Il forziere qui accanto è custodito da chi presidia la torre.'},
 ];
 // Hit areas follow the stairs painted in each 2:3 backdrop, also when the scene crops.
 const stairZones=[
@@ -175,7 +175,7 @@ const stairZones=[
  {down:[[0,56],[17,58],[28,62],[41,66],[45,75],[41,88],[34,94],[0,95]]}
 ];
 const src=name=>new URL(name+'.webp',base).href;
-const poses=['reader','tech','window','roof'].map((role,i)=>{const pose='r118-'+role+'-'+(i===3?'activity':'guard')+'-poster';return [pose,pose]});
+const poses=['reader','tech','window','roof'].map((role,i)=>{const pose='r128-'+role+'-'+(i===3?'activity':'guard')+'-poster';return [pose,pose]});
 const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.map(x=>x.portrait),...poses.flat(),'baule-vetta-r71','r73-clue','r73-chest-base','r73-chest-lid-closed','r73-chest-lid-open','r73-chest-cavity'].map(name=>{const img=new Image();img.decoding='async';img.src=src(name);return img;});
 let session=null;
 const create=(name,cls,value)=>{
@@ -237,7 +237,7 @@ function open({onClose}={}){
    'Mette a fuoco il binocolo'
   ][i];
   actor.setAttribute('aria-expanded','false');
-  fallback.addEventListener('error',()=>{if(fallback.src.includes('/r118-'))fallback.src=fallback.src.replace('/r118-','/r80-');});
+  fallback.addEventListener('error',()=>{if(fallback.src.includes('/r128-'))fallback.src=fallback.src.replace('/r128-','/r118-');else if(fallback.src.includes('/r118-'))fallback.src=fallback.src.replace('/r118-','/r80-');});
   actor.append(reflectCanvas,fallback,actorCanvas);
   actor.addEventListener('click',()=>{if(!inOptic&&!ended&&i===floor){if(i<3&&trialState[i]!=='done')challengeGuard(i);else setSpeech(!speechOpen);}});
   // The R67 painted civilian is the visible resident on every floor; no old astronaut atlas.
@@ -409,6 +409,7 @@ function open({onClose}={}){
  // R80: purpose-built, true 3D-derived motion, each resident uses a different
  // real rig. All coordinates refer to the unchanged 1024×1536 tower plates.
  const R80={"reader":{"guard":{"count":43,"duration":2.8,"w":192,"h":240,"cols":8,"rows":6},"route":{"count":80,"duration":3.3333333333333335,"path":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.027777777777777776,0.05555555555555555,0.08333333333333333,0.1111111111111111,0.1388888888888889,0.16666666666666666,0.19444444444444445,0.2222222222222222,0.25,0.2777777777777778,0.3055555555555556,0.3333333333333333,0.3611111111111111,0.3888888888888889,0.4166666666666667,0.4444444444444444,0.4722222222222222,0.5,0.5277777777777778,0.5555555555555556,0.5833333333333334,0.6111111111111112,0.6388888888888888,0.6666666666666666,0.6944444444444444,0.7222222222222222,0.75,0.7777777777777778,0.8055555555555556,0.8333333333333334,0.8611111111111112,0.8888888888888888,0.9166666666666666,0.9444444444444444,0.9722222222222222,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"turnN":13,"walkN":37,"endN":14,"setupN":16,"w":192,"h":240,"cols":8,"rows":10},"activity":{"count":121,"duration":5.041666666666667,"w":192,"h":240,"cols":8,"rows":16}},"tech":{"guard":{"count":43,"duration":2.8,"w":192,"h":240,"cols":8,"rows":6},"route":{"count":85,"duration":3.5416666666666665,"path":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.024390243902439025,0.04878048780487805,0.07317073170731707,0.0975609756097561,0.12195121951219512,0.14634146341463414,0.17073170731707318,0.1951219512195122,0.21951219512195122,0.24390243902439024,0.2682926829268293,0.2926829268292683,0.3170731707317073,0.34146341463414637,0.36585365853658536,0.3902439024390244,0.4146341463414634,0.43902439024390244,0.4634146341463415,0.4878048780487805,0.5121951219512195,0.5365853658536586,0.5609756097560976,0.5853658536585366,0.6097560975609756,0.6341463414634146,0.6585365853658537,0.6829268292682927,0.7073170731707317,0.7317073170731707,0.7560975609756098,0.7804878048780488,0.8048780487804879,0.8292682926829268,0.8536585365853658,0.8780487804878049,0.9024390243902439,0.926829268292683,0.9512195121951219,0.975609756097561,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"turnN":13,"walkN":42,"endN":14,"setupN":16,"w":192,"h":240,"cols":8,"rows":11},"activity":{"count":121,"duration":5.041666666666667,"w":192,"h":240,"cols":8,"rows":16}},"window":{"guard":{"count":43,"duration":2.8,"w":192,"h":240,"cols":8,"rows":6},"route":{"count":90,"duration":3.75,"path":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.021739130434782608,0.043478260869565216,0.06521739130434782,0.08695652173913043,0.10869565217391304,0.13043478260869565,0.15217391304347827,0.17391304347826086,0.1956521739130435,0.21739130434782608,0.2391304347826087,0.2608695652173913,0.2826086956521739,0.30434782608695654,0.32608695652173914,0.34782608695652173,0.3695652173913043,0.391304347826087,0.41304347826086957,0.43478260869565216,0.45652173913043476,0.4782608695652174,0.5,0.5217391304347826,0.5434782608695652,0.5652173913043478,0.5869565217391305,0.6086956521739131,0.6304347826086957,0.6521739130434783,0.6739130434782609,0.6956521739130435,0.717391304347826,0.7391304347826086,0.7608695652173914,0.782608695652174,0.8043478260869565,0.8260869565217391,0.8478260869565217,0.8695652173913043,0.8913043478260869,0.9130434782608695,0.9347826086956522,0.9565217391304348,0.9782608695652174,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"turnN":13,"walkN":47,"endN":14,"setupN":16,"w":192,"h":240,"cols":8,"rows":12},"activity":{"count":97,"duration":4.041666666666667,"w":192,"h":240,"cols":8,"rows":13}},"roof":{"activity":{"count":97,"duration":4.041666666666667,"w":192,"h":240,"cols":8,"rows":13}}};
+ const R128={"reader":{"activity":{"canvasH":480,"canvasW":384,"cols":8,"count":121,"h":424,"rows":16,"w":154,"x":110,"y":56},"guard":{"canvasH":480,"canvasW":384,"cols":8,"count":43,"h":426,"rows":6,"w":154,"x":114,"y":54},"route":{"canvasH":480,"canvasW":384,"cols":8,"count":80,"h":430,"rows":10,"w":216,"x":74,"y":50}},"roof":{"activity":{"canvasH":480,"canvasW":384,"cols":8,"count":97,"h":434,"rows":13,"w":128,"x":130,"y":44}},"tech":{"activity":{"canvasH":480,"canvasW":384,"cols":8,"count":121,"h":430,"rows":16,"w":178,"x":76,"y":48},"guard":{"canvasH":480,"canvasW":384,"cols":8,"count":43,"h":432,"rows":6,"w":136,"x":118,"y":46},"route":{"canvasH":480,"canvasW":384,"cols":8,"count":85,"h":438,"rows":11,"w":220,"x":74,"y":42}},"window":{"activity":{"canvasH":480,"canvasW":384,"cols":8,"count":97,"h":428,"rows":13,"w":148,"x":114,"y":48},"guard":{"canvasH":480,"canvasW":384,"cols":8,"count":43,"h":428,"rows":6,"w":156,"x":114,"y":52},"route":{"canvasH":480,"canvasW":384,"cols":8,"count":90,"h":432,"rows":12,"w":216,"x":74,"y":48}}};
  const roles=['reader','tech','window','roof'];
  const routes=[
    {from:[56,83,28.5],to:[42,70.8,24.5]},
@@ -450,15 +451,18 @@ function open({onClose}={}){
  }
  function ensureAtlas(i,mode){
    const key=atlasKey(i,mode);let value=cache.get(key);if(value)return value.promise;
-   const im=new Image();im.decoding='async';const m=R80[roles[i]][mode];
-   value={im,done:false,promise:null};cache.set(key,value);
-   const detailPromise=ensureDetail(m,key);
-   value.promise=new Promise((resolve,reject)=>{
-     im.onload=async()=>{try{if(im.decode)await im.decode();im.__r118Detail=await detailPromise;value.done=true;resolve(im);}catch(e){cache.delete(key);reject(e);}};
-     im.onerror=()=>{cache.delete(key);reject(new Error('Atlante torre non disponibile '+key));};
-     im.src=src('r80-'+key);
-     if(im.complete&&im.naturalWidth&&im.onload)im.onload();
-   });
+   const m=R80[roles[i]][mode],q=R128[roles[i]][mode];
+   value={im:null,done:false,promise:null};cache.set(key,value);
+   function load(name,check,wait=8500){return new Promise((resolve,reject)=>{
+     const im=new Image();im.decoding='async';let done=false;const finish=(error)=>{if(done)return;done=true;clearTimeout(timer);im.onload=im.onerror=null;error?reject(error):resolve(im)};
+     const timer=setTimeout(()=>finish(new Error('Atlante in ritardo '+name)),wait);
+     im.onload=async()=>{try{if(im.decode)await im.decode();if(check&&!check(im))throw Error('Dimensione atlante '+name);finish()}catch(e){finish(e)}};
+     im.onerror=()=>finish(Error('Atlante non disponibile '+name));im.src=src(name);if(im.complete&&im.naturalWidth&&im.onload)im.onload();
+   })}
+   value.promise=(async()=>{
+     try{const im=await load('r128-'+key,v=>v.naturalWidth===q.cols*q.w&&v.naturalHeight===q.rows*q.h);im.__r128=q;value.im=im;value.done=true;return im}
+     catch{try{const [im,detail]=await Promise.all([load('r80-'+key),ensureDetail(m,key)]);im.__r118Detail=detail;value.im=im;value.done=true;return im}catch(e){cache.delete(key);throw e}}
+   })();
    return value.promise;
  }
  function queueRoute(i){
@@ -470,24 +474,27 @@ function open({onClose}={}){
    }).catch(()=>{});
  }
  function showPoster(i,mode){
-   const actor=floors[i].querySelector('.tf-presenza');const img=actor.querySelector('.tf-presidio-posa');const p=src('r118-'+atlasKey(i,mode)+'-poster');
+   const actor=floors[i].querySelector('.tf-presenza');const img=actor.querySelector('.tf-presidio-posa');const p=src('r128-'+atlasKey(i,mode)+'-poster');
    if(img.src!==p)img.src=p;actor.dataset.r80Mode='poster-'+mode;delete actor.dataset.r80Canvas;actor.dataset.frame='0';
  }
  function paintAt(i,mode,im,k){
    const actor=floors[i].querySelector('.tf-presenza');const m=R80[roles[i]][mode];k=Math.max(0,Math.min(m.count-1,k|0));
    if(actor.dataset.r80Mode===mode&&actor.dataset.frame===String(k)&&actor.dataset.r80Canvas==='true')return;
    const cvs=actor.querySelector('.tf-r80-frame'),ref=actor.querySelector('.tf-r80-reflect'),g=cvs.getContext('2d',{alpha:true});
-   const sx=(k%m.cols)*m.w,sy=Math.floor(k/m.cols)*m.h;
    g.clearRect(0,0,cvs.width,cvs.height);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
-   g.drawImage(im,sx,sy,m.w,m.h,0,0,cvs.width,cvs.height);
-   const detail=im.__r118Detail;
-   if(detail){
-     // The patch occupies exactly x36..148, y16..106 of the old logical
-     // frame. Replace this region (no cumulative alpha or doubled outline).
-     g.clearRect(72,32,224,180);
-     g.drawImage(detail,(k%m.cols)*224,Math.floor(k/m.cols)*180,224,180,72,32,224,180);
+   if(im.__r128){
+     // Full-body original painted sprite, packed tightly at 2x.
+     // Dest rect is in the authoritative R80 canvas; feet/scale stay exact.
+     const q=im.__r128;
+     g.drawImage(im,(k%q.cols)*q.w,Math.floor(k/q.cols)*q.h,q.w,q.h,q.x,q.y,q.w,q.h);
+     actor.dataset.r128Quality='painted-full-body-2x';
+     actor.dataset.r118Detail='registered-2x';
+   }else{
+     const sx=(k%m.cols)*m.w,sy=Math.floor(k/m.cols)*m.h;g.drawImage(im,sx,sy,m.w,m.h,0,0,cvs.width,cvs.height);
+     const detail=im.__r118Detail;if(detail){g.clearRect(72,32,224,180);g.drawImage(detail,(k%m.cols)*224,Math.floor(k/m.cols)*180,224,180,72,32,224,180);}
+     actor.dataset.r118Detail=detail?'registered-2x':'base-fallback';
+     actor.dataset.r128Quality='fallback';
    }
-   actor.dataset.r118Detail=detail?'registered-2x':'base-fallback';
    const rg=ref.getContext('2d',{alpha:true});rg.clearRect(0,0,ref.width,ref.height);rg.drawImage(cvs,0,0);
    actor.dataset.r80Mode=mode;actor.dataset.r80Canvas='true';actor.dataset.frame=String(k);actor.dataset.frameCount=String(m.count);
    actor.dataset.r80Action=mode==='route'?(k<m.turnN?'si gira':k<m.turnN+m.walkN?'cammina':k<m.turnN+m.walkN+m.endN?'si orienta':'raggiunge il compito'):mode==='activity'?activityTitles[i]:'presidia';

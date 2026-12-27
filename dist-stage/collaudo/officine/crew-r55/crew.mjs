@@ -22,12 +22,19 @@ const cache=new Map(), staff=new Map();
 const workFrames=DATA.clips.work.length, workMS=workFrames*1000/DATA.fps;
 const metres=(name)=>DATA.clips[name].at(-1).dx;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-function atlas(model){
- if(!cache.has(model)){
-  const img=new Image();img.src=new URL('./tecnico-'+model+'.webp',import.meta.url).href;
-  cache.set(model,img.decode().then(()=>img).catch(err=>{cache.delete(model);console.warn('Tecnico non disponibile',model,err);return null;}));
+function atlas(model,city,side){
+ const key=city+'-'+side;
+ if(!cache.has(key)){
+  const local=new Image();local.src=new URL('./r128/tecnico-'+key+'.webp',import.meta.url).href;
+  const load=local.decode().then(()=>({img:local,refined:true})).catch(async err=>{
+   // Only the appearance is revised. Preserve the existing rig even on failed asset download.
+   const old=new Image();old.src=new URL('./tecnico-'+model+'.webp',import.meta.url).href;
+   try{await old.decode();console.warn('Aspetto locale non disponibile',key,err);return {img:old,refined:false};}
+   catch(error){cache.delete(key);console.warn('Tecnico non disponibile',key,error);return null;}
+  });
+  cache.set(key,load);
  }
- return cache.get(model);
+ return cache.get(key);
 }
 function profile(cell){
  const side=cell.id==='motherCell'?'mother':'support';
@@ -48,7 +55,7 @@ function make(cell,p){
   btn.onclick=()=>cell.querySelector('.vt-off-worker button')?.click();
  }
  staff.set(cell,s);
- atlas(s.model).then(img=>{if(!img||staff.get(cell)!==s)return;s.image=img;s.ready=true;paint(s);wake();});
+ atlas(s.model,s.node.dataset.city,s.node.dataset.side).then(result=>{if(!result||staff.get(cell)!==s)return;s.image=result.img;s.node.dataset.r128Atlas=result.refined?s.node.dataset.city+'-'+s.node.dataset.side:'fallback';s.ready=true;paint(s);wake();});
  resize(s);
  return s;
 }

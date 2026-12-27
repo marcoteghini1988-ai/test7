@@ -61,3 +61,15 @@
 .r127-secret-reveal.r127-secret-fade{opacity:0;transition:opacity .5s ease}
 @keyframes r127SecretArrival{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.r127-secret-reveal,.r127-secret-art>i{animation:none;transition:none}}
+
+/* R128: suppress platform blue tap rectangle for the exterior character, without affecting building buttons. */
+button.r127-crypt-curator,
+button.r127-crypt-curator:is(:active,:focus,:hover) {
+  -webkit-tap-highlight-color:transparent!important;
+  background:transparent!important;outline:none!important;box-shadow:none!important;
+  border:0!important;appearance:none!important;-webkit-appearance:none!important;
+}
+button.r127-crypt-curator::before,button.r127-crypt-curator::after{content:none!important;display:none!important}
+button.r127-crypt-curator:focus-visible img {filter:drop-shadow(0 0 3px #f7e9be) drop-shadow(0 2px 1px #1c1c23aa)}
+.r128-iva-inside-wrap{position:fixed;inset:0;z-index:420;background:#06121b99;display:grid;place-items:center;touch-action:manipulation;isolation:isolate}
+.r128-iva-inside{overflow:visible}

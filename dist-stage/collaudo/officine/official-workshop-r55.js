@@ -29193,11 +29193,43 @@ function D3(n, e, t, i) {
     const d = document.createElement("span"), u = document.createElement("img");
     d.className = "r55-machine-native r55-sprite-native", d.dataset.modelId = t, d.dataset.modelRarity = i, d.dataset.modelKind = e, d.dataset.modelMobility = a.mobility, d.dataset.model3d = "loading", d.setAttribute("aria-hidden", "true"), u.alt = "", u.draggable = !1, d.append(u), n.append(d), n.dataset.r55State = "loading", n.dataset.r55Presentation = "sprite25d", n.dataset.r55Contact = a.mobility === "airborne" ? "0.13" : "0";
     const h = { key: r, span: d, handle: null, observer: null };
-    ni.set(n, h), u.onload = () => {
-      ni.get(n) === h && (n.dataset.r55State = "ready", d.dataset.model3d = "ready");
-    }, u.onerror = () => {
-      ni.get(n) === h && (n.dataset.r55State = "error", d.dataset.model3d = "error");
-    }, u.src = a.art;
+    ni.set(n,h);
+    // Actual visible silhouette rather than the transparent rectangle of the official sprite.
+    // Read alpha once on load; recalculate projection only when the bay size changes.
+    let retried=false;
+    u.crossOrigin="anonymous";
+    u.onload=()=>{
+      if(ni.get(n)!==h)return;
+      try{
+        const q=document.createElement("canvas"),ratio=Math.min(1,384/Math.max(u.naturalWidth,u.naturalHeight));
+        q.width=Math.max(1,Math.round(u.naturalWidth*ratio));q.height=Math.max(1,Math.round(u.naturalHeight*ratio));
+        const cx=q.getContext("2d",{willReadFrequently:true});cx.drawImage(u,0,0,q.width,q.height);
+        const pixels=cx.getImageData(0,0,q.width,q.height).data;
+        let x0=q.width,x1=-1,y0=q.height,y1=-1;
+        for(let y=0;y<q.height;y++)for(let x=0;x<q.width;x++)if(pixels[(y*q.width+x)*4+3]>=128){
+          if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+        }
+        if(x1>=x0&&y1>=y0){
+          const center=(x0+x1+1)/(2*q.width),bottom=(y1+1)/q.height;
+          const fit=()=>{
+            const W=d.clientWidth,H=d.clientHeight;if(!W||!H)return;
+            const size=Math.min(W/u.naturalWidth,H/u.naturalHeight),w=u.naturalWidth*size,hh=u.naturalHeight*size;
+            const px=((W-w)/2+w*center)/W,py=(H-hh+hh*bottom)/H;
+            d.style.setProperty("--r128-sprite-x",((0.5-px)*100).toFixed(4)+"%");
+            d.style.setProperty("--r128-sprite-y",((0.91-py)*100).toFixed(4)+"%");
+            d.dataset.r128Anchor=JSON.stringify([px,py]);
+            d.dataset.r128Alpha=JSON.stringify([x0/q.width,y0/q.height,(x1+1)/q.width,bottom]);
+          };fit();if(typeof ResizeObserver==="function"){h.observer=new ResizeObserver(fit);h.observer.observe(d);}
+        }
+      }catch{d.dataset.r128Alpha="unavailable";}
+      n.dataset.r55State="ready";d.dataset.model3d="ready";
+    };
+    u.onerror=()=>{
+      if(ni.get(n)!==h)return;
+      if(!retried){retried=true;u.removeAttribute("crossorigin");u.src=a.art;return;}
+      n.dataset.r55State="error";d.dataset.model3d="error";
+    };
+    u.src=a.art;
     return;
   }
   if (!Zl(e, t, i)) {
@@ -29211,7 +29243,7 @@ function D3(n, e, t, i) {
   const f = () => {
     try {
       const d = JSON.parse(o.dataset.groundPoint || "null");
-      Array.isArray(d) && Number.isFinite(d[1]) && (o.style.setProperty("--r55-ground-shift", ((0.91 - d[1]) * 100).toFixed(3) + "%"), n.dataset.r55Contact = o.dataset.contactHeight || "0");
+      if(Array.isArray(d)&&Number.isFinite(d[0])&&Number.isFinite(d[1])){o.style.setProperty("--r128-ground-x",((0.5-d[0])*100).toFixed(4)+"%");o.style.setProperty("--r55-ground-shift",((0.91-d[1])*100).toFixed(4)+"%");n.dataset.r55Contact=o.dataset.contactHeight||"0";o.dataset.r128Anchor=JSON.stringify([d[0],d[1]]);}
     } catch {
     }
   };
