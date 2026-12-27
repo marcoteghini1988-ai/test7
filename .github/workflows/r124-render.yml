@@ -40,17 +40,17 @@ jobs:
           R='https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/'
           S=pathlib.Path('source'); n=os.environ['NUM']; p=os.environ['PREFIX']
           def get(name,path):
-           for i in range(5):
+           for i in range(8):
             try:
-             d=urllib.request.urlopen(R+path,timeout=120).read()
+             d=urllib.request.urlopen(R+path+('' if i==0 else '?retry-r124='+str(i)),timeout=120).read()
              assert len(d)>100,name
              S.joinpath(name).write_bytes(d); print(name,len(d),flush=True);return
             except Exception:
-             if i==4:raise
-             time.sleep(2**i)
+             if i==7:raise
+             time.sleep(min(15,2**i))
           P='Assets/Avatars/Professions/Construction_Male_'+n+'/'
           get('character.fbx',P+'Export/Construction_Male_'+n+'.fbx')
-          for k in ('body_color','body_normal','head_color','head_normal','tools_color','tools_normal'):
+          for k in ('body_normal','head_color','head_normal','tools_color','tools_normal'):
            get(p+'_'+k+'.tga',P+'Textures/'+p+'_'+k+'.tga')
           get('adult07.fbx','Assets/Avatars/Adults/Female_Adult_07/Export/Female_Adult_07.fbx')
           M='Assets/Animations/all_animations_max_motextr_'
