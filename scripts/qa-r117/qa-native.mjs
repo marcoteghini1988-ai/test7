@@ -86,9 +86,10 @@ try{
  await sleep(500);
  await hit(sel);await wait(()=>rect(sel+'[aria-pressed=true]'),'genuine Hangar selector');await capture(width+'-hangar-selected');
  await hit('button.enter,button#enter');await wait(()=>rect('.machine-bay[data-bay]'),'native Hangar',45000);await skipGuides();await capture(width+'-hangar-inside');res.entered=true;
- const back=await wait(async()=>await byText('Torna al villaggio|Torna alla base|^Indietro$')||await touchRect('.thread-interior button[aria-label*="Indietro"],.thread-interior .back,button[aria-label="Torna alla Home"],button[aria-label="Chiudi"]'),'native return',30000);
+ const back=await wait(()=>touchRect('button.eclissi-room-return'),'native return',30000);
  await tap(back);await waitHomeProjection();await capture(width+'-hangar-returned');res.returned=true;
  assert.ok(observed.has('world2475/scripts/overhaul/helios-hangar-r117.webp'),'terrain asset received via native renderer');
+ assert.ok(observed.has('soundscape-r81/assets/r92-home-outdoors.ogg'),'new Home ambience requested');
  }catch(e){res.error=String(e);await capture(width+'-failure').catch(()=>{});}
  writeFileSync(join(out,'report.json'),JSON.stringify({report,errors,dialogs,assetReceived:[...observed].filter(x=>x.includes('r117')||x.includes('home-outdoors')),presentationOnly:true},null,2));
  console.log(JSON.stringify({report,errors,dialogs}));if(res.error)process.exitCode=1;
