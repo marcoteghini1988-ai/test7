@@ -22,9 +22,9 @@ jobs:
           filter: blob:none
       - uses: actions/download-artifact@v4
         with:
-          name: r131-workshop-art
+          name: r131-workshop-art-final
           path: generated
-          run-id: 52178033510
+          run-id: 52178709606
           github-token: ${{ github.token }}
       - uses: actions/setup-node@v4
         with:

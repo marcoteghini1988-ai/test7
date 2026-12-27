@@ -94,7 +94,20 @@ try{
  // Native ordinary stage catalog initializes the same owned machines as the user's collaudo.
  await send('Page.navigate',{url:baseURL});await wait(()=>ev('localStorage.getItem("eclissi-collaudo-inventario-completo:v1")==="done"'),'native trial owned catalog',120000);
  for(const city of cities){
-   await visit(city);if(city==='fulmine'){const intro=await ev('(()=>{const b=[...document.querySelectorAll("button")].find(x=>x.textContent.trim()==="Entra in città"&&x.getBoundingClientRect().width>0);if(!b)return null;const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');if(intro){await tap(intro);await sleep(600)}}const opened=await ev('window.CampagnaOfficina.open({city:"'+city+'",label:"Officina · '+city+'",onClose:()=>{}})');assert.equal(opened,true);
+   await visit(city);
+   if(city==='fulmine'){
+    // A real first-arrival user must dismiss Ren's city introduction before
+    // opening the building. Wait for its actual late-mounted button, then tap.
+    const intro=await wait(()=>byText('^Entra in città$'),'Fulmine initial arrival',30000).catch(()=>null);
+    if(intro){await tap(intro);await wait(()=>ev('!document.body.innerText.includes("ARRIVO A VOLTÈRA")'),'Fulmine arrival dismissed',20000);}
+   }
+   // Preparing a restored disposable QA save using authoritative native economy
+   // methods, not overriding the workshop/selection/payment implementation.
+   const label=city==='gravita'?'Gravità':city[0].toUpperCase()+city.slice(1);
+   await wait(()=>ev('!!window.CampagnaEconomia?.create'+(city==='fulmine'?'&&!!window.VolteraEconomia?.snapshot':'')),city+' native economy');
+   const restored=await ev('(()=>{const name='+JSON.stringify(label)+';const plant=window.CampagnaEconomia.create(name,{register:false});if(name==="Fulmine"){const world=window.VolteraEconomia;for(const id of ["centrale","hangar"]){if(!world.snapshot().restored.includes(id)){let q=world.start(id);if(!q.ok&&q.reason==="confirm-prisms")q=world.start(id,q.prisms);if(!q.ok)return {error:id,quote:q};const due=world.quote(id);if(!due.ok)return {error:id,quote:due};const done=world.finish(id,due.cost);if(!done.ok)return {error:id,quote:done};}}plant.activate();}else{if(!plant.status().level)plant.activate();plant.workshop.restore();}return {status:plant.status(),workshop:plant.workshop.isRestored()}})()');
+   assert.ok(restored.status?.level&&restored.workshop,city+' native restored-state setup '+JSON.stringify(restored));
+   await wait(()=>ev('window.CampagnaOfficina.open({city:"'+city+'",label:"Officina · '+city+'",onClose:()=>{}})===true'),city+' native open',15000);
    await wait(()=>inside('!!doc.getElementById("inside")&&!doc.getElementById("inside").hidden&&!!doc.querySelector("#supportCell[data-r128-plate]")'),'actual embedded workshop '+city,60000);
    for(const side of ['support','mother']){
      if(side==='mother')await safe('#motherTab');else {const st=await get(side);if(!st?.visible)await safe('#supportTab')}
@@ -132,11 +145,11 @@ try{
          }
        }
      }
-     rec.checks.push({city,side,guide:brief,emptyAnchor:s,placed:pos,upgrade,payment});
+     rec.checks.push({city,side,guide:brief,emptyAnchor:s,placed:pos,upgrade,payment,restored});
    }
    await safe('#exit');await wait(()=>ev('!document.querySelector("dialog.officina-urbana-staging[open]")'),city+' native exit',15000);
    // Re-enter the actual map enclosure. Both briefings must stay dismissed.
-   assert.equal(await ev('window.CampagnaOfficina.open({city:"'+city+'",label:"Officina · '+city+'",onClose:()=>{}})'),true);
+   await sleep(900);await wait(()=>ev('window.CampagnaOfficina.open({city:"'+city+'",label:"Officina · '+city+'",onClose:()=>{}})===true'),city+' native reopen after transition',15000);
    await wait(()=>inside('!!doc.getElementById("inside")&&!doc.getElementById("inside").hidden&&!!doc.querySelector(".r55-workshop-technician[data-r131-art=r131][data-ready=true]")&&doc.querySelector("#stage")?.dataset.arrival==="ready"'),city+' real re-entry');
    await sleep(800);assert.equal(await inside('!!doc.querySelector("#r131-workshop-guide[open]")'),false,city+' guide repeated on re-entry');
    await safe('#supportTab');await sleep(800);assert.equal(await inside('!!doc.querySelector("#r131-workshop-guide[open]")'),false,city+' guide repeated on support return');
