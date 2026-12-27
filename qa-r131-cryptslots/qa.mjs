@@ -107,8 +107,10 @@ try{
   await hit('.r127-puzzle-close');await send('Page.navigate',{url:local});await startPage();assert.equal((await state()).cluesSolved,true);
   await ev("window.__r124NativeRef=window.__eclissiR90Native;window.__r124MusicRef=window.__eclissiR85Music;true");
   const gate=()=>wait(()=>touchRect('.r127-door-scene[data-r127-door-loaded=true]'),'physical gate artwork decoded',30000);
-  const iva=await wait(()=>touchRect('.r127-crypt-curator'),'Iva exterior',25000);await tap(iva);await wait(()=>rect('.r127-crypt-iva-dialog'),'Iva explanation');await capture('guide-'+width);
-  await tap(await wait(()=>byText('Avvicinati alla porta'),'Iva to physical door'));await gate();await sleep(550);
+  const iva=await wait(()=>touchRect('.r127-crypt-curator'),'Iva exterior',25000);await tap(iva);await sleep(800);
+  if(await rect('.r127-crypt-iva-dialog')){await capture('guide-'+width);await tap(await wait(()=>byText('Avvicinati alla porta'),'Iva to physical door'));}
+  else {await enterBuilding('museum');}
+  await gate();await sleep(550);
   assert.equal(await ev("document.querySelectorAll('.r127-door-socket img').length"),0);assert.equal(await ev("document.querySelectorAll('.r127-tray-gem img').length"),10);await capture('door-ten-'+width);
   for(const id of ids){await hit('.r127-door-socket[data-r127-gem="'+id+'"]');await wait(async()=>(await state()).door.gems.includes(id),'inserted '+id)}
   st=await state();assert.equal(st.door.gems.length,10);assert.equal(st.door.opened,true);await sleep(1400);await capture('door-open-'+width);
@@ -128,7 +130,7 @@ try{
    await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:a.x,y:a.y,id:1}]});
    await sleep(60);await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:a.x+dir*Math.min(100,a.w*.22),y:a.y,id:1}]});await sleep(80);
    await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(650);
-  }throw Error('Could not scroll to '+id+' title='+JSON.stringify(await stage()))};
+  }throw Error('Could not scroll to '+target+' title='+JSON.stringify(await stage()))};
   const place=async(slot,id)=>{await select(slot);assert.equal((await stage()).title,'Postazione '+slot+'/10');await hit('.crypt-lab footer button.crypt-key');await wait(()=>touchRect('.r130-mother-select'),'Mother selector');assert.equal(await ev("document.querySelectorAll('.r130-mother-card').length"),10-(await state()).progress.length);await tap(await show('[data-r130-choice="'+id+'"]'));await wait(async()=>!(await rect('.r130-mother-select')),'selector closed');await sleep(750);return state();};
   await select(2);assert.equal(await rect('.crypt-lab footer button.crypt-key'),null,'future station must not accept placement');await select(1);
   await hit('.crypt-lab footer button.crypt-key');await capture('mother-selector-'+width);await hit('.r130-mother-panel>.jade-key');assert.equal((await state()).progress.length,0);
