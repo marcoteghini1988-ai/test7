@@ -69,16 +69,23 @@ def paint(tile,face):
  R,G,B=src.transpose((2,0,1))
  # The R100 orange vest is the exact current visible garment surface. Mask its hue,
  # exclude head, feet, and use only the principal connected torso component.
- zone=(Y>=by0+max(7,bh*.13))&(Y<=by0+bh*.76)
+ zone=(Y>=by0+max(7,bh*.135))&(Y<=by0+bh*.66)
  orange=solid&zone&(R-G>25)&(R-B>35)&(R>65)&(G>B*1.10)
  c=cv2.morphologyEx(orange.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((3,3),np.uint8))>0
- main=biggest(c); vbound=shape_bounds(main)
+ # The two vest panels are physically separated by the dark central zipper.
+ # Keep both sizeable orange components, but drop unrelated hand/face flecks.
+ n,labels,st,_=cv2.connectedComponentsWithStats(c.astype(np.uint8),connectivity=8)
+ largest=max(st[1:,cv2.CC_STAT_AREA],default=0)
+ main=np.isin(labels,[i for i in range(1,n) if st[i,cv2.CC_STAT_AREA]>=max(14,largest*.13)])
+ vbound=shape_bounds(main)
  if not vbound or main.sum()<25:return tile.copy(),{'vest':0,'head':0,'apron':0}
  vx0,vy0,vx1,vy1=vbound; vh=vy1-vy0; vw=vx1-vx0
  # Soft neighboring hue retained in old garment seams. No alpha or geometry changes.
  dil=cv2.dilate(main.astype(np.uint8),np.ones((3,3),np.uint8))>0
  vest=solid&dil&zone&(R-G>12)&(R-B>23)&(R>45)
  vest|=main&solid
+ # Also replace old vest material in all dark seams between two panels; preserve sleeve/hands.
+ vest |= solid&zone&(X>=vx0)&(X<vx1)&(Y>=vy0)&(Y<vy1)&(R-G>8)&(R-B>14)&(R>34)
  # Body texture projected row-by-row, following existing silhouette and torso squash.
  # Blend neighboring reference views continuously through recorded turns.
  u=np.zeros_like(X); v=np.clip((Y-vy0)/max(1,vh-1),0,1)
