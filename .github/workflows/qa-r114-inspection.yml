@@ -39,6 +39,10 @@ jobs:
           p=Path(os.environ['RUNNER_TEMP'])/'r114-inspection'/'qa-access.mjs'
           s=p.read_text()
           s=s.replace("if(process.env.R113_CITY&&process.env.R113_CITY!==city)continue;","if(process.env.R113_CITY==='generic'?city==='fulmine':process.env.R113_CITY&&process.env.R113_CITY!==city)continue;")
+          old="||'https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html';"
+          new="||'http://127.0.0.1:'+port+prefix+'index.html';"
+          assert old in s
+          s=s.replace(old,new)
           p.write_text(s)
           PY
       - name: Native Chrome visit and state parity
