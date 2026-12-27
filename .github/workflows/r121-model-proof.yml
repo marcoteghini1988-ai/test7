@@ -48,13 +48,17 @@ jobs:
            assert opts,(n,folder)
            d(n+'.fbx',opts[0])
            for p in paths:
-            if '/'+folder+'/' in p and p.lower().endswith('.tga'):
+            if p.startswith('Assets/') and '/'+folder+'/' in p and p.lower().endswith('.tga'):
              f=pathlib.Path(p).name
              if any(s in f.lower() for s in ('body_color','body_normal','head_color','head_normal','opacity_color')):
               d(f,p)
           for n,key in [('walk','f_walk_neutral_01'),('work','f_work_mid')]:
-           opts=[p for p in paths if pathlib.Path(p).stem.lower()==key and p.lower().endswith('.fbx')]
-           assert opts,key
+           opts=[p for p in paths if key in pathlib.Path(p).stem.lower() and p.lower().endswith('.fbx')]
+           print('motion candidates',key,opts,flush=True)
+           if not opts:
+            opts=[p for p in paths if 'animations' in p.lower() and p.lower().endswith('.fbx') and all(x in p.lower() for x in key.split('_')[1:])]
+           assert opts,(key,[p for p in paths if 'animations' in p.lower() and 'walk' in p.lower()][:30])
+           opts.sort(key=lambda p:(not p.startswith('Assets/'), 'motextr' not in p.lower(),len(p)))
            d(n+'.fbx',opts[0])
           d('LICENSE',next(p for p in paths if p.lower() in ('license','license.md','license.txt')))
           PY
