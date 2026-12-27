@@ -1,0 +1,17 @@
+name: QA R113 guardian reward
+on:
+  push:
+    branches: [qa/r113-common-guardian]
+permissions:
+  contents: read
+jobs:
+  claims:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: ECLISSI_STAGE_ONLY=1 node scripts/staging/r113-common/install-source.mjs .
+      - run: node scripts/staging/r113-common/qa-common-guardian.mjs .
