@@ -1,0 +1,47 @@
+[
+  {
+    "path": "campagna/prismi/scene.js",
+    "anchor": "  selectedName.textContent=selected.spec.label;",
+    "after": "  selectedName.textContent=selected.spec.label;\n  window.__eclissiR134Guides?.enter(el,'luce',selected.spec.index,selected.world.querySelector('.f1-plate'));"
+  },
+  {
+    "path": "campagna/conchiglia/conchiglia.js",
+    "anchor": " function refresh(){",
+    "after": " function refresh(){\n  window.__eclissiR134Guides?.enter(d,'acqua',index,steps[index]?.el.querySelector('.cc-frame'));"
+  },
+  {
+    "path": "campagna/suggelli-ombra/scene.js",
+    "anchor": " function refresh(){",
+    "after": " function refresh(){\n  window.__eclissiR134Guides?.enter(d,'ombra',index,steps[index]?.el.querySelector('.os-frame'));"
+  },
+  {
+    "path": "campagna/caveau-metallo/scene.js",
+    "anchor": " function refresh(){",
+    "after": " function refresh(){\n  window.__eclissiR134Guides?.enter(d,'metallo',index,steps[index]?.el.querySelector('.cv-frame'));"
+  },
+  {
+    "path": "campagna/ghiaccio-interni/locks/scene.js",
+    "anchor": " function refresh(){",
+    "after": " function refresh(){\n  window.__eclissiR134Guides?.enter(d,'ghiaccio',index,steps[index]?.el.querySelector('.ig-frame'));"
+  },
+  {
+    "path": "campagna/vento-interni/locks.js",
+    "anchor": " function refresh(){",
+    "after": " function refresh(){\n  window.__eclissiR134Guides?.enter(d,'vento',index,steps[index]?.el.querySelector('.vw-frame'));"
+  },
+  {
+    "path": "campagna/dischi-rame/scene.js",
+    "anchor": " function refresh(){",
+    "after": " function refresh(){\n  window.__eclissiR134Guides?.enter(d,'fuoco',index,steps[index]?.el.querySelector('.fd-frame'));"
+  },
+  {
+    "path": "campagna/terra-interiors/locks.js",
+    "anchor": " function refresh(){",
+    "after": " function refresh(){\n  window.__eclissiR134Guides?.enter(d,'terra',index,steps[index]?.el.querySelector('.os-frame'));"
+  },
+  {
+    "path": "campagna/cassaforte-gravita/scene.js",
+    "anchor": " function refresh(){",
+    "after": " function refresh(){\n  window.__eclissiR134Guides?.enter(d,'gravita',index,steps[index]?.el.querySelector('.gv-frame'));"
+  }
+]

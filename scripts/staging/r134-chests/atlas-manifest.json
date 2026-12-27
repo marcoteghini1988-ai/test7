@@ -1,0 +1,346 @@
+{
+  "version": "R134-v6",
+  "poses": 36,
+  "tiles": "2 banks; 6 columns × 3 rows, 0..17 and 18..35",
+  "sourceBase": "55f43a1df4b3a665747d3730f2964d3ffd65b65a",
+  "generatorRuntime": "scripts/staging/r134-chests/assets/campagna/r134-chests/runtime.js",
+  "totalBytes": 10813226,
+  "frames": [
+    {
+      "name": "acqua",
+      "dims": [
+        240,
+        270,
+        469,
+        528
+      ],
+      "frames": 36,
+      "files": [
+        {
+          "path": "acqua-0.webp",
+          "sha256": "d254aa3bcabbee97c708316ea65620e5acf624cdde898677ee635c586ac0866c",
+          "git": "30d4228361239a822e64ee0e995e1fbb23cd860d",
+          "bytes": 491644
+        },
+        {
+          "path": "acqua-1.webp",
+          "sha256": "be1c7d9a167b44531444581e6d40c264e018ca8894e64bc7fdd174d83c623d3b",
+          "git": "8ce65337fcfb64eb46ee596bd47ecd22ef036a47",
+          "bytes": 506164
+        }
+      ]
+    },
+    {
+      "name": "ombra",
+      "dims": [
+        270,
+        189,
+        450,
+        315
+      ],
+      "frames": 36,
+      "files": [
+        {
+          "path": "ombra-0.webp",
+          "sha256": "147b363d071d4a23b763508d3b6dfaea09fd886d115f06ae20337bdfc5700651",
+          "git": "784c94c9e4e4e04a5dbcdfff7a5baaa549ac9e73",
+          "bytes": 426750
+        },
+        {
+          "path": "ombra-1.webp",
+          "sha256": "52b8141fa47faf6b162ec0c6242368b3325ff83c9760375971fb45c7534ac804",
+          "git": "90f5e706ffcd218ae8dbe1a1b73d21d22b663538",
+          "bytes": 418794
+        }
+      ]
+    },
+    {
+      "name": "metallo",
+      "dims": [
+        220,
+        270,
+        357,
+        438
+      ],
+      "frames": 36,
+      "files": [
+        {
+          "path": "metallo-0.webp",
+          "sha256": "346f05f16512a78232842896b5fe24bd72ebbedf91027f435e65db9d018810fe",
+          "git": "145296c743c470609e222d4818bcbc66dbc5e6ac",
+          "bytes": 367442
+        },
+        {
+          "path": "metallo-1.webp",
+          "sha256": "12d3573a3e85fc3fa1f250815b6463c4162216d2ab98345d045bd6ad00216271",
+          "git": "ad113d1ce23ff549b94f35bf805ddc1e17c03257",
+          "bytes": 428018
+        }
+      ]
+    },
+    {
+      "name": "ghiaccio",
+      "dims": [
+        270,
+        269,
+        377,
+        375
+      ],
+      "frames": 36,
+      "files": [
+        {
+          "path": "ghiaccio-0.webp",
+          "sha256": "245dff5ef8a611d491fbd90540b082d7dd9d0c7c54d1fbeeb01dd8f758257c53",
+          "git": "ee47775ad9e8912b300048c73f57298e2dffd6ab",
+          "bytes": 627198
+        },
+        {
+          "path": "ghiaccio-1.webp",
+          "sha256": "c0579ddf2bfba27bf1238fe6195ba14e37aa0bc91a9fdc4af8685ec5ffd98590",
+          "git": "37e5f7db9bc2193f06956a9a7d4962f330258414",
+          "bytes": 575002
+        }
+      ]
+    },
+    {
+      "name": "vento",
+      "dims": [
+        260,
+        270,
+        423,
+        439
+      ],
+      "frames": 36,
+      "files": [
+        {
+          "path": "vento-0.webp",
+          "sha256": "c17f589684c60dd4d6a90c96550fe1c20b6c1ca3d7536a271d89a6f9658e4dcf",
+          "git": "ad9a2158caae2ad9e74b581333dd0f39972f0190",
+          "bytes": 585500
+        },
+        {
+          "path": "vento-1.webp",
+          "sha256": "ee4d4eb3a0f6a4e5117004db72f66d7fc831fd19563ea85bb16e27a1a977726b",
+          "git": "107679cc672e132f04d6f7dee82db0050538d4da",
+          "bytes": 598328
+        }
+      ]
+    },
+    {
+      "name": "gravita",
+      "dims": [
+        266,
+        270,
+        422,
+        429
+      ],
+      "frames": 36,
+      "files": [
+        {
+          "path": "gravita-0.webp",
+          "sha256": "4f6b6b01c0fd71630f5856a0c76a2426d8d464df246ca54ad6600e8351009e61",
+          "git": "614f00c167348e17cdd73d8628854cb5fe902de0",
+          "bytes": 448520
+        },
+        {
+          "path": "gravita-1.webp",
+          "sha256": "88cd28c7f2becf5a8326017055ee0da1c10f2bf0a470b083e83c6002f7159ca3",
+          "git": "3f3798aaff444f027ef27ce9effd09c6a3d76b3a",
+          "bytes": 441810
+        }
+      ]
+    },
+    {
+      "name": "fuoco",
+      "dims": [
+        269,
+        270,
+        447,
+        449
+      ],
+      "frames": 36,
+      "files": [
+        {
+          "path": "fuoco-0.webp",
+          "sha256": "9e0df00a6236978ed18fce58bd7154f598adc0dfa5e45f0d53a9a634fc40dd55",
+          "git": "f8ca4a2a33661cec63b2ca2359dffb42695bd727",
+          "bytes": 425198
+        },
+        {
+          "path": "fuoco-1.webp",
+          "sha256": "91946c3cad7998c39cfeda0fc626d679996f6318f61c69ceee0f7c64509d66af",
+          "git": "f522888e385cf9bef0ce1b48ce48467ae5bdd2ce",
+          "bytes": 432648
+        }
+      ]
+    },
+    {
+      "name": "terra",
+      "dims": [
+        265,
+        270,
+        433,
+        442
+      ],
+      "frames": 36,
+      "files": [
+        {
+          "path": "terra-0.webp",
+          "sha256": "4593b43bd136e3f378beb641ee1670d60368d081d9601c33c62fce50327dd8f4",
+          "git": "4b8cf0cd8b3da85c28c202f732d821a0239c1976",
+          "bytes": 581436
+        },
+        {
+          "path": "terra-1.webp",
+          "sha256": "321f2ebe32b42016eb45febb2ab9decd9450a31e0a9c87f9b4c3fb9fc17eeabd",
+          "git": "7ef2083f5c47c382efdd57398e44e0c71412cb7d",
+          "bytes": 642260
+        }
+      ]
+    },
+    {
+      "name": "luce0",
+      "dims": [
+        162,
+        183,
+        162,
+        183
+      ],
+      "frames": 36,
+      "files": [
+        {
+          "path": "luce0-0.webp",
+          "sha256": "451456179a5675498109e24d9df1b9aa651c048cb3f6252e66255c966374ec53",
+          "git": "10775d0a94063d76efd9c8219cc4fb8a74fcbeee",
+          "bytes": 170420
+        },
+        {
+          "path": "luce0-1.webp",
+          "sha256": "073e592cf6185fd981e0d87b6d819ebd76d69fbd2b2476b1c36b18b7e53784f2",
+          "git": "38efa5f67afeb524cac215e34f8ba49d89edfc97",
+          "bytes": 238338
+        }
+      ]
+    },
+    {
+      "name": "luce1",
+      "dims": [
+        157,
+        176,
+        157,
+        176
+      ],
+      "frames": 36,
+      "files": [
+        {
+          "path": "luce1-0.webp",
+          "sha256": "6fc7e4b220860f10f349d4bb8d999f563817ac242ed27482362523942e8e4a4b",
+          "git": "497f7b002c4c05837ce7c563ff2ce55e3e7271d3",
+          "bytes": 158326
+        },
+        {
+          "path": "luce1-1.webp",
+          "sha256": "7909c849440cdc2c9527fd917452b6fba54c1ae9d52b05407a0c52b6b54146cd",
+          "git": "4d8ff2d1d9b9d9ada884aaa864125f14a73abdbb",
+          "bytes": 202906
+        }
+      ]
+    },
+    {
+      "name": "luce2",
+      "dims": [
+        165,
+        185,
+        165,
+        185
+      ],
+      "frames": 36,
+      "files": [
+        {
+          "path": "luce2-0.webp",
+          "sha256": "054e46237ad075750bad278a3e4ec5beb91ff7aa174ffadf0c4a199ccca8c041",
+          "git": "7af58f681ee37a280f9bf540bff261fd77c5a2d5",
+          "bytes": 169216
+        },
+        {
+          "path": "luce2-1.webp",
+          "sha256": "18700a49519e21ac0a7e2f986559062d66872dfe73df3ee4144d819b2852e4c8",
+          "git": "2b305a4177e1d2f34028dda57781f8b9d50edbe5",
+          "bytes": 238900
+        }
+      ]
+    },
+    {
+      "name": "fulmine0",
+      "dims": [
+        219,
+        248,
+        219,
+        248
+      ],
+      "frames": 36,
+      "files": [
+        {
+          "path": "fulmine0-0.webp",
+          "sha256": "d554b8f20c0fdcb7f92c5140276d6a70cc759987e6121cf52aa9ceb91b6fa3a3",
+          "git": "e6d1b4de2a561560ea1712675425a6b5c7b94a2a",
+          "bytes": 239422
+        },
+        {
+          "path": "fulmine0-1.webp",
+          "sha256": "2abd6c8b0bf770ca4a368eb34eddbd3029e6ae4af7eecefde830e827a1a8a66d",
+          "git": "39fc32cb180dd3cffb8d3937c13719c2097cbea1",
+          "bytes": 326822
+        }
+      ]
+    },
+    {
+      "name": "fulmine1",
+      "dims": [
+        236,
+        261,
+        236,
+        261
+      ],
+      "frames": 36,
+      "files": [
+        {
+          "path": "fulmine1-0.webp",
+          "sha256": "5432a8de998b2bc565b70aa854714e41d389b49b7604ea86c123e4770444d5f2",
+          "git": "01635403f6b4fe488f352669d826390568a229f5",
+          "bytes": 251280
+        },
+        {
+          "path": "fulmine1-1.webp",
+          "sha256": "2477d72608ad3b05183de3f6e2a0a3fc1a963a07f38afafda14d43cc7641c135",
+          "git": "dd13b8e3a481682a6124ca240d5a51561c42d882",
+          "bytes": 376674
+        }
+      ]
+    },
+    {
+      "name": "fulmine2",
+      "dims": [
+        152,
+        270,
+        167,
+        296
+      ],
+      "frames": 36,
+      "files": [
+        {
+          "path": "fulmine2-0.webp",
+          "sha256": "438e406b8a17590702d260551211bb228856317d5e6d2ab5b8ec5ec6339313af",
+          "git": "e3149a1d5f21b8524b899948704477559a858958",
+          "bytes": 188720
+        },
+        {
+          "path": "fulmine2-1.webp",
+          "sha256": "f99c85640898d482d1088aad7670a92d37f4580585dcfcbc223af77e17e6117e",
+          "git": "2b5be5397113d32fdd003f324c0b0e841fbfe67f",
+          "bytes": 255490
+        }
+      ]
+    }
+  ]
+}

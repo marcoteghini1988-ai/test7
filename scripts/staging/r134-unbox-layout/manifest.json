@@ -1,0 +1,821 @@
+{
+  "revision": "R134-unbox-layout",
+  "base": {
+    "commit": "6129b5e2c935a7700b8d94e55b9d51b01459961a",
+    "tree": "2497dffa9d846b138d2c1a47c540abae7c49f2ee"
+  },
+  "candidate": {
+    "commit": "1ba596b54ac41613c5428279890720835d73b663",
+    "tree": "95d47bb6813ce311ea312d6a24d7f54ef74b4a07"
+  },
+  "scope": "CSS only. Hide room pager/navigation during native seal/tray; full footer above safe area. Restore controls automatically on receipt. Does not alter native gestures, state, economy, cards, pack art, chest or botola animations.",
+  "replay": "ECLISSI_STAGE_ONLY=1 python scripts/staging/r134-unbox-layout/install.py dist-stage",
+  "files": [
+    {
+      "path": "dist-stage/campagna/prismi/scene.css",
+      "blob": "192ec49f879e468affa41e6c712bf2ee6d866f8b",
+      "sha256": "b9b3b9c7d89601304380b4728abc1d2925c3818c5503ee7fe56d2598e5e4ada5"
+    },
+    {
+      "path": "dist-stage/fulmine/frammento/scene.css",
+      "blob": "473f74ae88c47ec181b622ddeec500f91938007c",
+      "sha256": "e0abbdc2058d456f9f77faf7a1702fbb8e199d579eeb2145baae5cedd7012b1f"
+    },
+    {
+      "path": "scripts/staging/r134-unbox-layout/layout.css",
+      "blob": "c29e27cb03d48ae5a969bbe8a301e932fb211c1e",
+      "sha256": "575de76fc0c71ebbb06ac4ee5e5a16dada6a9a366400457fe79dcfb452897727"
+    },
+    {
+      "path": "scripts/staging/r134-unbox-layout/install.py",
+      "blob": "883fa7f6f202e04c54c92b809cdff38612e6be3b",
+      "sha256": "c71e512b564bcf9a13755a58f20b547b46ca7cb30402de9950ea0451e3f5a924"
+    }
+  ],
+  "qa": {
+    "finalSource": {
+      "path": "scripts/staging/r134-unbox-layout/qa-native.mjs",
+      "blob": "cbbb62881c819752457142a58aa1ec6f9e20a343",
+      "sha256": "1dba79690373982a9d66aa4f21462182ce01d8c1fc109648bd925845dfb030df"
+    },
+    "initialSource": {
+      "blob": "f111cdbb54950360720e5ee5d2dea2ae9f66486f",
+      "commit": "da11009b7ecbd8ba75fd347fcd66ae67348ae120"
+    },
+    "bothOnExactCandidate": true,
+    "result": "PASS 8/8",
+    "jobs": [
+      {
+        "job": 161372507200,
+        "run": 52185433856,
+        "artifact": 18005828722,
+        "city": "gravita",
+        "width": 393,
+        "result": "PASS",
+        "delivery": "preview",
+        "duplicate": false,
+        "layout": [
+          {
+            "city": "gravita",
+            "stage": "seal",
+            "data": {
+              "footer": {
+                "x": 14,
+                "y": 788.40625,
+                "width": 365,
+                "height": 49.59375,
+                "top": 788.40625,
+                "right": 379,
+                "bottom": 838,
+                "left": 14
+              },
+              "client": [
+                365,
+                50
+              ],
+              "scroll": [
+                365,
+                50
+              ],
+              "view": [
+                393,
+                852
+              ],
+              "nav": [
+                {
+                  "class": "cc-nav",
+                  "visible": "hidden",
+                  "display": "flex",
+                  "pointer": "none"
+                }
+              ]
+            }
+          },
+          {
+            "city": "gravita",
+            "stage": "tray",
+            "data": {
+              "footer": {
+                "x": 14,
+                "y": 788.40625,
+                "width": 365,
+                "height": 49.59375,
+                "top": 788.40625,
+                "right": 379,
+                "bottom": 838,
+                "left": 14
+              },
+              "client": [
+                365,
+                50
+              ],
+              "scroll": [
+                365,
+                50
+              ],
+              "view": [
+                393,
+                852
+              ],
+              "nav": [
+                {
+                  "class": "cc-nav",
+                  "visible": "hidden",
+                  "display": "flex",
+                  "pointer": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "proxyFailure": false,
+        "nativeReplay": "PASS"
+      },
+      {
+        "job": 161372507205,
+        "run": 52185433856,
+        "artifact": 18006137111,
+        "city": "gravita",
+        "width": 720,
+        "result": "PASS",
+        "delivery": "preview",
+        "duplicate": false,
+        "layout": [
+          {
+            "city": "gravita",
+            "stage": "seal",
+            "data": {
+              "footer": {
+                "x": 90,
+                "y": 862,
+                "width": 540,
+                "height": 44,
+                "top": 862,
+                "right": 630,
+                "bottom": 906,
+                "left": 90
+              },
+              "client": [
+                540,
+                44
+              ],
+              "scroll": [
+                540,
+                44
+              ],
+              "view": [
+                720,
+                920
+              ],
+              "nav": [
+                {
+                  "class": "cc-nav",
+                  "visible": "hidden",
+                  "display": "flex",
+                  "pointer": "none"
+                }
+              ]
+            }
+          },
+          {
+            "city": "gravita",
+            "stage": "tray",
+            "data": {
+              "footer": {
+                "x": 90,
+                "y": 862,
+                "width": 540,
+                "height": 44,
+                "top": 862,
+                "right": 630,
+                "bottom": 906,
+                "left": 90
+              },
+              "client": [
+                540,
+                44
+              ],
+              "scroll": [
+                540,
+                44
+              ],
+              "view": [
+                720,
+                920
+              ],
+              "nav": [
+                {
+                  "class": "cc-nav",
+                  "visible": "hidden",
+                  "display": "flex",
+                  "pointer": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "proxyFailure": false,
+        "nativeReplay": "PASS"
+      },
+      {
+        "job": 161372507232,
+        "run": 52185433856,
+        "artifact": 18006840220,
+        "city": "fulmine",
+        "width": 393,
+        "result": "PASS",
+        "delivery": "earned",
+        "duplicate": false,
+        "layout": [
+          {
+            "city": "fulmine",
+            "stage": "seal",
+            "data": {
+              "footer": {
+                "x": 14,
+                "y": 785.1875,
+                "width": 365,
+                "height": 52.8125,
+                "top": 785.1875,
+                "right": 379,
+                "bottom": 838,
+                "left": 14
+              },
+              "client": [
+                365,
+                53
+              ],
+              "scroll": [
+                365,
+                53
+              ],
+              "view": [
+                393,
+                852
+              ],
+              "nav": [
+                {
+                  "class": "f1-nav f1-nav-sin",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                },
+                {
+                  "class": "f1-nav f1-nav-des",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                }
+              ]
+            }
+          },
+          {
+            "city": "fulmine",
+            "stage": "tray",
+            "data": {
+              "footer": {
+                "x": 14,
+                "y": 785.1875,
+                "width": 365,
+                "height": 52.8125,
+                "top": 785.1875,
+                "right": 379,
+                "bottom": 838,
+                "left": 14
+              },
+              "client": [
+                365,
+                53
+              ],
+              "scroll": [
+                365,
+                53
+              ],
+              "view": [
+                393,
+                852
+              ],
+              "nav": [
+                {
+                  "class": "f1-nav f1-nav-sin",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                },
+                {
+                  "class": "f1-nav f1-nav-des",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "proxyFailure": false,
+        "nativeReplay": "PASS"
+      },
+      {
+        "job": 161372507209,
+        "run": 52185433856,
+        "artifact": 18004304930,
+        "city": "fulmine",
+        "width": 720,
+        "result": "PASS",
+        "delivery": "earned",
+        "duplicate": false,
+        "layout": [
+          {
+            "city": "fulmine",
+            "stage": "seal",
+            "data": {
+              "footer": {
+                "x": 89.9921875,
+                "y": 862,
+                "width": 540,
+                "height": 44,
+                "top": 862,
+                "right": 629.9921875,
+                "bottom": 906,
+                "left": 89.9921875
+              },
+              "client": [
+                540,
+                44
+              ],
+              "scroll": [
+                540,
+                44
+              ],
+              "view": [
+                720,
+                920
+              ],
+              "nav": [
+                {
+                  "class": "f1-nav f1-nav-sin",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                },
+                {
+                  "class": "f1-nav f1-nav-des",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                }
+              ]
+            }
+          },
+          {
+            "city": "fulmine",
+            "stage": "tray",
+            "data": {
+              "footer": {
+                "x": 89.9921875,
+                "y": 862,
+                "width": 540,
+                "height": 44,
+                "top": 862,
+                "right": 629.9921875,
+                "bottom": 906,
+                "left": 89.9921875
+              },
+              "client": [
+                540,
+                44
+              ],
+              "scroll": [
+                540,
+                44
+              ],
+              "view": [
+                720,
+                920
+              ],
+              "nav": [
+                {
+                  "class": "f1-nav f1-nav-sin",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                },
+                {
+                  "class": "f1-nav f1-nav-des",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "proxyFailure": false,
+        "nativeReplay": "PASS"
+      },
+      {
+        "job": 161372507250,
+        "run": 52185433856,
+        "artifact": 18006166945,
+        "city": "acqua",
+        "width": 720,
+        "result": "PASS",
+        "delivery": "earned",
+        "duplicate": false,
+        "layout": [
+          {
+            "city": "acqua",
+            "stage": "seal",
+            "data": {
+              "footer": {
+                "x": 90,
+                "y": 862,
+                "width": 540,
+                "height": 44,
+                "top": 862,
+                "right": 630,
+                "bottom": 906,
+                "left": 90
+              },
+              "client": [
+                540,
+                44
+              ],
+              "scroll": [
+                540,
+                44
+              ],
+              "view": [
+                720,
+                920
+              ],
+              "nav": [
+                {
+                  "class": "cc-nav",
+                  "visible": "hidden",
+                  "display": "flex",
+                  "pointer": "none"
+                }
+              ]
+            }
+          },
+          {
+            "city": "acqua",
+            "stage": "tray",
+            "data": {
+              "footer": {
+                "x": 90,
+                "y": 862,
+                "width": 540,
+                "height": 44,
+                "top": 862,
+                "right": 630,
+                "bottom": 906,
+                "left": 90
+              },
+              "client": [
+                540,
+                44
+              ],
+              "scroll": [
+                540,
+                44
+              ],
+              "view": [
+                720,
+                920
+              ],
+              "nav": [
+                {
+                  "class": "cc-nav",
+                  "visible": "hidden",
+                  "display": "flex",
+                  "pointer": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "proxyFailure": false,
+        "nativeReplay": "PASS"
+      },
+      {
+        "job": 161372507329,
+        "run": 52185433856,
+        "artifact": 18005537712,
+        "city": "acqua",
+        "width": 393,
+        "result": "PASS",
+        "delivery": "earned",
+        "duplicate": false,
+        "layout": [
+          {
+            "city": "acqua",
+            "stage": "seal",
+            "data": {
+              "footer": {
+                "x": 14,
+                "y": 722.40625,
+                "width": 365,
+                "height": 49.59375,
+                "top": 722.40625,
+                "right": 379,
+                "bottom": 772,
+                "left": 14
+              },
+              "client": [
+                365,
+                50
+              ],
+              "scroll": [
+                365,
+                50
+              ],
+              "view": [
+                393,
+                786
+              ],
+              "nav": [
+                {
+                  "class": "cc-nav",
+                  "visible": "hidden",
+                  "display": "flex",
+                  "pointer": "none"
+                }
+              ]
+            }
+          },
+          {
+            "city": "acqua",
+            "stage": "tray",
+            "data": {
+              "footer": {
+                "x": 14,
+                "y": 788.40625,
+                "width": 365,
+                "height": 49.59375,
+                "top": 788.40625,
+                "right": 379,
+                "bottom": 838,
+                "left": 14
+              },
+              "client": [
+                365,
+                50
+              ],
+              "scroll": [
+                365,
+                50
+              ],
+              "view": [
+                393,
+                852
+              ],
+              "nav": [
+                {
+                  "class": "cc-nav",
+                  "visible": "hidden",
+                  "display": "flex",
+                  "pointer": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "proxyFailure": false,
+        "nativeReplay": "PASS"
+      },
+      {
+        "job": 161372506927,
+        "run": 52185433856,
+        "artifact": 18006461289,
+        "city": "luce",
+        "width": 720,
+        "result": "PASS",
+        "delivery": "preview",
+        "duplicate": false,
+        "layout": [
+          {
+            "city": "luce",
+            "stage": "seal",
+            "data": {
+              "footer": {
+                "x": 89.9921875,
+                "y": 862,
+                "width": 540,
+                "height": 44,
+                "top": 862,
+                "right": 629.9921875,
+                "bottom": 906,
+                "left": 89.9921875
+              },
+              "client": [
+                540,
+                44
+              ],
+              "scroll": [
+                540,
+                44
+              ],
+              "view": [
+                720,
+                920
+              ],
+              "nav": [
+                {
+                  "class": "lp-steps",
+                  "visible": "hidden",
+                  "display": "flex",
+                  "pointer": "none"
+                },
+                {
+                  "class": "f1-nav f1-nav-sin",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                },
+                {
+                  "class": "f1-nav f1-nav-des",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                }
+              ]
+            }
+          },
+          {
+            "city": "luce",
+            "stage": "tray",
+            "data": {
+              "footer": {
+                "x": 89.9921875,
+                "y": 862,
+                "width": 540,
+                "height": 44,
+                "top": 862,
+                "right": 629.9921875,
+                "bottom": 906,
+                "left": 89.9921875
+              },
+              "client": [
+                540,
+                44
+              ],
+              "scroll": [
+                540,
+                44
+              ],
+              "view": [
+                720,
+                920
+              ],
+              "nav": [
+                {
+                  "class": "lp-steps",
+                  "visible": "hidden",
+                  "display": "flex",
+                  "pointer": "none"
+                },
+                {
+                  "class": "f1-nav f1-nav-sin",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                },
+                {
+                  "class": "f1-nav f1-nav-des",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "proxyFailure": false,
+        "nativeReplay": "PASS"
+      },
+      {
+        "job": 161373641986,
+        "run": 52185788803,
+        "artifact": 18007235382,
+        "city": "luce",
+        "width": 393,
+        "result": "PASS",
+        "delivery": "preview",
+        "duplicate": false,
+        "layout": [
+          {
+            "city": "luce",
+            "stage": "seal",
+            "data": {
+              "footer": {
+                "x": 14,
+                "y": 785.1875,
+                "width": 365,
+                "height": 52.8125,
+                "top": 785.1875,
+                "right": 379,
+                "bottom": 838,
+                "left": 14
+              },
+              "client": [
+                365,
+                53
+              ],
+              "scroll": [
+                365,
+                53
+              ],
+              "view": [
+                393,
+                852
+              ],
+              "nav": [
+                {
+                  "class": "lp-steps",
+                  "visible": "hidden",
+                  "display": "flex",
+                  "pointer": "none"
+                },
+                {
+                  "class": "f1-nav f1-nav-sin",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                },
+                {
+                  "class": "f1-nav f1-nav-des",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                }
+              ]
+            }
+          },
+          {
+            "city": "luce",
+            "stage": "tray",
+            "data": {
+              "footer": {
+                "x": 14,
+                "y": 785.1875,
+                "width": 365,
+                "height": 52.8125,
+                "top": 785.1875,
+                "right": 379,
+                "bottom": 838,
+                "left": 14
+              },
+              "client": [
+                365,
+                53
+              ],
+              "scroll": [
+                365,
+                53
+              ],
+              "view": [
+                393,
+                852
+              ],
+              "nav": [
+                {
+                  "class": "lp-steps",
+                  "visible": "hidden",
+                  "display": "flex",
+                  "pointer": "none"
+                },
+                {
+                  "class": "f1-nav f1-nav-sin",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                },
+                {
+                  "class": "f1-nav f1-nav-des",
+                  "visible": "hidden",
+                  "display": "grid",
+                  "pointer": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "proxyFailure": false,
+        "nativeReplay": "PASS"
+      }
+    ],
+    "notes": "First Luce 393 run passed seal/tray/restore and first seven cards; native replay tray gesture missed due CDP. Retest same CSS candidate with second physical drag passed, no game code change. Actual Root map/city native entry, full native seal/tray/flip and repeated pack. Acqua Idrante +1 then replay exact wallet; Fulmine earned native replay; Luce training zero credit; Gravità six official native DOM faces and one unapproved legendary reserved, zero credit. No duplicate or pack/guide placeholder failures. All four corrected layout variants visually inspected; all 8 emulator reports pass. Physical device not tested."
+  },
+  "collisionAudit": {
+    "checked": [
+      "fulmine/decisioni/scene.js",
+      "campagna/scelte-luce/scene.js",
+      "campagna/custode-ombra/custode.js",
+      "campagna/ghiaccio-interni/salvage/scene.js",
+      "campagna/vento-interni/salvage.js"
+    ],
+    "result": "No f1-unbox or cc-native-pack in botola/condivisione scenes; dialog classes fd-room, lsc-room, ombra-custode, ghiaccio-turbine, vento-rimessa distinct."
+  }
+}
