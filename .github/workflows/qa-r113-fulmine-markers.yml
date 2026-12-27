@@ -40,11 +40,11 @@ jobs:
           p=Path(os.environ['RUNNER_TEMP'])/'r113-fulmine-markers'/'qa-markers.mjs'
           s=p.read_text()
           old="if(overrideHtml)await send('Fetch.enable',{patterns:[{urlPattern:'*/collaudo-gioco/fulmine/index.html*',requestStage:'Request'}]});"
-          new="""if(overrideHtml){const css=overrideHtml.toString().match(/<style id="eclissi-r113-voltera-markers">([\\s\\S]*?)<\\/style>/)?.[1];assert.ok(css,'exact marker CSS missing from fixture');await send('Page.addScriptToEvaluateOnNewDocument',{source:`if(location.pathname.endsWith('/fulmine/index.html')){document.addEventListener('DOMContentLoaded',()=>{const style=document.createElement('style');style.id='eclissi-r113-voltera-markers';style.textContent=${JSON.stringify(css)};document.head.append(style);window.dispatchEvent(new Event('resize'))},{once:true});}`});}"""
+          new="""const markerOverrideCSS=overrideHtml?.toString().match(/<style id="eclissi-r113-voltera-markers">([\\s\\S]*?)<\\/style>/)?.[1];if(overrideHtml)assert.ok(markerOverrideCSS,'exact marker CSS missing from fixture');"""
           assert old in s
           s=s.replace(old,new)
           old="try{await goCity(city,first);first=false;const list="
-          new="""try{await goCity(city,first);first=false;if(overrideHtml){const applied=await wait(()=>ev(`!!${docExpr(city)}?.querySelector('#eclissi-r113-voltera-markers')`),'isolated exact marker override',12000);assert.ok(applied);overrideHits++;}const list="""
+          new="""try{await goCity(city,first);first=false;if(overrideHtml){const applied=await ev(`(()=>{const d=${docExpr(city)};if(!d)return false;const style=d.createElement('style');style.id='eclissi-r113-voltera-markers';style.textContent=${JSON.stringify(markerOverrideCSS)};d.head.append(style);d.defaultView.dispatchEvent(new Event('resize'));return !!d.querySelector('#eclissi-r113-voltera-markers')})()`);assert.ok(applied,'isolated exact marker CSS failed');overrideHits++;await sleep(600);}const list="""
           assert old in s
           p.write_text(s.replace(old,new))
           PY
