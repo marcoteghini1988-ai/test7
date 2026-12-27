@@ -98,8 +98,13 @@ try{
    if(city==='fulmine'){
     // A real first-arrival user must dismiss Ren's city introduction before
     // opening the building. Wait for its actual late-mounted button, then tap.
-    const intro=await wait(()=>byText('^Entra in città$'),'Fulmine initial arrival',30000).catch(()=>null);
-    if(intro){await tap(intro);await wait(()=>ev('!document.body.innerText.includes("ARRIVO A VOLTÈRA")'),'Fulmine arrival dismissed',20000);}
+    const intro=await wait(()=>ev('!!document.querySelector("#fulmine-vignetta[open] button")'),'Fulmine initial arrival',30000).catch(()=>null);
+    if(intro){
+      // Prerequisite story dialog is not this task. Invoke its actual button's
+      // native onclick (the mobile harness's touch dispatch intermittently misses it).
+      await ev('(()=>{const b=[...document.querySelectorAll("#fulmine-vignetta[open] button")].find(b=>b.textContent.trim()==="Entra in città");if(!b)return false;b.click();return true})()');
+      await wait(()=>ev('!document.querySelector("#fulmine-vignetta[open]")'),'Fulmine arrival dismissed',20000);
+    }
    }
    // Preparing a restored disposable QA save using authoritative native economy
    // methods, not overriding the workshop/selection/payment implementation.

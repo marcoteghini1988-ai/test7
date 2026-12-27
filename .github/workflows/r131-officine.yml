@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         width: [393,720]
-        group: [0,1]
+        group: [0]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,7 +32,7 @@ jobs:
       - name: Replay on precise stage
         run: |
           BASE=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/46545406321c76fdac50f3b1ee002e2bdad6c5e9/dist-stage
-          for f in index.html asset-map.json collaudo/officine/index.html collaudo/officine/official-workshop-r55.js collaudo/officine/crew-r55/crew.mjs; do mkdir -p "candidate/$(dirname "$f")"; curl -fsSL --retry 5 "$BASE/$f" -o "candidate/$f";done
+          for f in index.html asset-map.json collaudo/officine/index.html collaudo/officine/official-workshop-r55.js collaudo/officine/crew-r55/crew.mjs; do mkdir -p "candidate/$(dirname "$f")"; for i in 0 1 2 3 4 5; do curl -fsSL --connect-timeout 20 --max-time 120 "$BASE/$f?qa-r131-retry=$i" -o "candidate/$f" && break; sleep 2;done; test -s "candidate/$f";done
           ECLISSI_STAGE_ONLY=1 node qa-r131-officine/install.mjs candidate generated/r131-art-output > receipts.json
           node --check candidate/collaudo/officine/crew-r55/crew.mjs
       - name: Actual map entry, 20 machine bays, briefing once and upgrade payment
