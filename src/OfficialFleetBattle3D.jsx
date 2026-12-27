@@ -1,3 +1,4 @@
+import {isIncarnateHeavy} from './overhaul/motherHeavyVfx.js';
 import {createRobotPresentationClock} from './fleetNext/robotPresentationClock.js';
 import {FullBleedLocale,FullBleedFace} from './FullBleedCard.jsx';
 import {fullBleedFields,isLegendaryTrap} from './legendaryFronts.js';
@@ -868,13 +869,17 @@ export default function OfficialFleetBattle3D({
    const modelGeneratorSides=item.events.filter(e=>e.kind==='generator-shot').map(e=>e.who).filter(w=>{
     const hull=document.querySelector('[data-fleet-side="'+w+'"] .official-mother');
     if(voltilleryEmitter(hull))return true;
+    const event=item.events.find(e=>e.kind==='generator-shot'&&e.who===w),model=battle.sides[w]?.ships?.[0]?.id;
+    const body=hull?.querySelector('.fleet3d-model-slot[data-model3d="ready"] canvas');
+    const art=hull?.querySelector('.fleet25d-slot[data-machine-sprite="ready"] .fleet25d-body img')||hull?.querySelector('.fleet-ship-img,.f3d-escort-hull');
+    if(isIncarnateHeavy({kind:'generator',tier:event?.generatorTier,model})&&(body||(art?.complete&&art.naturalWidth)))return true;
     const el=hull?.querySelector('.fleet3d-model-slot[data-model3d="ready"]');
     try{return JSON.parse(el?.dataset.emissionPoints||'[]').length>0;}catch{return false;}
    });
    setLastFx({pace,clock,modelGeneratorSides,counterActions:flow.counterActions,lightActions:flow.lightActions,lightOffset:flow.lightOffset,gravityActions:flow.gravityActions,gravityOffset:flow.gravityOffset,extraRevealIds:flow.extraRevealIds,shadowActions:flow.shadow,shadowOffsetMs:flow.shadowOffsetMs,
     ordinaryCards:flow.ordinaryCards,ordinaryEvents:flow.ordinaryEvents,nonce:stamp+i,startedAt:performance.now(),round:battle.round,events:item.events,
     selectedCards:item.selected,weaponShots:shots,berthShots:[...shots,...flow.lightActions.filter(a=>a.machineId&&Number.isInteger(a.machineSlot)),...flow.gravityActions.filter(a=>a.machineId),...flow.shadow.filter(a=>a.action!=='hide'&&!a.returnInfo)],resolvedSides:result.battle.sides});
-   const modelShot=item.events.some(e=>{if(e.kind!=='generator-shot')return false;const own=battle.sides[e.who],m=own?.ships?.[0];return campaignEncounterMotherById(m?.id)||hasOfficialMachineModel('mother',m?.id,m?.rarita||own?.motherCardRarity);});
+   const modelShot=item.events.some(e=>{if(e.kind!=='generator-shot')return false;const own=battle.sides[e.who],m=own?.ships?.[0];return isIncarnateHeavy({kind:'generator',tier:e.generatorTier,model:m?.id})||campaignEncounterMotherById(m?.id)||hasOfficialMachineModel('mother',m?.id,m?.rarita||own?.motherCardRarity);});
    const phaseMs=Math.max(flow.durationMs/pace,item.wasSelected?(pace>1?1000:2450):0,modelShot?1900:0,...item.events.filter(isGuardianComboEvent).map(guardianComboDuration));
    if(clock){
     const tick=()=>{if(clock.advance(performance.now(),!document.hidden)>=phaseMs*pace)nextPhase(i+1);
@@ -1565,7 +1570,7 @@ export default function OfficialFleetBattle3D({
    {resolving&&lastFx?.shadowActions?.length>0&&<ShadowBatchBattleEffects key={lastFx.nonce} actions={lastFx.shadowActions} fx={lastFx} original={battle.sides} ply={battle.ply}/>}
    <MagneticGrappleTethers battle={battle} resolving={resolving} fx={lastFx}/>
    <ProbeHammerMarks battle={battle} resolving={resolving} fx={lastFx}/>
-   {([player,enemy].some(s=>campaignEncounterMotherById(s.ships[0].id)||hasOfficialMachineModel('mother',s.ships[0].id,s.ships[0].rarita||s.motherCardRarity)))&&<Fleet3DAbilityEffects battle={battle} fx={resolving?lastFx:null}/>}
+   {([player,enemy].some(s=>isIncarnateHeavy({kind:'generator',tier:'heavy',model:s.ships[0].id})||campaignEncounterMotherById(s.ships[0].id)||hasOfficialMachineModel('mother',s.ships[0].id,s.ships[0].rarita||s.motherCardRarity)))&&<Fleet3DAbilityEffects battle={battle} fx={resolving?lastFx:null}/>}
    {resolving&&lastFx?.events?.find(isGuardianComboEvent)&&<GuardianComboEffect key={'guardian-'+lastFx.nonce} event={lastFx.events.find(isGuardianComboEvent)} nonce={lastFx.nonce}/>}
    {resolving&&<StrategyBattleEffects fx={lastFx}/>}
    <CounterResidue battle={battle}/>

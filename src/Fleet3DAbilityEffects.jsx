@@ -1,3 +1,5 @@
+import {isIncarnateHeavy,INCARNATE_CONTACT,incarnateSource} from './overhaul/motherHeavyVfx.js';
+import {primeMotherHeavyAudio} from './overhaul/motherHeavyAudio.js';
 import {voltilleryEmitter} from './voltilleryBattleView.js';
 import {hasOfficialMachineModel} from './overhaul/officialMachineModels.js';
 import React,{useEffect,useRef} from 'react';
@@ -17,23 +19,28 @@ function measureHull(root,el,withArt=false){const node=el?.querySelector('.fleet
 const mother=(root,w,withArt=false)=>{
  const hull=fleet(root,w)?.querySelector('.official-mother'),box=measureHull(root,hull,withArt);
  if(!box||!withArt)return box;
+ const ready=hull?.querySelector('.fleet3d-model-slot[data-model3d="ready"] canvas');
+ const img=hull?.querySelector('.fleet25d-slot[data-machine-sprite="ready"] .fleet25d-body img')||hull?.querySelector('.fleet-ship-img,.f3d-escort-hull');
+ const body=bounds(root,ready)||(img?.complete&&img.naturalWidth?bounds(root,img):null);
+ const projectionOrigin=body?{...body,x:body.x,y:body.y}:null;
+ const anchored={...box,projectionOrigin};
  const emitter=voltilleryEmitter(hull);
  if(emitter){
   const rect=root.getBoundingClientRect();
-  return {...box,emissionPoints:[{...box,x:(emitter.x-rect.left)*W/rect.width,y:(emitter.y-rect.top)*H/rect.height}]};
+  return {...anchored,emissionPoints:[{...box,x:(emitter.x-rect.left)*W/rect.width,y:(emitter.y-rect.top)*H/rect.height}]};
  }
  const model=hull?.querySelector('.fleet3d-model-slot'),canvas=model?.querySelector('canvas'),cb=bounds(root,canvas);
- if(!cb||!model?.dataset.emissionPoints)return box;
- try{const uv=JSON.parse(model.dataset.emissionPoints);const emissionPoints=uv.filter(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)).map(p=>({x:cb.x+(p[0]-.5)*cb.w,y:cb.y+(p[1]-.5)*cb.h,w:box.w,h:box.h}));return {...box,emissionPoints,emissionMask:model.dataset.emissionOccluded&&JSON.parse(model.dataset.emissionOccluded).every(Boolean)?{canvas,box:cb}:null};}catch{return box;}
+ if(!cb||!model?.dataset.emissionPoints)return anchored;
+ try{const uv=JSON.parse(model.dataset.emissionPoints);const emissionPoints=uv.filter(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)).map(p=>({x:cb.x+(p[0]-.5)*cb.w,y:cb.y+(p[1]-.5)*cb.h,w:box.w,h:box.h}));return {...anchored,emissionPoints,emissionMask:model.dataset.emissionOccluded&&JSON.parse(model.dataset.emissionOccluded).every(Boolean)?{canvas,box:cb}:null};}catch{return anchored;}
 };
 const elementById=(els,id)=>Array.from(els||[]).find(e=>e.dataset.combatId===id);
 const validSide=w=>w==='A'||w==='B';
 const other=opponentSide;
 function unit(root,w,kind,id,slot){
- if(kind==='part'||kind==='mother')return mother(root,w);
+ if(kind==='part'||kind==='mother')return mother(root,w,true);
  const f=fleet(root,w);
  return measureHull(root,elementById(f?.querySelectorAll('[data-combat-kind="'+kind+'"]'),id)||
-  (Number.isInteger(slot)?f?.querySelector('.live-'+kind+'--'+slot):null));
+  (Number.isInteger(slot)?f?.querySelector('.live-'+kind+'--'+slot):null),true);
 }
 function support(root,battle,q){
  const es=battle?.sides?.[q.who]?.escorts||[];
@@ -72,7 +79,7 @@ function geometry(root,battle,q,shots){
 }
 const localCue=(model,w,unit,kind,extra={})=>({kind,model,who:w,targetWho:other(w),slot:unit.slot,skill:SUPPORT_SKILL_BY_MODEL[model],...extra});
 const soundType=(q,phase)=>'machine-'+(q.kind==='generator'?'mother':'support')+'-'+(q.model?.startsWith('PB-')?motherVisualKey(q.model,q.element):q.model)+'-'+phase;
-const play=(cv,q,phase,anchor)=>{if(document.visibilityState!=='visible')return;const type=soundType(q,phase);const powered=q.kind==='generator'&&q.tier==='heavy'&&/^(N00|C0[123]|R0[124]|E0[12]|L0[134])$/.test(q.model);playSound(powered?type+'-heavy':type,q.tier==='heavy'?-2:0,Math.max(-1,Math.min(1,(anchor.x-225)/225)),q.kind==='regeneration'?.30:q.kind==='ark-charge'?.40:.87,1);const h=q.kind==='regeneration'&&q.repeat?{status:'none',pattern:[]}:requestMachineHaptic(type);cv.dataset.machineHapticStatus=h.status;cv.dataset.machineHapticPattern=JSON.stringify(h.pattern);};
+const play=(cv,q,phase,anchor)=>{if(document.visibilityState!=='visible')return;const type=soundType(q,phase);const powered=q.kind==='generator'&&q.tier==='heavy'&&/^(N00|C0[123]|R0[124]|E0[12]|L0[134])$/.test(q.model)||isIncarnateHeavy(q);playSound(powered?type+'-heavy':type,isIncarnateHeavy(q)?0:q.tier==='heavy'?-2:0,Math.max(-1,Math.min(1,(anchor.x-225)/225)),q.kind==='regeneration'?.30:q.kind==='ark-charge'?.40:.87,1);const h=q.kind==='regeneration'&&q.repeat?{status:'none',pattern:[]}:requestMachineHaptic(type);cv.dataset.machineHapticStatus=h.status;cv.dataset.machineHapticPattern=JSON.stringify(h.pattern);};
 const duration=q=>q.kind==='generator'?1900:q.kind==='storm'||q.kind==='sacrifice'?1750:q.kind==='regeneration'?900:1380;
 function stableEvent(e){return machineCueStamp(e);}
 export default function Fleet3DAbilityEffects({battle,fx}){
@@ -80,11 +87,11 @@ export default function Fleet3DAbilityEffects({battle,fx}){
  useEffect(()=>{
   const cv=ref.current,root=cv?.closest('.f3d-original-arena');if(!root)return;
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;const dpr=Math.min(1.75,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');if(!c)return;const layer=document.createElement("canvas");layer.width=cv.width;layer.height=cv.height;const lc=layer.getContext("2d");
-  MACHINE_VFX_ASSETS.forEach(resources.getImage);const arm=()=>{try{initAudio();}catch{}};
+  MACHINE_VFX_ASSETS.forEach(resources.getImage);primeMotherHeavyAudio();const arm=()=>{try{initAudio();}catch{}};
   root.addEventListener('pointerdown',arm,{passive:true});root.addEventListener('keydown',arm,{passive:true});
   let frame,last=0,token=null,active=[],mounted=false;const seen=new Set(),publicStatus=new Map();
   const enqueue=(q,b,stamp,delay=0)=>{
-   if(q?.kind!=='generator')return;const own=b?.sides?.[q.who],m=own?.ships?.[0];if(!q.model?.startsWith('PB-')&&!hasOfficialMachineModel('mother',m?.id,m?.rarita||own?.motherCardRarity))return;const g=geometry(root,b,q,state.current.fx?.weaponShots);if(!g)return;
+   if(q?.kind!=='generator')return;const own=b?.sides?.[q.who],m=own?.ships?.[0];if(!isIncarnateHeavy(q)&&!q.model?.startsWith('PB-')&&!hasOfficialMachineModel('mother',m?.id,m?.rarita||own?.motherCardRarity))return;const g=geometry(root,b,q,state.current.fx?.weaponShots);if(!g)return;
    active.push({q,started:stamp+delay,g,lastGeom:stamp,launched:false,contact:false});
   };
   const add=(events,b,now,machineStart=0)=>{const fresh=[];for(const e of events||[]){const k=stableEvent(e);if(seen.has(k))continue;seen.add(k);fresh.push(e);}for(const q of fleet3DCues(fresh,b))enqueue(q,b,now,(q.kind==='generator'||q.kind==='relay'?machineStart:0)+(q.kind==='relay'?160:0));if(seen.size>350)for(const k of Array.from(seen).slice(0,100))seen.delete(k);};
@@ -103,13 +110,16 @@ export default function Fleet3DAbilityEffects({battle,fx}){
     if(now-item.lastGeom>(q.kind==='generator'?30:140)){const g=geometry(root,b,q,f?.weaponShots);if(g)item.g=g;item.lastGeom=now;}
     const g=item.g;if(!g)continue;
     // The normal fictional Mother effect must never use a guessed hull position.
-    if(q.kind==='generator'&&!g.source.emissionPoints?.length)continue;
+    const incarnate=isIncarnateHeavy(q);if(q.kind==='generator'&&!(incarnate?incarnateSource(g):g.source.emissionPoints?.length))continue;
     if(!item.launched){item.launched=true;play(cv,q,q.kind==='generator'?'launch':q.kind==='ark-charge'?'charge':'ability',g.source);}
-    if(!item.contact&&t>.66&&(q.kind==='generator'||q.kind==='sacrifice'||q.kind==='storm'||q.kind==='ark')){item.contact=true;const target=g.targets.find(x=>x.actual)||g.targets[0]||g.attempted;if(target)play(cv,q,q.blocked?'block':'contact',target);}
+    if(!item.contact&&t>=(incarnate?INCARNATE_CONTACT:.66)&&(q.kind==='generator'||q.kind==='sacrifice'||q.kind==='storm'||q.kind==='ark')){item.contact=true;const target=g.targets.find(x=>x.actual)||g.targets[0]||g.attempted;if(target)play(cv,q,q.blocked?'block':'contact',target);
+     if(incarnate&&!q.blocked&&!reduced){for(const b of g.targets.filter(x=>x.actual)){const node=b.publicOrnamentNode?.querySelector('.fleet25d-body img')||b.publicOrnamentNode?.querySelector('canvas,img')||b.publicOrnamentNode;if(node&&node.animate){const dx=b.x-g.source.x,dy=b.y-g.source.y,len=Math.max(1,Math.hypot(dx,dy)),x=dx/len*7,y=dy/len*7;node.animate([{translate:'0px 0px'},{translate:x+'px '+y+'px',offset:.19},{translate:(-x*.3)+'px '+(-y*.3)+'px',offset:.42},{translate:'0px 0px'}],{duration:280,easing:'ease-out'});}}}
+    }
+    if(incarnate){cv.dataset.incarnateContact=String(item.contact);cv.dataset.incarnateModel=q.model;cv.dataset.incarnateSource=JSON.stringify({who:q.who,point:incarnateSource(g),blocked:q.blocked});}
     if(q.kind==="generator"&&g.source.emissionPoints?.length){
      cv.dataset.emissionSource=JSON.stringify({who:q.who,model:q.model,element:q.element,visualKey:motherVisualKey(q.model,q.element),points:g.source.emissionPoints.map(p=>[p.x,p.y]),occluded:!!g.source.emissionMask});
     }
-    if(q.kind==="generator"&&g.source.emissionMask&&lc){
+    if(!incarnate&&q.kind==="generator"&&g.source.emissionMask&&lc){
      lc.setTransform(dpr,0,0,dpr,0,0);lc.clearRect(0,0,W,H);
      drawMachineAbility(lc,q,g,reduced?.65:t,resources);
      const mask=g.source.emissionMask;lc.save();lc.globalCompositeOperation="destination-out";
@@ -117,7 +127,7 @@ export default function Fleet3DAbilityEffects({battle,fx}){
      c.drawImage(layer,0,0,W,H);
      }else {
      const stillFrame=(q.kind==='sacrifice' && !g.targets.length) ? 0.22 : 0.65;
-     drawMachineAbility(c,q,g,reduced?stillFrame:t,resources);
+     drawMachineAbility(c,q,g,incarnate?t:reduced?stillFrame:t,resources,{reduced:incarnate&&reduced});
     }
     const ornament=null;
     if(ornament)drawnOrnaments.push(q.who+':'+ornament);

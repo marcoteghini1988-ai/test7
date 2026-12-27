@@ -1,10 +1,11 @@
+import {isIncarnateHeavy,drawIncarnateHeavy,INCARNATE_ASSETS} from './motherHeavyVfx.js';
 // 3D-projected fantasy particles and authored choreography for the official
 // machine abilities; all coordinates are measured from actual mounted models.
 // Sprite atlas pixels are physically shaded/volumetric originals used by the
 // Counter renderer. Every trail travels from the owning machine, never portals.
 const root=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'')+'/counter-vfx/';
 const assets={fire:['a/fuel-motion.webp',6,4],jet:['a/fuel-jet.webp',6,4],water:['a/water-crown.webp',1,1],dust:['a/rock-dust.webp',1,1],storm:['a/voltaic-film.webp',6,4],air:['b/pressure-shear.webp',4,4],mist:['b/billows.webp',4,2],shadow:['b/darkmatter.webp',4,2],lens:['b/lensing-disk.webp',4,4],light:['b/photonic-volume.webp',1,1],metal:['b/forged-titanium.webp',2,2]};
-export const MACHINE_VFX_ASSETS=Object.freeze(Object.values(assets).map(v=>root+v[0]));
+export const MACHINE_VFX_ASSETS=Object.freeze([...Object.values(assets).map(v=>root+v[0]),...INCARNATE_ASSETS]);
 export const MACHINE_MOTIFS=Object.freeze({
  N00:'ion-orbit',C01:'solar-claws',C02:'prism-fracture',C03:'raven-flock',R01:'golden-lances',R02:'manta-current',R04:'void-collapse',
  E01:'frost-comet',E02:'storm-serpent',L01:'eclipse-crown',L03:'obsidian-hammer',L04:'astral-comet',S01:'ember-cascade',S02:'frost-lattice',S03:'tide-spiral'
@@ -221,4 +222,4 @@ function support(c,q,g,t,r){
   case 'ark':{for(const z of b){bolt(c,a,z,t,'65,232,255',Math.round(z.x),alpha);if(t>.45&&z.actual)burst(c,r,z,(t-.45)/.55,'105,238,255','mist',.73);}image(c,r,'storm',t*31,a.x,a.y,a.w*1.08,a.h*1.03,alpha);break;}
  }
 }
-export function drawMachineAbility(c,q,g,t,r){if(!g?.source||!r?.getImage)return;c.save();try{q.kind==='generator'?mother(c,q,g,clamp(t),r):support(c,q,g,clamp(t),r);}finally{c.restore();}}
+export function drawMachineAbility(c,q,g,t,r,options={}){if(!g?.source||!r?.getImage)return;c.save();try{if(isIncarnateHeavy(q)&&drawIncarnateHeavy(c,q,g,t,r,{...options,blockIndicator:(b,time)=>shield(c,r,b,time,'100,223,255',Math.max(0,Math.min(.8,(1.55-time)*1.2)),'mist')}))return;q.kind==='generator'?mother(c,q,g,clamp(t),r):support(c,q,g,clamp(t),r);}finally{c.restore();}}
