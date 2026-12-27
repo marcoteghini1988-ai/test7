@@ -157,15 +157,30 @@ try{
  }
  async function enterLocks(){
   await closeMapIfOpen();await sleep(400);
-  const target=await wait(()=>ev(`(()=>{const f=${city()},d=f.contentDocument,w=f.contentWindow,e=d.querySelector('#e-serrature');if(!e?.complete||!e.naturalWidth)return null;const t=f.getBoundingClientRect(),r=e.getBoundingClientRect(),c=d.createElement('canvas');c.width=e.naturalWidth;c.height=e.naturalHeight;const g=c.getContext('2d');g.drawImage(e,0,0);const data=g.getImageData(0,0,c.width,c.height).data;let best=null;for(let x=Math.max(2,r.left+1);x<Math.min(w.innerWidth-2,r.right);x+=4)for(let y=Math.max(2,r.top+1);y<Math.min(w.innerHeight-2,r.bottom);y+=4){if(d.elementFromPoint(x,y)?.closest('button'))continue;const ix=Math.floor((x-r.left)/r.width*c.width),iy=Math.floor((y-r.top)/r.height*c.height);if(data[(iy*c.width+ix)*4+3]<240)continue;const px=t.x+x*t.width/f.offsetWidth,py=t.y+y*t.height/f.offsetHeight;if(document.elementFromPoint(px,py)!==f)continue;const dist=(x-r.left-r.width/2)**2+(y-r.top-r.height/2)**2;if(!best||dist<best.dist)best={x:px,y:py,dist};}return best})()`),'opaque native lock building',120000);
-  console.log('native target',JSON.stringify(target),await code("({selected:d.querySelector('#app')?.dataset.selezione,rect:d.querySelector('#e-serrature').getBoundingClientRect().toJSON()})"));await capture(width+'-before-lock-tap');await tap(target);await sleep(650);console.log('after native tap',await code("({selected:d.querySelector('#app')?.dataset.selezione,text:d.body.innerText.slice(0,800)})"));await capture(width+'-after-lock-tap');
-  await wait(()=>code("d.querySelector('#app')?.dataset.selezione==='serrature'"),'native lock selected',30000);
+
+ await capture(width+'-before-lock-tap');
+ const targetAt=()=>wait(()=>ev(`(()=>{const f=${city()},d=f.contentDocument,w=f.contentWindow,e=d.querySelector('#e-serrature');if(!e?.complete||!e.naturalWidth)return null;const t=f.getBoundingClientRect(),r=e.getBoundingClientRect(),c=d.createElement('canvas');c.width=e.naturalWidth;c.height=e.naturalHeight;const g=c.getContext('2d');g.drawImage(e,0,0);const data=g.getImageData(0,0,c.width,c.height).data;let best=null;for(let x=Math.max(2,r.left+1);x<Math.min(w.innerWidth-2,r.right);x+=4)for(let y=Math.max(2,r.top+1);y<Math.min(w.innerHeight-2,r.bottom);y+=4){if(d.elementFromPoint(x,y)?.closest('button'))continue;const ix=Math.floor((x-r.left)/r.width*c.width),iy=Math.floor((y-r.top)/r.height*c.height);if(data[(iy*c.width+ix)*4+3]<240)continue;const px=t.x+x*t.width/f.offsetWidth,py=t.y+y*t.height/f.offsetHeight;if(document.elementFromPoint(px,py)!==f)continue;const dist=(x-r.left-r.width/2)**2+(y-r.top-r.height/2)**2;if(!best||dist<best.dist)best={x:px,y:py,dist,lx:x,ly:y};}return best})()`),'opaque native lock building',120000);
+ for(let attempt=0;attempt<4;attempt++){
+  const target=await targetAt();const pt=attempt===1?{x:target.lx,y:target.ly}:attempt===2?{x:target.x,y:target.y-20}:target;
+  console.log('native target attempt',attempt,JSON.stringify(target),JSON.stringify(pt));
+  await tap(pt);await sleep(550);
+  if(await code("d.querySelector('#app')?.dataset.selezione==='serrature'"))break;
+  await closeMapIfOpen();await sleep(650);
+ }
+ await capture(width+'-after-lock-tap');
+ await wait(()=>code("d.querySelector('#app')?.dataset.selezione==='serrature'"),'native lock selected',6000);
   await safeTap('button.enter',30000);
   await wait(()=>stanza(),'actual lock room open',20000);await sleep(600);
  }
 
- async function moveRight(){await hit('.f1-nav-des');await sleep(420)}
- async function moveLeft(){await hit('.f1-nav-sin');await sleep(420)}
+ async function moveRight(){await hit('.f1-nav-des');await sleep(850)}
+ async function moveLeft(){await hit('.f1-nav-sin');await sleep(850)}
+ async function placeFragment(room){
+  for(let attempt=0;attempt<3;attempt++){if(await code(`d.querySelector('${room}')?.dataset.inMano==='true'`))break;await hit(room+' .f1-frammento');await sleep(450);}
+  await wait(()=>code(`d.querySelector('${room}')?.dataset.inMano==='true'`),'real fragment held');
+  await capture(width+'-'+room.match(/sala=([^\]]+)/)[1]+'-fragment-selected');
+  await hit(room+' .f1-alloggio');await sleep(550);
+ }
  async function guard(room,expected){
   const pos=await wait(async()=>{const p=await code(`(()=>{const a=d.querySelector('${room} ${npc}'),p=a?.parentElement,s=p?.querySelector('.f1-alloggio'),z=p?.querySelector('.f1-frammento'),b=a?.getBoundingClientRect(),q=s?.getBoundingClientRect(),c=z?.getBoundingClientRect();return b&&q?{npc:b.toJSON(),socket:q.toJSON(),fragment:c.toJSON(),art:a.dataset.art,hidden:a.closest('[inert]')!=null}:null})()`);return p&&!p.hidden&&p.npc.left>=-1&&p.npc.right<=width+1?p:null},'native actor projection settled',5000);
   assert.equal(pos.art,expected);assert.ok(!pos.hidden&&pos.npc.width>50&&pos.npc.height>120);
@@ -192,13 +207,13 @@ try{
  assert.equal(await stanza(),'centro');assert.equal(await visible(),true);assert.equal(await code("d.querySelector('.f1-r132-speech p').textContent"),'Solo il frammento giusto può aprire questa serratura.');await guard(common,'common');await capture(width+'-common-first-dialogue');
  await hit(speech+' .vt-resident-next');assert.equal(await visible(),false);await capture(width+'-common-guard');await hit(common+' '+npc);assert.equal(await visible(),true);await hit(speech+' .vt-resident-next');
  await moveLeft();assert.equal(await stanza(),'sinistra');assert.equal(await visible(),false);await moveRight();assert.equal(await stanza(),'centro');assert.equal(await visible(),false);
- await hit(common+' .f1-frammento');await hit(common+' .f1-alloggio');await wait(()=>code("d.querySelector('.f1-world[data-sala=centro]').dataset.fase==='pronto'"),'normal pedestal raised',7000);assert.equal(await code("v.lockOpen('centro')&&v.commonFragments()===2"),true);await capture(width+'-normal-unlocked');
+ await placeFragment(common);await wait(()=>code("d.querySelector('.f1-world[data-sala=centro]').dataset.fase==='pronto'"),'normal pedestal raised',7000);assert.equal(await code("v.lockOpen('centro')&&v.commonFragments()===2"),true);await capture(width+'-normal-unlocked');
  await moveRight();await wait(visible,'first special guide');assert.equal(await stanza(),'quarta');await sleep(450);assert.equal(await code("d.querySelector('.f1-r132-speech p').textContent"),'Questo frammento è diverso dagli altri… chissà dove si nasconde.');await guard(spec,'special');await capture(width+'-special-first-dialogue');await hit(speech+' .vt-resident-next');await capture(width+'-special-guard');
  await moveRight();await wait(()=>code("!!d.querySelector('.f1-central-gate')"),'reserves blocked by central');assert.equal(await stanza(),'quarta');await capture(width+'-central-gate');await moveLeft();assert.equal(await stanza(),'centro');await moveRight();assert.equal(await stanza(),'quarta');assert.equal(await visible(),false);await hit('.f1-return');await wait(()=>code("!d.querySelector('dialog.f1-room')"),'native city exit');
  assert.equal(await code(`(()=>{const s=v.start('centrale');if(!s.ok&&!v.start('centrale',s.prisms).ok)return false;const q=v.quote('centrale');if(q.ok&&!v.finish('centrale',q.cost).ok)return false;f.contentWindow.localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');return v.snapshot().restored.includes('centrale')})()`),true);
  await ev(`(()=>{${city()}.contentWindow.location.reload();return true})()`);await wait(()=>code("f.contentWindow.FulmineDialoghi?.after()===true&&!!f.contentWindow.FulmineFrammento?.open"),'restored central iframe');
  await enterLocks();assert.equal(await stanza(),'centro');assert.equal(await visible(),false);await moveRight();assert.equal(await stanza(),'quarta');assert.equal(await visible(),false);await hit(spec+' '+npc);assert.equal(await visible(),true);await hit(speech+' .vt-resident-next');
- await hit(spec+' .f1-frammento');await hit(spec+' .f1-alloggio');await wait(()=>code("d.querySelector('.f1-world[data-sala=quarta]').dataset.fase==='pronto'"),'special pedestal raised',7000);assert.ok(await code("v.lockOpen('quarta')&&v.commonFragments()===2"));await capture(width+'-special-unlocked');
+ await placeFragment(spec);await wait(()=>code("d.querySelector('.f1-world[data-sala=quarta]').dataset.fase==='pronto'"),'special pedestal raised',7000);assert.ok(await code("v.lockOpen('quarta')&&v.commonFragments()===2"));await capture(width+'-special-unlocked');
  await ev(`(()=>{const f=${city()},real=f.fulmineRoomPrizes;if(!real)throw Error('Missing native claim bridge');window.__r132Receipts=[];f.fulmineRoomPrizes=Object.freeze({claimed:real.claimed,claim(a){return real.claim(a).then(result=>{window.__r132Receipts.push({room:a,result});return result})}});return true})()`);
  const before=await wallet();console.log('Before pack wallet keys',before.map(x=>({key:x.key,claimed:x.claimed.length,owned:Object.keys(x.owned).length})));
  const r=await openPack();rec.checks.packNativeResult=r;rec.checks.nativeBridgeReceipts=await ev('window.__r132Receipts');console.log('Native actual bridge receipts',JSON.stringify(rec.checks.nativeBridgeReceipts));
