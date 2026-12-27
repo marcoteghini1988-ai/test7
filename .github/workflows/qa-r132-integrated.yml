@@ -1,0 +1,35 @@
+name: R132 cumulative generated stage native QA
+on:
+  push:
+    branches:
+      - qa/r132-serrature
+    paths:
+      - 'qa-r132/integrated.mjs'
+      - '.github/workflows/qa-r132-integrated.yml'
+jobs:
+  verify-pack:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch isolated native pack test
+        run: |
+          mkdir -p /tmp/r132/empty /tmp/r132/output
+          curl --retry 7 --retry-all-errors -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${GITHUB_SHA}/qa-r132/integrated.mjs?qa=${GITHUB_RUN_ID}" -o /tmp/r132/pack-only.mjs
+          node --check /tmp/r132/pack-only.mjs
+      - name: Real native pack and receipt
+        env:
+          R132_SHA: '55f43a1df4b3a665747d3730f2964d3ffd65b65a'
+          R132_WIDTH: ${{ matrix.width }}
+        run: node /tmp/r132/pack-only.mjs /tmp/r132/empty /tmp/r132/output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r132-integrated-${{ matrix.width }}
+          path: /tmp/r132/output
+          retention-days: 7
