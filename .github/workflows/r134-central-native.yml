@@ -27,7 +27,7 @@ jobs:
           name: r134-central-crew-art
           run-id: 52182788616
           github-token: ${{ github.token }}
-          path: r134-art-output
+          path: .
       - name: Fetch pinned original staging anchors
         run: |
           mkdir -p dist-staging
