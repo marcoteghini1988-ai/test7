@@ -4,6 +4,7 @@ on:
     branches: [qa-r121-mira-3d-proof]
 permissions:
   contents: read
+  actions: read
 jobs:
   visual-proof:
     runs-on: ubuntu-latest
@@ -13,16 +14,30 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq blender ffmpeg python3-pil python3-numpy
+      - name: Download prior native Fold screenshot evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: r118-mira-720
+          github-token: ${{ github.token }}
+          run-id: 52121334985
+          path: reference
       - name: Download original MIT models and motions
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p modelproof/source modelproof/frames
           cd modelproof
           python3 - <<'PY'
-          import json,urllib.request,pathlib
+          import json,urllib.request,pathlib,os,subprocess
           U='https://api.github.com/repos/microsoft/Microsoft-Rocketbox/git/trees/master?recursive=1'
-          req=urllib.request.Request(U,headers={'User-Agent':'Eclissi-model-proof'})
-          data=json.load(urllib.request.urlopen(req,timeout=60))
-          paths=[x['path'] for x in data['tree'] if x['type']=='blob']
+          req=urllib.request.Request(U,headers={'User-Agent':'Eclissi-model-proof','Authorization':'Bearer '+os.environ['GH_TOKEN']})
+          try:
+           data=json.load(urllib.request.urlopen(req,timeout=60))
+           paths=[x['path'] for x in data['tree'] if x['type']=='blob']
+          except Exception as e:
+           print('API fallback',e,flush=True)
+           subprocess.run(['git','clone','--filter=blob:none','--no-checkout','--depth=1','https://github.com/microsoft/Microsoft-Rocketbox.git','rocketbox-tree'],check=True)
+           paths=subprocess.check_output(['git','-C','rocketbox-tree','ls-tree','-r','--name-only','HEAD'],text=True).splitlines()
           def d(name,p):
            print(name,p,flush=True)
            url='https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/'+urllib.parse.quote(p)
@@ -202,6 +217,55 @@ jobs:
           if test -f frames/000.png; then
             ffmpeg -y -v error -framerate 24 -i frames/%03d.png -vf "format=rgba,colorchannelmixer=aa=1,format=yuv420p" -c:v libx264 -movflags +faststart -crf 18 model-motion.mp4
           fi
+      - name: Compose same-scale proof in actual previously verified game screenshot
+        if: always()
+        run: |
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image,ImageDraw,ImageFilter,ImageFont
+          from pathlib import Path
+          import base64,io
+          D=Path('modelproof'); R=Path('reference')
+          if not (D/'frames'/'047.png').exists(): exit(0)
+          basefile=next(R.rglob('720-mira-work.png'))
+          otherfile=next(R.rglob('720-mira-push.png'))
+          before=Image.open(basefile).convert('RGBA')
+          base=before.copy();other=Image.open(otherfile).convert('RGBA')
+          assert base.size==(720,920),base.size
+          base.paste(other.crop((211,570,257,704)),(211,570))
+          F=D/'scene_frames';F.mkdir(exist_ok=True)
+          ax,ay=map(float,(D/'anchor.txt').read_text().split())
+          for i,p in enumerate(sorted((D/'frames').glob('*.png'))):
+           pic=base.copy();q=Image.open(p).convert('RGBA')
+           factor=.40;w,h=round(q.width*factor),round(q.height*factor)
+           q=q.resize((w,h),Image.Resampling.LANCZOS)
+           t=min(i/28,1);x=355+(233-355)*t;y=715+(695-715)*t
+           shadow=Image.new('RGBA',pic.size);dr=ImageDraw.Draw(shadow);dr.ellipse((x-15,y-4,x+14,y+3),fill=(0,0,0,115))
+           pic.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(2.5)))
+           pic.alpha_composite(q,(round(x-w*ax),round(y-h*(1-ay))))
+           pic.convert('RGB').save(F/p.name)
+          after=Image.open(F/'046.png').convert('RGB')
+          # Comparison native pixels. Enlarged face/full-body separately.
+          sheet=Image.new('RGB',(960,760),(21,25,32));draw=ImageDraw.Draw(sheet)
+          f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',18)
+          draw.text((16,12),'R118 • IN SCENA',fill='white',font=f)
+          draw.text((333,12),'PROVA 3D • STESSA SCALA',fill='white',font=f)
+          draw.text((655,12),'MODELLO • DETTAGLIO',fill='white',font=f)
+          for x,img in [(10,before),(328,after)]:
+           img=img.convert('RGB');img.thumbnail((310,540));sheet.paste(img,(x,40))
+           crop=before if x==10 else after
+           crop=crop.crop((190,565,270,705)).convert('RGB');crop=crop.resize((110,193),Image.Resampling.LANCZOS)
+           sheet.paste(crop,(x+100,500))
+          full=Image.open(D/'portrait-full.png').convert('RGBA');full.thumbnail((300,420));sheet.paste(full,(640,36),full)
+          face=Image.open(D/'face-detail.png').convert('RGBA');face.thumbnail((225,240));sheet.paste(face,(675,460),face)
+          sheet.save(D/'comparison.jpg',quality=84)
+          # Emit a small review contact sheet through logs to survive machine reset.
+          q=sheet.copy();q.thumbnail((720,570));buf=io.BytesIO();q.save(buf,format='JPEG',quality=65)
+          v=base64.b64encode(buf.getvalue()).decode()
+          for i in range(0,len(v),4000):print('QAIMAGE'+str(i//4000).zfill(3)+':'+v[i:i+4000])
+          PY
+          if test -f modelproof/scene_frames/047.png; then
+            ffmpeg -y -v error -framerate 24 -i modelproof/scene_frames/%03d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart modelproof/scene-motion.mp4
+          fi
       - name: Store rendered proof independently of computer
         if: always()
         uses: actions/upload-artifact@v4
@@ -211,6 +275,8 @@ jobs:
             modelproof/portrait-full.png
             modelproof/face-detail.png
             modelproof/model-motion.mp4
+            modelproof/scene-motion.mp4
+            modelproof/comparison.jpg
             modelproof/render.log
             modelproof/anchor.txt
             modelproof/frames/
