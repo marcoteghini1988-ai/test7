@@ -1,0 +1,43 @@
+name: Collaudo pubblico Cripta Biblioteca Hangar Inventario
+on:
+  push:
+    branches: ['qa/r106-live-checks-a']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        check: [r94, r95, r96]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/qa-r106-live-a
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p "$RUNNER_TEMP/qa" qa-report
+          tar -xzf scripts/staging/qa-r106-live-a/bundle.tgz -C "$RUNNER_TEMP/qa"
+          node --check "$RUNNER_TEMP/qa/${{ matrix.check }}.mjs"
+          export ECLISSI_QA_PUBLIC_URL='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=qa-r106-native'
+          export R95_PUBLIC_URL="$ECLISSI_QA_PUBLIC_URL"
+          curl -fsSL "$ECLISSI_QA_PUBLIC_URL" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 | tee qa-report/worker-before.txt
+          if [[ '${{ matrix.check }}' == 'r96' ]]; then
+            timeout 600s node "$RUNNER_TEMP/qa/r96.mjs" qa-report
+          else
+            timeout 600s node "$RUNNER_TEMP/qa/${{ matrix.check }}.mjs" "$RUNNER_TEMP/qa" qa-report
+          fi
+          curl -fsSL "$ECLISSI_QA_PUBLIC_URL" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 | tee qa-report/worker-after.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: "${{ matrix.check }}-native-live"
+          path: qa-report
+          retention-days: 7
+          if-no-files-found: warn
