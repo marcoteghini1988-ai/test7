@@ -1,0 +1,34 @@
+name: R128 Tower original detailed NPC native QA
+on:
+  push:
+    branches: [qa/r128-torre-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-r128
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Fulmine Tower detail and traversal at actual scale
+        run: |
+          set -o pipefail
+          mkdir -p qa-report mirror
+          export R128_SHA=45e7e42516538f83c8ee9a1f05c8d620312eb9fe
+          export R128_WIDTH=${{ matrix.width }}
+          timeout 780s node scripts/qa-r128/qa-native.mjs mirror qa-report 2>&1 | tee qa-report/execution.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r128-torre-native-${{ matrix.width }}
+          path: qa-report
+          retention-days: 7
