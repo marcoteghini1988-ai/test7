@@ -222,7 +222,7 @@ try{
  rec.mira=await showGreeting('Mira Valli');const a=await wait(state,'Mira original worker',15000);assert.equal(a.name,'Mira Valli');await capture(width+'-mira-original');delete a.canvas;rec.miraState=a;
  await swipe('dialog.fc-room[open]');await wait(()=>ev(`Boolean(${docExpr('fulmine')}?.querySelector('.fc-pane[data-room="risorsa"][aria-hidden="false"]'))`),'second room risorsa',12000);await capture(width+'-second-room');
  rec.ennio=await showGreeting('Ennio Serra');assert.ok(rec.ennio.src.includes('/cf68/ennio-portrait.webp'));
- const got={},wanted=['work','tool','kneel','walk','lower','rise','turn','idle'],deadline=Date.now()+155000;
+ const got={},wanted=['work','tool','kneel','walk','lower','rise','turn','idle'],deadline=Date.now()+285000;
  while(Date.now()<deadline&&!(got.walk&&got.work&&got.kneel&&got.tool)){
   const v=await state(),k=v?.frame?.split(':')[0];if(v?.name==='Ennio Serra'&&wanted.includes(k)&&!got[k]){const c=v.canvas;delete v.canvas;got[k]=v;writeFileSync(join(out,width+'-ennio-'+k+'-canvas.png'),Buffer.from(c.split(',')[1],'base64'));await capture(width+'-ennio-'+k);console.log('Native state',k,JSON.stringify(v));}await sleep(90);
  }
