@@ -45,7 +45,7 @@ jobs:
           M='Assets/Animations/all_animations_max_motextr_'
           for n,p in [('work','static/f_work_table.max.fbx'),('turn','xyz/f_turn_right_180.max.fbx'),('start','xy/f_walk_start.max.fbx'),('walk','xy/f_walk_neutral.max.fbx'),('stop','xy/f_walk_stop.max.fbx')]:
            get(n+'.fbx',M+p)
-          get('LICENSE','LICENSE')
+          get('LICENSE','LICENSE.md')
           PY
           curl -fsSL --retry 3 'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/5c44df35373f355812449206582664b6a76d36d0/dist-stage/assets/tecnico-tessa-C1bGSA8o.webp' -o reference/tecnico-tessa.webp
           curl -fsSL --retry 3 'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/4ce3967afbdbd07398a398f6e0bf793af6ce22ad/scripts/staging/r33-hangar/bundle.tar.gz' -o reference/r33.tgz
