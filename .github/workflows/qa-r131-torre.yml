@@ -1,0 +1,75 @@
+name: R131 Tower contact repair and native QA
+on:
+  push:
+    branches: [qa/r131-torre]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r131-torre
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow numpy scipy opencv-python-headless
+      - name: Repair original painted hand and book raster contacts
+        run: |
+          set -euxo pipefail
+          p=scripts/staging/r131-torre
+          mkdir -p "$p/source" "$p/assets" render mirror/dist-stage/fulmine/torre
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/4e61aa443bdba4829df2bdf1154d619cdc570bc0/scripts/staging/r128-torre/source/reader-painted-sheet.png" -o "$p/source/reader-painted-sheet.png"
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/82a9b6c465e30127dd11ada971d20ac12037c306/dist-stage/fulmine/torre/r128-reader-activity.webp" -o render/old-reader-activity.webp
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/82a9b6c465e30127dd11ada971d20ac12037c306/dist-stage/fulmine/torre/scene.js" -o mirror/dist-stage/fulmine/torre/scene.js
+          python "$p/repair-reader.py" "$p" render
+          python "$p/package.py" "$p" render
+          cp "$p/scene-candidate.js" /tmp/r131-scene-after.js
+          node "$p/create-manifest.mjs" mirror/dist-stage/fulmine/torre/scene.js /tmp/r131-scene-after.js
+          ECLISSI_STAGE_ONLY=1 node "$p/install.mjs" mirror/dist-stage
+          node --check mirror/dist-stage/fulmine/torre/scene.js
+          sha256sum "$p"/assets/*.webp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r131-torre-installer-and-assets
+          path: scripts/staging/r131-torre
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r131-torre-patched-mirror
+          path: mirror
+          retention-days: 7
+  native:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r131-torre
+      - uses: actions/download-artifact@v4
+        with:
+          name: r131-torre-patched-mirror
+          path: mirror
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Fulmine Tower entry, dialogue before/after, book and rewards
+        run: |
+          set -o pipefail
+          mkdir -p qa-report
+          export R131_SHA=82a9b6c465e30127dd11ada971d20ac12037c306
+          export R131_WIDTH=${{ matrix.width }}
+          timeout 780s node scripts/staging/r131-torre/qa-native.mjs mirror qa-report 2>&1 | tee qa-report/execution.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r131-torre-native-${{ matrix.width }}
+          path: qa-report
+          retention-days: 7
