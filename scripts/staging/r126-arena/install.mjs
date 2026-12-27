@@ -82,10 +82,26 @@ const patches=[
   [
     "m.jsx(\"p\",{children:p}),r===\"normal\"&&m.jsx(\"p\",{children:i[1]})",
     "m.jsx(\"p\",{children:p}),s===\"guide\"&&m.jsx(\"p\",{className:\"arena-guide-action\",style:{color:\"#fff1c8\",fontWeight:600,lineHeight:1.45},children:r126ArenaGuideText(a.lang,r)}),r===\"normal\"&&m.jsx(\"p\",{children:i[1]})"
+  ],
+  [
+    "K&&(K.dataset.arenaPortalReady=String(V.current));for(const Q of",
+    "K&&(K.dataset.arenaPortalReady=String(V.current),K.dataset.r126LockedReady=String(!x.current&&!C.current&&Math.abs(p.current-f.current)<.09&&r126Level<hX[t[lZ(Math.round(p.current),I)]].requiresLevel));for(const Q of"
+  ],
+  [
+    "X&&(X.dataset.arenaPortalReady=\"false\");const Q=()=>{x.current=!1",
+    "X&&(X.dataset.arenaPortalReady=\"false\",X.dataset.r126LockedReady=\"false\");const Q=()=>{x.current=!1"
+  ],
+  [
+    "J&&(J.dataset.arenaPortalReady=\"false\"),cancelAnimationFrame(y.current)",
+    "J&&(J.dataset.arenaPortalReady=\"false\",J.dataset.r126LockedReady=\"false\"),cancelAnimationFrame(y.current)"
+  ],
+  [
+    "\"data-r126-locked\":String(!c),\"data-arena-portal-ready\":\"false\"",
+    "\"data-r126-locked\":String(!c),\"data-r126-locked-ready\":\"false\",\"data-arena-portal-ready\":\"false\""
   ]
 ];
 let src=readFileSync(app,"utf8");
-for(const [before,after,prefix] of patches){
+if(!src.includes("r126LockedReady=String")||!src.includes("r126ArenaGuideActions"))for(const [before,after,prefix] of patches){
  const replacement=(prefix||"")+after;
  if(src.includes(replacement))continue;
  const hits=src.split(before).length-1;
@@ -93,6 +109,10 @@ for(const [before,after,prefix] of patches){
  src=src.replace(before,()=>replacement);
 }
 writeFileSync(app,src);
+const cssFile=join(dir,"assets/index-NOLCrPSa.css");
+let css=readFileSync(cssFile,"utf8");
+for(const [before,after] of [[".arena-room[data-arena-portal-ready=false] .arena-rostrum{visibility:hidden;pointer-events:none}",".arena-room[data-arena-portal-ready=false]:not([data-r126-locked-ready=true]) .arena-rostrum{visibility:hidden;pointer-events:none}"],[".arena-room[data-arena-portal-ready=false] .arena-rostrum button{pointer-events:none}",".arena-room[data-arena-portal-ready=false]:not([data-r126-locked-ready=true]) .arena-rostrum button{pointer-events:none}"]]){if(css.includes(after))continue;if(css.split(before).length!==2)throw Error("R126 Arena CSS anchor: "+before);css=css.replace(before,after)}
+writeFileSync(cssFile,css);
 const dirAssets=join(dir,"assets");mkdirSync(dirAssets,{recursive:true});
 for(const role of ["normal","wagers","arenas","daily","elite"])for(const suffix of [".webp","-portrait.webp"]){
  const name="r126-arena-"+role+suffix;

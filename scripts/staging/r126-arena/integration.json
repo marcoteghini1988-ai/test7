@@ -1,11 +1,11 @@
 {
-  "candidate": "393f9aaad0826e684c5b5b21f375269448d0b3a6",
+  "candidate": "8a878af22082e81c67c9040d38b6350ebfc93a92",
   "stage_elements": [
     {
       "path": "dist-stage/assets/index-4C3M3Nce.js",
       "mode": "100644",
       "type": "blob",
-      "sha": "062a8efeb78c722683d4df0be5adc1bf25e5be42"
+      "sha": "48538bef6bb4ed9e32a7a690c749997ee1f8e0aa"
     },
     {
       "path": "dist-stage/assets/r126-arena-normal.webp",
@@ -66,6 +66,12 @@
       "mode": "100644",
       "type": "blob",
       "sha": "d459abc4471f25e1671102b6a6efc0db4582a8d5"
+    },
+    {
+      "path": "dist-stage/assets/index-NOLCrPSa.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc84f7bc59bcdf8f8e55fafa82b0830757ee4d13"
     }
   ],
   "main_elements": [
@@ -73,7 +79,7 @@
       "path": "scripts/staging/r126-arena/install.mjs",
       "mode": "100644",
       "type": "blob",
-      "sha": "55a7a76a56553e801798fbea6803884f05d5dc8e"
+      "sha": "74388c324a149c4f367dea10b77cfe61e2658c23"
     },
     {
       "path": "scripts/staging/r126-arena/assets/r126-arena-normal.webp",
@@ -148,5 +154,5 @@
     "assets/r126-arena-elite.webp": "image/webp",
     "assets/r126-arena-elite-portrait.webp": "image/webp"
   },
-  "app_patch": "Apply install.mjs to merged canonical index-4C3M3Nce.js; do not overwrite other app changes with this candidate blob."
+  "app_patch": "Apply install.mjs to merged canonical index-4C3M3Nce.js AND combined index-NOLCrPSa.css; do not overwrite other app/CSS changes with stage blobs."
 }
