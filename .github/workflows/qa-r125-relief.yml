@@ -1,0 +1,38 @@
+name: QA R125 native relief
+on:
+  push:
+    branches: ['qa/r125-building-relief']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 393, compat: 0, scope: home, cities: "", name: home-android}
+          - {width: 720, compat: 0, scope: home, cities: "", name: home-fold}
+          - {width: 393, compat: 1, scope: home, cities: "", name: home-android-cpu}
+          - {width: 720, compat: 1, scope: home, cities: "", name: home-fold-cpu}
+          - {width: 393, compat: 1, scope: cities, cities: "fulmine,luce,acqua,ombra,metallo", name: cities-a-android}
+          - {width: 720, compat: 1, scope: cities, cities: "fulmine,luce,acqua,ombra,metallo", name: cities-a-fold}
+          - {width: 393, compat: 1, scope: cities, cities: "ghiaccio,vento,fuoco,gravita,terra", name: cities-b-android}
+          - {width: 720, compat: 1, scope: cities, cities: "ghiaccio,vento,fuoco,gravita,terra", name: cities-b-fold}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/staging/r125-relief
+      - run: |
+          export QA_WIDTH=${{ matrix.width }}
+          export QA_COMPAT=${{ matrix.compat }}
+          export QA_SCOPE=${{ matrix.scope }}
+          export QA_CITIES="${{ matrix.cities }}"
+          node scripts/staging/r125-relief/native-qa.mjs . qa-out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r125-${{ matrix.name }}
+          path: qa-out
