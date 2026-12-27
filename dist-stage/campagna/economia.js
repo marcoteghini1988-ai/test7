@@ -529,7 +529,7 @@ function createVoltera(options={}){
    },
    creditStageArena(attempt,opponent){
     const amounts={1:15,5:30,9:45};
-    if(typeof attempt!=='string'||!/^\d{10,16}:\d{1,8}:[a-z0-9]{1,16}$/.test(attempt)||!Object.hasOwn(amounts,opponent)||!storage||label==='Fulmine'||label==='Gravità')return null;
+    if(typeof attempt!=='string'||!/^\d{10,16}:\d{1,8}:[a-z0-9]{1,16}$/.test(attempt)||!Object.hasOwn(amounts,opponent)||!storage||label==='Fulmine')return null;
     const s=read();if(s.stageArenaRestored!==true)return null;
     const receipts=s.stageArenaReceipts||{};
     if(Object.hasOwn(receipts,attempt))return {ok:true,already:true,credited:0};

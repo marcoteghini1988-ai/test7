@@ -258,7 +258,7 @@
  
  const arenaStage=()=>window.__eclissiStageStorage===true;
  const stageInspection=()=>arenaStage()&&window.parent!==window&&ponte?.active===true;
- const arenaSupported=new Set(["fuoco","acqua","ombra","metallo","ghiaccio","vento","luce","terra"]);
+ const arenaSupported=new Set(["fuoco","acqua","ombra","metallo","ghiaccio","vento","luce","terra","gravita"]);
  const arenaTiers={"1":{"name":"Facile","amount":15},"5":{"name":"Media","amount":30},"9":{"name":"Difficile","amount":45}};
  let arenaPending=null,arenaSequence=0,arenaPreview=false,arenaNotice='';
  const arenaPhaseKey=()=> 'eclissi.collaudo.arena-fase.v2:'+slug;
@@ -778,13 +778,13 @@
      text(body,(it.description?it.description+' ':'')+'Il deposito mostra la capienza del territorio. L’energia viene accreditata automaticamente; non c’è un ritiro manuale.');
    }
    if(it.role==='arena'&&arenaStage()){
-    if(slug==='gravita'&&readArenaPhase()){
+    if(slug==='gravita'&&readArenaPhase()&&!wonBoss){
      text(cat,'Arena di '+cfg.element);text(title,it.name);
      text(body,!wonBoss?'Boss presente · duello non ancora disponibile.':!isRestored?'Boss sconfitto · ricostruisci l’Arena.':'Arena ricostruita · veduta di prova; rotazione e duelli non ancora disponibili.');
     }else restoredArenaActions(it,title,body,cat,isRestored);
     if(slug==='gravita'){
      const panel=inspection.querySelector(':scope > .arena-fasi-collaudo');
-     if(!panel)window.ArenaCollaudo?.mount(inspection,{get:readArenaPhase,set:setArenaPhase,note:'Stato del collaudo di Nadir. La rotazione e i duelli di Gravità non sono ancora implementati.'});
+     if(!panel)window.ArenaCollaudo?.mount(inspection,{get:readArenaPhase,set:setArenaPhase,note:'Stato del collaudo di Nadir. Le sfide locali si aprono dopo il restauro.'});
     }
    }
    else if(it.role==='arena'){

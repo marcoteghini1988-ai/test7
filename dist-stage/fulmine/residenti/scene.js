@@ -7,8 +7,7 @@ const statusKey='eclissi.collaudo.voltera-residenti.v1.';
 const rooms=[
  ['decisioni','.fd-room[open]','.fd-world',.481,.636,.215,'Tecnico di recupero','Stanza delle decisioni',
   'Registro ogni traccia prima di riporla. I tre bauli si aprono con l’aiuto degli amici.','riordina i registri'],
- ['arena','.fa-room[open][data-fase=aperta]',null,.28,.61,.082,'Lena','Addetta alla pista',
-  'Controllo che la pista scarichi a terra. Dopo il restauro puoi scorrere tra le tre sfide e scegliere da dove iniziare.','controlla la pista'],
+ // R133: the former arena resident is now an authentic projected guide at a physical door.
 ];
 const active=new Map();
 const el=(doc,tag,className,value)=>{const a=doc.createElement(tag);a.className=className;if(value)a.textContent=value;return a;};

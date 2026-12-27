@@ -32,13 +32,6 @@ function hud(el,signal){
  w.addEventListener('resize',place,{passive:true,signal});w.visualViewport?.addEventListener('resize',place,{passive:true,signal}); place();
  signal.addEventListener('abort',()=>{obs.disconnect();if(host.dataset.internoImmersivo==='arena-luce')delete host.dataset.internoImmersivo;},{once:true});
 }
-function openArenaWager(slug){
- let w=window;
- try{while(w!==w.parent){const f=w.frameElement;if(typeof f?.openEclissiWager==='function'){f.openEclissiWager(slug);return;}w=w.parent;}
-  if(typeof w.openEclissiWager==='function'){w.openEclissiWager(slug);return;}
-  w.dispatchEvent(new w.CustomEvent('eclissi-wager-open',{detail:{element:slug}}));
- }catch{window.dispatchEvent(new CustomEvent('eclissi-wager-open',{detail:{element:slug}}));}
-}
 function open(o){
  if(!supported.has(o.slug)||dialog?.isConnected||!o.interior)return false;
  let mock=null;
@@ -64,10 +57,10 @@ function open(o){
  info.append(node('h3','',o.boss.name),quote,next);speech.append(portrait,info);el.append(speech);
  const footer=node('div','fa-rostrum'),tier=node('h3','fa-name'),prize=node('p','fa-detail'),status=node('p','fa-status'),enter=btn('fa-action jade-key','Entra nel campo','Entra nel campo');
  const infoBtn=btn('fa-info jade-key','Regole dell’Arena','Info'),commands=node('div','fa-commands');commands.append(infoBtn,enter);status.setAttribute('role','status');footer.append(tier,prize,status,commands);el.append(footer);
- const rules=node('section','fa-rules'),rulesClose=btn('fa-rules-close jade-key','Chiudi','Chiudi');rules.hidden=true;rules.append(node('h3','','Regole dell’Arena'),node('p','',o.slug==='gravita'?'Event Horizon è ancora in preparazione. Nessuna sfida o premio è simulato.':'Le sfide Facile, Media e Difficile assegnano rispettivamente 15, 30 e 45 Crediti '+o.element+' per ogni vittoria, entro la capienza del deposito. Sfida puntata apre il banco delle puntate.'),rulesClose);el.append(rules);
+ const rules=node('section','fa-rules'),rulesClose=btn('fa-rules-close jade-key','Chiudi','Chiudi');rules.hidden=true;rules.append(node('h3','','Regole dell’Arena'),node('p','','Facile: valori standard, 15 Crediti '+o.element+'. Media: +5% danni e HP di Madre e Supporti avversari, 30 Crediti '+o.element+'. Difficile: +10%, 45 Crediti '+o.element+'.'),rulesClose);el.append(rules);
  function showRules(on){if(on&&(phase()!=='aperta'||el.dataset.arenaPortalReady!=='true'))return;rules.hidden=!on;refresh();(on?rulesClose:infoBtn).focus({preventScroll:true});}
  const swipe=node('p','aea-swipe','Scorri a destra o a sinistra');el.append(swipe);
- const entries=[...Object.entries(o.tiers).map(([id,t])=>({id:Number(id),...t})),{id:'wager',name:'Sfida puntata',amount:0}];
+ const entries=Object.entries(o.tiers).map(([id,t])=>({id:Number(id),...t}));
  let dragRAF=0,lastSwipe=-1000;
  let sentAt=-Infinity,profile=null,orbit=null,orbitLoading=false,model=null,selected=0,position=0,direction=0,animation=0,drag=null,dispatched=false,line=-1,notice='',actorError=false,oldPhase='';
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -117,14 +110,14 @@ function open(o){
   footer.hidden=speaking||state==='prima'&&!notice;
   tier.hidden=!duels;prize.hidden=!duels;enter.hidden=!duels;infoBtn.hidden=!duels;if(!duels)rules.hidden=true;footer.inert=!rules.hidden;
   const entry=entries[selected];
-  tier.textContent=entry.name;
-  for(const [key,value] of [['role','slider'],['aria-valuemin','1'],['aria-valuemax','4'],['aria-valuenow',String(selected+1)],['aria-valuetext',entry.name]]){if(duels)viewport.setAttribute(key,value);else viewport.removeAttribute(key);}
-  prize.textContent=entry.id==='wager'?(gravityHD?'Puntate · anteprima non attiva':'Puntate in Crediti '+o.element):(gravityHD?'Ricompensa prevista: +':'Vittoria: +')+entry.amount+' Crediti '+o.element;
-  enter.textContent=entry.id==='wager'?'Sfida puntata':'Gioca';enter.setAttribute('aria-label',enter.textContent);
-  enter.disabled=gravityHD||entry.id!=='wager'&&!o.available(entry.id);door.disabled=enter.disabled;if(gravityHD&&duels){enter.textContent='Anteprima';enter.setAttribute('aria-label','Anteprima non giocabile');}
+  tier.textContent='Sfida '+entry.name.toLowerCase();
+  for(const [key,value] of [['role','slider'],['aria-valuemin','1'],['aria-valuemax','3'],['aria-valuenow',String(selected+1)],['aria-valuetext',entry.name]]){if(duels)viewport.setAttribute(key,value);else viewport.removeAttribute(key);}
+  prize.textContent='Vittoria: +'+entry.amount+' Crediti '+o.element;
+  enter.textContent='Gioca';enter.setAttribute('aria-label',enter.textContent);
+  enter.disabled=!o.available(entry.id);door.disabled=enter.disabled;
   status.textContent=notice||(duels?s.arenaNotice||(!ready?'Caricamento…':''):state==='rovina'?'Ricostruisci l’Arena in città per visitare gli ingressi.':actorError?'Modelli non caricati. Il dialogo è comunque disponibile.':'');
   if(state==='prima'&&(actorError||gravityHD)&&!speaking)footer.hidden=false;
-  if(gravityHD&&state!=='rovina')status.textContent='Event Horizon è ancora in preparazione. Nessuna sfida o premio è simulato.';
+  if(gravityHD&&state==='prima')status.textContent='Event Horizon è ancora in preparazione. Nessuna sfida o premio è simulato.';
   status.hidden=!status.textContent;
   viewport.inert=speaking||!rules.hidden;
   viewport.setAttribute('aria-label',duels?'Galleria circolare sotto le gradinate. Scorri a destra o a sinistra.':o.title);
@@ -141,11 +134,11 @@ function open(o){
   dispatched=true;line=-1;refresh();const launch=()=>{if(signal.aborted)return;close();o.challenge('boss');};if(orbit?.approach)orbit.approach(launch,resize);else launch();
  }
  function go(){
-  if(gravityHD||dispatched||!rules.hidden||drag?.horizontal||el.dataset.arenaPortalReady!=='true'||phase()!=='aperta'||(entries[selected].id!=='wager'&&(gravityHD||!o.available(entries[selected].id)))||performance.now()-lastSwipe<300||performance.now()-sentAt<750)return;
+  if(dispatched||!rules.hidden||drag?.horizontal||el.dataset.arenaPortalReady!=='true'||phase()!=='aperta'||!o.available(entries[selected].id)||performance.now()-lastSwipe<300||performance.now()-sentAt<750)return;
   sentAt=performance.now();
   // Do not close the room: the authoritative reward bridge binds the ticket
   // to the current room and settles only after a genuine victory.
-  const id=entries[selected].id,launch=()=>{if(signal.aborted||phase()!=='aperta')return;if(id==='wager')openArenaWager(o.slug);else if(o.available(id))o.challenge(id);};if(id==='wager')launch();else if(orbit?.approach)orbit.approach(launch);else launch();
+  const id=entries[selected].id,launch=()=>{if(signal.aborted||phase()!=='aperta')return;if(o.available(id))o.challenge(id);};if(orbit?.approach)orbit.approach(launch);else launch();
  }
  function slide(target){
   if(phase()!=='aperta'||!authored&&!orbit){block();return;}
