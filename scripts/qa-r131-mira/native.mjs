@@ -243,14 +243,7 @@ try{
  const actualBuild=await touchRect('.fc-pane[aria-hidden=false] button.fc-command.up:not(.fc-speed)');
  if(actualBuild){
   await tap(actualBuild);await sleep(350);await capture(width+'-upgrade-quote');
-  const confirm=await byText('^Conferma$|^Usa [\\d., ]+ Prism[io]
- await safeTap('button.fc-return,button[aria-label="Torna a Città Fulmine"]');await wait(()=>ev(`!!${docExpr('fulmine')}?.querySelector('#e-centrale')&&!Array.from(${docExpr('fulmine')}?.querySelectorAll('dialog[open]')||[]).length`),'return city',16000);
- rec.returned=true;await capture(width+'-returned');rec.result='PASS';
- }catch(e){rec.result='FAIL';rec.error=String(e);await capture(width+'-failure').catch(()=>{});}
- rec.patched=[...patched];rec.observed=[...observed].filter(x=>x.includes('/ennio-')||x.includes('/mira-'));rec.errors=errors;rec.dialogs=dialogs;
- console.log(JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));if(rec.result!=='PASS')process.exitCode=1;
- }finally{socket?.close();proc.kill();server.close();}
-);
+  const confirm=await byText('^Conferma|^Usa.*Prism');
   if(confirm){await tap(confirm);await sleep(900);const active=await selectorText('.fc-pane[aria-hidden=false]');rec.build={confirmation:!!confirm,pane:active};await capture(width+'-upgrade-start');
    const buildStart=Date.now();while(Date.now()-buildStart<35000){const v=await state();if(v?.name==='Mira Valli'&&v.mode==='costruzione'&&(v.kind==='tool'||v.kind==='work')){
     const c=v.canvas;delete v.canvas;rec.build.motion=v;assert.ok(v.area>3000);if(c)writeFileSync(join(out,width+'-upgrade-canvas.png'),Buffer.from(c.split(',')[1],'base64'));await capture(width+'-upgrade-work');break;
