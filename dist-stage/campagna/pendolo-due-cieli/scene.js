@@ -124,7 +124,7 @@ function open({onClose}={}){
   replay=true;won=new Set();active=-1;phase='raised';busy=true;if(!reduce.matches)window.__eclissiR82Local.play(d,'pendulum',1.72,.47);render();
   wait=setTimeout(()=>{if(closed)return;busy=false;render();actors[0].focus({preventScroll:true});},reduce.matches?55:1720);
  };
- altar.onclick=()=>{if(won.size!==3||phase!=='open'||busy)return;held=true;fx.play('gem');render();(claim.hidden?closePrize:claim).focus({preventScroll:true});};
+ altar.onclick=()=>{if(won.size!==3||phase!=='open'||busy)return;held=true;render();if(!window.EclissiRewardFx?.revealLandmark(prize))fx.play('gem');(claim.hidden?closePrize:claim).focus({preventScroll:true});};
  claim.onclick=()=>{if(!held||replay||won.size!==3||collected())return;const earned=window.EclissiAnelloCripta?.collect('gravita');if(earned?.first&&!window.EclissiRewardFx?.landmark(prize,'img'))fx.play('gem');render();closePrize.focus({preventScroll:true});};
  closePrize.onclick=()=>{held=false;render();altar.focus({preventScroll:true});};
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);hudObserver?.disconnect();fx.end();d.close();d.remove();onClose?.();}

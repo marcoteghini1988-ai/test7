@@ -49,7 +49,7 @@ const B={
 };
 let stato=R.create(),sel=null,scene='citta',openFrom=null,detail=null;
 const dialoghi=window.FulmineDialoghi,vol=window.VolteraEconomia;
-const ponte=window.CampagnaPonte;let sessionBossReward=false;
+const ponte=window.CampagnaPonte;const stageInspection=()=>window.__eclissiStageStorage===true&&window.parent!==window&&ponte?.active===true;let sessionBossReward=false;
 function economiaFulmine(){
  const balance={get:()=>stato.crediti,set:v=>{stato.crediti=v}};
  const e=CampagnaEconomia.create('Fulmine',{balance,persist:!!ponte?.active});
@@ -250,9 +250,9 @@ function entraArenaFulmine(){
  return window.FulmineArena.open({progress,challenge:id=>ponte?.challenge(id),trial:id=>parent.postMessage({type:'campagna2040:prova-arena-fulmine',opponent:id},location.origin),onClose:()=>{scegli('arena');jade.focus();}});
 }
 function apriInternoDialoghi(id){
- if(!vol.snapshot()?.restored.includes(id)&&!['arena','torre'].includes(id)){jade.notice('Puoi vedere l’esterno; restaura l’edificio prima di usarlo.');return false;}
+ if(!stageInspection()&&!vol.snapshot()?.restored.includes(id)&&!['arena','torre'].includes(id)){jade.notice('Puoi vedere l’esterno; restaura l’edificio prima di usarlo.');return false;}
  const open=()=>id==='recupero'?window.FulmineDecisioni.open({onClose:()=>{scegli('recupero');jade.focus();},onError:()=>jade.notice('La stanza non si è caricata. Riprova.')}):id==='arena'?entraArenaFulmine():id==='centrale'?window.FulmineCentrale.open({plant:eco.plant,treasureTotals:()=>eco.status(),onClose:()=>{scegli('centrale');jade.focus();}}):id==='shop'?entraMercato():id==='hangar'?entraOfficina():id==='serrature'?window.FulmineFrammento.open({centralOnline:()=>vol.snapshot()?.restored.includes('centrale')===true,claimFourth:()=>eco.market.creditStageFourth(),reservesClaimed:()=>eco.market.stageResourceClaimed?.(),onClose:()=>{scegli('serrature');jade.focus();}}):id==='torre'?window.FulmineTorre.open({onClose:()=>{scegli('torre');jade.focus();}}):entra('dettaglio');
- return dialoghi?dialoghi.enter(id,open):open();
+ return dialoghi&&!stageInspection()?dialoghi.enter(id,open):open();
 }
 function entraMercato(){
  if(!ponte?.active||!window.openCampaignMarket){jade.notice('Per usare lo Shop, entra in Fulmine dalla mappa del gioco.');return false;}
@@ -449,7 +449,7 @@ const reasonsVoltera={normal:'Crediti normali insufficienti.',energy:'Energia Fu
  if(onBuilding){
   const central=sel==='centrale',done=stato.riparati.has(sel),locked=sel==='arena'&&!R.arenaAperta(stato)&&!officinaStage?.staged;
   const buttons=[];
-  if(done||sel==='arena'||sel==='torre'){
+  if(stageInspection()||done||sel==='arena'||sel==='torre'){
    buttons.push({kind:'enter',fire:()=>apriInternoDialoghi(sel)});
   }
   const id=sel, w=vol.snapshot();

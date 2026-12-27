@@ -409,7 +409,9 @@ function fire(node,c,k,v=.55,ch=k){
  release(node,ch);
  const owner={},record={owner,timer:0};let m=active.get(node);if(!m){m=new Map();active.set(node,m)}m.set(ch,record);
  const current=()=>active.get(node)?.get(ch)===record&&valid(node)&&(!k.startsWith('cover-')||node.getAttribute('aria-hidden')!=='true')&&(!(k==='cover-advance'||k==='cover-return')||node.dataset.energized==='true');
- bus.play(owner,tag(c,k),current,v);record.timer=setTimeout(()=>release(node,ch),duration(k)*1000);
+ // R114: every accepted regional chest has the same core lid sound; retain its existing local material/coin Foley at lower level, never replace unique action/element ambience.
+ const regionalChest=k==='chest-lid'||k==='coin-chest';if(regionalChest)window.EclissiRewardFx?.chestOpen(c);
+ bus.play(owner,tag(c,k),current,regionalChest&&window.EclissiRewardFx?v*.58:v);record.timer=setTimeout(()=>release(node,ch),duration(k)*1000);
  return true;
 }
 function workshop(node,c,travel,door,elapsed,due,now,calm){
@@ -500,7 +502,7 @@ function animation(e){const n=e.target;if(e.animationName!=='roll-in'||!n.matche
 // These exact sources dispatch only accepted native action/first visible frame.
 function contact(n,kind){
  if(!valid(n))return false;
- if(kind==='tower-lid'&&n.matches('.tf-r73-chest-canvas'))return play(n,'r84-tower-lid',.64);
+ if(kind==='tower-lid'&&n.matches('.tf-r73-chest-canvas'))return window.EclissiRewardFx?.chestOpen('fulmine')||play(n,'r84-tower-lid',.64);
  if(kind==='optic'&&n.matches('.tf-optic')){const t=performance.now(),p=ledger.get(n);if(p&&t-p.time<180)return false;ledger.set(n,{time:t});return play(n,'r84-optic',.34)}
  if(kind==='lock-dial'&&n.matches('.fd-letter-wheel,.lsc-letter-wheel')){const t=performance.now(),p=ledger.get(n);if(p&&t-p.time<95)return false;ledger.set(n,{time:t});return play(n,'r84-lock-dial',.41)}
  if(kind==='exit-door'&&n.matches('.r39-rear'))return play(n,n.closest('.lsc-room')?'r84-glass-door':'r84-wood-door',.58);

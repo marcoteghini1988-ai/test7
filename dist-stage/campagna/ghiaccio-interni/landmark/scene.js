@@ -297,7 +297,7 @@ function open({onClose}={}){
   const finish=()=>{if(dead)return;i=next;moving=false;exit.hidden=false;render();actor.focus({preventScroll:true})};
   await EclissiTravelR7.stairs({host:d,from,to,materialImage:from,wallImage:wall,style:'ice',up:true,anchor:[i===0?.524:.499,i===0?.55:.52],valid:()=>!dead&&d.isConnected,onFinish:finish});
  };
- gem.onclick=()=>{if(i===2&&cleared===3&&!moving){held=true;render();(claim.hidden?finish:claim).focus({preventScroll:true})}};
+ gem.onclick=()=>{if(i===2&&cleared===3&&!moving){held=true;render();window.EclissiRewardFx?.revealLandmark(prize);(claim.hidden?finish:claim).focus({preventScroll:true})}};
  claim.onclick=()=>{if(!held||cleared!==3)return;if(window.EclissiAnelloCripta?.collect('ghiaccio')?.first&&!window.EclissiRewardFx?.landmark(prize,'img'))sound('gem');render();finish.focus({preventScroll:true})};
  finish.onclick=()=>{held=false;render();gem.focus({preventScroll:true})};
  function close(){if(dead||d.dataset.journeyProgress!==undefined)return;dead=true;opened=false;clearTimeout(tm);resize?.disconnect();if(ctx)void ctx.close().catch(()=>{});d.close();d.remove();onClose?.()}

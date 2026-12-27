@@ -387,7 +387,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
   function footer(r){
    const f=create('div','f1-prize-footer'),replay=makeButton('jade-key f1-replay','Rivedi premi');
    replay.textContent='Rivedi premi';
-   replay.addEventListener('click',()=>{replay.remove();play(spec.index,'baule');playReceiptAgain(r);});
+   replay.addEventListener('click',()=>{replay.remove();if(!window.EclissiRewardFx)play(spec.index,'baule');playReceiptAgain(r);});
    const done=makeButton('jade-key f1-done','Fatto');done.textContent='Fatto';done.dataset.r80Added='true';
    done.addEventListener('click',()=>{hideInspect();display?.remove();display=null;replay.classList.add('f1-pack-action');position(replay,[.50,.86]);plate.append(replay);});
    f.append(replay,done);return f;
@@ -467,7 +467,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
    position(foil,[.50,g.chest[1]-.13,.19]);foil.append(raster(spec,'pacchetto','f1-foil'));plate.append(foil);
    const action=makeButton('jade-key f1-pack-action','Apri il pacchetto');
    action.textContent='Apri il pacchetto';position(action,[.50,g.chest[1]+.05]);plate.append(action);
-   const openFoil=()=>{if(foil.disabled)return;unlockSound();play(spec.index,'baule');foil.remove();action.remove();
+   const openFoil=()=>{if(foil.disabled)return;unlockSound();if(!window.EclissiRewardFx)play(spec.index,'baule');foil.remove();action.remove();
     const box=label(create('section','f1-unbox unboxing'),'Apertura pacchetto Fulmine');box.dataset.stage='sealed';
     box.style.setProperty('--back','url("'+publicArt('deck-backs/neutral_starter.png')+'")');
     const pack=create('div','slipcase'),skin=raster(spec,'pacchetto','foil'),tray=create('div','inner-tray'),hint=create('footer');

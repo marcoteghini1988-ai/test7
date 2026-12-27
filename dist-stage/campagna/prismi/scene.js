@@ -289,7 +289,7 @@ function open(params={}){
   function footer(r){
    const f=create('div','f1-prize-footer'),replay=makeButton('jade-key f1-replay','Rivedi premi');
    replay.textContent='Rivedi premi';
-   replay.addEventListener('click',()=>{replay.remove();play(spec.index,'baule');playReceiptAgain(r);});
+   replay.addEventListener('click',()=>{replay.remove();if(!window.EclissiRewardFx)play(spec.index,'baule');playReceiptAgain(r);});
    const done=makeButton('jade-key f1-done','Fatto');done.textContent='Fatto';done.dataset.r80Added='true';
    done.addEventListener('click',()=>{hideInspect();display?.remove();display=null;replay.classList.add('f1-pack-action');position(replay,[.50,.86]);plate.append(replay);});
    f.append(replay,done);return f;
@@ -376,7 +376,7 @@ function open(params={}){
    if(spinning){foil.disabled=action.disabled=true;launchFromGlass(foil);later(reduced?30:1000,()=>{foil.disabled=action.disabled=false;});}
    const openFoil=()=>{if(foil.disabled)return;
     if(!preview&&!ledger()?.claimed?.(spec.id)){switchMode(true,2);return;}
-    unlockSound();play(spec.index,'baule');foil.remove();action.remove();
+    unlockSound();if(!window.EclissiRewardFx)play(spec.index,'baule');foil.remove();action.remove();
     const box=label(create('section','f1-unbox unboxing'),'Apertura pacchetto Luce');box.dataset.stage='sealed';
     box.style.setProperty('--back','url("'+publicArt('deck-backs/neutral_starter.png')+'")');
     const pack=create('div','slipcase'),skin=raster(spec,'pacchetto','foil'),tray=create('div','inner-tray'),hint=create('footer');

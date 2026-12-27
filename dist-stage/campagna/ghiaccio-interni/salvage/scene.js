@@ -190,7 +190,7 @@ function open({onClose}={}){
    delete d.dataset.boarding;window.__eclissiR82Local.stop(d,'elevator');mode=target;update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
   }});}catch{delete d.dataset.boarding;mode=down?'upper':'lower';update();}
  }
- function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Ghiaccio','Il frammento apre la serratura speciale della Cassaforte del Permafrost.');panel.append(art('gemma-speciale','iturb-gem-receipt'));dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
+ function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Ghiaccio','Il frammento apre la serratura speciale della Cassaforte del Permafrost.');panel.append(art('gemma-speciale','iturb-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
  function close(){if(mode!=='upper'||panelMode||d.dataset.boarding)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(panelMode)panelClose();else close()});d.showModal();update();return true;
 }

@@ -174,7 +174,7 @@ function open({onClose}={}){
   timer=setTimeout(()=>{
    if(done)return;
    if(state.cleared===3)state={...state,reward:true};else state={...state,shown:state.cleared+1};
-   turning=false;write();render();if(state.reward&&!object.hidden)window.EclissiRewardFx?.play('reveal',{once:'luce-specchi'});
+   turning=false;write();render();if(state.reward&&!object.hidden)window.EclissiRewardFx?.revealLandmark(object);
   },reduced.matches?95:870);
  };
  fight.onclick=()=>{

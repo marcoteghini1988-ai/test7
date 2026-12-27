@@ -200,7 +200,14 @@ function open({onClose}={}){
  const challenge=btn('term-btn','Sfida senza duello nel collaudo','Continua'), dismiss=btn('term-btn term-alt','Chiudi dialogo','Chiudi'), tools=node('div','term-tools');
  tools.append(challenge,dismiss);speech.append(speaker,subtitle,quote,tools);speechBox.append(portrait,speech);
  const prize=node('section','term-prize'), prizeTitle=node('h3','','Gemma Metallo'), hint=node('p','','Un frammento enigmatico accompagna la gemma: l’indizio sull’anello della Cripta.'), claim=btn('term-btn','Raccogli Gemma Metallo e indizio','Raccogli'), closePrize=btn('term-btn term-alt','Chiudi ricompensa','Chiudi'), receipt=node('p','term-receipt');receipt.setAttribute('role','status');
- prize.setAttribute('aria-label','Gemma Metallo e indizio');prize.append(prizeTitle,hint,claim,closePrize,receipt);
+ 
+ prize.setAttribute('aria-label','Gemma Metallo e indizio');
+ const loot=node('div','term-reward-objects');Object.assign(loot.style,{display:'flex',justifyContent:'center',alignItems:'center',gap:'8px',height:'min(24vh,140px)'});
+ const NS='http://www.w3.org/2000/svg';
+ function part(name,viewBox,polygon){const s=document.createElementNS(NS,'svg');s.classList.add('r114-reward-art');s.setAttribute('viewBox',viewBox);s.setAttribute('role','img');s.setAttribute('aria-label',name);Object.assign(s.style,{width:'42%',height:'100%',overflow:'visible'});
+ const defs=document.createElementNS(NS,'defs'),clip=document.createElementNS(NS,'clipPath'),p=document.createElementNS(NS,'polygon'),a=document.createElementNS(NS,'image');clip.id='term-r114-'+(name==='Gemma Metallo'?'gem':'clue');p.setAttribute('points',polygon);clip.append(p);defs.append(clip);a.setAttribute('href',url('contenitore-aperto'));a.setAttribute('width','401');a.setAttribute('height','476');a.setAttribute('clip-path','url(#'+clip.id+')');s.append(defs,a);return s}
+ loot.append(part('Gemma Metallo','67 215 121 111','69,286 78,260 102,239 132,226 153,218 173,219 182,237 185,261 175,287 157,306 121,319 86,324 75,310'),part('Indizio sull’anello','180 211 174 114','213,215 351,251 320,325 181,301'));
+ prize.append(loot,prizeTitle,hint,claim,closePrize,receipt);
  const caption=node('p','term-caption');caption.setAttribute('role','status');
  const retry=btn('term-btn term-replay','Ripeti la prova senza cambiare progressi o ricompense','Ripeti prova');retry.title='Ripeti la sequenza senza modificare i progressi salvati';d.append(world,top,caption,retry,speechBox,prize);document.body.append(d);
  const fx=effects();let observer=null;
@@ -253,8 +260,8 @@ function open({onClose}={}){
   wait=setTimeout(()=>{if(closed||current!==token)return;cleared=index+1;if(!replay)save(cleared);busy=false;render();(index===2?container:path).focus({preventScroll:true});},reduce.matches?80:durations[index]);
  };
  path.onclick=()=>void nextRoom();
- container.onclick=()=>{if(index!==2||cleared!==3||busy)return;held=true;if(!window.EclissiRewardFx?.chestOpen('metallo'))fx.play('gem');render();window.EclissiRewardFx?.play('reveal');(claim.hidden?closePrize:claim).focus({preventScroll:true});};
- claim.onclick=()=>{if(cleared!==3||!held)return;if(replay){replayClaimed=true;render();closePrize.focus({preventScroll:true});return;}if(window.EclissiAnelloCripta?.read().fragments.metallo===true)return;const earned=window.EclissiAnelloCripta?.collect('metallo');if(earned?.first&&!window.EclissiRewardFx?.pickup(container,'inventory'))fx.play('gem');render();closePrize.focus({preventScroll:true});};
+ container.onclick=()=>{if(index!==2||cleared!==3||busy)return;held=true;if(!window.EclissiRewardFx?.chestOpen('metallo'))fx.play('gem');render();window.EclissiRewardFx?.revealLandmark(loot);(claim.hidden?closePrize:claim).focus({preventScroll:true});};
+ claim.onclick=()=>{if(cleared!==3||!held)return;if(replay){replayClaimed=true;render();closePrize.focus({preventScroll:true});return;}if(window.EclissiAnelloCripta?.read().fragments.metallo===true)return;const earned=window.EclissiAnelloCripta?.collect('metallo');if(earned?.first&&!window.EclissiRewardFx?.landmark(loot,'svg.r114-reward-art'))fx.play('gem');render();closePrize.focus({preventScroll:true});};
  closePrize.onclick=()=>{held=false;render();container.focus({preventScroll:true});};
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);rig.destroy();observer?.disconnect();fx.close();d.close();d.remove();onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(held)closePrize.click();else if(story)dismiss.click();else close();});

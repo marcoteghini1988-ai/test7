@@ -308,13 +308,13 @@ function open({onClose}={}){
  function openIslandChest(i){
   if(mode!=='island'||panelMode)return;
   const first=revealIslandChest(state,i,true);
-  if(first){saveProgress(localStorage,state);fx.play('baule');}
+  if(first){saveProgress(localStorage,state);if(!window.EclissiRewardFx?.chestOpen('acqua'))fx.play('baule');}
   panelOpen('island-chest','Baule dell’isolotto '+(i+1), 'Baule aperto. Il contenuto non è ancora assegnato nel collaudo.');
   dismiss('Torna all’isolotto',islandChests[i]).focus();
  }
  function takeFragment(){
   if(mode!=='island'||!collectFragment(localStorage,state,true))return;
-  fx.play('baule');panelOpen('fragment','Frammento speciale Acqua','Lo hai raccolto sull’isolotto. Il suo profilo combacia con l’incavo speciale della Camera della Conchiglia.');
+  if(!window.EclissiRewardFx)fx.play('baule');panelOpen('fragment','Frammento speciale Acqua','Lo hai raccolto sull’isolotto. Il suo profilo combacia con l’incavo speciale della Camera della Conchiglia.');
   const show=node('div','rai-gem-preview');fragmentArt(show,true);panel.append(show);window.EclissiRewardFx?.play('reveal');const collectDone=dismiss('Torna all’isolotto',traveler);collectDone.addEventListener('click',()=>{window.EclissiRewardFx?.pickup(show)},{capture:true,once:true});collectDone.focus();
  }
  function close(){

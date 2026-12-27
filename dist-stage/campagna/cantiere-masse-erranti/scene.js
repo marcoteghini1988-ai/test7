@@ -179,7 +179,7 @@ function open({onClose}={}){
   }
   play('incastro',.17);rideFrame=requestAnimationFrame(tick);
  }
- function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Gravità','Il frammento apre la serratura speciale della Cassaforte a blocchi.');panel.append(art('../../cassaforte-gravita/art/frammento-speciale-r10','gvcs-gem-receipt'));dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
+ function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Gravità','Il frammento apre la serratura speciale della Cassaforte a blocchi.');panel.append(art('../../cassaforte-gravita/art/frammento-speciale-r10','gvcs-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
  function close(){if(mode!=='upper'||panelMode||d.dataset.boarding)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();gateResize?.disconnect();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(panelMode)panelClose();else close()});d.showModal();update();return true;
 }

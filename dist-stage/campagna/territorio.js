@@ -257,6 +257,7 @@
  }
  
  const arenaStage=()=>window.__eclissiStageStorage===true;
+ const stageInspection=()=>arenaStage()&&window.parent!==window&&ponte?.active===true;
  const arenaSupported=new Set(["fuoco","acqua","ombra","metallo","ghiaccio","vento","luce","terra"]);
  const arenaTiers={"1":{"name":"Facile","amount":15},"5":{"name":"Media","amount":30},"9":{"name":"Difficile","amount":45}};
  let arenaPending=null,arenaSequence=0,arenaPreview=false,arenaNotice='';
@@ -494,7 +495,7 @@
        q('#titolo-azioni').focus({preventScroll:true});
      },{disabled:done,control:'vittoria'}));
    }else{
-     const it=buildings.get(chosen.id).item, done=restored.has(it.id), arena=it.role==='arena', open=!arena||wins.size===9||officinaStage?.staged;
+     const it=buildings.get(chosen.id).item, done=restored.has(it.id), arena=it.role==='arena', open=!arena||wins.size===9||officinaStage?.staged||stageInspection();
      const central=it.role==='production', resource=central?eco.status():null;
      const centraleADueDepositi=central&&!!eco.plantDeposits;
      const luceCentral=central&&(slug==='luce'||centraleADueDepositi),scelte=slug==='luce'&&it.id==='salvage';
@@ -508,7 +509,7 @@
        actions.append(progressioneCentrale(resource.level),box);
      }
      const buttons=[];
-     if(open&&(!luceCentral||done))buttons.push({kind:luceCentral||arena||scelte||(['ghiaccio','vento','fuoco','terra','gravita'].includes(slug)&&['landmark','locks','salvage'].includes(it.id)&&arenaStage())||(slug==='gravita'&&['landmark','locks','salvage'].includes(it.id)&&arenaStage())||(slug==='fuoco'&&['landmark','locks','salvage'].includes(it.id)&&arenaStage())||(slug==='ombra'&&it.id==='salvage'&&arenaStage())||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)||(['luce','acqua','ombra','metallo','ghiaccio'].includes(slug)&&it.id==='locks'&&arenaStage())?'enter':'inspect',fire:()=>inspect(it)});
+     if(open&&(!luceCentral||done||stageInspection()))buttons.push({kind:stageInspection()?'enter':luceCentral||arena||scelte||(['ghiaccio','vento','fuoco','terra','gravita'].includes(slug)&&['landmark','locks','salvage'].includes(it.id)&&arenaStage())||(slug==='gravita'&&['landmark','locks','salvage'].includes(it.id)&&arenaStage())||(slug==='fuoco'&&['landmark','locks','salvage'].includes(it.id)&&arenaStage())||(slug==='ombra'&&it.id==='salvage'&&arenaStage())||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)||(['luce','acqua','ombra','metallo','ghiaccio'].includes(slug)&&it.id==='locks'&&arenaStage())?'enter':'inspect',fire:()=>inspect(it)});
      if(!done&&(!luceCentral||!luceRebuilding)&&(wonBoss||officinaStage?.staged)&&repairable(it)&&(!arena||!arenaStage()||wonBoss)){
        buttons.push({kind:central?'rebuild':'restore',caption:arena?CityJade.t.restore:luceCentral?CityJade.t.rebuild:undefined,cost:arena&&arenaStage()?null:demo.restoreCost,fire:()=>{
          const valid=()=>app.dataset.scena==='citta'&&!plate.hidden&&chosen?.type==='building'&&chosen.id===it.id&&
@@ -677,7 +678,7 @@
      jade.hide();stage.hidden=true;plate.hidden=true;return;
    }
    if(slug==='luce'&&it.id==='salvage'&&window.LuceScelte){
-     if(!restored.has(it.id)&&!officinaStage?.staged){say('Prima restaura la Sala delle Scelte.');return;}
+     if(!restored.has(it.id)&&!officinaStage?.staged&&!stageInspection()){say('Prima restaura la Sala delle Scelte.');return;}
      void window.LuceScelte.open({onClose:()=>{sceneToMap();choose('building',it.id,true,false);},onError:()=>say('Non riesco ad aprire la Sala delle Scelte. Riprova.')}).then(opened=>{
        if(!opened||!window.LuceScelte.opened)return;
        room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;
@@ -689,7 +690,7 @@
      slug,element:cfg.element,title:CityJade.name(slug,it.id,it.name),description:it.description,
      eco,onClose:()=>choose('building',it.id,true,false),onUpdate:()=>{refreshEconomy();updateMarkers();}
    }))return;
-   if(it.role==='arena'&&wins.size!==9&&!officinaStage?.staged){failure('locked');return;}
+   if(it.role==='arena'&&wins.size!==9&&!officinaStage?.staged&&!stageInspection()){failure('locked');return;}
    // The native battle/settlement bridge remains the sole authority.
    if(arenaStage()&&it.role==='arena'&&window.CampagnaArena?.open({
      slug,element:cfg.element,accent:cfg.accent,title:it.name,boss:cfg.boss,tiers:arenaTiers,
@@ -717,7 +718,7 @@
      if(!opened)failure('invalid');
      return;
    }
-   if(it.role==='shop'&&(restored.has(it.id)||officinaStage?.staged)){
+   if(it.role==='shop'&&(restored.has(it.id)||officinaStage?.staged||stageInspection())){
      if(!ponte?.active){say('Per usare lo Shop, entra nel territorio dalla mappa del gioco.');return;}
      if(!window.openCampaignMarket){failure('invalid');return;}
      window.openCampaignMarket({city:slug,eco,label:CityJade.name(slug,it.id,it.name),onClose:()=>choose('building',it.id,true,false)});
