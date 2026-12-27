@@ -101,7 +101,7 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
   let actorHit=null,actors=[];
   for(let k=0;k<count;k++){
    const im=workers[k];if(!im)continue;
-   const th=k*sector+.145,rr=inner+.32,wx=rr*Math.sin(th)-cam.px,wz=rr*Math.cos(th)-cam.pz,z=wx*cam.dx+wz*cam.dz;if(z<.20)continue;
+   const regionalGuide=count===3&&canvas.dataset.r85ArenaCity!=='home',th=k*sector+(regionalGuide?Math.min(.115,w/h*.22):.145),rr=inner+(regionalGuide?.24:.32),wx=rr*Math.sin(th)-cam.px,wz=rr*Math.cos(th)-cam.pz,z=wx*cam.dx+wz*cam.dz;if(z<.20)continue;
    const ax=cam.cx+(wx*cam.rx+wz*cam.rz)*cam.fx/z,ay=cam.cy+cam.eye*cam.fx/z,ht=1.66*cam.fx/z,wi=ht*im.width/im.height;if(ax+wi/2<0||ax-wi/2>w||ay-ht>h)continue;actors.push({k,im,ax,ay,ht,wi,z});
   }
   for(const a of actors.sort((a,b)=>b.z-a.z)){
@@ -142,6 +142,7 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
    done();if(!dead)walk=setTimeout(()=>{if(dead)return;walk=0;travel=0;room?.removeAttribute('data-arena-approach');paint();step?.()},900);}
   raf=requestAnimationFrame(go);return true;
  };
+ render.invalidate=()=>{if(dead)return;paintStable=false;paint();};
  render.dispose=()=>{dead=true;cancelAnimationFrame(raf);cancelAnimationFrame(auto);clearTimeout(walk)};
  return render;
 }

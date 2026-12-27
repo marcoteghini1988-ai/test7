@@ -1,0 +1,132 @@
+{
+  "base": "ab98e3dceb11d96900994f269732610770208c39",
+  "files": {
+    "campagna/arene-elementali/inside-field-r18.mjs": {
+      "before": "07a76c78f57aba15b010dd5dc6debd8e7b09ed0f46ef9ea7095aaac2ce62bd56",
+      "after": "99aeb85588c6c5f79b7c0bb8e7693a976b7ec5f9723165a0338c2c753d913da5",
+      "anchors": 2
+    },
+    "campagna/arene-elementali/arena-annulus-r18.mjs": {
+      "before": "947a032c1a893fbfcdfa346eb2a8e4dfed846767d86befe245c1fbebecf8a1ce",
+      "after": "a9cdf49bcbb9895466b0932a45d8e780b882cf95ca7b1b2e3709b4d326e8ec65",
+      "anchors": 2
+    },
+    "fulmine/arena/scene.js": {
+      "before": "85f6556766a6a940659a4a5bfc739b64bc56115bcc46b9b9f8b1e9fcad71fecd",
+      "after": "8bf5908006a18477ae31be17e70edec2acb1354a0f89127d86e5ea49fe0ab1c1",
+      "anchors": 9
+    },
+    "campagna/arena-luce/room.js": {
+      "before": "1d179d2d5978412b11ac9a5a2aeef84337f804b5ce0ca12fcdcd0c66bebe1aec",
+      "after": "f670c620ad6b65f2c80e2ae38a5c3b5d181c428904dcb8a107cb330c7dcd8fec",
+      "anchors": 9
+    },
+    "campagna/arene-elementali/room.js": {
+      "before": "a1c6bbb4ffd3c341b2e61d23d7e82e1af91168c9219bc30cd2ca63d357d64849",
+      "after": "1a5b2762221ed8419c19829ce2a55b2b2c8e3b767f48d44b6bde8194433e4989",
+      "anchors": 10
+    },
+    "campagna/arene-elementali/acqua-room.js": {
+      "before": "ded02ad0d8f343206421077d254007357c8274e3ea3af939e40a0211d2ae6adb",
+      "after": "5508c93a4f51bf30906580519b606b680313cae06e077b9e57dabc747523c576",
+      "anchors": 9
+    },
+    "campagna/arene-elementali/postboss-guide.mjs": {
+      "after": "f8e5321f31bb26b8812c25fcd4b4be509c075552b02ae38b5199f79713c7e4cd",
+      "new": true
+    }
+  },
+  "assets": {
+    "fulmine/residenti/arte/arena-a.webp": {
+      "gitBlob": "1b75583b3bc1a2f8f7d5fc897033394d3023c713"
+    },
+    "fulmine/residenti/arte/decisioni-a.webp": {
+      "gitBlob": "f24183d5a6a0d3cae3f876060266324a1ea61f5b"
+    },
+    "fulmine/residenti/arte/officina-a.webp": {
+      "gitBlob": "9038f1a4311b614cb392ac739dece6f554b97b04"
+    },
+    "campagna/specchi/elara.webp": {
+      "gitBlob": "2ef717cad3d875e64896936acfc42ba17db112fb"
+    },
+    "campagna/specchi/orin.webp": {
+      "gitBlob": "3da90053733ddd2b799c55ee72f31d1297255aed"
+    },
+    "campagna/specchi/nessa.webp": {
+      "gitBlob": "db145ee10762ad01a4fd0cfc1aff36427f318084"
+    },
+    "campagna/loggia/arte/custode-1.webp": {
+      "gitBlob": "9c48a7949c7a9a0e799151c804f58a0d36b86b11"
+    },
+    "campagna/loggia/arte/custode-2.webp": {
+      "gitBlob": "743306050cb301dca525cd9072cca6de7eb0c3f8"
+    },
+    "campagna/loggia/arte/custode-3.webp": {
+      "gitBlob": "2230939c20fbf4a5d31e0ee32e2ae01d0cd0f7d2"
+    },
+    "campagna/castello/arte/custode-1.webp": {
+      "gitBlob": "be2c01353469d17779cb8499c2a14881c04fc8f2"
+    },
+    "campagna/castello/arte/custode-2.webp": {
+      "gitBlob": "ae1b9d6d8fc7e8577f7ac0f333907d355f32dfa7"
+    },
+    "campagna/castello/arte/custode-3.webp": {
+      "gitBlob": "d67330421d5defc28d5f23130a18e84b333f3331"
+    },
+    "campagna/terminale-metallo/arte/custode-1.webp": {
+      "gitBlob": "61001f0ecf770e0883517f34608d45790d00fda9"
+    },
+    "campagna/terminale-metallo/arte/custode-2.webp": {
+      "gitBlob": "1bf71055331c15c06f11446f91d20e142e889863"
+    },
+    "campagna/terminale-metallo/arte/custode-3.webp": {
+      "gitBlob": "b2c5fe0c6ffcb5adae5c595f7256a334c4114e2f"
+    },
+    "campagna/ghiaccio-interni/landmark/arte/custode-1.webp": {
+      "gitBlob": "6e56b6c1130463e970dad743e2a2af361b70485a"
+    },
+    "campagna/ghiaccio-interni/landmark/arte/custode-2.webp": {
+      "gitBlob": "82840e627484215045b9cbceed5a2a33542d0a63"
+    },
+    "campagna/ghiaccio-interni/landmark/arte/custode-3.webp": {
+      "gitBlob": "45c62f8edfed63f18d01d6584bbd3dce634c9931"
+    },
+    "campagna/vento-interni/arte/custode-1.webp": {
+      "gitBlob": "feb97ecf14e0b2baf63b35178cb062846accc595"
+    },
+    "campagna/vento-interni/arte/custode-2.webp": {
+      "gitBlob": "d6c99950cd19df5db4e6262820c1dc307ef3990a"
+    },
+    "campagna/vento-interni/arte/custode-3.webp": {
+      "gitBlob": "b51e37fbbdb6d1f34fa7f2d28bf2856b1c6f5c78"
+    },
+    "campagna/braciere/arte/custode-1.webp": {
+      "gitBlob": "fec1a1c21edf03e4b69109507266f65c9cd1b8ec"
+    },
+    "campagna/braciere/arte/custode-2.webp": {
+      "gitBlob": "9077d11036d487d6b541759993f2d90933cc64cc"
+    },
+    "campagna/braciere/arte/custode-3.webp": {
+      "gitBlob": "63ec0ffb82a5f67f6d1194c9bc88ebeb031f8ee8"
+    },
+    "campagna/terra-interiors/art/custode-1.webp": {
+      "gitBlob": "9be950d5a176d27259e19bdd7796d72ba90f104e"
+    },
+    "campagna/terra-interiors/art/custode-2.webp": {
+      "gitBlob": "2c6d8fa3be31df08a4d0d532b25db9b52dde9503"
+    },
+    "campagna/terra-interiors/art/custode-3.webp": {
+      "gitBlob": "43a5055ff2474c27c1dedef96006e4e1ae75cd2b"
+    },
+    "campagna/pendolo-due-cieli/arte/custode-1.webp": {
+      "gitBlob": "97fbc0dd00acf96463184860e0f405f7e8f82d2c"
+    },
+    "campagna/pendolo-due-cieli/arte/custode-2.webp": {
+      "gitBlob": "23f5c3165614ea36eb6daf429ebca13f67c0f13c"
+    },
+    "campagna/pendolo-due-cieli/arte/custode-3.webp": {
+      "gitBlob": "1360c03b8d1aa5a7173b684cdb673fb71b68efb5"
+    }
+  },
+  "note": "Existing 30 local original non-boss sprite references, no new artwork or changes to existing assets. Runtime difficulty and Gravità bridge are separate R133 integration."
+}
