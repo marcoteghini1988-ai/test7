@@ -12,7 +12,7 @@ const server=createServer(async(req,res)=>{try{
  const u=new URL(req.url,'http://127.0.0.1');if(!u.pathname.startsWith(prefix)){res.writeHead(404).end();return}
  const f=decodeURIComponent(u.pathname.slice(prefix.length))||'index.html';
  const local=join(dir,f);
- if(f==='fulmine/residenti/scene.js'&&existsSync(local)){patched.add(f);observed.add(f);res.setHeader('content-type','text/javascript');createReadStream(local).pipe(res);return}
+ if(f==='fulmine/residenti/arte/cf80/mira-cart-bridge.webp'&&existsSync(local)){patched.add(f);observed.add(f);res.setHeader('content-type','image/webp');createReadStream(local).pipe(res);return}
  const remote=map.shared[f]?.[0]||root+f.split('/').map(encodeURIComponent).join('/');
  const mime=map.shared[f]?.[1]||map.paths[f]||type[extname(f)]||'application/octet-stream';
  let rsp;for(let i=0;i<6;i++){rsp=await fetch(remote,{signal:AbortSignal.timeout(30000)}).catch(()=>null);if(rsp?.ok||rsp?.status===404)break;await new Promise(r=>setTimeout(r,200*(i+1)))}
@@ -226,20 +226,42 @@ try{
   const v=await state();if(v?.name==='Mira Valli'){
    const k=[v.zone,v.kind].join('-'),c=v.canvas;delete v.canvas;
    trace.push({elapsed:Date.now()-start,...v});
-   if(!got[k]||last!==v.frame&&shotCount<24&&v.kind?.startsWith('turn-')&&Math.random()<0.03){
+   if(!got[k]||last!==v.frame&&v.kind==='cart-release'&&shotCount<24||last!==v.frame&&shotCount<24&&v.kind?.startsWith('turn-')&&Math.random()<0.02){
      if(!got[k])got[k]=v;
      const id=String(trace.length).padStart(4,'0')+'-'+k;shotCount++;
      if(c)writeFileSync(join(out,width+'-'+id+'-canvas.png'),Buffer.from(c.split(',')[1],'base64'));await capture(width+'-'+id);console.log('Native state',k,JSON.stringify(v));
    }
    last=v.frame;
-  }await sleep(100);
+  }await sleep(60);
  }
+ 
  rec.states=got;writeFileSync(join(out,'trace.json'),JSON.stringify(trace));assert.ok(got['floor-work']&&got['floor-tool']&&got['floor-walk']&&got['floor-push'],'actual work, tool, walk and push');
+ const bridge=trace.filter(v=>v.frame?.includes(':cart-bridge:'));
+ assert.ok(patched.has('fulmine/residenti/arte/cf80/mira-cart-bridge.webp'),'actual corrected bridge fetched');rec.bridge={samples:bridge.length,areas:bridge.map(v=>v.area),frames:[...new Set(bridge.map(v=>v.frame))]};assert.ok(bridge.length&&bridge.every(v=>v.area>3000),'visible full body during cart bridge');
+ const badRatio=trace.filter(v=>Math.abs(v.width/v.height-5/6)>.005);assert.equal(badRatio.length,0,'fixed aspect ratio in real native pane');
+ const empty=trace.filter(v=>v.bbox&&v.area===0);assert.equal(empty.length,0,'no empty rendered body');
+ const actualBuild=await touchRect('.fc-pane[aria-hidden=false] button.fc-command.up:not(.fc-speed)');
+ if(actualBuild){
+  await tap(actualBuild);await sleep(350);await capture(width+'-upgrade-quote');
+  const confirm=await byText('^Conferma$|^Usa [\\d., ]+ Prism[io]
  await safeTap('button.fc-return,button[aria-label="Torna a Città Fulmine"]');await wait(()=>ev(`!!${docExpr('fulmine')}?.querySelector('#e-centrale')&&!Array.from(${docExpr('fulmine')}?.querySelectorAll('dialog[open]')||[]).length`),'return city',16000);
  rec.returned=true;await capture(width+'-returned');rec.result='PASS';
  }catch(e){rec.result='FAIL';rec.error=String(e);await capture(width+'-failure').catch(()=>{});}
  rec.patched=[...patched];rec.observed=[...observed].filter(x=>x.includes('/ennio-')||x.includes('/mira-'));rec.errors=errors;rec.dialogs=dialogs;
  console.log(JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));if(rec.result!=='PASS')process.exitCode=1;
  }finally{socket?.close();proc.kill();server.close();}
+);
+  if(confirm){await tap(confirm);await sleep(900);const active=await selectorText('.fc-pane[aria-hidden=false]');rec.build={confirmation:!!confirm,pane:active};await capture(width+'-upgrade-start');
+   const buildStart=Date.now();while(Date.now()-buildStart<35000){const v=await state();if(v?.name==='Mira Valli'&&v.mode==='costruzione'&&(v.kind==='tool'||v.kind==='work')){
+    const c=v.canvas;delete v.canvas;rec.build.motion=v;assert.ok(v.area>3000);if(c)writeFileSync(join(out,width+'-upgrade-canvas.png'),Buffer.from(c.split(',')[1],'base64'));await capture(width+'-upgrade-work');break;
+   }await sleep(125);}
+  }
+ }
+ console.log('R131 candidate geometry',JSON.stringify({bridge:rec.bridge,badRatio:badRatio.length,empty:empty.length,build:rec.build}));
 
-// Start native baseline
+ await safeTap('button.fc-return,button[aria-label="Torna a Città Fulmine"]');await wait(()=>ev(`!!${docExpr('fulmine')}?.querySelector('#e-centrale')&&!Array.from(${docExpr('fulmine')}?.querySelectorAll('dialog[open]')||[]).length`),'return city',16000);
+ rec.returned=true;await capture(width+'-returned');rec.result='PASS';
+ }catch(e){rec.result='FAIL';rec.error=String(e);await capture(width+'-failure').catch(()=>{});}
+ rec.patched=[...patched];rec.observed=[...observed].filter(x=>x.includes('/ennio-')||x.includes('/mira-'));rec.errors=errors;rec.dialogs=dialogs;
+ console.log(JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));if(rec.result!=='PASS')process.exitCode=1;
+ }finally{socket?.close();proc.kill();server.close();}
