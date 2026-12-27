@@ -689,7 +689,7 @@ async function open({onClose,onError}={}){
    const fragment=button('',collectFragment,'lsc-cellar-fragment');fragment.setAttribute('aria-label','Raccogli il frammento speciale di Luce');
    const art=node('img');art.alt='Frammento speciale di Luce';art.src=new URL('../prismi/prisma-speciale.svg',base).href;fragment.append(art);
    for(const [target,x,y] of [[fragment,pedestalX,pedestalY]]){target.style.left=x+'%';target.style.top=y+'%';}
-   view.append(picture,stairs,fragment);layer.append(view);el.insertBefore(layer,title);
+   view.append(picture,fragment);layer.append(view,stairs);el.insertBefore(layer,title);
    const resizeBelow=()=>{
     const w=el.clientWidth,h=el.clientHeight,aw=picture.naturalWidth||800,ah=picture.naturalHeight||1200;
     const scale=Math.max(w/aw,h/ah);view.style.width=aw*scale+'px';view.style.height=ah*scale+'px';
