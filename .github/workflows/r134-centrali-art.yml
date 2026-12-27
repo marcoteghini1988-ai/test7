@@ -1,0 +1,31 @@
+name: R134 local central technician native pose artwork
+on:
+  push:
+    branches: [qa/r134-centrali-art]
+permissions:
+  contents: read
+jobs:
+  artwork:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r134-centrali
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow numpy opencv-python-headless
+      - name: Register original regional technicians to accepted whole-body native poses
+        run: |
+          set -o pipefail
+          python qa-r134-centrali/prepare-art.py https://raw.githubusercontent.com/marcoteghini1988-ai/test7/55f43a1df4b3a665747d3730f2964d3ffd65b65a/dist-stage r134-art-output qa-r134-centrali/original-art.png qa-r134-centrali/motion.json | tee art.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r134-central-crew-art
+          path: |
+            r134-art-output/
+            art.log
+          retention-days: 10
