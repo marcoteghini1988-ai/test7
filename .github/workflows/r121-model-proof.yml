@@ -1,0 +1,218 @@
+name: R121 isolated Mira model proof
+on:
+  push:
+    branches: [qa-r121-mira-3d-proof]
+permissions:
+  contents: read
+jobs:
+  visual-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Install renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender ffmpeg python3-pil python3-numpy
+      - name: Download original MIT models and motions
+        run: |
+          mkdir -p modelproof/source modelproof/frames
+          cd modelproof
+          python3 - <<'PY'
+          import json,urllib.request,pathlib
+          U='https://api.github.com/repos/microsoft/Microsoft-Rocketbox/git/trees/master?recursive=1'
+          req=urllib.request.Request(U,headers={'User-Agent':'Eclissi-model-proof'})
+          data=json.load(urllib.request.urlopen(req,timeout=60))
+          paths=[x['path'] for x in data['tree'] if x['type']=='blob']
+          def d(name,p):
+           print(name,p,flush=True)
+           url='https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/'+urllib.parse.quote(p)
+           a=urllib.request.urlopen(url,timeout=120).read()
+           pathlib.Path('source',name).write_bytes(a)
+          for n,folder in [('construction','Construction_Female_01'),('adult04','Female_Adult_04')]:
+           opts=[p for p in paths if '/'+folder+'/' in p and p.lower().endswith('/'+folder.lower()+'.fbx')]
+           assert opts,(n,folder)
+           d(n+'.fbx',opts[0])
+           for p in paths:
+            if '/'+folder+'/' in p and p.lower().endswith('.tga'):
+             f=pathlib.Path(p).name
+             if any(s in f.lower() for s in ('body_color','body_normal','head_color','head_normal','opacity_color')):
+              d(f,p)
+          for n,key in [('walk','f_walk_neutral_01'),('work','f_work_mid')]:
+           opts=[p for p in paths if pathlib.Path(p).stem.lower()==key and p.lower().endswith('.fbx')]
+           assert opts,key
+           d(n+'.fbx',opts[0])
+          d('LICENSE',next(p for p in paths if p.lower() in ('license','license.md','license.txt')))
+          PY
+      - name: Rebuild custom workwear and render authentic captured sequence
+        shell: bash
+        run: |
+          cd modelproof
+          cat > build.py <<'PY'
+          import bpy, bmesh, math
+          from pathlib import Path
+          from mathutils import Vector,Matrix
+          from mathutils.bvhtree import BVHTree
+          from mathutils.kdtree import KDTree
+          from bpy_extras.object_utils import world_to_camera_view
+          D=Path.cwd(); S=D/'source'; sc=bpy.context.scene
+          bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+          def imp(path):
+           old=set(bpy.data.objects)
+           bpy.ops.import_scene.fbx(filepath=str(path),use_anim=True)
+           new=[o for o in bpy.data.objects if o not in old]
+           a=max((o for o in new if o.type=='ARMATURE'),key=lambda o:len(o.data.bones))
+           meshes=[o for o in new if o.type=='MESH'];m=max(meshes,key=lambda o:len(o.data.vertices)) if meshes else None
+           return a,m,new
+          rig,body,objects=imp(S/'construction.fbx')
+          ar,head,other=imp(S/'adult04.fbx')
+          print('ORIGINAL',rig.name,body.name,len(body.data.vertices),[(i,m.name) for i,m in enumerate(body.data.materials)],head.name,len(head.data.vertices),[(i,m.name) for i,m in enumerate(head.data.materials)],flush=True)
+          def subset(ob,keep):
+           bm=bmesh.new();bm.from_mesh(ob.data);bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.material_index not in keep],context='FACES')
+           bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+           bm.to_mesh(ob.data);bm.free();ob.data.update()
+          subset(body,{0});subset(head,{1,2})
+          # Keep the whole real head/hair geometry and identical Rocketbox weighted skeleton.
+          mw=head.matrix_world.copy()
+          head.parent=rig;head.matrix_world=mw
+          for m in head.modifiers:
+           if m.type=='ARMATURE':m.object=rig;m.use_deform_preserve_volume=True
+          for ob in other:
+           if ob!=head:bpy.data.objects.remove(ob,do_unlink=True)
+          for ob in objects:
+           if ob not in (rig,body):ob.hide_render=True
+          rig.name='Mira_Rig_80bones';body.name='Mira_Physical_Workwear';head.name='Mira_Detailed_Head_Hair'
+          rig.animation_data_clear()
+          for o in (body,head):
+           for f in o.data.polygons:f.use_smooth=True
+          # Actual photographic native UV maps, not a screen-space face overlay.
+          def find(key):return next(p for p in S.iterdir() if key.lower() in p.name.lower())
+          def pbr(name,col,norm,rough=.7,alpha=False):
+           m=bpy.data.materials.new(name);m.use_nodes=True;n=m.node_tree.nodes;l=m.node_tree.links;pr=n.get('Principled BSDF')
+           pr.inputs['Roughness'].default_value=rough
+           c=n.new('ShaderNodeTexImage');c.image=bpy.data.images.load(str(col));l.new(c.outputs['Color'],pr.inputs['Base Color'])
+           if norm:
+            nm=n.new('ShaderNodeTexImage');nm.image=bpy.data.images.load(str(norm));nm.image.colorspace_settings.name='Non-Color'
+            nn=n.new('ShaderNodeNormalMap');nn.inputs['Strength'].default_value=.7;l.new(nm.outputs['Color'],nn.inputs['Color']);l.new(nn.outputs['Normal'],pr.inputs['Normal'])
+           if alpha:l.new(c.outputs['Alpha'],pr.inputs['Alpha'])
+           return m
+          body.data.materials[0]=pbr('Workwear detailed UV',find('f101_body_color'),find('f101_body_normal'),.76)
+          head.data.materials[1]=pbr('Mira natural skin and eyes',find('f004_head_color'),find('f004_head_normal'),.52)
+          head.data.materials[2]=pbr('Mira sculpted bun hair cards',find('f004_opacity_color'),None,.72,True)
+          bpy.context.view_layer.update()
+          dg=bpy.context.evaluated_depsgraph_get();bvh=BVHTree.FromObject(body,dg);inv=body.matrix_world.inverted()
+          kd=KDTree(len(body.data.vertices))
+          for v in body.data.vertices:kd.insert(body.matrix_world@v.co,v.index)
+          kd.balance()
+          def cloth(name,col):
+           m=bpy.data.materials.new(name);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*col,1);p.inputs['Roughness'].default_value=.78;return m
+          navy=cloth('Slate-blue heavy work fabric',(.025,.055,.105));flap=cloth('Dark charcoal binding',(.015,.025,.04));amber=cloth('Amber station insignia',(.5,.2,.03))
+          def panel(name,x,z,w,h,mat,out=.007):
+           vs=[];fs=[];steps=6
+           for j in range(steps+1):
+            for i in range(steps+1):
+             ox=x+w*(i/steps-.5);oz=z+h*(j/steps-.5)
+             hit=bvh.ray_cast(inv@Vector((ox,-.55,oz)),(inv.to_3x3()@Vector((0,1,0))).normalized(),200)[0]
+             if hit is None:return
+             v=body.matrix_world@hit;v.y-=out;vs.append(v)
+           for j in range(steps):
+            for i in range(steps):
+             v=j*(steps+1)+i;fs.append((v,v+1,v+steps+2,v+steps+1))
+           me=bpy.data.meshes.new(name);me.from_pydata(vs,[],fs);me.update();ob=bpy.data.objects.new(name,me);sc.collection.objects.link(ob);me.materials.append(mat)
+           for vg in body.vertex_groups:ob.vertex_groups.new(name=vg.name)
+           for j,v in enumerate(vs):
+            _,ix,_=kd.find(v)
+            for g in body.data.vertices[ix].groups:ob.vertex_groups[g.group].add([j],g.weight,'REPLACE')
+           ob.parent=rig;ob.matrix_parent_inverse=rig.matrix_world.inverted();ob.matrix_world=Matrix.Identity(4)
+           a=ob.modifiers.new('Skin weights','ARMATURE');a.object=rig;a.use_deform_preserve_volume=True
+           s=ob.modifiers.new('Actual pocket thickness','SOLIDIFY');s.thickness=.003;s.offset=0
+           b=ob.modifiers.new('Rounded fabric seams','BEVEL');b.width=.0018;b.segments=2
+           return ob
+          for x in (-.092,.092):
+           panel('Physical utility pocket',x,1.203,.104,.102,navy)
+           panel('Physical flap',x,1.252,.113,.035,flap,.009)
+          panel('Station patch',-.105,1.34,.073,.028,amber,.007)
+          def aim(ob,p):ob.rotation_euler=(Vector(p)-ob.location).to_track_quat('-Z','Y').to_euler()
+          def lamp(n,loc,e,col,sz):
+           l=bpy.data.lights.new(n,'AREA');l.energy=e;l.color=col;l.shape='DISK';l.size=sz;o=bpy.data.objects.new(n,l);sc.collection.objects.link(o);o.location=loc;aim(o,(0,0,1))
+          lamp('Amber central key',(-3.4,-3.8,4.7),580,(1,.70,.42),3)
+          lamp('Cool fill',(3.7,-3,2.5),300,(.44,.78,1),3.3)
+          lamp('Power coil rim',(1.9,3.8,3.7),420,(.31,.66,1),2.1)
+          lamp('Crown',(-.4,.5,4.5),170,(1,.89,.7),2.3)
+          sc.world=bpy.data.worlds.new('Dark studio');sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.16,.19,.23,1);sc.world.node_tree.nodes['Background'].inputs[1].default_value=.45
+          c=bpy.data.cameras.new('Game orthographic');c.type='ORTHO';c.ortho_scale=2.05;cam=bpy.data.objects.new('Game orthographic',c);sc.collection.objects.link(cam);sc.camera=cam;cam.location=(3.1,-6.8,2.65);aim(cam,(0,0,.92))
+          sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=24;sc.cycles.use_denoising=False;sc.cycles.max_bounces=4
+          sc.render.resolution_x=480;sc.render.resolution_y=620;sc.render.resolution_percentage=100
+          sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.render.film_transparent=True
+          sc.view_settings.view_transform='Filmic';sc.view_settings.exposure=.5
+          motions={}
+          for n in ('walk','work'):
+           sr,_,o=imp(S/(n+'.fbx'));motions[n]=sr
+           for elem in o:elem.hide_render=True
+          def source_pose(name,frame):
+           sc.frame_set(int(frame),subframe=frame-int(frame));bpy.context.view_layer.update()
+           sr=motions[name];mw=sr.matrix_world.copy();p=mw@sr.pose.bones['Bip01 Pelvis'].head
+           root=Vector((p.x,p.y,0));rm=rig.matrix_world.inverted()
+           result={}
+           for b in rig.pose.bones:
+            if b.name in sr.pose.bones:
+             w=mw@sr.pose.bones[b.name].matrix.copy();w.translation-=root;result[b.name]=rm@w
+           return result
+          def local_pose(m):
+           out={}
+           for b in rig.pose.bones:
+            if b.name not in m:continue
+            p=b.parent
+            out[b.name]=b.bone.convert_local_to_pose(m[b.name],b.bone.matrix_local,**(dict(parent_matrix=m[p.name],parent_matrix_local=p.bone.matrix_local) if p and p.name in m else {}),invert=True)
+           return out
+          def mix(a,b,t):
+           o={}
+           for n in a:
+            al,aq,asc=a[n].decompose();bl,bq,bsc=b[n].decompose()
+            o[n]=Matrix.LocRotScale(al.lerp(bl,t),aq.slerp(bq,t),asc.lerp(bsc,t))
+           return o
+          def apply(p,yaw=0):
+           for b in rig.pose.bones:
+            if b.name in p:b.matrix_basis=p[b.name]
+           rig.rotation_euler.z=yaw;bpy.context.view_layer.update()
+          def render(fn):
+           sc.render.filepath=str(D/fn);bpy.ops.render.render(write_still=True)
+          apply(local_pose(source_pose('work',1)));render('portrait-full.png')
+          cam.location=(3.1,-6.8,2.65);aim(cam,(0,0,1.52));c.ortho_scale=.63
+          render('face-detail.png')
+          c.ortho_scale=2.05;cam.location=(6.8,-1.7,2.4);aim(cam,(0,0,.92))
+          sc.render.resolution_x=280;sc.render.resolution_y=360;sc.cycles.samples=8
+          anchor=world_to_camera_view(sc,cam,Vector((0,0,0)));(D/'anchor.txt').write_text(f'{anchor.x} {anchor.y}')
+          a=local_pose(source_pose('walk',35));b=local_pose(source_pose('work',1))
+          for i in range(48):
+           if i<28:p=local_pose(source_pose('walk',1+i*1.25));yaw=0
+           elif i<38:
+            t=(i-28)/9;t=t*t*(3-2*t);p=mix(a,b,t);yaw=-.55*t
+           else:p=local_pose(source_pose('work',1+(i-38)*4));yaw=-.55
+           apply(p,yaw);render(f'frames/{i:03d}.png')
+           print('FRAME',i,flush=True)
+          print('MODEL_PROOF_OK',len(rig.data.bones),flush=True)
+          PY
+          blender -b -t 4 --python build.py > render.log 2>&1 || { tail -100 render.log; exit 1; }
+          cat render.log | tail -15
+          test -f frames/047.png
+      - name: Encode portable video
+        if: always()
+        run: |
+          cd modelproof
+          if test -f frames/000.png; then
+            ffmpeg -y -v error -framerate 24 -i frames/%03d.png -vf "format=rgba,colorchannelmixer=aa=1,format=yuv420p" -c:v libx264 -movflags +faststart -crf 18 model-motion.mp4
+          fi
+      - name: Store rendered proof independently of computer
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r121-model-proof
+          path: |
+            modelproof/portrait-full.png
+            modelproof/face-detail.png
+            modelproof/model-motion.mp4
+            modelproof/render.log
+            modelproof/anchor.txt
+            modelproof/frames/
+            modelproof/source/LICENSE
+          retention-days: 10
