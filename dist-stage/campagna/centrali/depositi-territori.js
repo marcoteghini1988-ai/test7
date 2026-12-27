@@ -340,7 +340,7 @@ function open({slug,element,title,eco,onClose,onUpdate,payment}){
   const levels=ids.map(k=>s.deposits[k].level);
   if(previousLevels&&levels[index]>previousLevels[index]&&previousLevels[index]>0){
    put(notice,'Miglioramento completato · livello '+r.level+'.');
-   clearTimeout(flash);d.dataset.installato='';flash=setTimeout(()=>delete d.dataset.installato,2200);audio.finished();
+   clearTimeout(flash);d.dataset.installato='';flash=setTimeout(()=>delete d.dataset.installato,2200);audio.finished();requestAnimationFrame(()=>window.EclissiImprovementVeil?.play(racks,'deposito-'+id));
    onUpdate?.();
   }
   previousLevels=levels;

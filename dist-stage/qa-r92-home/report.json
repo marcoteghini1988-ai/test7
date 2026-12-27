@@ -38,13 +38,13 @@
         "r92-machine-scroll",
         "r92-assetto-close",
         "r83-case-latch",
-        "r86-settings-on",
         "r92-ui-button",
+        "r86-settings-on",
         "r86-settings-switch",
         "r86-settings-off",
         "r92-building",
-        "r86-settings-on",
-        "r92-ui-button"
+        "r92-ui-button",
+        "r86-settings-on"
       ]
     }
   ],

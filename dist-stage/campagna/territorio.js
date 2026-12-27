@@ -367,7 +367,7 @@
      if(!ponte?.active||!wonBoss){failure('locked');return false;}
      if(restored.has(it.id)){failure('owned');return false;}
      if(!eco.market.restoreStageArena?.()){failure('invalid');return false;}
-     restored.add(it.id);setArenaPhase('aperta');updateMarkers();refreshEconomy();say(CityJade.name(slug,it.id,it.name)+' · '+words.done);return true;
+     restored.add(it.id);setArenaPhase('aperta');updateMarkers();refreshEconomy();window.EclissiImprovementVeil?.play(buildings.get(it.id)?.node,'restauro-arena');say(CityJade.name(slug,it.id,it.name)+' · '+words.done);return true;
    }
    if(!wonBoss&&!officinaStage?.staged){failure('locked');return false;}
    if(restored.has(it.id)){failure('owned');return false;}
@@ -388,7 +388,7 @@
      if(demo.restoreCost)eco.credit(demo.restoreCost);
      failure('invalid');return false;
    }
-   restored.add(it.id);updateMarkers();refreshEconomy();
+   restored.add(it.id);updateMarkers();refreshEconomy();window.EclissiImprovementVeil?.play(buildings.get(it.id)?.node,'restauro-'+it.id);
    say(CityJade.name(slug,it.id,it.name)+' · '+words.done);
    return true;
  }
@@ -465,7 +465,7 @@
     .then(quote=>{
      if(!quote||!valid())return;
      const r=eco.upgrade(quote);
-     if(r.ok){refreshEconomy();say(words.production+' · '+words.level+' '+eco.status().level+'/'+CampagnaEconomia.maxLevel);if(!plate.hidden){renderPopover();jade.focus();}}
+     if(r.ok){refreshEconomy();window.EclissiImprovementVeil?.play(buildings.get(chosen?.id)?.node,'potenziamento-centrale');say(words.production+' · '+words.level+' '+eco.status().level+'/'+CampagnaEconomia.maxLevel);if(!plate.hidden){renderPopover();jade.focus();}}
      else if(r.reason==='quote'){say('Il preventivo è cambiato. Controlla il costo aggiornato.');potenziaCentrale();}
      else failure(r.reason);
     });

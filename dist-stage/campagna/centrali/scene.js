@@ -162,7 +162,7 @@ function open({slug,element,title,description,eco,onClose,onUpdate}={}){
    onInvalid:()=>{const q=eco.quoteUpgrade();put(info,messages[q.reason]||messages.invalid);draw();}});
   if(!quote||!dialog.open)return;
   const reply=eco.upgrade(quote);
-  if(reply.ok){onUpdate?.();put(info,'Potenziamento completato.');}
+  if(reply.ok){onUpdate?.();put(info,'Potenziamento completato.');window.EclissiImprovementVeil?.play(panes[current],'potenziamento-centrale');}
   else {put(info,messages[reply.reason]||messages.invalid);if(reply.reason==='quote')void begin();}
   draw();
  }

@@ -373,6 +373,10 @@ const reasonsVoltera={normal:'Crediti normali insufficienti.',energy:'Energia Fu
   const s=vol.snapshot();if(!s)return;
   const old=previousVoltera;previousVoltera=s;
   stato.riparati=new Set(s.restored);
+  // Only a new completed job, never an initially loaded or rewound save.
+  if(old&&scene==='citta')for(const id of s.restored)if(!old.restored.includes(id)&&old.pending?.[id]){
+   requestAnimationFrame(()=>window.EclissiImprovementVeil?.play(buildingEls.get(id),'restauro-'+id));
+  }
   if(s.restored.includes('centrale')&&!eco.status().level)eco.activate(s.restoredAt?.centrale);
   if(s.restored.includes('shop')&&!eco.market.isRestored())eco.market.restore();
   if(s.restored.includes('hangar')&&!eco.workshop.isRestored())eco.workshop.restore();
