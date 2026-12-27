@@ -1,0 +1,43 @@
+name: R127 Hangar gates and authored Arena lock
+on:
+  push:
+    branches: [qa-r127-polish]
+    paths: ['.github/workflows/r127-polish.yml','qa-r127-polish/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r127-polish
+          filter: blob:none
+      - name: Prepare exact stage overlay
+        run: |
+          mkdir -p candidate/assets
+          BASE=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/446630bbf2854b4cbe6568816c554adbe9b6bcdb/dist-stage
+          for f in index.html asset-map.json assets/index-4C3M3Nce.js;do curl -fsSL --retry 5 "$BASE/$f" -o "candidate/$f";done
+          ECLISSI_STAGE_ONLY=1 python3 qa-r127-polish/install.py candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test native Hangar upgrade gating and Arena lock artwork
+        env:
+          R127_WIDTH: ${{ matrix.width }}
+        run: |
+          set -o pipefail
+          node qa-r127-polish/qa.mjs candidate native-${{ matrix.width }} | tee native-${{ matrix.width }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r127-polish-${{ matrix.width }}
+          path: |
+            native-${{ matrix.width }}/
+            native-${{ matrix.width }}.log
+          retention-days: 10
