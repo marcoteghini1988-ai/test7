@@ -1,0 +1,37 @@
+name: QA R116 city HUD tooltip collision native
+on:
+  push:
+    branches: [qa/r116-tooltip-hud]
+    paths: ['scripts/qa-r116-tooltip-hud/**', '.github/workflows/qa-r116-tooltip-hud.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-r116-tooltip-hud
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native tooltip overlap geometry and screenshots
+        run: |
+          set -euo pipefail
+          mkdir -p qa-report mirror-stage/campagna
+          export R114_STAGE_SHA=c0e954dbe5320df4addde65f5dc1d2e3774b0421
+          export R116_QA_WIDTH=${{ matrix.width }}
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$R114_STAGE_SHA/dist-stage/campagna/edifici.js" -o mirror-stage/campagna/edifici.js
+          node scripts/qa-r116-tooltip-hud/install-tooltip.mjs mirror-stage
+          timeout 420s node scripts/qa-r116-tooltip-hud/qa-native.mjs mirror-stage qa-report 2>&1 | tee qa-report/execution.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r116-tooltip-${{ matrix.width }}
+          path: qa-report
+          retention-days: 7
