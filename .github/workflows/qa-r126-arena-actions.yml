@@ -1,0 +1,30 @@
+name: R126 Arena action checks Italian
+on:
+  push:
+    branches: ['qa/r126-arena-actions']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/staging/r126-arena
+      - run: |
+          curl -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/8a878af22082e81c67c9040d38b6350ebfc93a92/dist-stage/assets/index-4C3M3Nce.js" -o /tmp/r126-arena-app.mjs
+          node --check /tmp/r126-arena-app.mjs
+          export QA_WIDTH=${{ matrix.width }}
+          export QA_COMPAT=1
+          node scripts/staging/r126-arena/native-actions-qa.mjs . qa-out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r126-arena-actions-${{ matrix.width }}
+          path: qa-out
