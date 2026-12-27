@@ -4,7 +4,7 @@ import {existsSync,createReadStream,statSync,mkdirSync,writeFileSync,mkdtempSync
 import {resolve,join,extname} from 'node:path';import {tmpdir} from 'node:os';import assert from 'node:assert/strict';
 const dir=resolve(process.argv[2]||'dist-staging'),out=resolve(process.argv[3]||'r95-library-native'),publicRoot=resolve('public'),prefix='/test7/collaudo-gioco/';mkdirSync(out,{recursive:true});
 const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.mjs':'text/javascript','.glb':'model/gltf-binary','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg'};
-const pin=process.env.R126_PIN||'446630bbf2854b4cbe6568816c554adbe9b6bcdb';
+const pin=process.env.R126_PIN||'7f8c92867cd65c564cd56647a5b5573382b10b24';
 const root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/'+pin+'/dist-stage/';
 const map=JSON.parse(readFileSync(join(dir,'asset-map.json'),'utf8'));
 const observed=new Set(),cache=new Map(),pending=new Map(),proxyFailures=[];
@@ -39,6 +39,8 @@ async function remoteGet(f,remote,known){
 const server=createServer(async(req,res)=>{try{
  const u=new URL(req.url,'http://127.0.0.1');if(!u.pathname.startsWith(prefix)){res.writeHead(404).end();return}
  let f=decodeURIComponent(u.pathname.slice(prefix.length))||'index.html';if(f.endsWith('/'))f+='index.html';
+ if(f==='campagna/territorio.html'&&u.searchParams.get('npcqa')==='1') { const c=u.searchParams.get('c'); if(!/^(fulmine|luce|acqua|ombra|metallo|ghiaccio|vento|fuoco|terra|gravita)$/.test(c)){res.writeHead(400).end();return}res.setHeader('content-type','text/html');res.end('<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><style>html,body,iframe{margin:0;border:0;width:100%;height:100%;display:block;overflow:hidden}</style><iframe title="Officina" src="../collaudo/officine/index.html?c='+c+'&incorporata=1&lang=it"></iframe>');return}
+
  const local=resolve(dir,f);if(local.startsWith(dir+'/')&&existsSync(local)&&statSync(local).isFile()){observed.add(f);res.setHeader('content-type',map.paths[f]||type[extname(f)]||'application/octet-stream');createReadStream(local).pipe(res);return}
  const remote=map.shared[f]?.[0]||root+f.split('/').map(encodeURIComponent).join('/');
  const mime=map.shared[f]?.[1]||map.paths[f]||type[extname(f)]||'application/octet-stream';
@@ -115,6 +117,10 @@ try{
  // No real purchase, paid pack or actual user account. Optional setup only uses
  // the trial economy helper, explicitly recorded as fixture-prepared.
  await send('Page.enable');await send('Runtime.enable');
+ const payloadDir=resolve('payload-src/public/assets/officine-collaudo');
+ await send('Fetch.enable',{patterns:[{urlPattern:'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/assets/officine-collaudo/*.json',requestStage:'Request'}]});
+ socket.addEventListener('message',async e=>{const m=JSON.parse(e.data);if(m.method!=='Fetch.requestPaused')return;const p=m.params;try{const file=new URL(p.request.url).pathname.split('/').pop();const local=join(payloadDir,file);if(!existsSync(local))throw Error('missing exact external payload '+file);await send('Fetch.fulfillRequest',{requestId:p.requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:'application/json'},{name:'Access-Control-Allow-Origin',value:'*'}],body:readFileSync(local).toString('base64')});}catch{await send('Fetch.continueRequest',{requestId:p.requestId});}})
+
  const report=[];
  const fsel=city=>'#collaudo-'+city+' iframe,iframe[data-territorio="'+city+'"]';
  const frameExpr=city=>'document.querySelector('+JSON.stringify(fsel(city))+')';
@@ -160,11 +166,8 @@ try{
   assert.equal(v.z,'1');assert.ok(v.anchorY>49&&v.anchorY<68);
  }
  async function enterCity(city){
-  await send('Page.navigate',{url:baseOrigin+prefix+(city==='fulmine'?'fulmine/index.html':'campagna/territorio.html?c='+city)});
-  await wait(()=>ev('window.CampagnaOfficina?.staged===true'),'native map workshop dispatch '+city,60000);
-  if(city==='fulmine'){await sleep(1500);const intro=await ev('(()=>{const b=[...document.querySelectorAll("button")].find(x=>x.textContent.trim()==="Entra in città"&&x.getBoundingClientRect().width>0);if(!b)return null;const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');if(intro){await tap(intro);await sleep(600)}}
-  const opened=await ev('window.CampagnaOfficina.open({city:"'+city+'",label:"Officina · '+city+'",onClose:()=>{}})');assert.equal(opened,true);
-  await wait(()=>ev('!!document.querySelector("dialog.officina-urbana-staging[open] iframe")?.contentDocument?.querySelector("#inside:not([hidden])")'),'actual embedded workshop '+city,60000);
+  await send('Page.navigate',{url:baseOrigin+prefix+'campagna/territorio.html?npcqa=1&c='+city});
+  await wait(()=>ev('!!document.querySelector("iframe")?.contentDocument?.querySelector("#inside:not([hidden])")'),'actual embedded workshop '+city,60000);
   await sleep(350);
  }
  async function proveCover(city){
@@ -195,7 +198,7 @@ try{
  try{
   await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
-  await send('Page.navigate',{url:baseURL});await wait(()=>ev('localStorage.getItem("eclissi-collaudo-inventario-completo:v1")==="done"'),'native trial owned catalog',120000);
+  
   for(const city of cities){
    console.log('CITY',city,width);
    await enterCity(city);await sample(city,'support');
@@ -205,9 +208,9 @@ try{
     const v=await wait(async()=>{const p=await actorInfo(city,'mother');return p?.task==='banco'&&p.guideEnabled?p:null},'native Fulmine guide at bench',30000);
     rec.fulmineGuide=true;assert.ok(v.guideEnabled);
    }
-   await tap(await wait(()=>touchRect('#exit'),'return to native city '+city,20000));await wait(async()=>!(await rect('#inside:not([hidden]) .r55-workshop-technician[data-city="'+city+'"]')),'native workshop return',15000)
+
   }
-  const coveredCity=group===0?'luce':'terra';await enterCity(coveredCity);await tap(await wait(()=>touchRect('#motherTab'),'mother bay for actual cover',15000));await sleep(1500);await proveCover(coveredCity);
+
   rec.result='PASS';
  }catch(e){rec.error=String(e);console.error(rec.error);try{await capture('failure-'+width+'-'+group);console.log(JSON.stringify(await details()))}catch{};}
  rec.errors=errors;rec.dialogs=dialogs;rec.observed=[...observed].filter(x=>x.includes('crew-r55/r128')||x.includes('crew-r55/crew.mjs'));

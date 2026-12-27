@@ -1,4 +1,4 @@
-name: R128 actual workshop technicians native
+name: R128 actual local workshop technician scenes
 on:
   push:
     branches: [qa/r128-workshop-crew]
@@ -19,25 +19,39 @@ jobs:
         with:
           sparse-checkout: qa-r128-workshop
           filter: blob:none
-      - name: Fetch exact detached R128 candidate map
-        run: |
-          mkdir -p candidate-staging
-          cp qa-r128-workshop/asset-map.json candidate-staging/asset-map.json
+      - uses: actions/checkout@v4
+        with:
+          ref: 7f8c92867cd65c564cd56647a5b5573382b10b24
+          path: candidate-src
+          sparse-checkout: |
+            dist-stage/collaudo/officine
+            dist-stage/soundscape-r81
+            dist-stage/asset-map.json
+            dist-stage/__collaudo-storage.js
+            dist-stage/r90-volume-output.js
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - uses: actions/checkout@v4
+        with:
+          ref: 3eba50c514bfe0c212ac690123667e8730fe7da0
+          path: payload-src
+          sparse-checkout: public/assets/officine-collaudo
+          filter: blob:none
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Actual city entrance, both worker bays, whole-body animation
+      - name: Native workshop scene, local exact candidate data and sprites
         env:
-          R126_PIN: b7100f71c63aaacd184feafd3598ea8ded89db4d
+          R126_PIN: 7f8c92867cd65c564cd56647a5b5573382b10b24
           R128_WIDTH: ${{ matrix.width }}
           R128_GROUP: ${{ matrix.group }}
         run: |
           set -o pipefail
-          node qa-r128-workshop/qa-native.mjs candidate-staging native-${{ matrix.width }}-${{ matrix.group }} | tee native-${{ matrix.width }}-${{ matrix.group }}.log
+          node qa-r128-workshop/qa-native.mjs candidate-src/dist-stage native-${{ matrix.width }}-${{ matrix.group }} | tee native-${{ matrix.width }}-${{ matrix.group }}.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r128-workshop-${{ matrix.width }}-${{ matrix.group }}
+          name: r128-workshop-local-${{ matrix.width }}-${{ matrix.group }}
           path: |
             native-${{ matrix.width }}-${{ matrix.group }}/
             native-${{ matrix.width }}-${{ matrix.group }}.log
