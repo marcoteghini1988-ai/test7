@@ -149,15 +149,16 @@ try{
   rec.audio=await ev(`window.__eclissiR81Bus?.snapshot?.()||null`);
   assert.ok(rec.cues.some(x=>x.name==='r92-hangar-diagnostic'&&+x.frame>=36&&+x.frame<44&&x.bay==='0')||rec.audio?.enabled===false,'diagnostic foley cue absent');
   // Other 2 bays must retain original actors and asset URLs while moving normally.
-  await swipe('section.machine-bay',true,15000);
+  await swipe('.machine-bay .bay-stage',false,15000);
   const rafi=await wait(async()=>{const v=await actorState();return v?.bay===1?v:null},'original Rafi first support',22000);assert.match(rafi.label,/Rafi/);assert.ok(rafi.fallback.includes('rafi-banco-DZYST01X.webp'));rec.staff.rafi={label:rafi.label,fallback:rafi.fallback};await capture(width+'-rafi-unchanged');
-  await swipe('section.machine-bay',true,15000);
+  await swipe('.machine-bay .bay-stage',true,15000);
+  await wait(async()=>{const v=await actorState();return v?.bay===0?v:null},'back mother before second support',20000);
+  await swipe('.machine-bay .bay-stage',true,15000);
   const noran=await wait(async()=>{const v=await actorState();return v?.bay===2?v:null},'original Noran second support',22000);assert.match(noran.label,/Noran/);assert.ok(noran.fallback.includes('nora-banco-rJkgCnFq.webp'));rec.staff.noran={label:noran.label,fallback:noran.fallback};await capture(width+'-noran-unchanged');
-  await swipe('section.machine-bay',false,15000);await wait(async()=>{const v=await actorState();return v?.bay===1?v:null},'back support 1',18000);
-  await swipe('section.machine-bay',false,15000);await wait(async()=>{const v=await actorState();return v?.bay===0?v:null},'back mother',20000);
+  await swipe('.machine-bay .bay-stage',false,15000);await wait(async()=>{const v=await actorState();return v?.bay===0?v:null},'back mother',20000);
   // Real machine substitution, not a fixture change or alternate UI mechanism.
   await safeTap('.machine-bay .bay-cell[aria-hidden="false"] .bay-machine');
-  const replace=await wait(()=>byText('^Sostituisci$|^Replace$'),'native replace button',15000);await tap(replace);
+  const replace=await wait(()=>byText('Sostituisci|Replace'),'native replace button',15000);await tap(replace);
   const choice=await wait(()=>touchRect('.bay-choices button:not(:disabled)')||rect('.bay-choices button:not(:disabled)'),'real owned machine choices',18000);
   await ev(`(()=>{window.__hangarQAPhases=[];const s=document.querySelector('.machine-bay .bay-stage');const o=new MutationObserver(()=>window.__hangarQAPhases.push(s.dataset.arrival));o.observe(s,{attributes:true,attributeFilter:['data-arrival']});return true})()`);
   await tap(choice);await wait(async()=>{const v=await selected();return v&&v!==mother&&await arrive()==='ready'&&v},'native swapped machine',40000);
