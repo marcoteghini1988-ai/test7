@@ -290,7 +290,7 @@ function open({onClose,onUpdate}={}){
   upperScene.inert=!upstairs;lowerScene.inert=mode!=='lower';upperScene.setAttribute('aria-hidden',String(!upstairs));lowerScene.setAttribute('aria-hidden',String(mode!=='lower'));
   exit.hidden=!upstairs;exit.disabled=!upstairs;footer.hidden=!upstairs||s.count>=5||!!panelMode;count.textContent=s.count+' / 5 amici';
   lock.hidden=!upstairs||s.unlocked;lock.disabled=!can;
-  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);b.querySelector('.wr-letter').textContent=yes?s.code[i]:'';b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
+  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);window.EclissiRigidChests.attach(b,'vento',b.querySelector('.wr-closed').src,b.querySelector('.wr-open').src,yes,b.querySelector('.wr-letter'));b.querySelector('.wr-letter').textContent=yes?s.code[i]:'';b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
   lift.hidden=mode==='moving';lift.disabled=!can||!s.unlocked;
   lift.setAttribute('aria-label',upstairs?'Sali sulla funivia per il rifugio':'Torna alla rimessa con la cabina');
   gem.hidden=(mode!=='lower'&&mode!=='moving')||isClaimed();gem.disabled=!can;

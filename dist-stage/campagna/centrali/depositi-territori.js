@@ -323,6 +323,9 @@ function open({slug,element,title,eco,onClose,onUpdate,payment}){
  const points=el('p','cdt-pager'), notice=el('p','cdt-notice');notice.setAttribute('role','status');
  section.append(title2,structure,racks,amount,rate,plan,timer,upgrade,speed,max,notice,points);
  d.append(art,top,section);document.body.append(d);
+ // Regional technicians reuse accepted whole-body plant animation; this
+ // presentation layer never changes the native deposit state or payment.
+ void import(new URL('r134-crew.mjs',here).href).then(m=>m.mountRegionalCrews(d,panes.map(x=>x.pane),slug)).catch(error=>{d.dataset.r134CrewError=String(error);console.warn('Tecnici della centrale',error)});
  let index=0, gesture, obs, ticker, flash, previousLevels, previousAudio='';
  const audio=createAudio(d,theme);
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -350,8 +353,11 @@ function open({slug,element,title,eco,onClose,onUpdate,payment}){
    v.toggleAttribute('data-innesto',!!deposit.remaining&&i===deposit.level);
   });
   updateLamps(units,r);
-  panes.forEach(({lamps,fluid},p)=>{
+  panes.forEach(({pane,lamps,fluid},p)=>{
    const deposit=s.deposits[ids[p]];
+   pane.dataset.r134Level=String(deposit.level);
+   pane.dataset.r134Build=deposit.remaining&&s.active?String(deposit.level):'';
+   pane.dataset.r134Current=String(p===index);
    updateLamps(lamps,deposit);
    if(['ombra','metallo','ghiaccio','vento','gravita','fuoco','terra'].includes(slug))lamps.forEach((v,i)=>{
     const portion=deposit.capacity?Math.max(0,Math.min(1,deposit.balance/(deposit.capacity/4)-i)):0;

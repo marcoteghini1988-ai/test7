@@ -435,7 +435,7 @@ const R70_BAULI=(()=>{
  const clamp=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
  function prepare(base){
   if(!loaded)loaded=Promise.all(spec.map(async (_,i)=>{
-   const map={};await Promise.all(parts.map(async name=>{const im=new Image();im.src=new URL('r70-chest'+i+'-'+name+'.webp',base).href;await im.decode();map[name]=im;}));imgs[i]=map;
+   const map={};await Promise.all(parts.map(async name=>{const im=new Image();im.src=new URL('r70-chest'+i+'-'+name+'.webp',base).href;await im.decode();map[name]=im;}));await window.EclissiRigidChests.prepare('fulmine'+i);imgs[i]=map;
   }));
   return loaded;
  }
@@ -453,34 +453,12 @@ const R70_BAULI=(()=>{
   g.clearRect(0,0,w,h);
   // Real contact shade anchored to the bottom footprint; it never moves with lid.
   g.save();g.translate(w/2,h-7);g.scale(w*.48,11);const shade=g.createRadialGradient(0,0,0,0,0,1);shade.addColorStop(0,'rgba(12,7,3,.72)');shade.addColorStop(.55,'rgba(12,7,3,.48)');shade.addColorStop(1,'rgba(12,7,3,0)');g.fillStyle=shade;g.fillRect(-1,-1,2,2);g.restore();
-  // Independent rear cavity, fixed wall face and closed shell. The small
-  // exposed rim gradually comes into view as the latch releases.
-  const exposed=smooth(p/.15);
-  g.drawImage(m.shell,0,0);
-  // The inside face rises out of the SAME hinge. At the tangent it presents
-  // only its thickness; as rotation continues the inner pane comes in view.
-  const inner=smooth((p-.39)/.61);
-  if(p>.36){
-   const hScale=.035+.965*inner;
-   drawPlane(g,m.lid,0,hinge,hinge*(1-hScale),hinge,clamp((p-.36)/.10));
-  }
-  g.globalAlpha=exposed;g.drawImage(m.cavity,0,0);g.drawImage(m.face,0,0);g.globalAlpha=1;
-  if(p<.56){
-   const u=smooth(p/.45);
-   const back=lerp(rear,hinge-8,u),front=lerp(top,hinge-3,u);
-   drawPlane(g,m.top,rear,top,back,front,1-smooth((p-.35)/.12));
-   const b0=lerp(bandTop,hinge-8,u),b1=lerp(bandEnd,hinge+5,u);
-   drawPlane(g,m.band,bandTop,bandEnd,b0,b1,1-smooth((p-.43)/.13));
-  }
+  window.EclissiRigidChests.fulmineDraw(g,m,a,i,p);
   // Body faces remain fixed when a chest is open or when returning to the room.
   memo.set(canvas,{i,p});canvas.dataset.progress=String(p.toFixed(3));
  }
- function set(canvas,i,p){cancelAnimationFrame(canvas._r70Frame||0);draw(canvas,i,p)}
- function animate(canvas,i,duration=1184){
-  cancelAnimationFrame(canvas._r70Frame||0);let t0;
-  function tick(now){if(!canvas.isConnected)return;if(t0===undefined)t0=now;const linear=clamp((now-t0)/(duration-35));draw(canvas,i,smooth(linear));if(linear<1)canvas._r70Frame=requestAnimationFrame(tick)}
-  canvas._r70Frame=requestAnimationFrame(tick);
- }
+ function set(canvas,i,p){cancelAnimationFrame(canvas._r70Frame||0);window.EclissiRigidChests.stop(canvas);draw(canvas,i,p)}
+ function animate(canvas,i,duration=1184,done){cancelAnimationFrame(canvas._r70Frame||0);window.EclissiRigidChests.anim(canvas,p=>draw(canvas,i,p),Number(canvas.dataset.progress??0),1,duration-35,done)}
  async function travel(paint,chests){
   // The stair animation requires a full image. Rasterize the current independent
   // chest surfaces onto the cleansed transition photograph, just for that route.
@@ -554,15 +532,14 @@ async function open({onClose,onError}={}){
   });
   const hatch=pos(button('',showLock,'fd-hatch'),[139,1204,746,314]);
   const hatchMark=node('span','fd-hatch-mark');hatch.append(hatchMark);
-  const r8Hatch=node('img','r8-hatch-art');r8Hatch.alt='';r8Hatch.draggable=false;hatch.prepend(r8Hatch);
+  const r8Hatch=node('canvas','r8-hatch-art');r8Hatch.setAttribute('aria-hidden','true');hatch.prepend(r8Hatch);
   const r8OpenPaint=EclissiTravelR7.img(new URL('fulmine-room-open-r10.webp',base).href);let r8WasOpen=s.unlocked,r8OpenTimer=0;
   const r10Flights={down:EclissiTravelR7.img(new URL('fulmine-down-stairs-r30.webp',base).href),up:EclissiTravelR7.img(new URL('fulmine-up-stairs-r30.webp',base).href),landing:EclissiTravelR7.img(new URL('fulmine-landing-r30.webp',base).href)};
   const r39Door={open:EclissiTravelR7.img(new URL('fulmine-open-r39.webp',base).href),leaf:EclissiTravelR7.img(new URL('fulmine-leaf-r39.webp',base).href)};
   const r9HatchRevision=true;
-  const r8ShowHatch=()=>{const open=s.unlocked;const src=suffix=>new URL('fulmine-hatch-'+suffix+'.webp',base).href;
-   r8Hatch.hidden=false;if(!open){clearTimeout(r8OpenTimer);if(r8Hatch.src!==src('closed'))r8Hatch.src=src('closed');r8WasOpen=false;return;}
-   if(!r8WasOpen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const motionSrc=src('motion'),finish=()=>{r8Hatch.src=src('open');};clearTimeout(r8OpenTimer);r8Hatch.addEventListener('load',()=>{if(s.unlocked&&!closing&&r8Hatch.src===motionSrc){clearTimeout(r8OpenTimer);window.__eclissiR104Foley?.play(el,'hatch',1.372,.97);r8OpenTimer=setTimeout(finish,1372);}},{once:true});r8Hatch.src=motionSrc;r8OpenTimer=setTimeout(finish,5000);}
-   else if(!r8Hatch.getAttribute('src')||r8Hatch.src===src('closed')){r8Hatch.src=src('open');if(!r8WasOpen)window.__eclissiR104Foley?.play(el,'hatch',.24,.85);}r8WasOpen=true;
+  const r8ShowHatch=()=>{const open=s.unlocked,src=suffix=>new URL('fulmine-hatch-'+suffix+'.webp',base).href;
+   r8Hatch.hidden=false;window.EclissiRigidChests.hatchAttach(r8Hatch,'fulmine',src('closed'),src('open'),open);
+   if(open&&!r8WasOpen)window.__eclissiR104Foley?.play(el,'hatch',matchMedia('(prefers-reduced-motion: reduce)').matches?.24:1.372,.97);r8WasOpen=open;
   };
   const mounted=makeLock('fd-mounted-lock');
   hatch.append(mounted);
@@ -630,7 +607,7 @@ async function open({onClose,onError}={}){
     if(!opened){clearTimeout(c.timer);clearTimeout(c.letterTimer);art.hidden=false;R70_BAULI.set(art,i,0);label.hidden=true;label.classList.remove('r30-rise');c.opened=false;c.settled=false;c.revealing=false;}
     else if(!c.opened){art.hidden=false;c.opened=true;c.revealing=true;
       if(matchMedia('(prefers-reduced-motion: reduce)').matches){R70_BAULI.set(art,i,1);c.settled=true;revealLetter(c,i);}
-      else{R70_BAULI.animate(art,i,1184);c.timer=setTimeout(()=>{R70_BAULI.set(art,i,1);c.settled=true;revealLetter(c,i);},1184);}
+      else{R70_BAULI.animate(art,i,1184,()=>{if(!closing&&c.opened&&art.isConnected){c.settled=true;revealLetter(c,i);}});}
     }else if(c.opened&&!c.revealing&&!c.settled){art.hidden=false;R70_BAULI.set(art,i,1);c.settled=true;}
     b.dataset.state=i<s.count?'open':i===s.count?'next':'locked';
     if(!c.revealing){label.hidden=true;label.textContent='';}
@@ -669,9 +646,9 @@ async function open({onClose,onError}={}){
      if(closing)return;
      s.count=i+1;save();ding('baule');clearPanel();mode='chestOpening';update();
      chests[i].b.dataset.pulse='';status.textContent='Baule '+(i+1)+' aperto.';
-     timer=setTimeout(()=>{if(closing)return;showPanel('receipt','Baule '+(i+1)+' aperto','L’amico riceve 1 carta comune Fulmine. Tu trovi '+rewards[i].toLowerCase()+' e la lettera '+letters[i]+'.');
+     const finishReceipt=()=>{if(closing||mode!=='chestOpening'||s.count!==i+1)return;if(!chests[i].settled||chests[i].revealing){timer=setTimeout(finishReceipt,80);return}showPanel('receipt','Baule '+(i+1)+' aperto','L’amico riceve 1 carta comune Fulmine. Tu trovi '+rewards[i].toLowerCase()+' e la lettera '+letters[i]+'.');
      panel.append(node('p','fd-footnote','Premi simulati. Nessun credito o carta viene accreditato.'));
-     const done=closePanel('Torna nella stanza',s.count===3?hatch:simulate);window.EclissiRewardFx?.sharingPreview(panel,'fulmine',i,done);done.focus();},matchMedia('(prefers-reduced-motion: reduce)').matches?100:2760);
+     const done=closePanel('Torna nella stanza',s.count===3?hatch:simulate);window.EclissiRewardFx?.sharingPreview(panel,'fulmine',i,done);done.focus();};timer=setTimeout(finishReceipt,matchMedia('(prefers-reduced-motion: reduce)').matches?100:2760);
     },matchMedia('(prefers-reduced-motion: reduce)').matches?30:610);
    });
    panel.append(deposit);const cancel=closePanel('Annulla');deposit.focus();
@@ -766,7 +743,7 @@ async function open({onClose,onError}={}){
    try{localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');const c=cellar();if(!window.EclissiRewardFx?.pickup(c.gem))ding('incastro');c.gem.hidden=true;toast('Frammento speciale di Fulmine raccolto.');c.stairs.focus({preventScroll:true});}catch{toast('Impossibile salvare il frammento. Riprova.');}
   }
   async function descend(){
-   if(!s.unlocked||mode!=='owner'||closing||r8Hatch.src.endsWith('-hatch-motion.webp'))return;
+   if(!s.unlocked||mode!=='owner'||closing||Number(r8Hatch.dataset.progress)!==1)return;
    mode='descend';update();const c=cellar();
    try{await c.picture.decode();}catch{if(!closing){mode='owner';update();hatch.focus();toast('Non riesco ad aprire il sotterraneo. Riprova.');}return;}
    if(closing)return;
