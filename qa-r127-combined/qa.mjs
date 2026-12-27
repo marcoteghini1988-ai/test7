@@ -99,7 +99,7 @@ try{
   const show=async sel=>{await ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return false;e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});return true})()`);await sleep(300);return wait(()=>touchRect(sel),sel,12000)};
   await hit('.kit53-inventory-trigger');await wait(()=>rect('.inv53-object-pocket'),'Inventory object pocket',30000);await sleep(500);
   await tap(await show('.inv53-object-pocket'));await wait(()=>rect('.inv80-clues h3'),'native clue compartment',15000);
-  await tap(await show('.inv80-clues h3'));await wait(()=>rect('.r127-puzzle-panel'),'clue puzzle dialog',15000);await sleep(350);
+  await tap(await show('.r127-puzzle-compartment-hint'));await wait(()=>rect('.r127-puzzle-panel'),'clue puzzle dialog',15000);await sleep(350);
   for(const [i,id] of st.layoutOrder.entries()){
     await tap(await show('[data-r127-piece="'+id+'"]:not([disabled])'));await tap(await show('[data-r127-slot="'+i+'"]'));await wait(async()=>(await state()).tiles[i]===id,'native mounted '+id,8000);
   }
