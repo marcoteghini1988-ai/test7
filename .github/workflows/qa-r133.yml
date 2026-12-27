@@ -4,6 +4,14 @@ on:
     branches: [qa/r133-local-*]
 jobs:
   native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - script: qa.mjs
+            compat: 1
+          - script: ui.mjs
+            compat: 0
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -12,24 +20,24 @@ jobs:
           PIN=1867f1064d5d8f5017eab942c5ad5a79e11ea2af
           mkdir -p dist-stage/assets dist-stage/campagna
           for p in assets/index-4C3M3Nce.js campagna/territorio.js campagna/economia.js; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$PIN/dist-stage/$p" -o "dist-stage/$p"; done
-          for p in install.py qa.mjs audit.js; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/qa-r133-local/$p" -o "$p"; done
+          for p in install.py qa.mjs ui.mjs audit.js; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/qa-r133-local/$p" -o "$p"; done
           python install.py dist-stage
           node --check dist-stage/assets/index-4C3M3Nce.js
           node --check dist-stage/campagna/territorio.js
           node --check dist-stage/campagna/economia.js
           sha256sum dist-stage/assets/index-4C3M3Nce.js dist-stage/campagna/territorio.js dist-stage/campagna/economia.js > manifest.txt
           cat manifest.txt
-          for p in assets/index-4C3M3Nce.js campagna/territorio.js campagna/economia.js; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3c69966e023957533e81698133cc04fe23e0f391/dist-stage/$p" | cmp "dist-stage/$p" -; done
+          for p in assets/index-4C3M3Nce.js campagna/territorio.js campagna/economia.js; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/b468965f23c3f5cb10ac5f0904b57c5d46522963/dist-stage/$p" | cmp "dist-stage/$p" -; done
           cat audit.js >> dist-stage/assets/index-4C3M3Nce.js
       - name: Actual native engine all territories and difficulties
         env:
           QA_WIDTH: 393
-          QA_COMPAT: 1
-        run: node qa.mjs dist-stage r133-out
+          QA_COMPAT: ${{ matrix.compat }}
+        run: node ${{ matrix.script }} dist-stage r133-out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r133-native
+          name: r133-native-${{ matrix.compat }}
           path: |
             manifest.txt
             r133-out
