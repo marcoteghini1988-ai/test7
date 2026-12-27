@@ -133,7 +133,23 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
   if(animation&&settled&&!auto)auto=requestAnimationFrame(ts=>{auto=0;paint(ts)});
  }
  function render(p=pos,ph=phase,s=settled,q=travel,pose=null){if((!s||ph!=='aperta')&&auto){cancelAnimationFrame(auto);auto=0;}const d=p-previous;if(Math.abs(d)>.0001&&Math.abs(d)<count*.75)targetDirection=d>0?1:-1;previous=p;pos=p;phase=ph;settled=s;travel=q;walkPose=pose;const key=[pos,phase,settled,travel,canvas.width,canvas.height,walkPose?.yaw??0,walkPose?.bob??0,walkPose?.center??0,walkPose?.wide??0,walkPose?.stage??'door'].join(':');if(!paintStable||key!==paintKey)paint();}
- render.placement=()=>{const r=canvas.getBoundingClientRect();return{x:r.width*.5,y:r.height*.64,height:Math.min(r.height*.17,r.width*.30,165)}};
+ // R132: measured center of each authored field, including the cover/crop
+ // used by paint(). Ground anchors therefore track the same stone in both
+ // the narrow phone and folded/tablet view, not a screen-space percentage.
+ const fieldCenters=Object.freeze({
+  fulmine:[.501,.450,.083],luce:[.507,.659,.094],acqua:[.502,.560,.083],
+  ombra:[.501,.603,.089],metallo:[.501,.601,.088],ghiaccio:[.502,.565,.088],
+  vento:[.501,.597,.090],fuoco:[.500,.585,.090],terra:[.499,.581,.090],gravita:[.512,.625,.102]
+ });
+ render.placement=()=>{
+  const r=canvas.getBoundingClientRect(),slug=canvas.dataset.r85ArenaCity,mark=fieldCenters[slug];
+  if(phase!=='prima'||!mark)return{x:r.width*.5,y:r.height*.64,height:Math.min(r.height*.17,r.width*.30,165)};
+  const scale=Math.max(r.width/field.width,r.height/field.height),fw=field.width*scale,fh=field.height*scale;
+  const x=(r.width-fw)*.5+mark[0]*fw,y=(r.height-fh)*.55+mark[1]*fh;
+  const height=Math.min(fh*mark[2],r.width*.23,150);
+  canvas.dataset.r132FieldCenter=JSON.stringify({x,y,height,source:mark.slice(0,2)});
+  return{x,y,height};
+ };
  render.approach=(done,step)=>{
   if(walk||dead)return false;if(phase!=='aperta'){done();return true;}
   const room=canvas.closest('dialog');room?.setAttribute('data-arena-approach','true');
