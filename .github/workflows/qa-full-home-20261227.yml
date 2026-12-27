@@ -1,4 +1,4 @@
-name: Audit pratico Home Eclissi Stellare
+name: Audit approfondimento Home Eclissi Stellare
 on:
   push:
     branches: ['qa/20261227-full-home-audit']
@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        check: [home_audio, library_hangar, shop, arena_monitor, settings, crypt, inventory]
+        check: [shop, crypt, detail]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,9 +23,9 @@ jobs:
           node-version: '22'
       - run: |
           mkdir -p "$RUNNER_TEMP/qa" qa-report
-          tar -xzf scripts/qa-full-home-20261227/bundle.tgz -C "$RUNNER_TEMP/qa"
+          tar -xzf scripts/qa-full-home-20261227/followup.tgz -C "$RUNNER_TEMP/qa"
           node --check "$RUNNER_TEMP/qa/${{ matrix.check }}.mjs"
-          export ECLISSI_QA_PUBLIC_URL='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=qa-20261227-home'
+          export ECLISSI_QA_PUBLIC_URL='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=qa-20261227-home-detail'
           export R95_PUBLIC_URL="$ECLISSI_QA_PUBLIC_URL"
           curl -fsSL "$ECLISSI_QA_PUBLIC_URL" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 | tee qa-report/worker-before.txt || true
           set +e
@@ -40,7 +40,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: "${{ matrix.check }}-native-home"
+          name: "${{ matrix.check }}-detail-home"
           path: qa-report
           retention-days: 7
           if-no-files-found: warn
