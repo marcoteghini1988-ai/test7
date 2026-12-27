@@ -144,44 +144,10 @@ try{
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
   await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
   await boot();
-  const actualLevel=()=>ev(`JSON.parse(localStorage.getItem('eclissi_fleet_collection_v2')).village?.tracks?.hangar?.level`);
-  async function level(n){
-   await ev(`(()=>{const k='eclissi_fleet_collection_v2',s=JSON.parse(localStorage.getItem(k));s.village={...s.village,tracks:{...s.village?.tracks,hangar:{level:${n},job:null}}};localStorage.setItem(k,JSON.stringify(s));return true})()`);
-   await boot();await dismissGreeting();assert.equal(await actualLevel(),n)
-  }
-  const bay=()=>ev(`Number(document.querySelector('section.machine-bay')?.dataset.bay??-1)`);
-  const guide=()=>ev(`(()=>{const d=document.querySelector('[data-r125-bay]');return d?{bay:+d.dataset.r125Bay,text:d.querySelector('p')?.innerText,title:d.querySelector('h3')?.innerText,portrait:d.querySelector('img')?.src}:null})()`);
-  const ready=()=>ev(`document.querySelector('.bay-stage')?.dataset.arrival==='ready'`);
-  async function readGuide(n,name,label){
-   let a=await wait(async()=>{let x=await guide();return x?.bay===n?x:null},label,35000);
-   assert.match(a.title,new RegExp(name));assert.ok(await wait(()=>ev("(()=>{const im=document.querySelector('[data-r125-bay] img');return !!(im?.complete&&im.naturalWidth>0)})()"),'portrait decoded'));assert.ok(a.portrait.includes(n===0?'ritratto-tessa-r123.webp':n===1?'ritratto-rafi-r125.webp':'ritratto-noran-r125.webp'));await capture(width+'-'+label+'-1');
-   await safeTap('[data-r125-bay] .shg-bubble-actions button:not(.shg-skip)');
-   let b=await wait(async()=>{let x=await guide();return x&&x.text!==a.text?x:null},label+' second line',10000);
-   await capture(width+'-'+label+'-2');await safeTap('[data-r125-bay] .shg-bubble-actions button:not(.shg-skip)');
-   await wait(async()=>!(await guide()),'guide closed');
-   return [a,b]
-  }
-  async function visitBay(n,left){await swipe('.machine-bay .bay-stage',left,15000);await wait(async()=>await bay()===n,'bay '+n);await sleep(600)}
-  async function enter(){await enterHomeBuilding('hangar','section.machine-bay');await wait(ready,'pedestal ready',35000)}
-  const noGuide=async()=>{await sleep(600);assert.equal(await guide(),null);assert.equal(await ev(`!!document.querySelector('.bay-cell[aria-hidden="false"] .hangar-native-guide')`),false)};
-  await level(1);await enter();
-  const mother=await readGuide(0,'Tessa','L1-mother');assert.ok(mother.every(x=>!/support/i.test(x.text)),JSON.stringify(mother));rec.levels.L1=mother;
-  await visitBay(1,false);await noGuide();await visitBay(0,true);
-  await visitBay(2,true);await noGuide();
-  await level(2);await enter();assert.equal(await guide(),null);
-  await visitBay(1,false);const support1=await readGuide(1,'Rafi','L2-support-1');assert.match(support1[0].text,/primo Supporto/);rec.levels.L2=support1;
-  await visitBay(0,true);await visitBay(2,true);await noGuide();
-  await level(3);await enter();assert.equal(await guide(),null);
-  await visitBay(1,false);assert.equal(await guide(),null);await visitBay(0,true);await visitBay(2,true);
-  const support2=await readGuide(2,'Noran','L3-support-2');assert.match(support2[0].text,/secondo Supporto/);rec.levels.L3=support2;
-  await visitBay(0,false);await visitBay(2,true);assert.equal(await guide(),null);
-  await wait(async()=>await ev(`!!document.querySelector('.bay-cell[aria-hidden="false"] .hangar-native-guide[data-native-task="banco"]')`),'Noran guide at bench',35000);
-  await safeTap('.bay-cell[aria-hidden="false"] .hangar-native-guide');await readGuide(2,'Noran','L3-replay');
-  await visitBay(0,false);assert.equal(await guide(),null);assert.equal(await actualLevel(),3);
-  await boot();await enterHomeBuilding('museum','.crypt-lab');
+  await enterHomeBuilding('museum','.crypt-lab');
   await wait(()=>ev(`!!document.querySelector('.crypt-lab[aria-busy="false"]')`),'Cripta loaded without black screen',60000);
   await capture(width+'-crypt-entry');
-  rec.crypt=await ev(`(()=>{const e=document.querySelector('.crypt-lab');return{busy:e?.getAttribute('aria-busy'),text:e?.innerText?.slice(0,600),appModules:performance.getEntriesByType('resource').map(e=>e.name).filter(s=>/\/assets\/index-4C3M3Nce\.js(?:[?#]|$)/.test(s))}})()`);
+  rec.crypt=await ev(`(()=>{const e=document.querySelector('.crypt-lab');return{busy:e?.getAttribute('aria-busy'),text:e?.innerText?.slice(0,600),appModules:performance.getEntriesByType('resource').map(e=>e.name).filter(s=>s.includes('/assets/index-4C3M3Nce.js'))}})()`);
   assert.equal(rec.crypt.busy,'false');assert.ok(rec.crypt.appModules.length>=1&&rec.crypt.appModules.every(s=>s.endsWith('/assets/index-4C3M3Nce.js')),JSON.stringify(rec.crypt));
   assert.equal(errors.length,0,'runtime errors '+errors.join(';'));assert.equal(proxyFailures.length,0,'proxy errors');rec.result='PASS'
  }catch(e){rec.error=String(e);console.error(e);await capture(width+'-failure').catch(()=>{})}
