@@ -241,3 +241,5 @@ try{
  rec.patched=[...patched];rec.observed=[...observed].filter(x=>x.includes('/ennio-')||x.includes('/mira-'));rec.errors=errors;rec.dialogs=dialogs;
  console.log(JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));if(rec.result!=='PASS')process.exitCode=1;
  }finally{socket?.close();proc.kill();server.close();}
+
+// Start native baseline
