@@ -143,10 +143,10 @@ try{
    await capture('fulmine-tower-gated');
    assert(!initial.wins?.[9]?.stars,'fresh Tower gate already cleared unexpectedly');
    await modalButton(/^Sfida$/i);
-   await wait(async()=>/Esito di prova/.test(await modal()),'stage-only simulated duel UI',9000);
+   await wait(async()=>/Esito di prova/i.test(await modal()),'stage-only simulated duel UI',9000);
    // One star is enough to open the tower and does not complete the boss.
    await modalButton(/^1 stella$/i);
-   await wait(async()=>/Risultato/.test(await modal()),'native simulation result',9000);
+   await wait(async()=>/Risultato/i.test(await modal()),'native simulation result',9000);
    await capture('fulmine-keeper-result');
    await modalButton(/^Chiudi$/i,true);
    const keeper=await wait(async()=>{const s=await state();return s?.wins?.[9]?.stars===1&&s.boss===false?s:null},'encounter 9 one-star, boss unchanged',8000);
@@ -176,7 +176,7 @@ try{
    // custodians + boss are simulated using official stage helper, not gameplay.
    const fixture=await ev(`(()=>{const w=${win},v=w?.VolteraEconomia;if(w?.__eclissiStageStorage!==true||!v?.simulate||!v?.snapshot)return {ok:false};for(let i=1;i<=8;i++)v.simulate(i,1);const b=v.simulate('boss'),s=v.snapshot();return{ok:s.boss===true,wins:Object.keys(s.wins).length,result:b}})()`);
    assert(fixture.ok&&fixture.wins===9,'isolated boss fixture unavailable');
-   const afterModal=await modal();if(afterModal&&/Dopo Soreno/.test(afterModal))await modalButton(/^Torna in città$/i,true);
+   const afterModal=await modal();if(afterModal&&/Dopo Soreno/i.test(afterModal))await modalButton(/^Torna in città$/i,true);
    const dry=await wait(async()=>{const x=await ext();return x?.outdoor&&x.rain===0&&x.roof===0?x:null},'postboss rain exact zero',16000);
    const before=(await tn())?.thunder??0;
    const thunder=await wait(async()=>{const x=await tn();return x?.thunder>before?x:null},'actual dry thunder after boss',30000);
