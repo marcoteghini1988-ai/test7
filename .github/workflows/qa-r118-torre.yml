@@ -1,0 +1,35 @@
+name: QA R118 Tower detailed identities
+on:
+  push:
+    branches: [qa/r118-torre-detail]
+    paths: ['scripts/qa-r118/**','.github/workflows/qa-r118-torre.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-r118
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Fulmine Tower detail and traversal
+        run: |
+          set -o pipefail
+          mkdir -p qa-report mirror
+          export R118_SHA=74cbe15aecb97f7c31aa468df39f823cded4c4ea
+          export R118_WIDTH=${{ matrix.width }}
+          timeout 520s node scripts/qa-r118/qa-native.mjs mirror qa-report 2>&1 | tee qa-report/execution.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r118-torre-${{ matrix.width }}
+          path: qa-report
+          retention-days: 7
