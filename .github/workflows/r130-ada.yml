@@ -1,0 +1,38 @@
+name: R130 Ada civilian artwork
+on:
+  push:
+    branches: [qa/r130-ada]
+    paths: ['.github/workflows/r130-ada.yml','qa-r130-ada/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    env:
+      R128_COMBINED_PIN: 1e27cf2756974ed41a68ecd9c2db94ece3eacc5b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r130-ada
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch exact merged manifest
+        run: |
+          mkdir -p candidate
+          curl -fsSL --retry 5 "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$R128_COMBINED_PIN/dist-stage/asset-map.json" -o candidate/asset-map.json
+      - name: Actual level 3 appearance, size, touch and persistence
+        env:
+          R128_WIDTH: ${{ matrix.width }}
+        run: node qa-r130-ada/qa.mjs candidate native-${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r130-ada-${{ matrix.width }}
+          path: native-${{ matrix.width }}
