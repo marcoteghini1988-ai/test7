@@ -26,7 +26,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           for i in $(seq 1 200); do
-            status=$(gh run view 52137049335 --repo marcoteghini1988-ai/test7 --json status,conclusion -q '.status+" "+.conclusion')
+            status=$(gh run view 52137863000 --repo marcoteghini1988-ai/test7 --json status,conclusion -q '.status+" "+(.conclusion//"")')
             echo "$status"
             if [[ "$status" == "completed success" ]];then exit 0;fi
             if [[ "$status" == completed* ]];then exit 1;fi
@@ -38,7 +38,7 @@ jobs:
         with:
           name: r123-tessa-render
           github-token: ${{ github.token }}
-          run-id: 52137049335
+          run-id: 52137863000
           path: rendered
       - name: Prepare overlay only on the actual R120 game
         run: |
