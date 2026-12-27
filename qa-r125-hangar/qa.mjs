@@ -4,7 +4,7 @@ import {existsSync,createReadStream,statSync,mkdirSync,writeFileSync,mkdtempSync
 import {resolve,join,extname} from 'node:path';import {tmpdir} from 'node:os';import assert from 'node:assert/strict';
 const dir=resolve(process.argv[2]||'dist-staging'),out=resolve(process.argv[3]||'r95-library-native'),publicRoot=resolve('public'),prefix='/test7/collaudo-gioco/';mkdirSync(out,{recursive:true});
 const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.mjs':'text/javascript','.glb':'model/gltf-binary','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg'};
-const pin=process.env.R125_PIN||'943aa96a8dd151309b8f708acdb410300f4b8944';
+const pin=process.env.R125_PIN||'57f502964ada1fc27ea914220e470b6c92a196e9';
 const root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/'+pin+'/dist-stage/';
 const map=JSON.parse(readFileSync(join(dir,'asset-map.json'),'utf8'));
 const observed=new Set(),cache=new Map(),pending=new Map(),proxyFailures=[];
@@ -178,6 +178,11 @@ try{
   await wait(async()=>await ev(`!!document.querySelector('.bay-cell[aria-hidden="false"] .hangar-native-guide[data-native-task="banco"]')`),'Noran guide at bench',35000);
   await safeTap('.bay-cell[aria-hidden="false"] .hangar-native-guide');await readGuide(2,'Noran','L3-replay');
   await visitBay(0,false);assert.equal(await guide(),null);assert.equal(await actualLevel(),3);
+  await boot();await enterHomeBuilding('museum','.crypt-lab');
+  await wait(()=>ev(`!!document.querySelector('.crypt-lab[aria-busy="false"]')`),'Cripta loaded without black screen',60000);
+  await capture(width+'-crypt-entry');
+  rec.crypt=await ev(`(()=>{const e=document.querySelector('.crypt-lab');return{busy:e?.getAttribute('aria-busy'),text:e?.innerText?.slice(0,600),appModules:performance.getEntriesByType('resource').map(e=>e.name).filter(s=>/\/assets\/index-4C3M3Nce\.js(?:[?#]|$)/.test(s))}})()`);
+  assert.equal(rec.crypt.busy,'false');assert.ok(rec.crypt.appModules.length>=1&&rec.crypt.appModules.every(s=>s.endsWith('/assets/index-4C3M3Nce.js')),JSON.stringify(rec.crypt));
   assert.equal(errors.length,0,'runtime errors '+errors.join(';'));assert.equal(proxyFailures.length,0,'proxy errors');rec.result='PASS'
  }catch(e){rec.error=String(e);console.error(e);await capture(width+'-failure').catch(()=>{})}
  rec.errors=errors;rec.dialogs=dialogs;rec.proxyFailures=proxyFailures;rec.loaderErrors=loaderErrors;console.log(JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));if(rec.result!=='PASS')process.exitCode=1;
