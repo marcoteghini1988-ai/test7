@@ -99,7 +99,7 @@ try{
  async function drag(from,to){const a=await wait(()=>touchRect(from),from),b=await wait(()=>touchRect(to),to);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:a.x,y:a.y,id:1}]});for(let i=1;i<=26;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:a.x+(b.x-a.x)*i/26,y:a.y+(b.y-a.y)*i/26,id:1}]});await sleep(20)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(330)}
  async function enter(city,id,room){await goCity(city);await selectBuilding(city,id);if(!(await rect(room)))await safeTap(city==='fulmine'?'button#enter':'button.enter');await wait(()=>rect(room),'native '+city+' '+id,35000);await sleep(800)}
  async function leave(city,selector){await safeTap(selector);await wait(()=>ev("!!"+docExpr(city)+"?.querySelector('button.edificio')&&!"+docExpr(city)+"?.querySelector('dialog[open]')"),'return '+city,18000);}
- const stageWallet=()=>ev("JSON.stringify(Object.entries(localStorage).filter(([k])=>k!=='eclissi_last_credit_time'&&/wallet|collection|credit|prism|reward|ricevut|fragment/i.test(k)).sort())");
+ const stageWallet=()=>ev("JSON.stringify(Object.entries(localStorage).filter(([k])=>k!=='eclissi_last_credit_time'&&!/ricevute/i.test(k)&&/wallet|collection|credit|prism|reward|ricevut|fragment/i.test(k)).sort())");
  const verify=async(name,fn,rec)=>{try{await fn();rec.tests.push({name,pass:true});}catch(e){rec.tests.push({name,pass:false,error:String(e)});await capture(rec.key+'-failure-'+name).catch(()=>{});throw e}};
 
 
