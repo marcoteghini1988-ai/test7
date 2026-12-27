@@ -30,7 +30,7 @@ if(window.__eclissiStageStorage!==true)return;
 const title='Belvedere delle Arpe Eolie',media=new URL('./arte/',document.currentScript.src),root=document.querySelector('#app'),key='eclissi.collaudo.vento.belvedere.v1',reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const guardian=[{name:'Ilyra',role:'Custode della Brezza',line:'Le correnti non obbediscono a chi le vuole dominare, ma a chi sa comprenderle. Affrontami, viaggiatore.'},{name:'Teren',role:'Custode delle Raffiche',line:'Custodisco questo belvedere da quando il valico è stato isolato. Mostrami che sei pronto ad affrontare le raffiche.'},{name:'Maevra',role:'Custode del Maestrale',line:'Hai superato i primi due custodi. Affrontami e il vento ti consegnerà ciò che cerchi.'}];
 const el=(tag,cls='',str='')=>{let e=document.createElement(tag);e.className=cls;e.textContent=str;return e};
-const art=(name,cls='')=>Object.assign(el('img',cls),{src:new URL(name+'.webp',media).href,alt:'',decoding:'async',draggable:false});
+const art=(name,cls='')=>Object.assign(el('img',cls),{src:new URL(name+'.webp',media).href,alt:'',decoding:'async',loading:'eager',draggable:false});
 const button=(cls,label,text='')=>{let b=el('button',cls,text);b.type='button';b.setAttribute('aria-label',label);return b};
 const icon='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-11 9 11-11 12 11M13 4H3m4-3L3 4l4 4"/></svg>';
 let openNow=false;

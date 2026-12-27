@@ -4,7 +4,7 @@
   "element": "Vento",
   "accent": "#9bd9cf",
   "background": "art/citta-r3-22/terrain.webp",
-  "wideBackground": "art/citta-r3-22/terrain.webp",
+  "wideBackground": "art/citta-r3-22/terrain-panorama-r112.webp",
   "boss": {
     "name": "Averin Qarvenoth",
     "machine": "Vortiluce"

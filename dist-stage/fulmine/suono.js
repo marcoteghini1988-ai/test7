@@ -5,8 +5,9 @@ const app=document.querySelector('#app'), tasto=document.querySelector('#audio')
 const Audio=window.AudioContext||window.webkitAudioContext;
 if(tasto)tasto.hidden=true;
 if(!Audio)return;
+const r112FrameVisible=()=>{try{if(document.hidden)return false;let w=window;while(w!==w.top){const f=w.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"],[data-away="true"]'))return false;const b=f.getBoundingClientRect(),cs=w.parent.getComputedStyle(f);if(!b.width||!b.height||cs.display==='none'||cs.visibility==='hidden')return false;w=w.parent}return !w.document.hidden}catch{return false}};
 const preference='eclissi_muted_sfx';
-const soundAllowed=()=>{try{return localStorage.getItem(preference)!=='true';}catch{return false;}};
+const soundAllowed=()=>{try{const p=localStorage.getItem('eclissi_volume_sfx');return p!==null&&p!==''&&Number.isFinite(Number(p))?Number(p)>0:localStorage.getItem(preference)!=='true';}catch{return false;}};
 let ctx,master,env,vento,acqua,fronde,pioggia,tettoPioggia,rumore,detriti,acceso=false;
 function noise(seconds,slow=false){
  const n=ctx.createBuffer(1,Math.floor(ctx.sampleRate*seconds),ctx.sampleRate), b=n.getChannelData(0);let last=0;
@@ -58,7 +59,7 @@ function init(){
 }
 let dinamo,ultimaScena;
 const r98Rooms=new MutationObserver(panorama);r98Rooms.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['open','hidden']});
-const presente=()=>app.dataset.scena==='citta'&&!document.querySelector('dialog[open]')&&!app.hasAttribute('data-mercato-aperto')&&app.dataset.salaFrammento!=='aperta'&&app.dataset.centraleInterno!=='aperto'&&app.dataset.torreInterno!=='aperto'&&app.dataset.arenaInterno!=='aperto'&&app.dataset.decisioniInterno!=='aperto'&&app.dataset.presente!=='false'&&!document.hidden&&app.dataset.scena!=='home';
+const presente=()=>r112FrameVisible()&&app.dataset.scena==='citta'&&!document.querySelector('dialog[open]')&&!app.hasAttribute('data-mercato-aperto')&&app.dataset.salaFrammento!=='aperta'&&app.dataset.centraleInterno!=='aperto'&&app.dataset.torreInterno!=='aperto'&&app.dataset.arenaInterno!=='aperto'&&app.dataset.decisioniInterno!=='aperto'&&app.dataset.presente!=='false'&&!document.hidden&&app.dataset.scena!=='home';
 const attivo=()=>ctx&&acceso&&soundAllowed()&&presente()&&ctx.state==='running';
 function panorama(){
  if(!ctx)return;
@@ -94,7 +95,7 @@ function presenza(){
  // Hiding the host iframe does not hide its document. Stop the context even
  // when the tab is still visible, with no deferred thunder after re-entry.
  master.gain.cancelScheduledValues(ctx.currentTime);
- if(!acceso||document.hidden||app.dataset.presente==='false'||app.dataset.scena==='home'){
+ if(!acceso||!r112FrameVisible()||app.dataset.presente==='false'||app.dataset.scena==='home'){
    master.gain.setValueAtTime(0,ctx.currentTime);
    for(const src of transitori){try{src.stop();}catch{}}
    transitori.clear();
@@ -124,6 +125,16 @@ app.addEventListener('fulmine:presenza',()=>{panorama();presenza();});
 Object.defineProperty(window,'__eclissiR98Exterior',{value:Object.freeze({snapshot:()=>({outdoor:presente(),env:env?.gain.value??0,rain:pioggia?.gain.value??0,roof:tettoPioggia?.gain.value??0,wind:vento?.gain.value??0,state:ctx?.state||'uninitialized'})})});
 window.addEventListener('pagehide',()=>{if(ctx)void ctx.suspend().catch(()=>{});});
 window.addEventListener('pageshow',presenza);
+function r112WatchFrame(isVisible,onChange){
+ let observers=[],last;
+ const clear=()=>{for(const o of observers)o.disconnect();observers=[];};
+ const refresh=()=>{const now=isVisible();if(now!==last){last=now;onChange(now)}};
+ const start=()=>{clear();last=isVisible();try{let w=window;while(w!==w.top){const f=w.frameElement;if(!f)break;const o=new w.parent.MutationObserver(refresh);for(let n=f;n;n=n.parentElement)o.observe(n,{attributes:true,attributeFilter:['hidden','inert','aria-hidden','data-away','class','style'],childList:true});observers.push(o);w=w.parent}}catch{}};
+ window.addEventListener('pagehide',()=>{clear();last=false;onChange(false)});
+ window.addEventListener('pageshow',()=>{start();onChange(last)});
+ start();
+}
+r112WatchFrame(r112FrameVisible,shown=>{if(shown){presenza();panorama();}else if(ctx){const at=ctx.currentTime;for(const x of [master,env,pioggia,tettoPioggia,vento,acqua,fronde,dinamo])if(x){x.gain.cancelScheduledValues(0);x.gain.value=0;x.gain.setValueAtTime(0,at)}for(const src of transitori)try{src.stop()}catch{}transitori.clear();void ctx.suspend().catch(()=>{});}});
 function tuono(id){
  if(app.dataset.r86Weather==='stabile')return; // R80 alone plays the sparse dry thunder; never raises rain gains.
  if(!attivo())return;

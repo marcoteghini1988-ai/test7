@@ -272,8 +272,8 @@ const EclissiTravelR7=(()=>{
  function r10fit(host,im,city,upper,W,H){
   const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
   if(upper){
-   const ratio=Math.max(W/1024,H/1536);
-   return {x:(W-1024*ratio)/2,y:H-1536*ratio,w:1024*ratio,h:1536*ratio};
+   const wide=city==='luce'&&W>H,ratio=wide?Math.min(W/1024,H*.77/795):Math.max(W/1024,H/1536);
+   return {x:(W-1024*ratio)/2,y:wide?H*.155-660*ratio:H-1536*ratio,w:1024*ratio,h:1536*ratio};
   }
   const sc=Math.max(W/iw,H/ih),w=iw*sc,h=ih*sc,crop=Math.max(0,(w-W)/2);
   if(im.dataset?.r105Cellar==='true')return{x:(W-w)/2,y:(H-h)/2,w,h};const stair=city==='fulmine'?.18:.20;
@@ -538,9 +538,10 @@ async function open({onClose,onError}={}){
  };
 }
  let liberaHud=()=>{};
-  const resize=()=>{const {clientWidth:w,clientHeight:h}=el;const scale=Math.max(w/1024,h/1536);
+  const resize=()=>{const {clientWidth:w,clientHeight:h}=el;const wide=w>h;
+   const scale=wide?Math.min(w/1024,(h*.77)/795):Math.max(w/1024,h/1536);
    const width=1024*scale,height=1536*scale;
-   world.style.width=width+'px';world.style.height=height+'px';world.style.left=((w-width)/2)+'px';world.style.top=(h-height)+'px';
+   world.style.width=width+'px';world.style.height=height+'px';world.style.left=((w-width)/2)+'px';world.style.top=(wide?h*.155-660*scale:h-height)+'px';
   };
   const measure=new ResizeObserver(resize);
   function ding(file){

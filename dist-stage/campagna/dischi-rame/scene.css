@@ -150,3 +150,10 @@
 
 /* The existing bronze trap edge stops the lift at 64%, no added floor silhouette. */
 .fd-frame .fd-cart::before{background:#1f100b6b;bottom:0}
+
+/* R112 puzzle geometry */
+
+.fd-scena .fd-frame button.fd-key{transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(var(--r112-frag-scale,1))!important;transform-origin:center}
+.fd-scena .fd-frame .fd-key{top:clamp(65%,81%,calc(100% - 118px));}
+
+

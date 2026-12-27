@@ -150,3 +150,12 @@ body dialog[data-citta-uniforme] .wr-header{position:static!important}
 .vento-rimessa[data-mode=moving] .wr-ride-space{isolation:isolate;will-change:opacity;background:#171b20}
 .vento-rimessa[data-mode=moving] .wr-ride-space .wr-shaft{animation:none!important;transition:none!important;will-change:transform}
 .vento-rimessa[data-mode=moving] .wr-cabina{transition:none!important;will-change:transform;pointer-events:none}
+
+/* R112 puzzle geometry */
+
+/* Lock fixed on the right-hand gate jamb, never across the centre chest. */
+.vento-rimessa .wr-lock{left:60.5%;top:43.7%;width:5.7%;height:7%}
+.vento-rimessa .wr-chest[data-chest]{top:48.6%!important}
+.vento-rimessa .wr-chest{isolation:isolate}
+.vento-rimessa .wr-chest::before{content:'';position:absolute;z-index:-1;left:15%;right:15%;bottom:3%;height:6%;border-radius:50%;background:#070b0c88;filter:blur(3px);pointer-events:none}
+

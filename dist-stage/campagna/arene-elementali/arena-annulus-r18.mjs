@@ -35,7 +35,7 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
   const key=Math.round(clamp(f)*steps);
   if(gateFrames.has(key))return gateFrames.get(key);
   f=key/steps;
-  const c=document.createElement('canvas'),w=Math.min(n,512),h=Math.round(m*w/n);c.width=w;c.height=h;
+  const c=document.createElement('canvas'),w=Math.min(n,768),h=Math.round(m*w/n);c.width=w;c.height=h;
   const x=c.getContext('2d',{alpha:false});x.drawImage(portal.c,0,0,w,h);
   x.save();x.beginPath();
   if(polygon){polygon.forEach(([u,v],i)=>i?x.lineTo(u*w,v*h):x.moveTo(u*w,v*h));}
@@ -62,7 +62,7 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
   return{th,rad,px:rad*Math.sin(th),pz:rad*Math.cos(th),dx,dz,rx:dz,rz:-dx,fx:Math.max(w*.65,h*.40)*(1-wide)+Math.max(w*.46,h*.255)*wide,cx:w*.5,cy:h*.44,eye:eye+(walkPose?.bob??0)};
  }
  function renderWorld(w,h,cam,current,canHit){
-  const bw=Math.min(w,canHit?(w>600?540:393):(w>600?440:320)),bh=Math.round(h*bw/w);
+  const bw=Math.min(w,canHit?Math.min(w,1080):(w>600?440:320)),bh=Math.round(h*bw/w);
   if(!img||buffer.width!==bw||buffer.height!==bh){buffer.width=bw;buffer.height=bh;img=bc.createImageData(bw,bh)}
   const out=img.data,deltaX=w/bw,deltaY=h/bh,wallBounds={l:Infinity,r:-Infinity,t:Infinity,b:-Infinity};
   // Every column intersects the actual inner wall or the actual outer wall.

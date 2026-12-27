@@ -134,6 +134,30 @@ function riverPainter(s,i){
  zone([[.888,.721],[1,.741],[1,.785],[.885,.781]]);
  if(!s.photo.complete||!s.photo.naturalWidth)return;
  const iw=s.photo.naturalWidth,ih=s.photo.naturalHeight;
+ // R112: isolate water from warm bronze, stone and rail posts in the actual
+ // photographed source. The geometric channel mask is intersected with this
+ // fixed chromatic matte. Erode the matte by the max row displacement to
+ // preserve rigid poles even when their edges overlap the channel.
+ const staticCanvas=document.createElement('canvas');staticCanvas.width=w;staticCanvas.height=h;
+ const staticCtx=staticCanvas.getContext('2d',{willReadFrequently:true});
+ if(staticCtx){try{
+   staticCtx.drawImage(s.photo,0,y0*ih,iw,view*ih,0,0,w,h);
+   const img=staticCtx.getImageData(0,0,w,h),matte=cut.getImageData(0,0,w,h);
+   const waterAlpha=new Uint8Array(w*h);
+   for(let j=0;j<w*h;j++){const k=j*4,r=img.data[k],g=img.data[k+1],b=img.data[k+2];
+    waterAlpha[j]=Math.max(0,Math.min(255,Math.round((Math.min(g-r,b-r+3)-5)*25)));
+   }
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    let alpha=255;
+    for(let dx=-7;dx<=7;dx++)for(let dy=-2;dy<=2;dy++){
+     const px=Math.max(0,Math.min(w-1,x+dx)),py=Math.max(0,Math.min(h-1,y+dy));
+     alpha=Math.min(alpha,waterAlpha[py*w+px]);
+    }
+    const k=(y*w+x)*4;matte.data[k+3]=Math.round(matte.data[k+3]*alpha/255);
+   }
+   cut.putImageData(matte,0,0);
+ }catch(e){console.warn('R112 river matte unavailable',e);cut.clearRect(0,0,w,h);}}
+
  const splashColor='172,216,204';
  let previous=-Infinity;
  return (ts,p,open)=>{
@@ -199,7 +223,7 @@ function sound(action){
 function open({onClose,eco,reward,onUpdate}={}){
  if(session)return false;session=true;
  const boat=ownsWaterKey(),roomCount=4;let index=0,st=read(),busy=false,dead=false,steps=[],timer=0,swipe=null,drag=null,mode='',watches=null, voyage=null,frameId=0,receipts=readReceipts();
- function readReceipts(){try{const a=JSON.parse(localStorage.getItem(RECEIPT_KEY)||'[]');if(!Array.isArray(a))return [];if(a[1]?.cards?.some(c=>c.reserved||!c.id))delete a[1];return a;}catch{return [];}}
+ function readReceipts(){try{const a=JSON.parse(localStorage.getItem(RECEIPT_KEY)||'[]');if(!Array.isArray(a))return [];if(a[1]?.cards?.some(c=>c.reserved||!c.id))delete a[1];if(a[0]?.cards?.some(c=>c.id==='weapon-designed-refrigerant-bassa-marea')&&/anteprima/i.test(a[0].note||''))a[0]={...a[0],preview:true,note:'Anteprima: carta da definire. Nessun accredito.'};return a;}catch{return [];}}
  function remember(i,result){receipts[i]=result;try{localStorage.setItem(RECEIPT_KEY,JSON.stringify(receipts));}catch{}}
  if(boat){st[1]=boatProgress();if(st[1]>0)write(st,true);}
  const d=n('dialog','cc-scena');d.id='camera-della-conchiglia';d.setAttribute('aria-label','Camera della Conchiglia');

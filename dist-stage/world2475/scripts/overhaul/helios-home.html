@@ -367,3 +367,16 @@ if(document.body.classList.contains('official-embedded')){
 <!-- R80 reward hook --><script defer src="../../../r80-rewards/reward-fx.js"></script>
 
 <script defer data-eclissi-r81 src="../../../soundscape-r81/runtime.js"></script>
+
+<style id="eclissi-r112-terrazze-home">
+/* Same layered authored shop/hangar silhouettes; stone from the approved valley, not newly invented building art. */
+main:not(.interior) button[data-edificio-home="shop"]:has(img[data-plot="shop"]:is([src$="shop-2.webp"],[src$="shop-3.webp"],[src$="shop-4.webp"],[src$="shop-5.webp"])),
+main:not(.interior) button[data-edificio-home="hangar"]:has(img[data-plot="hangar"]:is([src$="hangar-2.webp"],[src$="hangar-3.webp"])){isolation:isolate;--r112-apron-depth:12%;--r112-apron-lift:1;}
+main:not(.interior) button[data-edificio-home="shop"]:has(img[data-plot="shop"]:is([src$="shop-2.webp"],[src$="shop-3.webp"],[src$="shop-4.webp"],[src$="shop-5.webp"]))::before,
+main:not(.interior) button[data-edificio-home="hangar"]:has(img[data-plot="hangar"]:is([src$="hangar-2.webp"],[src$="hangar-3.webp"]))::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;left:1.6%;right:1.6%;height:28%;bottom:-10%;
+ background-image:linear-gradient(to bottom,#4b371f26 0 62%,#31271e96 83%,#30291a 96%),url('./helios-valley.webp');background-repeat:no-repeat;background-size:100% 100%,820% 2850%;background-position:center,50.4% 50.5%;
+ clip-path:polygon(0 26%,25% 7%,98% 0,100% 26%,91% 61%,44% 88%,9% 100%,0 67%);filter:drop-shadow(0 2px 2px #172318a0);transform-origin:left center;transform:scale(var(--r112-apron-lift));}
+main:not(.interior) button[data-edificio-home="shop"]:has(img[data-plot="shop"]:is([src$="shop-2.webp"],[src$="shop-3.webp"],[src$="shop-4.webp"],[src$="shop-5.webp"]))[aria-pressed=true],main:not(.interior) button[data-edificio-home="hangar"]:has(img[data-plot="hangar"]:is([src$="hangar-2.webp"],[src$="hangar-3.webp"]))[aria-pressed=true]{--r112-apron-lift:.93;}
+@media (max-width:430px){main:not(.interior) button[data-edificio-home][aria-pressed=true]{--r112-apron-lift:.948;}}
+</style>

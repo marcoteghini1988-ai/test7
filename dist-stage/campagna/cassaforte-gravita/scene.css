@@ -213,3 +213,6 @@
 .gv-frame button.gv-key{transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(var(--gv-key-sx,1),var(--gv-key-sy,1))!important;transform-origin:50% 50%}
 .gv-frame button.gv-seat:focus-visible{outline:2px solid #e8d5ff!important;outline-offset:3px;border-radius:50%!important}
 @media(prefers-reduced-motion:reduce){.gv-pane[data-motion=turn] .gv-r10-rotor{animation:none;transform:rotate(90deg)}}
+
+/* R112 puzzle geometry */
+.gv-scena .gv-key{top:clamp(65%,81%,calc(100% - 118px));}

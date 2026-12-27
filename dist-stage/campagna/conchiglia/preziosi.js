@@ -13,7 +13,7 @@ const ordinary=[
 ];
 const trailing=card('weapon-conchiglia-idrante-l','Idrante','Leggendaria','idrante-face');
 window.ConchigliaPremi=Object.freeze({async open(i,eco){
- if(i===0)return {ok:true,cards:[ordinary[3]],note:'Anteprima di una carta Acqua rara. Nessuna carta accreditata nel collaudo.'};
+ if(i===0)return {ok:true,cards:[ordinary[3]],note:'Anteprima: carta da definire. Nessun accredito.'};
  if(i===1){
   const result=await window.frameElement?.conchigliaWallet?.claimPack();
   if(!result?.ok)return {ok:false,reason:result?.reason||'portafoglio'};

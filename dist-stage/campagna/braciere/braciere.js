@@ -91,7 +91,7 @@ function open({onClose}={}){
  function render(){
   d.dataset.fase=phase;d.dataset.vinti=String(won.size);d.dataset.incontro=busy?'movimento':dialogue?'dialogo':'libero';
   hall.hidden=phase==='secret';terrace.hidden=phase==='hall';
-  actors.forEach((a,i)=>{a.hidden=phase==='secret';a.disabled=busy||dialogue||held||phase!=='hall'||won.has(i)||i!==won.size;a.dataset.defeated=String(won.has(i));a.setAttribute('aria-label',guardians[i].name+(won.has(i)?', prova superata':i===won.size?', Sfida':', custode in attesa'));});
+  actors.forEach((a,i)=>{a.hidden=phase==='secret';a.disabled=busy||dialogue||held||phase!=='hall'||won.has(i)||i!==won.size;a.dataset.active=String(i===won.size&&phase==='hall'&&!dialogue&&!busy);a.dataset.defeated=String(won.has(i));a.setAttribute('aria-label',guardians[i].name+(won.has(i)?', prova superata':i===won.size?', Sfida':', custode in attesa'));});
   flames.forEach((f,i)=>f.dataset.active=String(Math.floor(i/2)<won.size));
   entry.hidden=phase!=='hall'||won.size!==3||busy;
   altar.hidden=phase==='hall';altar.disabled=phase!=='secret'||busy||held;

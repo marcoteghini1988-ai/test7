@@ -146,8 +146,8 @@
   for(const node of people.querySelectorAll('button.persona')){
    const parts=[node,...node.querySelectorAll('.stemma,.stemma-sfida,.area-figura')].map(e=>e.getBoundingClientRect());
    const hides=isStreetBlocker(parts,doors);
-   node.toggleAttribute('data-blocca-passaggio',hides);
-   node.inert=hides;
+   node.toggleAttribute('data-blocca-passaggio',false);
+   node.inert=false;
   }
  }
  const watched=new MutationObserver(schedule);
@@ -159,5 +159,6 @@
 })();</script><script defer src="./centrali/depositi-territori.js"></script>
 <script type="module" src="./rimessa-acqua/rimessa.mjs"></script>
 <script defer data-eclissi-r81 src="../soundscape-r81/runtime.js"></script>
+<script defer src="./r112-city-refine.js"></script>
 </body>
 </html>

@@ -246,7 +246,21 @@ function open({onClose,eco,onUpdate}={}){
 
  async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;steps[i].el.dataset.motion='open';if(!window.EclissiRewardFx?.chestOpen('vento'))sound('apre');await new Promise(r=>setTimeout(r,reduced.matches?30:700));if(dead)return;st[i]=3;save();busy=false;refresh();delete steps[i].el.dataset.motion;if(i===1){const el=steps[i].el;el.dataset.motion='pack';say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}if(!r?.ok){st[i]=2;save();refresh();say(r?.reason==='capienza'?'Libera spazio nei due depositi della Centrale per ricevere 30+30.':'Premio non disponibile. Riprova.');return}remember(i,r);onUpdate?.();receipt(r,i);}
  for(let i=0;i<4;i++){const el=n('div','cc-pane vw-pane'),frame=n('div','vw-frame'),photo=im('vw-photo',art('sala-'+(i+1))),door=im('vw-door',art('porta')),track=n('div','vw-door-track'),seat=b('vw-seat','Inserisci il frammento'),key=b('vw-key','Frammento '+(i===1?'speciale':'comune')),cart=b('vw-cart','Apri il baule'),foil=b('vw-foil','Apri il pacchetto');
-  seat.append(n('span','vw-socket '+(i===1?'special':'common')),im('vw-installed-gem',art(i===1?'frammento-speciale':'frammento-comune')));key.append(im('vw-gem',art(i===1?'frammento-speciale':'frammento-comune')));cart.append(im('vw-cart-img',art('baule')),im('vw-cart-open',art('baule-aperto')));foil.append(im('vw-pack',packet()));
+  seat.append(n('span','vw-socket '+(i===1?'special':'common')),im('vw-installed-gem',art(i===1?'frammento-speciale':'frammento-comune')));key.append(im('vw-gem',art(i===1?'frammento-speciale':'frammento-comune')));
+ // R112: native drag retains the same capture/release. Match the physical
+ // recess/installed texture instead of teleporting a large crystal to it.
+ const r112socket=seat.querySelector('.vw-socket');
+ 
+ const r112gem=key.querySelector('.vw-gem');
+ key.addEventListener('pointermove',ev=>{
+   if(!key.hasPointerCapture(ev.pointerId)||!r112gem)return;
+   const target=r112socket?.getBoundingClientRect()||seat.getBoundingClientRect(), rest=key.offsetWidth||60;
+   const distance=Math.hypot(ev.clientX-(target.left+target.width/2),ev.clientY-(target.top+target.height/2));
+   const fit=Math.max(.22,Math.min(1,target.width/rest)), a=Math.max(0,Math.min(1,1-distance/Math.max(56,rest*1.6)));
+   key.style.setProperty('--r112-frag-scale',String(1+(fit-1)*a*a*(3-2*a)));
+ });
+ for(const evt of ['pointerup','pointercancel','lostpointercapture'])key.addEventListener(evt,()=>key.style.removeProperty('--r112-frag-scale'));
+ cart.append(im('vw-cart-img',art('baule')),im('vw-cart-open',art('baule-aperto')));foil.append(im('vw-pack',packet()));
   el.style.setProperty('--vw-room-art','url('+art('sala-'+(i+1))+')');track.append(door);frame.append(photo,track,seat,key,cart,foil);r4Mechanism(el,frame,photo,track,seat,cart,i);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};el.dataset.room=String(i+1);steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
  d.append(world,hdr,status,nav,overlay);d.dataset.cittaUniforme='';exit.dataset.cittaRoomBack='';hdr.querySelector('h2').dataset.cittaRoomTitle='';document.body.append(d);
  world.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button!==0||busy||mode)return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};world.setPointerCapture(e.pointerId)});world.addEventListener('pointerup',e=>{if(swipe?.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3)go(index+(dx<0?1:-1))});world.addEventListener('pointercancel',()=>{swipe=null});

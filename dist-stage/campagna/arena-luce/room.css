@@ -197,3 +197,12 @@
 .fa-room[data-arena-approach=true] :is(.fa-door,.fa-rostrum){visibility:hidden!important;pointer-events:none!important}
 .arena-elementare-native .fa-commands{display:flex;align-items:center;justify-content:center;gap:.45rem}.arena-elementare-native .fa-commands .fa-action{min-width:0!important;flex:0 1 auto;padding-inline:1.3rem}.arena-elementare-native .fa-commands .fa-info{pointer-events:auto;min-width:0!important;padding-inline:1.25rem}
 .arena-elementare-native .fa-rules:not([hidden]){position:absolute;z-index:18;inset:auto 8% 12%;width:auto;transform:none;padding:1.25rem;pointer-events:auto;max-height:65%;overflow:auto;background:rgba(13,28,34,.97);color:#e6f4f2;border:1px solid #63c0b5;border-radius:12px;box-shadow:0 8px 30px #000b;text-align:center}.arena-elementare-native .fa-rules p{line-height:1.45}.arena-elementare-native .fa-rules[hidden]{display:none!important}
+
+/* R112: no duplicate portal text above the physical door or under player HUD. */
+html body dialog.fa-room[open] .fa-sign{top:max(calc(var(--arena-hud-clear,0px) + 10px),calc(env(safe-area-inset-top,0px) + 10px))!important;min-height:44px!important;width:min(calc(100% - 112px),520px)!important;background:none!important;border:none!important;box-shadow:none!important;text-align:center}
+html body dialog.fa-room[open] .fa-sign h2{font:700 clamp(15px,4.0vw,24px)/1.16 Georgia,serif!important;white-space:normal!important;text-shadow:0 2px 6px #000!important}
+html body dialog.fa-room[open] .fa-door-name{display:none!important}
+html body dialog.fa-room[open] .fa-rostrum .fa-name{font:700 clamp(17px,4.2vw,25px)/1.15 Georgia,serif!important;text-shadow:0 2px 6px #000,0 1px 5px #000!important}
+html body dialog.fa-room[open] .fa-rules:not([hidden]){position:absolute!important;z-index:18!important;inset:auto auto max(8%,env(safe-area-inset-bottom)) 50%!important;transform:translateX(-50%)!important;width:min(88%,410px)!important;box-sizing:border-box!important;max-height:44%!important;overflow:auto!important;padding:clamp(12px,2.8vw,20px)!important;background:linear-gradient(155deg,#173b3df0,#10252bea)!important;border:1px solid #c5a36d!important;border-radius:12px!important;box-shadow:0 6px 24px #0008!important;text-align:center!important}
+html body dialog.fa-room[open] .fa-rules p{font-size:clamp(12px,3vw,16px)!important;line-height:1.35!important;margin:.42em 0}
+html body dialog.fa-room[open] .fa-speech-portrait{object-fit:contain!important;object-position:center bottom!important;background:none!important}

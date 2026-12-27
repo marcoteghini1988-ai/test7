@@ -90,3 +90,10 @@ dialog.castello-scene button.castello-btn,dialog.fuoco-cantiere .fc-action,dialo
 .fuoco-cantiere[data-mode=moving] .fc-cabina{transition:none!important;will-change:transform;pointer-events:none}
 
 .fuoco-cantiere[data-mode=moving] .fc-cabina{inset:auto 2% -2% 2%;width:96%;height:auto;max-height:37%;object-fit:contain;object-position:center bottom}
+
+/* R112 puzzle geometry */
+
+/* Mount the existing brass lock on the right edge of the gate, clear of the
+   chest placed directly in front of the centre. */
+.fuoco-cantiere .fc-lock{left:64.5%;top:54.3%;width:6%;height:6%}
+

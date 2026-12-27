@@ -11,6 +11,7 @@
   const shell=new URL('../collaudo/officine/',current.src);
   if(shell.origin!==location.origin)return false;
   shell.searchParams.set('c',city);shell.searchParams.set('incorporata','1');
+  const lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('eclissi_lang')||'it';shell.searchParams.set('lang',lang);
   const dialog=document.createElement('dialog');
   dialog.className='officina-urbana-staging';dialog.setAttribute('aria-label',label);
   dialog.style.cssText='padding:0;border:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;overflow:hidden;background:#141512';
@@ -25,7 +26,7 @@
    frame.style.visibility='hidden';
    progress.setAttribute('role','status');
    progress.style.cssText='position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:1rem;gap:.8rem;background:#141512;color:#f0dfb8;font:600 1rem system-ui';
-   progress.textContent='Apertura: '+label+'…';
+   progress.textContent=(lang==='en'?'Opening: ':'Apertura: ')+label+'…';
   }
   let watchdog, failedOnce=false;
   function failed(){

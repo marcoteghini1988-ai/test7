@@ -1,0 +1,15 @@
+{
+  "result": "OBSERVED",
+  "injected": 2,
+  "report": [
+    {
+      "mode": "native",
+      "city": "terra",
+      "fixture": "local only, seeded 9 real-history slots, deterministic weakening before live engine turns",
+      "status": "FAIL",
+      "error": "Error: Missing arena entrance: LV\n100\nCollaudo QA Fulmine Luce\nLOADOUT\nINVENTORY\nSETTINGS\nVoltèra\nCittà Luce\nCittà Acqua\nCittà Ombra\nCittà Metallo\nCittà Ghiaccio\nCittà Vento\nCittà Fuoco\nCittà Gravità\nCittà Terra\nHome"
+    }
+  ],
+  "errors": [],
+  "dialogs": []
+}

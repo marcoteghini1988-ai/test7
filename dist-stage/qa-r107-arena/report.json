@@ -9,7 +9,7 @@
       "renderer": "webgl",
       "models": 2,
       "center": 0.5,
-      "widthFraction": 0.7200000000000002,
+      "widthFraction": 0.7200000000000001,
       "ground": "grounded",
       "interaction": "dialogue shown"
     },
@@ -21,7 +21,7 @@
       "renderer": "webgl",
       "models": 2,
       "center": 0.5,
-      "widthFraction": 0.72,
+      "widthFraction": 0.7200000000000001,
       "ground": "grounded",
       "interaction": "dialogue shown"
     },
@@ -45,7 +45,7 @@
       "renderer": "webgl",
       "models": 2,
       "center": 0.5,
-      "widthFraction": 0.7199999999999998,
+      "widthFraction": 0.7200000000000001,
       "ground": "airborne",
       "interaction": "dialogue shown"
     },
@@ -81,7 +81,7 @@
       "renderer": "webgl",
       "models": 2,
       "center": 0.5,
-      "widthFraction": 0.7200000000000004,
+      "widthFraction": 0.72,
       "ground": "airborne",
       "interaction": "dialogue shown"
     },
@@ -105,7 +105,7 @@
       "renderer": "webgl",
       "models": 2,
       "center": 0.5,
-      "widthFraction": 0.7199999999999998,
+      "widthFraction": 0.7200000000000001,
       "ground": "grounded",
       "interaction": "dialogue shown"
     },
@@ -117,7 +117,7 @@
       "renderer": "webgl",
       "models": 2,
       "center": 0.5,
-      "widthFraction": 0.7199999999999998,
+      "widthFraction": 0.7200000000000002,
       "ground": "grounded",
       "interaction": "dialogue shown"
     },
@@ -129,7 +129,7 @@
       "renderer": "webgl",
       "models": 2,
       "center": 0.5,
-      "widthFraction": 0.625083323348356,
+      "widthFraction": 0.7200000000000001,
       "ground": "grounded",
       "interaction": "dialogue shown"
     },
@@ -141,7 +141,7 @@
       "renderer": "webgl",
       "models": 2,
       "center": 0.5,
-      "widthFraction": 0.6487778806402853,
+      "widthFraction": 0.72,
       "ground": "grounded",
       "interaction": "dialogue shown"
     },
@@ -153,7 +153,7 @@
       "renderer": "webgl",
       "models": 2,
       "center": 0.5,
-      "widthFraction": 0.5960885629741354,
+      "widthFraction": 0.7200000000000001,
       "ground": "airborne",
       "interaction": "dialogue shown"
     },
@@ -165,7 +165,7 @@
       "renderer": "webgl",
       "models": 2,
       "center": 0.5,
-      "widthFraction": 0.6314337072760122,
+      "widthFraction": 0.7200000000000004,
       "ground": "airborne",
       "interaction": "dialogue shown"
     },
@@ -177,7 +177,7 @@
       "renderer": "webgl",
       "models": 2,
       "center": 0.5,
-      "widthFraction": 0.5887110086123035,
+      "widthFraction": 0.7200000000000001,
       "ground": "airborne",
       "interaction": "dialogue shown"
     },
@@ -189,7 +189,7 @@
       "renderer": "webgl",
       "models": 2,
       "center": 0.5,
-      "widthFraction": 0.7050585055160791,
+      "widthFraction": 0.7200000000000001,
       "ground": "airborne",
       "interaction": "dialogue shown"
     },
@@ -201,7 +201,7 @@
       "renderer": "webgl",
       "models": 2,
       "center": 0.5,
-      "widthFraction": 0.5625549409797255,
+      "widthFraction": 0.7200000000000004,
       "ground": "airborne",
       "interaction": "dialogue shown"
     },
@@ -225,7 +225,7 @@
       "renderer": "webgl",
       "models": 2,
       "center": 0.5,
-      "widthFraction": 0.6406977192082052,
+      "widthFraction": 0.7200000000000001,
       "ground": "grounded",
       "interaction": "dialogue shown"
     },
@@ -237,7 +237,7 @@
       "renderer": "webgl",
       "models": 2,
       "center": 0.5,
-      "widthFraction": 0.6591390398580158,
+      "widthFraction": 0.7200000000000003,
       "ground": "grounded",
       "interaction": "dialogue shown"
     }

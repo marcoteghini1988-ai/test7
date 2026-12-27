@@ -198,3 +198,10 @@ body dialog[data-citta-uniforme] .cc-top{position:static!important}
 @keyframes wind-r7-pack{0%{top:calc(var(--r4-lip) - 8%);transform:translate(-50%,-50%) scale(.3);opacity:0}32%{opacity:1}100%{top:calc(var(--r4-lip) - 20%);transform:translate(-50%,-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){.vw-scena .vw-pane[data-motion=arrive] .vw-frame .vw-cart,.vw-scena .vw-r7-groundshadow{animation:none!important}.vw-scena .vw-r7-canopy{display:none!important}}
 
+
+/* R112 puzzle geometry */
+
+.vw-scena .vw-frame button.vw-key{transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(var(--r112-frag-scale,1))!important;transform-origin:center}
+.vw-scena .vw-frame .vw-key{top:clamp(65%,81%,calc(100% - 118px));}
+
+

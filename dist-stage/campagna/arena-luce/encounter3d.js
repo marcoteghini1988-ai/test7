@@ -62329,7 +62329,7 @@ async function makeEncounter(canvas,base,signal,localEncounter){
    ['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/character-art-compact/boss-character-17.glb',-.197,0,floorDepth.soreno,.174,.18,false],
    ['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/mother-art-compact/L01-Leggendaria.glb',.156,.027,floorDepth.voltillery,.085,-.37,true]
   ].map(async ([file,x,y,z,height,angle,hover],i)=>{
-   if(localEncounter)file=localEncounter.models[i];if(!file)return null;const isMother=i===1;hover=isMother&&localEncounter?.airborne===true;x=isMother?(localEncounter?.models?.[0]===null?0:.10):-.13;y=hover?.025:0;z=floorDepth.soreno+(isMother?.006:0);
+   if(localEncounter)file=localEncounter.models[i];if(!file)return null;const isMother=i===1;hover=isMother&&localEncounter?.airborne===true;x=isMother?(localEncounter?.models?.[0]===null?0:.17):-.18;y=hover?.025:0;z=floorDepth.soreno+(isMother?.006:0);
    const gltf=await loader.loadAsync(source(base,file));
    if(disposed||signal.aborted){disposeAsset(gltf.scene);return null;}
    const sceneRoot=gltf.scene;sceneRoot.updateMatrixWorld(true);

@@ -75,7 +75,7 @@ export async function makeEncounterCPU(canvas,base,signal,{loader,Box3,Vector3,d
  function draw(){
   if(disposed||!layout||!w||!h)return;
   ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);lastTarget=null;if(!visible)return;
-  const y=layout.y,raw=sprites.map((s,i)=>s?{s,i,offset:i===0?-.60:(sprites[0] ? .45 : 0)}:null).filter(Boolean);if(!raw.length)return;
+  const y=layout.y,raw=sprites.map((s,i)=>s?{s,i,offset:i===0?-.76:(sprites[0] ? .63 : 0)}:null).filter(Boolean);if(!raw.length)return;
   const lo=Math.min(...raw.map(({s,offset})=>s.minX+offset)),hi=Math.max(...raw.map(({s,offset})=>s.minX+s.w+offset)),H=Math.min(layout.height,w*.72/(hi-lo)),x=layout.x-(lo+hi)*.5*H;
   function shadow(cx,cy,rx,ry){const g=ctx.createRadialGradient(cx,cy,0,cx,cy,rx);g.addColorStop(0,'rgba(8,10,16,.50)');g.addColorStop(1,'rgba(8,10,16,0)');ctx.save();ctx.translate(cx,cy);ctx.scale(1,ry/rx);ctx.translate(-cx,-cy);ctx.fillStyle=g;ctx.fillRect(cx-rx,cy-rx,rx*2,rx*2);ctx.restore();}
   function put(s,px,py){ctx.drawImage(s.canvas,px+s.minX*H,py+s.minY*H,s.w*H,s.h*H);}

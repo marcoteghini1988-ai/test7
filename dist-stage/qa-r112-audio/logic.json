@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "tests": [
+    "cold original UI; release generation invalidates pending cue",
+    "exclusive Home→Acqua→interior→exterior loop; zero SFX independent of music",
+    "actual R92 fallback guard rejects both active city and active Home iframe",
+    "all 9 original pack cues cold/offline decode and playback, hidden ancestor silent",
+    "actual Fulmine outside/rain prior boss; tower/hidden exact zero; stable outdoor dry",
+    "actual thunder hook preboss + stable postboss, no indoor thunder"
+  ],
+  "decoded": 21,
+  "started": 26,
+  "stopped": 16,
+  "net": 10,
+  "scope": "exact installed code, WebAudio interface mock; no acoustic claim. Native separate."
+}

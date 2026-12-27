@@ -203,3 +203,10 @@
 .ig-scena .ig-pane[data-motion=pack] .ig-foil{animation:pf-pack .85s cubic-bezier(.15,.83,.3,1) both}
 @keyframes pf-pack{0%{top:68%;transform:translate(-50%,-50%) scale(.35);opacity:0}32%{opacity:1}100%{top:55%;transform:translate(-50%,-50%) scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.ig-scena .pf-ice-piece,.ig-scena .ig-installed-gem{animation:none!important}}
+
+/* R112 puzzle geometry */
+
+.ig-scena .ig-frame button.ig-key{transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(var(--r112-frag-scale,1))!important;transform-origin:center}
+.ig-scena .ig-frame .ig-key{top:clamp(65%,81%,calc(100% - 118px));}
+
+

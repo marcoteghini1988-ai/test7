@@ -89,18 +89,18 @@ const names={
    "zh": "睡莲市场"
   },
   "locks": {
-   "en": "Three Prisms Chamber",
-   "de": "Kammer der drei Prismen",
-   "es": "Cámara de los Tres Prismas",
-   "fr": "Chambre des trois prismes",
-   "zh": "三棱镜室"
+   "en": "Four Reflections Chamber",
+   "de": "Kammer der vier Reflexionen",
+   "es": "Cámara de los Cuatro Reflejos",
+   "fr": "Chambre des quatre reflets",
+   "zh": "四重倒影室"
   },
   "salvage": {
-   "en": "Mirror Yard",
-   "de": "Spiegelbauplatz",
-   "es": "Obra de los Espejos",
-   "fr": "Chantier des miroirs",
-   "zh": "镜面工地"
+   "en": "Hall of Choices",
+   "de": "Halle der Entscheidungen",
+   "es": "Sala de las Decisiones",
+   "fr": "Salle des choix",
+   "zh": "抉择大厅"
   }
  },
  "acqua": {
@@ -191,11 +191,11 @@ const names={
    "zh": "蜡烛市场"
   },
   "locks": {
-   "en": "Hall of Three Seals",
-   "de": "Halle der drei Siegel",
-   "es": "Sala de los Tres Sellos",
-   "fr": "Salle des trois sceaux",
-   "zh": "三印大厅"
+   "en": "Hall of Four Seals",
+   "de": "Halle der vier Siegel",
+   "es": "Sala de los Cuatro Sellos",
+   "fr": "Salle des quatre sceaux",
+   "zh": "四印大厅"
   },
   "salvage": {
    "en": "Keeper’s House",
@@ -709,7 +709,7 @@ const messages={
 const key=new URLSearchParams(location.search).get('lang')||'it';
 let lang=Object.hasOwn(messages,key)?key:'it';
 const t={...messages[lang]};
-const name=(city,id,fallback)=>names[city]?.[id]?.[lang]||fallback;
+const approvedIT={luce:{locks:'Camera dei Quattro Riflessi',salvage:'Sala delle Scelte'},ombra:{locks:'Sala dei Quattro Suggelli'}};const name=(city,id,fallback)=>lang==='it'?(approvedIT[city]?.[id]||fallback):(names[city]?.[id]?.[lang]||fallback);
 function panel(app,plate,refresh){
  const host=document.createElement('div');
  host.hidden=true;

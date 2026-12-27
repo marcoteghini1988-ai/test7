@@ -4,7 +4,7 @@
  if(!window.__eclissiStageStorage)return;
  const here=new URL('./',document.currentScript.src),reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  const motionNames={
-  acqua:[['volt-centrale',.20,.66,.145,1,'Legge il misuratore portatile della pressione'],['work-ghiaccio',.075,.52,.11,1,'Confronta la pressione con lo strumento di misura']],
+  acqua:[['volt-centrale',.20,.66,.145,1,'Legge il misuratore portatile della pressione'],['work-ghiaccio',.13,.77,.11,1,'Confronta la pressione con lo strumento di misura']],
   ghiaccio:[['work-ghiaccio',.20,.745,.15,1,'Misura la temperatura del serbatoio'],['home-hangar',.79,.79,.153,-1,'Verifica i valori del circuito frigorifero']],
   vento:[['work-vento',.19,.715,.15,1,'Controlla i valori del sistema pneumatico'],['volt-officina',.80,.71,.15,-1,'Controlla la velocità delle pale sul tablet']],
   terra:[['work-terra',.20,.795,.15,1,'Misura la resa della vena mineraria'],['home-events',.80,.75,.153,-1,'Controlla il sensore geotermico']],
@@ -17,8 +17,8 @@
  const workshopNames={acqua:['home-hangar','work-vento'],ombra:['work-gravita','volt-officina'],metallo:['work-metallo','home-arena'],fuoco:['work-fuoco','work-terra'],ghiaccio:['work-ghiaccio','work-vento'],vento:['work-vento','volt-centrale'],terra:['work-terra','home-events'],gravita:['work-gravita','home-crypt']};
  const localNames=new Set(['luce-support','luce-mother','luce-crediti','luce-energia']);
  const image=(name,playing)=>new URL((localNames.has(name)?'luce-r7/':'../npc-motion/')+name+(playing?'':'-still')+'.webp',here).href;
- function swap(img,name,on){
-  const url=image(name,false);
+ function swap(img,name,on,allowMotion=false){
+  const url=image(name,allowMotion&&on&&!reduced.matches);
   if(img.src!==url)img.src=url;
  }
  function imgNode(){let i=document.createElement('img');i.alt='';i.draggable=false;i.decoding='async';i.addEventListener('load',()=>i.dataset.ready='true');return i;}
@@ -38,7 +38,7 @@
   if(!node._r7Bound){node._r7Bound=true;node._r7Resize=new ResizeObserver(()=>layout(pane,node,art,cfg,city,type));node._r7Resize.observe(pane);art.addEventListener('load',()=>layout(pane,node,art,cfg,city,type));node._r7Art=art;tracked.add(node);}
   layout(pane,node,art,cfg,city,type);
   // The pane holds a different independent actor. Only the active one animates.
-  const room=pane.closest('.cdt-room');swap(node.firstElementChild,cfg[0],room.open&&room.dataset.chamber===pane.dataset.view);
+  const room=pane.closest('.cdt-room');swap(node.firstElementChild,cfg[0],room.open&&room.dataset.chamber===pane.dataset.view,true);
  }
  function layout(pane,node,art,cfg,city,type){
   const w=pane.clientWidth,h=pane.clientHeight;if(!w||!h)return;
@@ -48,13 +48,13 @@
   if(city==='acqua'&&aw>ah){
    // The wide plates place the walkway differently from the authored portraits.
    if(type===0){x=.19;y=.70;size=.17;}
-   else{x=.085;y=.68;size=.13;}
+   else{x=.105;y=.89;size=.12;}
   }
-  const fh=Math.min(h*.21,box.h*size),fx=box.x+box.w*x,fy=box.y+box.h*y;
+  const fh=Math.min(h*.19,box.h*size),fx=box.x+box.w*x,fy=Math.min(h*.88,box.y+box.h*y);
   // In a wide viewport the image can be cropped vertically. Keep the sprite's
   // foot on the visible floor; if an entire work station lies outside the crop,
   // don't draw a floating worker on top of the control panel or beyond the wall.
-  const visible=fx>fh*.22&&fx<w-fh*.22&&fy>fh&&fy<h*.98;
+  const visible=fx>fh*.26&&fx<w-fh*.26&&fy>fh&&fy<h*.94;
   node.hidden=!visible;
   if(visible){let css=node.style;css.left=px(fx);css.top=px(fy);css.height=px(fh);css.setProperty('--r7-direction',String(face));}
  }

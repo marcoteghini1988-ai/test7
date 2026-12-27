@@ -56,14 +56,14 @@ function resize(s){
  const rect=s.cell.getBoundingClientRect();
  if(!rect.width||!rect.height)return;
  s.width=rect.width;s.height=rect.height;
- const h=clamp(rect.height*s.p[5]/100,70,152),w=rect.width*(s.p[2]-s.p[0]+14)/100;
+ const h=clamp(rect.height*(s.p[5]+.8)/100,76,165),w=rect.width*(s.p[2]-s.p[0]+14)/100;
  const loops=clamp(Math.round((w/(h/DATA.ortho)-metres('start')-metres('stop'))/metres('walk')),1,7);
  if(loops!==s.loops){s.elapsed*=durationFrames(DATA,loops)/durationFrames(DATA,s.loops);s.loops=loops;s.frame=null;}
 }
 function paint(s){
  if(!s.ready||!s.ctx)return;
  const q=frameAt(DATA,s.elapsed,s.idx,reduced.matches,s.loops);
- const [l0,y0,r0,y1,arc,h]=s.p;
+ const [l0,y0,r0,y1,arc,baseHeight]=s.p;const h=baseHeight+.8;
  // Keep the worker along the outer edges of the real side benches, outside the
  // circular safety screen. Raised wall may occlude the feet, not the whole body.
  const lx=l0-7,ly=y0+1.5,rx=r0+7,ry=y1+1.5;
@@ -74,7 +74,7 @@ function paint(s){
  const x=lx+(rx-lx)*t;
  const y=ly+(ry-ly)*f-arc*Math.sin(Math.PI*f)+(q.y-53.8)*.55;
  const depth=(y-(ly+ry)/2)*.24;
- const margin=s.width&&s.height ? (clamp(s.height*(h+depth)/100,70,152)*.375+3+Math.max(0,(s.width-innerWidth)/2))*100/s.width : 13;
+ const margin=s.width&&s.height ? (clamp(s.height*(h+depth)/100,76,165)*.375+3+Math.max(0,(s.width-innerWidth)/2))*100/s.width : 13;
  s.node.style.left=clamp(x,margin,100-margin).toFixed(3)+'%';s.node.style.top=y.toFixed(3)+'%';
  s.node.style.setProperty('--tech-height',(h+depth).toFixed(3)+'%');
  if(s.frame!==q.frame||s.flip!==q.flip){

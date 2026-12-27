@@ -122,7 +122,7 @@
  q('#apri-home').addEventListener('click',exit);
  function updateAmbient(){
    if(!cfg)return;
-   const useWide=(['luce','ghiaccio','ombra'].includes(slug)?luceWide.matches:wide.matches)&&!!cfg.wideBackground, url=useWide?cfg.wideBackground:cfg.background;
+   const useWide=(slug==='vento'?matchMedia('(min-aspect-ratio: 2/3)').matches:['luce','ghiaccio','ombra'].includes(slug)?luceWide.matches:wide.matches)&&!!cfg.wideBackground, url=useWide?cfg.wideBackground:cfg.background;
    if(ambient.dataset.url!==url){
      ambient.dataset.url=url;
      ambient.onerror=()=>{if(ambient.getAttribute('src')!==cfg.background){ambient.onerror=null;ambient.dataset.url=cfg.background;setArt(ambient,cfg.background);app.dataset.pianoLargo='false';}};
@@ -130,7 +130,7 @@
    }
    app.dataset.pianoLargo=String(useWide&&ambient.getAttribute('src')===cfg.wideBackground);
  }
- wide.addEventListener('change',updateAmbient);luceWide.addEventListener('change',()=>{if(['luce','ghiaccio','ombra'].includes(slug))updateAmbient();});
+ wide.addEventListener('change',updateAmbient);matchMedia('(min-aspect-ratio: 2/3)').addEventListener('change',()=>{if(slug==='vento')updateAmbient()});luceWide.addEventListener('change',()=>{if(['luce','ghiaccio','ombra'].includes(slug))updateAmbient();});
  function updateLayout(){
    cancelAnimationFrame(layoutRaf);
    layoutRaf=requestAnimationFrame(()=>{
@@ -499,10 +499,10 @@
      const centraleADueDepositi=central&&!!eco.plantDeposits;
      const luceCentral=central&&(slug==='luce'||centraleADueDepositi),scelte=slug==='luce'&&it.id==='salvage';
      text(caption,scelte?(done?'Restaurato · Sala delle Scelte':'Sala delle Scelte · in rovina'):luceCentral?'Centrale · '+(luceRebuilding?'ricostruzione in corso':done?'ricostruita':'in rovina'):central?'Centrale · '+(resource.level?'livello '+resource.level+' di 3':'in rovina'):done?'Restaurato · '+E.roles[it.role]:E.roles[it.role]+(repairable(it)?' · in rovina':''));
-     text(title,it.name);
+     text(title,CityJade.name(slug,it.id,it.name));
      const stato=arena&&!open?'Arena chiusa: servono nove vittorie distinte ('+wins.size+'/9).':
                  !done&&!wonBoss&&!officinaStage?.staged&&repairable(it)?(ponte?.active?'Restauro dopo la vittoria contro il boss.':'Restauro dopo il boss dimostrativo.'):'';
-     text(desc,luceCentral?(luceRebuilding?'Ricostruzione in corso.':(stato||(done?'Produzione e capienza si potenziano all’interno, separatamente in ogni deposito.':'Ricostruisci la centrale per accedere ai depositi.'))):(stato||it.description||'Edificio del villaggio.'));
+     text(desc,central?('Produce Crediti ed Energia '+cfg.element+'. '+(luceRebuilding?'Ricostruzione in corso.':done?'Entra per consultare scorte e produzione oraria e migliorare separatamente i due depositi.':'Ricostruisci la Centrale per attivare i due depositi.'+(stato?' '+stato:''))):(stato||it.description||'Edificio del villaggio.'));
      if(central&&!luceCentral){
        const box=bilancioCentrale();aggiornaBilancioCentrale(box,resource);
        actions.append(progressioneCentrale(resource.level),box);
@@ -537,7 +537,7 @@
       level:central&&!luceCentral?resource.level:null,centralStyle:centraleADueDepositi,busy:luceCentral&&luceRebuilding,
       depositAllAtMax:luceCentral&&done&&Object.values(eco.plantDeposits?.snapshot()?.deposits??{})
         .filter(d=>d.level>=4&&d.nextCost===null&&!d.remaining).length===2,buttons,exit:()=>unchoose(true),
-      summary:done?words.done:words.ruin,status:!open?words.locked+' ('+wins.size+'/9)':!done&&!wonBoss&&!officinaStage?.staged?words.boss:''});
+      description:central?(CityJade.lang==='en'?'Produces '+cfg.element+' Credits and Energy. '+(done?'Enter to view stocks, hourly output and each deposit upgrade.':'Rebuild first; production stays off until restoration.'):'Produce Crediti ed Energia '+cfg.element+'. '+(done?'Entra per vedere scorte, produzione oraria e potenziamenti dei due depositi.':'Ricostruisci prima: la produzione resta inattiva fino al restauro.')):undefined,summary:done?words.done:words.ruin,status:!open?words.locked+' ('+wins.size+'/9)':!done&&!wonBoss&&!officinaStage?.staged?words.boss:''});
    }
    if(chosen.type==='guard')actions.append(button('Chiudi',()=>unchoose(true),{alt:true,control:'chiudi'}));
    updateMarkers();updateLayout();
@@ -910,6 +910,13 @@
      }
      syncArenaPhase();
      await imageReady(backdrop,cfg.background);
+     if(slug==='terra'&&window.__eclissiStageStorage===true){
+       // Authored transparent rocky buttress directly below the existing timber
+       // terrace. Original slate/copper rock, bridge, stairway and all volumes stay fixed.
+       const support=document.createElement('img');support.id='terra-foundation-r112';support.alt='';support.draggable=false;support.setAttribute('aria-hidden','true');
+       Object.assign(support.style,{position:'absolute',left:'1.4%',top:'66.2%',width:'32.4%',height:'auto',zIndex:'1',pointerEvents:'none',maskImage:'linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%)'});
+       support.onerror=()=>support.remove();support.src=new URL('./citta/terra/art/fondazione-r112.webp',location.href).href;stage.insertBefore(support,layer);
+     }
      if(slug==='luce'&&arenaStage()){
        const names=['letto-naturale','facciata-restaurata','facciata-danneggiata'];
        try{

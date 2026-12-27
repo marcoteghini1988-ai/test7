@@ -3,9 +3,10 @@
 (()=>{'use strict';
  const app=document.querySelector('#app');if(!app||window.__eclissiR80RoomAudio)return;
  const base=new URL('./audio-r80/',document.currentScript.src),files=['tuono-0','tuono-1','tuono-2','scarica-1','scarica-2','scarica-3','scarica-4'];
- const allowed=key=>{try{return localStorage.getItem('eclissi_muted_'+key)!=='true';}catch{return false;}};
+ const allowed=key=>{try{const p=localStorage.getItem('eclissi_volume_'+key);return p!==null&&p!==''&&Number.isFinite(Number(p))?Number(p)>0:localStorage.getItem('eclissi_muted_'+key)!=='true';}catch{return false;}};
  const src=n=>new URL(n+'.ogg',base).href;
- const presence=()=>!document.hidden&&app.dataset.presente!=='false'&&app.dataset.scena!=='home';
+ const r112FrameVisible=()=>{try{if(document.hidden)return false;let w=window;while(w!==w.top){const f=w.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"],[data-away="true"]'))return false;const b=f.getBoundingClientRect(),cs=w.parent.getComputedStyle(f);if(!b.width||!b.height||cs.display==='none'||cs.visibility==='hidden')return false;w=w.parent}return !w.document.hidden}catch{return false}};
+ const presence=()=>r112FrameVisible()&&app.dataset.presente!=='false'&&app.dataset.scena!=='home';
  const room=()=>!presence()?null:app.dataset.torreInterno==='aperto'?'torre':app.dataset.salaFrammento==='aperta'?'serrature':null;
  const city=()=>presence()&&app.dataset.scena==='citta'&&!document.querySelector('dialog[open]')&&!room()&&!app.hasAttribute('data-mercato-aperto')&&app.dataset.centraleInterno!=='aperto'&&app.dataset.arenaInterno!=='aperto'&&app.dataset.decisioniInterno!=='aperto';
  const locksRoom=()=>({sinistra:1,centro:2,quarta:3,destra:4})[document.querySelector('dialog[open][data-stanza]')?.dataset.stanza]||0;
@@ -58,5 +59,14 @@
  app.addEventListener('fulmine:presenza',sync);window.addEventListener('storage',e=>{if(!e.key||e.key==='eclissi_muted_bgm'||e.key==='eclissi_muted_sfx')sync();});
  document.addEventListener('visibilitychange',sync);document.addEventListener('pointerdown',unlock,true);document.addEventListener('click',unlock,true);document.addEventListener('keydown',unlock,true);
  window.addEventListener('pagehide',()=>{tornDown=true;disposeTrack();stopWhere();nonce++;current=null;sendRoom(null);if(ctx)void ctx.suspend().catch(()=>{});});
- window.addEventListener('pageshow',()=>{tornDown=false;sync();});sync();
+ window.addEventListener('pageshow',()=>{tornDown=false;sync();});function r112WatchFrame(isVisible,onChange){
+ let observers=[],last;
+ const clear=()=>{for(const o of observers)o.disconnect();observers=[];};
+ const refresh=()=>{const now=isVisible();if(now!==last){last=now;onChange(now)}};
+ const start=()=>{clear();last=isVisible();try{let w=window;while(w!==w.top){const f=w.frameElement;if(!f)break;const o=new w.parent.MutationObserver(refresh);for(let n=f;n;n=n.parentElement)o.observe(n,{attributes:true,attributeFilter:['hidden','inert','aria-hidden','data-away','class','style'],childList:true});observers.push(o);w=w.parent}}catch{}};
+ window.addEventListener('pagehide',()=>{clear();last=false;onChange(false)});
+ window.addEventListener('pageshow',()=>{start();onChange(last)});
+ start();
+}
+r112WatchFrame(presence,shown=>{if(shown)sync();else stopWhere()});sync();
 })();

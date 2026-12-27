@@ -267,3 +267,21 @@
 @keyframes cv-hoist-pulley-left-r4{from{transform:rotate(0)}to{transform:rotate(720deg)}}
 @keyframes cv-hoist-pulley-right-r4{from{transform:rotate(0)}to{transform:rotate(-720deg)}}
 @media(prefers-reduced-motion:reduce){.cv-scena .cv-pane[data-motion=arrive] .cv-lift-rider{animation:none!important;transform:none}.cv-scena .cv-pane[data-motion=arrive] .cv-hoist-line::before{animation:none!important;transform:none}.cv-scena .cv-pane[data-motion=arrive] .cv-drum-spin::before,.cv-scena .cv-pane[data-motion=arrive] .cv-pulley-spin img{animation:none!important}}
+
+/* R112 puzzle geometry */
+
+.cv-scena .cv-frame button.cv-key{transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(var(--r112-frag-scale,1))!important;transform-origin:center}
+.cv-scena .cv-frame .cv-key{top:clamp(65%,81%,calc(100% - 118px));}
+
+
+
+/* R112 puzzle geometry */
+
+/* Match cable endpoint to side hook at final position: 29.3 + .484*66.1
+   minus the ceiling anchor 24.5 = 36.8% of the frame. The cord texture
+   winds independently; the clip tracks the load on its continuous curve. */
+.cv-scena .cv-frame .cv-hoist-line{height:73.6%!important;clip-path:inset(0 0 50% 0);z-index:4}
+.cv-scena .cv-pane[data-motion=arrive] .cv-hoist-line{animation:r112-cable-reel var(--cv-hoist-speed,2.8s) var(--cv-hoist-ease,cubic-bezier(.40,0,.60,1)) both}
+@keyframes r112-cable-reel{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 50% 0)}}
+@media(prefers-reduced-motion:reduce){.cv-scena .cv-pane[data-motion=arrive] .cv-hoist-line{animation:none!important}}
+

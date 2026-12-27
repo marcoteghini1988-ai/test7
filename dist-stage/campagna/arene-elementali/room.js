@@ -119,9 +119,9 @@ function open(o){
   const entry=entries[selected];
   tier.textContent=entry.name;
   for(const [key,value] of [['role','slider'],['aria-valuemin','1'],['aria-valuemax','4'],['aria-valuenow',String(selected+1)],['aria-valuetext',entry.name]]){if(duels)viewport.setAttribute(key,value);else viewport.removeAttribute(key);}
-  prize.textContent=entry.id==='wager'?'Puntate in Crediti '+o.element:(gravityHD?'Ricompensa prevista: +':'Vittoria: +')+entry.amount+' Crediti '+o.element;
+  prize.textContent=entry.id==='wager'?(gravityHD?'Puntate · anteprima non attiva':'Puntate in Crediti '+o.element):(gravityHD?'Ricompensa prevista: +':'Vittoria: +')+entry.amount+' Crediti '+o.element;
   enter.textContent=entry.id==='wager'?'Sfida puntata':'Gioca';enter.setAttribute('aria-label',enter.textContent);
-  enter.disabled=entry.id!=='wager'&&(gravityHD||!o.available(entry.id));door.disabled=enter.disabled;
+  enter.disabled=gravityHD||entry.id!=='wager'&&!o.available(entry.id);door.disabled=enter.disabled;if(gravityHD&&duels){enter.textContent='Anteprima';enter.setAttribute('aria-label','Anteprima non giocabile');}
   status.textContent=notice||(duels?s.arenaNotice||(!ready?'Caricamento…':''):state==='rovina'?'Ricostruisci l’Arena in città per visitare gli ingressi.':actorError?'Modelli non caricati. Il dialogo è comunque disponibile.':'');
   if(state==='prima'&&(actorError||gravityHD)&&!speaking)footer.hidden=false;
   if(gravityHD&&state!=='rovina')status.textContent='Event Horizon è ancora in preparazione. Nessuna sfida o premio è simulato.';
@@ -141,7 +141,7 @@ function open(o){
   dispatched=true;line=-1;refresh();const launch=()=>{if(signal.aborted)return;close();o.challenge('boss');};if(orbit?.approach)orbit.approach(launch,resize);else launch();
  }
  function go(){
-  if(dispatched||!rules.hidden||drag?.horizontal||el.dataset.arenaPortalReady!=='true'||phase()!=='aperta'||(entries[selected].id!=='wager'&&(gravityHD||!o.available(entries[selected].id)))||performance.now()-lastSwipe<300||performance.now()-sentAt<750)return;
+  if(gravityHD||dispatched||!rules.hidden||drag?.horizontal||el.dataset.arenaPortalReady!=='true'||phase()!=='aperta'||(entries[selected].id!=='wager'&&(gravityHD||!o.available(entries[selected].id)))||performance.now()-lastSwipe<300||performance.now()-sentAt<750)return;
   sentAt=performance.now();
   // Do not close the room: the authoritative reward bridge binds the ticket
   // to the current room and settles only after a genuine victory.
@@ -183,7 +183,7 @@ function open(o){
  import(new URL('profili.js',base).href).then(m=>{
   if(signal.aborted)return;
   profile=m.profilo(o.slug);if(!profile)return;
-  if(profile.portrait)portrait.src=elementHD&&extraPortraits.has(o.slug)?new URL('hd-elementi/'+o.slug+'/ritratto.webp',base).href:metalloHD?new URL('metallo-hd/ritratto-sentinella.webp',base).href:profile.portrait;refresh();resize();
+  if(profile.portrait)portrait.src=profile.portrait;refresh();resize();
   return import(new URL('../arena-luce/encounter3d.js',base).href)
    .then(m=>m.makeEncounter(figures,base,signal,{models:profile.models,airborne:profile.airborne,trim:profile.trim,ink:profile.ink}))
    .then(m=>{if(signal.aborted){m.dispose();return;}model=m;refresh();resize();});

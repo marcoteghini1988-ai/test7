@@ -156,6 +156,8 @@ function makeFall(canvas){
     g.fillStyle=i%4===0?'#abedf0':'#b8e3dc';
     g.fillRect(x+(Math.sin(i+yy*8)*2),yy*H,noise(i+80)*1.3+.35,2+yy*(3+noise(i+30)*7));
    }
+   g.globalCompositeOperation='destination-in';g.globalAlpha=1;
+   const bottomFade=g.createLinearGradient(0,0,0,H);[[0,1],[.87,1],[.94,.76],[.985,.15],[1,0]].forEach(([p,a])=>bottomFade.addColorStop(p,'rgba(0,0,0,'+a+')'));g.fillStyle=bottomFade;g.fillRect(0,0,W,H);
    g.globalCompositeOperation='source-over';g.globalAlpha=1;
   }
   canvas.dataset.afflusso=flow.toFixed(3);

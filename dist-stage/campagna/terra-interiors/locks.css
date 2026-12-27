@@ -85,3 +85,10 @@
 .terra-locks .os-pane[data-motion="arrive"] .r4-vault-part.right{animation:r5-earth-close-right 2.4s ease both}
 @keyframes r5-earth-close-left{0%,55%{transform:translateX(-104%)}100%{transform:translateX(0)}}
 @keyframes r5-earth-close-right{0%,55%{transform:translateX(104%)}100%{transform:translateX(0)}}
+
+/* R112 puzzle geometry */
+
+.terra-locks .os-frame button.os-key{transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(var(--r112-frag-scale,1))!important;transform-origin:center}
+.terra-locks .os-frame .os-key{top:clamp(65%,81%,calc(100% - 118px));}
+.terra-locks .os-socket[data-r112-mask]{clip-path:none!important;aspect-ratio:1;border:0!important;background:linear-gradient(155deg,#120f13,#241d25 75%,#08070a)!important;mask:var(--r112-gem-alpha) center/contain no-repeat;box-shadow:none!important;}
+

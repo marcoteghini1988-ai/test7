@@ -388,3 +388,13 @@ dialog.f1-room .f1-world[data-sala=destra]:has(.f1-resources) .f1-plate{overflow
 [data-luce-prismi] .f1-resources:has(.lp-r9-flight) .f1-prize-footer,[data-luce-prismi] .f1-resources:has(.lp-r9-flight) .f1-receipt-note{animation:lp-r8-button .3s ease .9s both}
 [data-luce-prismi] .f1-pack-action{animation:lp-r8-button .3s ease .88s both}
 @media(prefers-reduced-motion:reduce){[data-luce-prismi] .f1-world[data-r9-spin=true] .lp-r8-mirror,[data-luce-prismi] .lp-r9-flight{animation:none!important}}
+
+/* R112 puzzle geometry */
+
+/* Keep exactly one visible message on the blocked fourth room. The SR
+   status remains accessible; the numbered controls do not cover the cue. */
+[data-luce-prismi]:has(.f1-central-gate) .lp-status{visibility:hidden}
+[data-luce-prismi] .lp-status{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 53px);padding-inline:4px;box-sizing:border-box}
+[data-luce-prismi] .lp-preview-note{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 103px)}
+@media(max-height:630px){[data-luce-prismi] .lp-status{bottom:46px}[data-luce-prismi] .lp-preview-note{bottom:89px}}
+

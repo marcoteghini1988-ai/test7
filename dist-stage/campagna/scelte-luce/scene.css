@@ -311,3 +311,13 @@
 .lsc-room .r39-controls > button {flex:1;max-width:180px;white-space:nowrap;min-width:0}
 .lsc-room .r39-rear:is([data-r39-state="opening"],[data-r39-state="crossing"]) .r39-controls {visibility:hidden}
 @media(prefers-reduced-motion:reduce){.lsc-room .r39-art,.lsc-room .r39-leaf{transition-duration:1ms!important}}
+
+/* R112 puzzle geometry */
+
+@media (min-aspect-ratio:1/1){
+ .lsc-room[open]::before{content:'';position:absolute;inset:0;background:url('./luce-room-base-r10.webp') center 64%/cover no-repeat;filter:blur(19px) brightness(.42);pointer-events:none;z-index:0}
+ .lsc-room .lsc-world{z-index:1}
+ .lsc-room .lsc-footer{bottom:max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px;width:min(96%,700px)}
+ .lsc-room .lsc-footer .lsc-count,.lsc-room .lsc-footer .r30-collected{white-space:nowrap;letter-spacing:0}
+}
+

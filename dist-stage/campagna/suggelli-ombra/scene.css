@@ -78,3 +78,20 @@
 .os-pane[data-motion=open] .os-cart-open {animation:os-lid-r3 .38s ease both;}
 @keyframes os-lid-r3{0%{opacity:0}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.os-pane[data-motion=open] .os-cart-open{animation:none!important}}
+
+/* R112 puzzle geometry */
+
+.os-scena .os-frame button.os-key{transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(var(--r112-frag-scale,1))!important;transform-origin:center}
+.os-scena .os-frame .os-key{top:clamp(65%,81%,calc(100% - 118px));}
+.os-scena .os-socket[data-r112-mask]{clip-path:none!important;aspect-ratio:1;border:0!important;background:linear-gradient(155deg,#120f13,#241d25 75%,#08070a)!important;mask:var(--r112-gem-alpha) center/contain no-repeat;box-shadow:none!important;}
+
+
+/* R112 puzzle geometry */
+
+/* Give the three existing chambers a distinct light atmosphere without
+   stretching the approved railway or altering key/door contact. */
+#sala-quattro-suggelli .os-pane:nth-child(2) .os-photo{filter:brightness(.88) saturate(.80)}
+#sala-quattro-suggelli .os-pane:nth-child(3) .os-photo{filter:sepia(.14) brightness(1.09)}
+#sala-quattro-suggelli .os-pane:nth-child(4) .os-photo{filter:hue-rotate(7deg) saturate(.85)}
+#sala-quattro-suggelli .os-seat .os-installed-gem{width:26%}
+

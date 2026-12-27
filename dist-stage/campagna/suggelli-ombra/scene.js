@@ -65,6 +65,7 @@ function open({onClose,eco,onUpdate}={}){
  const save=()=>{const durable=[...st];if(packPreviewOnly)durable[1]=originalPackPhase;write(durable);};
  let receipts;try{receipts=JSON.parse(localStorage.getItem(RK)||'[]')}catch{receipts=[]}
  // Older preview receipts were limited to six approved cards and a placeholder. Replace them when opened again; they never granted inventory.
+ if(receipts[0]&&/anteprima|nessun accredito/i.test(receipts[0].note||'')&&!/^Carta accreditata/.test(receipts[0].note||''))delete receipts[0]; // R112: recover failed preview, never duplicate a credited reward
  if(receipts[1]&&!receipts[1].cards?.some(c=>c.id===legendary.id))delete receipts[1];
  const remember=(i,r)=>{receipts[i]=r;const durable=[...receipts];if(packPreviewOnly)delete durable[1];localStorage.setItem(RK,JSON.stringify(durable));};
  const d=n('dialog','cc-scena os-scena');d.id='sala-quattro-suggelli';d.setAttribute('aria-label','Sala dei Quattro Suggelli');
@@ -82,7 +83,7 @@ function open({onClose,eco,onUpdate}={}){
    if(!r?.ok||r.cards?.length!==7)return {ok:false,reason:r?.reason||'portafoglio'};
    return {ok:true,cards:r.cards,already:r.already,note:r.already?'Pacchetto già riscattato.':'Sette carte accreditate.'};
   }
-  if(i===0){const r=await frameElement?.suggelliWallet?.claimSingle();return {ok:true,cards:[ordinary[3]],note:r?.ok?'Carta accreditata.'+(frameElement?.suggelliWallet?.canFace?.(ordinary[3].id)?'':' Anteprima illustrazione ufficiale.'):'Anteprima illustrazione carta rara Ombra. Nessun accredito.'};}
+  if(i===0){const r=await frameElement?.suggelliWallet?.claimSingle();if(!r?.ok)return {ok:false,reason:r?.reason||'portafoglio'};return {ok:true,cards:[ordinary[3]],already:r.already===true,note:r.already?'Carta già riscattata.':'Carta accreditata.'};}
   if(i===2){d.dataset.riscossione='true';let w;try{w=await frameElement?.suggelliWallet?.claimCarico();}finally{delete d.dataset.riscossione;}if(!w?.ok)return w||{ok:false,reason:'portafoglio'};return {...w,credit:0,energy:0,note:w.already?'Premio già ritirato.':'Premi accreditati nel collaudo.'};}
   const r=eco?.market?.creditOmbraSuggelli('riserva');return r||{ok:false};
  };
@@ -231,7 +232,21 @@ function open({onClose,eco,onUpdate}={}){
 
  async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;steps[i].el.dataset.motion='open';window.__eclissiR84RegionalPhysical?.fire(d,'ombra','chest-lid',.54);await new Promise(r=>setTimeout(r,reduced.matches?30:700));if(dead)return;st[i]=3;save();busy=false;refresh();delete steps[i].el.dataset.motion;if(i===1){const el=steps[i].el;el.dataset.motion='pack';say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}if(!r?.ok){st[i]=2;save();refresh();say('Premio non disponibile. Riprova.');return}remember(i,r);onUpdate?.();receipt(r,i);}
  for(let i=0;i<4;i++){const el=n('div','cc-pane os-pane'),frame=n('div','os-frame'),photo=im('os-photo',art('sala')),door=im('os-door',art('suggello')),track=n('div','os-door-track'),seat=b('os-seat','Inserisci il frammento'),key=b('os-key','Frammento '+(i===1?'speciale':'comune')),cart=b('os-cart','Apri il baule'),foil=b('os-foil','Apri il pacchetto');
-  seat.append(n('span','os-socket '+(i===1?'special':'common')),im('os-installed-gem',art(i===1?'frammento-speciale':'frammento-comune')));key.append(im('os-gem',art(i===1?'frammento-speciale':'frammento-comune')));cart.append(im('os-cart-img',art('baule')),im('os-cart-open',art('baule-aperto')));foil.append(im('os-pack',new URL('art/pacchetto.svg',base).href));
+  seat.append(n('span','os-socket '+(i===1?'special':'common')),im('os-installed-gem',art(i===1?'frammento-speciale':'frammento-comune')));key.append(im('os-gem',art(i===1?'frammento-speciale':'frammento-comune')));
+ // R112: native drag retains the same capture/release. Match the physical
+ // recess/installed texture instead of teleporting a large crystal to it.
+ const r112socket=seat.querySelector('.os-socket');
+ if(r112socket){r112socket.style.setProperty('--r112-gem-alpha','url('+art(i===1?'frammento-speciale':'frammento-comune')+')');r112socket.dataset.r112Mask='true';}
+ const r112gem=key.querySelector('.os-gem');
+ key.addEventListener('pointermove',ev=>{
+   if(!key.hasPointerCapture(ev.pointerId)||!r112gem)return;
+   const target=r112socket?.getBoundingClientRect()||seat.getBoundingClientRect(), rest=key.offsetWidth||60;
+   const distance=Math.hypot(ev.clientX-(target.left+target.width/2),ev.clientY-(target.top+target.height/2));
+   const fit=Math.max(.22,Math.min(1,target.width/rest)), a=Math.max(0,Math.min(1,1-distance/Math.max(56,rest*1.6)));
+   key.style.setProperty('--r112-frag-scale',String(1+(fit-1)*a*a*(3-2*a)));
+ });
+ for(const evt of ['pointerup','pointercancel','lostpointercapture'])key.addEventListener(evt,()=>key.style.removeProperty('--r112-frag-scale'));
+ cart.append(im('os-cart-img',art('baule')),im('os-cart-open',art('baule-aperto')));foil.append(im('os-pack',new URL('art/pacchetto.svg',base).href));
   track.append(door);frame.append(photo,track,seat,key,cart,foil);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
  const filters=document.createElementNS('http://www.w3.org/2000/svg','svg');filters.setAttribute('aria-hidden','true');filters.setAttribute('width','0');filters.setAttribute('height','0');filters.classList.add('os-filters');filters.innerHTML=`<defs><filter id="os-ombra-module-filter" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" result="chroma" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 1 1 0 -0.12"/><feComponentTransfer in="chroma" result="mask"><feFuncA type="linear" slope="2.4" intercept="-0.10"/></feComponentTransfer><feColorMatrix in="SourceGraphic" result="violet" type="matrix" values=".14 .76 .12 0 0   .08 .36 .15 0 0   .12 .44 .67 0 0   0 0 0 1 0"/><feComposite in="violet" in2="mask" operator="in" result="tinted"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tinted"/></feMerge></filter></defs>`;
  d.append(world,hdr,status,nav,overlay,filters);document.body.append(d);

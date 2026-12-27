@@ -286,7 +286,21 @@ function open({onClose,eco,onUpdate}={}){
 
  async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;steps[i].el.dataset.motion='open';if(!window.EclissiRewardFx?.chestOpen('fuoco'))sound('apre');await new Promise(r=>setTimeout(r,reduced.matches?30:700));if(dead)return;st[i]=3;save();busy=false;refresh();delete steps[i].el.dataset.motion;if(i===1){const el=steps[i].el;el.dataset.motion='pack';say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}if(!r?.ok){st[i]=2;save();refresh();say('Premio non disponibile. Riprova.');return}remember(i,r);onUpdate?.();receipt(r,i);}
  for(let i=0;i<4;i++){const el=n('div','cc-pane fd-pane'),frame=n('div','fd-frame'),photo=im('fd-photo',art('sala-'+(i+1))),door=im('fd-door',art('disco')),track=n('div','fd-door-track'),seat=b('fd-seat','Inserisci il frammento'),key=b('fd-key','Frammento '+(i===1?'speciale':'comune')),cart=b('fd-cart','Apri il baule'),foil=b('fd-foil','Apri il pacchetto');
-  seat.append(n('span','fd-socket '+(i===1?'special':'common')),im('fd-installed-gem',art(i===1?'frammento-speciale':'frammento-comune')));key.append(im('fd-gem',art(i===1?'frammento-speciale':'frammento-comune')));cart.append(im('fd-cart-platform',art('pedana')),im('fd-cart-img',art('baule')),im('fd-cart-open',art('baule-aperto')));foil.append(im('fd-pack',packet()));
+  seat.append(n('span','fd-socket '+(i===1?'special':'common')),im('fd-installed-gem',art(i===1?'frammento-speciale':'frammento-comune')));key.append(im('fd-gem',art(i===1?'frammento-speciale':'frammento-comune')));
+ // R112: native drag retains the same capture/release. Match the physical
+ // recess/installed texture instead of teleporting a large crystal to it.
+ const r112socket=seat.querySelector('.fd-socket');
+ 
+ const r112gem=key.querySelector('.fd-gem');
+ key.addEventListener('pointermove',ev=>{
+   if(!key.hasPointerCapture(ev.pointerId)||!r112gem)return;
+   const target=r112socket?.getBoundingClientRect()||seat.getBoundingClientRect(), rest=key.offsetWidth||60;
+   const distance=Math.hypot(ev.clientX-(target.left+target.width/2),ev.clientY-(target.top+target.height/2));
+   const fit=Math.max(.22,Math.min(1,target.width/rest)), a=Math.max(0,Math.min(1,1-distance/Math.max(56,rest*1.6)));
+   key.style.setProperty('--r112-frag-scale',String(1+(fit-1)*a*a*(3-2*a)));
+ });
+ for(const evt of ['pointerup','pointercancel','lostpointercapture'])key.addEventListener(evt,()=>key.style.removeProperty('--r112-frag-scale'));
+ cart.append(im('fd-cart-platform',art('pedana')),im('fd-cart-img',art('baule')),im('fd-cart-open',art('baule-aperto')));foil.append(im('fd-pack',packet()));
   track.append(door);frame.append(photo,track,seat,key,cart,foil);r4Mechanism(el,frame,photo,track,seat,cart,i);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
  const filters=document.createElementNS('http://www.w3.org/2000/svg','svg');filters.setAttribute('aria-hidden','true');filters.setAttribute('width','0');filters.setAttribute('height','0');filters.classList.add('fd-filters');filters.innerHTML=`<defs><filter id="fd-fuoco-module-filter" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" result="chroma" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 1 1 0 -0.12"/><feComponentTransfer in="chroma" result="mask"><feFuncA type="linear" slope="2.4" intercept="-0.10"/></feComponentTransfer><feColorMatrix in="SourceGraphic" result="violet" type="matrix" values=".14 .76 .12 0 0   .08 .36 .15 0 0   .12 .44 .67 0 0   0 0 0 1 0"/><feComposite in="violet" in2="mask" operator="in" result="tinted"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tinted"/></feMerge></filter></defs>`;
  d.append(world,hdr,status,nav,overlay,filters);document.body.append(d);
