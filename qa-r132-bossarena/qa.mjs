@@ -42,7 +42,7 @@ try{
   await enterCityArena();
   async function phase(p){if((await state())?.phase===p)return;await hit(sel+' .arena-fasi-collaudo summary');await hit(sel+' button[data-arena-phase="'+p+'"]');await wait(async()=> (await state())?.phase===p,'phase '+p,15000);}
   await phase('prima');
-  const ready=async()=>{let s=await state();return s?.rendered&&s.visible&&s.models===(city==='gravita'?1:2)?s:null};
+  const ready=async()=>{let s=await state();return s?.rendered&&s.visible&&s.models===(city==='gravita'?1:2)&&(!process.env.R132_AFTER||s.field&&Math.abs(s.center-s.field.x/s.view.w)<.003)?s:null};
   let s=await wait(ready,'actual official GLB render '+city,120000);if(process.env.R132_AFTER==='1'){assert(s.field,'measured field center');assert(Math.abs(s.center-s.field.x/s.view.w)<.003,'official models aligned to measured field');assert(s.field.y>0&&s.field.y<s.view.h);assert(s.width>0&&s.width<=.721)}else assert.equal(s.center,.5);assert.equal(s.ground,fly.includes(city)?'airborne':'grounded');
   await capture(city+'-'+width+'-prima');
   await phase('rovina');assert.equal((await state()).visible,false,'no preboss figures after defeat');await capture(city+'-'+width+'-rovina');
