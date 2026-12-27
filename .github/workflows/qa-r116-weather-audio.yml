@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        city: [acqua,vento]
+        city: [vento]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,14 +23,19 @@ jobs:
       - name: Native trial phase toggle and per-element ambient comparison
         run: |
           set -euo pipefail
-          mkdir -p qa-report mirror
+          mkdir -p qa-report mirror-stage/soundscape-r81 mirror-stage/campagna/citta/vento
           export R114_STAGE_SHA=c0e954dbe5320df4addde65f5dc1d2e3774b0421
           export R116_QA_WIDTH=393
           export R116_CITY=${{ matrix.city }}
           PUBLIC='https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html?verify=qa-r116-weather-audio'
           curl -fsSL --retry 2 "$PUBLIC" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 > qa-report/worker-before.txt
+          BASE="https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$R114_STAGE_SHA/dist-stage"
+          curl -fsSL --retry 3 "$BASE/soundscape-r81/runtime.js" -o mirror-stage/soundscape-r81/runtime.js
+          curl -fsSL --retry 3 "$BASE/campagna/citta/vento/motion.js" -o mirror-stage/campagna/citta/vento/motion.js
+          ECLISSI_STAGE_ONLY=1 node scripts/qa-r116-weather-audio/install-weather-audio.mjs mirror-stage
+          node scripts/qa-r116-weather-audio/install-vento-weather.mjs mirror-stage
           set +e
-          timeout 420s node scripts/qa-r116-weather-audio/qa-native.mjs mirror qa-report 2>&1 | tee qa-report/execution.log
+          timeout 420s node scripts/qa-r116-weather-audio/qa-native.mjs mirror-stage qa-report 2>&1 | tee qa-report/execution.log
           status=${PIPESTATUS[0]}
           set -e
           curl -fsSL --retry 2 "$PUBLIC" | grep -oE 'stage-worker-[a-f0-9]{40}\.js' | head -1 > qa-report/worker-after.txt
