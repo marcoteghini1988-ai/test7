@@ -12,10 +12,10 @@ assert ref.shape[:2]==(1024,1536),ref.shape
 # Measurements in the authored orthographic turnaround, matching the original R68 profile:
 # each tuple is head, torso (shoulder→waist), upper thigh apron, boots.
 views={
- 0:((187,24,294,179),(137,163,343,419),(143,399,340,646),(129,839,344,965)),
- 1:((548,23,688,179),(535,167,722,419),(523,398,690,646),(491,838,727,970)),
- 2:((891,22,1018,179),(861,164,1037,421),(857,399,1012,648),(858,840,1046,970)),
- 4:((1244,20,1360,172),(1166,164,1437,419),(1194,399,1404,648),(1205,839,1407,969)),
+ 0:((187,24,294,179),(157,164,335,419),(136,414,328,634),(129,839,344,965)),
+ 1:((548,23,688,179),(537,167,671,419),(534,414,649,634),(491,838,727,970)),
+ 2:((891,22,1018,179),(877,164,984,421),(873,414,928,634),(858,840,1046,970)),
+ 4:((1244,20,1360,172),(1200,164,1390,419),(1225,398,1382,510),(1205,839,1407,969)),
 }
 def crop(box,flip=False):
  x0,y0,x1,y1=box; a=ref[y0:y1,x0:x1]
@@ -110,7 +110,8 @@ def paint(tile,face):
  back=d>2 and d<6
  # Rear has shorter apron back with side panels; side view keeps a definite leather flank.
  length=min(int(vh*.66),int((by1-vy1)*.56))
- if back:length=int(length*(.55 if front>.6 else .78))
+ if back:length=int(length*.25)
+ if bh<148:length=int(length*.30)
  length=max(8,length)
  lo=vx0+vw*.12;hi=vx1-vw*.10
  if 1.4<d<2.6:hi=vx1-vw*.20;lo=vx0-vw*.06
@@ -119,12 +120,15 @@ def paint(tile,face):
  if yy1>yy0:
   pu=(X-lo)/max(1,hi-lo);pv=(Y-yy0)/max(1,yy1-yy0)
   # Dark textile on the thigh only, with unchanged alpha and skin protection.
-  dark=(R<135)&(G<132)&(B<125)&(abs(R-G)<34)&(R-B<43)
+  dark=(R<98)&(G<98)&(B<95)&(abs(R-G)<21)&(R-B<28)
   apron=solid&dark&(Y>=yy0)&(Y<=yy1)&(pu>=0)&(pu<=1)
   # Exclude discontinuous side hands and edge of crossed legs.
   apron&=body
   tex2=sampled(view_ref(face,2),np.clip(pu,0,1),np.clip(pv,0,1))
-  aw=cv2.GaussianBlur(apron.astype(np.float32),(3,3),.42)*alpha
+  # Remove any residual source skin or background in leather texture only.
+  rr,gg,bb=tex2.transpose((2,0,1)); bad=(rr-gg>32)|(bb>rr+5)
+  tex2[bad]=[61,47,37]
+  aw=cv2.GaussianBlur(apron.astype(np.float32),(3,3),.60)*alpha*.83
   targ2=tone(src,tex2,np.clip(.91+(lum-42)/150,.67,1.15)[:,:,None])
   rgb=rgb*(1-aw[:,:,None])+targ2*aw[:,:,None]
  else:apron=np.zeros_like(solid)
