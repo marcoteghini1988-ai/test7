@@ -1,0 +1,75 @@
+name: R131 all native workshops and grounded painted technicians
+on:
+  push:
+    branches: [qa/r131-officine]
+    paths: ['.github/workflows/r131-officine.yml','qa-r131-officine/**']
+permissions:
+  contents: read
+jobs:
+  painted-art:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r131-officine
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow numpy opencv-python-headless
+      - name: Register original paintings to approved native motion
+        run: |
+          set -o pipefail
+          python qa-r131-officine/prepare-art.py https://raw.githubusercontent.com/marcoteghini1988-ai/test7/46545406321c76fdac50f3b1ee002e2bdad6c5e9/dist-stage r131-art-output qa-r131-officine/original-art.png | tee art.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r131-workshop-art
+          path: |
+            r131-art-output/
+            art.log
+          retention-days: 10
+  native:
+    needs: painted-art
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        group: [0,1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r131-officine
+          filter: blob:none
+      - uses: actions/download-artifact@v4
+        with:
+          name: r131-workshop-art
+          path: generated
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay on precise stage
+        run: |
+          BASE=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/46545406321c76fdac50f3b1ee002e2bdad6c5e9/dist-stage
+          for f in index.html asset-map.json collaudo/officine/index.html collaudo/officine/official-workshop-r55.js collaudo/officine/crew-r55/crew.mjs; do mkdir -p "candidate/$(dirname "$f")"; curl -fsSL --retry 5 "$BASE/$f" -o "candidate/$f";done
+          ECLISSI_STAGE_ONLY=1 node qa-r131-officine/install.mjs candidate generated/r131-art-output > receipts.json
+          node --check candidate/collaudo/officine/crew-r55/crew.mjs
+      - name: Actual map entry, 20 machine bays, briefing once and upgrade payment
+        env:
+          R131_WIDTH: ${{ matrix.width }}
+          R131_GROUP: ${{ matrix.group }}
+        run: |
+          set -o pipefail
+          node qa-r131-officine/native.mjs candidate evidence | tee native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r131-workshop-${{ matrix.width }}-${{ matrix.group }}
+          path: |
+            evidence/
+            receipts.json
+            native.log
+          retention-days: 10
