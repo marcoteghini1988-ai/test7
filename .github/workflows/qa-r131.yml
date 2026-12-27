@@ -1,0 +1,33 @@
+name: R131 crypt numbered slots isolated QA
+on:
+  push:
+    branches: [qa/r131-cryptslots-*]
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - width: 393
+            compat: 0
+            smoke: 0
+          - width: 720
+            compat: 1
+            smoke: 0
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Fetch pinned QA
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/qa-r131-cryptslots/qa.mjs" -o qa.mjs
+      - name: Run actual launch and native UI
+        env:
+          QA_WIDTH: ${{ matrix.width }}
+          QA_COMPAT: ${{ matrix.compat }}
+          QA_SMOKE: ${{ matrix.smoke }}
+        run: node --version && node qa.mjs . r131-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r131-crypt-${{ matrix.width }}
+          path: r131-out
