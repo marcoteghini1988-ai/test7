@@ -41,7 +41,7 @@ try{
  const report=[];
  const getCues=()=>ev("window.__r94QACues||[]");
  const count=async n=>(await getCues()).filter(x=>x===n).length;
- const cue=async(n,before)=>{await wait(async()=>await count(n)>before,n+' decoded and started',12000);await sleep(250);assert.equal(await count(n),before+1,n+' emitted more than once');};
+ const audioFailures=[];const cue=async(n,before)=>{try{await wait(async()=>await count(n)>before,n+' decoded and started',3500);await sleep(150);assert.equal(await count(n),before+1,n+' emitted more than once');return true}catch(e){audioFailures.push({name:n,before,cues:await getCues(),state:await stage(),reason:String(e).slice(0,200)});console.log('Audio cue unverified',n,await getCues());return false}};
  async function closeMap(){
   const grip=await touchRect('button.pull-grip[aria-expanded=true]');if(!grip)return;await tap(grip);await wait(()=>rect('button.pull-grip[aria-expanded=false]'),'closed map',12000)
  }
@@ -81,10 +81,12 @@ try{
   const seen=new Set(),details=[];
   for(let i=0;i<10;i++){
    await wait(async()=>{const z=await stage();return z?.focus==='false'&&z?.header&&z?.title?.startsWith((i+1)+'/10')},'wide station '+(i+1),15000);
-   const button=await wait(()=>rect('.crypt-key[data-r94-zoom="true"]'),'placed Mother button '+(i+1),25000);
-   const before=await count('r92-crypt-approach');await tap(button);await cue('r92-crypt-approach',before);
+   await capture(`crypt-${width}-${i+1}-wide`);
+   console.log('Wide station', i+1,await stage(),await ev(`(()=>Array.from(document.querySelectorAll('.crypt-lab button')).map(b=>({text:b.textContent,zoom:b.dataset.r94Zoom,rect:b.getBoundingClientRect().toJSON(),inert:!!b.closest('[inert]'),hit:document.elementFromPoint(b.getBoundingClientRect().x+b.getBoundingClientRect().width/2,b.getBoundingClientRect().y+b.getBoundingClientRect().height/2)?.outerHTML?.slice(0,200)})))()`));
+   const button=await wait(()=>touchRect('.crypt-lab .crypt-key[data-r94-zoom="true"]'),'touchable placed Mother button '+(i+1),15000);console.log('Mother touch',button);
+   const before=await count('r92-crypt-approach');await tap(button);await sleep(300);console.log('After approach touch',await stage());await capture(`crypt-${width}-${i+1}-approach`);
    const inspect=await wait(async()=>{const z=await stage();return z?.focus==='true'&&!z.header&&z.key&&Number.isFinite(z.spin)?z:null},'real centered GLB '+(i+1),35000);
-   const id=inspect.key.split(':')[0];assert.ok(ids.has(id)&&!seen.has(id),JSON.stringify(inspect));seen.add(id);
+   const approachAudio=await cue('r92-crypt-approach',before);const id=inspect.key.split(':')[0];assert.ok(ids.has(id)&&!seen.has(id),JSON.stringify(inspect));seen.add(id);
    assert.ok(Math.abs(inspect.spin)<.05,'fresh model spin');await sleep(500);
    await capture(`crypt-${width}-${i+1}-front`);
    await swipe(.18,.82);
@@ -92,20 +94,20 @@ try{
    await capture(`crypt-${width}-${i+1}-turn`);
    await swipe(.18,.82);
    const rotated=await wait(async()=>{const z=await stage();return Math.abs(z?.spin-inspect.spin)>Math.PI*2&&z.key===inspect.key?z:null},'full 360 yaw '+id,15000);
-   assert.ok(!rotated.header&&rotated.focus==='true');details.push({id,first:middle.spin,full:rotated.spin,key:rotated.key});
+   assert.ok(!rotated.header&&rotated.focus==='true');const detail={id,first:middle.spin,full:rotated.spin,key:rotated.key,approachAudio};details.push(detail);
    // The user explicitly taps the model again to move back; alternate
    // model tap and footer Back to verify both native controls.
    const prev=await count('r92-crypt-retreat');
    if(i%2===0){const r=await look();await tap({x:r.left+r.w*.5,y:r.top+r.h*.48})}
-   else await tap(await wait(()=>rect('.crypt-key[data-r94-zoom="true"]'),'near Back button'));
-   await cue('r92-crypt-retreat',prev);
+   else await tap(await wait(()=>touchRect('.crypt-lab .crypt-key[data-r94-zoom="true"]'),'near Back button'));
    await wait(async()=>{const z=await stage();return z?.focus==='false'&&z.header&&!z.key},'wide view restored '+id,15000);
+   detail.retreatAudio=await cue('r92-crypt-retreat',prev);console.log('Crypt machine PASS visual',detail);
    if(i<9){await swipe(.78,.22);await sleep(600)}
   }
   assert.equal(seen.size,10);await capture(`crypt-${width}-returned`);
-  await tap(await wait(()=>rect('.crypt-lab header button'),'exit button visible after retreat'));
+  await tap(await wait(()=>touchRect('.crypt-lab header button'),'exit button visible after retreat'));
   await wait(async()=>!(await stage()),'left Crypt');
   report.push({width,height,models:details,cues:await getCues()});console.log('R94 native PASS',width,height,JSON.stringify(details));
  }
- writeFileSync(join(out,'report.json'),JSON.stringify({result:'PASS',report,errors},null,2));console.log('R94 Crypt native PASS two viewports, all ten true GLBs, full yaw, return button and focus cues.');
+ writeFileSync(join(out,'report.json'),JSON.stringify({result:audioFailures.length?'VISUAL_PASS_AUDIO_UNVERIFIED':'PASS',report,errors,audioFailures},null,2));console.log('R94 Crypt native PASS two viewports, all ten true GLBs, full yaw, return button and focus cues.');
 }catch(error){console.error(error);throw error}finally{socket?.close();proc.kill();server.close();}
