@@ -1,0 +1,41 @@
+name: QA R124 Crypt canonical module hotfix
+on:
+  push:
+    branches: [qa/r124-crypt-entry]
+    paths: ['scripts/qa-r124-crypt/**','.github/workflows/qa-r124-crypt.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 393, compat: 0, baseline: 0, label: android}
+          - {width: 720, compat: 0, baseline: 0, label: fold}
+          - {width: 393, compat: 1, baseline: 0, label: android-cpu}
+          - {width: 720, compat: 1, baseline: 0, label: fold-cpu}
+          - {width: 393, compat: 1, baseline: 1, label: actual-public-before}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-r124-crypt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native trial launcher and actual Crypt entry
+        run: |
+          set -o pipefail
+          mkdir -p qa-report mirror
+          export QA_WIDTH=${{ matrix.width }}
+          export QA_COMPAT=${{ matrix.compat }}
+          export QA_BASELINE=${{ matrix.baseline }}
+          timeout 420s node scripts/qa-r124-crypt/qa-native.mjs mirror qa-report 2>&1 | tee qa-report/execution.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r124-crypt-${{ matrix.label }}
+          path: qa-report
+          retention-days: 7
