@@ -251,3 +251,5 @@ try{
  }catch(e){rec.result='FAIL';rec.error=String(e);await capture(width+'-failure').catch(()=>{});rec.diagnostics=await details().catch(()=>null);}
  rec.errors=errors;rec.dialogs=dialogs;rec.observed=[...observed].filter(x=>x.includes('/specchi/'));if(rec.errors.length)console.log('Runtime errors',JSON.stringify(rec.errors));console.log('R133 report',JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));if(rec.result!=='PASS')process.exitCode=1;
  }finally{socket?.close();proc.kill();server.close();}
+
+// Run native stage candidate.
