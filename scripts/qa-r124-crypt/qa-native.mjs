@@ -39,7 +39,12 @@ try{
   return null;
  }return f(document)})()`);
  async function closeMap(){
-  const grip=await touchRect('button.pull-grip[aria-expanded=true]');if(!grip)return;await tap(grip);await sleep(600)
+  for(let n=0;n<3;n++){
+   const home=await touchRect('button.map-village-in-scene');const grip=await touchRect('button.pull-grip[aria-expanded=true]');
+   if(!home&&!grip)return;
+   await tap(home||grip);await sleep(850);
+  }
+  await wait(async()=>!(await touchRect('button.map-village-in-scene'))&&!(await touchRect('button.pull-grip[aria-expanded=true]')),'closed map',10000);
  }
  async function startPage(){
   const target=await wait(async()=>await byText('ENTRA ALLA BASE|ENTER.*BASE')||await touchRect('button[data-edificio-home="museum"]'),'base splash or existing Home',65000);
@@ -53,10 +58,28 @@ try{
   return await wait(()=>touchRect('button[data-edificio-home="museum"]'),'native Crypt building',35000);
  }
  async function enterBuilding(id){
-  const b=await wait(()=>touchRect('button[data-edificio-home="'+id+'"]'),'native building '+id,50000);await tap(b);await sleep(500);
-  const sel=id==='museum'?'.crypt-access .crypt-key, .r112-fallback-actions button:last-child, button.enter,button#enter':'.r112-fallback-actions button:last-child, button.enter,button#enter';
-  if(id==='museum'&&await rect('.crypt-lab')||id==='hangar'&&await rect('.bay-stage'))return;
-  const e=await wait(async()=>await touchRect(sel)||await byText(id==='museum'?'Enter.*Crypt|Entra.*Cripta|^Entra$|^Enter$':'^Entra$|^Enter$'),'native Enter '+id,20000);await tap(e);
+  const entered=()=>id==='museum'?rect('.crypt-lab'):rect('.bay-stage');
+  for(let attempt=0;attempt<3;attempt++){
+   await closeMap();
+   const fs='.r112-fallback-building[data-edificio-home="'+id+'"]';
+   const fallback=await touchRect(fs);
+   if(fallback){
+    await tap(fallback);await sleep(400);
+    if(await entered())return;
+    if(await touchRect('button.map-village-in-scene'))continue;
+    const picked=await wait(async()=>await touchRect(fs+'[aria-pressed=true]')||await touchRect('.r112-fallback-actions button:nth-child(2)'),'fallback selected '+id,12000);
+    assert.ok(picked,'fallback selection');
+    await tap(await wait(()=>touchRect('.r112-fallback-actions button:nth-child(2)'),'exact fallback Enter '+id,15000));
+    await sleep(350);return;
+   }
+   const sel='button[data-edificio-home="'+id+'"]';
+   const t=await wait(()=>touchRect(sel),'native building '+id,40000);await tap(t);await sleep(350);
+   if(await entered())return;
+   if(await touchRect('button.map-village-in-scene'))continue;
+   const enter=await wait(async()=>await touchRect(id==='museum'?'.crypt-access .crypt-key,button.enter,button#enter':'button.enter,button#enter')||await byText(id==='museum'?'Enter.*Crypt|Entra.*Cripta|^Entra$|^Enter$':'^Entra$|^Enter$'),'native Enter '+id,15000);
+   await tap(enter);await sleep(350);return;
+  }
+  throw Error('Could not select '+id+' without opening map');
  }
  const stage=()=>ev(`(()=>{const n=document.querySelector('.crypt-lab'),c=n?.querySelector('.crypt-look canvas');return n?{focus:n.dataset.r94Focus,header:!!n.querySelector('header button'),key:c?.dataset.r94SpinningModel,spin:Number(c?.dataset.motherSpin),keys:c?.dataset.motherModelKeys,models:c?.dataset.models,walk:c?.dataset.walk,ready:c?.dataset.ready,title:n.querySelector('footer strong')?.textContent,flat:!!n.querySelector('.crypt-cpu'),w:n.getBoundingClientRect().width,h:n.getBoundingClientRect().height,images:[...n.querySelectorAll('img')].map(i=>({loaded:i.complete&&i.naturalWidth>0,src:i.getAttribute('src')}))}:null})()`);
  const checkApp=()=>ev(`(()=>({entry:[...document.querySelectorAll('script[type="module"][src]')].map(x=>x.src),resources:performance.getEntriesByType('resource').map(e=>e.name).filter(s=>/\\/assets\\/index-[A-Za-z0-9_-]+\\.js(?:[?#]|$)/.test(s)),native:window.__eclissiR90Native===window.__r124NativeRef,music:window.__eclissiR85Music===window.__r124MusicRef,root:document.querySelector('#root')?.childElementCount,worker:navigator.serviceWorker.controller?.scriptURL}))()`);
@@ -74,7 +97,7 @@ try{
    if(baseline){await wait(()=>errors.some(x=>/Cannot redefine property: __eclissiR90Native|Cannot redefine property: __eclissiR85Music/.test(x)),'baseline duplicate singleton error',35000);await capture('baseline-black-'+width);report.steps.push({phase:'reproduced',errors:[...errors],moduleUrls:[...moduleUrls]});break;}
    const value=await wait(async()=>{const z=await stage();if(!z||!z.header||!z.w||!z.h)return null;if(compat)return z.flat||z.ready==='true'?z:null;return z.walk==='done'&&z.ready==='true'&&!z.flat?z:null},'native Crypt scene ready '+n,70000);
    report.steps.push({phase:'crypt-ready-'+n,scene:value});await sleep(600);await capture('crypt-'+width+'-'+n);await checkIdentity('crypt-'+n);
-   await tap(await wait(()=>touchRect('.crypt-lab header button'),'Crypt exit'));await wait(async()=>!(await stage()),'Crypt exited',20000);await startPage().catch(()=>{});await capture('home-return-'+width+'-'+n);await checkIdentity('home-return-'+n);
+   await tap(await wait(()=>touchRect('.crypt-lab header button'),'Crypt exit'));await wait(async()=>!(await stage()),'Crypt exited',20000);await closeMap();await wait(()=>touchRect('button[data-edificio-home="museum"]'),'visible Home after Crypt exit',30000);await sleep(600);await capture('home-return-'+width+'-'+n);await checkIdentity('home-return-'+n);
   }
   if(!baseline){
    await closeMap();await enterBuilding('hangar');await wait(()=>rect('.machine-bay[data-bay] .bay-stage'),'second lazy panel Hangar',50000);await capture('hangar-'+width);await checkIdentity('hangar');
