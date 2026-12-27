@@ -107,7 +107,7 @@ try{
      assert(+normal.r134ContactGap<36,'contact gap '+JSON.stringify(normal));assert(normal.box.b>0&&normal.box.y<height&&normal.box.w>20&&normal.box.h>60,'visual actor '+JSON.stringify(normal));await capture(width+'-'+city+'-'+side+'-work');
      const walk=await sample(side,'walk','deposito');await capture(width+'-'+city+'-'+side+'-walk');const motion=await motionProof(side);
      await safe(city==='luce'?'.luce-upgrade:not([hidden]):not([disabled])':'.cdt-button[aria-label^="Migliora"]:not([hidden])');
-     for(let i=0;i<2;i++){let q=await wait(()=>byText('^(Usa .*Prism|Conferma)$'),'native payment approve',12000);await tap(q);await sleep(350);if(!await ev('!!document.querySelector("dialog.stage-prism-compact[open]")'))break}
+     for(let i=0;i<2;i++){let q=await wait(()=>byText('^(Usa .*Prism[ai]|Conferma)$'),'native payment approve',12000);await tap(q);await sleep(350);if(!await ev('!!document.querySelector("dialog.stage-prism-compact[open]")'))break}
      const build=await sample(side,'tool','costruzione');assert(+build.r134ContactGap<36,city+' tool gap '+JSON.stringify(build));assert(build.r134Station==='1',city+' actual second deposit '+JSON.stringify(build));await capture(width+'-'+city+'-'+side+'-upgrade');
      rec.checks.push({city,side,normal,walk,motion,build});
      console.log('PASS',width,city,side,normal.r134ContactGap,build.r134ContactGap,motion.dx);
