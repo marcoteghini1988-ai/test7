@@ -1,0 +1,35 @@
+name: QA R120 Arena terrain and Home audio
+on:
+  push:
+    branches: [qa/r120-home-arena]
+    paths: ['scripts/qa-r120/**', '.github/workflows/qa-r120-home.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/qa-r120
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native four Arena levels and Library selection
+        run: |
+          set -o pipefail
+          mkdir -p qa-report mirror
+          export R120_SHA=5c44df35373f355812449206582664b6a76d36d0
+          export R120_WIDTH=${{ matrix.width }}
+          timeout 420s node scripts/qa-r120/qa-native.mjs mirror qa-report 2>&1 | tee qa-report/execution.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r120-arena-${{ matrix.width }}
+          path: qa-report
+          retention-days: 7
