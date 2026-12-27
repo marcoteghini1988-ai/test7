@@ -34,6 +34,20 @@ jobs:
           R112_WIDTH: ${{ matrix.width }}
           R112_PUBLIC_URL: https://marcoteghini1988-ai.github.io/test7/collaudo-gioco/index.html
         run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'r113-fulmine-markers'/'qa-markers.mjs'
+          s=p.read_text()
+          old="if(overrideHtml)await send('Fetch.enable',{patterns:[{urlPattern:'*/collaudo-gioco/fulmine/index.html*',requestStage:'Request'}]});"
+          new="""if(overrideHtml){const css=overrideHtml.toString().match(/<style id="eclissi-r113-voltera-markers">([\\s\\S]*?)<\\/style>/)?.[1];assert.ok(css,'exact marker CSS missing from fixture');await send('Page.addScriptToEvaluateOnNewDocument',{source:`if(location.pathname.endsWith('/fulmine/index.html')){document.addEventListener('DOMContentLoaded',()=>{const style=document.createElement('style');style.id='eclissi-r113-voltera-markers';style.textContent=${JSON.stringify(css)};document.head.append(style);window.dispatchEvent(new Event('resize'))},{once:true});}`});}"""
+          assert old in s
+          s=s.replace(old,new)
+          old="try{await goCity(city,first);first=false;const list="
+          new="""try{await goCity(city,first);first=false;if(overrideHtml){const applied=await wait(()=>ev(`!!${docExpr(city)}?.querySelector('#eclissi-r113-voltera-markers')`),'isolated exact marker override',12000);assert.ok(applied);overrideHits++;}const list="""
+          assert old in s
+          p.write_text(s.replace(old,new))
+          PY
           R113_OVERRIDE_HTML="$PWD/dist-stage/fulmine/index.html" node "$RUNNER_TEMP/r113-fulmine-markers/qa-markers.mjs" dist-stage evidence
       - uses: actions/upload-artifact@v4
         if: always()
