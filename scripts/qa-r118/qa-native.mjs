@@ -35,7 +35,7 @@ try{
   const s='.tf-floor[data-piano="'+i+'"] .tf-presenza',visible=()=>ev("!!document.querySelector('.tf-room .tf-vignetta:not([hidden])')");
   if(await visible())return;
   await tap(await wait(()=>center(s),'center of native actor '+i));await sleep(600);
-  if(!await visible()){console.log('Actor touch didn't show dialogue, trying native listen center',i);await tap(await wait(()=>center('.tf-listen'),'listen button center'));await sleep(600);}
+  if(!await visible()){console.log("Actor touch did not show dialogue, trying native listen center",i);await tap(await wait(()=>center('.tf-listen'),'listen button center'));await sleep(600);}
   assert.equal(await visible(),true,'actual touch opens speech on floor '+i);
  };
  const named=label=>ev(`(()=>{const label=${JSON.stringify(label)};for(const e of document.querySelectorAll('button')){if(![e.innerText?.trim(),e.getAttribute('aria-label')].includes(label))continue;const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;if(r.width&&r.height&&e.contains(document.elementFromPoint(x,y))&&!e.disabled)return {x,y}}return null})()`);
