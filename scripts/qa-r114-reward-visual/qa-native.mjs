@@ -110,7 +110,7 @@ try{
  const c='dialog.term-scene ';
  for(let i=0;i<3;i++){await safeTap(c+'.term-actor');await safeTap(c+'button[aria-label="Sfida senza duello nel collaudo"]');await sleep(550);if(i<2)await safeTap(c+'.term-forward',18000);}
  const d=docExpr('metallo'); const collect=()=>ev("JSON.stringify("+d+"?.defaultView?.EclissiAnelloCripta?.read())");
- const before=await collect();
+ const before=await collect(); await ev("(()=>{window.__r114Played=[];const w="+d+".defaultView;w.__r114Played=[];for(const x of [window,w])x.addEventListener('eclissi:r103-reward-played',e=>x.__r114Played.push(e.detail));return true})()");
  await safeTap(c+'.term-container',18000);
  await wait(()=>rect(c+'.term-prize:not([hidden])'), 'visible real receipt');
  const styles=await ev("(()=>{const d="+d+";return [...d.querySelectorAll('.term-prize svg.r114-reward-art')].map(e=>({label:e.getAttribute('aria-label'),box:e.getBoundingClientRect().toJSON(),animationCount:e.getAnimations().length,hasArt:!!e.querySelector('image')}))})()");
@@ -119,7 +119,7 @@ try{
  await safeTap(c+'button[aria-label="Raccogli Gemma Metallo e indizio"]');await sleep(220);await capture('terminal-flight');
  await sleep(1450);
  const arrivals=await ev('window.__r114Arrivals');const after=await collect();
- report.push({name:'terminal-arrivals',before,after,arrivals});
+ const played=await ev("[...window.__r114Played,..."+d+".defaultView.__r114Played]");report.push({name:'terminal-arrivals',before,after,arrivals,played}); for(const cue of ['chest-open','reveal','takeoff','arrival'])assert.equal(played.filter(e=>e.name===cue).length,1,'effective audio '+cue);
  assert.notEqual(after,before);assert.equal(arrivals.length,2);assert(arrivals.every(x=>x.kind==='inventory'&&Math.abs(x.x-x.targetX)<3&&Math.abs(x.y-x.targetY)<3));
  await safeTap(c+'button[aria-label="Chiudi ricompensa"]');await safeTap(c+'.term-container');await sleep(600);assert(!await touchRect(c+'button[aria-label="Raccogli Gemma Metallo e indizio"]'));assert.equal(await collect(),after);
  await safeTap(c+'button[aria-label="Chiudi ricompensa"]');await safeTap(c+'.cgc-exit');await capture('terminal-returned');
