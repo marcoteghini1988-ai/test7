@@ -73,12 +73,17 @@ try{
     const afterPos=await ev(`document.querySelector('.tf-floor[data-piano="${i}"] .tf-presenza').dataset.r80FootY`);assert.ok(Number(afterPos)<Number(beforePos),'real movement in depth');
     const selector='.tf-floor[data-piano="'+i+'"] .tf-presenza';const snapshot=()=>ev(`(()=>{const a=document.querySelector('${selector}');return [Number(a.dataset.frame),a.dataset.r80Canvas,a.querySelectorAll('canvas.tf-r80-frame').length,getComputedStyle(a.querySelector('.tf-presidio-posa')).visibility]})()`);
     const first=await snapshot();await sleep(780);const second=await snapshot();assert.notEqual(first[0],second[0]);assert.deepEqual(second.slice(1),['true',1,'hidden']);await sleep(1200);assert.equal(await ev(`document.querySelector('.tf-floor[data-piano="${i}"] .tf-presenza').dataset.r118Detail`),'registered-2x');await shot('done-'+i);
+    await tap(await wait(()=>point('.tf-listen'),'open character conversation '+i));
+    await wait(()=>ev(`(()=>{const e=document.querySelector('.tf-room .tf-vignetta');return !!e&&!e.hidden&&e.querySelector('.fa-speech-portrait').complete})()`),'visible coherent portrait '+i);
+    await shot('dialog-'+i);await tap(await wait(()=>point('.tf-vignetta button.tf-avanti'),'close character conversation '+i));
     await tap(await wait(()=>point('.tf-floor[data-piano="'+i+'"] .tf-stair-up'),'painted upward stair'));
    }else{
     await wait(()=>ev(`document.querySelector('.tf-floor[data-piano="3"] .tf-presenza').dataset.r80Mode==='activity'`),'roof scan activity');
     assert.equal(await ev('document.querySelector(\'.tf-floor[data-piano="3"] .tf-presenza\').dataset.r118Detail'),'registered-2x');
     const roofId=await ev(`(()=>{const a=document.querySelector('.tf-floor[data-piano="3"] .tf-presenza');return {poster:a.querySelector('.tf-presidio-posa').src,portrait:document.querySelector('.tf-room .fa-speech-portrait')?.src}})()`);assert.ok(roofId.poster.includes('r118-roof-activity-poster.webp'));assert.ok(roofId.portrait.includes('r80-roof-portrait.webp'));console.log('R118 identity/roof',roofId);
-    await shot('summit');
+    await shot('summit');await tap(await wait(()=>point('.tf-listen'),'summit conversation'));
+    await wait(()=>ev("!!document.querySelector('.tf-vignetta:not([hidden]) .fa-speech-portrait')?.complete"),'summit portrait visible');await shot('dialog-3');
+    await tap(await wait(()=>point('.tf-vignetta button.tf-avanti'),'close summit conversation'));
     await tap(await wait(()=>point('.tf-baule-vetta'),'roof chest'));
     await wait(()=>ev('!document.querySelector(".tf-r73-chest-canvas").hidden'),'physical lid animation');
     await sleep(300);await shot('opening');
