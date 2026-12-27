@@ -296,8 +296,8 @@ try{
     await doUpgrade(n,false);await openHome(n+1);rec.levels['L'+(n+1)]=await examineLevel(n+1);await closeShop();
    }
    assert.equal((await inv()).level,5);
-   await selectedShop();const max=await touchRect('button.up,button#upgrade');if(max){const a=await rect('button.up,button#upgrade');assert.match((a.text||a.aria||'').trim(),/max/i)}rec.max={level:5,noActiveUpgrade:!max};
-   await boot();await openHome(5);await expectNoGuide();rec.seen=await seen();assert.equal(rec.seen.length,4);await capture(width+'-reopen-home-no-guide');
+   await selectedShop();const max=await touchRect('button.up,button#upgrade');const maxBefore=await inv();if(max){assert.match((max.text||max.aria||'').trim(),/max/i);await tap(max);await sleep(450);assert.equal(await rect('dialog.r109-home-upgrade[open]'),null);assert.deepEqual(await inv(),maxBefore)}rec.max={level:5,noFurtherUpgrade:true,button:max};
+   await boot();await openHome(5);await expectNoGuide();for(const stop of ['packs','singles','swap']){await move(stop,true);await expectNoGuide()}rec.seen=await seen();assert.equal(rec.seen.length,4);await capture(width+'-reopen-home-no-guide');
   }else{
    await visitCity('fulmine');rec.regions.fulmineL1=await examineLevel(1,'fulmine',true);await homeFromCity();
    await doUpgrade(1,false);
