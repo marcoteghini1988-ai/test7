@@ -78,7 +78,10 @@ try{
     await tap(await wait(()=>point('.tf-floor[data-piano="'+i+'"] .tf-presenza'),'custodian touch'));
     await wait(()=>ev(`document.querySelector('.tf-floor[data-piano="${i}"]').dataset.trialCustode==='victory'`),'simulated victory '+i);
     await wait(()=>ev(`!!document.querySelector('.tf-floor[data-piano="${i}"] .tf-r73-walk')`),'walk '+i);
-    await sleep(900);assert.equal(await ev(`document.querySelector('.tf-floor[data-piano="${i}"] .tf-presenza').dataset.r128Quality`),'painted-full-body-2x');await shot('walk-'+i);
+    const turnFrames=await ev(`new Promise(resolve=>{const a=document.querySelector('.tf-floor[data-piano="${i}"] .tf-presenza'),c=a.querySelector('.tf-r80-frame'),out={};let steps=0;function frame(){const k=Number(a.dataset.frame);if(a.dataset.r80Mode==='route'&&k<=14&&!out[k])out[k]=c.toDataURL('image/png').split(',')[1];if(k>=14||steps++>60||a.dataset.r80Mode!=='route')resolve(out);else requestAnimationFrame(frame)}frame()})`);
+    for(const [k,png] of Object.entries(turnFrames))writeFileSync(join(qa,w+'-turn-'+i+'-'+k+'.png'),Buffer.from(png,'base64'));
+    assert.ok(Object.keys(turnFrames).length>=2,'native turn samples');
+    await sleep(450);assert.equal(await ev(`document.querySelector('.tf-floor[data-piano="${i}"] .tf-presenza').dataset.r128Quality`),'painted-full-body-2x');await shot('walk-'+i);
     const n=await ev(`Number(document.querySelector('.tf-floor[data-piano="${i}"] .tf-presenza').dataset.frame)`);assert.ok(n>12);
     await wait(()=>ev(`document.querySelector('.tf-floor[data-piano="${i}"]').dataset.trialCustode==='done'`),'settled '+i);
     await wait(()=>ev(`!!document.querySelector('.tf-floor[data-piano="${i}"] .tf-r73-activity')`),'active work '+i);
