@@ -1,0 +1,120 @@
+{
+  "result": "PASS",
+  "report": [
+    {
+      "width": 393,
+      "key": "shop",
+      "css": {
+        "background": "linear-gradient(150deg, rgb(40, 64, 61), rgb(20, 43, 43) 59%, rgb(15, 29, 34))",
+        "top": 323.1875,
+        "bottom": 528.796875,
+        "left": 12,
+        "right": 381,
+        "width": 369,
+        "title": "Costo del miglioramento · Mercato",
+        "text": "Costo del miglioramento · Mercato\n\nPrezzo: 15 Crediti.\n\nPaghi 1 Prisma.\n\nMancano: 15 Crediti.\n\nLivello 1 → 2. Prova istantanea.\nAnnulla\nUsa 1 Prisma",
+        "buttons": [
+          "Annulla",
+          "Usa 1 Prisma"
+        ],
+        "blur": "blur(5px)"
+      }
+    },
+    {
+      "width": 393,
+      "key": "arena",
+      "css": {
+        "background": "linear-gradient(150deg, rgb(40, 64, 61), rgb(20, 43, 43) 59%, rgb(15, 29, 34))",
+        "top": 323.1875,
+        "bottom": 528.796875,
+        "left": 12,
+        "right": 381,
+        "width": 369,
+        "title": "Costo del miglioramento · Arena",
+        "text": "Costo del miglioramento · Arena\n\nPrezzo: 12 Crediti.\n\nPaghi 1 Prisma.\n\nMancano: 12 Crediti.\n\nLivello 1 → 2. Prova istantanea.\nAnnulla\nUsa 1 Prisma",
+        "buttons": [
+          "Annulla",
+          "Usa 1 Prisma"
+        ],
+        "blur": "blur(5px)"
+      }
+    },
+    {
+      "width": 393,
+      "key": "hangar",
+      "css": {
+        "background": "linear-gradient(150deg, rgb(40, 64, 61), rgb(20, 43, 43) 59%, rgb(15, 29, 34))",
+        "top": 323.1875,
+        "bottom": 528.796875,
+        "left": 12,
+        "right": 381,
+        "width": 369,
+        "title": "Costo del miglioramento · Hangar",
+        "text": "Costo del miglioramento · Hangar\n\nPrezzo: 12 Crediti.\n\nPaghi 1 Prisma.\n\nMancano: 12 Crediti.\n\nLivello 1 → 2. Prova istantanea.\nAnnulla\nUsa 1 Prisma",
+        "buttons": [
+          "Annulla",
+          "Usa 1 Prisma"
+        ],
+        "blur": "blur(5px)"
+      }
+    },
+    {
+      "width": 720,
+      "key": "shop",
+      "css": {
+        "background": "linear-gradient(150deg, rgb(40, 64, 61), rgb(20, 43, 43) 59%, rgb(15, 29, 34))",
+        "top": 355.171875,
+        "bottom": 564.8125,
+        "left": 144,
+        "right": 576,
+        "width": 432,
+        "title": "Costo del miglioramento · Mercato",
+        "text": "Costo del miglioramento · Mercato\n\nPrezzo: 15 Crediti.\n\nPaghi 1 Prisma.\n\nMancano: 15 Crediti.\n\nLivello 1 → 2. Prova istantanea.\nAnnulla\nUsa 1 Prisma",
+        "buttons": [
+          "Annulla",
+          "Usa 1 Prisma"
+        ],
+        "blur": "blur(5px)"
+      }
+    },
+    {
+      "width": 720,
+      "key": "arena",
+      "css": {
+        "background": "linear-gradient(150deg, rgb(40, 64, 61), rgb(20, 43, 43) 59%, rgb(15, 29, 34))",
+        "top": 355.171875,
+        "bottom": 564.8125,
+        "left": 144,
+        "right": 576,
+        "width": 432,
+        "title": "Costo del miglioramento · Arena",
+        "text": "Costo del miglioramento · Arena\n\nPrezzo: 12 Crediti.\n\nPaghi 1 Prisma.\n\nMancano: 12 Crediti.\n\nLivello 1 → 2. Prova istantanea.\nAnnulla\nUsa 1 Prisma",
+        "buttons": [
+          "Annulla",
+          "Usa 1 Prisma"
+        ],
+        "blur": "blur(5px)"
+      }
+    },
+    {
+      "width": 720,
+      "key": "hangar",
+      "css": {
+        "background": "linear-gradient(150deg, rgb(40, 64, 61), rgb(20, 43, 43) 59%, rgb(15, 29, 34))",
+        "top": 355.171875,
+        "bottom": 564.8125,
+        "left": 144,
+        "right": 576,
+        "width": 432,
+        "title": "Costo del miglioramento · Hangar",
+        "text": "Costo del miglioramento · Hangar\n\nPrezzo: 12 Crediti.\n\nPaghi 1 Prisma.\n\nMancano: 12 Crediti.\n\nLivello 1 → 2. Prova istantanea.\nAnnulla\nUsa 1 Prisma",
+        "buttons": [
+          "Annulla",
+          "Usa 1 Prisma"
+        ],
+        "blur": "blur(5px)"
+      }
+    }
+  ],
+  "errors": []
+}
