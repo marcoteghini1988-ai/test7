@@ -6,7 +6,7 @@ const plans=[
  {id:9,tier:'Facile',name:'Ufficiale del reattore',note:'Settore 1 · Fulmine',action:'Inizia la rivincita'},
  {id:3,tier:'Media',name:'Tecnico del sacrificio',note:'Settore 5 · Fulmine',action:'Inizia la rivincita'},
  {id:1,tier:'Difficile',name:'Juqelvessa',note:'Settore 9 · Fulmine',action:'Inizia la rivincita'},
- {id:'wager',tier:'Sfida puntata',name:'Sala delle puntate',note:'Crediti Fulmine · Sfida PvP',action:'Sfida puntata'},
+
 ];
 let dialog=null;
 const create=(name,cls,value)=>{const n=document.createElement(name);n.className=cls||'';if(value)n.textContent=value;return n;};
@@ -17,13 +17,6 @@ const sorenoLines=[
  'Prima che prendessi Voltillery, questa città dipendeva da una sola macchina per tenere accese le luci.',
  'Ora tutti vogliono che la riporti nella Cripta. Tu vuoi riprendertela? Vieni a prenderla.'
 ];
-function openArenaWager(slug){
- let w=window;
- try{while(w!==w.parent){const f=w.frameElement;if(typeof f?.openEclissiWager==='function'){f.openEclissiWager(slug);return;}w=w.parent;}
-  if(typeof w.openEclissiWager==='function'){w.openEclissiWager(slug);return;}
-  w.dispatchEvent(new w.CustomEvent('eclissi-wager-open',{detail:{element:slug}}));
- }catch{window.dispatchEvent(new CustomEvent('eclissi-wager-open',{detail:{element:slug}}));}
-}
 function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  if(dialog?.isConnected||typeof progress!=='function'||typeof challenge!=='function')return false;
  const el=create('dialog','fa-room');el.setAttribute('aria-label','Arena di Voltillery');
@@ -123,8 +116,8 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  phases.append(phaseLabel,...phaseButtons);
  info.append(create('h3','','Sfide di Fulmine'),
   create('p','','Puoi sfidare Soreno dopo gli incontri richiesti. Non c’è un ordine obbligatorio.'),
-  create('p','','Dopo la vittoria, esci e ricostruisci l’Arena in città. Solo allora puoi percorrere la galleria sotto gli spalti e scegliere uno dei quattro ingressi.'),
-  create('p','','Con l’Arena restaurata, le rivincite reali pagano 15, 30 o 45 Crediti Fulmine secondo la difficoltà. Le simulazioni non assegnano premi.'),
+  create('p','','Dopo la vittoria, esci e ricostruisci l’Arena in città. Solo allora puoi percorrere la galleria sotto gli spalti e scegliere uno dei tre ingressi.'),
+  create('p','','Facile: valori standard, 15 Crediti Fulmine. Media: +5% danni e HP di Madre e Supporti avversari, 30 Crediti Fulmine. Difficile: +10%, 45 Crediti Fulmine. Le simulazioni non assegnano premi.'),
   phases,rulesClose);
  el.append(info);
  let ended=false,drag=null,selected=0,mock=null,notice='',fired=0,paint=null,load=null,point=0,goal=0,raf=0,dragRAF=0,lastPhase=null,lastSwipe=-1000;
@@ -177,7 +170,6 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   return load;
  }
  function eligible(p,s){
-  if(p.id==='wager')return phase(s)==='aperta'&&!s.dialogueTour;
   if(mock)return false;
   if(mock||s.crossCity!==true)return false;
   if(p.id==='boss')return s.bossDefeated!==true&&s.bossAvailable===true&&s.won===9;
@@ -207,7 +199,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   viewport.setAttribute('aria-label',rotating?'Galleria dell’Arena di Fulmine. Scorri a destra o sinistra.':'Interno dell’Arena di Fulmine.');
   if(rotating){
    viewport.setAttribute('role','slider');viewport.setAttribute('aria-valuemin','1');
-   viewport.setAttribute('aria-valuemax','4');viewport.setAttribute('aria-valuenow',String(selected));viewport.setAttribute('aria-valuetext',p.tier);
+   viewport.setAttribute('aria-valuemax','3');viewport.setAttribute('aria-valuenow',String(selected));viewport.setAttribute('aria-valuetext',p.tier);
   }else{
    for(const name of ['role','aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext'])viewport.removeAttribute(name);
   }
@@ -224,11 +216,11 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   door.disabled=!can&&!canTry;
   plate.textContent=rotating?p.tier:'';
   door.setAttribute('aria-label',rotating?'Ingresso '+p.tier.toLowerCase()+' · '+p.name:'Ingresso dell’Arena');
-  opponent.textContent=f==='rovina'?'Arena da ricostruire':p.name;
+  opponent.textContent=f==='rovina'?'Arena da ricostruire':rotating?'Sfida '+p.tier.toLowerCase():p.name;
   detail.textContent=f==='rovina'?'Torna in città per usare il comando di restauro.':p.note;
-  if((mock||s.elementArena)&&p.id!=='boss'&&p.id!=='wager'&&f==='aperta')detail.textContent=p.note+' · Vittoria: +'+({9:15,3:30,1:45}[p.id])+' Crediti Fulmine, entro la capienza del deposito.';
+  if((mock||s.elementArena)&&p.id!=='boss'&&f==='aperta')detail.textContent=p.note+' · Vittoria: +'+({9:15,3:30,1:45}[p.id])+' Crediti Fulmine, entro la capienza del deposito.';
   action.hidden=s.dialogueTour||f==='rovina'||(f==='aperta'&&p.id==='boss');
-  const actionLabel=p.id==='wager'?'Sfida puntata':rotating?'Gioca':canTry?(p.id==='boss'?'Prova il boss':'Prova la sfida'):p.action;
+  const actionLabel=rotating?'Gioca':canTry?(p.id==='boss'?'Prova il boss':'Prova la sfida'):p.action;
   action.textContent=actionLabel;action.setAttribute('aria-label',actionLabel);action.disabled=!can&&!canTry;
   phases.hidden=true;
   status.textContent=notice||(paint&&s.dialogueTour&&f!=='rovina'?'Collaudo dei dialoghi · Nessun duello.':!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?'Scorri nella galleria per cambiare ingresso.':can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Fulmine.');
@@ -264,7 +256,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  function fire(){
   const s=current(),f=phase(s),p=plans[f==='aperta'?selected:0],now=Date.now();
   if(f==='rovina'||(f==='aperta'&&el.dataset.arenaPortalReady!=='true')||(f==='aperta'&&p.id==='boss')||(!eligible(p,s)&&!trialEligible(p,s))||now-fired<750)return;
-  fired=now;if(p.id==='wager'){const go=()=>{if(!ended)openArenaWager('fulmine');};go();return;}if(p.id==='boss'){advance();return;}const launch=()=>{if(ended)return;if(eligible(p,current()))challenge(p.id);else if(trialEligible(p,current()))trial(p.id);};if(paint?.approach)paint.approach(launch);else launch();
+  fired=now;if(p.id==='boss'){advance();return;}const launch=()=>{if(ended)return;if(eligible(p,current()))challenge(p.id);else if(trialEligible(p,current()))trial(p.id);};if(paint?.approach)paint.approach(launch);else launch();
  }
  action.onclick=fire;
  door.onclick=()=>{if(performance.now()-lastSwipe>300)fire();};
