@@ -1,0 +1,81 @@
+name: R123 Fold-only native loader retry
+on:
+  push:
+    branches: [qa-r123-hangar-first]
+    paths: ['.github/workflows/r123-fold-retry.yml','qa-r123-fold/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fold:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout isolated tested overlay installer and Fold QA
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            qa-r123-native
+            qa-r123-fold
+          sparse-checkout-cone-mode: true
+          filter: blob:none
+      - name: Download exact same rendered Tessa assets
+        uses: actions/download-artifact@v4
+        with:
+          name: r123-tessa-render
+          github-token: ${{ github.token }}
+          run-id: 52137863000
+          path: rendered
+      - name: Prepare identical tested stage overlay
+        run: |
+          mkdir -p candidate/assets replay
+          BASE='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/5c44df35373f355812449206582664b6a76d36d0/dist-stage'
+          for f in index.html asset-map.json assets/index-4C3M3Nce.js;do curl -fsSL --retry 5 "$BASE/$f" -o "candidate/$f";done
+          for n in tecnico-tessa tessa-banco ritratto-tessa;do p=$(find rendered -name "${n}-r123.webp" -type f | head -1);test -n "$p";cp "$p" replay/;done
+          cp qa-r123-native/install.py qa-r123-native/README.md replay/
+          ECLISSI_STAGE_ONLY=1 python3 replay/install.py candidate
+      - name: Install current Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native Fold test with resilient pinned-asset mirror
+        env:
+          R123_WIDTH: 720
+        run: |
+          set -o pipefail
+          node --check qa-r123-fold/qa-native.mjs
+          node qa-r123-fold/qa-native.mjs candidate native-720 | tee native-720.log
+      - name: Encode actual browser screencast; optional encoder cannot fail gameplay
+        if: always()
+        run: |
+          cd native-720
+          if test -f cast-list.txt;then
+            ff=$(command -v ffmpeg || true)
+            if [[ -z "$ff" ]];then
+              python3 -m pip install --quiet imageio-ffmpeg || true
+              ff=$(python3 -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())' 2>/dev/null || true)
+            fi
+            if [[ -n "$ff" ]];then "$ff" -y -v error -f concat -safe 0 -i cast-list.txt -vf "fps=24,scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart tessa-native-motion.mp4 || true;fi
+          fi
+      - name: Preserve exact native Fold evidence, including raw cast if needed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r123-native-720-retry
+          path: |
+            native-720/*.png
+            native-720/report.json
+            native-720/tessa-native-motion.mp4
+            native-720/cast-*.jpg
+            native-720/cast-list.txt
+            native-720.log
+          retention-days: 10
+      - name: Preserve exact tested stage overlay and main replay inputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r123-stage-overlay-retry
+          path: |
+            candidate/
+            replay/
+          retention-days: 10
