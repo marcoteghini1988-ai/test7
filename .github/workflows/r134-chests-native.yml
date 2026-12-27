@@ -71,7 +71,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r134-visual-final
+          name: r134-visual-timed
           path: native-out/
           retention-days: 10
   native:
@@ -143,6 +143,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r134-native-final-${{ matrix.width }}-${{ matrix.group }}
+          name: r134-native-timed-${{ matrix.width }}-${{ matrix.group }}
           path: native-out/
           retention-days: 10

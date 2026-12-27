@@ -74,11 +74,33 @@ function model(g,c,closed,opened,p,city){
 function draw(canvas,c,closed,opened,p,city){p=clamp(p);if(canvas.width!==c.O[0]||canvas.height!==c.O[1]){canvas.width=c.O[0];canvas.height=c.O[1]}const g=canvas.getContext('2d');g.clearRect(0,0,canvas.width,canvas.height);g.imageSmoothingQuality='high';if(atlasFrame(g,city,p,canvas.width,canvas.height)){canvas.dataset.progress=p.toFixed(3);return}if(p>=.999){g.drawImage(opened,0,0)}else if(p<=.001){const s=c.O[0]/c.C[0];g.drawImage(closed,0,c.O[1]-c.C[1]*s,c.C[0]*s,c.C[1]*s)}else{model(g,c,closed,opened,p,city)}canvas.dataset.progress=p.toFixed(3);}
 const jobs=new WeakMap(),images=new Map(),reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function img(url){if(!images.has(url)){const im=new Image();im.src=url;images.set(url,im)}return images.get(url)}
-function anim(canvas,render,p,target,duration=1100){const prev=jobs.get(canvas);if(prev)cancelAnimationFrame(prev.raf);const job={p,raf:0};jobs.set(canvas,job);if(reduce()||p===target){render(target);job.p=target;return}const start=performance.now();function tick(now){if(!canvas.isConnected)return;const t=clamp((now-start)/duration);job.p=lerp(p,target,smooth(t));render(job.p);if(t<1)job.raf=requestAnimationFrame(tick);}job.raf=requestAnimationFrame(tick);}
-function holdReceipt(button){if(reduce())return;const panel=button.closest('dialog')?.querySelector('.oc-panel,.mc-panel,.iturb-panel,.wr-panel,.gvcs-panel,.fc-panel,.rai-panel,.tr-panel');if(!panel||panel.hidden)return;let token=String(performance.now());panel.dataset.r134Wait=token;panel.style.visibility='hidden';panel.inert=true;setTimeout(()=>{if(panel.dataset.r134Wait===token){delete panel.dataset.r134Wait;panel.style.visibility='';panel.inert=false}},1450)}
+function stop(canvas){const prev=jobs.get(canvas);if(prev){cancelAnimationFrame(prev.raf);jobs.delete(canvas);prev.cancel?.()}}
+function anim(canvas,render,p,target,duration=1100,done,cancel){
+ stop(canvas);const job={p,raf:0,cancel};jobs.set(canvas,job);const finish=()=>{jobs.delete(canvas);done?.()};
+ if(reduce()||p===target){render(target);job.p=target;finish();return}
+ let elapsed=0,last=performance.now();
+ function tick(now){if(!canvas.isConnected){stop(canvas);return}
+  // Preserve the actual sequence on overloaded/returning browsers rather than
+  // skipping from the closed lid to the final pose after a delayed callback.
+  // Normal 30/60fps duration is unchanged; each presented frame advances at
+  // most 34ms of motion (about two of the 36 raster poses).
+  elapsed+=Math.max(0,Math.min(34,now-last));last=now;
+  const t=clamp(elapsed/duration);job.p=lerp(p,target,smooth(t));render(job.p);
+  if(t<1)job.raf=requestAnimationFrame(tick);else finish();
+ }
+ job.raf=requestAnimationFrame(tick);
+}
+function holdReceipt(button){
+ if(reduce())return ()=>{};const panel=button.closest('dialog')?.querySelector('.oc-panel,.mc-panel,.iturb-panel,.wr-panel,.gvcs-panel,.fc-panel,.rai-panel,.tr-panel');if(!panel||panel.hidden)return ()=>{};
+ const token=String(performance.now());panel.dataset.r134Wait=token;panel.style.visibility='hidden';panel.inert=true;
+ const release=()=>{if(panel.dataset.r134Wait===token){delete panel.dataset.r134Wait;panel.style.visibility='';panel.inert=false}};
+ // Safety valve if the room is closed or a decode fails; a visible run will
+ // normally release on its actual final presented frame.
+ setTimeout(release,15000);return release;
+}
 function attach(button,city,closedUrl,openUrl,opened,label,initial){const c=CONFIG[city],a=img(closedUrl),b=img(openUrl);if(!c||!button)return;let canvas=button.querySelector('canvas.r134-regional-chest');const first=!canvas;if(first){canvas=document.createElement('canvas');canvas.className='r134-regional-chest';canvas.setAttribute('aria-hidden','true');Object.assign(canvas.style,{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'contain',objectPosition:'center bottom',pointerEvents:'none',filter:'drop-shadow(0 5px 4px #0007)'});button.prepend(canvas);}
- const target=opened?1:0,stamp=String(target),old=canvas.dataset.target;if(old===stamp)return;canvas.dataset.target=stamp;if(target===1&&((!first&&old==='0')||(first&&initial===0)))holdReceipt(button);
- Promise.allSettled([a.decode(),b.decode(),prepare(city)]).then(()=>{if(!canvas.isConnected||canvas.dataset.target!==stamp||!a.naturalWidth||!b.naturalWidth)return;for(const im of button.querySelectorAll('img')){if(im.src===a.src||im.src===b.src)im.style.visibility='hidden';}const render=p=>{draw(canvas,c,a,b,p,city);if(label){label.style.visibility=(target&&p<.94)?'hidden':'';}};const from=first?(initial??target):Number(canvas.dataset.progress??old??target);anim(canvas,render,from,target);});
+ const target=opened?1:0,stamp=String(target),old=canvas.dataset.target;if(old===stamp)return;canvas.dataset.target=stamp;const release=target===1&&((!first&&old==='0')||(first&&initial===0))?holdReceipt(button):()=>{};
+ Promise.allSettled([a.decode(),b.decode(),prepare(city)]).then(()=>{if(!canvas.isConnected||canvas.dataset.target!==stamp||!a.naturalWidth||!b.naturalWidth){release();return}for(const im of button.querySelectorAll('img')){if(im.src===a.src||im.src===b.src)im.style.visibility='hidden';}const render=p=>{draw(canvas,c,a,b,p,city);if(label){label.style.visibility=(target&&p<.94)?'hidden':'';}};const from=first?(initial??target):Number(canvas.dataset.progress??old??target);anim(canvas,render,from,target,1100,release,release);});
 }
 // Separate floor well, top plate, reverse face, bevel and fixed hinge. 
 const HATCH={fulmine:{size:[746,314],h:[[109,100],[638,100]],f:[[29,284],[715,284]],u:[[93,13],[652,13]],depth:18,baseY:86,color:'#775033'},luce:{size:[764,424],h:[[119,132],[633,132]],f:[[41,388],[724,388]],u:[[89,8],[670,8]],depth:18,baseY:121,color:'#ac884b'}};
@@ -115,5 +137,5 @@ function fulmineDraw(g,m,a,i,p){
  // The original hinges remain aligned to the physical rim across the rotation.
  g.drawImage(m.cavity,0,hinge,w,Math.min(14,h-hinge),0,hinge,w,Math.min(14,h-hinge));
 }
-window.EclissiRigidChests=Object.freeze({attach,draw,anim,img,model,quad,clipImage,CONFIG,hatchDraw,hatchAttach,fulmineDraw,prepare,atlasSpec});
+window.EclissiRigidChests=Object.freeze({attach,draw,anim,img,model,quad,clipImage,CONFIG,hatchDraw,hatchAttach,fulmineDraw,prepare,atlasSpec,stop});
 })();

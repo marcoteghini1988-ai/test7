@@ -457,12 +457,8 @@ const R70_BAULI=(()=>{
   // Body faces remain fixed when a chest is open or when returning to the room.
   memo.set(canvas,{i,p});canvas.dataset.progress=String(p.toFixed(3));
  }
- function set(canvas,i,p){cancelAnimationFrame(canvas._r70Frame||0);draw(canvas,i,p)}
- function animate(canvas,i,duration=1184){
-  cancelAnimationFrame(canvas._r70Frame||0);let t0;
-  function tick(now){if(!canvas.isConnected)return;if(t0===undefined)t0=now;const linear=clamp((now-t0)/(duration-35));draw(canvas,i,smooth(linear));if(linear<1)canvas._r70Frame=requestAnimationFrame(tick)}
-  canvas._r70Frame=requestAnimationFrame(tick);
- }
+ function set(canvas,i,p){cancelAnimationFrame(canvas._r70Frame||0);window.EclissiRigidChests.stop(canvas);draw(canvas,i,p)}
+ function animate(canvas,i,duration=1184,done){cancelAnimationFrame(canvas._r70Frame||0);window.EclissiRigidChests.anim(canvas,p=>draw(canvas,i,p),Number(canvas.dataset.progress??0),1,duration-35,done)}
  async function travel(paint,chests){
   // The stair animation requires a full image. Rasterize the current independent
   // chest surfaces onto the cleansed transition photograph, just for that route.
@@ -611,7 +607,7 @@ async function open({onClose,onError}={}){
     if(!opened){clearTimeout(c.timer);clearTimeout(c.letterTimer);art.hidden=false;R70_BAULI.set(art,i,0);label.hidden=true;label.classList.remove('r30-rise');c.opened=false;c.settled=false;c.revealing=false;}
     else if(!c.opened){art.hidden=false;c.opened=true;c.revealing=true;
       if(matchMedia('(prefers-reduced-motion: reduce)').matches){R70_BAULI.set(art,i,1);c.settled=true;revealLetter(c,i);}
-      else{R70_BAULI.animate(art,i,1184);c.timer=setTimeout(()=>{R70_BAULI.set(art,i,1);c.settled=true;revealLetter(c,i);},1184);}
+      else{R70_BAULI.animate(art,i,1184,()=>{if(!closing&&c.opened&&art.isConnected){c.settled=true;revealLetter(c,i);}});}
     }else if(c.opened&&!c.revealing&&!c.settled){art.hidden=false;R70_BAULI.set(art,i,1);c.settled=true;}
     b.dataset.state=i<s.count?'open':i===s.count?'next':'locked';
     if(!c.revealing){label.hidden=true;label.textContent='';}
@@ -650,9 +646,9 @@ async function open({onClose,onError}={}){
      if(closing)return;
      s.count=i+1;save();ding('baule');clearPanel();mode='chestOpening';update();
      chests[i].b.dataset.pulse='';status.textContent='Baule '+(i+1)+' aperto.';
-     timer=setTimeout(()=>{if(closing)return;showPanel('receipt','Baule '+(i+1)+' aperto','L’amico riceve 1 carta comune Fulmine. Tu trovi '+rewards[i].toLowerCase()+' e la lettera '+letters[i]+'.');
+     const finishReceipt=()=>{if(closing||mode!=='chestOpening'||s.count!==i+1)return;if(!chests[i].settled||chests[i].revealing){timer=setTimeout(finishReceipt,80);return}showPanel('receipt','Baule '+(i+1)+' aperto','L’amico riceve 1 carta comune Fulmine. Tu trovi '+rewards[i].toLowerCase()+' e la lettera '+letters[i]+'.');
      panel.append(node('p','fd-footnote','Premi simulati. Nessun credito o carta viene accreditato.'));
-     const done=closePanel('Torna nella stanza',s.count===3?hatch:simulate);window.EclissiRewardFx?.sharingPreview(panel,'fulmine',i,done);done.focus();},matchMedia('(prefers-reduced-motion: reduce)').matches?100:2760);
+     const done=closePanel('Torna nella stanza',s.count===3?hatch:simulate);window.EclissiRewardFx?.sharingPreview(panel,'fulmine',i,done);done.focus();};timer=setTimeout(finishReceipt,matchMedia('(prefers-reduced-motion: reduce)').matches?100:2760);
     },matchMedia('(prefers-reduced-motion: reduce)').matches?30:610);
    });
    panel.append(deposit);const cancel=closePanel('Annulla');deposit.focus();
