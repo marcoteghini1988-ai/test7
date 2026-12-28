@@ -1,0 +1,28 @@
+name: R155 Acqua workshop baseline visual inspection
+on:
+  push:
+    branches: [qa/r155-acqua-workshop-baseline]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - name: Fetch native baseline inspection
+        run: |
+          mkdir -p dist-stage
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/qa-r155-acqua/qa-native.mjs" -o native.mjs
+      - name: Actual city and both workshop bays
+        env:
+          R147_WIDTH: ${{ matrix.width }}
+        run: node native.mjs dist-stage native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r155-acqua-baseline-${{ matrix.width }}
+          path: native-out/
