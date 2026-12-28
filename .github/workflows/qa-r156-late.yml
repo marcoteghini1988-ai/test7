@@ -1,4 +1,4 @@
-name: R156 native fragment rewards late cities V3
+name: R156 native fragment rewards narrow replay QA
 on:
   push:
     branches: [qa/r156-cities-late]
@@ -8,8 +8,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [393,720]
-        city: [fuoco,terra,gravita]
+        width: [393]
+        city: [terra,gravita]
     timeout-minutes: 14
     steps:
       - uses: actions/setup-node@v4

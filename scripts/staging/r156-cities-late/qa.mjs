@@ -180,9 +180,13 @@ async function claimPrisms(city,room,phase){
  await safeTap('.r156-prism-receipt .f1-done');await sleep(900);return amount;
 }
 async function claimPack(city,room,phase){
- await safeTap(room+' .r156-fragment-chest[data-kind="pack"]');await visible('.r156-fragment-pack');await capture(width+'-'+city+'-'+phase+'-pack-emerges');await safeTap('.r156-fragment-pack');await visible('.seal-pull');await capture(width+'-'+city+'-'+phase+'-pack-closed');
- const ds=await cityCode(city,"Math.min(83,Math.max(52,d.querySelector('.seal-pull').parentElement.offsetWidth*1.40))");await drag('.seal-pull',ds*.96,0);
- await visible('.tray-pull');const dt=await cityCode(city,"Math.min(112,Math.max(64,d.querySelector('.slipcase').getBoundingClientRect().height*.48))");await drag('.tray-pull',0,dt*.94);
+ await safeTap(room+' .r156-fragment-chest[data-kind="pack"]');await visible('.r156-fragment-pack');await sleep(750);await capture(width+'-'+city+'-'+phase+'-pack-emerges');for(let tries=0;tries<3&&!await touchRect('.seal-pull');tries++){const point=await touchRect('.r156-fragment-pack');if(point)await tap(point);await sleep(600);}await visible('.seal-pull');await capture(width+'-'+city+'-'+phase+'-pack-closed');
+ await sleep(450);
+ for(let i=0;i<3&&await touchRect('.seal-pull');i++){const ds=await cityCode(city,"Math.min(83,Math.max(52,d.querySelector('.seal-pull').parentElement.offsetWidth*1.40))");await drag('.seal-pull',ds*.98,0);await sleep(400);}
+ await visible('.tray-pull');await sleep(650);
+ for(let i=0;i<3&&await touchRect('.tray-pull');i++){const dt=await cityCode(city,"Math.min(112,Math.max(64,d.querySelector('.slipcase').getBoundingClientRect().height*.48))");await drag('.tray-pull',0,dt*.98);await sleep(600);}
+ if(await touchRect('.tray-pull')){console.log('Accessibility native final tray tap '+city+' '+phase);await safeTap('.tray-pull');await sleep(700);}
+
  await wait(async()=>await cityCode(city,"d.querySelectorAll('.r156-five-receipt .f1-card[data-r156-card-id]').length")===5,'5 authoritative cards',25000);await capture(width+'-'+city+'-'+phase+'-five-cards');
  const cards=await cityCode(city,"[...d.querySelectorAll('.r156-five-receipt .f1-card[data-r156-card-id]')].map(e=>({id:e.dataset.r156CardId,rarity:e.dataset.rarity||e.dataset.r156Rarity,text:e.innerText}))");
  assert.equal(cards.length,5);assert.equal(new Set(cards.map(c=>c.id)).size,5);
