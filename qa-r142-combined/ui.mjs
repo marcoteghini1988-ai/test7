@@ -102,7 +102,7 @@ try{
   await tap(await wait(()=>touchRect('.arena-actions button:last-child'),'Home Gioca'));
   const get=()=>ev("window.__r138QA.status()");
   const st=await wait(async()=>{const s=await get();return s.plan&&s.current?s:null},'actual battle native fixture after Home Gioca',60000);
-  const first=st.initialPly,plan=st.plan;
+  assert.equal(st.deckReport.ok,true);console.log('VALID EQUIPPED 40',JSON.stringify(st.deckReport));console.log('CPU REAL 4',JSON.stringify(st.cpu));const first=st.initialPly,plan=st.plan;
   report.scenario=scenario;report.fixture=st;console.log('FIXTURE',JSON.stringify({name:scenario,plan,first,hand:st.current.hand}));
   await wait(()=>rect('.f3d-approved-pass'),'real Fine turno button',35000);
   const label=await ev("document.querySelector('.f3d-approved-pass')?.getAttribute('aria-label')");

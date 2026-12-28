@@ -1,6 +1,6 @@
 
 globalThis.__r137QA={
- prepare(){let ship=ji(),m=ship.cards.find(c=>c.shipId==="N00"&&c.rarita==="Comune");if(!m){ship=SE(ship,"N00","Comune");m=ship.cards.at(-1)}I7({...ship,loadout:[m.instanceId,...ship.loadout.filter(id=>id!==m.instanceId)].slice(0,3)});let inv=Pt(),lvl=Ep(m.shipId,m.rarita);const ids=["ionic","refrigerant","radiant"].map((el,i)=>r133ArenaDeck(el,m.shipId,lvl,Array(40).fill(A7(el,"Comune")),"Comune",r133ArenaRandom(817+i*31)));let owned={...inv.owned};for(const d of ids){const counts={};for(const id of d)counts[id]=(counts[id]||0)+1;for(const [id,count] of Object.entries(counts))owned[id]=Math.max(owned[id]||0,count)}inv=va({...inv,owned,village:{...inv.village,tracks:{...inv.village.tracks,arena:{level:4,job:null},deckSlots:{level:3,job:null},hangar:{level:3,job:null}}}});for(let i=0;i<ids.length;i++){const save=Py(inv,i,ids[i]);if(!save.ok)throw Error(save.reason);inv=va(save.inventory)}inv=va(cie(inv,0).inventory);localStorage.setItem(tie,JSON.stringify(ids[0]));window.dispatchEvent(new Event("eclissi-shop-changed"));const auto=mr.flatMap(g=>Yt.map(r=>({mother:g.motherId,rarity:r,exclusive:fq(g.motherId,Ep(g.motherId,r))})));return {decks:ids,legacy:ids[0],auto,active:Di(inv).village.activeDeckSlot}},
+ prepare(){let ship=ji(),m=ship.cards.find(c=>c.shipId==="N00"&&c.rarita==="Comune");if(!m){ship=SE(ship,"N00","Comune");m=ship.cards.at(-1)}I7({...ship,loadout:[m.instanceId,...ship.loadout.filter(id=>id!==m.instanceId)].slice(0,3)});let inv=Pt(),lvl=Ep(m.shipId,m.rarita);const ids=["balanced","offensive","defensive"].map(style=>pie(style,m.shipId).cards);for(const d of ids)if(!r142DeckReport(d).ok)throw Error("combined QA deck invalid "+JSON.stringify(r142DeckReport(d)));let owned={...inv.owned};for(const d of ids){const counts={};for(const id of d)counts[id]=(counts[id]||0)+1;for(const [id,count] of Object.entries(counts))owned[id]=Math.max(owned[id]||0,count)}inv=va({...inv,owned,village:{...inv.village,tracks:{...inv.village.tracks,arena:{level:4,job:null},deckSlots:{level:3,job:null},hangar:{level:3,job:null}}}});for(let i=0;i<ids.length;i++){const save=Py(inv,i,ids[i]);if(!save.ok)throw Error(save.reason);inv=va(save.inventory)}inv=va(cie(inv,0).inventory);localStorage.setItem(tie,JSON.stringify(ids[0]));window.dispatchEvent(new Event("eclissi-shop-changed"));const auto=mr.flatMap(g=>Yt.map(r=>({mother:g.motherId,rarity:r,exclusive:fq(g.motherId,Ep(g.motherId,r))})));return {decks:ids,legacy:ids[0],auto,active:Di(inv).village.activeDeckSlot}},
  state(){const i=Pt(),d=Di(i);return {active:d.village.activeDeckSlot,deck:d.activeDeck,slots:d.village.savedDecks,legacy:iie(),owned:i.owned,credits:i.credits}},
  inspect(obj){const b=obj?.battle;if(!b)return {error:obj?.error};const a=b.sides.A;return {mode:b.mode,local:b.localArena?.city||null,mother:a.ships[0].id,hand:a.hand,draw:a.deck,discard:a.discard,cards:[...a.hand,...a.deck,...a.discard],enemy:b.sides.B.hand.length+b.sides.B.deck.length}},
  probe(){const d=this.state(),pvp=this.inspect(DWe({mode:"pvp",sectorNumber:1})),local=this.inspect(DWe({mode:"adventure",sectorNumber:1,localArena:{city:"fulmine",opponent:9}})),practice=this.inspect(DWe({mode:"campaign",approvedEncounterId:Zs.fulmine.guardian.bossEncounterId,campaignCityBoss:true,arenaPractice:true})),preboss=this.inspect(DWe({mode:"campaign",approvedEncounterId:Zs.fulmine.encounters[0].approvedId}));return {state:d,pvp,local,practice,preboss}},
@@ -13,7 +13,7 @@ globalThis.__r138QA={
   fixture(result){
    if(!result?.battle)throw Error('Real DWe start failed: '+result?.error);
    const name=sessionStorage.getItem('r138Case')||'ordinary';
-   const initial=result.battle,stamp=Date.now();
+   const initial=result.battle,stamp=Date.now();const roster=[...initial.sides.A.hand,...initial.sides.A.deck,...initial.sides.A.discard];const original=Di(Pt()).activeDeck;const same=(a,b)=>JSON.stringify(a.slice().sort())===JSON.stringify(b.slice().sort());if(!r142DeckReport(roster).ok||!same(roster,original))throw Error('Actual battle deck differs from equipped legal 40: '+JSON.stringify({roster,original,report:r142DeckReport(roster)}));this.deckReport=r142DeckReport(roster);
    if(initial.turn!=='A')throw Error('Unexpected starting side '+initial.turn);
    const ids=Object.keys(Qa).filter(id=>{const c=ue(id);return c?.effectSpec&&Pb(id)&&id!=='strategy-40'});
    const type=(id)=>ue(id)?.effectSpec?.type;
@@ -61,7 +61,14 @@ globalThis.__r138QA={
     // QA only: same real engine, selected deck and machine; a deterministic
     // opening hand of legal existing card IDs. No production fixture.
     a.energyPile=[];a.sequentialPlayed=[];delete a.characterPlayed;
-    a.hand=[pick(terrains,n),pick(strats,n*2),pick(strats,n*2+1),pick(counters,n),pick(counters,n+1),pick(robots,n),pick(energies,n)].filter(Boolean);
+    const remaining=roster.slice(),chosen=[];function pickOwned(role,offset){const options=remaining.filter(role);if(!options.length)return;const id=pick(options,offset);chosen.push(id);remaining.splice(remaining.indexOf(id),1)}
+    const typeset=(names)=>id=>names.includes(type(id))&&Pb(id);
+    pickOwned(typeset(['terrain','elementalTerrain']),n);
+    pickOwned(id=>strats.includes(id),n*2);pickOwned(id=>strats.includes(id),n*2+1);
+    pickOwned(typeset(['elementalCounter','counterRemainder','trap','systemModifier']),n);
+    pickOwned(typeset(['elementalCounter','counterRemainder','trap','systemModifier']),n+1);
+    pickOwned(id=>robots.includes(id),n);pickOwned(id=>energies.includes(id),n);
+    while(chosen.length<7)pickOwned(()=>true,n+chosen.length);a.hand=chosen;a.deck=remaining;a.discard=[];if(!same([...a.hand,...a.deck],roster))throw Error("fixture deck changed");
     if(name==='unlimited')a.hand=[pick(terrains,n),pick(strats,n*2),'strategy-40',pick(counters,n),pick(counters,n+1),pick(robots,n),pick(energies,n)].filter(Boolean);
     if(name==='pending')a.hand=[pick(terrains,n),pick(strats,n*2), 'strategy-02',pick(counters,n),pick(counters,n+1),pick(robots,n),pick(energies,n)].filter(Boolean);
     if(name==='generator')a.hand=[pick(energies,n),pick(energies,n+1),pick(terrains,n),pick(strats,n),pick(counters,n),pick(robots,n),pick(counters,n+1)].filter(Boolean);
@@ -107,6 +114,6 @@ globalThis.__r138QA={
    if(this.history.at(-1)?.key!==key){this.history.push({...state,key});if(this.history.length>250)this.history.shift();}
    this.current=state;
   },
-  status(){return {cpu:this.cpu,caseName:this.caseName,plan:this.plan,initialPly:this.initialPly,current:this.current,history:this.history}},
+  status(){return {cpu:this.cpu,deckReport:this.deckReport,caseName:this.caseName,plan:this.plan,initialPly:this.initialPly,current:this.current,history:this.history}},
   setCase(name){sessionStorage.setItem('r138Case',name);return name}
 };
