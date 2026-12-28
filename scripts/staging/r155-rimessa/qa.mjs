@@ -149,7 +149,15 @@ try{
   await closeMapIfOpen();await safeTap('.pull-grip[aria-expanded=false]',25000);
   const sel='button.collaudo2040-hotspot[data-territorio="'+city+'"]';
   await wait(()=>touchRect(sel),'actual map point '+city,35000);
-  await safeTap(sel,35000);
+  await sleep(900);
+  let entered=false;
+  for(let attempt=0;attempt<5;attempt++){
+   if(await ev(`!!document.querySelector('iframe[data-territorio="${city}"]')`)){entered=true;break;}
+   const point=await touchRect(sel);if(point){console.log('Native Acqua map touch',attempt,point);await tap(point);}
+   await sleep(2000);
+   if(await ev(`!!document.querySelector('iframe[data-territorio="${city}"]')`)){entered=true;break;}
+  }
+  assert.ok(entered,'native map point produced real city iframe');
   await wait(()=>cityCode(city,"!!d.querySelector('#app')&&!!d.querySelector('#strutture')"),'native city iframe '+city,120000);
   await sleep(900);await closeMapIfOpen();await dismissGreeting();
  }
