@@ -25855,10 +25855,10 @@ const Tx = Object.freeze([
   "L04"
 ]), Cx = new Set(Tx), kx = (n) => Cx.has(n), Lo = !0, io = Object.freeze({
   id: "L-GRAVITY",
-  name: "Event Horizon",
+  name: "Nucleo del Collasso",
   rarity: "Leggendaria",
   element: "gravity",
-  identity: Object.freeze({ id: "L-GRAVITY", nome: "Event Horizon", rarita: "Leggendaria", ruolo: "Controllo gravitazionale", hp_motore_L1: 55, hp_motore_L5: 55 }),
+  identity: Object.freeze({ id: "L-GRAVITY", nome: "Nucleo del Collasso", rarita: "Leggendaria", ruolo: "Controllo gravitazionale", hp_motore_L1: 55, hp_motore_L5: 55 }),
   elements: Object.freeze(["gravity"]),
   balanceCandidate: Object.freeze({ maxHp: 1e3, attackPower: 125, defensePercent: 7, role: "tattica" }),
   generatorCandidate: Object.freeze({
@@ -28110,7 +28110,7 @@ const Ib = Object.freeze(tc.map((n) => {
   Object.freeze({ shipId: "E03", name: "Fenice Energetica", role: "Energia alla distruzione", skillId: "death-energy", originSlot: 1, visualBrief: "Fenice meccanica di Fuoco che crea carte Energia alla prima distruzione", templateMotherId: "L04", elementId: "plasma", rarita: "Epica" }),
   Object.freeze({ shipId: "L01", name: "Eclisse Sacrificale", role: "Sacrificio", skillId: "sacrifice", originSlot: 1, visualBrief: "Cervo meccanico di Luce con un’eclissi tra le corna. Può sacrificarsi per colpire subito la Madre avversaria.", templateMotherId: "L01", elementId: "radiant", rarita: "Leggendaria" }),
   Object.freeze({ shipId: "L02", name: "Spina Gravitazionale", role: "Veleno reattivo", skillId: "reactive-poison", originSlot: 1, visualBrief: "Scorpione meccanico di Gravità che avvelena il nemico se sopravvive al danno", templateMotherId: "C03", elementId: "gravity", rarita: "Leggendaria" }),
-  Object.freeze({ shipId: "L03", name: "Titano della Tempesta", role: "Tempesta finale", skillId: "death-storm", originSlot: 0, visualBrief: "Mammut di basalto e bronzo che alla distruzione elimina Personaggio e Robot Attack nemici", templateMotherId: "L03", elementId: "mineral", rarita: "Leggendaria" }),
+  Object.freeze({ shipId: "L03", name: "Mammut di Basalto", role: "Scarica alla distruzione", skillId: "death-storm", originSlot: 0, visualBrief: "Mammut di basalto e bronzo che alla distruzione elimina Personaggio e Robot Attack nemici", templateMotherId: "L03", elementId: "mineral", rarita: "Leggendaria" }),
   Object.freeze({ shipId: "L04", name: "Arca Condensatrice", role: "Accumulo Fulmini", skillId: "capacitor", originSlot: 1, visualBrief: "Polpo meccanico di Acqua con tre condensatori che scaricano fulmini", templateMotherId: "L04", elementId: "refrigerant", rarita: "Leggendaria" })
 ]), hr = Object.freeze(Object.fromEntries(
   Qr.map((n) => [n.shipId, n])
@@ -29015,7 +29015,7 @@ const Qn = Object.freeze({
   "normal-boost": "Aumento attacchi normali",
   "special-boost": "Aumento Attacco Speciale",
   "energy-discount": "Raffreddamento rapido",
-  "death-storm": "Tempesta finale",
+  "death-storm": "Scarica alla distruzione",
   "death-energy": "Conversione Energetica"
 });
 Object.freeze({

@@ -320,7 +320,7 @@
    text(body,equipped+'. Vista di collaudo: apri dal gioco per combattere.');return;
   }
   if(!supported){
-   text(body,equipped+'. L’Arena del Nadir è visitabile; Event Horizon non è ancora giocabile. Nessuno scontro o premio è simulato qui.');
+   text(body,equipped+'. L’Arena del Nadir è visitabile; Nucleo del Collasso non è ancora giocabile. Nessuno scontro o premio è simulato qui.');
   }else if(!wonBoss){
    text(body,equipped+'. Affronta il boss sul campo. Le tre rivincite si aprono dopo il restauro.');
    insActions.append(button('Sfida il boss',()=>ponte.challenge('boss'),{disabled:!ponte.available('boss'),control:'sfida-boss'}));
@@ -801,7 +801,7 @@
      text(body,wonBoss?'Boss dimostrativo già sconfitto. I restauri del villaggio sono disponibili; non è una battaglia ufficiale.':'La simulazione sblocca i restauri e assegna '+demo.bossReward+' crediti locali di prova. Non è un combattimento del gioco.');
      if(ponte?.active){
       const available=ponte.available('boss');
-      text(body,available?'La sfida usa la battaglia e i salvataggi del gioco.':(ponte.bossPending()?'Event Horizon è ancora in preparazione.':'Il boss non è ancora disponibile.'));
+      text(body,available?'La sfida usa la battaglia e i salvataggi del gioco.':(ponte.bossPending()?'Nucleo del Collasso è ancora in preparazione.':'Il boss non è ancora disponibile.'));
       insActions.append(button(wonBoss?'Riaffronta il boss':'Sfida il boss',()=>ponte.challenge('boss'),{disabled:!available,control:'sfida-boss'}));
      }else{
      const b=button(wonBoss?'Sconfitta già registrata':'Simula sconfitta del boss',()=>{

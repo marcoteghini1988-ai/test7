@@ -117,7 +117,7 @@ function open(o){
   enter.disabled=!o.available(entry.id);door.disabled=enter.disabled;
   status.textContent=notice||(duels?s.arenaNotice||(!ready?'Caricamento…':''):state==='rovina'?'Ricostruisci l’Arena in città per visitare gli ingressi.':actorError?'Modelli non caricati. Il dialogo è comunque disponibile.':'');
   if(state==='prima'&&(actorError||gravityHD)&&!speaking)footer.hidden=false;
-  if(gravityHD&&state==='prima')status.textContent='Event Horizon è ancora in preparazione. Nessuna sfida o premio è simulato.';
+  if(gravityHD&&state==='prima')status.textContent='Nucleo del Collasso è ancora in preparazione. Nessuna sfida o premio è simulato.';
   status.hidden=!status.textContent;
   viewport.inert=speaking||!rules.hidden;
   viewport.setAttribute('aria-label',duels?'Galleria circolare sotto le gradinate. Scorri a destra o a sinistra.':o.title);

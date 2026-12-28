@@ -2204,6 +2204,8 @@ function asPayload(value,k){
   if(value.modelsFx?.[side]&&!svg(value.modelsFx[side]))throw Error('Effetto non valido');
  }
  if(typeof value.audio!=='string'&&!(k==='fulmine'&&['support','mother','stop'].every(side=>typeof value.audio?.[side]==='string')))throw Error('Audio mancante');
+ if(k==='gravita')value.machines.mother={...value.machines.mother,name:'Nucleo del Collasso'};
+ if(k==='terra')value.machines.support={...value.machines.support,name:'Mammut di Basalto'};
  return value;
 }
 function getTerritory(k){
@@ -2241,7 +2243,7 @@ async function switchCity(k){
   const payload=await getTerritory(k);
   if(id!==k||ticket!==territoryToken)return;
   const r55Payload=k==='gravita'&&payload.machines?.mother?.locked?
-  {...payload,machines:{...payload.machines,mother:{...payload.machines.mother,name:'Event Horizon',rarity:'Leggendaria',locked:false,art:R55_GRAVITY_ART.Leggendaria}}}:payload;
+  {...payload,machines:{...payload.machines,mother:{...payload.machines.mother,name:'Nucleo del Collasso',rarity:'Leggendaria',locked:false,art:R55_GRAVITY_ART.Leggendaria}}}:payload;
  Object.assign(CITY[k],r55Payload);
   // Decode the two actual rooms before returning the focus to the game.
   // Never reveal the selector or an old picture during a native entry.
