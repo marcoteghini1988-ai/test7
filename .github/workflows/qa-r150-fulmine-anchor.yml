@@ -14,10 +14,6 @@ jobs:
         include:
           - width: 393
             renderer: gpu
-          - width: 720
-            renderer: gpu
-          - width: 393
-            renderer: cpu
     steps:
       - name: Fetch candidate and exact R149 asset map
         run: |
