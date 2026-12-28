@@ -1,7 +1,7 @@
-name: R153 actual regional arena Mother HD
+name: R153 native heavy Mother drag telemetry
 on:
   push:
-    branches: [qa/r153-regional-mother-hd]
+    branches: [qa/r153-regional-mother-telemetry]
 permissions:
   contents: read
 jobs:
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        city: [acqua,ombra,metallo,ghiaccio,vento,fuoco,terra,gravita]
+        city: [ghiaccio,vento]
         width: [393,720]
     steps:
       - name: Fetch source and apply guarded HD replay
@@ -44,34 +44,3 @@ jobs:
           path: |
             native-out/
             manifest.txt
-  gpu:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        width: [393,720]
-    steps:
-      - name: Fetch source and replay
-        env:
-          BASE: ee2f74ff51ee46806d9d40fb5806454946426bfe
-          HEAD: ${{ github.sha }}
-        run: |
-          mkdir -p dist-stage/campagna/arene-elementali dist-stage/campagna/arena-luce
-          r=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
-          for p in asset-map.json campagna/arene-elementali/encounter-cpu-r3.mjs campagna/arena-luce/encounter3d.js; do curl --retry 4 -fsSL "$r/$BASE/dist-stage/$p" -o "dist-stage/$p"; done
-          for p in install.py machine-raster-hd-r153.mjs qa.mjs; do curl --retry 4 -fsSL "$r/$HEAD/qa-r153-machines/$p" -o "$p"; done
-          python install.py dist-stage machine-raster-hd-r153.mjs
-      - name: Real GPU arena and native resolution 
-        env:
-          R132_PIN: ee2f74ff51ee46806d9d40fb5806454946426bfe
-          R132_CITIES: acqua
-          R132_WIDTH: ${{ matrix.width }}
-          R132_AFTER: 1
-          R145_PATCH: 1
-        run: node qa.mjs dist-stage native-out
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: r153-gpu-acqua-${{ matrix.width }}
-          path: native-out/

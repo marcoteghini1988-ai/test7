@@ -63,6 +63,7 @@ try{
   }
   if(process.env.R145_PATCH==='1'){
    const initial=await state();if(process.env.R145_CPU)assert.equal(initial.renderer,'software-glb','native CPU fallback');
+   if(process.env.R145_CPU)await ev(`(()=>{const d=document.querySelector('iframe').contentDocument,c=d.querySelector('canvas[data-r107-models]');window.__qaR153Paints=[];const o=new MutationObserver(records=>{for(const r of records){if(r.attributeName!=='data-r153-machine-hd')continue;try{const p=JSON.parse(c.dataset.r153MachineHd);window.__qaR153Paints.push({...p,at:performance.now()})}catch{}}});o.observe(c,{attributes:true,attributeFilter:['data-r153-machine-hd']});return true})()`);
    assert(initial.field&&initial.field.y>0&&initial.field.y<height,'actual regional arena position');
    assert(initial.motherBounds,'actual machine projected bounds');
    const boss0=await rect(sel+' .fa-boss-hit');
@@ -70,10 +71,10 @@ try{
    const swipe=async(goal)=>{
     const a=await state(),b=a.motherBounds,o=await origin();
     const x=(b.left+b.right)/2+o.x,y=(b.top+b.bottom)/2+o.y;
-    const dx=Math.min(width*.34,width-x-8,(goal-a.yaw)*Math.max(120,width*.68)/(Math.PI*2));assert(dx>0);
+    const dx=Math.min(width*.34,width-x-8,(goal-a.yaw)*Math.max(120,width*.68)/(Math.PI*2));assert(dx>0);const swAt=Date.now();
     await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]});
     for(let i=1;i<=8;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*i/8,y,id:1}]});await sleep(26);}
-    await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(process.env.R145_CPU?1200:350);
+    await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(process.env.R145_CPU?1200:350);console.log('Native gesture wall',city,width,Date.now()-swAt);
    };
    for(let i=0;i<4&&(await state()).yaw<Math.PI-.03;i++)await swipe(Math.PI);const turn=await state();assert(Math.abs(turn.yaw-Math.PI)<.08,'machine yaw via real touch: '+JSON.stringify(turn));assert(!turn.speech,'no accidental boss tap');if(process.env.R145_CPU)assert(turn.hd&&Math.abs(turn.hd.yaw-Math.PI)<.10&&Math.max(...turn.hd.resolution)>=880,'settled textured GLB half turn');await capture(city+'-'+width+'-turned');
    for(let i=0;i<5&&(await state()).yaw<Math.PI*2-.03;i++)await swipe(Math.PI*2);
@@ -84,7 +85,7 @@ try{
     const proof=await ev(`new Promise(resolve=>{const f=document.querySelector('iframe').contentDocument.querySelector('dialog.fa-room[open] .fa-orbit'),end=performance.now()+35000,out={flash:null,clear:null,rain:null};function sample(){out.rain=f.dataset.r145Rain;const state=f.dataset.r145Lightning;if(state==='active'&&!out.flash)out.flash=f.toDataURL('image/png');if(state==='absent'&&!out.clear)out.clear=f.toDataURL('image/png');if(out.flash&&out.clear||performance.now()>=end)resolve(out);else requestAnimationFrame(sample)}sample()})`);
     assert.equal(proof.rain,'moving','live rain');assert(proof.flash&&proof.clear,'short visible lightning and completely absent between discharges');for(const mode of ['flash','clear'])writeFileSync(join(out,city+'-'+width+'-'+mode+'-field.png'),Buffer.from(proof[mode].split(',')[1],'base64'));await capture(city+'-'+width+'-weather');
    }
-   s={...s,near:initial.field.y/initial.view.h,yaw:full.yaw,hdInitial:initial.hd,hdHalf:turn.hd,hdFull:full.hd,gpu:initial.gpu};
+   const telemetry=await ev('window.__qaR153Paints||[]');s={...s,near:initial.field.y/initial.view.h,yaw:full.yaw,hdInitial:initial.hd,hdHalf:turn.hd,hdFull:full.hd,gpu:initial.gpu,telemetry};
   }
   await phase('rovina');assert.equal((await state()).visible,false,'no preboss figures after defeat');if(process.env.R143_PATCH==='1')assert.equal((await state()).ambient,'','no preboss atmosphere after defeat');await capture(city+'-'+width+'-rovina');
   await phase('aperta');assert.equal((await state()).visible,false,'no preboss figures after restore');if(process.env.R143_PATCH==='1')assert.equal((await state()).ambient,'','no preboss atmosphere after restore');await capture(city+'-'+width+'-aperta');
@@ -94,7 +95,7 @@ try{
    const a=await wait(async()=>{const q=await state();return q.speech||q.status?q:null},'native boss interaction',10000);
    interaction=a.speech?'dialogue shown':'gated: '+a.status;assert(a.speech||/sfid|boss|incontr/i.test(a.status),'expected gated native interaction');assert.equal(await ev("window.__qaBattles?.find(x=>x.type==='campagna2040:sfida'||x.type==='campagna2040:duello-soreno')||null"),null,'no battle started by first tap');await capture(city+'-'+width+'-boss-tap');
   }else assert.equal(s.bossVisible,false,'no invented Gravity human boss');
-  report.push({city,width,height,entry,renderer:s.renderer,models:s.models,center:s.center,field:s.field,view:s.view,widthFraction:s.width,ground:s.ground,ambient:s.ambient,ambientFrame:s.ambientFrame,actorScale:s.actorScale,front:s.front,proportions:s.proportions,pixel:s.pixel,diff:s.diff,interaction,near:s.near,yaw:s.yaw,firstMs,hdInitial:s.hdInitial,hdHalf:s.hdHalf,hdFull:s.hdFull,gpu:s.gpu});
+  report.push({city,width,height,entry,renderer:s.renderer,models:s.models,center:s.center,field:s.field,view:s.view,widthFraction:s.width,ground:s.ground,ambient:s.ambient,ambientFrame:s.ambientFrame,actorScale:s.actorScale,front:s.front,proportions:s.proportions,pixel:s.pixel,diff:s.diff,interaction,near:s.near,yaw:s.yaw,firstMs,hdInitial:s.hdInitial,hdHalf:s.hdHalf,hdFull:s.hdFull,gpu:s.gpu,telemetry:s.telemetry});
  }
  writeFileSync(join(out,'report.json'),JSON.stringify({result:'PASS_NATIVE_RENDER',report,errors},null,2));console.log('R132 native render + tap report',report);assert.equal(errors.length,0,errors.join('\n'));
 }finally{socket?.close();proc.kill();server.close();}
