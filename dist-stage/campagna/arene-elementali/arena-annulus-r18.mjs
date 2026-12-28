@@ -150,7 +150,7 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
   const r=canvas.getBoundingClientRect(),slug=canvas.dataset.r85ArenaCity,mark=fieldCenters[slug];
   if(phase!=='prima'||!mark)return{x:r.width*.5,y:r.height*.64,height:Math.min(r.height*.17,r.width*.30,165)};
   const scale=Math.max(r.width/field.width,r.height/field.height),fw=field.width*scale,fh=field.height*scale;
-  const x=(r.width-fw)*.5+mark[0]*fw,y=(r.height-fh)*.55+mark[1]*fh;
+  const x=(r.width-fw)*.5+mark[0]*fw,y=r.height*.75;
   const height=Math.min(fh*mark[2]*1.78,r.width*.34,r.height*.23,206);
   canvas.dataset.r132FieldCenter=JSON.stringify({x,y,height,source:mark.slice(0,2)});
   return{x,y,height};
@@ -224,14 +224,20 @@ function createPrebossAmbient(canvas,field,ctx){
    lc.globalAlpha=alpha;lc.fillStyle=g;lc.fillRect(0,(y-.075+drift)*h,w,.15*h);lc.globalAlpha=1;
   }
   if(mode==='storm'){
-   const f=(t+2.6)%7.6,flash=f<.72?Math.sin(Math.PI*f/.72)**2:0;
-   radial(.58,.14,.56,.14,.10+.34*flash);
-   if(flash>.02){
-    lc.save();lc.globalAlpha=.68*flash;lc.strokeStyle=ink;lc.lineWidth=Math.max(.65,w*.003);lc.shadowBlur=3;lc.shadowColor=ink;lc.beginPath();
-    lc.moveTo(.23*w,.025*h);lc.lineTo(.34*w,.082*h);lc.lineTo(.29*w,.108*h);lc.lineTo(.47*w,.147*h);lc.lineTo(.40*w,.175*h);lc.lineTo(.54*w,.205*h);
-    lc.moveTo(.34*w,.082*h);lc.lineTo(.45*w,.105*h);lc.lineTo(.53*w,.14*h);lc.stroke();lc.restore();
+   // No permanent lightning in the base plate. One short, irregular discharge at a time,
+   // no repeating strobe. The actual bolt and all glow vanish between events.
+   const period=8.7,cycle=Math.floor((t+1.4)/period),f=(t+1.4)%period;
+   const rand=n=>{const a=Math.sin(n*127.1+cycle*311.7)*43758.5453;return a-Math.floor(a);};
+   const flash=f<.46?Math.pow(1-f/.46,1.35):0;
+   if(flash>0){
+    const sx=.19+.59*rand(2),sy=.005+.012*rand(9);
+    radial(sx,.09,.46,.16,.46*flash);
+    const points=[[sx*w,sy*h]];for(let i=1;i<=13;i++){const prev=points[i-1];points.push([prev[0]+(rand(i+20)-.48)*w*.065,sy*h+i*h*.0106]);}
+    function bolt(path,alpha,width){lc.save();lc.globalAlpha=alpha;lc.strokeStyle=ink;lc.lineCap='round';lc.lineJoin='round';lc.lineWidth=width;lc.beginPath();path.forEach(([x,y],i)=>i?lc.lineTo(x,y):lc.moveTo(x,y));lc.stroke();lc.restore();}
+    bolt(points,flash*.25,Math.max(2,w*.012));bolt(points,flash*.97,Math.max(.7,w*.0024));
+    for(const i of [4,8]){const p=points[i],branch=[p];let x=p[0],y=p[1];const side=rand(i)>.5?1:-1;for(let j=0;j<5;j++){x+=side*w*(.007+.019*rand(44+i+j));y+=h*(.005+.006*rand(55+i+j));branch.push([x,y]);}bolt(branch,flash*.58,Math.max(.4,w*.0014));}
    }
-   lc.save();lc.globalAlpha=.14;lc.strokeStyle=ink;lc.lineWidth=.55;lc.beginPath();for(let i=0;i<34;i++){const x=((i*.173+t*.022)%1)*w,y=((i*.291+t*.24)%1)*h*.29;lc.moveTo(x,y);lc.lineTo(x-w*.006,y+h*.016);}lc.stroke();lc.restore();
+   canvas.dataset.r145Lightning=flash>0?'active':'absent';
   } else if(mode==='rays'){
    const x=.55+.18*Math.sin(t*.34);
    lc.save();lc.globalAlpha=.23;const g=lc.createLinearGradient(x*w,0,w*.35,h*.32);g.addColorStop(0,ink);g.addColorStop(1,'#ffffff00');lc.fillStyle=g;
@@ -257,10 +263,22 @@ function createPrebossAmbient(canvas,field,ctx){
   }
   lc.globalCompositeOperation='destination-in';lc.globalAlpha=1;lc.drawImage(mask,0,0);lc.globalCompositeOperation='source-over';
   ctx.save();ctx.globalCompositeOperation='screen';ctx.drawImage(layer,0,0,canvas.width,canvas.height);ctx.restore();
+  if(mode==='storm'){
+   const cw=canvas.width,ch=canvas.height,seed=n=>{const v=Math.sin(n*91.73)*43758.5453;return v-Math.floor(v);};
+   ctx.save();ctx.lineCap='round';
+   for(let j=0;j<3;j++){
+    ctx.beginPath();const speed=.48+j*.22,n=180+j*68;
+    for(let i=0;i<n;i++){const z=i+334*j,p=((seed(z+12)+t*speed)%1+1)%1,x=((seed(z+741)-p*.095+1)%1)*cw,y=p*ch,len=(.0045+.0085*j)*ch*(.48+.92*seed(z+94));ctx.moveTo(x,y);ctx.lineTo(x-len*.21,y+len);}
+    ctx.lineWidth=Math.max(.45,cw*(.0007+j*.00034));ctx.strokeStyle='rgba(190,214,238,'+(.065+j*.046)+')';ctx.stroke();
+   }
+   // Small dispersing impact rings on the wet stone, constrained to foreground floor.
+   for(let i=0;i<32;i++){const q=(seed(i+881)+t*.72)%1,x=seed(i+456)*cw,y=(.58+.39*seed(i+324))*ch,s=(y/ch-.48)*cw*.026;ctx.beginPath();ctx.ellipse(x,y,Math.max(.1,s*q),Math.max(.1,s*q*.34),0,0,Math.PI*2);ctx.strokeStyle='rgba(204,222,239,'+(.21*(1-q))+')';ctx.lineWidth=Math.max(.6,cw*.001);ctx.stroke();}
+   ctx.restore();canvas.dataset.r145Rain='moving';
+  }
   canvas.dataset.r143Ambient=mode;canvas.dataset.r143AmbientFrame=String(++frame);return true;
  }
  function active(){return !!r143Profile[slug()]&&!reduced.matches&&!document.hidden;}
- function stop(){delete canvas.dataset.r143Ambient;delete canvas.dataset.r143AmbientFrame;}
+ function stop(){delete canvas.dataset.r143Ambient;delete canvas.dataset.r143AmbientFrame;delete canvas.dataset.r145Rain;delete canvas.dataset.r145Lightning;}
  return {draw,active,stop};
 }
 

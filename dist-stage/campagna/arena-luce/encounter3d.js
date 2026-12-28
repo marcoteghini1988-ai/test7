@@ -62300,6 +62300,30 @@ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 // R143 front axes match the canonical battle GLB resolver (rpe).
 const r143Front=file=>/\/voltillery-ram\/N00-/.test(file)?-Math.PI/2:/\/falco-to3d\/R01-Leggendaria\.glb$/.test(file)?Math.PI:0;
 function r143Material(file,m){if(!m)return;if(/voltillery-ram/.test(file))m.metalness*=.65;else if(/vortiluce-to3d/.test(file)&&m.metalnessMap)m.metalness*=.62;else if(/nefelarca-to3d/.test(file)){m.roughness=.46;m.metalness=.22;}else if(/falco-to3d/.test(file)){m.roughness=.65;m.metalness=.15;}else if(/corvo-to3d/.test(file)){m.roughness=.66;m.metalness=.14;}else if(/vespa-to3d/.test(file)){m.roughness=.64;m.metalness=.12;}else if(/lince-to3d/.test(file)){m.roughness=.76;m.metalness=.16;}}
+// R145: direct drag of the actual Mother model. Position and camera stay fixed.
+function installMotherDrag(canvas,signal,getBounds,rotate,isVisible){
+ const host=canvas.closest('.fa-panorama')||canvas.parentElement;
+ if(!host)return;
+ let gesture=null;
+ const opts={capture:true,signal};
+ const down=e=>{
+  if(!isVisible()||e.button!==0||!e.isPrimary||e.target.closest('button'))return;
+  const b=getBounds(),r=canvas.getBoundingClientRect();if(!b)return;
+  const x=e.clientX-r.left,y=e.clientY-r.top;
+  if(x<b.left-12||x>b.right+12||y<b.top-12||y>b.bottom+12)return;
+  gesture={id:e.pointerId,x:e.clientX};
+  e.stopPropagation();e.preventDefault();host.setPointerCapture?.(e.pointerId);
+ };
+ const move=e=>{
+  if(gesture?.id!==e.pointerId)return;
+  const dx=e.clientX-gesture.x;gesture.x=e.clientX;
+  if(dx)rotate(dx*Math.PI*2/Math.max(120,canvas.clientWidth*.68));
+  e.stopPropagation();e.preventDefault();
+ };
+ const end=e=>{if(gesture?.id!==e.pointerId)return;gesture=null;e.stopPropagation();if(e.cancelable)e.preventDefault();};
+ host.addEventListener('pointerdown',down,opts);host.addEventListener('pointermove',move,opts);
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])host.addEventListener(type,end,opts);
+}
 async function makeEncounter(canvas,base,signal,localEncounter){
  let renderer=null,frame=0,running=false,disposed=false,last=0,painted=false;
  const abort=()=>{disposed=true;cancelAnimationFrame(frame);renderer?.dispose();};
@@ -62312,7 +62336,7 @@ async function makeEncounter(canvas,base,signal,localEncounter){
  }catch(err){
   signal.removeEventListener('abort',abort);
   const cpu=await import(new URL('../arene-elementali/encounter-cpu-r3.mjs',import.meta.url).href);
-  return cpu.makeEncounterCPU(canvas,base,signal,{loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),Box3,Vector3,disposeAsset,airborne:localEncounter?.airborne===true},(localEncounter?.models??['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/character-art-compact/boss-character-17.glb','https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/mother-art-compact/L01-Leggendaria.glb']));
+  return cpu.makeEncounterCPU(canvas,base,signal,{loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),Box3,Vector3,disposeAsset,installMotherDrag,airborne:localEncounter?.airborne===true},(localEncounter?.models??['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/character-art-compact/boss-character-17.glb','https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/mother-art-compact/L01-Leggendaria.glb']));
  }
  const scene=new Scene(),camera=new PerspectiveCamera(55,1,.04,8);
  camera.position.set(0,.71,.84); // looks at -Z; model coordinates below
@@ -62333,7 +62357,7 @@ async function makeEncounter(canvas,base,signal,localEncounter){
    ['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/character-art-compact/boss-character-17.glb',-.197,0,floorDepth.soreno,.174,.18,false],
    ['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/mother-art-compact/L01-Leggendaria.glb',.156,.027,floorDepth.voltillery,.085,-.37,true]
   ].map(async ([file,x,y,z,height,angle,hover],i)=>{
-   if(localEncounter)file=localEncounter.models[i];if(!file)return null;const isMother=i===1;hover=isMother&&localEncounter?.airborne===true;x=isMother?(localEncounter?.models?.[0]===null?0:.116):-.125;y=hover?.038:0;z=floorDepth.soreno+(isMother?.006:0);angle=isMother?r143Front(file)-.08:.10;
+   if(localEncounter)file=localEncounter.models[i];if(!file)return null;const isMother=i===1;hover=isMother&&localEncounter?.airborne===true;x=isMother?(localEncounter?.models?.[0]===null?0:.095):-.093;y=hover?.038:0;z=floorDepth.soreno+(isMother?.006:0);angle=isMother?r143Front(file)-.08:.10;
    const gltf=await loader.loadAsync(source(base,file));
    if(disposed||signal.aborted){disposeAsset(gltf.scene);return null;}
    const sceneRoot=gltf.scene;sceneRoot.updateMatrixWorld(true);
@@ -62354,14 +62378,26 @@ async function makeEncounter(canvas,base,signal,localEncounter){
      if(m?.emissive&&m.map){m.emissive.set('#fff3dc');m.emissiveMap=m.map;m.emissiveIntensity=.23;}
     }
    });
+   // Actual swept radius of the GLB, not the diagonal of an empty box.
+   let radialSq=0;
+   if(isMother){
+    const v=new Vector3();
+    sceneRoot.traverse(o=>{const attr=o.geometry?.attributes?.position;if(!o.isMesh||!attr)return;for(let i=0;i<attr.count;i++){if(o.getVertexPosition)o.getVertexPosition(i,v);else v.fromBufferAttribute(attr,i);v.applyMatrix4(o.matrixWorld);radialSq=Math.max(radialSq,(v.x-center.x)**2+(v.z-center.z)**2);}});
+   }
    const clip=gltf.animations.find(a=>/^(idle|voltillery)/i.test(a.name));
    const mixer=clip?new AnimationMixer(sceneRoot):null;
    if(mixer)mixer.clipAction(clip).play();
    scene.add(root);
-   return {root,mixer,hover,angle,y,isMother,signedFront:isMother?r143Front(file):0};
+   return {root,mixer,hover,angle,y,isMother,signedFront:isMother?r143Front(file):0,radius:(radialSq?Math.sqrt(radialSq):Math.hypot(size.x,size.z)*.5)*scale,halfHeight:size.y*scale};
   }));
   if(disposed||signal.aborted)throw new DOMException('Arena closed','AbortError');
   mixers=results.filter(Boolean);
+  const human=mixers.find(e=>!e.isMother),machine=mixers.find(e=>e.isMother);
+  if(human&&machine){
+   // Minimal gap against the full rotation envelope; the pair remains centered.
+   const hb=new Box3().setFromObject(human.root),gap=.004,spacing=(hb.max.x-hb.min.x)*.48+machine.radius+gap;
+   human.root.position.x=-spacing*.5;machine.root.position.x=spacing*.5;
+  }
  }catch(err){dispose();throw err;}
 
  // R107 fit the actual projected GLB silhouettes together, not a guessed boss anchor.
@@ -62371,6 +62407,7 @@ async function makeEncounter(canvas,base,signal,localEncounter){
   function configure(){camera.aspect=width/height;camera.fov=2*Math.atan(height/(2*focal))*180/Math.PI;camera.setViewOffset(width,height,0,height*.285,width,height);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);}
   function bounds(){let left=Infinity,right=-Infinity,feet=0,n=0;
    for(const e of mixers){e.root.updateMatrixWorld(true);const b=new Box3().setFromObject(e.root);
+    if(e.isMother){b.min.x=e.root.position.x-e.radius;b.max.x=e.root.position.x+e.radius;b.min.z=e.root.position.z-e.radius;b.max.z=e.root.position.z+e.radius;}
     for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z]){const p=new Vector3(x,y,z).project(camera),px=(p.x+1)*width/2;left=Math.min(left,px);right=Math.max(right,px);}
     const p=new Vector3(e.root.position.x,0,e.root.position.z).project(camera);feet+=(1-p.y)*height/2;n++;
    }return {left,right,feet:feet/Math.max(1,n)};
@@ -62398,7 +62435,7 @@ async function makeEncounter(canvas,base,signal,localEncounter){
    entry.mixer?.update(dt);
    if(entry.hover){
     entry.root.position.y=entry.y+.003*Math.sin(time*1.35);
-    entry.root.rotation.y=entry.angle+.14*Math.sin(time*.64);
+    entry.root.rotation.y=entry.angle;
    }
   }
   draw();frame=requestAnimationFrame(tick);
@@ -62421,7 +62458,16 @@ async function makeEncounter(canvas,base,signal,localEncounter){
   for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z]){const p=new Vector3(x,y,z).project(camera),a=(p.x+1)*width/2,c=(1-p.y)*height/2;l=Math.min(l,a);r=Math.max(r,a);t=Math.min(t,c);d=Math.max(d,c);}
   return {x:(l+r)/2,y:(t+d)/2,width:Math.max(44,r-l+8),height:Math.max(44,d-t+10)};
  }
- return Object.freeze({resize,visible,dispose,bossTarget});
+ let viewW=0,viewH=0;
+ function motherBounds(){
+  const root=mixers.find(e=>e.isMother)?.root;if(!root||disposed||!viewW||!viewH)return null;
+  root.updateMatrixWorld(true);const b=new Box3().setFromObject(root);let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+  for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z]){const p=new Vector3(x,y,z).project(camera),a=(p.x+1)*viewW/2,c=(1-p.y)*viewH/2;left=Math.min(left,a);right=Math.max(right,a);top=Math.min(top,c);bottom=Math.max(bottom,c);}
+  return {left,right,top,bottom};
+ }
+ function rotate(delta){const e=mixers.find(v=>v.isMother);if(!e)return;e.angle+=delta;e.root.rotation.y=e.angle;canvas.dataset.r145Yaw=String(e.angle-e.signedFront+.08);draw();const b=motherBounds();if(b)canvas.dataset.r145MotherBounds=JSON.stringify(b);}
+ installMotherDrag(canvas,signal,motherBounds,rotate,()=>running&&!disposed&&!canvas.closest('[hidden]'));
+ return Object.freeze({resize(w,h,r,p){viewW=w;viewH=h;resize(w,h,r,p);const b=motherBounds();if(b)canvas.dataset.r145MotherBounds=JSON.stringify(b);},visible,dispose,bossTarget});
 }
 function disposeAsset(root){
  const geometries=new Set(),materials=new Set(),textures=new Set();

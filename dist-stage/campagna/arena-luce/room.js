@@ -267,7 +267,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  el.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(line<0)(info.hidden?close():showInfo(false));}});
  el.addEventListener('cancel',e=>{e.preventDefault();if(line<0)(info.hidden?close():showInfo(false));});
  el.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0||!(viewport.contains(e.target)||door.contains(e.target))||!info.hidden)return;
+  if(phase()!=='aperta'||!e.isPrimary||e.button!==0||!(viewport.contains(e.target)||door.contains(e.target))||!info.hidden)return;
   (door.contains(e.target)?door:viewport).setPointerCapture?.(e.pointerId);
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,span:Math.min(viewport.clientWidth*.79,viewport.clientHeight*.53),start:point};
  });
