@@ -357,7 +357,7 @@ function allineaAzioni(){
 window.addEventListener('resize',allineaAzioni,{passive:true});
 document.addEventListener('fullscreenchange',allineaAzioni);
 if(typeof ResizeObserver==='function')new ResizeObserver(allineaAzioni).observe(menu);
-function aggiornaEdifici(){for(const [id,im] of buildingEls){const url=art(id+'-'+stateOf(id)+'.webp');if(im.getAttribute('src')!==url){masks.delete(id);im.setAttribute('src',url);}im.dataset.inRilievo=String(sel===id&&scene==='citta');im.dataset.stato=stateOf(id);im.parentElement.dataset.inRilievo=im.dataset.inRilievo;globalThis.FulmineVolumi?.sync(id,im,stateOf(id),id==='centrale'?eco.status().level:0);const corredo=restauri.get(id);if(!corredo)continue;const {circuito,dettaglio}=corredo;circuito.toggleAttribute('hidden',stateOf(id)!=='ok');circuito.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.stato=stateOf(id);}}
+function aggiornaEdifici(){for(const [id,im] of buildingEls){const shopLevel=id==='shop'&&stateOf(id)==='ok'?Math.max(1,Math.min(4,Number(eco.market.level?.()??1))):0;if(id==='shop')im.parentElement.dataset.r141ShopLevel=String(shopLevel);const url=shopLevel?new URL('../campagna/shop-livelli-r141/fulmine-shop-ok.webp',location.href).href:art(id+'-'+stateOf(id)+'.webp');if(im.getAttribute('src')!==url){masks.delete(id);im.setAttribute('src',url);}im.dataset.inRilievo=String(sel===id&&scene==='citta');im.dataset.stato=stateOf(id);im.parentElement.dataset.inRilievo=im.dataset.inRilievo;globalThis.FulmineVolumi?.sync(id,im,stateOf(id),id==='centrale'?eco.status().level:id==='shop'?shopLevel:0);const corredo=restauri.get(id);if(!corredo)continue;const {circuito,dettaglio}=corredo;circuito.toggleAttribute('hidden',stateOf(id)!=='ok');circuito.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.stato=stateOf(id);}}
 const reasonsVoltera={normal:'Crediti normali insufficienti.',energy:'Energia Fulmine insufficiente.',slots:'Sono già attivi due restauri.',boss:'Prima supera Soreno nella simulazione.',already:'Restauro già avviato o completato.',prisms:'Prismi insufficienti.',quote:'Il preventivo è cambiato. Aprilo di nuovo.',storage:'Salvataggio non disponibile.'};
  const timerVoltera=ms=>{const sec=Math.max(0,Math.ceil(ms/1000));const h=Math.floor(sec/3600),m=Math.floor(sec/60)%60,s=sec%60;return (h?h+' h ':'')+m+' min '+String(s).padStart(2,'0')+' s';};
  function rushVoltera(id){
@@ -385,6 +385,7 @@ const reasonsVoltera={normal:'Crediti normali insufficienti.',energy:'Energia Fu
  }
  let redrawingVoltera=false;
  function redrawVoltera(){if(redrawingVoltera)return;redrawingVoltera=true;try{render();}finally{redrawingVoltera=false;}}
+ window.addEventListener('eclissi:territory-shop-level',e=>{if(e.detail?.city==='fulmine')aggiornaEdifici();});
  function render(){
   applyVoltera();
  const risorse=eco.status();q('#economia-dati').hidden=true;

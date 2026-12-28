@@ -176,11 +176,16 @@
      return states.ruin&&states[1]?{w:v.w,h:v.h,states}:null;
    }catch{return null;}
  }
+ const R141_SHOP_MOUNTS={"acqua":{"h":276,"parts":[{"h":115,"level":2,"src":"acqua-l2.webp","w":208,"x":86,"y":-37,"z":0.48},{"h":178,"level":3,"src":"acqua-l3.webp","w":213,"x":48,"y":84,"z":0.92},{"h":136,"level":4,"src":"acqua-l4.webp","w":102,"x":379,"y":-60,"z":0.57}],"w":552},"fuoco":{"h":251,"parts":[{"h":94,"level":2,"src":"fuoco-l2.webp","w":121,"x":222,"y":132,"z":0.48},{"h":118,"level":3,"src":"fuoco-l3.webp","w":125,"x":76,"y":112,"z":0.92},{"h":96,"level":4,"src":"fuoco-l4.webp","w":76,"x":240,"y":47,"z":0.57}],"w":347},"ghiaccio":{"h":498,"parts":[{"h":156,"level":2,"src":"ghiaccio-l2.webp","w":174,"x":111,"y":68,"z":0.48},{"h":166,"level":3,"src":"ghiaccio-l3.webp","w":157,"x":126,"y":308,"z":0.92},{"h":112,"level":4,"src":"ghiaccio-l4.webp","w":72,"x":376,"y":-21,"z":0.57}],"w":544},"gravita":{"h":258,"parts":[{"h":129,"level":2,"src":"gravita-l2.webp","w":180,"x":70,"y":-40,"z":0.48},{"h":138,"level":3,"src":"gravita-l3.webp","w":147,"x":270,"y":108,"z":0.92},{"h":119,"level":4,"src":"gravita-l4.webp","w":110,"x":339,"y":-34,"z":0.57}],"w":486},"luce":{"h":313,"parts":[{"h":74,"level":2,"src":"luce-l2.webp","w":185,"x":74,"y":-12,"z":0.48},{"h":153,"level":3,"src":"luce-l3.webp","w":142,"x":107,"y":154,"z":0.92},{"h":121,"level":4,"src":"luce-l4.webp","w":95,"x":310,"y":-41,"z":0.57}],"w":440},"metallo":{"h":253,"parts":[{"h":101,"level":2,"src":"metallo-l2.webp","w":154,"x":24,"y":-34,"z":0.48},{"h":107,"level":3,"src":"metallo-l3.webp","w":114,"x":114,"y":140,"z":0.92},{"h":86,"level":4,"src":"metallo-l4.webp","w":83,"x":226,"y":-25,"z":0.57}],"w":341},"ombra":{"h":435,"parts":[{"h":192,"level":2,"src":"ombra-l2.webp","w":192,"x":135,"y":-42,"z":0.48},{"h":230,"level":3,"src":"ombra-l3.webp","w":202,"x":217,"y":198,"z":0.92},{"h":182,"level":4,"src":"ombra-l4.webp","w":124,"x":436,"y":-58,"z":0.57}],"w":654},"terra":{"h":351,"parts":[{"h":115,"level":2,"src":"terra-l2.webp","w":196,"x":71,"y":-16,"z":0.48},{"h":145,"level":3,"src":"terra-l3.webp","w":146,"x":251,"y":172,"z":0.92},{"h":105,"level":4,"src":"terra-l4.webp","w":105,"x":296,"y":-11,"z":0.57}],"w":452},"vento":{"h":348,"parts":[{"h":100,"level":2,"src":"vento-l2.webp","w":161,"x":152,"y":32,"z":0.48},{"h":136,"level":3,"src":"vento-l3.webp","w":147,"x":48,"y":194,"z":0.92},{"h":116,"level":4,"src":"vento-l4.webp","w":80,"x":296,"y":-28,"z":0.57}],"w":435}};
+ function shopParts(record,key){
+   const city=R141_SHOP_MOUNTS[slug];if(record.item.role!=='shop'||!city||Number(key)<2)return [];
+   return city.parts.filter(p=>p.level<=Number(key)).map(p=>({...p,src:new URL('./shop-livelli-r141/'+p.src,location.href).href}));
+ }
  function drawVolume(record,key){
    const {node,item}=record,v=item.volume;
    if(!v||record.depthKey===key||!CSS.supports('width','1cqw'))return;
    record.depthKey=key;
-   const parts=v.states[key]||v.states[1];
+   const parts=[...(v.states[key]||v.states[1]),...shopParts(record,key)];
    const frame=document.createElement('span'),body=document.createElement('span');
    frame.className='volume';frame.setAttribute('aria-hidden','true');
    frame.style.setProperty('--ratio',v.w/v.h);
@@ -189,7 +194,7 @@
      const img=new Image();img.alt='';img.draggable=false;img.decoding='async';
      img.style.left=p.x/v.w*100+'%';img.style.top=p.y/v.h*100+'%';
      img.style.width=p.w/v.w*100+'%';img.style.height=p.h/v.h*100+'%';
-     img.style.setProperty('--quota',p.z);
+     img.style.setProperty('--quota',p.z);if(p.level)img.dataset.r141ShopPart=String(p.level);
      if(p.ground===true)frame.prepend(img);else body.append(img);
      setArt(img,p.src);
      return img.decode().then(()=>{if(img.naturalWidth!==p.w||img.naturalHeight!==p.h)throw Error('Invalid section');});
@@ -205,12 +210,14 @@
 
  function buildingImage(record){
    const {item,node,art}=record;
-   const ok=restored.has(item.id), src=ok?item.restoredArt:item.art;
+   const shop=item.role==='shop',shopLevel=shop?Math.max(0,Math.min(4,Number(eco.market.level?.()??(eco.market.isRestored()?1:0)))):0;
+   const ok=shop?shopLevel>0:restored.has(item.id),src=ok?item.restoredArt:item.art;
+   if(shop)node.dataset.r141ShopLevel=String(shopLevel);
    node.dataset.stato=ok?'restaurato':'rovina';
    if(art.getAttribute('src')!==src)setArt(art,src);
    if(item.volume){
      node.classList.add('con-volume');
-     drawVolume(record,ok?(item.role==='production'?String(eco.status().level):'1'):'ruin');
+     drawVolume(record,ok?(shop?String(shopLevel):item.role==='production'?String(eco.status().level):'1'):'ruin');
    }
  }
  function mountBuildings(){
@@ -875,6 +882,7 @@
    if(room){e.preventDefault();returnFromRoom();}
    else if(chosen){e.preventDefault();unchoose(true);}
  });
+ window.addEventListener('eclissi:territory-shop-level',e=>{if(cfg&&eco&&e.detail?.city===slug){const shop=[...buildings.values()].find(x=>x.item.role==='shop');if(shop)buildingImage(shop);}});
  window.addEventListener('resize',updateLayout,{passive:true});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshEconomy();updateLayout();}});
  if(typeof ResizeObserver==='function')new ResizeObserver(updateLayout).observe(stage);

@@ -1,0 +1,52 @@
+[
+  {
+    "c": "ombra",
+    "path": "campagna/citta/ombra/art/shop1.webp",
+    "url": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/ae68b8b1890e8a0b4383396e59ddc3fa299df1d8/public/campagna/citta/ombra/art/shop1.webp"
+  },
+  {
+    "c": "acqua",
+    "path": "campagna/citta/acqua/raccordi/porto/shop-restauro.webp",
+    "url": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/968c7e097baeedfe52122ab86ccff3dadcbe023a/dist-stage/campagna/citta/acqua/raccordi/porto/shop-restauro.webp"
+  },
+  {
+    "c": "metallo",
+    "path": "campagna/citta/metallo/art/volumi-metallo-r4/shop-1.webp",
+    "url": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/968c7e097baeedfe52122ab86ccff3dadcbe023a/dist-stage/campagna/citta/metallo/art/volumi-metallo-r4/shop-1.webp"
+  },
+  {
+    "c": "vento",
+    "path": "campagna/citta/vento/art/volumi-vento-r2-22/shop-1.webp",
+    "url": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/968c7e097baeedfe52122ab86ccff3dadcbe023a/dist-stage/campagna/citta/vento/art/volumi-vento-r2-22/shop-1.webp"
+  },
+  {
+    "c": "luce",
+    "path": "campagna/citta/luce/art/forgia-luce-shop-restored.webp",
+    "url": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/968c7e097baeedfe52122ab86ccff3dadcbe023a/dist-stage/campagna/citta/luce/art/forgia-luce-shop-restored.webp"
+  },
+  {
+    "c": "gravita",
+    "path": "campagna/citta/gravita/art/shop-ok.webp",
+    "url": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/ae68b8b1890e8a0b4383396e59ddc3fa299df1d8/public/campagna/citta/gravita/art/shop-ok.webp"
+  },
+  {
+    "c": "terra",
+    "path": "campagna/citta/terra/art/shop-restauro.webp",
+    "url": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/ae68b8b1890e8a0b4383396e59ddc3fa299df1d8/public/campagna/citta/terra/art/shop-restauro.webp"
+  },
+  {
+    "c": "ghiaccio",
+    "path": "campagna/citta/ghiaccio/art/volumi-ghiaccio-r3/shop-1.webp",
+    "url": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/968c7e097baeedfe52122ab86ccff3dadcbe023a/dist-stage/campagna/citta/ghiaccio/art/volumi-ghiaccio-r3/shop-1.webp"
+  },
+  {
+    "c": "fuoco",
+    "path": "campagna/citta/fuoco/art/shop-ok.webp",
+    "url": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/ae68b8b1890e8a0b4383396e59ddc3fa299df1d8/public/campagna/citta/fuoco/art/shop-ok.webp"
+  },
+  {
+    "c": "fulmine",
+    "path": "fulmine/art/shop-ok.webp",
+    "url": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/fulmine/art/shop-ok.webp"
+  }
+]

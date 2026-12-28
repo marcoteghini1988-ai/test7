@@ -3,6 +3,8 @@
    footings. All coordinates in a 500-unit survey of that building ONLY. */
 (() => {
  'use strict';
+ const R141_SHOP_MOUNTS={"h":594,"parts":[{"h":125,"level":2,"src":"fulmine-l2.webp","w":275,"x":28,"y":50,"z":0.48},{"h":244,"level":3,"src":"fulmine-l3.webp","w":335,"x":332,"y":268,"z":0.92},{"h":206,"level":4,"src":"fulmine-l4.webp","w":146,"x":762,"y":-45,"z":0.57}],"w":1000};
+ const r141MountUrl=name=>new URL('../campagna/shop-livelli-r141/'+name,location.href).href;
  const records=new WeakMap(), plate=(name,parent,w,h)=>{
    const c=document.createElement('canvas');c.width=w;c.height=h;
    c.dataset.piano=name;parent.append(c);return c.getContext('2d',{willReadFrequently:true});
@@ -369,6 +371,15 @@
       out.imageSmoothingEnabled=true;out.imageSmoothingQuality='high';
       out.drawImage(c,0,0,plane.width,plane.height);
       c.replaceWith(plane);
+    }
+   }
+   // Painted independent volumetric architecture, mounted to unchanged source footprint.
+   if(id==='shop'&&ok){
+    for(const piece of R141_SHOP_MOUNTS.parts){
+     if(piece.level>level)continue;
+     const plate=new Image();plate.alt='';plate.draggable=false;plate.dataset.r141ShopPart=String(piece.level);
+     Object.assign(plate.style,{position:'absolute',display:'block',pointerEvents:'none',maxWidth:'none',left:piece.x/R141_SHOP_MOUNTS.w*100+'%',top:piece.y/R141_SHOP_MOUNTS.h*100+'%',width:piece.w/R141_SHOP_MOUNTS.w*100+'%',height:piece.h/R141_SHOP_MOUNTS.h*100+'%'});
+     plate.src=r141MountUrl(piece.src);plate.onerror=()=>plate.remove();p.append(plate);
     }
    }
    rec.collision=combined;
