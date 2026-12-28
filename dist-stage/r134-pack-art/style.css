@@ -105,3 +105,22 @@
 /* Fulmine & Acqua use the approved legacy artwork (375×590, 377×630);
    the other eight special packs use 480×720. Preserve all original ratios. */
 .f1-room .f1-unbox .slipcase img.foil{object-fit:contain!important;object-position:center!important}
+/* Equal-sized, centred offers. Legacy percentage height depended on the
+   variable row height, shrinking some covers to a few pixels. Give each
+   real 2:3 cover an explicit width and automatic native height instead. */
+.market-room .ledger .pack-table .rack{
+ grid-auto-rows:1fr!important;align-items:stretch!important;
+}
+.market-room .ledger .pack-table .rack button{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:6px!important;padding:8px 3px 4px!important;
+}
+.market-room .ledger .pack-table .rack button>.foil{
+ position:relative!important;inset:auto!important;display:block!important;
+ width:min(76px,78%)!important;height:auto!important;min-height:0!important;
+ max-height:none!important;aspect-ratio:2/3!important;flex:0 0 auto!important;
+ margin:0 auto!important;align-self:center!important;
+}
+.market-room .ledger .pack-table .rack button>span:last-child:not(.foil){
+ flex:none;min-height:2.3em;display:grid;place-items:center;
+}
