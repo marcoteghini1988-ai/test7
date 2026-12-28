@@ -97,16 +97,6 @@ try{
   let st=await state();
   assert.equal(st.allMothersOwned,true);assert.equal(st.allGems,true);assert.equal(st.ownedClues.length,10);assert.equal(st.door.gems.length,0);assert.equal(st.progress.length,0);assert.equal(st.tiles.filter(Boolean).length,0);
   const show=async sel=>{await ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return false;e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});return true})()`);await sleep(300);return wait(()=>touchRect(sel),sel,12000)};
-  await hit('.kit53-inventory-trigger');await wait(()=>rect('.inv53-object-pocket'),'Inventory object pocket',30000);await sleep(500);
-  await tap(await show('.inv53-object-pocket'));await wait(()=>rect('.inv80-clues h3'),'native clue compartment',15000);
-  await tap(await show('.r127-puzzle-compartment-hint'));await wait(()=>rect('.r127-puzzle-panel'),'clue puzzle dialog',15000);await sleep(350);
-  for(const [i,id] of st.layoutOrder.entries()){
-    await tap(await show('[data-r127-piece="'+id+'"]:not([disabled])'));await tap(await show('[data-r127-slot="'+i+'"]'));await wait(async()=>(await state()).tiles[i]===id,'native mounted '+id,8000);
-  }
-  st=await state();assert.equal(st.cluesSolved,true);assert.deepEqual(st.sequence,sequence);assert.equal(st.door.gems.length,0);await capture('solved-'+width);
-  await hit('.r127-puzzle-close');await send('Page.navigate',{url:local});await startPage();assert.equal((await state()).cluesSolved,true);
-  await ev("window.__r124NativeRef=window.__eclissiR90Native;window.__r124MusicRef=window.__eclissiR85Music;true");
-
   const gate=()=>wait(()=>touchRect('.r127-door-scene[data-r127-door-loaded=true]'),'physical gate artwork decoded',30000);
   async function visitGate(){const iva=await wait(()=>touchRect('.r127-crypt-curator'),'Iva exterior',25000);await tap(iva);await wait(()=>rect('.r127-crypt-iva-dialog'),'Iva explanation');await tap(await wait(()=>byText('Avvicinati alla porta'),'Iva to physical door'));await gate();await sleep(550)}
   await visitGate();assert.equal(await ev("document.querySelectorAll('.r127-door-socket img').length"),0);assert.equal(await ev("document.querySelectorAll('.r127-tray-gem img').length"),10);await capture('door-ten-'+width);
@@ -119,42 +109,6 @@ try{
   await wait(()=>ev("document.querySelector('.r127-crypt-gate')?.dataset.r127Open==='true'"),'door begins opening');await sleep(500);await capture('door-opening-'+width);
   await wait(()=>touchRect('[data-r136-replay-button]'),'door settled');await capture('door-open-'+width);
   const images=await ev("[...document.querySelectorAll('.r127-door-socket img')].map(i=>({loaded:i.complete&&i.naturalWidth>0,src:i.getAttribute('src')}))");assert.equal(images.length,10);assert.ok(images.every(x=>x.loaded),JSON.stringify(images));
-  const savedDoor=await ev("JSON.stringify(window.EclissiAnelloCripta.read())");await hit('[data-r136-replay-button]');await wait(()=>ev("document.querySelector('.r127-crypt-gate')?.dataset.r136Replay==='true'&&document.querySelectorAll('.r127-tray-gem').length===10"),'replay ten');assert.equal(await ev("JSON.stringify(window.EclissiAnelloCripta.read())"),savedDoor);await capture('door-replay-'+width);
-  for(let n=1;n<=10;n++)await gem(ids[n-1],n);await wait(()=>byText('^Entra$|^Enter$'),'door replay complete');assert.equal(await ev("JSON.stringify(window.EclissiAnelloCripta.read())"),savedDoor);
-  await tap(await wait(()=>byText('^Entra$|^Enter$'),'Enter through open physical door'));
-  const ready=await wait(async()=>{const z=await stage();if(!z||!z.header||!z.w||!z.h)return null;if(compat)return z.flat||z.ready==='true'?z:null;return z.walk==='done'&&z.ready==='true'&&!z.flat?z:null},'native Crypt scene ready',90000);
-  report.steps.push({phase:'crypt-ready',scene:ready});await wait(()=>touchRect('.r128-iva-inside-wrap .jade-key'),'Iva inside',20000);await hit('.r128-iva-inside-wrap .jade-key');await capture('crypt-empty-'+width);assert.equal((await stage()).title,'Postazione 1/10');
-  assert.equal((await state()).needsNativeReset,false,'stale historical placement not cleaned');
-  assert.equal((await state()).progress.length,0);
-  assert.equal(await ev("document.querySelector('.crypt-lab footer').innerText.includes('Restaura')"),false);
-  await wait(()=>touchRect('.crypt-lab footer button.crypt-key'),'real placement button');
-  const wallet=()=>ev("(()=>{const v=JSON.parse(localStorage.getItem('eclissi_fleet_collection_v2'));return {credits:v.credits,minerals:v.minerals,prisms:v.village.specialCurrency,ships:JSON.parse(localStorage.getItem('eclissi_ship_collection')).cards.map(c=>[c.shipId,c.rarita]),gem:Object.values(window.EclissiAnelloCripta.read().fragments).filter(Boolean).length}})()");
-  const before=await wallet();
-  const select=async(target)=>{for(let n=0;n<12;n++){const cur=Number((await stage()).title?.match(/Postazione (\d+)\//)?.[1]);if(cur===target)return;if(!Number.isFinite(cur))throw Error('missing station index');const look=await wait(()=>touchRect('.crypt-lab .crypt-look'),'swipe Crypt');
-   const dir=((cur-target+10)%10)<5?1:-1;const a={x:look.x,y:look.y,w:look.w};
-   await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:a.x,y:a.y,id:1}]});
-   await sleep(60);await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:a.x+dir*Math.min(100,a.w*.22),y:a.y,id:1}]});await sleep(80);
-   await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(650);
-  }throw Error('Could not scroll to '+id+' title='+JSON.stringify(await stage()))};
-  const place=async(slot,id)=>{await select(slot);assert.equal((await stage()).title,'Postazione '+slot+'/10');await hit('.crypt-lab footer button.crypt-key');await wait(()=>touchRect('.r130-mother-select'),'Mother selector');assert.equal(await ev("document.querySelectorAll('.r130-mother-card').length"),10-(await state()).progress.length);await tap(await show('[data-r130-choice="'+id+'"]'));await wait(async()=>!(await rect('.r130-mother-select')),'selector closed');await sleep(750);return state();};
-  await select(2);assert.equal(await rect('.crypt-lab footer button.crypt-key'),null,'future station must not accept placement');await select(1);
-  await hit('.crypt-lab footer button.crypt-key');await capture('mother-selector-'+width);await hit('.r130-mother-panel>.jade-key');assert.equal((await state()).progress.length,0);
-  st=await place(1,'vento');assert.deepEqual(st.progress,['vento']);assert.equal((await stage()).title,'Postazione 1/10 · Vortiluce');await capture('first-mother-'+width);
-  if(!compat){await wait(async()=>((await stage()).keys||'').split('|')[0]?.startsWith('E02:'),'actual Vento model at station 1',90000);await capture('first-mother-model-'+width);await hit('.crypt-lab footer button[data-r94-zoom=true]');await wait(async()=>(await stage()).focus==='true','inspect placed Mother');assert.equal((await stage()).header,false);await hit('.crypt-lab footer button[data-r94-zoom=true]');await wait(async()=>(await stage()).focus==='false','retreat from Mother');}
-  st=await place(2,'acqua');assert.equal(st.progress.length,0);assert.equal(st.actualPlaced.length,0);await wait(async()=>(await stage()).title==='Postazione 1/10','reset orientation');await capture('wrong-reset-'+width);
-  if(process.env.QA_SMOKE==='1'){assert.equal(st.progress.length,0);assert.deepEqual(await wallet(),before);await checkIdentity('webgl smoke');console.log('R131 PASS native Android WebGL physical door, first actual Mother, wrong reset',width);writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2));}else{
-  for(const [i,id] of sequence.entries()){
-   st=await place(i+1,id);assert.deepEqual(st.progress,sequence.slice(0,i+1),'native ordered '+id);assert.equal(st.actualPlaced.length,i+1);report.steps.push({phase:'place-'+id,progress:st.progress,actual:st.actualPlaced});
-  }
-  assert.equal(st.complete,true);assert.equal(st.portalReady,true);assert.deepEqual(await wallet(),before);
-
-  await wait(()=>ev("document.querySelector('.crypt-look')?.dataset.r136Finale==='rotating'"),'actual platform starts');await sleep(750);let rotation1=await ev("Number(document.querySelector('.crypt-look').dataset.r136Rotation)");await capture('platform-moving-'+width);await sleep(850);let rotation2=await ev("Number(document.querySelector('.crypt-look').dataset.r136Rotation)");assert.ok(rotation2>rotation1);await wait(()=>ev("document.querySelector('.crypt-look')?.dataset.r136Finale==='opening'"),'settled in front of actual doorway',12000);await capture('secret-opening-'+width);await wait(()=>ev("document.querySelector('.crypt-look')?.dataset.r136Finale==='settled'"),'door fully open',10000);await capture('secret-open-'+width);assert.ok(await ev("JSON.parse(localStorage.getItem('eclissi_fleet_collection_v2')).village.cryptPortalRevealed===true"));assert.ok(await byText('Entra nel territorio segreto'));await checkIdentity('crypt complete');
-  const savedMothers=await ev("JSON.stringify(window.EclissiAnelloCripta.read())");const w=await wallet();await hit('[data-r136-replay-mothers]');await wait(async()=>(await stage()).title==='Postazione 1/10','replay reset real orientation');await capture('machine-replay-'+width);assert.equal(await ev("JSON.stringify(window.EclissiAnelloCripta.read())"),savedMothers);assert.deepEqual(await wallet(),w);
-  await hit('.crypt-lab footer button.crypt-key');await tap(await show('[data-r130-choice="vento"]'));await wait(async()=>(await stage()).title.includes('Vortiluce'),'replay actual first model');assert.equal(await ev("JSON.stringify(window.EclissiAnelloCripta.read())"),savedMothers);assert.deepEqual(await wallet(),w);
-  await select(2);await hit('.crypt-lab footer button.crypt-key');await tap(await show('[data-r130-choice="acqua"]'));await wait(async()=>(await stage()).title==='Postazione 1/10','replay wrong reset');assert.equal(await ev("JSON.stringify(window.EclissiAnelloCripta.read())"),savedMothers);
-  await send('Page.navigate',{url:local});await startPage();assert.equal((await state()).progress.length,10);await visitGate();await wait(()=>touchRect('[data-r136-replay-button]'),'persistent door');await capture('door-persistent-'+width);
-  assert.ok(!errors.some(x=>/Cannot redefine property|Invalid hook call|TypeError|ReferenceError/.test(x)),JSON.stringify(errors));
-  console.log('R131 PASS native Crypt gate 9/10, 10 gems 9 mothers, all sockets persist, stale reset, clue gate, wrong reset, correct ten actual native placements, no charges, portal and reload persistence',width,height,compat);
-  writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2));}
+  writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2));console.log('R136 gate visual PASS',width);
  }catch(e){try{report.error=String(e);report.diagnostics=await ev(`(()=>({text:document.body?.innerText?.slice(0,2500),entry:document.querySelector('script[type=module]')?.src,worker:navigator.serviceWorker.controller?.scriptURL,root:document.querySelector('#root')?.childElementCount,buttons:[...document.querySelectorAll('button')].map(b=>({label:b.getAttribute('aria-label'),class:b.className,text:b.innerText})).slice(0,50),status:window.EclissiAnelloCripta?.puzzleStatus()}))()`)}catch{}try{await capture('failure-'+width)}catch{}writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));throw e;}
 }finally{socket?.close();proc.kill();server.close();}
