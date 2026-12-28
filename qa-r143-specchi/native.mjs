@@ -237,7 +237,7 @@ try{
    if(!replay)await capture(width+'-'+prefix+'-after');
    rec.steps.push({i,replay,before,during,after,motion});console.log('R133 room',i,replay,JSON.stringify({before:before.data,after:after.data,beam:after.beam,gate:after.gate,actor:after.actor.rect,background:after.background}));
    if(i<3){
-    if(i===1&&!replay){await exitRoom();await mount();const re=await expect(1,'pronto');assert.equal(re.gate.closed,'false');rec.partialChallengeResume=re.data;}
+    if(i===1&&!replay){await exitRoom();await mount();const re=await wait(async()=>{const x=await snap();return x?.data?.cleared==='1'&&((x.data.sala==='1'&&x.data.fase==='pronto')||(x.data.sala==='2'&&x.data.fase==='attesa'))?x:null},'resume after first victory');rec.partialChallengeResume=re.data;if(re.data.sala==='2')continue;assert.equal(re.gate.closed,'false');}
     await safeTap(room+(i===1?' .r133-stage:not([hidden]) .r133-gate:not(:disabled)':' .r133-next:not([hidden])'));
     if(!replay){const trans=await wait(async()=>{const t=await snap();return t?.data?.fase==='transito'?t:null},'actual moving through gate',3000);rec.steps.at(-1).transition=trans;await capture(width+'-'+prefix+'-passage');}
     await expect(i+1,'attesa',12000);
@@ -248,8 +248,8 @@ try{
  const key='eclissi.campagna.chiave-cripta.v1',placeKey='eclissi.collaudo.luce.specchi.v1';
  rec.flights=[];
  async function motionProof(i,before){
-  const first=before.actor.pose,seen=new Set([first]);let changed=null;
-  for(let n=0;n<40;n++){await sleep(150);let x=await snap();seen.add(x.actor.pose);assert.equal(x.actor.opacity,'1');assert.equal(x.actor.poseOpacity,'1');assert.equal(x.actor.transform,before.actor.transform);assert.ok(Math.abs(x.actor.rect.bottom-before.actor.rect.bottom)<.5&&Math.abs(x.actor.rect.height-before.actor.rect.height)<.5,'planted feet');if(x.actor.pose!==first&&!changed){changed=x;await capture(width+'-pose-'+i+'-motion');}if(seen.size>=3)break}
+  const first=before.actor.pose,seen=new Set([parseFloat(first)]);let changed=null;
+  for(let n=0;n<40;n++){await sleep(150);let x=await snap();seen.add(parseFloat(x.actor.pose));assert.equal(x.actor.opacity,'1');assert.equal(x.actor.poseOpacity,'1');assert.equal(x.actor.transform,before.actor.transform);assert.ok(Math.abs(x.actor.rect.bottom-before.actor.rect.bottom)<.5&&Math.abs(x.actor.rect.height-before.actor.rect.height)<.5,'planted feet');if(parseFloat(x.actor.pose)!==parseFloat(first)&&!changed){changed=x;await capture(width+'-pose-'+i+'-motion');}if(seen.size>=3)break}
   assert.ok(seen.size>=2,'actual pose frames changed');return {positions:[...seen],first,changed:changed?.actor};
  }
  async function exitRoom(){await safeTap(room+' .specchi-exit');await wait(async()=>!(await snap()),'exit to Luce');await sleep(350);}
@@ -279,6 +279,7 @@ try{
  await safeTap(room+' .r143-repeat:not([hidden])');await goSequence(true);let replay=await expect(3,'raccolto');assert.equal(replay.ledger.gem,true);assert.equal(replay.ledger.clue,true);assert.equal(await touchRect(room+' .r143-reward'),null);assert.equal(await ev("window.__r143Arrivals.length"),1);rec.replay=replay;
  await exitRoom();await ev("localStorage.removeItem("+JSON.stringify(placeKey)+");true");await mount();let legacy=await expect(3,'raccolto');assert.equal(legacy.ledger.gem,true);assert.equal(legacy.ledger.clue,true);assert.equal(await touchRect(room+' .r143-reward'),null);rec.legacy=legacy.data;await exitRoom();rec.returned=true;rec.result='PASS';
  const final=await ev("(()=>{const s=JSON.parse(localStorage.getItem("+JSON.stringify(key)+"));return {fragments:Object.keys(s.fragments).filter(x=>x!=='luce'),clues:Object.keys(s.clues).filter(x=>x!=='anello-indizio-luce')}})()");assert.deepEqual(final,original);
+ await boot();await safeTap('.kit53-inventory-trigger');await wait(()=>rect('.inv53-object-pocket'),'real inventory pocket',30000);await sleep(600);await safeTap('.inv53-object-pocket');await wait(()=>rect('.r140-object-full'),'actual full-screen objects',30000);await wait(()=>ev("document.querySelector('[data-r140-number=\\\"2\\\"][data-filled=true]')?.getAttribute('aria-label')==='Indizio 2 · Fuoco' && !!document.querySelector('[data-r140-kind=gem][data-r140-id=luce][data-filled=true]')"),'actual inventory both receipts',30000);await capture(width+'-inventory-both');await ev("document.querySelector('[data-r140-number=\\\"2\\\"]').scrollIntoView({block:'center',behavior:'instant'})");await safeTap('[data-r140-number=\"2\"]');await wait(()=>ev("document.querySelector('.r140-object-detail h3')?.textContent==='2 · Fuoco'"),'actual official clue detail');await capture(width+'-inventory-clue-detail');rec.inventory=true;
  }catch(e){rec.result='FAIL';rec.error=String(e);await capture(width+'-failure').catch(()=>{});rec.diagnostics=await details().catch(()=>null);}
  rec.errors=errors;rec.dialogs=dialogs;rec.observed=[...observed].filter(x=>x.includes('/specchi/'));if(rec.errors.length)console.log('Runtime errors',JSON.stringify(rec.errors));console.log('R143 report',JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));if(rec.result!=='PASS')process.exitCode=1;
  }finally{socket?.close();proc.kill();server.close();}

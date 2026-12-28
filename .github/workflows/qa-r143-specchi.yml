@@ -1,7 +1,7 @@
 name: R143 Casa Specchi native pose and independent pickup
 on:
   push:
-    branches: [qa/r143-specchi-v2]
+    branches: [qa/r143-specchi-v3]
 permissions:
   contents: read
 jobs:
