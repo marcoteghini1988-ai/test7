@@ -1,3 +1,6 @@
+import {nineSpecialRaster,reviewedNineAudio} from './robotNineMedia.js';
+import {reviewedFuocoAcquaKind,drawReviewedThermophagicTransfer} from './fuocoAcquaReviewedSpecial.mjs';
+import {playElementalCue} from './audio.js';
 import {presentationAge,schedulePresentation} from './fleetNext/robotPresentationClock.js';
 import React,{useEffect,useRef} from 'react';
 import {fleetWeaponTransfers,weaponEffectProfile} from './maglioBattleVisuals.js';
@@ -21,10 +24,10 @@ export default function FireOverloadTransfers({events,shots,shotStart,startedAt,
    const el=t.who==='A'?root.querySelector(`[data-fleet-weapon-slot="${t.machineSlot}"]`):root.querySelector(`[data-weapon-actor="B"][data-weapon-slot="${t.machineSlot}"]`);
    const r=el?.getBoundingClientRect();return r?.width?{x:(r.left+r.width/2-board.left)*450/board.width,y:(r.top+r.height/2-board.top)*800/board.height}:{x:t.who==='A'?90+t.machineSlot*65:360-t.machineSlot*65,y:t.who==='A'?780:20};
   };
-  const schedule=(at,callback)=>timers.push(schedulePresentation(clock,at,callback,startedAt,pace));
+  const schedule=(at,callback)=>timers.push(schedulePresentation(clock,at,callback,startedAt,pace));const reviewedCues=new Set();
   for(const t of transfers)schedule(shotStart+t.delayMs,()=>{
    if(document.visibilityState!=='visible')return;
-   const p=weaponEffectProfile(t.cardId),cue=p.sound[t.phase];playSound(cue,0,t.who==='A'?-.15:.15);
+   const p=weaponEffectProfile(t.cardId),cue=p.sound[t.phase],reviewed=reviewedFuocoAcquaKind(t)==='coupler'&&(t.actualAbsorbed>0||t.actualHealing>0);if(reviewed){const key=[t.cardId,t.who,t.delayMs].join(':');if(!reviewedCues.has(key)){reviewedCues.add(key);playElementalCue(t.cardId,'transfer',t.who==='A'?-.15:.15,undefined,t);}}else playSound(cue,0,t.who==='A'?-.15:.15);
    const h=requestWeaponHaptic(p.kind,t.phase,p.tier);element.dataset.hapticStatus=h.status;element.dataset.hapticPattern=JSON.stringify(h.pattern);
   });
   const deltas=[];
@@ -46,7 +49,7 @@ export default function FireOverloadTransfers({events,shots,shotStart,startedAt,
    for(const t of transfers){const elapsed=age-shotStart-t.delayMs;if(elapsed<0||elapsed>=t.durationMs)continue;active++;
     const tier=fireOverloadVariant(t.cardId).tier;
     if(t.phase==='cost')for(const loss of t.loss||[]){if(loss.damage<=0)continue;const kind=originalSides?.[t.who]?.ships[0].id===loss.id?'part':'escort';drawOverloadTransfer(context,unitPoint(t.who,kind,loss.id,board),weaponPoint(t,board),elapsed,t.durationMs,{tier,kind:'cost',reduced:reduced.matches});}
-    else drawOverloadTransfer(context,unitPoint(t.sourceWho,t.sourceTargetKind,t.sourceTargetId,board),t.phase==='heal'?unitPoint(t.who,'part','mother',board):weaponPoint(t,board),elapsed,t.durationMs,{tier,heal:t.phase==='heal',reduced:reduced.matches});
+    else {const source=unitPoint(t.sourceWho,t.sourceTargetKind,t.sourceTargetId,board),target=t.phase==='heal'?unitPoint(t.who,'part','mother',board):weaponPoint(t,board);drawOverloadTransfer(context,source,target,elapsed,t.durationMs,{tier,heal:t.phase==='heal',reduced:reduced.matches});if(reviewedFuocoAcquaKind(t)==='coupler')drawReviewedThermophagicTransfer(context,t,source,target,elapsed,t.durationMs,path=>nineSpecialRaster(t,path),{reduced:reduced.matches});}
    }
    for(const m of meters){const delta=deltas.filter(d=>d.who===m.who&&d.id===m.id&&age>=d.at).reduce((n,d)=>n+d.amount,0),hp=Math.max(0,Math.min(m.unit.maxHp,m.unit.hp+delta));m.fill.style.width=100*hp/m.unit.maxHp+'%';if(m.text?.nodeType===3)m.text.textContent=String(hp);m.meter.setAttribute('aria-valuenow',String(hp));}
    element.dataset.active=String(active);element.dataset.phases=transfers.filter(t=>age>=shotStart+t.delayMs&&age<shotStart+t.delayMs+t.durationMs).map(t=>t.phase).join(',');

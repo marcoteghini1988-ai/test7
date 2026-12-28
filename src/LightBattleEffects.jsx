@@ -1,3 +1,6 @@
+import {reviewedNine,robotNineOrigin,drawRobotNineFigure} from './robotNineMedia.js';
+import {reviewedLightActivationOrigin,drawReviewedLightActivationFigure,reviewedLightCues} from './reviewed-light-shadow-media.js';
+import {requestRobotFieldImpact,clearRobotFieldImpact} from './robotFieldImpact.js';
 import {presentationAge} from './fleetNext/robotPresentationClock.js';
 import {namedElementalEffect as namedElemental,preloadElement,createNamedHullReactions} from './namedElementalVfx.js';
 import React,{useLayoutEffect,useRef} from 'react';
@@ -40,9 +43,10 @@ function measure(root,a,battle,resolved,faceFor,view){
   anchor.className='f3d-machine-berth f3d-machine-berth--'+index;anchor.style.visibility='hidden';
   bay.append(anchor);const p=center(anchor);anchor.remove();return p;
  }
- const origin=weaponLaunchOrigin({...a,launchPly:battle.ply});
- // Convert the physical viewport into board coordinates, including letterboxing.
- origin.y=who==='A'?(view.bottom-board.top)/scale+100:(view.top-board.top)/scale-100;
+ const figureOrigin=a.phase==='attack'?robotNineOrigin({...a,...(a.hits?.[0]||{}),cardId:a.cardId,who:a.who,fires:a.projectileEmitted!==false}):reviewedLightActivationOrigin(a);
+ const origin=figureOrigin||weaponLaunchOrigin({...a,launchPly:battle.ply});
+ // Convert the physical viewport only for the existing offscreen fallback.
+ if(!figureOrigin)origin.y=who==='A'?(view.bottom-board.top)/scale+100:(view.top-board.top)/scale-100;
  const targetEl=hullElement(enemy,a.hits?.[0]||a),target=point(targetEl)||middle(enemy);
  const secondEl=hullElement(enemy,a.hits?.[1]),second=point(secondEl);
  const own=point(hullElement(who,a.veil||(a.phase==='absorb'?a:null)));
@@ -133,24 +137,27 @@ export default function LightBattleEffects({fx,battle,faceFor}){
     c.setTransform(scale*density,0,0,scale*density,x*density,y*density);
     const formation=geometry.find(v=>v.a.phase==='shuffle'&&now>=v.a.at+v.a.duration);
     if(formation){c.save();paintLight(c,formation,formation.a.duration);c.restore();}
+    if(!g){const next=geometry.find(v=>v.a.phase==='attack'&&now<v.a.at&&v.a.at-now<=320*Math.max(1,fx.pace||1));if(next)drawRobotNineFigure(c,{...next.a,...(next.a.hits?.[0]||{}),cardId:next.a.cardId,who:next.a.who,fires:next.a.projectileEmitted!==false},now-next.a.at,0,fx.pace||1,reduced);}
    }
    if(g&&layout){
-    const a=g.a,age=now-a.at,{x,y,scale,density}=layout;
+    const a=g.a,age=now-a.at,{x,y,scale,density}=layout,nine=reviewedNine(a.cardId)?.element==='luce';
     layer.dataset.lightActive=a.kind;layer.dataset.lightPhase=a.phase;layer.dataset.lightWho=a.who;
     c.setTransform(scale*density,0,0,scale*density,x*density,y*density);
-    if(previous!==a){sound?.();previous=a;stage='';if(namedElemental(a)){pacedCue(a.cardId,['copy','shuffle','absorb','counter'].includes(a.phase)?'activation':'fire',(g.origin.x-225)/225);}else sound=playLightAction(a);
-     if(!reduced)requestWeaponHaptic('light-'+a.kind,'fire',a.tier);}
-    if(namedElemental(a)&&a.phase==='counter'&&a.hits?.length&&age>=fractureMs&&!heard.has(a.at+':counter-fire')){heard.add(a.at+':counter-fire');pacedCue(a.cardId,'fire',((g.decoy||g.origin).x-225)/225);}
+    if(previous!==a){sound?.();previous=a;stage='';if(!nine){if(namedElemental(a)){pacedCue(a.cardId,['copy','shuffle','absorb','counter'].includes(a.phase)?'activation':'fire',(g.origin.x-225)/225);}else sound=playLightAction(a);}
+     if(!reduced&&(!nine||a.phase==='attack'))requestWeaponHaptic('light-'+a.kind,'fire',a.tier);}
+    if(!nine&&namedElemental(a)&&a.phase==='counter'&&a.hits?.length&&age>=fractureMs&&!heard.has(a.at+':counter-fire')){heard.add(a.at+':counter-fire');pacedCue(a.cardId,'fire',((g.decoy||g.origin).x-225)/225);}
     if(!stage&&age>=(a.phase==='counter'?fractureMs+counterTravel:lightContactMs[a.kind])){
-     stage='contact';if(a.hits?.length&&namedElemental(a))pacedCue(a.cardId,a.hits[0].defenseBlocked?'block':a.hits[0].actualDamage>0?'impact':'contact',(g.target.x-225)/225);if(!reduced&&(!namedElemental(a)||a.hits?.length))requestWeaponHaptic('light-'+a.kind,a.hits?.[0]?.defenseBlocked?'block':'impact',a.tier);}
+     stage='contact';if(!nine&&a.hits?.length&&namedElemental(a))pacedCue(a.cardId,a.hits[0].defenseBlocked?'block':a.hits[0].actualDamage>0?'impact':'contact',(g.target.x-225)/225);if(!reduced&&(nine?!!(a.hits?.[0]&&(a.hits[0].defenseBlocked||a.hits[0].actualDamage>0)):(!namedElemental(a)||a.hits?.length)))requestWeaponHaptic('light-'+a.kind,a.hits?.[0]?.defenseBlocked?'block':'impact',a.tier);}
     if(a.phase==='shuffle'&&age>=lightContactMs.projector)for(const p of g.projections)conceal(p.element);
     if(a.phase==='counter'&&age>=0)conceal(g.dead);
     // Reduced motion still crosses the edge at the real time. Limit oscillation
     // and afterimages by reducing the detail, never by skipping ahead in flight.
-    c.save();paintLight(c,{...g,reduced,tier:reduced?0:g.tier},age);c.restore();
+    c.save();if(nine){if(a.phase==='attack')drawRobotNineFigure(c,{...a,...(a.hits?.[0]||{}),cardId:a.cardId,who:a.who,fires:a.projectileEmitted!==false},age,0,fx.pace||1,reduced);else drawReviewedLightActivationFigure(c,a,age,fx.pace||1,reduced);}
+    paintLight(c,{...g,reduced,tier:reduced?0:g.tier},age);c.restore();
+    if(nine)for(const cue of reviewedLightCues(a)){const key=['nine-light',a.who,a.cardId,a.phase,a.at,cue.phase,cue.at].join('|');if(age<cue.at||heard.has(key))continue;heard.add(key);const p=cue.placement==='projection'?g.projections.find(x=>x.decoy)?.end:g[cue.placement]||g.target;if(!p)continue;const shot={...a,...(cue.hit||{}),cardId:a.cardId,who:a.who,fires:a.projectileEmitted!==false};playElementalCue(a.cardId,cue.phase,(p.x-225)/225,undefined,shot,cue.gain);if((cue.phase==='impact'||cue.phase==='counterImpact')&&shot.actualDamage>0&&!shot.defenseBlocked&&!shot.hologramDestroyed&&reviewedNine(a.cardId)?.field?.length){const target=cue.placement==='second'?g.secondEl:g.targetEl;if(target)requestRobotFieldImpact(root,shot,'luce',p,{phase:fx.startedAt,group:key,target,reduced,age:Math.max(0,age-cue.at),pace:fx.pace||1});}}
     const contact=a.phase==='counter'?fractureMs+counterTravel:lightContactMs[a.kind];
-    if(namedElemental(a)&&a.hits?.[0])reactions.hit(g.targetEl,{...a.hits[0],who:a.who,cardId:a.cardId},age-contact,950,reduced);
-    if(namedElemental(a)&&a.hits?.[1]&&g.second){const t=age-contact-secondaryStart-travelDeflection;if(t>=0&&!heard.has(a.at+':second')){heard.add(a.at+':second');pacedCue(a.cardId,a.hits[1].defenseBlocked?'block':a.hits[1].actualDamage>0?'impact':'contact',(g.second.x-225)/225);}reactions.hit(g.secondEl,{...a.hits[1],who:a.who,cardId:a.cardId},t,950,reduced);}
+    if((nine||namedElemental(a))&&a.hits?.[0])reactions.hit(g.targetEl,{...a.hits[0],who:a.who,cardId:a.cardId},age-contact,950,reduced);
+    if((nine||namedElemental(a))&&a.hits?.[1]&&g.second){const t=age-contact-secondaryStart-travelDeflection;if(!nine&&t>=0&&!heard.has(a.at+':second')){heard.add(a.at+':second');pacedCue(a.cardId,a.hits[1].defenseBlocked?'block':a.hits[1].actualDamage>0?'impact':'contact',(g.second.x-225)/225);}reactions.hit(g.secondEl,{...a.hits[1],who:a.who,cardId:a.cardId},t,950,reduced);}
     const f=feedback(g,age);if(f?.p){
      label.hidden=false;label.textContent=f.txt;label.style.left=(x+clamp(f.p.x,65,385)*scale)+'px';
      label.style.top=(y+clamp(f.p.y+32,24,756)*scale)+'px';label.style.fontSize=clamp(13*scale,10,22)+'px';
@@ -159,7 +166,7 @@ export default function LightBattleEffects({fx,battle,faceFor}){
    reactions.end();if(geometry.some(({a})=>now<a.at+a.duration))frameId=requestAnimationFrame(draw);
   }
   frameId=requestAnimationFrame(draw);
-  return ()=>{cancelAnimationFrame(frameId);observer.disconnect();restore();sound?.();cancelElementalAudio();reactions.clear();cancelWeaponHaptics();document.removeEventListener('visibilitychange',silence);layer.remove();};
+  return ()=>{cancelAnimationFrame(frameId);observer.disconnect();restore();sound?.();cancelElementalAudio();reactions.clear();clearRobotFieldImpact(root,fx.startedAt);cancelWeaponHaptics();document.removeEventListener('visibilitychange',silence);layer.remove();};
  },[fx,battle,faceFor]);
  return <span hidden ref={ref}/>;
 }

@@ -1,3 +1,5 @@
+import {reviewedNine,reviewedNineDamage} from './robotNineMedia.js';
+import {reviewedNineHullPose} from './robotNineField.js';
 import {reviewedFulmineShot} from './fulmineReviewedPolicy.js';
 import {presentationAge} from './fleetNext/robotPresentationClock.js';
 import {namedElementalEffect as namedElemental,elementImpactPose} from './namedElementalVfx.js';
@@ -125,7 +127,7 @@ export default function CinematicWeaponEffects({paths,events=[],originalSides,sh
     for(const ship of ships){
      if(ship.target.dataset.collisionMotion)continue;
      const hit=entry.target===ship.target&&shot.fires&&!shot.defenseBlocked;
-     const pose=hit?(reviewedFulmineShot(shot)?fulmineHullPose(entry,hitAge,{reduced,grounded:ship.target.dataset.machineMobility==='grounded'}):namedElemental(shot)?elementImpactPose(shot,hitAge,p.impactMs,{reduced,grounded:ship.target.dataset.machineMobility==='grounded',previous:weaponImpactHullFrame(p,shot,hitAge,{reduced})}):weaponImpactHullFrame(p,shot,hitAge,{reduced})):{x:0,y:0,roll:0,pitch:0,lift:0,light:0,thrust:0};
+     const pose=hit?(reviewedFulmineShot(shot)?fulmineHullPose(entry,hitAge,{reduced,grounded:ship.target.dataset.machineMobility==='grounded'}):reviewedNine(shot)?reviewedNineHullPose(p,shot,hitAge,{reduced,grounded:ship.target.dataset.machineMobility==='grounded',previous:weaponImpactHullFrame(p,shot,hitAge,{reduced})}):namedElemental(shot)?elementImpactPose(shot,hitAge,p.impactMs,{reduced,grounded:ship.target.dataset.machineMobility==='grounded',previous:weaponImpactHullFrame(p,shot,hitAge,{reduced})}):weaponImpactHullFrame(p,shot,hitAge,{reduced})):{x:0,y:0,roll:0,pitch:0,lift:0,light:0,thrust:0};
      // Passing light has no recoil: nearby undamaged hulls simply reflect it.
      if(p.kind!==ANTILIGHT_KIND&&!reduced&&elapsed>=0&&hitAge<0&&!shot.defenseBlocked){
       const distance=Math.hypot(ship.point.x-moving.x,ship.point.y-moving.y);

@@ -1,3 +1,6 @@
+import {reviewedNineAudio,preloadReviewedNine} from './robotNineMedia.js';
+import {preloadRobotFieldMaterial} from './robotFieldImpact.js';
+import {preloadRobotFigure} from './robotAttackFigure.js';
 // Presentation-only authored texture compositor. It accepts actual resolution paths,
 // never creates damage, targets, extra rounds or duration. No generated geometry.
 import {weaponFlightFrame,metalRobotPosition} from './weaponKinematics.js';
@@ -16,9 +19,9 @@ const metallicRivetCrop=new URL('./assets/robot-attack-vfx-fixes/metallo-05-sing
 const url=(el,filename)=>el==='metallo'&&filename==='05-singolo.webp'?metallicRivetCrop:urls['./assets/robot-attack-vfx/'+el+'/'+filename];
 const images=new Map();
 function sprite(el,name){if(typeof Image==='undefined')return null;const src=url(el,name+'.webp');if(!src)return null;if(!images.has(src)){const im=new Image();im.src=src;images.set(src,im);}const im=images.get(src);return im.complete&&im.naturalWidth?im:null;}
-export function elementSound(id,phase=null){const d=dirs(id);if(!d)return null;const phaseKey=phase==='transfer'?'fire':phase==='activation'?'fire':phase==='heal'?'impact':phase;const file=d.phases?.[phaseKey];if(file)return {url:url(d.element,file),phaseFile:true};if(d.phases){if(phase==='block'||phase==='contact'){const fallback=d.phases.impact;return fallback?{url:url(d.element,fallback),phaseFile:true,short:true}:null;}return null;}return {url:url(d.element,d.n+'.mp3'),firstContact:d.hits?.[0]?.[0]??1.15,nextContact:d.hits?.[1]?.[0]??null};}
+export function elementSound(id,phase=null,shot=null){const reviewed=reviewedNineAudio(id,phase,shot);if(reviewed)return {url:reviewed,phaseFile:true,reviewed:true};const d=dirs(id);if(!d)return null;const phaseKey=phase==='transfer'?'fire':phase==='activation'?'fire':phase==='heal'?'impact':phase;const file=d.phases?.[phaseKey];if(file)return {url:url(d.element,file),phaseFile:true};if(d.phases){if(phase==='block'||phase==='contact'){const fallback=d.phases.impact;return fallback?{url:url(d.element,fallback),phaseFile:true,short:true}:null;}return null;}return {url:url(d.element,d.n+'.mp3'),firstContact:d.hits?.[0]?.[0]??1.15,nextContact:d.hits?.[1]?.[0]??null};}
 export function elementArtUrl(id){const d=dirs(id);return d&&url(d.element,(d.packet?.[0]||d.n)+'.webp');}
-export function preloadElement(id){const d=dirs(id);if(!d)return;for(const name of [...(d.packet||[d.n]),d.contactSprite,...(d.supplementary||[])])if(name)sprite(d.element,name);}
+export function preloadElement(id){preloadReviewedNine(id);preloadRobotFigure(id);const d=dirs(id);if(!d)return;preloadRobotFieldMaterial(d.element);for(const name of [...(d.packet||[d.n]),d.contactSprite,...(d.supplementary||[])])if(name)sprite(d.element,name);}
 export function namedElementalFields(id,f){const d=namedElemental(id);if(!d||!f)return f;const english=f.locale==='en',name=english?d.nameEn:d.name,copy=english?d.textEn:d.textIt;if(!copy)return f;return {...f,...copy,attackName:name,fixed:true};}
 function stamp(ctx,im,p,w,h,a=1,angle=0,anchorX=.5,anchorY=.5){if(!im||!p||a<=0||!Number.isFinite(p.x)||!Number.isFinite(p.y))return;ctx.save();ctx.globalAlpha*=clamp(a);ctx.translate(p.x,p.y);ctx.rotate(angle);ctx.drawImage(im,-w*anchorX,-h*anchorY,w,h);ctx.restore();}
 const lerp=(a,b,u)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});

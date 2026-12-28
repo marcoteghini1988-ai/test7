@@ -1,0 +1,7 @@
+import {readFile,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import {join,resolve} from 'node:path';
+const dir=resolve(process.argv[2]||'dist-release'),pin=process.argv[3],source=process.argv[4]||'dist-staging';if(!/^[a-f0-9]{40}$/.test(pin||''))throw Error('Missing immutable asset stage pin');
+const manifest=JSON.parse(await readFile(new URL('./media-manifest.json',import.meta.url),'utf8')),sha=b=>createHash('sha256').update(b).digest('hex');
+if(source==='remote'){const url='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/'+pin+'/dist-stage/assets/robot-nine-r1/manifest.json';const r=await fetch(url);if(!r.ok)throw Error('Missing media manifest at immutable prior pin');const p=await r.json();if(p.archiveSha256!==manifest.sha256||p.files!==manifest.files||p.bytes!==manifest.bytes)throw Error('prior pin media manifest mismatch');}else for(const [name,e] of Object.entries(manifest.media)){const b=await readFile(join(source,'assets','robot-nine-r1',name));if(sha(b)!==e.sha256||b.length!==e.bytes)throw Error('failed exact pin preflight '+name);}
+const htmlPath=join(dir,'index.html'),old=await readFile(htmlPath,'utf8');if(old.split('</head>').length!==2)throw Error('invalid official HTML');
+const html=old.replace(/<meta name="robot-nine-stage" content="[a-f0-9]{40}">\s*/g,'').replace('</head>','  <meta name="robot-nine-stage" content="'+pin+'">\n</head>');
+await writeFile(htmlPath,html);console.log('PASS official immutable stage media pin '+pin+' ('+manifest.files+' media files)');

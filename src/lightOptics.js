@@ -1,3 +1,4 @@
+import {drawReviewedLightShot} from './reviewed-light-shadow-media.js';
 import {namedElementalEffect as namedElemental,drawNamedElementalShot,drawNamedActivation} from './namedElementalVfx.js';
 import {clamp,portion,path,frame,follow,local,ellipse,halo,stroke,polygon} from './lightCanvasPrimitives.js';
 import {projectiles,reflectedCharge,flashShield} from './lightProjectiles.js';
@@ -35,9 +36,11 @@ function weaveReturn(c,g,ms){
  }else meshShell(c,g.own,portion(ms,travelThread,travelThread+560),g.tier);
 }
 function authoredLight(c,g,hit,age,arrival,from,to){
- if(!namedElemental(g.a)||!hit||!to||!from)return false;
- const shot={...hit,cardId:g.a.cardId,who:g.a.who,fires:g.a.projectileEmitted!==false,defenseBlocked:!!hit.defenseBlocked,actualDamage:hit.hologramDestroyed?0:hit.actualDamage||0};
- return drawNamedElementalShot(c,{shot,profile:{tier:g.tier,flightMs:arrival,impactMs:980},from,to,start:0},age,{reduced:!!g.reduced});
+ if(!hit||!to||!from)return false;
+ const shot={...hit,cardId:g.a.cardId,who:g.a.who,fires:g.a.projectileEmitted!==false,defenseBlocked:!!hit.defenseBlocked,actualDamage:hit.hologramDestroyed?0:hit.actualDamage||0,phase:g.a.phase,realBroken:!!g.a.broken};
+ const path={shot,profile:{tier:g.tier,flightMs:arrival,impactMs:980},from,to,start:0};
+ if(drawReviewedLightShot(c,path,age,{reduced:!!g.reduced}))return true;
+ return !!namedElemental(g.a)&&drawNamedElementalShot(c,path,age,{reduced:!!g.reduced});
 }
 export function paintLight(c,g,age){
  const a=g.a;

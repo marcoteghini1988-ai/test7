@@ -328,10 +328,10 @@ export function darkness(ctx, s, u) {
         ctx.restore();
       }
       telemetry(ctx, p, list.length, side === 'A', u);
-      if (u > .32 && u < .72) convergence(ctx, p, b, soft((u - .32) / .4), side === 'A' ? '#d3b287' : '#bca8d7');
+      if (a.projectileEmitted !== false && a.targetId && u > .32 && u < .72) convergence(ctx, p, b, soft((u - .32) / .4), side === 'A' ? '#d3b287' : '#bca8d7');
     }
   }
-  if (!amp && u > .20 && u < .74) {
+  if (!amp && a.projectileEmitted !== false && a.targetId && u > .20 && u < .74) {
     const p = {
         x: 225,
         y: 325

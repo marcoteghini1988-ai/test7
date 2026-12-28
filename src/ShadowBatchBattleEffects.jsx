@@ -1,3 +1,6 @@
+import {reviewedNine,robotNineOrigin,drawRobotNineFigure} from './robotNineMedia.js';
+import {reviewedShadowCues} from './reviewed-light-shadow-media.js';
+import {requestRobotFieldImpact,clearRobotFieldImpact} from './robotFieldImpact.js';
 import {presentationAge} from './fleetNext/robotPresentationClock.js';
 import {namedElementalEffect as namedElemental,preloadElement,drawNamedElementalShot,drawNamedActivation,createNamedHullReactions} from './namedElementalVfx.js';
 import React,{useEffect,useRef} from 'react';
@@ -18,7 +21,8 @@ function locate(root,who,id,kind){
  return unit?boardHullPoint(unit,root.getBoundingClientRect()):null;
 }
 function geometry(root,a,original,ply){
- const start=weaponLaunchOrigin({...a,launchPly:ply});
+ const figureOrigin=a.action==='hit'&&!a.returnInfo&&!(a.variant?.key==='drone'&&a.stage>1)?robotNineOrigin(a):null;
+ const start=figureOrigin||weaponLaunchOrigin({...a,launchPly:ply});
  const gate={x:a.who==='A'?153:297,y:a.who==='A'?457:301};
  if(a.action==='hide')return [start,gate];
  if(a.action==='heal'){
@@ -45,7 +49,7 @@ export default function ShadowBatchBattleEffects({actions,fx,original,ply}){
    if(elapsed<0){handle=requestAnimationFrame(paint);return;}
    const i=Math.floor(elapsed/timing.end);
    if(i>=actions.length){ctx.clearRect(0,0,450,800);lens.style.opacity=0;el.dataset.phase='done';reactions.clear();return;}
-   const a=actions[i],t=elapsed-i*timing.end,[from,to]=bounds[i],v=a.variant;
+   const a=actions[i],t=elapsed-i*timing.end,[from,to]=bounds[i],v=a.variant,nine=reviewedNine(a.cardId)?.element==='ombra',figureReady=nine&&from?.edge?.startsWith('robot-figure-');
    if(i!==previous){
     if(previous>=0)card.children[previous].hidden=true;
     card.children[i].hidden=false;previous=i;
@@ -54,7 +58,7 @@ export default function ShadowBatchBattleEffects({actions,fx,original,ply}){
     el.dataset.target=String(a.targetId||'');el.dataset.located=String(Boolean(from&&to));
    }
    const phase=t<timing.face?'card':t<timing.contact?'flight':'contact';el.dataset.phase=phase;
-   card.style.opacity=String(Math.max(0,Math.min(1,t/125,(timing.face-t)/150)));
+   card.style.opacity=String(figureReady?0:Math.max(0,Math.min(1,t/125,(timing.face-t)/150)));
    card.style.transform='scale('+(reduced?1:.94+.06*Math.min(1,t/250))+')';
    if(from&&to){
     const authored=namedElemental(a),validHit=a.action==='hit'&&(a.projectileEmitted!==false||a.defenseBlocked||a.actualDamage>0);
@@ -66,9 +70,11 @@ export default function ShadowBatchBattleEffects({actions,fx,original,ply}){
       paintShadowAction(ctx,from,to,a,t,lens,reduced);
       if(authored&&t>=timing.contact)drawNamedActivation(ctx,a.cardId,to,t-timing.contact,timing.end-timing.contact,{reduced,strong:validHit&&a.actualDamage>0});
     }
-    if(authored&&validHit&&t>=timing.contact)reactions.hit(combatTargetElement(root,a),a,t-timing.contact,timing.end-timing.contact,reduced);
+    if((authored||nine)&&validHit&&t>=timing.contact)reactions.hit(combatTargetElement(root,a),a,t-timing.contact,timing.end-timing.contact,reduced);
+    if(figureReady)drawRobotNineFigure(ctx,a,t,timing.launch,fx.pace||1,reduced);
    }
-   for(const [name,when] of [['charge',130],['fire',timing.launch],['impact',timing.contact]]){
+   if(nine){for(const cue of reviewedShadowCues(a,timing)){const key=['nine-shadow',i,cue.phase,cue.at].join('|');if(t<cue.at||sounds.has(key))continue;sounds.add(key);const p=cue.placement==='target'||cue.placement==='gate'?to:from;if(!p)continue;const shot={...a,fires:true};if(cue.phase==='nativeHeal'){playSound('ombre_'+v.key+'_heal_'+v.tier,0,Math.max(-.65,Math.min(.65,(p.x-225)/380)),cue.gain);continue;}playElementalCue(a.cardId,cue.phase,(p.x-225)/225,undefined,shot,cue.gain);if(!reduced&&['fire','impact','block'].includes(cue.phase))requestWeaponHaptic('shadow-'+v.key,cue.phase,v.tier);if(cue.phase==='impact'&&shot.actualDamage>0&&!shot.defenseBlocked&&reviewedNine(a.cardId)?.field?.length){const target=combatTargetElement(root,a);if(target)requestRobotFieldImpact(root,shot,'ombra',p,{phase:fx.startedAt,group:key,target,reduced,age:Math.max(0,t-cue.at),pace:fx.pace||1});}}}
+   else for(const [name,when] of [['charge',130],['fire',timing.launch],['impact',timing.contact]]){
     const tag=i+'-'+name;
     if(t>=when&&!sounds.has(tag)){
      sounds.add(tag);const sample=name==='impact'&&a.action==='heal'?'heal':name==='impact'&&a.action==='hide'?'hide':name;
@@ -80,7 +86,7 @@ export default function ShadowBatchBattleEffects({actions,fx,original,ply}){
    reactions.end();handle=requestAnimationFrame(paint);
   }
   handle=requestAnimationFrame(paint);
-  return ()=>{cancelAnimationFrame(handle);reactions.clear();cancelElementalAudio();};
+  return ()=>{cancelAnimationFrame(handle);reactions.clear();clearRobotFieldImpact(root,fx.startedAt);cancelElementalAudio();};
  },[fx,actions,original,ply]);
  return <div className="shadow-battle-layer" aria-hidden="true"><div className="shadow-negative-lens" ref={negative}/><canvas ref={ref} width="900" height="1600"/><div ref={spot} className="shadow-card-spot">
   {actions.map((a,i)=><div className="shadow-card-front" key={i} hidden>

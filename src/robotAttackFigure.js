@@ -1,3 +1,4 @@
+import {ROBOT_NINE,robotNineFigurePair,reviewedNineFigureShot,preloadReviewedNine} from './robotNineMedia.js';
 // Authored paired sprite views only. One identity across all rarities.
 // Never mirror another illustration or invent an unavailable pose.
 import {reviewedFulmineShot} from './fulmineReviewedPolicy.js';
@@ -21,29 +22,30 @@ export const ROBOT_ATTACK_FIGURES=Object.freeze({
  'weapon-sequence-3':Object.freeze({rear:Object.freeze({url:new URL('./assets/robot-figures/weapon-sequence-3-rear.webp',import.meta.url).href,width:211,aspect:180/211,cx:168,cy:391,ax:0.48,ay:0.1,view:'rear'}),front:Object.freeze({url:new URL('./assets/robot-figures/weapon-sequence-3-front.webp',import.meta.url).href,width:212,aspect:198/212,cx:278,cy:235,ax:0.52,ay:0.44,view:'front'})})
 });
 const images=new Map();
+const pairFor=id=>ROBOT_ATTACK_FIGURES[robotFigureFamily(id)]||robotNineFigurePair(id);
 export function preloadRobotFigure(id){
- const pair=ROBOT_ATTACK_FIGURES[robotFigureFamily(id)];if(!pair||typeof Image==='undefined')return false;
+ const pair=pairFor(id);if(!pair||typeof Image==='undefined'||!pair.rear.url||!pair.front.url)return false;
  for(const pose of [pair.rear,pair.front])if(!images.has(pose.url)){const im=new Image();im.decoding='async';im.src=pose.url;images.set(pose.url,im);}
  return [pair.rear,pair.front].every(p=>{const im=images.get(p.url);return im?.complete&&im.naturalWidth>0;});
 }
 export function eligibleRobotFigureShot(shot){
- return !!(shot&&['A','B'].includes(shot.who)&&(shot.fires||shot.defenseBlocked)&&!shot.counterPrevented&&!shot.cascadeTransfer&&!shot.burnTick&&!shot.coreChargeLost&&reviewedFulmineShot(shot)&&ROBOT_ATTACK_FIGURES[robotFigureFamily(shot.cardId)]);
+ return !!(shot&&['A','B'].includes(shot.who)&&(shot.fires||shot.defenseBlocked)&&!shot.counterPrevented&&!shot.cascadeTransfer&&!shot.burnTick&&!shot.coreChargeLost&&(reviewedFulmineShot(shot)||reviewedNineFigureShot(shot))&&pairFor(shot.cardId));
 }
 // Decision is latched at resolution mount. An unfinished pair falls back to
 // existing outside-screen flight and card reveal; no mid-flight change.
 export function buildRobotFigureEntries(shots=[],ready=id=>{
- preloadRobotFigure(id);const p=ROBOT_ATTACK_FIGURES[robotFigureFamily(id)];
+ preloadRobotFigure(id);const p=pairFor(id);
  // The two local bundled art resources are fetched during hand selection; the
  // reveal interval is also sufficient on a cold first activation. A failed
  // decode alone uses the original presentation, never a successful pending load.
- return !!p&&[p.front,p.rear].every(pose=>{const im=images.get(pose.url);return !im?.complete||im.naturalWidth>0;});
+ return !!p&&[p.front,p.rear].every(pose=>{const im=images.get(pose.url);return !!pose.url&&(ROBOT_NINE[robotFigureFamily(id)]?im?.complete&&im.naturalWidth>0:!im?.complete||im.naturalWidth>0);});
 }){
  const entries=new Map();
  for(const shot of shots){
   if(!eligibleRobotFigureShot(shot)||!ready(shot.cardId))continue;
   const family=robotFigureFamily(shot.cardId),key=shot.who+'|'+family,old=entries.get(key),delay=Number(shot.delayMs)||0;
   if(old){old.firstDelay=Math.min(old.firstDelay,delay);old.lastDelay=Math.max(old.lastDelay,delay);old.ids.add(shot.cardId);continue;}
-  entries.set(key,{key,family,who:shot.who,ids:new Set([shot.cardId]),pose:ROBOT_ATTACK_FIGURES[family][shot.who==='A'?'rear':'front'],firstDelay:delay,lastDelay:delay});
+  entries.set(key,{key,family,who:shot.who,ids:new Set([shot.cardId]),pose:pairFor(family)[shot.who==='A'?'rear':'front'],firstDelay:delay,lastDelay:delay});
  }
  return [...entries.values()];
 }

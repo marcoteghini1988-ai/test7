@@ -1,3 +1,6 @@
+import {drawReviewedNineShot} from './robotNineField.js';
+import {nineSpecialRaster,reviewedNine} from './robotNineMedia.js';
+import {drawReviewedFuocoAcquaSpecial,reviewedFuocoAcquaKind} from './fuocoAcquaReviewedSpecial.mjs';
 import {drawReviewedFulmineSpecial} from './fulmineReviewedEffects.js';
 import {namedElementalEffect as namedElemental,preloadElement,drawNamedElementalShot} from './namedElementalVfx.js';
 import {fulmineVfx,preloadFulmine,drawAuthoredFulmine} from './fulmineAuthoredVfx.js';
@@ -631,6 +634,8 @@ export function drawCinematicWeapon(floor,air,e,age,options={}){
  const {reduced=false,contactPose=null}=options;
  if(drawReviewedFulmineSpecial(air,e,age,{reduced,contactPose}))return;
  if(drawAuthoredFulmine(air,e,age,{reduced,contactPose}))return;
+ if(reviewedFuocoAcquaKind(e.shot)){drawCinematicWeaponLegacy(floor,air,e,age,options);drawReviewedFuocoAcquaSpecial(air,e,age,path=>nineSpecialRaster(e.shot,path),{reduced,allowField:!e.shot.sharedSweep||e.shot.sweepLead,contactPoint:contactPose?weaponHullContactPoint(e.to,contactPose):e.to});return;}
+ if(drawReviewedNineShot(air,e,age,{reduced,contactPose,groupTargets:e.authoredTargets,primary:!e.shot.sharedSweep||e.shot.sweepLead}))return;
  const named=namedElemental(e.shot);if(named&&e.profile.elementId!=='mineral'){
   const retain=named.policy?.startsWith('retain-native');
   if(retain){drawCinematicWeaponLegacy(floor,air,e,age,options);drawNamedElementalShot(air,e,age,{reduced,contactPose,primary:false});return;}

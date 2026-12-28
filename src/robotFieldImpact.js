@@ -1,3 +1,5 @@
+import {reviewedNineDamage,preloadReviewedNine} from './robotNineMedia.js';
+import {paintReviewedNineField} from './robotNineField.js';
 // Authored raster field response. Presentation only: one pulse on a real
 // damaging, non-combo contact, never a new target or extra gameplay event.
 import {reviewedFulmineDamage,reviewedFulmineKey} from './fulmineReviewedPolicy.js';
@@ -96,7 +98,7 @@ export function paintRobotFieldImpact(ctx,el,to,ms,{who='A',allowFlash=true}={})
 // User accessibility: full-board pulse rate capped below three per second.
 // The local hit and its sound still show on every resolved contact.
 export const ROBOT_FIELD_MIN_INTERVAL=350,ROBOT_FIELD_DURATION=530;
-export function isRobotFieldDamage(shot,element){return element==='fulmine'&&!!reviewedFulmineDamage(shot);}
+export function isRobotFieldDamage(shot,element){return element==='fulmine'?!!reviewedFulmineDamage(shot):reviewedNineDamage(shot,element);}
 export const robotFieldContactKey=(shot,phase,group)=>[phase,shot?.who,shot?.cardId,group??shot?.visualGroupId??shot?.activationId??shot?.machineId??shot?.cardId].join('|');
 export function robotFieldCamera(element,ms,who='A'){
  const m=ROBOT_FIELD_MATERIALS[element];if(!m||ms<0||ms>ROBOT_FIELD_DURATION)return {x:0,y:0,zoom:1};
@@ -137,7 +139,7 @@ export function requestRobotFieldImpact(root,shot,element,point,{phase,group,tar
  state.seen.add(key);while(state.seen.size>160)state.seen.delete(state.seen.values().next().value);
  const now=performance.now();if(now-state.last<ROBOT_FIELD_MIN_INTERVAL)return false;state.last=now;
  if(state.canvas)clearState(state);
- preloadRobotFieldMaterial(element);
+ preloadRobotFieldMaterial(element);preloadReviewedNine(shot.cardId);
  const canvas=document.createElement('canvas'),density=Math.max(1,Math.min(1.5,(window.devicePixelRatio||1)*(root.getBoundingClientRect().width||450)/450));
  canvas.width=Math.round(450*density);canvas.height=Math.round(800*density);canvas.className='robot-field-impact';
  canvas.setAttribute('aria-hidden','true');canvas.style.cssText='position:absolute;inset:0;width:450px;height:800px;pointer-events:none;z-index:40;max-width:none;overflow:hidden;';
@@ -146,7 +148,7 @@ export function requestRobotFieldImpact(root,shot,element,point,{phase,group,tar
  function draw(stamp){
   const elapsed=Math.max(0,stamp-now);if(!activeFor(root)||document.hidden||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||elapsed>=ROBOT_FIELD_DURATION){clearState(state);return;}
   ctx.setTransform(density,0,0,density,0,0);ctx.clearRect(0,0,450,800);const pose=robotFieldCamera(element,elapsed,shot.who);poseWorld(state,pose);
-  ctx.save();ctx.translate(pose.x,pose.y);fulmineFieldArt(ctx,point,elapsed,shot);ctx.restore();state.frame=requestAnimationFrame(draw);
+  ctx.save();ctx.translate(pose.x,pose.y);if(element==='fulmine')fulmineFieldArt(ctx,point,elapsed,shot);else if(!paintReviewedNineField(ctx,point,elapsed,shot))paintRobotFieldImpact(ctx,element,point,elapsed,{who:shot.who});ctx.restore();state.frame=requestAnimationFrame(draw);
  }
  // Paint on the contact callback, even when the next animation frame is stalled.
  draw(now);return true;

@@ -1,5 +1,9 @@
 import {presentationAge} from './fleetNext/robotPresentationClock.js';
-import {namedElementalEffect as namedElemental,preloadElement,drawNamedElementalShot,drawNamedActivation} from './namedElementalVfx.js';
+import {preloadElement,drawNamedElementalShot} from './namedElementalVfx.js';
+import {robotNineOrigin,reviewedNineAudio} from './robotNineMedia.js';
+import {gravityReviewedMediaPlan} from './gravityReviewedMedia.mjs';
+import {drawGravityReviewedFigure,drawReviewedGravityShot,gravityReviewedLaunchAt} from './gravityReviewedRaster.js';
+import {requestRobotFieldImpact,clearRobotFieldImpact} from './robotFieldImpact.js';
 import React, { useLayoutEffect, useRef } from 'react';
 import { combatTargetElement, boardHullPoint } from './chainWeaponCanvas.js';
 import { weaponLaunchOrigin } from './weaponKinematics.js';
@@ -61,168 +65,81 @@ function geometry(root, a, ply) {
     }
   };
 }
-export default function GravityBattleEffects({
-  fx,
-  ply
-}) {
-  const host = useRef(null);
-  useLayoutEffect(() => {
-    const el = host.current,
-      root = el.closest('.f3d-approved-layout');
-    const canvas = el.querySelector('canvas'),
-      ctx = context(canvas),
-      label = el.querySelector('.gravity-impact-label');
-    const actions = fx.gravityActions;for(const a of actions){for(const id of [a.cardId,a.shownId])if(id){preloadElement(id);preloadElementalAudio(id);}}
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const texture = actions.some(a=>[3,4,6].includes(a.family))?opticalSurface(root):null;
-    const layers = actions.map(a => {
-      const s = geometry(root, a, ply);
-      s.texture = texture;
-      if (a.type === 'amplify' || a.type === 'field') {
-        const r = root.getBoundingClientRect();
-        s.covered = [...root.querySelectorAll('.live-slot--occupied')].map(el => {
-          const b = el.getBoundingClientRect();
-          return {
-            x: (b.x + b.width / 2 - r.x) * 450 / r.width,
-            y: (b.y + b.height / 2 - r.y) * 800 / r.height,
-            w: b.width * 450 / r.width,
-            h: b.height * 800 / r.height,
-            stage: {
-              personaggio: 1,
-              difesa: 1,
-              trappola: 2,
-              attacco: 2,
-              energia: 3
-            }[el.dataset.slotRole] || 3
-          };
-        });
+export default function GravityBattleEffects({fx:e,ply:t}) {
+ const ref=useRef(null);
+ useLayoutEffect(()=>{
+  const el=ref.current,root=el.closest(".f3d-approved-layout"),canvas=el.querySelector("canvas"),ctx=context(canvas),label=el.querySelector(".gravity-impact-label");
+  const actions=e.gravityActions,plans=actions.map(a=>gravityReviewedMediaPlan(a));
+  for(const a of actions)for(const id of [a.cardId,a.shownId])if(id){preloadElement(id);preloadElementalAudio(id);}
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,texture=actions.some(a=>[3,4,6].includes(a.family))?opticalSurface(root):null;
+  const layers=actions.map((a,index)=>{
+   const l=geometry(root,a,t);l.texture=texture;
+   const plan=plans[index];const o=plan.family<=4?robotNineOrigin(a):null;l.figureReady=!!o;
+   if(o)l.origin=o;
+   if(a.type==="amplify"||a.type==="field"){
+    const r=root.getBoundingClientRect();l.covered=[...root.querySelectorAll(".live-slot--occupied")].map(node=>{const b=node.getBoundingClientRect();return{x:(b.x+b.width/2-r.x)*450/r.width,y:(b.y+b.height/2-r.y)*800/r.height,w:b.width*450/r.width,h:b.height*800/r.height,stage:{personaggio:1,difesa:1,trappola:2,attacco:2,energia:3}[node.dataset.slotRole]||3}});
+   }
+   if(a.type==="amplify"){const top=a.discards.B.at(-1),src=top&&(cardFacePath(top)||"/assets/special-cards/module-card-planet_char_1.png");if(src){l.discardFace=new Image;l.discardFace.src=src;}}
+   return l;
+  });
+  let last=-1,frame=0,stopAudio=null,vibrated=false,contactCue=false,attached=true,launchCue=false;
+  if(texture)Promise.resolve().then(async()=>{const bg=new Image;bg.src=root.querySelector(".live-background")?.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1]||"";await bg.decode().catch(()=>{});if(attached){const ready=opticalSurface(root);layers.forEach(l=>l.texture=ready);}});
+  const phase=e.startedAt;
+  function reset(index){const l=layers[index],v=l?.visual;if(v){v.style.removeProperty("scale");v.style.removeProperty("translate");v.style.removeProperty("filter");}}
+  function cue(id,p,pan,max,a){if(reviewedNineAudio(id,p,a))playElementalCue(id,p,pan,max,a);}
+  const contactAt=gravityTimings.reveal+gravityTimings.flight*gravityTimings.hit;
+  function draw(time){
+   let ms=time-(e.gravityOffset||0);ctx.clearRect(0,0,450,800);if(ms<0){el.style.visibility="hidden";return;}
+   el.style.visibility="visible";let index=0;
+   while(index<actions.length-1&&ms>=actions[index].duration){ms-=actions[index].duration;index++;}
+   if(!actions[index]||ms>=actions[index].duration){el.style.visibility="hidden";reset(index);return;}
+   const a=actions[index],l=layers[index],plan=plans[index];
+   if(index!==last){reset(last);last=index;vibrated=contactCue=launchCue=false;el.style.setProperty("--gravity-ink",pigments[a.tier]);stopAudio?.();stopAudio=null;if(!plan.valid)stopAudio=playGravityAction(a);}
+   const launch=gravityReviewedLaunchAt(a,contactAt);
+   if(plan.valid&&!launchCue&&plan.cue&&ms>=launch){launchCue=true;const id=plan.figureId||a.cardId;cue(id,plan.cue,(l.origin.x-225)/225,e.pace>1?.46:void 0,a);}
+   const u=clip((ms-gravityTimings.reveal)/gravityTimings.flight),hit=gravityTimings.hit,retire=soft((ms-a.duration+260)/260);el.dataset.action=a.type;
+   if(ms>=gravityTimings.reveal){
+    ctx.save();ctx.globalAlpha*=1-retire;const painted=reduced&&u<hit?Math.min(u,.61):u;
+    if(plan.valid&&(plan.family>4||l.figureReady))drawGravityReviewedFigure(ctx,a,ms,contactAt,reduced,e.pace||1);
+    if(plan.emptyRelease||a.type==="release"&&!plan.canFly){if(painted<.36)painters[a.family](ctx,l,painted);}
+    else if(plan.valid){
+      const direct=plan.family<=4&&a.type==="shot";
+      if(direct&&plan.canFly){
+       const own=drawReviewedGravityShot(ctx,a,l,ms,contactAt,a.duration,reduced,plan);
+       if(!own){
+        const shot={...a,fires:plan.canFly};const drawn=drawNamedElementalShot(ctx,{shot,profile:{tier:a.tier,flightMs:contactAt,impactMs:Math.max(300,a.duration-contactAt)},from:l.origin,to:l.target,start:0},ms,{reduced});
+        if(!drawn&&(ms<contactAt||plan.damageContact))painters[a.family](ctx,l,painted);
+       }else if(a.defenseBlocked&&ms>=contactAt){drawNamedElementalShot(ctx,{shot:{...a,fires:true},profile:{tier:a.tier,flightMs:0,impactMs:a.duration-contactAt},from:l.target,to:l.target,start:0},ms-contactAt,{reduced});}
+      }else if(!direct){
+       // Real native field/singularity/ballast remains authoritative.
+       if(a.type==="pressure"&&!plan.damageContact&&u>=hit)ballast(ctx,l.target,l.tier,u,0);
+       else if(a.type==="release"&&!plan.damageContact&&u>=hit){/* No impact from empty or blocked release. */}
+       else painters[a.family](ctx,l,painted);
+       drawReviewedGravityShot(ctx,a,l,ms,contactAt,a.duration,reduced,plan);
       }
-      if (a.type === 'amplify') {
-        const top = a.discards.B.at(-1),
-          src = top && (cardFacePath(top) || '/assets/special-cards/module-card-planet_char_1.png');
-        if (src) {
-          s.discardFace = new Image();
-          s.discardFace.src = src;
-        }
-      }
-      return s;
-    });
-    let last = -1,
-      frame = 0,
-      stopAudio = null,
-      vibrated = false,contactCue=false;
-    let attached = true;
-    if (texture) Promise.resolve().then(async () => {
-      const bg = new Image();
-      bg.src = root.querySelector('.live-background')?.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1] || '';
-      await bg.decode().catch(() => {});
-      if (attached) {
-        const ready = opticalSurface(root);
-        layers.forEach(s => s.texture = ready);
-      }
-    });
-    function resetVisual(i) {
-      const v = layers[i]?.visual;
-      if (v) {
-        v.style.removeProperty('scale');
-        v.style.removeProperty('translate');
-        v.style.removeProperty('filter');
-      }
-    }
-    const pacedCue=(id,phase,pan)=>playElementalCue(id,phase,pan,fx.pace>1?.30:undefined);
-  function draw(time) {
-      let ms = time - (fx.gravityOffset || 0);
-      ctx.clearRect(0, 0, 450, 800);
-      if (ms < 0) {
-        el.style.visibility = 'hidden';
-        return;
-      }
-      el.style.visibility = 'visible';
-      let index = 0;
-      while (index < actions.length - 1 && ms >= actions[index].duration) {
-        ms -= actions[index].duration;
-        index++;
-      }
-      if(ms>=actions[index].duration){el.style.visibility='hidden';resetVisual(index);return;}
-      const a = actions[index],
-        s = layers[index];
-      if (index !== last) {
-        resetVisual(last);
-        last = index;
-        vibrated = false;contactCue=false;
-        el.style.setProperty('--gravity-ink', pigments[a.tier]);
-        stopAudio?.();
-        if(namedElemental(a)){const type=['shot','release','pressure'].includes(a.type)?'fire':'activation';pacedCue(a.type==='amplify'?(a.shownId||a.cardId):a.cardId,type,(s.origin.x-225)/225);}else stopAudio = playGravityAction(a);
-      }
-      const u = clip((ms - gravityTimings.reveal) / gravityTimings.flight),
-        hit = gravityTimings.hit,
-        retire = soft((ms - a.duration + 260) / 260);
-      el.dataset.action = a.type;
-      if (ms >= gravityTimings.reveal) {
-        ctx.save();
-        ctx.globalAlpha *= 1 - retire;
-        const painted = reduced ? u < hit ? Math.min(u, .61) : u : u;
-        const contactAt=gravityTimings.reveal+gravityTimings.flight*hit;
-        const validHit=a.actualDamage!=null&&['shot','pressure','release','field','amplify'].includes(a.type);
-        let drawn=false;
-        if(namedElemental(a)&&validHit&&['shot','release'].includes(a.type)){
-          const from=a.type==='release'?s.well:s.origin;
-          drawn=drawNamedElementalShot(ctx,{shot:{...a,cardId:a.cardId,fires:true},profile:{tier:a.tier,flightMs:contactAt,impactMs:Math.max(300,a.duration-contactAt)},from,to:s.target,start:0},ms,{reduced});
-        }
-        if(!drawn){painters[a.family](ctx,s,painted);
-          if(namedElemental(a)){
-            if(validHit&&['pressure','field','amplify'].includes(a.type)&&ms>=contactAt)drawNamedElementalShot(ctx,{shot:{...a,cardId:a.cardId,fires:true},profile:{tier:a.tier,flightMs:0,impactMs:a.duration-contactAt},from:s.target,to:s.target,start:0},ms-contactAt,{reduced});
-            if(['lock','hold','open','absorb','field'].includes(a.type))drawNamedActivation(ctx,a.cardId,['lock','hold'].includes(a.type)?s.target:s.well,ms,a.duration,{reduced});
-            if(a.type==='amplify'&&a.shownId&&a.shownId!==a.cardId)drawNamedActivation(ctx,a.shownId,s.piles.A,ms,a.duration,{reduced});
-          }
-        }
-        ctx.restore();
-      }
-      const hitPhase = (u - hit) / (1 - hit),
-        onHit = hitPhase >= 0 && a.actualDamage != null && (namedElemental(a)?['shot','pressure','release','field','amplify'].includes(a.type):a.type!=='lock'&&a.type!=='absorb');
-      if(onHit&&namedElemental(a)&&!contactCue){contactCue=true;pacedCue(a.cardId,a.defenseBlocked?'block':a.actualDamage>0?'impact':'contact',(s.target.x-225)/225);}
-      label.hidden = !onHit;
-      if (onHit) {
-        label.textContent = a.actualDamage > 0 ? '−' + a.actualDamage + ' HP' : a.defenseBlocked ? 'PARATO' : '0 HP';
-        label.style.left = clip(s.target.x, 47, 403) + 'px';
-        label.style.top = clip(s.target.y - (s.target.radius || 25) - 11 - 4 * soft(hitPhase), 65, 573) + 'px';
-        label.style.opacity = (1 - retire) * (.58 + .42 * soft(hitPhase * 8));
-      }
-      if (s.visual) {
-        let squeeze = 0,
-          shake = 0;
-        const compression = ['pressure', 'release'].includes(a.type) || a.family === 4 || a.family === 3;
-        if (compression && (!namedElemental(a)||(!a.defenseBlocked&&(a.actualDamage>0||a.type==='lock'||a.type==='hold'))) && u > .50 && u < hit) squeeze = Math.sin(Math.PI * clip((u - .50) / .32)) * (a.family === 3 ? .08 : .13);
-        if (onHit && a.actualDamage > 0) {
-          shake = Math.sin(hitPhase * 18) * Math.exp(-hitPhase * 8) * (a.family === 1 ? 4 : 2);
-          if (!vibrated) {
-            vibrated = true;
-            if (!reduced) requestWeaponHaptic('gravity-attack','impact',a.tier);
-          }
-        }
-        if (!reduced) {
-          s.visual.style.scale = 1 + squeeze * .45 + ' ' + (1 - squeeze);
-          s.visual.style.translate = `${shake}px ${namedElemental(a)&&s.grounded?0:Math.abs(shake) * .4}px`;
-          s.visual.style.filter = onHit && a.actualDamage > 0 && hitPhase < .62 ? 'brightness(' + (1 + .36 * Math.exp(-hitPhase * 6)) + ') drop-shadow(0 0 ' + (3 + 3 * (1 - hitPhase)) + 'px ' + pigments[a.tier] + ')' : '';
-        }
-      }
-    }
-    const tick = () => {
-      draw(presentationAge(fx.clock,performance.now(),fx.startedAt,fx.pace||1));
-      frame=requestAnimationFrame(tick);
-    };
-    const silence=()=>{if(document.visibilityState==='hidden'){stopAudio?.();cancelElementalAudio();cancelWeaponHaptics();}};
-    document.addEventListener('visibilitychange',silence);
-    tick();
-    return () => {
-      document.removeEventListener('visibilitychange',silence);
-      attached = false;
-      stopAudio?.();cancelElementalAudio();
-      cancelAnimationFrame(frame);
-      resetVisual(last);
-    };
-  }, [fx, ply]);
-  return <div ref={host} className="gravity-vfx" aria-label="Effetto di battaglia Gravità"><canvas width="900" height="1600" aria-hidden="true" /><div className="gravity-impact-label" hidden /></div>;
+    }else painters[a.family](ctx,l,painted);
+    ctx.restore();
+   }
+   const z=(u-hit)/(1-hit),onHit=z>=0&&(plan.damageContact||plan.contactCue==="native-block");
+   if(onHit&&!contactCue){contactCue=true;
+    if(plan.damageContact){
+     const id=plan.contactAudioFamily===8?a.partnerCardId:a.cardId;cue(id,"impact",(l.target.x-225)/225,.60,a);
+     if(!reduced){const target=combatTargetElement(root,a);if(target)requestRobotFieldImpact(root,{...a,fires:true},"gravita",l.target,{phase,group:index,target,pace:e.pace||1,age:Math.max(0,ms-contactAt)});}
+    }else playElementalCue(a.cardId,"block",(l.target.x-225)/225,e.pace>1?.14:void 0);
+   }
+   label.hidden=!onHit;if(onHit){label.textContent=plan.damageContact?"−"+a.actualDamage+" HP":"PARATO";label.style.left=clip(l.target.x,47,403)+"px";label.style.top=clip(l.target.y-(l.target.radius||25)-11-4*soft(z),65,573)+"px";label.style.opacity=(1-retire)*(.58+.42*soft(z*8));}
+   if(l.visual){let squeeze=0,shake=0;
+    const compression=plan.damageContact||a.type==="lock"||a.type==="hold";
+    if(compression&&(["pressure","release"].includes(a.type)||a.family===3||a.family===4)&&u>.5&&u<hit)squeeze=Math.sin(Math.PI*clip((u-.5)/.32))*(a.family===3?.08:.13);
+    if(onHit&&plan.damageContact){shake=Math.sin(z*18)*Math.exp(-z*8)*(a.family===1?4:2);if(!vibrated){vibrated=true;if(!reduced)requestWeaponHaptic("gravity-attack","impact",a.tier);}}
+    if(!reduced){l.visual.style.scale=1+squeeze*.45+" "+(1-squeeze);l.visual.style.translate=shake+"px "+(l.grounded?0:Math.abs(shake)*.4)+"px";l.visual.style.filter=onHit&&plan.damageContact&&z<.62?"brightness("+(1+.36*Math.exp(-z*6))+") drop-shadow(0 0 "+(3+3*(1-z))+"px "+pigments[a.tier]+")":"";}
+   }
+  }
+  const tick=()=>{draw(presentationAge(e.clock,performance.now(),e.startedAt,e.pace||1));frame=requestAnimationFrame(tick);},silence=()=>{if(document.visibilityState==="hidden"){stopAudio?.();cancelElementalAudio();cancelWeaponHaptics();clearRobotFieldImpact(root,phase);}};
+  document.addEventListener("visibilitychange",silence);tick();
+  return()=>{document.removeEventListener("visibilitychange",silence);attached=false;stopAudio?.();cancelElementalAudio();cancelAnimationFrame(frame);reset(last);clearRobotFieldImpact(root,phase);};
+ },[e,t]);
+ return <div ref={ref} className="gravity-vfx" aria-label="Effetto di battaglia Gravità"><canvas width="900" height="1600" aria-hidden="true"/><div className="gravity-impact-label" hidden/></div>;
 }
 export function GravityResidue({
   battle,

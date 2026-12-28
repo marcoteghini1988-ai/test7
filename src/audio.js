@@ -1,3 +1,4 @@
+import {reviewedNine,reviewedNineAudio,preloadReviewedNine} from './robotNineMedia.js';
 import {playMachineAbilitySound} from './overhaul/machineAudio.js';
 import {playRemainderCounterSound} from './overhaul/counterRemainderAudio.js';
 import {playUtilityCueOnBus} from './overhaul/cardUtilityAudio.js';
@@ -1275,17 +1276,17 @@ export function playFulmineAudio(id,phase,pan=0,maxSeconds,shot=null){
 import {elementSound} from './namedElementalVfx.js';
 const elementalBuffers=new Map(),elementalSources=new Set();let elementalGeneration=0;
 function decodedElemental(url){if(!url||typeof window==='undefined')return Promise.resolve(null);initAudio();if(!audioCtx)return Promise.resolve(null);if(!elementalBuffers.has(url))elementalBuffers.set(url,fetch(url).then(r=>{if(!r.ok)throw Error('audio');return r.arrayBuffer();}).then(b=>audioCtx.decodeAudioData(b)).catch(()=>{elementalBuffers.delete(url);return null;}));return elementalBuffers.get(url);}
-export function preloadElementalAudio(id){for(const phase of ['charge','fire','impact','block','contact','activation']){const a=elementSound(id,phase);if(a?.url)decodedElemental(a.url);}}
+export function preloadElementalAudio(id){for(const url of preloadReviewedNine(id))decodedElemental(url);for(const phase of ['charge','fire','impact','block','contact','activation']){const a=elementSound(id,phase);if(a?.url)decodedElemental(a.url);}}
 export function cancelElementalAudio(){elementalGeneration++;for(const src of elementalSources)try{src.stop();}catch{}elementalSources.clear();}
-export function playElementalCue(id,phase,pan=0,maxSeconds){
- const a=elementSound(id,phase);if(!a?.url||isMutedSFX||typeof window==='undefined'||document.hidden)return;
+export function playElementalCue(id,phase,pan=0,maxSeconds,shot=null,level=null){
+ const a=elementSound(id,phase,shot);if(!a?.url||isMutedSFX||typeof window==='undefined'||document.hidden)return;
  const generation=elementalGeneration,now=performance.now(),hit=a.firstContact||1.15;
  const impactDuration=Math.max(.10,Math.min(.62,a.nextContact?Math.max(.10,a.nextContact-hit-.025):.62));
  const slices={charge:[.1,.22],fire:[.36,Math.max(.12,Math.min(.72,hit-.40))],transfer:[.36,Math.max(.12,Math.min(.72,hit-.40))],impact:[hit,impactDuration],block:[hit,.14],contact:[hit,.12],activation:[.13,.62],release:[.45,.42],heal:[.40,.33]};
  const range=a.phaseFile?[0,a.short?.14:4]:slices[phase];if(!range)return;
  decodedElemental(a.url).then(buffer=>{
   if(!buffer||generation!==elementalGeneration||isMutedSFX||document.hidden||audioCtx.state!=='running')return;
-  const late=Math.max(0,(performance.now()-now)/1000),offset=range[0]+late,duration=Math.min(range[1]-late,buffer.duration-offset,maxSeconds||Infinity);if(duration<=.015)return;
-  const source=audioCtx.createBufferSource(),stereo=audioCtx.createStereoPanner(),gain=audioCtx.createGain(),t=audioCtx.currentTime;source.buffer=buffer;stereo.pan.value=Math.max(-1,Math.min(1,pan));gain.gain.setValueAtTime(.8,t);gain.gain.linearRampToValueAtTime(0,t+duration);source.connect(stereo);stereo.connect(gain);gain.connect(sfxGainNode||audioCtx.destination);elementalSources.add(source);source.onended=()=>{elementalSources.delete(source);source.disconnect();stereo.disconnect();gain.disconnect();};source.start(0,offset,duration);
+  const late=Math.max(0,(performance.now()-now)/1000),offset=range[0]+late,duration=Math.min(range[1]-late,buffer.duration-offset,a.reviewed ? .75 :(maxSeconds||Infinity));if(duration<=.015)return;
+  const source=audioCtx.createBufferSource(),stereo=audioCtx.createStereoPanner(),gain=audioCtx.createGain(),t=audioCtx.currentTime;source.buffer=buffer;stereo.pan.value=Math.max(-1,Math.min(1,pan));const vol=level??(a.reviewed?1:.8);gain.gain.setValueAtTime(vol,t);if(a.reviewed)gain.gain.setValueAtTime(vol,t+Math.max(0,duration-.045));gain.gain.linearRampToValueAtTime(0,t+duration);source.connect(stereo);stereo.connect(gain);gain.connect(sfxGainNode||audioCtx.destination);elementalSources.add(source);source.onended=()=>{elementalSources.delete(source);source.disconnect();stereo.disconnect();gain.disconnect();};source.start(0,offset,duration);
  });
 }
