@@ -140,8 +140,9 @@ function open({onClose}={}){
  const proceed=btn('loggia-btn','Continua senza duello','Continua'), dismiss=btn('loggia-btn loggia-alt','Chiudi dialogo','Chiudi');
  const tools=node('div','loggia-options');tools.append(proceed,dismiss);speech.append(speaker,subtitle,line,tools);card.append(portrait,speech);
  const prize=node('section','loggia-premio');prize.setAttribute('aria-label','Gemma Acqua e indizio');
- const prizeTitle=node('h3','','Gemma Acqua'), hint=node('p','','Indizio sulla sequenza: cerca il segno della corrente dove l’acqua passa sotto la pietra.');
+ const prizeTitle=node('h3','','Gemma Acqua'), hint=node('p','','Indizio 3 · 💧 Acqua');
  const claim=btn('loggia-btn','Raccogli gemma Acqua e indizio','Raccogli'), closePrize=btn('loggia-btn loggia-alt','Chiudi ricompensa','Chiudi'), receipt=node('p','loggia-ricevuta');receipt.setAttribute('role','status');
+ const r140Clue=window.EclissiAnelloCripta?.clueImage('acqua');if(r140Clue){Object.assign(r140Clue.style,{width:'min(30vw,120px)',height:'min(12vh,80px)',display:'block',margin:'0 auto 2px'});hint.prepend(r140Clue)}
  prize.append(img('loggia-reperto','altare'),prizeTitle,hint,claim,closePrize,receipt);
  d.append(world,top,caption,card,prize);document.body.append(d);
  for(const prefix of ['sala','custode','ritratto'])for(let i=1;i<=3;i++)warm(prefix+'-'+i,i===index+1?'high':'low');

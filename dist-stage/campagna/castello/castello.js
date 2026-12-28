@@ -77,8 +77,9 @@ function open({onClose}={}){
  const challenge=btn('castello-btn','Sfida il custode senza duello nel collaudo','Sfida'),dismiss=btn('castello-btn castello-alt','Chiudi dialogo','Chiudi');
  const opts=node('div','castello-opzioni');opts.append(challenge,dismiss);speech.append(speaker,role,line,opts);dialogueBox.append(portrait,speech);
  const prize=node('section','castello-premio');prize.setAttribute('aria-label','Gemma Ombra e indizio');
- const prizeTitle=node('h3','','Gemma Ombra'),hint=node('p','','Un frammento enigmatico accompagna la gemma.');
+ const prizeTitle=node('h3','','Gemma Ombra'),hint=node('p','','Indizio 4 · ⚙️ Metallo');
  const claim=btn('castello-btn','Raccogli Gemma Ombra e indizio','Raccogli'),closePrize=btn('castello-btn castello-alt','Chiudi ricompensa','Chiudi'),receipt=node('p','castello-ricevuta');receipt.setAttribute('role','status');
+ const r140Clue=window.EclissiAnelloCripta?.clueImage('ombra');if(r140Clue){Object.assign(r140Clue.style,{width:'min(30vw,120px)',height:'min(12vh,80px)',display:'block',margin:'0 auto 2px'});hint.prepend(r140Clue)}
  prize.append(img('castello-reperto','reperto'),prizeTitle,hint,claim,closePrize,receipt);
  d.append(world,top,dialogueBox,prize);document.body.append(d);
  let hudObserver=null;
