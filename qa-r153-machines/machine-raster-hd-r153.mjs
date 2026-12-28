@@ -5,7 +5,7 @@
 const officialIds=new Set(['C01','C02','C03','R01','E01','E02','L03','L-GRAVITY']);
 export const isRegionalHdMother=file=>officialIds.has(String(file).split('/').at(-1)?.replace(/-Leggendaria\.glb$/,''));
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const modelCache=new WeakMap(),textureCache=new WeakMap();
+const modelCache=new WeakMap();let textureCache=new WeakMap();
 function texturePixels(tex){
  if(!tex)return null;if(textureCache.has(tex))return textureCache.get(tex);
  const im=tex.image||tex.source?.data;if(!im?.width||!im?.height)return null;
@@ -58,13 +58,14 @@ function prepare(scene,{Box3,Vector3},file,solo){
   const mats=Array.isArray(obj.material)?obj.material:[obj.material];
   const groups=(g.groups?.length?g.groups:[{start:0,count:total,materialIndex:0}]).map(group=>({...group,mat:matData(mats[group.materialIndex]||mats[0])}));
   for(const {mat} of groups)maxTexture=Math.max(maxTexture,mat.map?.w||0,mat.map?.h||0);
-  triangles+=Math.floor(total/3);meshes.push({xyz,norm,tex,index:index?.array??null,total,groups});
+  triangles+=Math.floor(total/3);meshes.push({xyz,norm,tex,index:index?.array?.slice()??null,total,groups});
  });
  hit={meshes,front,radius:Math.sqrt(radialSq),triangles,maxTexture,solo,views:new Map()};
  modelCache.set(scene,hit);return hit;
 }
-export function bakeRegionalHdMother(scene,api,file,solo,rotation=0,quality=880){
- const model=prepare(scene,api,file,solo),quantum=Math.PI/36; // 5 degrees, 72 real views through 360°
+export function bakeRegionalHdMother(scene,api,file,solo,rotation=0,quality=880){return bakePrepared(prepare(scene,api,file,solo),rotation,quality);}
+function bakePrepared(model,rotation=0,quality=880){
+ const quantum=Math.PI/36; // 5 degrees, 72 real views through 360°
  const step=((Math.round(rotation/quantum)%72)+72)%72,key=step+':'+quality;
  if(model.views.has(key)){const hit=model.views.get(key);model.views.delete(key);model.views.set(key,hit);return hit;}
  const ang=model.front-.08+step*quantum,ca=Math.cos(ang),sa=Math.sin(ang);
@@ -80,7 +81,7 @@ export function bakeRegionalHdMother(scene,api,file,solo,rotation=0,quality=880)
  }
  const pad=.025;minX-=pad;minY-=pad;maxX+=pad;maxY+=pad;
  const unit=quality/Math.max(maxX-minX,maxY-minY),w=Math.ceil((maxX-minX)*unit),h=Math.ceil((maxY-minY)*unit);
- const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+ const canvas=typeof document==='undefined'?new OffscreenCanvas(w,h):document.createElement('canvas');canvas.width=w;canvas.height=h;
  const ctx=canvas.getContext('2d',{alpha:true}),img=ctx.createImageData(w,h),out=img.data,zbuf=new Float32Array(w*h);zbuf.fill(-Infinity);
  const rgba=new Float32Array(4),em=new Float32Array(4);
  let pixels=0;
@@ -114,4 +115,53 @@ export function bakeRegionalHdMother(scene,api,file,solo,rotation=0,quality=880)
  ctx.putImageData(img,0,0);
  const ret={canvas,minX,minY,w:maxX-minX,h:maxY-minY,front:model.front,radius:model.radius,hd:true,triangles:model.triangles,maxTexture:model.maxTexture,rasterPixels:pixels,yaw:step*quantum};
  model.views.set(key,ret);while(model.views.size>8)model.views.delete(model.views.keys().next().value);return ret;
+}
+
+
+// Keep the canvas input and animation thread responsive even for Nefelarca's
+// 205k and Vortiluce's 240k native triangles. Only the immutable mesh/UV/texture
+// arrays cross into the same-origin dedicated worker; no external service.
+let workerModel=null;
+if(typeof document==='undefined'&&typeof self!=='undefined'&&typeof self.postMessage==='function'){
+ self.addEventListener('message',async e=>{
+  const q=e.data;try{
+   if(q.type==='init'){workerModel=q.model;return;}
+   if(q.type!=='render'||!workerModel)return;
+   const start=performance.now(),r=bakePrepared(workerModel,q.rotation,q.quality),image=await createImageBitmap(r.canvas);
+   self.postMessage({id:q.id,result:{...r,canvas:image,ms:Math.round(performance.now()-start),worker:true}},[image]);
+  }catch(error){self.postMessage({id:q.id,error:String(error)});}
+ });
+}
+export function createRegionalHdSession(scene,api,file,solo){
+ let worker=null,dead=false,seq=0,pending=new Map();
+ function stop(error){
+  if(worker){worker.terminate();worker=null;}
+  for(const {reject} of pending.values())reject(error);pending.clear();
+ }
+ if(typeof Worker==='function'&&typeof OffscreenCanvas==='function'){
+  try{
+   const model=prepare(scene,api,file,solo),transfer=new Set();
+   for(const mesh of model.meshes){
+    for(const a of [mesh.xyz,mesh.norm,mesh.tex,mesh.index])if(a?.buffer)transfer.add(a.buffer);
+    for(const {mat} of mesh.groups)for(const t of [mat.map,mat.em])if(t?.p?.buffer)transfer.add(t.p.buffer);
+   }
+   worker=new Worker(new URL(import.meta.url),{type:'module',name:'eclissi-mother-hd'});
+   worker.addEventListener('message',e=>{const q=e.data,job=pending.get(q.id);if(!job){q.result?.canvas?.close?.();return;}pending.delete(q.id);q.error?job.reject(Error(q.error)):job.resolve(q.result);});
+   worker.addEventListener('error',e=>{e.preventDefault();stop(Error('Raster worker: '+e.message));});
+   worker.postMessage({type:'init',model},[...transfer]);
+   // Original glTF meshes/textures remain intact; only our private prepared
+   // arrays were transferred. Rebuild them if the browser blocks the worker.
+   modelCache.delete(scene);textureCache=new WeakMap();
+  }catch(error){stop(error);modelCache.delete(scene);textureCache=new WeakMap();}
+ }
+ return {
+  async render(rotation,quality){
+   if(dead)throw new DOMException('Arena chiusa','AbortError');
+   if(worker){try{const id=++seq;return await new Promise((resolve,reject)=>{pending.set(id,{resolve,reject});worker.postMessage({type:'render',id,rotation,quality});});}
+     catch(error){if(dead)throw error;stop(error);}}
+   const start=performance.now(),result=bakeRegionalHdMother(scene,api,file,solo,rotation,quality);
+   return {...result,ms:Math.round(performance.now()-start),worker:false};
+  },
+  dispose(){dead=true;stop(new DOMException('Arena chiusa','AbortError'));}
+ };
 }
