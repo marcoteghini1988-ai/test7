@@ -1,0 +1,37 @@
+name: R156 native mid-city QA only
+on:
+  push:
+    branches:
+      - qa-r156-mid-native
+permissions:
+  contents: read
+jobs:
+  viewport:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 720, city: metallo}
+          - {width: 720, city: ghiaccio}
+          - {width: 720, city: vento}
+          - {width: 393, city: vento}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r156-fragment-rewards/qa-mid-native.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          echo "Native browser binary"
+          which google-chrome
+          R156_SHA="$GITHUB_SHA" R156_WIDTH="${{ matrix.width }}" R156_CITIES="${{ matrix.city }}" node scripts/staging/r156-fragment-rewards/qa-mid-native.mjs dist-stage native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r156-mid-${{ matrix.city }}-${{ matrix.width }}
+          path: native-out/
