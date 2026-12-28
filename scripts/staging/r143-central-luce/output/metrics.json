@@ -1,0 +1,67 @@
+{
+  "source": "original whole-body native CF79/CF80; original Luce wardrobe palette; no pose transfer",
+  "nativeAlphaIdentical": true,
+  "tile": [
+    192,
+    230
+  ],
+  "pages": {
+    "crediti": 4,
+    "energia": 4
+  },
+  "files": {
+    "luce-crediti-0.webp": "aaf4a4ce0afe8aecc880b38e150a70c6e33544996df24d6dd9db104f43f957a7",
+    "luce-crediti-1.webp": "137ab036d2b06db6ade3fad7114ad296d0a9777650ebb384fbf237c9ae1c91a0",
+    "luce-crediti-2.webp": "23f95a2f7684b330b5e02e433649a6e891b23dc5ad04b8ea59a6ba1da678abba",
+    "luce-crediti-3.webp": "541a06541fdbb1635fe064fd3b2e9fdd69128c0414e700c4c9113da75b96f98e",
+    "luce-energia-0.webp": "41c1a6517d154657bad57735d11054a72e940bf9505a138898fbacb032958c37",
+    "luce-energia-1.webp": "f0761e1d9b238a4ae80c78b793e10e7e9ef79c63707cb0054d8534d938a922ee",
+    "luce-energia-2.webp": "44f544f1b5216fcb6f00b8067f7f5a52ec9abf21219909dc5177d8878fd2dd74",
+    "luce-energia-3.webp": "bc9b1436188aef1a11a2574ba792c921261a42a014c7da9c4b2cee5c03dbb4e5"
+  },
+  "inputs": {
+    "dist-stage/fulmine/residenti/arte/cf79/ennio-idle-2.webp": "4be64d32758186518d807adacd931495f253027407557250975cf82cf8570225",
+    "dist-stage/fulmine/residenti/arte/cf79/ennio-idle-3.webp": "9f874dc88fce94391446a3ea651761669d68cf89d5243d6eb5dcdf1b2fb7faa9",
+    "dist-stage/fulmine/residenti/arte/cf79/ennio-idle-6.webp": "93b2236943888e3460d28182a808e91c4889556759837df138242866dcde3464",
+    "dist-stage/fulmine/residenti/arte/cf79/ennio-walk-2.webp": "254fe9f3adbf38f46f6e14774a5d5ed7a5dd533cd37efb92633b9decb871ed8f",
+    "dist-stage/fulmine/residenti/arte/cf79/ennio-walk-6.webp": "bff02f113ef3c6f5ba957f69d9c808919f817f8779874245d25b039afc67c671",
+    "dist-stage/fulmine/residenti/arte/cf79/ennio-turn-minus-3.webp": "50ccba41fa01a3d41c093e914cf8ea6f7a238f8044aa5eda24908158a849d144",
+    "dist-stage/fulmine/residenti/arte/cf79/ennio-turn-plus-3.webp": "77e074fa21126f2049e4054ca3a26fbb0dd15c7b515c8576266acb1624b6caef",
+    "dist-stage/fulmine/residenti/arte/cf79/ennio-turn-plus-2.webp": "7c3d07e5b387a3861edc78b0ce6c6ae2c8a6fe4a6d441f005917e8d11b04e13a",
+    "dist-stage/fulmine/residenti/arte/cf79/ennio-turn-minus-6.webp": "4f9f6d22213108f838049bc37ffbb035a019ad2b9b2a81d23f7c32d0bb3186a6",
+    "dist-stage/fulmine/residenti/arte/cf79/ennio-turn-plus-6.webp": "47f000ac2681365c83c5232a5ef4c814ef32a338facdbda316e7ac88f07e85a8",
+    "dist-stage/fulmine/residenti/arte/cf79/ennio-work.webp": "41a7ab45521949a539da1ce8ec4e3f96d1f23ceb64ee76c7f285f6ab965c18ab",
+    "dist-stage/fulmine/residenti/arte/cf79/ennio-tool.webp": "c58cf8a1eda8fc8ad3e41d604981f375c6be5982eab860e2775f0f5f397f2eeb",
+    "dist-stage/fulmine/residenti/arte/cf80/ennio-stop-2.webp": "5eb5cc9823e50de90c86e8fde9a711c5187e20810fe9ce0d024a32a07dba393b",
+    "dist-stage/fulmine/residenti/arte/cf80/ennio-stop-6.webp": "b546a7ce11d583d8a59f0f7e03d5b6354bb4e6c2f2a6d4d9345b81e9b91ee89e",
+    "dist-stage/fulmine/residenti/arte/cf79/mira-idle-2.webp": "79ed91f33b25cca0915efa45dd2642f5dfac4e77efec5080ba099bba82ddbced",
+    "dist-stage/fulmine/residenti/arte/cf79/mira-idle-3.webp": "19c3882258171c98956481f1eb4efa0a54ae798de21f8f4c338e0a105652aad3",
+    "dist-stage/fulmine/residenti/arte/cf79/mira-idle-6.webp": "acc88c6c393052b95874b81d0da979552019a6f8f97ad38acd26d2f8fe5798b1",
+    "dist-stage/fulmine/residenti/arte/cf79/mira-walk-2.webp": "614ebe7962f9e7b585214b4d317a664f3cb68cc2f4f729aa8a27716546849d93",
+    "dist-stage/fulmine/residenti/arte/cf79/mira-walk-6.webp": "1467b00ae760f26f523bba31f5993b314d15548ee96f4ddad8b374f0ff035656",
+    "dist-stage/fulmine/residenti/arte/cf79/mira-turn-minus-3.webp": "59782768d4015eb43f97e9442ff2b506a9d7db74cf186b27831e2caf4e8b4afe",
+    "dist-stage/fulmine/residenti/arte/cf79/mira-turn-plus-3.webp": "dd5041e5619e76afccf1dac84020c8e5427459ed443798ebbd9ea4f6b4bb3908",
+    "dist-stage/fulmine/residenti/arte/cf79/mira-turn-plus-2.webp": "b0bec88d45b47fc0c8a49ef74817eb3b3166c62c399447c045d042e1c3351e5a",
+    "dist-stage/fulmine/residenti/arte/cf79/mira-turn-minus-6.webp": "54a879549ad7d7df6c5f56decf02faf0721fe476c3b4812a99f003be4e5972a2",
+    "dist-stage/fulmine/residenti/arte/cf79/mira-turn-plus-6.webp": "ad7d4d4898897714fe5f6380d46ea329b45613c0915ae8ae5fa591d2b5216643",
+    "dist-stage/fulmine/residenti/arte/cf79/mira-work.webp": "12fd3d2f886e0b0da0f38f391ba542a7873218936e6b990255b0672ad68b9de1",
+    "dist-stage/fulmine/residenti/arte/cf79/mira-tool.webp": "75a750613913b505b0fcc66d5aa2c1a10a28b5bc933079ebe6ea541516b3d9d7",
+    "dist-stage/fulmine/residenti/arte/cf80/mira-stop-2.webp": "d394232a7ddf929fbb853744cbfdf3cfe4d41d283005cbe0b7cdb30e681a8463",
+    "dist-stage/fulmine/residenti/arte/cf80/mira-stop-6.webp": "f6f41fb901e54b12da686b3dbedfbbe3835868391be88b4743f9602e195d92aa",
+    "dist-stage/campagna/centrali/r134-crew/motion.json": "64fdb0543917123fa65f077a0e7a5ec7166a8b3dd934dc8a89a481b4d4a54795"
+  },
+  "motion": {
+    "crediti": {
+      "frames": 696,
+      "clips": 14,
+      "nativeAlphaVerified": true,
+      "contactTipSame": true
+    },
+    "energia": {
+      "frames": 682,
+      "clips": 14,
+      "nativeAlphaVerified": true,
+      "contactTipSame": true
+    }
+  }
+}

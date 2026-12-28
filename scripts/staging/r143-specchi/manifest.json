@@ -1,0 +1,34 @@
+{
+  "source": "Original generated 4-pose sprite sheets from imagegen, based on the existing official character art; each sheet retains its original RGBA pixels.",
+  "process": "Uniform-scale four cells; remove detached low-alpha border noise; register foot-centre and ground; keep planted legs identical below hips; preserve portraits. No generated full-body warping or whole-character opacity animation.",
+  "libraries": {
+    "Pillow": "13.0.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "libwebp": "1.6.0"
+  },
+  "inputs": {
+    "elara": "ee617bbb2057d54e78bd71abe5273a16fc200eeef7f9b3e728a8494468a0f99c",
+    "orin": "7b14faf75058ba4b59087af297e0c6219274b5421642c346ab926ed6118dc090",
+    "nessa": "3b6b5e88f7132b6464e6876d3e12baf31de79cead5bca9de06db0a74598f999a"
+  },
+  "stageOutput": [
+    {
+      "path": "dist-stage/campagna/specchi/r143-elara-pose.webp",
+      "gitBlob": "125d45b0355e65c0fb7584e269f407d87ed4aa28"
+    },
+    {
+      "path": "dist-stage/campagna/specchi/r143-orin-pose.webp",
+      "gitBlob": "a858a176e1c5269e5754200d81471d8fdf59578e"
+    },
+    {
+      "path": "dist-stage/campagna/specchi/r143-nessa-pose.webp",
+      "gitBlob": "04bbcd7f6cf268a956be559fda40ac342a116808"
+    }
+  ],
+  "originalReferences": {
+    "elara": "2ef717cad3d875e64896936acfc42ba17db112fb",
+    "orin": "3da90053733ddd2b799c55ee72f31d1297255aed",
+    "nessa": "db145ee10762ad01a4fd0cfc1aff36427f318084"
+  }
+}
