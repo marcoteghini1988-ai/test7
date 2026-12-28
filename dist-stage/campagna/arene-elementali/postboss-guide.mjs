@@ -3,7 +3,7 @@
 // Home is deliberately excluded. No economy/battle mutation: challenge callback
 // and authoritative battle bridge remain the existing native game.
 const local=Object.freeze({
- fulmine:['../../fulmine/residenti/arte/arena-a.webp','../../fulmine/residenti/arte/decisioni-a.webp','../../fulmine/residenti/arte/officina-a.webp'],
+ fulmine:['./r158-fulmine-guides/custode-1.webp','./r158-fulmine-guides/custode-2.webp','./r158-fulmine-guides/custode-3.webp'],
  luce:['../specchi/elara.webp','../specchi/orin.webp','../specchi/nessa.webp'],
  acqua:['../loggia/arte/r158-custode-1.webp','../loggia/arte/r158-custode-2.webp','../loggia/arte/r158-custode-3.webp'],
  ombra:['../castello/arte/r158-custode-1.webp','../castello/arte/r158-custode-2.webp','../castello/arte/r158-custode-3.webp'],
