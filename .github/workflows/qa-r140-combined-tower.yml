@@ -1,0 +1,34 @@
+name: R140 combined Tower and inventory receipt smoke
+on:
+  push:
+    branches: [qa/r140-combined-tower]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r140-torre
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Fulmine Tower all floors, actual clue #1 Vento preview and claim
+        run: |
+          set -o pipefail
+          mkdir -p empty-mirror qa-report
+          export R140_SHA=e14f3329afc8725eb0b97c22b358a9714cb46c2d
+          export R140_WIDTH=${{ matrix.width }}
+          timeout 780s node scripts/staging/r140-torre/qa-combined.mjs empty-mirror qa-report 2>&1 | tee qa-report/execution.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r140-combined-native-${{ matrix.width }}
+          path: qa-report
+          retention-days: 7
