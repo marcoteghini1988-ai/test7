@@ -1,0 +1,32 @@
+name: R156 native early fragment rewards
+on:
+  push:
+    branches: [qa/r156-fulmine-only]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        city: [fulmine]
+    steps:
+      - name: Fetch exact native QA harness
+        run: |
+          mkdir -p candidate
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/scripts/staging/r156-early/qa.mjs" -o qa.mjs
+          node --check qa.mjs
+      - name: Native sharing sequence, two hinged chests, wallet receipts, visual transfer, replay
+        env:
+          R156_WIDTH: ${{ matrix.width }}
+          R156_SHA: 704fab605d4ba1361dfbea8b55aa3948a8b15879
+          R156_CITIES: ${{ matrix.city }}
+        run: node qa.mjs candidate out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r156-early-${{ matrix.city }}-${{ matrix.width }}
+          path: out/
