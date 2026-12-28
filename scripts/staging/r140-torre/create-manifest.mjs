@@ -1,0 +1,6 @@
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {fileURLToPath} from 'node:url';
+const root=path.dirname(fileURLToPath(import.meta.url)),hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const assets=Object.fromEntries(fs.readdirSync(path.join(root,'assets')).map(n=>[n,hash(path.join(root,'assets',n))]));
+const sourcePaths=['install.mjs','register.py','cleanup-book.py','package.py','qa-native.mjs','source/reader-painted-sheet.png','source/tech-painted-sheet.png','source/window-painted-sheet.png','source/roof-painted-sheet.png'];
+const m={base:'f4411916200c6623fe970931f950ed9564fb0c1a',scene:{before:hash(process.argv[2]),after:hash(process.argv[3])},assets,source:Object.fromEntries(sourcePaths.map(n=>[n,hash(path.join(root,n))])),notes:'Original imagegen costume redesign. Exact previous R80 geometry and R132 book contact; no actions, roles, dialogue, scale or rewards modified.'};
+fs.writeFileSync(path.join(root,'manifest.json'),JSON.stringify(m,null,2)+'\n');console.log(m);
