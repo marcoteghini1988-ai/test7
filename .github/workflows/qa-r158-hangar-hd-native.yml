@@ -1,0 +1,40 @@
+name: R158 native HD Hangar motion audit
+on:
+  push:
+    branches:
+      - qa-r158-hangar-hd-native
+permissions:
+  contents: read
+jobs:
+  viewport:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        group: [hangar]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r158-shop-hangar/qa-native.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          echo "Native browser binary"
+          which google-chrome
+          group="${{ matrix.group }}"
+          case "$group" in
+            *) cities="$group" ;;
+          esac
+          mode=shops
+          if [ "$group" = hangar ]; then mode=hangar; fi
+          R158_SHA="abe2811ef24a9c0df29cf367da27ad95b474346e" R158_WIDTH="${{ matrix.width }}" R158_CITIES="$cities" R158_MODE="$mode" node scripts/staging/r158-shop-hangar/qa-native.mjs dist-stage native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r158-npc-${{ matrix.group }}-${{ matrix.width }}
+          path: native-out/
