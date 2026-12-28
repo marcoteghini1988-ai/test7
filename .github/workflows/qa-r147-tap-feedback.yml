@@ -1,0 +1,35 @@
+name: R147 native tap rectangle regression
+on:
+  push:
+    branches: [qa/r147-tap-feedback]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - name: Fetch exact detached changes and QA runner
+        run: |
+          mkdir -p dist-stage/campagna/specchi
+          BASE=${{ github.sha }}
+          for p in __collaudo-storage.js campagna/specchi/casa.css; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/dist-stage/$p" -o "dist-stage/$p"; done
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/qa-r147/native.mjs" -o native.mjs
+          node --check native.mjs
+          node --check dist-stage/__collaudo-storage.js
+          sha256sum dist-stage/__collaudo-storage.js dist-stage/campagna/specchi/casa.css > manifest.txt
+      - name: Native ten cities, held and released touch, actual Casa rewards
+        env:
+          R143_WIDTH: ${{ matrix.width }}
+        run: node native.mjs dist-stage native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r147-tap-${{ matrix.width }}
+          path: |
+            native-out/
+            manifest.txt
