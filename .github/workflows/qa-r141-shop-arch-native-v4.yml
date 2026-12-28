@@ -1,0 +1,38 @@
+name: R141 native settled architecture screenshots
+on:
+  push:
+    branches: [qa/r141-shop-arch-native-v4]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [fulmine,acqua,luce,metallo,vento,fuoco,terra,gravita,ghiaccio,ombra]
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r141-shop-arch/qa-native.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate visual QA JavaScript
+        run: node --check scripts/staging/r141-shop-arch/qa-native.mjs
+      - name: Real campaign map progression L1–L4 settled after actual veil
+        env:
+          QA_CITY: ${{ matrix.city }}
+          QA_WIDTH: ${{ matrix.width }}
+        run: |
+          set -o pipefail
+          mkdir -p qa-report
+          timeout 650s node scripts/staging/r141-shop-arch/qa-native.mjs dist-stage qa-report 2>&1 | tee qa-report/execution.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r141-shop-arch-v4-${{ matrix.city }}-${{ matrix.width }}
+          path: qa-report
+          retention-days: 7
