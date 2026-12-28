@@ -272,13 +272,13 @@ try{
  await ev("(()=>{const k="+JSON.stringify(key)+",s=JSON.parse(localStorage.getItem(k)||'{}');delete s.fragments.luce;delete s.clues['anello-indizio-luce'];localStorage.setItem(k,JSON.stringify(s));localStorage.setItem("+JSON.stringify(placeKey)+",JSON.stringify({cleared:0,shown:1,reward:false}));return true})()");
  await mount();await listen();await goSequence(false);let win=await expect(3,'premio');assert.equal(win.ledger.gem,false);assert.equal(win.ledger.clue,false);assert.equal(win.gem.hidden,false);assert.equal(win.clue.hidden,false);
  await pick(width===393?'fragment':'clue');await pick(width===393?'clue':'fragment');assert.equal((await expect(3,'raccolto')).ledger.official.element,'fuoco');
- await exitRoom();await mount();let saved=await expect(3,'raccolto');assert.equal(saved.gem.hidden,true);assert.equal(saved.clue.hidden,true);assert.equal(saved.reviewHidden,false);
+ let saved=await expect(3,'raccolto');assert.equal(saved.gem.hidden,true);assert.equal(saved.clue.hidden,true);assert.equal(saved.reviewHidden,false);
  const ledgerBefore=await ev("localStorage.getItem("+JSON.stringify(key)+")");
- await safeTap(room+' .r146-review:not([hidden])');let preview=await expect(3,'premio');assert.equal(preview.data.r146Preview,'true');assert.equal(preview.gem.hidden,false);assert.equal(preview.clue.hidden,false);
+ await sleep(650);await safeTap(room+' .r146-review:not([hidden])');let preview=await expect(3,'premio');assert.equal(preview.data.r146Preview,'true');assert.equal(preview.gem.hidden,false);assert.equal(preview.clue.hidden,false);
  await sleep(550);await capture(width+'-preview-altar-both');await pick('clue',true);await pick('fragment',true);await expect(3,'raccolto');assert.equal(await ev("localStorage.getItem("+JSON.stringify(key)+")"),ledgerBefore,'exact real ledger unchanged after visual preview');
  // Replay all three actual rooms, including the formerly hidden final rewards.
- await safeTap(room+' .r143-repeat:not([hidden])');await goSequence(true);preview=await expect(3,'premio');assert.equal(preview.data.r146Preview,'true');assert.equal(preview.gem.hidden,false);assert.equal(preview.clue.hidden,false);await capture(width+'-replay-both');
- await pick('fragment',true);await pick('clue',true);await expect(3,'raccolto');assert.equal(await ev("localStorage.getItem("+JSON.stringify(key)+")"),ledgerBefore);await exitRoom();await mount();saved=await expect(3,'raccolto');assert.equal(saved.gem.hidden,true);assert.equal(saved.clue.hidden,true);await exitRoom();
+ await sleep(650);await safeTap(room+' .r143-repeat:not([hidden])');await goSequence(true);preview=await expect(3,'premio');assert.equal(preview.data.r146Preview,'true');assert.equal(preview.gem.hidden,false);assert.equal(preview.clue.hidden,false);await capture(width+'-replay-both');
+ await pick('fragment',true);await pick('clue',true);await expect(3,'raccolto');assert.equal(await ev("localStorage.getItem("+JSON.stringify(key)+")"),ledgerBefore);await exitRoom();await mount();await sleep(650);saved=await expect(3,'raccolto');assert.equal(saved.gem.hidden,true);assert.equal(saved.clue.hidden,true);await exitRoom();
  await boot();await safeTap('.kit53-inventory-trigger');await wait(()=>rect('.inv53-object-pocket'),'real inventory pocket',30000);
  await ev("window.__r143Clicks=[];document.addEventListener('click',e=>window.__r143Clicks.push({el:e.target.outerHTML?.slice(0,160),at:Date.now()}),true);true");
  await sleep(1400);await capture(width+'-inventory-open');
