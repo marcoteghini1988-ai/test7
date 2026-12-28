@@ -30,7 +30,7 @@ const guideSeen=s=>hasGuide(guideKey(s));
 function rememberGuide(s){const k=guideKey(s);encountered.add(k);try{localStorage.setItem(k,'1')}catch{}}
 function portrait(s){
  const img=document.createElement('img');img.alt='';img.className='r131-guide-portrait';
- const url=new URL(s.node.dataset.city==='acqua'&&s.node.dataset.r131Art==='r155'?'./r155-acqua/portrait-'+s.node.dataset.side+'.webp':s.node.dataset.city==='luce'&&s.node.dataset.r131Art==='r147'?'./r147-luce/portrait-'+s.node.dataset.side+'.webp':'./r131/portrait-'+s.node.dataset.city+'-'+s.node.dataset.side+'.webp',import.meta.url);
+ const url=new URL(s.node.dataset.r131Art==='r158'?'./r158-native/'+s.node.dataset.city+'/portrait-'+s.node.dataset.side+'.webp':s.node.dataset.city==='acqua'&&s.node.dataset.r131Art==='r155'?'./r155-acqua/portrait-'+s.node.dataset.side+'.webp':s.node.dataset.city==='luce'&&s.node.dataset.r131Art==='r147'?'./r147-luce/portrait-'+s.node.dataset.side+'.webp':'./r131/portrait-'+s.node.dataset.city+'-'+s.node.dataset.side+'.webp',import.meta.url);
  img.src=url.href;
  const fallback=()=>{try{img.src=s.canvas.toDataURL('image/png');img.onerror=null;}catch{img.remove()}};
  img.onerror=fallback;
@@ -89,6 +89,20 @@ async function acquaAtlas(side){
  if(img.naturalWidth!==part.size[0]||img.naturalHeight!==part.size[1])throw Error('Acqua motion atlas');
  return {img,factor:336/DATA.width,art:'r155',refined:true,frames:part.frames,resolution:meta.resolution};
 }
+// R158_NATIVE_WORKSHOP_REGISTRY — whole 336×448 native UV cels; exact historical timeline.
+let r158WorkshopManifest;
+const r158WorkshopCity=(city)=>city!=='acqua'&&city!=='luce';
+async function r158WorkshopAtlas(city,side){
+ if(!r158WorkshopCity(city))return null;
+ r158WorkshopManifest??=fetch(new URL('./r158-native/manifest.json',import.meta.url),{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
+ const registry=await r158WorkshopManifest;if(!registry?.cities?.includes(city))return null;
+ const folder=new URL('./r158-native/'+city+'/',import.meta.url);
+ const meta=await fetch(new URL('frames.json',folder),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Registro tecnico HD');return r.json()});
+ const part=meta.frames?.[side];if(!part||part.frames.length!==245||meta.resolution[0]!==336||meta.resolution[1]!==448)throw Error('Cel tecnico HD non valido');
+ let img;for(let attempt=0;attempt<3;attempt++){img=new Image();img.src=new URL(part.file,folder).href;try{await img.decode();break}catch(error){if(attempt===2)throw error;await new Promise(r=>setTimeout(r,200*(attempt+1)));}}
+ if(img.naturalWidth!==part.size[0]||img.naturalHeight!==part.size[1])throw Error('Atlante tecnico HD non valido');
+ return {img,factor:336/DATA.width,art:'r158',refined:true,frames:part.frames,resolution:meta.resolution};
+}
 const workFrames=DATA.clips.work.length, workMS=workFrames*1000/DATA.fps;
 const metres=(name)=>DATA.clips[name].at(-1).dx;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
@@ -98,6 +112,7 @@ function atlas(model,city,side){
   // Preserve the approved motion ledger, use the individually painted regional texture.
   // Source atlas pixel density is independent from the original rig's footprint.
   const load=(async()=>{
+   try{const native=await r158WorkshopAtlas(city,side);if(native)return native;}catch(error){console.warn('Atlante regionale HD non disponibile',city,side,error);}
    if(city==='acqua'){try{return await acquaAtlas(side)}catch(error){console.warn('Atlante Acqua R155 non disponibile',side,error);}}
    if(city==='luce'){try{return await luceAtlas(side)}catch(error){console.warn('Atlante Luce R147 non disponibile',side,error);}}
    for(const [path,factor,art] of [['./r131/tecnico-'+key+'.webp',1.5,'r131'],['./r128/tecnico-'+key+'.webp',1,'r128'],['./tecnico-'+model+'.webp',1,'r55']]){
@@ -129,7 +144,7 @@ function make(cell,p){
  btn.tabIndex=-1;btn.disabled=true;node.append(btn);s.btn=btn;
  btn.onclick=()=>maybeGuide(s);
  staff.set(cell,s);
- atlas(s.model,s.node.dataset.city,s.node.dataset.side).then(result=>{if(!result||staff.get(cell)!==s)return;s.image=result.img;s.factor=result.factor;s.packedFrames=result.frames||null;if(result.resolution){s.canvas.width=result.resolution[0];s.canvas.height=result.resolution[1]}s.node.dataset.r128Atlas=result.refined?s.node.dataset.city+'-'+s.node.dataset.side:'fallback';s.node.dataset.r131Art=result.art;s.ready=true;paint(s);wake();});
+ atlas(s.model,s.node.dataset.city,s.node.dataset.side).then(result=>{if(!result||staff.get(cell)!==s)return;s.image=result.img;s.factor=result.factor;s.packedFrames=result.frames||null;if(result.resolution){s.canvas.width=result.resolution[0];s.canvas.height=result.resolution[1]}s.node.dataset.r128Atlas=result.refined?s.node.dataset.city+'-'+s.node.dataset.side:'fallback';s.node.dataset.r131Art=result.art;s.ready=true;if(s.node.dataset.city==='fulmine'&&result.art==='r158')resize(s);paint(s);wake();});
  resize(s);
  return s;
 }
@@ -144,15 +159,23 @@ function acquaGeometry(s){
  return mother?{lx:lerp(28.0,27.8),ly:lerp(55.8,52.8),rx:lerp(70.4,72.2),ry:lerp(55.7,52.5),bend:.20,h:lerp(194,221)*s.height/lerp(852,920)}:
  {lx:lerp(29.3,27.1),ly:lerp(57.0,55.1),rx:lerp(70.5,72.9),ry:lerp(56.7,55.0),bend:.22,h:lerp(220,245)*s.height/lerp(852,920)};
 }
+// R158_FULMINE_CONTACT: left tool workbench and right tool/spool shelf.
+// Phone and Fold coordinates measured from actual native screenshots. Foot
+// stays on the dry aisle in front of furniture; hand reaches painted worktop.
+function fulmineGeometry(s){
+ const folded=clamp(((s.width/s.height)-436.21875/852)/(720/1080-436.21875/852),0,1);
+ const lerp=(a,b)=>a+(b-a)*folded,mother=s.node.dataset.side==='mother';
+ return {lx:lerp(30.2,29.3),ly:lerp(59.4,59.15),rx:lerp(71.3,73.0),ry:lerp(59.2,58.9),bend:.28,h:lerp(mother?146:143,mother?180:176)*s.height/lerp(852,1080)};
+}
 function resize(s){
  const rect=s.cell.getBoundingClientRect();
  if(!rect.width||!rect.height)return;
  s.width=rect.width;s.height=rect.height;
- const aq=s.node.dataset.city==='acqua'?acquaGeometry(s):null;
- const h=aq?aq.h:clamp(rect.height*(s.p[5]+.8)/100,76,165),w=rect.width*(aq?aq.rx-aq.lx:s.node.dataset.city==='luce'?39.4:(s.p[2]-s.p[0]+14))/100;
+ const aq=s.node.dataset.city==='acqua'?acquaGeometry(s):null,fl=s.node.dataset.city==='fulmine'&&s.node.dataset.r131Art==='r158'?fulmineGeometry(s):null;
+ const h=fl?fl.h:aq?aq.h:clamp(rect.height*(s.p[5]+.8)/100,76,165),w=rect.width*(fl?fl.rx-fl.lx:aq?aq.rx-aq.lx:s.node.dataset.city==='luce'?39.4:(s.p[2]-s.p[0]+14))/100;
  // In the narrow room the native start+stop gait already spans the aisle;
  // don't force another full stride and slide the character's feet.
- const loops=clamp(Math.round((w/(h/DATA.ortho)-metres('start')-metres('stop'))/metres('walk')),aq?0:1,7);
+ const loops=clamp(Math.round((w/(h/DATA.ortho)-metres('start')-metres('stop'))/metres('walk')),(aq||fl)?0:1,7);
  if(loops!==s.loops){s.elapsed*=durationFrames(DATA,loops)/durationFrames(DATA,s.loops);s.loops=loops;s.frame=null;}
 }
 function paint(s){
@@ -170,8 +193,9 @@ function paint(s){
   const fold=clamp(((s.width/s.height)-393/852)/(720/920-393/852),0,1);
   lx=25.3;ly=58.10-.40*fold;rx=64.7;ry=56.45-1.23*fold;bend=.22;
  }
- const aq=s.node.dataset.city==='acqua'?acquaGeometry(s):null;
+ const aq=s.node.dataset.city==='acqua'?acquaGeometry(s):null,fl=s.node.dataset.city==='fulmine'&&s.node.dataset.r131Art==='r158'?fulmineGeometry(s):null;
  if(aq){({lx,ly,rx,ry,bend}=aq);}
+ if(fl){({lx,ly,rx,ry,bend}=fl);}
  // Same measured bone trajectory as Hangar; coordinates are normalized on the
  // actual lane from the left workbench to the right workbench. The lane bends
  // behind the rear edge of the service ring, never across its centre.
@@ -179,13 +203,14 @@ function paint(s){
  const x=lx+(rx-lx)*t;
  const y=ly+(ry-ly)*f-bend*Math.sin(Math.PI*f)+(q.y-53.8)*.55;
  const depth=(y-(ly+ry)/2)*.24;
- const tileHeight=aq?clamp(aq.h*(1+depth*.006),130,264):clamp(s.height*(h+depth)/100,76,165);
+ const tileHeight=fl?clamp(fl.h*(1+depth*.006),115,206):aq?clamp(aq.h*(1+depth*.006),130,264):clamp(s.height*(h+depth)/100,76,165);
  const margin=s.width&&s.height ? (tileHeight*.375+3+Math.max(0,(s.width-innerWidth)/2))*100/s.width : 13;
  s.node.style.left=clamp(x,margin,100-margin).toFixed(3)+'%';s.node.style.top=y.toFixed(3)+'%';
- s.node.style.setProperty('--tech-height',aq?tileHeight.toFixed(2)+'px':(h+depth).toFixed(3)+'%');
+ s.node.style.setProperty('--tech-height',(aq||fl)?tileHeight.toFixed(2)+'px':(h+depth).toFixed(3)+'%');
  // Physical pixel height is explicit for these two bays so the historical
  // generic 152px workshop cap cannot silently shrink the hydraulic crew.
  if(aq){s.node.style.height=tileHeight.toFixed(2)+'px';s.node.style.transform='translate(-50%,-91.3%)';}
+ if(fl){s.node.style.height=tileHeight.toFixed(2)+'px';s.node.style.transform='translate(-50%,-90.0924%)';}
 
  if(s.frame!==q.frame||s.flip!==q.flip){
   const c=s.ctx,w=s.canvas.width,h=s.canvas.height,sw=DATA.width*s.factor,sh=DATA.height*s.factor;c.clearRect(0,0,w,h);c.save();

@@ -62,9 +62,10 @@ function open({onClose}={}){
  const world=node('div','braciere-world'),canvas=node('div','braciere-canvas'), base=img('braciere-fondo','sala'), secret=img('braciere-fondo braciere-segreta','segreta');
  const hall=node('div','braciere-hall-r11'), terrace=node('div','braciere-terrace-r11');
  const flames=Array.from({length:6},(_,i)=>{const f=node('div','braciere-fiamma-r11');f.dataset.i=i;f.setAttribute('aria-hidden','true');return f;});
+ const actorDimensions=[[259,722],[281,723],[342,716]];
  const actors=[];
  guardians.forEach((g,i)=>{
-  const a=btn('braciere-custode','Parla con '+g.name);a.dataset.i=i;a.append(img('braciere-figura','custode-'+(i+1)));actors.push(a);
+  const a=btn('braciere-custode','Parla con '+g.name);a.dataset.i=i;const [w,h]=actorDimensions[i],figure=img('braciere-figura','custode-'+(i+1));figure.dataset.r158NativeHd=w+'x'+h;figure.loading='eager';a.style.setProperty('--r158-aspect',w+'/'+h);a.append(figure);actors.push(a);
  });
  const entry=btn('braciere-varco','Avvicinati al braciere','Raggiungi il braciere');
  const altar=btn('braciere-altare','Esamina gemma e indizio');altar.append(img('braciere-altare-gemma','reperto'));

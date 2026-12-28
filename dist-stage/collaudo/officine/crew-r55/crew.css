@@ -36,3 +36,12 @@
 #inside .r55-workshop-technician[data-city=acqua]::before{
  top:91.3%;left:33%;width:35%;height:2.6%;
 }
+
+/* R158_NATIVE_WORKSHOP_ANATOMY — exact original physical anchor, native canvas 3:4.
+   No scaleX/Y, frame interpolation or transition can deform whole-body cels. */
+#inside .bay-cell[data-element]>.r55-workshop-technician[data-r131-art=r158]{
+ aspect-ratio:3/4; width:auto; transition:none!important; animation:none!important;
+}
+#inside .r55-workshop-technician[data-r131-art=r158] canvas{
+ object-fit:contain; transform:none!important; transition:none!important; animation:none!important;
+}

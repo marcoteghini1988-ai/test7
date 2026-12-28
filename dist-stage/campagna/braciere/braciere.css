@@ -96,3 +96,20 @@ dialog.braciere-scene button.braciere-btn,dialog.ombra-custode .oc-action,dialog
 .braciere-top{z-index:12}
 .braciere-premio,.braciere-vignetta{z-index:11}
 @media(prefers-reduced-motion:reduce){.braciere-scene .braciere-fiamma-r11{animation:none!important}}
+
+/* R158: native full-resolution custodians, each exact source aspect ratio.
+ * The nearer central guardian is larger; the two at the side stand further back.
+ * No limb transforms, artificial scaling or old compressed R7 animation. */
+.braciere-scene .braciere-hall-r11 .braciere-custode{
+ width:auto!important;min-width:44px;aspect-ratio:var(--r158-aspect);height:var(--r158-h);
+ display:block;overflow:visible;filter:none;isolation:isolate
+}
+.braciere-scene .braciere-custode[data-i="0"],.braciere-scene .braciere-custode[data-i="2"]{--r158-h:22.5%}
+.braciere-scene .braciere-custode[data-i="1"]{--r158-h:26%}
+.braciere-scene .braciere-custode .braciere-figura{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:auto;transform-origin:50% 100%;position:relative;z-index:1;filter:drop-shadow(1px 2px 2px #1a0f07a0);animation:r158-braciere-lamp 5.2s ease-in-out infinite}
+.braciere-scene .braciere-custode[data-i="1"] .braciere-figura{animation-delay:-1.6s}
+.braciere-scene .braciere-custode[data-i="2"] .braciere-figura{animation-delay:-3.2s}
+.braciere-scene .braciere-custode::before{inset:auto 9% -1% 9%;height:4%;z-index:0;background:#0c0807a0;filter:blur(3px)}
+@keyframes r158-braciere-lamp{0%,100%{filter:drop-shadow(1px 2px 2px #1a0f07a0) brightness(1)}50%{filter:drop-shadow(1px 2px 2px #1a0f07a0) brightness(1.035)}}
+.braciere-scene .braciere-ritratto{object-fit:cover;object-position:50% 0;image-rendering:auto}
+@media(prefers-reduced-motion:reduce){.braciere-scene .braciere-figura{animation:none!important}}
