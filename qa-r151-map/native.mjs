@@ -183,7 +183,7 @@ try{
   await capture(`${width}-${city}-${label}-inside`);return{entry,pre,after};
  }
  async function returnExterior(label,exit){
-  for(let n=0;n<3;n++){const q=await byText('^Continua$|^Continue$');if(!q)break;await tap(q);await sleep(450);assert.equal((await map()).grip,false,'guide dismissed, still inside');}
+  for(let n=0;n<3;n++){const q=await byText('^Continua$|^Continue$|^Ho capito$|^I understand$');if(!q)break;await tap(q);await sleep(450);assert.equal((await map()).grip,false,'guide dismissed, still inside');}
   const b=await wait(async()=>{let b=exit?await touchRect(exit):null;
   b ||= await touchRect('dialog[open] .eclissi-room-return,.thread-interior .eclissi-room-return,.r8-monitor-stage .eclissi-room-return,.eclissi-room-return,[aria-label="Torna in città"],[aria-label="Torna alla città"],[aria-label="Torna alla base"],[aria-label="Back to city"],[aria-label="Return to village"],[aria-label="Exit workshop"],[aria-label="Close monitor"],[aria-label="Chiudi monitor"]');
   b ||= await byText('^Torna in città$|^Torna alla città$|^Torna al villaggio$|^Back to (city|village)$|^Chiudi$|^Close$|^Indietro$|^Back$');return b;},'native exit '+label,40000);await tap(b);await outside();await sleep(350);await capture(`${width}-${city}-${label}-outside`);
