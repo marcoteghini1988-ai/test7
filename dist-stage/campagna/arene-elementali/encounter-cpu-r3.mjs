@@ -19,11 +19,12 @@ function tone(m,u,v,light){
  if(alpha<.25)return null;
  return 'rgba('+rgb.map((x,k)=>Math.round(cap(x*light+(k===2?3:4),0,255))).join(',')+','+Math.min(1,alpha)+')';
 }
-function bake(scene,{Box3,Vector3},mother){
+function bake(scene,{Box3,Vector3},mother,file,solo){
  scene.updateMatrixWorld(true);
  const b=new Box3().setFromObject(scene),sz=b.getSize(new Vector3()),mid=b.getCenter(new Vector3());
  if(b.isEmpty()||!Number.isFinite(sz.y)||sz.y<1e-6||sz.x<1e-6)throw Error('Modello senza volume');
- const scale=mother?1.55/sz.x:1/sz.y,ang=mother?-.37:.18,ca=Math.cos(ang),sa=Math.sin(ang),triangles=[];
+ const front=mother?(/\/voltillery-ram\/N00-/.test(file)?-Math.PI/2:/\/falco-to3d\/R01-Leggendaria\.glb$/.test(file)?Math.PI:0):0;
+ const frontWidth=Math.abs(Math.sin(front))>.9?sz.z:sz.x,scale=mother?Math.min((solo?1.67:1.36)/frontWidth,1.72/sz.y):1/sz.y,ang=mother?front-.08:.10,ca=Math.cos(ang),sa=Math.sin(ang),triangles=[];
  let minX=0,maxX=0,minY=0,maxY=0;
  const vec=new Vector3(),project=(obj,i)=>{
   if(obj.getVertexPosition)obj.getVertexPosition(i,vec);else vec.fromBufferAttribute(obj.geometry.attributes.position,i);
@@ -44,7 +45,7 @@ function bake(scene,{Box3,Vector3},mother){
    for(let i=group.start;i+2<Math.min(group.start+group.count,total);i+=3){
     const a=vertex(i),b=vertex(i+1),c=vertex(i+2);if(!a.every(Number.isFinite)||!b.every(Number.isFinite)||!c.every(Number.isFinite))continue;
     const ab=b.slice(3,6).map((x,k)=>x-a[3+k]),ac=c.slice(3,6).map((x,k)=>x-a[3+k]),n=[ab[1]*ac[2]-ab[2]*ac[1],ab[2]*ac[0]-ab[0]*ac[2],ab[0]*ac[1]-ab[1]*ac[0]],length=Math.hypot(...n)||1;
-    const light=cap(.64+.49*Math.abs((n[0]*-.36+n[1]*.83+n[2]*.41)/length),.65,1.14);
+    const light=cap(.82+.41*Math.abs((n[0]*-.33+n[1]*.68+n[2]*.66)/length),.83,1.23);
     const color=tone(mat,(a[6]+b[6]+c[6])/3,(a[7]+b[7]+c[7])/3,light);if(!color)continue;
     for(const p of [a,b,c]){minX=Math.min(minX,p[0]);maxX=Math.max(maxX,p[0]);minY=Math.min(minY,p[1]);maxY=Math.max(maxY,p[1]);}
     triangles.push([a,b,c,(a[2]+b[2]+c[2])/3,color]);
@@ -60,7 +61,7 @@ function bake(scene,{Box3,Vector3},mother){
   ctx.fillStyle=color;ctx.beginPath();
   ctx.moveTo((a[0]-minX)*unit,(a[1]-minY)*unit);ctx.lineTo((b[0]-minX)*unit,(b[1]-minY)*unit);ctx.lineTo((c[0]-minX)*unit,(c[1]-minY)*unit);ctx.closePath();ctx.fill();
  }
- return {canvas:cv,minX,minY,w:maxX-minX,h:maxY-minY};
+ return {canvas:cv,minX,minY,w:maxX-minX,h:maxY-minY,front};
 }
 export async function makeEncounterCPU(canvas,base,signal,{loader,Box3,Vector3,disposeAsset,airborne=false},files){
  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)throw Error('Canvas 2D personaggi non disponibile');
@@ -69,18 +70,18 @@ export async function makeEncounterCPU(canvas,base,signal,{loader,Box3,Vector3,d
  try{
   sprites=await Promise.all(files.map(async (file,i)=>{
    if(!file)return null;const gltf=await loader.loadAsync(new URL(file,base).href);
-   try{if(disposed||signal.aborted)throw new DOMException('Arena chiusa','AbortError');return bake(gltf.scene,{Box3,Vector3},i===1);}finally{disposeAsset?.(gltf.scene);}
+   try{if(disposed||signal.aborted)throw new DOMException('Arena chiusa','AbortError');return bake(gltf.scene,{Box3,Vector3},i===1,file,!files[0]);}finally{disposeAsset?.(gltf.scene);}
   }));
  }catch(e){abort();signal.removeEventListener('abort',abort);throw e;}
  function draw(){
   if(disposed||!layout||!w||!h)return;
   ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);lastTarget=null;if(!visible)return;
-  const y=layout.y,raw=sprites.map((s,i)=>s?{s,i,offset:i===0?-.76:(sprites[0] ? .63 : 0)}:null).filter(Boolean);if(!raw.length)return;
+  const y=layout.y,raw=sprites.map((s,i)=>s?{s,i,offset:i===0?-.80:(sprites[0] ? .63 : 0)}:null).filter(Boolean);if(!raw.length)return;
   const lo=Math.min(...raw.map(({s,offset})=>s.minX+offset)),hi=Math.max(...raw.map(({s,offset})=>s.minX+s.w+offset)),H=Math.min(layout.height,w*.72/(hi-lo)),x=layout.x-(lo+hi)*.5*H;
   function shadow(cx,cy,rx,ry){const g=ctx.createRadialGradient(cx,cy,0,cx,cy,rx);g.addColorStop(0,'rgba(8,10,16,.50)');g.addColorStop(1,'rgba(8,10,16,0)');ctx.save();ctx.translate(cx,cy);ctx.scale(1,ry/rx);ctx.translate(-cx,-cy);ctx.fillStyle=g;ctx.fillRect(cx-rx,cy-rx,rx*2,rx*2);ctx.restore();}
   function put(s,px,py){ctx.drawImage(s.canvas,px+s.minX*H,py+s.minY*H,s.w*H,s.h*H);}
-  for(const {s,i,offset} of raw.slice().reverse()){const px=x+offset*H;shadow(px,y+H*.01,(i===1?.70:.32)*H,(i===1?.13:.09)*H);put(s,px,y-(i===1&&airborne?H*.15:0));if(i===0)lastTarget={x:px+(s.minX+s.w*.5)*H,y:y+(s.minY+s.h*.5)*H,width:Math.max(44,s.w*H),height:Math.max(44,s.h*H+12)};}
-  canvas.dataset.r107Models=String(raw.length);canvas.dataset.r107GroupCenter=String(layout.x/w);canvas.dataset.r107GroupWidth=String((hi-lo)*H/w);canvas.dataset.r107Ground=airborne?'airborne':'grounded';
+  for(const {s,i,offset} of raw.slice().reverse()){const px=x+offset*H;shadow(px,y+H*.01,(i===1?.70:.32)*H,(i===1?.13:.09)*H);put(s,px,y-(i===1&&airborne?H*.218:0));if(i===0)lastTarget={x:px+(s.minX+s.w*.5)*H,y:y+(s.minY+s.h*.5)*H,width:Math.max(44,s.w*H),height:Math.max(44,s.h*H+12)};}
+  canvas.dataset.r107Models=String(raw.length);canvas.dataset.r107GroupCenter=String(layout.x/w);canvas.dataset.r107GroupWidth=String((hi-lo)*H/w);canvas.dataset.r107Ground=airborne?'airborne':'grounded';canvas.dataset.r143Front=String(sprites[1]?.front??0);canvas.dataset.r143ActorScale=String(H);
   canvas.dataset.rendered='true';canvas.dataset.encounterRenderer='software-glb';
  }
  function resize(width,height,px,placement){if(disposed||!width||!height)return;w=width;h=height;ratio=Math.min(1.6,Math.max(1,px));canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);layout=placement??{x:width*.5,y:height*.64,height:Math.min(width*.30,height*.17,165)};draw();}

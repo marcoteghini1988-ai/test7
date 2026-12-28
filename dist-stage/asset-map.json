@@ -1843,10 +1843,13 @@
     "campagna/specchi/casa.js": "application/javascript; charset=utf-8",
     "campagna/specchi/elara-ritratto.webp": "image/webp",
     "campagna/specchi/elara.webp": "image/webp",
+    "campagna/specchi/r143-elara-pose.webp": "image/webp",
     "campagna/specchi/nessa-ritratto.webp": "image/webp",
     "campagna/specchi/nessa.webp": "image/webp",
+    "campagna/specchi/r143-nessa-pose.webp": "image/webp",
     "campagna/specchi/orin-ritratto.webp": "image/webp",
     "campagna/specchi/orin.webp": "image/webp",
+    "campagna/specchi/r143-orin-pose.webp": "image/webp",
     "campagna/specchi/porta-specchio.webp": "image/webp",
     "campagna/specchi/sala.webp": "image/webp",
     "campagna/specchi/sigillo.webp": "image/webp",
@@ -4152,7 +4155,15 @@
     "campagna/lock-guides/r142/fulmine-comune-still.webp": "image/webp",
     "campagna/lock-guides/r142/fulmine-comune-inspect.webp": "image/webp",
     "campagna/lock-guides/r142/fulmine-speciale-still.webp": "image/webp",
-    "campagna/lock-guides/r142/fulmine-speciale-inspect.webp": "image/webp"
+    "campagna/lock-guides/r142/fulmine-speciale-inspect.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-crediti-0.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-crediti-1.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-crediti-2.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-crediti-3.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-energia-0.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-energia-1.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-energia-2.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-energia-3.webp": "image/webp"
   },
   "shared": {
     "assets/authored-collection/book-spread.webp": [
