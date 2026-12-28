@@ -166,7 +166,7 @@ try{
   if(city==='fulmine'){
    let selected=false;
    for(let n=0;n<16;n++){const q=await fulminePoint(id,n*3);if(!q)continue;await tap(q);await sleep(700);
-    const correct=await cityCode(city,"(()=>{const e=d.querySelector('#azioni-pannello');return !!e&&!e.hidden&&/Stanza delle decisioni|Decision Room|Chamber of Decisions|Room of Decisions/i.test(e.innerText||e.textContent||'')})()");
+    const correct=await cityCode(city,"(()=>{const e=d.querySelector('#azioni-pannello');return !!e&&!e.hidden&&/Stanza delle decisioni|Building to restore|Decision Room|Chamber of Decisions|Room of Decisions/i.test(e.innerText||e.textContent||'')})()");
     if(correct&&await touchRect('button.enter,button#enter')){selected=true;break;}
     console.log('Retry actual Fulmine map point',n);
    }
