@@ -1,0 +1,40 @@
+name: R155 native Acqua workshop HD and physical scale
+on:
+  push:
+    branches: [qa/r155-acqua-workshop-hd]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - name: Fetch exact baseline, original HD source-rendered frames and replay
+        env:
+          BASE: b8948149a47b3cab617addc7a9423bc659bcaeb6
+          HEAD: ${{ github.sha }}
+        run: |
+          mkdir -p dist-stage/collaudo/officine/crew-r55 orig-frames
+          r=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          for p in asset-map.json collaudo/officine/index.html collaudo/officine/crew-r55/crew.{mjs,css}; do curl --retry 4 -fsSL "$r/$BASE/dist-stage/$p" -o "dist-stage/$p"; done
+          for p in frames.json mother.webp support.webp portrait-mother.webp portrait-support.webp; do curl --retry 4 -fsSL "$r/$HEAD/qa-r155-acqua/frames/$p" -o "orig-frames/$p"; done
+          for p in install.py qa-native.mjs; do curl --retry 4 -fsSL "$r/$HEAD/qa-r155-acqua/$p" -o "$p"; done
+          python install.py dist-stage orig-frames
+          node --check dist-stage/collaudo/officine/crew-r55/crew.mjs
+          node --check qa-native.mjs
+          sha256sum dist-stage/collaudo/officine/crew-r55/crew.{mjs,css} dist-stage/collaudo/officine/index.html dist-stage/collaudo/officine/crew-r55/r155-acqua/* > manifest.txt
+      - name: Actual city entry, two bays, native positions and machine chooser
+        env:
+          R147_WIDTH: ${{ matrix.width }}
+        run: node qa-native.mjs dist-stage native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r155-acqua-hd-${{ matrix.width }}
+          path: |
+            native-out/
+            manifest.txt
