@@ -1,0 +1,28 @@
+name: R147 native Luce grounded walk and stable poses
+on:
+  push:
+    branches: [qa/r147-luce-capture]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            qa-r147-luce
+      - run: node --check qa-r147-luce/native.mjs
+      - run: node qa-r147-luce/native.mjs /tmp/empty-stage qa-output
+        env:
+          R143_WIDTH: ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r147-luce-${{ matrix.width }}
+          path: qa-output/
