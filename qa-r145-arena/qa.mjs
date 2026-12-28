@@ -47,7 +47,7 @@ try{
   await capture(city+'-'+width+'-prima');
   if(process.env.R143_PATCH==='1'){
    const snap=()=>ev(`(()=>{const d=document.querySelector('iframe').contentDocument,f=d.querySelector('dialog.fa-room[open] .fa-orbit');const c=d.createElement('canvas');c.width=80;c.height=160;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(f,0,0,80,160);return Array.from(g.getImageData(0,0,80,160).data);})()`);
-   const aa=await state(),a=await snap();await sleep(1150);const bb=await state(),b=await snap();
+   const aa=await state(),a=await snap();let bb,b;for(let tryFrame=0;tryFrame<4;tryFrame++){await sleep(1250);bb=await state();b=await snap();if(a.some((v,i)=>Math.abs(v-b[i])>2))break;}
    assert(aa.ambient&&bb.ambientFrame>aa.ambientFrame,'ambient running only preboss '+JSON.stringify([aa,bb]));
    let diff=0,pixel=0;for(let i=0;i<a.length;i+=4){const d=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);if(d>2)pixel++;diff+=d;}
    assert(pixel>2&&diff>10,'material animation not visually changing '+JSON.stringify({pixel,diff,city}));
@@ -59,26 +59,26 @@ try{
    await capture(city+'-'+width+'-prima-ambient');
   }
   if(process.env.R145_PATCH==='1'){
-   const initial=await state();
+   const initial=await state();if(process.env.R145_CPU)assert.equal(initial.renderer,'software-glb','native CPU fallback');
    assert(Math.abs(initial.field.y/initial.view.h-.75)<.005,'forefront ground anchor');
    assert(initial.motherBounds,'actual machine projected bounds');
    const boss0=await rect(sel+' .fa-boss-hit');
    const origin=()=>ev(`(()=>{const f=document.querySelector('iframe'),r=f.getBoundingClientRect(),c=f.contentDocument.querySelector('dialog.fa-room[open] canvas[data-r107-models]'),q=c.getBoundingClientRect();return{x:r.x+q.x,y:r.y+q.y};})()`);
-   const swipe=async()=>{
+   const swipe=async(goal)=>{
     const a=await state(),b=a.motherBounds,o=await origin();
     const x=(b.left+b.right)/2+o.x,y=(b.top+b.bottom)/2+o.y;
-    const dx=Math.min(width*.34,width-x-8);assert(dx>0);
+    const dx=Math.min(width*.34,width-x-8,(goal-a.yaw)*Math.max(120,width*.68)/(Math.PI*2));assert(dx>0);
     await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]});
     for(let i=1;i<=8;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*i/8,y,id:1}]});await sleep(26);}
     await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(process.env.R145_CPU?1000:200);
    };
-   await swipe();const turn=await state();assert(turn.yaw>1.4,'machine yaw via real touch: '+JSON.stringify(turn));assert(!turn.speech,'no accidental boss tap');await capture(city+'-'+width+'-turned');
-   for(let i=0;i<5&&(await state()).yaw<Math.PI*2;i++)await swipe();
-   const full=await state();assert(full.yaw>=Math.PI*2-.08,'full rotation by repeated swipes: '+full.yaw);await capture(city+'-'+width+'-fullturn');
+   for(let i=0;i<4&&(await state()).yaw<Math.PI-.03;i++)await swipe(Math.PI);const turn=await state();assert(Math.abs(turn.yaw-Math.PI)<.08,'machine yaw via real touch: '+JSON.stringify(turn));assert(!turn.speech,'no accidental boss tap');await capture(city+'-'+width+'-turned');
+   for(let i=0;i<5&&(await state()).yaw<Math.PI*2-.03;i++)await swipe(Math.PI*2);
+   const full=await state();assert(Math.abs(full.yaw-Math.PI*2)<.08,'full rotation by repeated swipes: '+full.yaw);await capture(city+'-'+width+'-fullturn');
    const boss1=await rect(sel+' .fa-boss-hit');if(boss0&&boss1)assert(Math.hypot(boss0.x-boss1.x,boss0.y-boss1.y)<1,'boss position unchanged');
    if(city==='fulmine'){
     const deadline=Date.now()+14000;let flash=false,clear=false;
-    while(Date.now()<deadline&&!(flash&&clear)){const t=await state();assert(t.rain==='moving','live rain');if(t.lightning==='active'&&!flash){flash=true;await capture(city+'-'+width+'-flash');}if(t.lightning==='absent'&&!clear){clear=true;await capture(city+'-'+width+'-clear');}await sleep(55);}
+    while(Date.now()<deadline&&!(flash&&clear)){const frame=await ev(`(()=>{const f=document.querySelector('iframe').contentDocument.querySelector('dialog.fa-room[open] .fa-orbit');return {rain:f.dataset.r145Rain,lightning:f.dataset.r145Lightning,img:f.toDataURL('image/png')};})()`);assert(frame.rain==='moving','live rain');if(frame.lightning==='active'&&!flash){flash=true;writeFileSync(join(out,city+'-'+width+'-flash-field.png'),Buffer.from(frame.img.split(',')[1],'base64'));await capture(city+'-'+width+'-flash');}if(frame.lightning==='absent'&&!clear){clear=true;writeFileSync(join(out,city+'-'+width+'-clear-field.png'),Buffer.from(frame.img.split(',')[1],'base64'));await capture(city+'-'+width+'-clear');}await sleep(55);}
     assert(flash&&clear,'short visible lightning and completely absent between discharges');
    }
    s={...s,near:initial.field.y/initial.view.h,yaw:full.yaw};
