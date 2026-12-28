@@ -1,7 +1,7 @@
 name: R155 native Acqua workshop HD and physical scale
 on:
   push:
-    branches: [qa/r155-acqua-workshop-hd]
+    branches: [qa/r155-acqua-workshop-hd-diagnostic]
 permissions:
   contents: read
 jobs:
