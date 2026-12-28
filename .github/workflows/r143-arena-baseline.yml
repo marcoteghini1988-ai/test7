@@ -1,0 +1,47 @@
+name: R143 preboss exact baseline
+on:
+  push:
+    branches: ['qa/r143-arena-baseline']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        group: [1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r143-arena
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p candidate
+          curl -fsSL --retry 5 https://raw.githubusercontent.com/marcoteghini1988-ai/test7/6a50f3a10292ea8621f9dc5667377116321666f9/dist-stage/asset-map.json -o candidate/asset-map.json
+      - name: Native city entry baseline
+        env:
+          R132_WIDTH: ${{ matrix.width }}
+          GROUP: ${{ matrix.group }}
+          R132_PIN: 6a50f3a10292ea8621f9dc5667377116321666f9
+          R132_AFTER: '1'
+        run: |
+          case "$GROUP" in
+            1) export R132_CITIES=fulmine,luce ;;
+            2) export R132_CITIES=acqua,ombra ;;
+            3) export R132_CITIES=metallo,ghiaccio ;;
+            4) export R132_CITIES=vento,gravita ;;
+            5) export R132_CITIES=fuoco,terra ;;
+          esac
+          node qa-r143-arena/qa.mjs candidate out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r143-baseline-${{ matrix.width }}-${{ matrix.group }}
+          path: out/
+          retention-days: 7
