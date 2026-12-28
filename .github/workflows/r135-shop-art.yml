@@ -1,0 +1,49 @@
+name: R135 physical package shop native QA
+on:
+  push:
+    branches: ['qa/r135-shop-composite-final']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        group: [1,2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r135-shop-art
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native shop entry, six real rack offers, opening representative
+        env:
+          R135_WIDTH: ${{ matrix.width }}
+          R135_OPEN: home
+          GROUP: ${{ matrix.group }}
+          R135_SHA: 85f2fd460a558923bcb2a454898743c5e7ab2b97
+        run: |
+          case "$GROUP" in
+            1) export R135_CITIES=home ;;
+            2) export R135_CITIES=fulmine,luce ;;
+            3) export R135_CITIES=acqua,ombra ;;
+            4) export R135_CITIES=metallo,ghiaccio ;;
+            5) export R135_CITIES=vento,fuoco ;;
+            6) export R135_CITIES=terra,gravita ;;
+          esac
+          set -o pipefail
+          mkdir -p candidate
+          node qa-r135-shop-art/qa.mjs candidate evidence | tee native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r135-shop-art-${{ matrix.width }}-${{ matrix.group }}
+          path: |
+            evidence/
+            native.log
+          retention-days: 10
