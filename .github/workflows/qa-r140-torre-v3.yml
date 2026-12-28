@@ -1,0 +1,79 @@
+name: R140 V3 contextual tower NPC turn repair and native QA
+on:
+  push:
+    branches: [qa/r140-torre-v3]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r140-torre
+      - uses: actions/download-artifact@v4
+        with:
+          name: r140-torre-installer-and-assets
+          path: v1-artifact
+          run-id: 52251938721
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow numpy scipy opencv-python-headless
+      - name: Repair authentic route turn texture only, preserve all other artwork
+        run: |
+          set -euxo pipefail
+          p=scripts/staging/r140-torre
+          mkdir -p "$p/assets" render-turns mirror/dist-stage/fulmine/torre
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/f4411916200c6623fe970931f950ed9564fb0c1a/dist-stage/fulmine/torre/scene.js" -o mirror/dist-stage/fulmine/torre/scene.js
+          python "$p/repair-turns.py" "$p" render-turns v1-artifact
+          python "$p/package-turns.py" "$p" render-turns v1-artifact
+          node "$p/create-manifest.mjs" mirror/dist-stage/fulmine/torre/scene.js "$p/scene-candidate.js"
+          ECLISSI_STAGE_ONLY=1 node "$p/install.mjs" mirror/dist-stage
+          node --check mirror/dist-stage/fulmine/torre/scene.js
+          sha256sum "$p"/assets/*.webp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r140-torre-v3-installer-and-assets
+          path: scripts/staging/r140-torre
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r140-torre-v3-patched-mirror
+          path: mirror
+          retention-days: 7
+  native:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r140-torre
+      - uses: actions/download-artifact@v4
+        with:
+          name: r140-torre-v3-patched-mirror
+          path: mirror
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Actual city entry, four new uniforms, trial/dialogue and reward sequence
+        run: |
+          set -o pipefail
+          mkdir -p qa-report
+          export R140_SHA=f4411916200c6623fe970931f950ed9564fb0c1a
+          export R140_WIDTH=${{ matrix.width }}
+          timeout 780s node scripts/staging/r140-torre/qa-native.mjs mirror qa-report 2>&1 | tee qa-report/execution.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r140-torre-v3-native-${{ matrix.width }}
+          path: qa-report
+          retention-days: 7

@@ -23,7 +23,7 @@ for ri,role in enumerate(['tech','window']):
    if k>=q['count']:continue
    x=k%q['cols']*q['w'];y=k//q['cols']*q['h'];im=atlas.crop((x,y,x+q['w'],y+q['h']));box=im.getchannel('A').getbbox()
    im=im.crop((box[0],box[1],box[2],min(box[3],box[1]+190)));im.thumbnail((118,160),Image.Resampling.LANCZOS)
-   xx=j*124;yy=(ri*2+ver)*185;canvas.paste(im,(xx+(124-im.width)//2,yy+18),im);d.text((xx+4,yy+2),f'{role[:3]} {"V1" if ver==0 else "V2"} {k}',fill='white')
+   xx=j*124;yy=(ri*2+ver)*185;canvas.paste(im,(xx+(124-im.width)//2,yy+18),im);d.text((xx+4,yy+2),f'{role[:3]} {"V1" if ver==0 else "V3"} {k}',fill='white')
 canvas.save(ROOT/'review-turns.jpg',quality=91)
 assert len(list(assets.glob('*.webp')))==24
-print('R140 V2: only tech/window route and poster replaced, unchanged 20 other WebPs, same exact route metadata.')
+print('R140 V3: only tech/window route and poster replaced, unchanged 20 other WebPs, same exact route metadata.')
