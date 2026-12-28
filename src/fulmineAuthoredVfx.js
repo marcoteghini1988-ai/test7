@@ -1,3 +1,8 @@
+import {fulmineAttack as reviewedAttack} from './fulmineAttacks.js';
+import {preloadReviewedFulmine} from './fulmineReviewedEffects.js';
+import {robotImpactFlash} from './robotImpactPressure.js';
+import {preloadRobotFieldMaterial} from './robotFieldImpact.js';
+import {preloadRobotFigure} from './robotAttackFigure.js';
 import {preservesOriginalRobotShot} from './robotAttackComboVisualPolicy.js';
 import {fulmineAttack} from './fulmineAttacks.js';
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -15,7 +20,7 @@ export const fulmineAudioUrl=(id,phase)=>{
  const key=fulmineVfx(id),sound=key==='dart'?'darts':key;
  return sound&&url(sound+'-'+phase+'.mp3');
 };
-export function preloadFulmine(id){const k=fulmineVfx(id);if(k)for(const n of [k,'orb','arc','chain','impact1','impact2','impact3'])sprite(n);}
+export function preloadFulmine(id){const k=fulmineVfx(id);if(reviewedAttack(id)){preloadRobotFieldMaterial('fulmine');preloadRobotFigure(id);preloadReviewedFulmine();}if(k)for(const n of [k,'orb','arc','chain','impact1','impact2','impact3'])sprite(n);}
 function stamp(ctx,key,x,y,w,h,alpha,angle=0){const im=sprite(key);if(!im||alpha<=0||w<=0||h<=0)return;ctx.save();ctx.globalAlpha=clamp(alpha);ctx.translate(x,y);ctx.rotate(angle);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();}
 function extend(ctx,key,a,b,u,width,alpha,horizontal=false){
  const im=sprite(key);if(!im||alpha<=0)return;const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<1)return;
@@ -41,7 +46,15 @@ export function drawAuthoredFulmine(ctx,path,age,{reduced=false,contactPose=null
   const x=to.x+(contactPose?.x||0),y=to.y+(contactPose?.y||0)+(contactPose?.lift||0);
   const size=(48+65*ease(k))*scale*(blocked?.57:1);
   if(!blocked&&key==='ground')stamp(ctx,'ground',x,y-18,94*scale,105*scale,fade*.75);
-  stamp(ctx,blocked?'impact2':key==='orb'||key==='ground'||key==='vortex'?'impact3':'impact1',x,y,size,size,fade*(blocked?.68:1));
+  const contact=blocked?'impact2':key==='orb'||key==='ground'||key==='vortex'?'impact3':'impact1';
+  stamp(ctx,contact,x,y,size,size,fade*(blocked?.68:1));
+  const flash=robotImpactFlash(ms,{reduced,blocked,tier:p.tier||0});
+  if(flash.alpha>0){
+   const wide=reduced?Math.min(105,size):Math.min(285,Math.max(178,size*flash.scale*1.30)),core=reduced?Math.min(90,size):Math.min(190,Math.max(122,size*2.1));
+   ctx.save();ctx.globalCompositeOperation='screen';
+   stamp(ctx,contact,x,y,wide,wide,flash.outer*.82);
+   ctx.filter='brightness(1.62)';stamp(ctx,contact,x,y,core,core,flash.alpha*.93);ctx.restore();
+  }
   if(!blocked&&!reduced)stamp(ctx,'arc',x,y,69*scale,60*scale,fade*.50,ms*.001);
  }
  return true;
@@ -51,5 +64,5 @@ export function fulmineHullPose(path,ms,{reduced=false,grounded=false}={}){
  const {shot,profile:p}=path,zero={x:0,y:0,roll:0,pitch:0,lift:0,light:0,thrust:0};
  if(!shot.fires||shot.defenseBlocked||shot.counterPrevented||!(shot.actualDamage>0)||ms<0||ms>=p.impactMs)return zero;
  const k=Math.min(ms/38,1)*Math.exp(-ms/240),s=Math.exp(-ms/200)*Math.sin(ms*.039),power=1+(p.tier||0)*.12,dir=shot.who==='A'?-1:1;
- return {...zero,x:reduced?0:power*(3*k+2*s),y:reduced||grounded?0:dir*9*power*k,roll:reduced?0:dir*power*(grounded?2.3:5.7)*(k+s*.65),pitch:0,light:Math.min(.5,power*.40*Math.exp(-ms/160)),thrust:reduced||grounded?0:.3*k};
+ return {...zero,x:reduced?0:power*(5*k+2.6*s),y:reduced||grounded?0:dir*11*power*k,roll:reduced?0:dir*power*(grounded?2.8:6.5)*(k+s*.65),pitch:0,light:Math.max(Math.min(.65,power*.50*Math.exp(-ms/160)),robotImpactFlash(ms,{reduced}).alpha*.72),thrust:reduced||grounded?0:.3*k};
 }

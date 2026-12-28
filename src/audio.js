@@ -1250,6 +1250,7 @@ export function playBuildingRestoration(offset=0){
 // The accepted Fulmine preview's recorded electrical cues, on the ordinary SFX bus.
 // Fetch/decode ahead of contact, never play old synthesized audio in parallel.
 import {fulmineAudioUrl} from './fulmineAuthoredVfx.js';
+import {fulmineReviewedAudioUrl,fulmineReviewedAudioPreload} from './fulmineReviewedAudio.js';
 const fulmineBuffers=new Map(),fulmineSources=new Set();let fulmineAudioGeneration=0;
 function decodedFulmine(url){
  if(!url||typeof window==='undefined')return Promise.resolve(null);
@@ -1257,10 +1258,10 @@ function decodedFulmine(url){
  if(!fulmineBuffers.has(url))fulmineBuffers.set(url,fetch(url).then(r=>{if(!r.ok)throw Error('audio');return r.arrayBuffer();}).then(b=>audioCtx.decodeAudioData(b)).catch(()=>{fulmineBuffers.delete(url);return null;}));
  return fulmineBuffers.get(url);
 }
-export function preloadFulmineAudio(id){for(const phase of ['charge','fire','impact','block','mark']){const url=fulmineAudioUrl(id,phase);if(url)decodedFulmine(url);}}
+export function preloadFulmineAudio(id){for(const url of fulmineReviewedAudioPreload(id))decodedFulmine(url);for(const phase of ['charge','fire','impact','block','mark']){const url=fulmineAudioUrl(id,phase);if(url)decodedFulmine(url);}}
 export function cancelFulmineAudio(){fulmineAudioGeneration++;for(const src of fulmineSources){try{src.stop();}catch{} }fulmineSources.clear();}
-export function playFulmineAudio(id,phase,pan=0,maxSeconds){
- const url=fulmineAudioUrl(id,phase==='transfer'?'fire':phase);if(!url||isMutedSFX||typeof window==='undefined'||document.hidden)return;
+export function playFulmineAudio(id,phase,pan=0,maxSeconds,shot=null){
+ const url=shot?fulmineReviewedAudioUrl(id,phase,shot):fulmineAudioUrl(id,phase==='transfer'?'fire':phase);if(!url||isMutedSFX||typeof window==='undefined'||document.hidden)return;
  const generation=fulmineAudioGeneration,now=performance.now();
  decodedFulmine(url).then(buffer=>{
   if(!buffer||generation!==fulmineAudioGeneration||isMutedSFX||document.hidden||audioCtx.state!=='running')return;

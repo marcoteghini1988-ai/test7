@@ -1,3 +1,4 @@
+import {reviewedFulmineShot} from './fulmineReviewedPolicy.js';
 import {presentationAge} from './fleetNext/robotPresentationClock.js';
 import {fulmineVfx} from './fulmineAuthoredVfx.js';
 import React, {useEffect, useLayoutEffect, useRef} from 'react';
@@ -34,7 +35,7 @@ export default function TriphaseBattleEffects({paths, startedAt,pace=1,clock=nul
     for (const path of paths) {
       const {shot, profile, start} = path;
       const isPrimary = !!triphaseProfile(shot.cardId);
-      if (isPrimary && !fulmineVfx(shot)) shots.push(path);
+      if (isPrimary && !fulmineVfx(shot) && !reviewedFulmineShot(shot)) shots.push(path);
       for (const feed of shot.triphaseFeeds || []) {
         const key = [shot.visualGroupId, feed.machineId || feed.machineSlot, feed.cardId].join(':');
         const existing = groupFeeds.get(key);
@@ -44,7 +45,7 @@ export default function TriphaseBattleEffects({paths, startedAt,pace=1,clock=nul
         }
         const feedProfile = triphaseProfile(feed.cardId);
         groupFeeds.set(key, {key, feed, profile: feedProfile, from: path.from, start,
-          soloAudio: isPrimary && !fulmineVfx(shot) && feed.cardId === shot.cardId, blocked: shot.defenseBlocked || shot.actualDamage === 0,
+          soloAudio: isPrimary && !fulmineVfx(shot) && !reviewedFulmineShot(shot) && feed.cardId === shot.cardId, blocked: shot.defenseBlocked || shot.actualDamage === 0,
           slot: slotCenter(root, board, shot.who, feed.machineSlot)});
       }
     }

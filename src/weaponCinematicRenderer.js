@@ -1,3 +1,4 @@
+import {drawReviewedFulmineSpecial} from './fulmineReviewedEffects.js';
 import {namedElementalEffect as namedElemental,preloadElement,drawNamedElementalShot} from './namedElementalVfx.js';
 import {fulmineVfx,preloadFulmine,drawAuthoredFulmine} from './fulmineAuthoredVfx.js';
 import {ANTILIGHT_KIND} from './antilightPiercerSpec.js';
@@ -628,6 +629,7 @@ function impact(floor,air,entry,ms,reduced,contactPose){
 }
 export function drawCinematicWeapon(floor,air,e,age,options={}){
  const {reduced=false,contactPose=null}=options;
+ if(drawReviewedFulmineSpecial(air,e,age,{reduced,contactPose}))return;
  if(drawAuthoredFulmine(air,e,age,{reduced,contactPose}))return;
  const named=namedElemental(e.shot);if(named&&e.profile.elementId!=='mineral'){
   const retain=named.policy?.startsWith('retain-native');

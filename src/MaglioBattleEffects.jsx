@@ -1,3 +1,7 @@
+import {reviewedFulmineShot,reviewedFulmineDamage} from './fulmineReviewedPolicy.js';
+import {requestRobotFieldImpact,clearRobotFieldImpact} from './robotFieldImpact.js';
+import {buildRobotFigureEntries,robotFigureOrigin,preloadRobotFigure} from './robotAttackFigure.js';
+import RobotAttackFigureOverlay from './RobotAttackFigureOverlay.jsx';
 import {schedulePresentation} from './fleetNext/robotPresentationClock.js';
 import {namedElementalEffect as namedElemental} from './namedElementalVfx.js';
 import {fulmineVfx} from './fulmineAuthoredVfx.js';
@@ -116,13 +120,14 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
  // playable art. Normal battles always use the official approved path.
  const faceFor=(id,grade)=>reviewCardFacePath?.(id,grade)||cardFacePath(id,grade);
  const reveals=visualCards(shots,selectedCards,events,faceFor,extraRevealIds);
+ const figureEntries=useMemo(()=>buildRobotFigureEntries(shots),[shots,nonce]);
  const shotStart=weaponShotStartMs(reveals.length);
  // Il suono segue l'evento reale e gli stessi tempi della traiettoria visiva.
  // La chiave nonce rimonta il componente a ogni risoluzione: nessun doppio audio
  // durante i ricalcoli delle coordinate del ResizeObserver.
  useEffect(()=>{
   const timers=[],collisionKeys=new Set();let requested=false;
-  const authored=shots.filter(s=>fulmineVfx(s));for(const id of new Set(authored.map(s=>s.cardId)))preloadFulmineAudio(id);const elemental=shots.filter(s=>namedElemental(s)&&weaponEffectProfile(s.cardId,s)?.elementId!=='mineral');for(const id of new Set(elemental.map(s=>s.cardId)))preloadElementalAudio(id);
+  const authored=shots.filter(s=>reviewedFulmineShot(s));for(const id of new Set(authored.map(s=>s.cardId)))preloadFulmineAudio(id);const elemental=shots.filter(s=>namedElemental(s)&&weaponEffectProfile(s.cardId,s)?.elementId!=='mineral');for(const id of new Set(elemental.map(s=>s.cardId)))preloadElementalAudio(id);
   const lance=shots.some(s=>commandLanceVariant(s.cardId)),storm=shots.some(s=>stormCapacitorVariant(s.cardId)),batch=shots.some(s=>batchWeaponVariant(s.cardId)),fire=events.some(e=>antilightVariant(e.cardId)||iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||windWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId));
   const visibility=()=>{if(document.visibilityState!=='visible'){cancelFulmineAudio();cancelElementalAudio();cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();cancelFireOverloadSounds();cancelThermalFireSounds();cancelFanFragmentSounds();cancelCoreTargetingSounds();cancelWaterWeaponSounds();cancelIceWeaponSounds();cancelWindWeaponSounds();cancelAntilightSounds();cancelWeaponHaptics();}};
   if(lance||storm||batch||fire||authored.length||elemental.length)document.addEventListener('visibilitychange',visibility);
@@ -131,10 +136,12 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
    if(document.visibilityState!=='visible')return;
    const root=ref.current?.closest('.f3d-approved-layout'),target=root&&combatTargetElement(root,shot);
    const source=shot.cascadeTransfer&&root?combatTargetElement(root,{...shot,targetKind:shot.sourceTargetKind,targetId:shot.sourceTargetId}):null;
-   const origin=source?boardHullPoint(source,root.getBoundingClientRect()):weaponLaunchOrigin(shot);
+   const origin=source?boardHullPoint(source,root.getBoundingClientRect()):(robotFigureOrigin(shot,figureEntries)||weaponLaunchOrigin(shot));
+   if(phase==='impact'&&target&&reviewedFulmineDamage(shot))requestRobotFieldImpact(root,shot,'fulmine',weaponContactPoint(boardHullPoint(target,root.getBoundingClientRect()),shot),{phase:startedAt,target,pace,age:0});
    const pan=target&&['impact','block'].includes(phase)?(boardHullPoint(target,root.getBoundingClientRect()).x-225)/225:
     origin?(origin.x-225)/225:0;
-   if(fulmineVfx(shot))playFulmineAudio(shot.cardId,phase,pan,pace>1?.30:undefined);
+   if(reviewedFulmineShot(shot))playFulmineAudio(shot.cardId,phase==='impact'&&!reviewedFulmineDamage(shot)?'block':phase,pan,phase==='impact'?.57:pace>1?.30:undefined,shot);
+   else if(fulmineVfx(shot))playFulmineAudio(shot.cardId,phase,pan,pace>1?.30:undefined);
    else if(namedElemental(shot))playElementalCue(shot.cardId,phase,pan,pace>1?.30:undefined);
    else{const cue=weaponSalvoAudioCue(profile,shot,phase);playSound(cue.type,cue.pitchSemitones,pan,cue.level,cue.timeScale);}
    const result=requestWeaponHaptic(profile.kind,phase,profile.tier,{salvoCount:shot.salvoCount,boost:profile.boost,
@@ -147,13 +154,13 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
    if(!shot.fires&&!shot.defenseBlocked&&!shot.coreChargeLost&&!shot.energySpent)continue;
    const profile=weaponEffectProfile(shot.cardId,shot);
    if(!profile)continue;
-   if(fulmineVfx(shot)){
+   if(reviewedFulmineShot(shot)){
     const start=shotStart+(shot.delayMs||0);
     if(profile.chargeMs>0&&(!shot.sharedSweep||shot.sweepLead)&&(!shot.coreChargeLost||shot.energySpent>0))cue(profile,'charge',Math.max(0,start-profile.chargeMs),shot);
     if(!shot.fires&&!shot.defenseBlocked)continue;
     if(!shot.sharedSweep||shot.sweepLead)cue(profile,shot.cascadeTransfer?'transfer':'fire',start,shot);
     cue(profile,shot.defenseBlocked?'block':'impact',start+profile.flightMs,shot);
-    if(profile.kind==='ionic-probe'&&shot.fires&&!shot.defenseBlocked&&!shot.destroyed)cue(profile,'mark',start+profile.flightMs+35,shot);
+    if(profile.kind==='ionic-probe'&&reviewedFulmineDamage(shot)&&shot.probeMarkAfter&&!shot.destroyed)cue(profile,'mark',start+profile.flightMs+35,shot);
     continue;
    }
    if(!profile.sound)continue;
@@ -178,7 +185,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
    if((!shot.sharedSweep||shot.sweepLead)&&(profile.kind!==FAN_FRAGMENT_KINDS.fan||shot.sweepLead))cue(profile,shot.cascadeTransfer?'transfer':'fire',start,shot);
    if(namedElemental(shot)&&shot.comboActualDamage>0&&!shot.defenseBlocked)cue(profile,'impact',start+profile.flightMs+150,shot);
    cue(profile,shot.defenseBlocked?'block':(isMetalRobotKind(profile.kind)||isWaterWeaponKind(profile.kind)||isCoreTargetingKind(profile.kind))&&shot.actualDamage<=0?'contact':'impact',start+profile.flightMs,shot);
-   if(profile.kind==='ionic-probe'&&shot.fires&&!shot.defenseBlocked&&!shot.destroyed)cue(profile,'mark',start+profile.flightMs+35,shot);
+   if(profile.kind==='ionic-probe'&&reviewedFulmineDamage(shot)&&shot.probeMarkAfter&&!shot.destroyed)cue(profile,'mark',start+profile.flightMs+35,shot);
    if(profile.kind==='alloy-collision')cue(profile,'release',start+profile.flightMs+COLLISION_RELEASE_AFTER_MS,shot);
    if(profile.kind==='magnetic-grapple'&&['tear','release'].includes(shot.jawPhase)&&!shot.jawReleaseAfterCombo)
     cue(profile,'release',start+profile.flightMs+420,shot);
@@ -188,7 +195,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
   }
   for(const event of events.filter(e=>e.kind==='weapon-core-expired'))
    cue(weaponEffectProfile(event.cardId),'release',weaponExpiryStartMs(shots,shotStart),event);
-  return ()=>{timers.forEach(cancel=>cancel());if(authored.length)cancelFulmineAudio();if(elemental.length)cancelElementalAudio();if(requested)cancelWeaponHaptics();if(lance||storm||batch||fire||authored.length||elemental.length){document.removeEventListener('visibilitychange',visibility);cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();cancelFireOverloadSounds();cancelThermalFireSounds();cancelFanFragmentSounds();cancelCoreTargetingSounds();cancelWaterWeaponSounds();cancelIceWeaponSounds();cancelWindWeaponSounds();cancelAntilightSounds();}};
+  return ()=>{timers.forEach(cancel=>cancel());clearRobotFieldImpact(ref.current?.closest('.f3d-approved-layout'),startedAt);if(authored.length)cancelFulmineAudio();if(elemental.length)cancelElementalAudio();if(requested)cancelWeaponHaptics();if(lance||storm||batch||fire||authored.length||elemental.length){document.removeEventListener('visibilitychange',visibility);cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();cancelFireOverloadSounds();cancelThermalFireSounds();cancelFanFragmentSounds();cancelCoreTargetingSounds();cancelWaterWeaponSounds();cancelIceWeaponSounds();cancelWindWeaponSounds();cancelAntilightSounds();}};
  },[nonce,shots,shotStart,pace,clock]);
  useLayoutEffect(()=>{
   const root=ref.current?.closest('.f3d-approved-layout');
@@ -210,7 +217,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
     const source=shot.cascadeTransfer?combatTargetElement(root,{...shot,
      targetKind:shot.sourceTargetKind,targetId:shot.sourceTargetId}):null;
     if(shot.cascadeTransfer&&!source)return [];
-    const from=source?{...boardHullPoint(source,board),edge:'previous-hull'}:weaponLaunchOrigin(shot);
+    const from=source?{...boardHullPoint(source,board),edge:'previous-hull'}:(robotFigureOrigin(shot,figureEntries)||weaponLaunchOrigin(shot));
     if(!from||!profile)return [];
     const start=shotStart+(shot.delayMs||0);
     if(!profile.approved&&!shot.defenseBlocked&&!shot.counterPrevented){
@@ -253,6 +260,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
    </React.Fragment>;
   })}
   {reveals.map(({id,grade},index)=>{
+   if(figureEntries.some(e=>e.ids.has(id)))return null;
    const destination=index<selectedCards.length?placements[index]?.to:null;
    const style={'--reveal-delay':(650+index*520)/pace+'ms',
      '--reveal-x':(destination?.x??225)-225+'px',
@@ -262,6 +270,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
     <WeaponSalvoCardMarks cardId={id} className="maglio-card-reveal" style={style}/>
    </React.Fragment>;
   })}
+  <RobotAttackFigureOverlay entries={figureEntries} shotStart={shotStart} startedAt={startedAt} pace={pace} clock={clock}/>
   <WeaponCardInteractions events={events} paths={paths} startedAt={startedAt} pace={pace} clock={clock} originalSides={originalSides} resolvedSides={resolvedSides}/>
   <CoreThunderCardState events={events} paths={paths} startedAt={startedAt} pace={pace} clock={clock} expiryAt={weaponExpiryStartMs(shots,shotStart)}/>
   <TriphaseBattleEffects paths={paths} startedAt={startedAt} pace={pace} clock={clock}/>
