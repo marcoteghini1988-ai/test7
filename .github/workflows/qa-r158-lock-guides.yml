@@ -1,4 +1,4 @@
-name: R158 all 20 four-lock guides native audit
+name: R158 all four-lock guides settled scene audit
 on:
   push:
     branches: [qa/r158-lock-guides-audit]
@@ -8,8 +8,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [393,720]
-        group: [fulmine-luce,acqua-ombra,metallo-ghiaccio,vento-fuoco,terra-gravita]
+        include:
+          - width: 393
+            group: fulmine-luce
+          - width: 720
+            group: fulmine-luce
+          - width: 720
+            group: acqua-ombra
+          - width: 393
+            group: metallo-ghiaccio
+          - width: 720
+            group: metallo-ghiaccio
+          - width: 393
+            group: vento-fuoco
+          - width: 720
+            group: vento-fuoco
+          - width: 720
+            group: terra-gravita
     timeout-minutes: 14
     steps:
       - uses: actions/setup-node@v4
