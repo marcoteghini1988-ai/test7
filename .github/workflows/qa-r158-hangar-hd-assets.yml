@@ -1,0 +1,50 @@
+name: R158 collect exact Hangar native HD assets
+on:
+  push:
+    branches: [qa-r158-hangar-hd-assets]
+permissions:
+  contents: write
+  actions: read
+  checks: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /dist-stage/assets/index-4C3M3Nce.js
+            /qa-r158-hangar-hd/
+          sparse-checkout-cone-mode: false
+      - name: Await successful rendering of all three original actor banks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run watch 52410421379 --exit-status --interval 20
+          mkdir -p original-render-artifacts
+          gh run download 52410421379 --dir original-render-artifacts
+      - name: Collect exact 15 verified atlas/fallback assets
+        run: |
+          mkdir -p dist-stage/assets/r158-hangar-hd
+          for who in tessa rafi noran; do
+            root="original-render-artifacts/r158-hangar-hd-$who"
+            for j in 0 1 2 3; do
+              f=$(find "$root" -name "$who-r158-hd-$j.webp")
+              test -s "$f"
+              cp "$f" dist-stage/assets/r158-hangar-hd/
+            done
+            f=$(find "$root" -name "$who-r158-fallback.webp")
+            test -s "$f"
+            cp "$f" dist-stage/assets/r158-hangar-hd/
+            find "$root" -name '*report*.json' -exec cat {} \;
+          done
+          test $(find dist-stage/assets/r158-hangar-hd -name '*.webp' | wc -l) = 15
+          sha256sum dist-stage/assets/r158-hangar-hd/*.webp
+          git add --sparse -- dist-stage/assets/r158-hangar-hd/
+          git config user.name "Eclissi native QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "R158 exact native Hangar HD asset banks only"
+          git push origin HEAD:qa-r158-hangar-hd-assets
+          git show --format=fuller --stat HEAD
