@@ -1,0 +1,27 @@
+name: R158 all 20 four-lock guides native audit
+on:
+  push:
+    branches: [qa/r158-lock-guides-audit]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        group: [fulmine-luce,acqua-ombra,metallo-ghiaccio,vento-fuoco,terra-gravita]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          curl -fsSL --retry 7 --retry-all-errors 'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/scripts/staging/r158-lock-guides/qa.mjs' -o qa.mjs
+          node --check qa.mjs
+          CITIES=$(echo '${{ matrix.group }}' | tr '-' ',')
+          R134_SHA='6ed2063b97110d120f54bf94ba0e02a17d58d69e' R134_WIDTH=${{ matrix.width }} R134_CITIES="$CITIES" node qa.mjs /tmp/empty-r158 evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r158-locks-${{ matrix.group }}-${{ matrix.width }}
+          path: evidence
