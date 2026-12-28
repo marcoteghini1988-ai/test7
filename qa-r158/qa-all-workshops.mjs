@@ -1,23 +1,23 @@
 #!/usr/bin/env node
 import {createServer} from 'node:http';import {spawn} from 'node:child_process';
-import {existsSync,createReadStream,statSync,mkdirSync,writeFileSync,mkdtempSync,readFileSync} from 'node:fs';
+import {existsSync,createReadStream,statSync,mkdirSync,writeFileSync,mkdtempSync} from 'node:fs';
 import {resolve,join,extname} from 'node:path';import {tmpdir} from 'node:os';import assert from 'node:assert/strict';
-const dir=resolve(process.argv[2]||'dist-stage'),out=resolve(process.argv[3]||'r157-acqua-native'),publicRoot=resolve('public'),prefix='/test7/collaudo-gioco/';mkdirSync(out,{recursive:true});
+const dir=resolve(process.argv[2]||'dist-staging'),out=resolve(process.argv[3]||'r95-library-native'),publicRoot=resolve('public'),prefix='/test7/collaudo-gioco/';mkdirSync(out,{recursive:true});
 const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.mjs':'text/javascript','.glb':'model/gltf-binary','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg'};
-const pin=process.env.QA_BASE||'b8948149a47b3cab617addc7a9423bc659bcaeb6';
+const pin=process.env.R158_PIN||'b8948149a47b3cab617addc7a9423bc659bcaeb6';
 const root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/'+pin+'/dist-stage/';
-const map=JSON.parse(readFileSync(join(dir,'asset-map.json'),'utf8'));const cache=new Map();
+const map=await (await fetch(root+'asset-map.json')).json();
 const observed=new Set(),patched=new Set();
 const server=createServer(async(req,res)=>{try{
  const u=new URL(req.url,'http://127.0.0.1');if(!u.pathname.startsWith(prefix)){res.writeHead(404).end();return}
- const f=decodeURIComponent(u.pathname.slice(prefix.length))||'index.html';
+ let f=decodeURIComponent(u.pathname.slice(prefix.length))||'index.html';if(f.endsWith('/'))f+='index.html';
  const local=join(dir,f);
- if(local.startsWith(dir+'/')&&existsSync(local)&&statSync(local).isFile()){patched.add(f);observed.add(f);res.setHeader('content-type',type[extname(f)]||'application/octet-stream');createReadStream(local).pipe(res);return}
+ if(existsSync(local)){patched.add(f);observed.add(f);res.setHeader('content-type',type[extname(f)]||'application/octet-stream');createReadStream(local).pipe(res);return}
  const remote=map.shared[f]?.[0]||root+f.split('/').map(encodeURIComponent).join('/');
  const mime=map.shared[f]?.[1]||map.paths[f]||type[extname(f)]||'application/octet-stream';
- if(cache.has(f)){res.setHeader('content-type',mime);res.end(cache.get(f));return;}let rsp;for(let i=0;i<6;i++){rsp=await fetch(remote,{signal:AbortSignal.timeout(30000)}).catch(()=>null);if(rsp?.ok||rsp?.status===404)break;await new Promise(r=>setTimeout(r,200*(i+1)))}
+ let rsp;for(let i=0;i<6;i++){rsp=await fetch(remote,{signal:AbortSignal.timeout(30000)}).catch(()=>null);if(rsp?.ok||rsp?.status===404)break;await new Promise(r=>setTimeout(r,200*(i+1)))}
  if(!rsp?.ok){res.writeHead(rsp?.status||502).end();return}
- const buf=Buffer.from(await rsp.arrayBuffer());cache.set(f,buf);observed.add(f);res.setHeader('content-type',mime);res.end(buf)
+ const buf=Buffer.from(await rsp.arrayBuffer());observed.add(f);res.setHeader('content-type',mime);res.end(buf)
 }catch(e){res.writeHead(502).end()}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;
 const baseURL='http://127.0.0.1:'+port+prefix+'index.html?finale=1';const baseOrigin=new URL(baseURL).origin;
@@ -141,7 +141,13 @@ try{
  let points=[];for(const fy of [.48,.36,.25,.60,.7,.13,.8,.53,.42,.3,.2,.65,.76])for(const fx of [.5,.4,.6,.3,.7,.2,.8,.45,.55,.35,.65]){const xx=b.left+b.width*fx,yy=b.top+b.height*fy,t=d.elementFromPoint(xx,yy);if(xx>4&&yy>4&&xx<d.defaultView.innerWidth-4&&yy<d.defaultView.innerHeight-4&&a[(Math.floor(c.height*fy)*c.width+Math.floor(c.width*fx))*4+3]>100&&t&&!t.closest('button,#azioni-pannello'))points.push({x:dx+xx*sx,y:dy+yy*sy});}return points[offset]||null;}
  for(const fr of d.querySelectorAll('iframe'))try{if(fr.closest('[inert],[hidden],[aria-hidden=true]'))continue;const r=fr.getBoundingClientRect(),x=r.width/fr.offsetWidth||1,y=r.height/fr.offsetHeight||1;const ans=scan(fr.contentDocument,dx+(r.x+fr.clientLeft*x)*sx,dy+(r.y+fr.clientTop*y)*sy,sx*x,sy*y);if(ans)return ans;}catch{}return null;}return scan(document)})()`);
  async function selectBuilding(city,id){
-  for(let n=0;n<12;n++){const q=await fulminePoint(id,n*3);if(!q)continue;await tap(q);await sleep(450);if(await ev(`Boolean(${docExpr(city)}?.querySelector('#strutture img.edificio[data-edificio="${id}"]')?.dataset.inRilievo==='true')`))return;const close=await byText('^Chiudi$');if(close)await tap(close);}
+  await wait(async()=>await fulminePoint(id,0),'actual visible Fulmine building pixels',45000);
+  for(let n=0;n<16;n++){const q=await fulminePoint(id,n*2);if(!q)continue;await tap(q);await sleep(450);
+   const button=await touchRect('button.enter');
+   const chosen=await ev(`(()=>{const d=${docExpr(city)};if(!d)return false;const selected=d.querySelector('#strutture img.edificio[data-edificio="${id}"]');const tagged=d.querySelector('[data-r116-city-tag]:not([hidden])')?.textContent||'';return !!selected&&/Hangar workshop|Officina di Fulmine/i.test(tagged);})()`);
+   if(button&&chosen)return;
+   const close=await touchRect('button.close');if(close)await tap(close);
+  }
   throw Error('Building not visually selected '+id);
  }
  async function cancelQuote(rec,label,openSelector){
@@ -206,45 +212,28 @@ try{
  }
 
 
-
-const width=Number(process.env.R158_WIDTH||393),height=width===393?852:920;const city='ombra',citySel='iframe[data-territorio="ombra"]',rec={width,height,city,checks:[],result:'FAIL'};
-const evCity=expression=>ev('document.querySelector('+JSON.stringify(citySel)+').contentWindow.eval('+JSON.stringify(expression)+')');
-const get=side=>evCity(`(()=>{const d=document.querySelector('dialog.cdt-room[open]'),a=d?.querySelector('.r134-crew-layer[data-station="${side}"]');if(!a)return null;const p=a.parentElement.getBoundingClientRect(),r=a.querySelector('.r134-central-worker').getBoundingClientRect(),c=a.querySelector('canvas'),img=d.querySelector('.cdt-pane[data-view="${side}"] .cdt-paint');return {...a.dataset,box:r.toJSON(),surface:p.toJSON(),canvas:[c.width,c.height],image:img.currentSrc,hidden:a.hidden,phase:d.dataset.phase,chamber:d.dataset.chamber}})()`);
-const sample=async(side,task,mode)=>wait(async()=>{let x=await get(side);return x&&!x.hidden&&x.r134Task===task&&(!mode||x.r134Mode===mode)&&(task==='work'||task==='tool'?!!x.r134Contact:true)&&x},side+':'+task+':'+mode,90000);
-async function record(side,name,n=16,delay=160){const rows=[];for(let i=0;i<n;i++){const a=await get(side);rows.push(a);if(i===0||i===Math.floor(n/2)||i===n-1)await capture(width+'-'+side+'-'+name+'-room-'+i);await sleep(delay)}return rows}
-async function approve(sel){await tap(await wait(()=>touchRect(sel),'native deposit button'));for(let j=0;j<2;j++){const q=await wait(()=>byText('^(Usa .*Prism[ai]|Conferma|Use .*Prisms?|Confirm)$'),'payment approve',20000);await tap(q);await sleep(350);if(!(await evCity("!!document.querySelector('dialog.stage-prism-compact[open]')")))break}}
-try{
- await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
- await boot();
- await ev("(()=>{const k='eclissi-stage-2040-centrale-v1:Ombra',s=JSON.parse(localStorage.getItem(k)||'null')||{level:0,energy:0,credits:0,last:Date.now()/1000,revision:0,receipt:null};s.level=1;s.luceEnergyLevel=1;s.luceJobs={crediti:null,energia:null};localStorage.setItem(k,JSON.stringify(s));return true})()");
- await goCity('ombra');const building=await wait(()=>touchRect('button[data-edificio="central"],button[data-edificio="production"],button[data-edificio="centrale"],button[data-edificio="plant"]'),'Centrale Ombra exterior',30000);await tap(building);await sleep(650);
- const entry=await wait(async()=>{if(await rect('dialog.cdt-room[open]'))return {opened:true};const r=await touchRect('button.enter,button#enter')||await byText('^Entra$|^Enter$');return r?{entry:r}:null},'actual central entry or opened plant',15000);
- if(entry.entry&&!(await rect('dialog.cdt-room[open]'))){const live=await touchRect('button.enter,button#enter');if(live&&!(await rect('dialog.cdt-room[open]')))await tap(live);}
- await wait(()=>evCity("!!document.querySelector('dialog.cdt-room[open]')"),'native Central room',30000);
- async function finishGuide(){for(let k=0;k<8;k++){if(!await evCity("!!document.querySelector('[data-vt-resident-dialogue][open]')"))return;const b=await touchRect('[data-vt-resident-dialogue][open] button.jade-key,[data-vt-resident-dialogue][open] button');if(!b)break;await tap(b);await sleep(220)}}
- await finishGuide();
- for(const [i,side] of [[0,'crediti'],[1,'energia']]){
-  if(i){await swipe('dialog.cdt-room[open]');await wait(()=>evCity("document.querySelector('dialog.cdt-room')?.dataset.chamber==='energia'"),'native energy chamber');await finishGuide();}
-  const first=await sample(side,'work','deposito');const entryRows=[first];assert.equal(first.r158Rig,'native-whole-rotational-3d-hd');assert.deepEqual(first.canvas,[320,384]);await capture(width+'-'+side+'-native-work-initial');
-  const floor=side==='crediti'?.704:.709,workX=side==='crediti'?.198:.234,buildX=side==='crediti'?.404:.412;
-  const check=(a,x)=>{assert.ok(Math.abs(+a.r134Y-floor)<.006,'ground/upper platform '+JSON.stringify(a));assert.ok(Math.abs(+a.r134HandX-x)<.031,'physical valve/turbine/upper fastening contact '+JSON.stringify(a));assert.ok(+a.r134ContactGap<15,'actual projected hand gap '+JSON.stringify(a));assert.equal(a.r158Rig,'native-whole-rotational-3d-hd');assert.deepEqual(a.canvas,[320,384]);};
-  check(first,workX);const work=await record(side,'work',15,180);
-  const hits=work.filter(x=>x?.r134Contact&&x.r134Task==='work');assert.ok(hits.length>=3&&new Set(hits.map(x=>x.r134Frame)).size>=3,'native inspection motion');
-  for(const a of hits)check(a,workX);
-  await approve('.cdt-button[aria-label*="Migliora"]:not([hidden])');
-  const build=await sample(side,'tool','costruzione');assert.equal(build.r134Station,'1');check(build,buildX);
-  const tool=await record(side,'tool',15,180);const fasten=tool.filter(x=>x?.r134Contact&&x.r134Task==='tool');assert.ok(fasten.length>=3&&new Set(fasten.map(x=>x.r134Frame)).size>=3,'native tool motion');for(const a of fasten)check(a,buildX);
-  const bodyRows=[...entryRows,...work,...tool].filter(a=>a?.r134Ready==='true');assert.ok(Math.max(...bodyRows.map(x=>x.box.width))-Math.min(...bodyRows.map(x=>x.box.width))<.2,'no width deformation');assert.ok(Math.max(...bodyRows.map(x=>x.box.height))-Math.min(...bodyRows.map(x=>x.box.height))<.2,'no height deformation');
-  assert.ok(bodyRows.every(x=>Math.abs(x.box.width/x.box.height-320/384)<.015),'whole-body aspect ratio maintained');
-  const metrics=await evCity(`(()=>{const c=document.querySelector('.r134-crew-layer[data-station="${side}"] canvas'),a=c.getContext('2d').getImageData(0,0,c.width,c.height).data,w=c.width,h=c.height,seen=new Uint8Array(w*h),groups=[];let total=0,x0=w,x1=0,y0=h,y1=0;for(let i=0;i<w*h;i++)if(a[i*4+3]>32){total++;let x=i%w,y=i/w|0;x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1);if(seen[i])continue;let stack=[i],size=0;seen[i]=1;while(stack.length){let k=stack.pop();size++;let x=k%w,y=k/w|0;for(let n of [x>0?k-1:-1,x<w-1?k+1:-1,y>0?k-w:-1,y<h-1?k+w:-1])if(n>=0&&!seen[n]&&a[n*4+3]>32){seen[n]=1;stack.push(n)}}groups.push(size)}return{w,h,total,bounds:[x0,y0,x1,y1],largest:Math.max(...groups),groups:groups.sort((a,b)=>b-a).slice(0,4)}})()`);
-  assert.ok(metrics.total>1000&&metrics.largest/metrics.total>.96,'intact whole native silhouette '+JSON.stringify(metrics));assert.ok(metrics.bounds[0]>=2&&metrics.bounds[2]<318&&metrics.bounds[3]>=378,'ground registered complete body '+JSON.stringify(metrics));
-  const assets=await evCity("performance.getEntriesByType('resource').map(e=>e.name).filter(s=>s.includes('/r158-native/ombra/art/'))");assert.ok(assets.some(u=>u.includes('ombra-'+side+'-')),'actual HD atlases loaded');
-  await approve('.cdt-button:not([hidden]):not([disabled]):not([aria-label*="Migliora"])');
-  await wait(()=>evCity("document.querySelector('.cdt-pane[data-view="+side+"]')?.dataset.r134Level==='2'"),'actual L2 completed',30000);
-  await sample(side,'work','deposito');await capture(width+'-'+side+'-level2-resumed');
-  rec.checks.push({side,entryRows,work,tool,metrics,assets,completed:true});
- }
- assert.ok(!errors.some(x=>/TypeError|ReferenceError|Invalid hook call/.test(x)),JSON.stringify(errors));rec.result='PASS';
-}catch(e){rec.error=String(e);console.error('FAIL',rec.error);await capture(width+'-error').catch(()=>{});throw e}
-finally{rec.errors=errors;console.log(JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2))}
-}finally{try{socket?.close()}catch{}proc.kill();server.close();}
+ const city=process.env.R158_CITY||'metallo';const width=Number(process.env.R158_WIDTH||393),height=width===393?852:920;const rec={width,height,fixtureOnly:true,steps:[],errors:[]};
+ const snap=()=>ev(`(()=>{const t=${docExpr(city)},fr=t?.querySelector('dialog.officina-urbana-staging[open] iframe'),d=fr?.contentDocument;if(!d)return null;const cell=d.querySelector('.bay-cell[aria-hidden=false]'),a=cell?.querySelector('.r55-workshop-technician'),c=a?.querySelector('canvas'),v=d.defaultView;if(!a||!c)return null;const r=a.getBoundingClientRect(),ctx=c.getContext('2d'),im=ctx.getImageData(0,0,c.width,c.height).data;let minX=c.width,minY=c.height,maxX=-1,maxY=-1,n=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){if(im[(y*c.width+x)*4+3]>35){minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);n++}}let hand=null;if(a.dataset.task==='banco'){const left=a.dataset.lato==='sinistra';let best=left?c.width:-1;for(let y=Math.round(c.height*.40);y<Math.round(c.height*.67);y++)for(let x=0;x<c.width;x++){const i=(y*c.width+x)*4,R=im[i],G=im[i+1],B=im[i+2];if(im[i+3]>100&&R>G+9&&G>B+5&&R>85&&(left?x<best:x>best)){best=x;hand=[r.x+x/c.width*r.width,r.y+y/c.height*r.height];}}}const guide=d.querySelector('#r131-workshop-guide[open]'),pic=guide?.querySelector('img');return{hand,feet:[r.x+r.width*.5,r.y+r.height*.913],stature:(maxY-minY)/c.height*r.height,city:a.dataset.city,side:a.dataset.side,art:a.dataset.r131Art,task:a.dataset.task,lato:a.dataset.lato,frame:Number(a.dataset.nativeFrame),ready:a.dataset.ready,canvas:[c.width,c.height],bounds:[minX,minY,maxX,maxY,n],rect:r.toJSON(),cssHeight:v.getComputedStyle(a).height,inlineHeight:a.style.getPropertyValue('--tech-height'),computedHeight:v.getComputedStyle(a).getPropertyValue('--tech-height'),cellRect:cell.getBoundingClientRect().toJSON(),rules:[...d.styleSheets].flatMap(sh=>{try{return [...sh.cssRules].filter(r=>r.cssText?.includes('r55-workshop-technician')&&r.cssText?.includes('height:')).map(r=>r.cssText.slice(0,250));}catch{return[]}}),visible:v.getComputedStyle(a).visibility,frVisible:t.defaultView.getComputedStyle(fr).visibility,stage:d.querySelector('#stage')?.dataset.arrival,frameW:v.innerWidth,frameH:v.innerHeight,guide:guide&&{side:guide.dataset.side,text:guide.textContent,img:pic?.src,imgW:pic?.naturalWidth},button:cell.querySelector('.bay-machine')?.getAttribute('aria-expanded'),title:d.querySelector('#luce-workshop-title')?.textContent}})()`);
+ const waitSide=side=>wait(async()=>{const x=await snap();return x?.side===side&&x.art==='r158'&&x.ready==='true'&&x.frVisible==='visible'&&x.stage==='ready'?x:null},'native active '+side+' worker',40000);
+ async function guide(side){let x=await wait(async()=>{const s=await snap();return s?.guide?.side===side&&s.guide.imgW>0?s:null},'native first-access guide '+side,15000);assert.ok(x.guide.img.includes('/r158-native/'+city+'/portrait-'+side+'.webp'));assert.ok(x.guide.text.toLowerCase().includes(({metallo:'metallo',ghiaccio:'ghiaccio',ombra:'ombra',vento:'vento',fuoco:'fuoco',terra:'terra',gravita:'gravità'})[city]));await capture(width+'-'+side+'-guide');await safeTap('#r131-workshop-guide button.jade-key');await wait(async()=>!(await snap())?.guide,'dismiss guide');return x.guide;}
+ async function motion(side){let x=await waitSide(side);const rec={side,first:x,guide:await guide(side),samples:[],pics:[],contact:[]};let end=Date.now()+55000,lastTask='',lowest=Infinity,highest=-Infinity;const ids=new Set(),tasks=new Set();do{let s=await snap();if(s?.side===side&&s.art==='r158'&&s.ready==='true'){assert.deepEqual(s.canvas,[336,448]);assert.ok(s.bounds[4]>9000&&s.bounds[0]>=0&&s.bounds[2]<336&&s.bounds[1]>0&&s.bounds[3]<448,'uncropped native whole-body cel');assert.ok(s.rect.left>-.5&&s.rect.right<=s.frameW+.5,'full tile visible');assert.ok(Math.abs(s.rect.width/s.rect.height-.75)<.02,'native aspect');assert.ok(s.stature>50&&s.stature<240,'unchanged existing scene scale');ids.add(s.frame);tasks.add(s.task);lowest=Math.min(lowest,s.rect.left);highest=Math.max(highest,s.rect.left);if(s.task!==lastTask){lastTask=s.task;rec.samples.push(s);await capture(width+'-'+side+'-'+s.task+'-'+sampleCount++);}if(s.task==='banco'&&s.frame>=24&&s.frame<=40&&s.hand&&!rec.contact.some(a=>a.lato===s.lato)){rec.contact.push(s);await capture(width+'-'+side+'-contact-'+s.lato);}if(tasks.has('banco')&&tasks.has('giro')&&tasks.has('passaggio')&&ids.size>=26&&rec.contact.length===2)break;}await sleep(85)}while(Date.now()<end);rec.frameCount=ids.size;rec.tasks=[...tasks];rec.xSpan=highest-lowest;assert.ok(ids.size>=26,'native poses');assert(tasks.has('banco')&&tasks.has('giro')&&tasks.has('passaggio'),'native motion phases');assert.equal(rec.contact.length,2,'two working sides');return rec;}
+ let sampleCount=0;
+ try{
+ await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+ await goCity(city,true);await dismissGreeting();await closeMapIfOpen();
+ await safeTap('button.edificio[data-edificio=workshop]',30000);await sleep(700);
+ let open=await rect('dialog.officina-urbana-staging[open]');if(!open){await safeTap('button.enter',20000);}
+ await wait(()=>rect('#inside:not([hidden]) #stage'),'actual optical workshop',45000);
+ // The stock workshop's initial active bay is Supporto; honor saved state if different.
+ let first=await wait(async()=>{const x=await snap();return x?.ready==='true'&&x.frVisible==='visible'&&x.stage==='ready'?x:null},'actual optical worker visible',45000);let other=first.side==='support'?'mother':'support';rec.steps.push(await motion(first.side));
+ // Actual ordinary navigation button, then other station.
+ await safeTap(other==='mother'?'#motherTab':'#supportTab');await waitSide(other);rec.steps.push(await motion(other));
+ // The actual machine button must still open its existing owned catalog.
+ await safeTap(other==='mother'?'#motherMachine':'#supportMachine');await sleep(650);const detail=await details();rec.machineInteraction=detail;await capture(width+'-machine-catalog');
+ const machineVis=await ev(`(()=>{const d=${docExpr(city)}?.querySelector('dialog.officina-urbana-staging[open] iframe')?.contentDocument;if(!d)return null;return [...d.querySelectorAll('dialog[open],iframe')].map(e=>({id:e.id,title:e.getAttribute('title'),text:(e.textContent||'').slice(0,400),visible:e.getBoundingClientRect().width>0}))})()`);rec.catalog=machineVis;let machineState=await snap();assert.equal(machineState.button,'true','native machine chooser expanded');rec.machineExpanded=machineState.button;
+ await safeTap(other==='mother'?'#motherMachine':'#supportMachine');await sleep(250);
+ await safeTap('button[data-r112-catalog-trigger]');await wait(()=>rect('dialog.r112-owned-catalog[open]'),'real owned machine catalog',15000);await sleep(1000);await capture(width+'-owned-machine-catalog');rec.ownedCatalog=true;
+ rec.result='PASS';
+ }catch(e){rec.result='FAIL';rec.error=String(e);await capture(width+'-failure').catch(()=>{});rec.diagnostics=await details().catch(()=>null);}
+ rec.errors=errors;rec.dialogs=dialogs;if(errors.length)rec.result='FAIL';rec.observed=[...observed].filter(x=>x.includes('/officine/'));rec.patched=[...patched];console.log('R158 regional workshop',JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));if(rec.result!=='PASS')process.exitCode=1;
+ }finally{socket?.close();proc.kill();server.close();}
