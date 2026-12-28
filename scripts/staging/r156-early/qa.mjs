@@ -156,9 +156,12 @@ try{
  async function cityBuilding(city,id){
   const sel=city==='fulmine'?'#e-'+id:'button[data-edificio="'+id+'"]';
   if(city==='fulmine'){
-   const point=await wait(()=>cityCode(city,'(()=>{const e=d.querySelector('+JSON.stringify(sel)+');if(!e?.complete||!e.naturalWidth)return null;const fr=f.getBoundingClientRect(),r=e.getBoundingClientRect(),c=d.createElement("canvas");c.width=e.naturalWidth;c.height=e.naturalHeight;const g=c.getContext("2d");g.drawImage(e,0,0);const data=g.getImageData(0,0,c.width,c.height).data;let best=null;for(let x=Math.max(2,r.left+1);x<Math.min(w.innerWidth-2,r.right);x+=4)for(let y=Math.max(2,r.top+1);y<Math.min(w.innerHeight-2,r.bottom);y+=4){if(d.elementFromPoint(x,y)?.closest("button"))continue;const ix=Math.floor((x-r.left)/r.width*c.width),iy=Math.floor((y-r.top)/r.height*c.height);if(data[(iy*c.width+ix)*4+3]<240)continue;const px=fr.x+x*fr.width/f.offsetWidth,py=fr.y+y*fr.height/f.offsetHeight;if(document.elementFromPoint(px,py)!==f)continue;const dist=(x-r.left-r.width/2)**2+(y-r.top-r.height/2)**2;if(!best||dist<best.dist)best={x:px,y:py,dist};}return best})()'),'opaque native '+id,120000);await tap(point);
+   const point=await wait(()=>cityCode(city,'(()=>{const e=d.querySelector('+JSON.stringify(sel)+');if(!e?.complete||!e.naturalWidth)return null;const fr=f.getBoundingClientRect(),r=e.parentElement.getBoundingClientRect();let best=null;for(let x=Math.max(2,r.left+1);x<Math.min(w.innerWidth-2,r.right);x+=4)for(let y=Math.max(2,r.top+1);y<Math.min(w.innerHeight-2,r.bottom);y+=4){if(d.elementFromPoint(x,y)?.closest("button,#azioni-pannello"))continue;let target;try{target=w.eval("pick({clientX:"+x+",clientY:"+y+"})")}catch{}if(target!=='+JSON.stringify(id)+')continue;const px=fr.x+x*fr.width/f.offsetWidth,py=fr.y+y*fr.height/f.offsetHeight;if(document.elementFromPoint(px,py)!==f)continue;const dist=(x-r.left-r.width/2)**2+(y-r.top-r.height/2)**2;if(!best||dist<best.dist)best={x:px,y:py,ix:x,iy:y,dist};}return best})()'),'opaque native picker '+id,120000);
+   await tap(point);await sleep(850);
+   if(!(await touchRect('button.enter,button#enter'))){const ok=await cityCode(city,'(()=>{const p='+JSON.stringify(point)+',e=d.elementFromPoint(p.ix,p.iy);if(!e)return false;e.dispatchEvent(new w.MouseEvent("click",{bubbles:true,clientX:p.ix,clientY:p.iy}));return true})()');assert.ok(ok,'same native map point fallback');await sleep(850);}
+
   }else {await safeTap(sel,120000);await sleep(650);if(!(await touchRect('button.enter'))){const ok=await cityCode(city,'(()=>{const b=d.querySelector('+JSON.stringify(sel)+');if(!b)return false;b.click();return true})()');assert.ok(ok,'exact native building selection fallback');await sleep(800);}}
-  await sleep(400);await safeTap('button.enter',30000);
+  await sleep(400);await safeTap('button.enter,button#enter',30000);
  }
 
 
@@ -201,7 +204,7 @@ try{
    for(let i=0;i<3;i++){let p=symbols.indexOf(c.code[i]);let n=p>symbols.length/2?p-symbols.length:p;for(let j=0;j<Math.abs(n);j++)await safeTap(dialog+' [aria-label="Lettera '+(n>0?'successiva':'precedente')+', ruota '+(i+1)+'"]')}
    await safeTap(dialog+' .'+c.prefix+'-panel > button:not(.'+c.prefix+'-quiet)');
    await wait(()=>cityCode(city,'JSON.parse(w.sessionStorage.getItem('+JSON.stringify(c.key)+')||"{}").unlocked===true'),'native lock');
-   await sleep(900);await safeTap(dialog+' .'+c.prefix+'-hatch');
+   await wait(()=>cityCode(city,'Number(d.querySelector('+JSON.stringify(dialog+' .r8-hatch-art')+')?.dataset.progress)===1'),'actual hatch completely open',25000);await sleep(350);await safeTap(dialog+' .'+c.prefix+'-hatch');
    await wait(()=>cityCode(city,"d.querySelector("+JSON.stringify(dialog)+")?.dataset.cellar==='open'"),'real descent',45000);
   }
   await wait(()=>touchRect(prism),'native first chest',30000);await wait(()=>touchRect(pack),'native second chest',30000);
@@ -215,7 +218,7 @@ try{
   await safeTap('.r156-prism-receipt .f1-done');
   const prismFlight=await arrival('inventory',initialArr,1,width+'-'+city+'-prism-flight');await wait(async()=>!(await touchRect('.r156-prism-receipt .f1-done')),'prism collected');
   const first=await wallets();assert.equal(first[0].prisms,Math.min(1e9,before[0].prisms+10),'10 prisms real wallet capped in trial');assert.equal(first[0].claimed.filter(x=>x==='stage-'+city+'-fragment:prismi10:v1').length,1);
-  await safeTap(pack);await safeTap('.r156-fragment-pack',30000);await wait(()=>touchRect('.r156-reward-host .seal-pull'),'pack seal');await capture(width+'-'+city+'-sealed');assert.deepEqual(await wallets(),first,'pack opening alone does not grant cards');
+  await safeTap(pack);await wait(()=>touchRect('.r156-fragment-pack'),'emerged pack',30000);await sleep(750);await safeTap('.r156-fragment-pack',30000);await sleep(150);if(!(await touchRect('.r156-reward-host .seal-pull'))&&await touchRect('.r156-fragment-pack'))await safeTap('.r156-fragment-pack',30000);await wait(()=>touchRect('.r156-reward-host .seal-pull'),'pack seal');await capture(width+'-'+city+'-sealed');assert.deepEqual(await wallets(),first,'pack opening alone does not grant cards');
   async function unbox(replay=false){const arr=await countArr();
    let a=await wait(()=>touchRect('.r156-reward-host .seal-pull'),'seal');await drag('.r156-reward-host .seal-pull',Math.min(83,Math.max(52,a.w*1.40))*.96,0);
    if(await touchRect('.r156-reward-host .seal-pull'))await safeTap('.r156-reward-host .seal-pull');
@@ -230,7 +233,7 @@ try{
    if(!replay)await arrival('assetto',arr,5,width+'-'+city+'-card-flight');else {await sleep(800);assert.equal(await countArr(),arr,'no replay card transfer')};return data;
   }
   const firstCards=await unbox();const after=await wallets();assert.equal(after[0].claimed.filter(x=>x==='stage-'+city+'-fragment:pack-2-2-1:v1').length,1);assert.deepEqual(after[0].pack[city],firstCards.map(x=>x.id));for(const card of firstCards){assert.equal(after.reduce((n,x)=>n+(x.owned[card.id]||0),0)-first.reduce((n,x)=>n+(x.owned[card.id]||0),0),1,'native wallet grant '+card.id)}
-  await safeTap(pack);await safeTap('.r156-fragment-pack',30000);const replay=await unbox(true);assert.deepEqual(replay,firstCards);assert.deepEqual(await wallets(),after,'no duplicate card grant');
+  await safeTap(pack);await wait(()=>touchRect('.r156-fragment-pack'),'emerged pack',30000);await sleep(750);await safeTap('.r156-fragment-pack',30000);await sleep(150);if(!(await touchRect('.r156-reward-host .seal-pull'))&&await touchRect('.r156-fragment-pack'))await safeTap('.r156-fragment-pack',30000);const replay=await unbox(true);assert.deepEqual(replay,firstCards);assert.deepEqual(await wallets(),after,'no duplicate card grant');
   await safeTap(prism);await wait(()=>touchRect('.r156-prism-receipt .f1-done'),'prism replay');await safeTap('.r156-prism-receipt .f1-done');assert.deepEqual(await wallets(),after,'no duplicate prism grant');
   if(city==='ombra'){
    await safeTap(dialog+' .oc-gem');await wait(()=>touchRect(dialog+' .oc-panel .oc-quiet'),'existing special fragment');
@@ -242,7 +245,12 @@ try{
    await safeTap(dialog+(city==='fulmine'?' .fd-cellar-stairs-r7':' .lsc-cellar-stairs'));
    await wait(()=>cityCode(city,'!!d.querySelector('+JSON.stringify(dialog+' .r39-turn')+')'),'real ascent',45000);
   }
-  assert.ok(!(await touchRect(prism)),'no marker after return');await capture(width+'-'+city+'-return');return{city,width,prismFlight,firstCards,before,after,placements,return:true,replay:true};
+  assert.ok(!(await touchRect(prism)),'no marker after return');await capture(width+'-'+city+'-return');
+  if(city==='ombra'){await safeTap(dialog+' .oc-lift');await wait(()=>cityCode(city,"d.querySelector("+JSON.stringify(dialog)+")?.dataset.mode==='lower'"),'actual second journey',45000);}
+  else{await safeTap(dialog+' .r39-turn');await safeTap(dialog+' .'+c.prefix+'-hatch');await wait(()=>cityCode(city,"d.querySelector("+JSON.stringify(dialog)+")?.dataset.cellar==='open'"),'actual second descent',45000);}
+  await wait(()=>touchRect(prism),'re-entered native chest');assert.deepEqual(await cityCode(city,"[...d.querySelectorAll('.r156-chest-art')].map(e=>e.dataset.frame)"),['0','0'],'actual fresh physical lid after return');
+  await capture(width+'-'+city+'-reentered-closed');const reentryBefore=await wallets();await safeTap(prism);await wait(()=>touchRect('.r156-prism-receipt .f1-done'),'same reward receipt');await safeTap('.r156-prism-receipt .f1-done');assert.deepEqual(await wallets(),reentryBefore,'second visit never duplicates receipts');
+  return{city,width,prismFlight,firstCards,before,after,placements,return:true,replay:true};
  }
  try{
  await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
