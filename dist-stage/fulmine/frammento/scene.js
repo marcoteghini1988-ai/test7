@@ -242,6 +242,10 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
  const guideKey='eclissi.collaudo.fulmine.guide-serrature.v1.';
  const guideSeen=new Set(),guideButtons=new Map();
  let guideCurrent=null;
+ const guideMedia=matchMedia('(prefers-reduced-motion: reduce)');
+ const guideArt=(art,still)=>new URL('../../campagna/lock-guides/r142/fulmine-'+(art==='common'?'comune':'speciale')+(still?'-still':'-inspect')+'.webp',base).href;
+ function guideMotion(){for(const [id,b] of guideButtons){const img=b.querySelector('img.f1-r132-figure');if(!img)continue;const room=b.closest('.f1-world');const still=guideMedia.matches||document.hidden||!el.open||!!room?.inert||guideCurrent!==null||!!room?.querySelector('.f1-unbox,.f1-resources,.f1-sample,.f1-inspect')||(room?.dataset.fase!=null&&room.dataset.fase!=='inizio');const next=guideArt(b.dataset.art,still);if(img.src!==next)img.src=next;img.dataset.r142Pose=still?'study-still':'study-motion';}}
+ const guideWatch=new MutationObserver(guideMotion);guideWatch.observe(el,{subtree:true,childList:true,attributes:true,attributeFilter:['inert','data-fase','open']});guideMedia.addEventListener('change',guideMotion);document.addEventListener('visibilitychange',guideMotion);el.addEventListener('close',()=>{guideWatch.disconnect();guideMedia.removeEventListener('change',guideMotion);document.removeEventListener('visibilitychange',guideMotion);},{once:true});
  const guideLayer=create('div','vt-resident-layer f1-r132-guide-layer');guideLayer.dataset.r132LockGuide='1';el.append(guideLayer);
  const speech=label(create('section','vt-resident-speech f1-r132-speech'),'Dialogo del custode');speech.hidden=true;
  const portrait=create('span','vt-resident-portrait f1-r132-portrait');portrait.setAttribute('aria-hidden','true');
@@ -251,19 +255,19 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
  copy.append(name,quote,continueGuide);speech.append(portrait,copy);guideLayer.append(speech);
  function hasSeen(id){if(guideSeen.has(id))return true;try{return localStorage.getItem(guideKey+id)==='1';}catch{return false;}}
  function rememberGuide(id){guideSeen.add(id);try{localStorage.setItem(guideKey+id,'1');}catch{}}
- function closeGuide(){if(guideCurrent)guideButtons.get(guideCurrent)?.setAttribute('aria-expanded','false');guideCurrent=null;speech.hidden=true;guideLayer.dataset.speaking='false';}
+ function closeGuide(){if(guideCurrent)guideButtons.get(guideCurrent)?.setAttribute('aria-expanded','false');guideCurrent=null;speech.hidden=true;guideLayer.dataset.speaking='false';guideMotion();}
  function openGuide(id){
   const g=guides[id];if(!g)return;
   if(guideCurrent!==id)closeGuide();
   guideCurrent=id;name.textContent=g.name;quote.textContent=g.quote;
   portrait.dataset.art=g.art;speech.setAttribute('aria-label','Dialogo con '+g.name);
-  guideButtons.get(id)?.setAttribute('aria-expanded','true');speech.hidden=false;guideLayer.dataset.speaking='true';rememberGuide(id);
+  guideButtons.get(id)?.setAttribute('aria-expanded','true');speech.hidden=false;guideLayer.dataset.speaking='true';rememberGuide(id);guideMotion();
  }
  continueGuide.addEventListener('click',()=>{const id=guideCurrent;closeGuide();guideButtons.get(id)?.focus({preventScroll:true});});
  function mountGuide(spec,plate,world){
   const g=guides[spec.id];if(!g)return;
   const b=makeButton('f1-r132-custode',g.label+' · Parla con '+g.name);b.title=g.name;b.dataset.art=g.art;b.setAttribute('aria-expanded','false');
-  const figure=create('span','f1-r132-figure');figure.setAttribute('aria-hidden','true');b.append(figure);plate.append(b);guideButtons.set(spec.id,b);
+  const figure=create('img','f1-r132-figure');figure.alt='';figure.draggable=false;figure.setAttribute('aria-hidden','true');figure.addEventListener('error',()=>{const fallback=create('span','f1-r132-figure');fallback.setAttribute('aria-hidden','true');figure.replaceWith(fallback);},{once:true});b.append(figure);plate.append(b);guideButtons.set(spec.id,b);guideMotion();
   b.addEventListener('click',()=>{
    if(active!==spec.index||world.inert||world.querySelector('.f1-unbox,.f1-resources,.f1-sample,.f1-inspect')||['innesto','scarica','apertura','salita','solleva'].includes(world.dataset.fase))return;
    if(guideCurrent===spec.id)closeGuide();else openGuide(spec.id);
