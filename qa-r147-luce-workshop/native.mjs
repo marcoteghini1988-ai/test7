@@ -4,7 +4,7 @@ import {existsSync,createReadStream,statSync,mkdirSync,writeFileSync,mkdtempSync
 import {resolve,join,extname} from 'node:path';import {tmpdir} from 'node:os';import assert from 'node:assert/strict';
 const dir=resolve(process.argv[2]||'dist-staging'),out=resolve(process.argv[3]||'r95-library-native'),publicRoot=resolve('public'),prefix='/test7/collaudo-gioco/';mkdirSync(out,{recursive:true});
 const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.mjs':'text/javascript','.glb':'model/gltf-binary','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg'};
-const pin='352f8e58f228c4541fca3cf87b84dde3ce5a4955';
+const pin='912119358013ef8694661cf8e1c8093016b226d9';
 const root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/'+pin+'/dist-stage/';
 const map=await (await fetch(root+'asset-map.json')).json();
 const observed=new Set(),patched=new Set();

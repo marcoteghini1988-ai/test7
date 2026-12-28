@@ -8,7 +8,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const MODEL = {
  // [left x, left foot, right x, right foot, back-aisle depth, tile height, palette, bench roles]
  fulmine:{support:[21,56.9,79,56.6,1.8,13.4,'tessa','connettori e bobine'],mother:[21,56.9,79,56.6,1.8,13.8,'nora','alimentazione e diagnostica']},
- luce:{support:[20,56.2,80,56.1,1.4,13.6,'tessa','lenti e dispositivi ottici'],mother:[20,56.2,80,56.1,1.4,13.9,'nora','calibrazione e diagnostica']},
+ luce:{support:[25,59.2,75,59.1,2.4,13.6,'tessa','lenti e dispositivi ottici'],mother:[25,59.2,75,59.1,2.4,13.9,'nora','calibrazione e diagnostica']},
  acqua:{support:[23,58.8,77,58.9,2.1,14.1,'nora','pressione e valvole'],mother:[21,55.8,79,55.7,1.3,13.9,'tessa','circuiti idraulici']},
  metallo:{support:[21,59.0,79,58.9,1.4,14.1,'rafi','utensili e alimentazione'],mother:[20,59.1,80,59.1,1.4,14.1,'nora','diagnostica e saldatura']},
  ombra:{support:[21,59.0,79,59.1,1.4,13.6,'nora','rilevatori a campo schermato'],mother:[21,59.1,79,59.3,1.6,14.0,'tessa','banchi schermati']},
