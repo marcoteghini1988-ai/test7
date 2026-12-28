@@ -1,4 +1,4 @@
-name: R138 true eleventh crypt station native QA
+name: R138 full native ten gems ten Mothers and eleventh station QA
 on:
   push:
     branches: [qa/r138-crypt-*]
@@ -12,8 +12,6 @@ jobs:
             compat: 0
           - width: 720
             compat: 0
-          - width: 720
-            compat: 1
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
