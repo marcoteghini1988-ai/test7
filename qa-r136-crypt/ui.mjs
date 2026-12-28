@@ -123,6 +123,6 @@ try{
   await send('Page.navigate',{url:local});await startPage();assert.equal((await state()).progress.length,10);await visitGate();await wait(()=>touchRect('[data-r136-replay-button]'),'persistent door');await capture('door-persistent-'+width);
   assert.ok(!errors.some(x=>/Cannot redefine property|Invalid hook call|TypeError|ReferenceError/.test(x)),JSON.stringify(errors));
   console.log('R131 PASS native Crypt gate 9/10, 10 gems 9 mothers, all sockets persist, stale reset, clue gate, wrong reset, correct ten actual native placements, no charges, portal and reload persistence',width,height,compat);
-  writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2));}
+  writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2));
  }catch(e){try{report.error=String(e);report.diagnostics=await ev(`(()=>({text:document.body?.innerText?.slice(0,2500),entry:document.querySelector('script[type=module]')?.src,worker:navigator.serviceWorker.controller?.scriptURL,root:document.querySelector('#root')?.childElementCount,buttons:[...document.querySelectorAll('button')].map(b=>({label:b.getAttribute('aria-label'),class:b.className,text:b.innerText})).slice(0,50),status:window.EclissiAnelloCripta?.puzzleStatus()}))()`)}catch{}try{await capture('failure-'+width)}catch{}writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));throw e;}
 }finally{socket?.close();proc.kill();server.close();}
