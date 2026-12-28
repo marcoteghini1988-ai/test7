@@ -1,0 +1,27 @@
+name: R143 Luce whole-pose material render
+on:
+  push:
+    branches: [qa/r143-luce-render]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/staging/r143-central-luce/
+            /dist-stage/campagna/centrali/r134-crew/motion.json
+            /dist-stage/campagna/centrali/r134-crew/art/luce-*.webp
+            /dist-stage/fulmine/residenti/arte/cf79/ennio-*.webp
+            /dist-stage/fulmine/residenti/arte/cf79/mira-*.webp
+            /dist-stage/fulmine/residenti/arte/cf80/ennio-*.webp
+            /dist-stage/fulmine/residenti/arte/cf80/mira-*.webp
+      - run: pip install pillow numpy
+      - run: python scripts/staging/r143-central-luce/render.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r143-luce-motion
+          path: r143-luce-motion/
