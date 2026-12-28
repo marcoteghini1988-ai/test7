@@ -79,9 +79,9 @@ try{
    const full=await state();assert(Math.abs(full.yaw-Math.PI*2)<.08,'full rotation by repeated swipes: '+full.yaw);await capture(city+'-'+width+'-fullturn');
    const boss1=await rect(sel+' .fa-boss-hit');if(boss0&&boss1)assert(Math.hypot(boss0.x-boss1.x,boss0.y-boss1.y)<1,'boss position unchanged');
    if(city==='fulmine'){
-    const deadline=Date.now()+14000;let flash=false,clear=false;
-    while(Date.now()<deadline&&!(flash&&clear)){const frame=await ev(`(()=>{const f=document.querySelector('iframe').contentDocument.querySelector('dialog.fa-room[open] .fa-orbit');return {rain:f.dataset.r145Rain,lightning:f.dataset.r145Lightning,img:f.toDataURL('image/png')};})()`);assert(frame.rain==='moving','live rain');if(frame.lightning==='active'&&!flash){flash=true;writeFileSync(join(out,city+'-'+width+'-flash-field.png'),Buffer.from(frame.img.split(',')[1],'base64'));await capture(city+'-'+width+'-flash');}if(frame.lightning==='absent'&&!clear){clear=true;writeFileSync(join(out,city+'-'+width+'-clear-field.png'),Buffer.from(frame.img.split(',')[1],'base64'));await capture(city+'-'+width+'-clear');}await sleep(55);}
-    assert(flash&&clear,'short visible lightning and completely absent between discharges');
+    // Observe at animation-frame cadence; avoid encoding a large PNG on every poll.
+    const proof=await ev(`new Promise(resolve=>{const f=document.querySelector('iframe').contentDocument.querySelector('dialog.fa-room[open] .fa-orbit'),end=performance.now()+35000,out={flash:null,clear:null,rain:null};function sample(){out.rain=f.dataset.r145Rain;const state=f.dataset.r145Lightning;if(state==='active'&&!out.flash)out.flash=f.toDataURL('image/png');if(state==='absent'&&!out.clear)out.clear=f.toDataURL('image/png');if(out.flash&&out.clear||performance.now()>=end)resolve(out);else requestAnimationFrame(sample)}sample()})`);
+    assert.equal(proof.rain,'moving','live rain');assert(proof.flash&&proof.clear,'short visible lightning and completely absent between discharges');for(const mode of ['flash','clear'])writeFileSync(join(out,city+'-'+width+'-'+mode+'-field.png'),Buffer.from(proof[mode].split(',')[1],'base64'));await capture(city+'-'+width+'-weather');
    }
    s={...s,near:initial.field.y/initial.view.h,yaw:full.yaw};
   }
