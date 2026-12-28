@@ -1,0 +1,24 @@
+name: R141 painted architectural shop upgrades render
+on:
+  push:
+    branches: [qa/r141-shop-arch-render]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r141-shop-arch
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow
+      - run: python scripts/staging/r141-shop-arch/render.py scripts/staging/r141-shop-arch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r141-shop-architectural-plates
+          path: scripts/staging/r141-shop-arch
+          retention-days: 7
