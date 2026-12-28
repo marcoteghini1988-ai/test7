@@ -1,1 +1,0 @@
-Proposta separata. Quote preliminari; linee campionate in metri. Eseguire python3 verifica.py Osservatorio-04.zip dopo aver estratto lo script. Proprietà futura: src/overhaul/regions2475/region04/ e public/assets/regions2475/04/. Nessun import.

@@ -1,5 +1,0 @@
-import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {fileURLToPath} from 'node:url';
-const here=path.dirname(fileURLToPath(import.meta.url)),hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
-const assets=Object.fromEntries(fs.readdirSync(path.join(here,'assets')).map(n=>[n,hash(path.join(here,'assets',n))]));
-const m={base:'82a9b6c465e30127dd11ada971d20ac12037c306',scene:{before:hash(process.argv[2]),after:hash(process.argv[3])},assets,source:{'install.mjs':hash(path.join(here,'install.mjs')),'repair-reader.py':hash(path.join(here,'repair-reader.py')),'source/reader-painted-sheet.png':hash(path.join(here,'source/reader-painted-sheet.png'))}};
-fs.writeFileSync(path.join(here,'manifest.json'),JSON.stringify(m,null,2)+'\n');console.log(m);
