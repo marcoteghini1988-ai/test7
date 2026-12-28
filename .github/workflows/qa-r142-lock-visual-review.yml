@@ -1,0 +1,39 @@
+name: R142 visual native contact sheets
+on:
+  push:
+    branches: [qa/r142-lock-visual-review]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            qa-r142
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52275859632
+          github-token: ${{ github.token }}
+          pattern: r142-*
+          path: native-artifacts/full
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52276104287
+          github-token: ${{ github.token }}
+          pattern: r142-combined-*
+          path: native-artifacts/combined
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52276579692
+          github-token: ${{ github.token }}
+          pattern: r142-retry-*
+          path: native-artifacts/retry
+      - run: pip install pillow
+      - run: python qa-r142/montage.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r142-visual-review
+          path: review/
