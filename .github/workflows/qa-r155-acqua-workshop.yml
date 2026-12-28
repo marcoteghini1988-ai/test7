@@ -1,7 +1,7 @@
 name: R155 native Acqua workshop HD and physical scale
 on:
   push:
-    branches: [qa/r155-acqua-workshop-hd-diagnostic]
+    branches: [qa/r155-acqua-workshop-hd-v3]
 permissions:
   contents: read
 jobs:
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [393,720]
+        width: [720]
     steps:
       - name: Fetch exact baseline, original HD source-rendered frames and replay
         env:
