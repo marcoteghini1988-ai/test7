@@ -1,0 +1,62 @@
+name: R144 preboss balanced proportions native matrix
+on:
+  push:
+    branches: ['qa/r144-arena-native']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        group: [1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r144-arena
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p candidate
+          curl -fsSL --retry 5 https://raw.githubusercontent.com/marcoteghini1988-ai/test7/93ae1f4901a2a4aa0ffaa2d0bc53c34e0830c2ae/dist-stage/asset-map.json -o candidate/asset-map.json
+      - name: Native city entry, balanced official geometry and moving materials
+        env:
+          R132_WIDTH: ${{ matrix.width }}
+          GROUP: ${{ matrix.group }}
+          R132_PIN: 34da8041be7f8ce06c3602b5a21a6a8f0b23ebd3
+          R143_PATCH: '1'
+          R144_PATCH: '1'
+          R132_AFTER: '1'
+        run: |
+          case "$GROUP" in
+            1) export R132_CITIES=fulmine,luce ;;
+            2) export R132_CITIES=acqua,ombra ;;
+            3) export R132_CITIES=metallo,ghiaccio ;;
+            4) export R132_CITIES=vento,gravita ;;
+            5) export R132_CITIES=fuoco,terra ;;
+          esac
+          for p in campagna/arene-elementali/encounter-cpu-r3.mjs campagna/arena-luce/encounter3d.js; do
+            mkdir -p "candidate/$(dirname "$p")"
+            curl -fsSL --retry 5 "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/93ae1f4901a2a4aa0ffaa2d0bc53c34e0830c2ae/dist-stage/$p" -o "candidate/$p"
+          done
+          ECLISSI_STAGE_ONLY=1 python3 qa-r144-arena/install.py candidate | tee manifest.txt
+          for p in campagna/arene-elementali/encounter-cpu-r3.mjs campagna/arena-luce/encounter3d.js; do
+            curl -fsSL --retry 5 "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/34da8041be7f8ce06c3602b5a21a6a8f0b23ebd3/dist-stage/$p" -o "exact.mjs"
+            cmp "candidate/$p" exact.mjs
+            cp "candidate/$p" syntax.mjs
+            node --check syntax.mjs
+          done
+          node qa-r144-arena/qa.mjs candidate out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r144-candidate-${{ matrix.width }}-${{ matrix.group }}
+          path: |
+            out/
+            manifest.txt
+          retention-days: 7
