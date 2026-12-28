@@ -4152,7 +4152,15 @@
     "campagna/lock-guides/r142/fulmine-comune-still.webp": "image/webp",
     "campagna/lock-guides/r142/fulmine-comune-inspect.webp": "image/webp",
     "campagna/lock-guides/r142/fulmine-speciale-still.webp": "image/webp",
-    "campagna/lock-guides/r142/fulmine-speciale-inspect.webp": "image/webp"
+    "campagna/lock-guides/r142/fulmine-speciale-inspect.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-crediti-0.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-crediti-1.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-crediti-2.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-crediti-3.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-energia-0.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-energia-1.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-energia-2.webp": "image/webp",
+    "campagna/centrali/r143-luce/art/luce-energia-3.webp": "image/webp"
   },
   "shared": {
     "assets/authored-collection/book-spread.webp": [

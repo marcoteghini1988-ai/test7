@@ -75,10 +75,12 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList){
  const ctx=canvas.getContext('2d',{alpha:true});ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const local=slug+'-'+id;
+ // R143 Luce-only whole-body native material frames, no transferred neutral limb textures.
+ const artBase=slug==='luce'?new URL('../r143-luce/',base):base;if(slug==='luce')layer.dataset.r143Art='native-whole-pose';
  let dead=false,raf=0,previous=0,frameDebt=0,route=[],segment=null,mode='deposito',build=null,activeLevel=-1,p=null,facing=3,gaitDistance=0,pendingPhase=0,fromTurn=false,lastClip='',lastFrame=-1,lastActive=false,railKey='',geometryKey='',pendingBuild=null;
  function page(n){
   const key=local+'-'+n;let e=pageCache.get(key);
-  if(!e){const img=new Image();img.src=new URL('art/'+key+'.webp',base).href;e={img,ready:false,failed:false,used:performance.now()};pageCache.set(key,e);img.decode().then(()=>{e.ready=true}).catch(()=>{e.failed=true;layer.dataset.r134AssetError=key});}
+  if(!e){const img=new Image();img.src=new URL('art/'+key+'.webp',artBase).href;e={img,ready:false,failed:false,used:performance.now()};pageCache.set(key,e);img.decode().then(()=>{e.ready=true}).catch(()=>{e.failed=true;layer.dataset.r134AssetError=key});}
   e.used=performance.now();
   // The actual scene uses only two people; cache an active and upcoming
   // page plus one warmed page, and evict decoded inactive atlases.
