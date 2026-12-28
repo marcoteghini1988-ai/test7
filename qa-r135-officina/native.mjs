@@ -154,7 +154,7 @@ try{
      // disabled for the exact R134 baseline; re-enable the candidate without
      // rebuilding or changing selection/underlying artwork.
      const styleOn=flag=>inside('(()=>{const st=doc.querySelector("#r135-placed-machine-feedback");if(!st)return false;st.sheet.disabled='+!flag+';return st.sheet.disabled=== '+!flag+'})()');
-     const state=()=>inside('(()=>{const b=doc.getElementById("'+side+'Machine"),c=w.getComputedStyle(b),m=b.querySelector(".r55-machine-native")||b.querySelector(".fleet3d-model-slot")||b.querySelector("img:not([hidden])"),v=m?w.getComputedStyle(m):null;return {color:c.webkitTapHighlightColor,outline:c.outlineStyle,width:c.outlineWidth,focus:b.matches(":focus-visible"),focused:doc.activeElement===b,active:b.matches(":active"),tab:b.tabIndex,expanded:b.getAttribute("aria-expanded"),model:b.dataset.r55ModelId,rarity:b.dataset.r55Rarity,translate:v?.translate,filter:v?.filter,mobility:b.dataset.r55Mobility}})()');
+     const state=()=>inside('(()=>{const b=doc.getElementById("'+side+'Machine"),c=w.getComputedStyle(b),m=b.querySelector(".r55-machine-native")||b.querySelector(".fleet3d-model-slot")||b.querySelector("img:not([hidden])"),v=m?w.getComputedStyle(m):null;return {color:c.webkitTapHighlightColor,outline:c.outlineStyle,width:c.outlineWidth,focus:b.matches(":focus-visible"),focused:doc.activeElement===b,active:b.matches(":active"),tab:b.tabIndex,expanded:b.getAttribute("aria-expanded"),model:b.dataset.r55ModelId,rarity:b.dataset.r55Rarity,translate:v?.translate,filter:v?.filter,mobility:b.dataset.r55Mobility,pulse:m?.getAnimations().some(a=>a.id==="r135-machine-relief")||false}})()');
      const name=width+'-'+city+'-'+side;
      const machineSelector='#'+side+'Machine';
      async function nativeTap(mark){
@@ -162,9 +162,9 @@ try{
        await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:p.x,y:p.y,id:1}]});
        await sleep(115);const pressed=await state();await capture(name+'-'+mark+'-pressed');
        await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-       await capture(name+'-'+mark+'-released');
+       await sleep(20);const releaseInstant=await state();await capture(name+'-'+mark+'-released');
        await wait(async()=>{let a=await state();return a.expanded!==before.expanded&&a},name+' actual machine control toggle',8000);
-       return {before,pressed,released:await state()};
+       return {before,pressed,releaseInstant,released:await state()};
      }
      assert(await styleOn(false),'original baseline active');
      const original=await state();
@@ -179,7 +179,7 @@ try{
      const candidate=await state();assert(['rgba(0, 0, 0, 0)','transparent'].includes(candidate.color),name+' transparent touch highlight '+JSON.stringify(candidate));assert.equal(candidate.outline,'none');assert.equal(candidate.tab,0);assert.equal(candidate.model,original.model);assert.equal(candidate.rarity,original.rarity);
      await capture(name+'-after-keyboard');const newKeyboard=await state();
      if(oldKeyboard.focus){assert.equal(oldKeyboard.outline,'solid',name+' baseline visible focus');assert.equal(newKeyboard.outline,'none');assert.ok(newKeyboard.filter?.includes('drop-shadow'),name+' actual silhouette keyboard feedback');}
-     const after=await nativeTap('after');
+     const after=await nativeTap('after');assert(after.releaseInstant.pulse||after.released.pulse,name+' trusted click triggered silhouette relief '+JSON.stringify(after));
      assert.equal(after.pressed.outline,'none');assert.equal(after.released.outline,'none');assert.equal(after.released.model,original.model);assert.equal(after.released.rarity,original.rarity);
      assert.equal(after.released.tab,0);
      if((await state()).expanded!=='true')await safe(machineSelector);
