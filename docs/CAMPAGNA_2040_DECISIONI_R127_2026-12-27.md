@@ -1,8 +1,0 @@
-# Eclissi Stellare — decisioni 27 dicembre 2026 (R127)
-Collaudo separato dalla release ufficiale. Le decisioni seguenti sostituiscono le bozze precedenti dove incompatibili.
-- Campagna: la città seguente si sblocca alla vittoria contro il boss precedente. La ricompensa Madre è Comune; l'ordine è Fulmine, Luce, Acqua, Ombra, Metallo, Ghiaccio, Vento, Fuoco, Terra, Gravità.
-- Cripta: Iva resta fuori, le dieci gemme effettivamente ottenute vanno inserite direttamente nella porta. Sono necessarie tutte le dieci Madri ottenute dai boss. Nessun anello; le basi interne sono pronte e spente, senza ulteriori costi/tempi di restauro.
-- Dieci indizi raccolti ricompongono un vero mosaico nella valigetta Inventario. La combinazione confermata stabilisce l'ordine delle pose delle Madri: Vento, Fuoco, Acqua, Metallo, Ombra, Luce, Ghiaccio, Terra, Gravità, Fulmine. Un errore azzera la sequenza, non il possesso o le risorse. Alla decima posa corretta si rivela il passaggio segreto; il giocatore decide quando entrarvi.
-- Hangar: livello 1 Madre, 2 primo Supporto, 3 secondo Supporto. Le macchine possedute non vengono cancellate. 
-- Shop: apertura sempre Pacchetti, ordine fisico Mazzi–Pacchetti–Singole–Scambi. I contenuti precisi di mazzi e pacchetti sono visibili solo dopo acquisto/apertura; prima tipo, prezzo, rarità/composizione generale. Per le singole si sceglie la carta. Il futuro disegno definitivo della confezione dei mazzi non è ancora approvato.
-- Collaudo: `?finale=1` crea un profilo isolato con le dieci Madri, gemme e indizi, senza precomporre il mosaico, inserire gemme/pose o sbloccare il passaggio. `?progressione=1` crea un profilo isolato con blocchi di progressione. La release ufficiale non riceve questi ausili.
