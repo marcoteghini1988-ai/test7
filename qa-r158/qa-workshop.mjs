@@ -216,7 +216,7 @@ try{
  await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
  await goCity('fulmine',true);await dismissGreeting();await closeMapIfOpen();
  await fixturePrepare('fulmine','hangar',rec);await selectBuilding('fulmine','hangar');await sleep(700);
- let open=await rect('dialog.officina-urbana-staging[open]');if(!open){const enter=await wait(()=>byText('^Entra$|^Enter$'),'fulmine workshop entry',20000);await tap(enter);}
+ let open=await rect('dialog.officina-urbana-staging[open]');if(!open){await safeTap('button.enter',20000);}
  await wait(()=>rect('#inside:not([hidden]) #stage'),'actual optical workshop',45000);
  // The stock workshop's initial active bay is Supporto; honor saved state if different.
  let first=await wait(async()=>{const x=await snap();return x?.ready==='true'&&x.frVisible==='visible'&&x.stage==='ready'?x:null},'actual optical worker visible',45000);let other=first.side==='support'?'mother':'support';rec.steps.push(await motion(first.side));
