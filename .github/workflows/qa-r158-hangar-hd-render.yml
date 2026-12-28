@@ -1,0 +1,64 @@
+name: R158 exact native Hangar HD render (isolated)
+on:
+  push:
+    branches: [qa-r158-hangar-hd-render]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {who: tessa, old: tecnico-tessa-r123.webp}
+          - {who: rafi, old: tecnico-rafi-r124.webp}
+          - {who: noran, old: tecnico-nora-r124.webp}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            qa-r123-hangar-art
+            qa-r124-hangar-art
+            qa-r158-hangar-hd
+          sparse-checkout-cone-mode: true
+          filter: blob:none
+          persist-credentials: false
+      - name: Blender proven native renderer
+        run: |
+          sudo timeout 100 apt-get install -y -qq blender python3-pil python3-numpy || true
+          if ! blender --version >/dev/null 2>&1;then
+            mkdir -p "$RUNNER_TEMP/blender-official"
+            curl -fsSL --retry 2 --max-time 180 'https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz' -o "$RUNNER_TEMP/blender-official/blender.tar.xz"
+            tar -xJf "$RUNNER_TEMP/blender-official/blender.tar.xz" -C "$RUNNER_TEMP/blender-official" --strip-components=1
+            echo "$RUNNER_TEMP/blender-official" >> "$GITHUB_PATH"
+          fi
+          python3 -c 'import PIL,numpy' || python3 -m pip install --quiet Pillow numpy
+      - name: Exact licensed model, original UV, mocap and approved stage reference
+        run: |
+          mkdir -p modelproof/source modelproof/reference modelproof/frames
+          cd modelproof
+          python3 ../qa-r158-hangar-hd/prepare.py "${{ matrix.who }}"
+          curl -fsSL --retry 5 --max-time 120 "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/607997b9765a14db1a96d79d17a1202a6fc8ac3f/dist-stage/assets/${{ matrix.old }}" -o reference/current.webp
+      - name: Render all 245 genuine native 288×384 frames
+        run: |
+          cd modelproof
+          who="${{ matrix.who }}"
+          if [ "$who" = tessa ]; then args="all"; else args="$who all"; fi
+          blender -b -t 4 --python-exit-code 1 --python render-r158-native.py -- $args > render-hd.log 2>&1 || { tail -100 render-hd.log; exit 1; }
+          tail -30 render-hd.log
+          test -f frames/0244.png
+      - name: Native HD atlas chunks / q96 / identical alpha
+        run: |
+          cd modelproof
+          python3 ../qa-r158-hangar-hd/pack.py "${{ matrix.who }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r158-hangar-hd-${{ matrix.who }}
+          path: |
+            modelproof/output/
+            modelproof/render-hd.log
+            modelproof/measured-mocap.json
+          retention-days: 10
