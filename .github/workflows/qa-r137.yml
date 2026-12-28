@@ -1,0 +1,61 @@
+name: R137 selected deck native battle QA
+on:
+  push:
+    branches: [qa/r137-deck-*]
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - width: 393
+            baseline: 1
+            pin: b1a0cd43cc3333454c75ae9dce4ddf43d9ef484d
+          - width: 393
+            baseline: 0
+            pin: 97eb7c9586d07a0927f902628682f8fe83a0e331
+          - width: 720
+            baseline: 0
+            pin: 97eb7c9586d07a0927f902628682f8fe83a0e331
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Fetch exact base/candidate and test stage-only replay
+        env:
+          PIN: ${{ matrix.pin }}
+        run: |
+          mkdir -p dist-stage/assets candidate/assets
+          BASE=b1a0cd43cc3333454c75ae9dce4ddf43d9ef484d
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/dist-stage/assets/index-4C3M3Nce.js" -o dist-stage/assets/index-4C3M3Nce.js
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/97eb7c9586d07a0927f902628682f8fe83a0e331/dist-stage/assets/index-4C3M3Nce.js" -o candidate/assets/index-4C3M3Nce.js
+          for p in ui.mjs audit.js install.py; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/qa-r137-deck/$p" -o "$p"; done
+          ECLISSI_STAGE_ONLY=1 python install.py dist-stage
+          cmp dist-stage/assets/index-4C3M3Nce.js candidate/assets/index-4C3M3Nce.js
+          sha256sum install.py dist-stage/assets/index-4C3M3Nce.js > manifest.txt
+          cat manifest.txt
+          if [ "$PIN" = "$BASE" ]; then curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/dist-stage/assets/index-4C3M3Nce.js" -o dist-stage/assets/index-4C3M3Nce.js; fi
+          node --input-type=module --check < dist-stage/assets/index-4C3M3Nce.js
+          node --check ui.mjs
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("dist-stage/assets/index-4C3M3Nce.js")
+          s=p.read_text()
+          a=":DWe(C),[M,V]=G.useState(x)"
+          b=":(()=>{const result=DWe(C);window.__r137Last=result;return result})(),[M,V]=G.useState(x)"
+          assert s.count(a)==1
+          p.write_text(s.replace(a,b)+Path("audit.js").read_text())
+          PY
+      - name: Actual selected slot UI and battle entry
+        env:
+          QA_WIDTH: ${{ matrix.width }}
+          QA_BASELINE: ${{ matrix.baseline }}
+          QA_PIN: ${{ matrix.pin }}
+          QA_COMPAT: 0
+        run: node ui.mjs dist-stage r137-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r137-native-${{ matrix.width }}-${{ matrix.baseline }}
+          path: |
+            manifest.txt
+            r137-out
