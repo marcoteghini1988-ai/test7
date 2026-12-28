@@ -1,7 +1,7 @@
 name: R151 native map exterior-only regression
 on:
   push:
-    branches: [qa/r151-map-exterior]
+    branches: [qa/r151-map-crypt]
 permissions:
   contents: read
 jobs:
@@ -13,21 +13,8 @@ jobs:
       max-parallel: 10
       matrix:
         include:
-          - {width: 393, city: home}
-          - {width: 393, city: fulmine}
-          - {width: 393, city: luce}
-          - {width: 393, city: acqua}
-          - {width: 393, city: ombra}
-          - {width: 393, city: metallo}
-          - {width: 393, city: ghiaccio}
-          - {width: 393, city: vento}
-          - {width: 393, city: fuoco}
-          - {width: 393, city: terra}
-          - {width: 393, city: gravita}
-          - {width: 720, city: home}
-          - {width: 720, city: luce}
-          - {width: 720, city: fulmine}
-          - {width: 720, city: acqua}
+          - {width: 393, city: home, only: crypt}
+          - {width: 720, city: home, only: crypt}
     steps:
       - name: Fetch exact map candidate and native driver
         run: |
@@ -43,6 +30,7 @@ jobs:
         env:
           R151_WIDTH: ${{ matrix.width }}
           R151_CITY: ${{ matrix.city }}
+          R151_ONLY: ${{ matrix.only }}
         run: node native.mjs dist-stage native-out
       - uses: actions/upload-artifact@v4
         if: always()
