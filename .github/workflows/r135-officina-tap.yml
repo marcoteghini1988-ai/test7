@@ -1,0 +1,44 @@
+name: R135 workshop machine tap visual QA
+on:
+  push:
+    branches: [qa/r135-officina-tap]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+        group: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r135-officina
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch R134 and install exact target style
+        run: |
+          mkdir -p dist-staging/collaudo/officine
+          ROOT=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/df2c113532a23b99c9821be1569d8fb5da02dd53/dist-stage
+          for p in index.html asset-map.json collaudo/officine/index.html; do
+            curl --fail --retry 5 --retry-all-errors -sSL "$ROOT/$p" -o "dist-staging/$p"
+          done
+          ECLISSI_STAGE_ONLY=1 node qa-r135-officina/install.mjs dist-staging > receipts.json
+      - name: Native workshop entry, actual before and after taps, keyboard and upgrade
+        env:
+          R131_WIDTH: ${{ matrix.width }}
+          R131_GROUP: ${{ matrix.group }}
+        run: node qa-r135-officina/native.mjs dist-staging qa-result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r135-officina-${{ matrix.width }}-${{ matrix.group }}
+          path: |
+            qa-result/
+            receipts.json
+          retention-days: 7
