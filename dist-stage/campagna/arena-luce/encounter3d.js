@@ -62333,7 +62333,7 @@ async function makeEncounter(canvas,base,signal,localEncounter){
    ['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/character-art-compact/boss-character-17.glb',-.197,0,floorDepth.soreno,.174,.18,false],
    ['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/mother-art-compact/L01-Leggendaria.glb',.156,.027,floorDepth.voltillery,.085,-.37,true]
   ].map(async ([file,x,y,z,height,angle,hover],i)=>{
-   if(localEncounter)file=localEncounter.models[i];if(!file)return null;const isMother=i===1;hover=isMother&&localEncounter?.airborne===true;x=isMother?(localEncounter?.models?.[0]===null?0:.145):-.155;y=hover?.038:0;z=floorDepth.soreno+(isMother?.006:0);angle=isMother?r143Front(file)-.08:.10;
+   if(localEncounter)file=localEncounter.models[i];if(!file)return null;const isMother=i===1;hover=isMother&&localEncounter?.airborne===true;x=isMother?(localEncounter?.models?.[0]===null?0:.116):-.125;y=hover?.038:0;z=floorDepth.soreno+(isMother?.006:0);angle=isMother?r143Front(file)-.08:.10;
    const gltf=await loader.loadAsync(source(base,file));
    if(disposed||signal.aborted){disposeAsset(gltf.scene);return null;}
    const sceneRoot=gltf.scene;sceneRoot.updateMatrixWorld(true);
@@ -62341,7 +62341,8 @@ async function makeEncounter(canvas,base,signal,localEncounter){
    if(bounds.isEmpty()||!Number.isFinite(size.y)||size.y<=.001||size.z<=.001)throw Error('Modello senza volume: '+file);
    const root=new Group(),aligned=new Group();
    const frontWidth=Math.abs(Math.sin(r143Front(file)))>.9?size.z:size.x;
-   const scale=isMother ? Math.min((localEncounter?.models?.[0]===null?.29:.236)/frontWidth,.30/size.y) : height/size.y;
+   // R144: the Mother shares the scene with its human boss rather than overwhelming it; about one third smaller; balanced with the boss.
+   const scale=isMother ? Math.min((localEncounter?.models?.[0]===null?.205:.160)/frontWidth,.195/size.y) : height/size.y;
    root.position.set(x,y,z);root.rotation.y=angle;aligned.scale.setScalar(scale);
    const offset=new Group();offset.position.set(-center.x,-bounds.min.y,-center.z);offset.add(sceneRoot);
    aligned.add(offset);root.add(aligned);
@@ -62378,6 +62379,8 @@ async function makeEncounter(canvas,base,signal,localEncounter){
   if(placement&&mixers.length){let b=bounds();if(b.right-b.left>width*.72){focal*=width*.72/(b.right-b.left);configure();b=bounds();}
    camera.setViewOffset(width,height,(b.left+b.right)/2-placement.x,height*.285+b.feet-placement.y,width,height);camera.updateProjectionMatrix();
    canvas.dataset.r107GroupCenter=String(placement.x/width);canvas.dataset.r107GroupWidth=String((b.right-b.left)/width);canvas.dataset.r107Models=String(mixers.length);canvas.dataset.r107Ground=localEncounter?.airborne?'airborne':'grounded';canvas.dataset.r143Front=String(mixers.find(e=>e.isMother)?.signedFront??0);canvas.dataset.r143ActorScale=String(focal*.174/(camera.position.z-floorDepth.soreno));
+   const projected=(e)=>{if(!e)return null;const box=new Box3().setFromObject(e.root),xs=[],ys=[];for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z]){const p=new Vector3(x,y,z).project(camera);xs.push((p.x+1)*width/2);ys.push((1-p.y)*height/2);}return {width:Math.max(...xs)-Math.min(...xs),height:Math.max(...ys)-Math.min(...ys)};};
+   canvas.dataset.r144Proportions=JSON.stringify({boss:projected(mixers.find(e=>!e.isMother)),mother:projected(mixers.find(e=>e.isMother))});
   }
   renderer.setPixelRatio(Math.min(1.6,ratio));renderer.setSize(width,height,false);draw();
  }

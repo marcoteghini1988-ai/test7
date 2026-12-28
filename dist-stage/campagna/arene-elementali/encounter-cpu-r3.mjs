@@ -24,7 +24,7 @@ function bake(scene,{Box3,Vector3},mother,file,solo){
  const b=new Box3().setFromObject(scene),sz=b.getSize(new Vector3()),mid=b.getCenter(new Vector3());
  if(b.isEmpty()||!Number.isFinite(sz.y)||sz.y<1e-6||sz.x<1e-6)throw Error('Modello senza volume');
  const front=mother?(/\/voltillery-ram\/N00-/.test(file)?-Math.PI/2:/\/falco-to3d\/R01-Leggendaria\.glb$/.test(file)?Math.PI:0):0;
- const frontWidth=Math.abs(Math.sin(front))>.9?sz.z:sz.x,scale=mother?Math.min((solo?1.67:1.36)/frontWidth,1.72/sz.y):1/sz.y,ang=mother?front-.08:.10,ca=Math.cos(ang),sa=Math.sin(ang),triangles=[];
+ const frontWidth=Math.abs(Math.sin(front))>.9?sz.z:sz.x,scale=mother?Math.min((solo?1.18:.92)/frontWidth,1.12/sz.y):1/sz.y,ang=mother?front-.08:.10,ca=Math.cos(ang),sa=Math.sin(ang),triangles=[];
  let minX=0,maxX=0,minY=0,maxY=0;
  const vec=new Vector3(),project=(obj,i)=>{
   if(obj.getVertexPosition)obj.getVertexPosition(i,vec);else vec.fromBufferAttribute(obj.geometry.attributes.position,i);
@@ -76,12 +76,12 @@ export async function makeEncounterCPU(canvas,base,signal,{loader,Box3,Vector3,d
  function draw(){
   if(disposed||!layout||!w||!h)return;
   ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);lastTarget=null;if(!visible)return;
-  const y=layout.y,raw=sprites.map((s,i)=>s?{s,i,offset:i===0?-.80:(sprites[0] ? .63 : 0)}:null).filter(Boolean);if(!raw.length)return;
+  const y=layout.y,raw=sprites.map((s,i)=>s?{s,i,offset:i===0?-.65:(sprites[0] ? .50 : 0)}:null).filter(Boolean);if(!raw.length)return;
   const lo=Math.min(...raw.map(({s,offset})=>s.minX+offset)),hi=Math.max(...raw.map(({s,offset})=>s.minX+s.w+offset)),H=Math.min(layout.height,w*.72/(hi-lo)),x=layout.x-(lo+hi)*.5*H;
   function shadow(cx,cy,rx,ry){const g=ctx.createRadialGradient(cx,cy,0,cx,cy,rx);g.addColorStop(0,'rgba(8,10,16,.50)');g.addColorStop(1,'rgba(8,10,16,0)');ctx.save();ctx.translate(cx,cy);ctx.scale(1,ry/rx);ctx.translate(-cx,-cy);ctx.fillStyle=g;ctx.fillRect(cx-rx,cy-rx,rx*2,rx*2);ctx.restore();}
   function put(s,px,py){ctx.drawImage(s.canvas,px+s.minX*H,py+s.minY*H,s.w*H,s.h*H);}
-  for(const {s,i,offset} of raw.slice().reverse()){const px=x+offset*H;shadow(px,y+H*.01,(i===1?.70:.32)*H,(i===1?.13:.09)*H);put(s,px,y-(i===1&&airborne?H*.218:0));if(i===0)lastTarget={x:px+(s.minX+s.w*.5)*H,y:y+(s.minY+s.h*.5)*H,width:Math.max(44,s.w*H),height:Math.max(44,s.h*H+12)};}
-  canvas.dataset.r107Models=String(raw.length);canvas.dataset.r107GroupCenter=String(layout.x/w);canvas.dataset.r107GroupWidth=String((hi-lo)*H/w);canvas.dataset.r107Ground=airborne?'airborne':'grounded';canvas.dataset.r143Front=String(sprites[1]?.front??0);canvas.dataset.r143ActorScale=String(H);
+  for(const {s,i,offset} of raw.slice().reverse()){const px=x+offset*H;shadow(px,y+H*.01,(i===1?.47:.32)*H,(i===1?.088:.09)*H);put(s,px,y-(i===1&&airborne?H*.218:0));if(i===0)lastTarget={x:px+(s.minX+s.w*.5)*H,y:y+(s.minY+s.h*.5)*H,width:Math.max(44,s.w*H),height:Math.max(44,s.h*H+12)};}
+  canvas.dataset.r107Models=String(raw.length);canvas.dataset.r107GroupCenter=String(layout.x/w);canvas.dataset.r107GroupWidth=String((hi-lo)*H/w);canvas.dataset.r107Ground=airborne?'airborne':'grounded';canvas.dataset.r143Front=String(sprites[1]?.front??0);canvas.dataset.r143ActorScale=String(H);canvas.dataset.r144Proportions=JSON.stringify({boss:sprites[0]?{width:sprites[0].w*H,height:sprites[0].h*H}:null,mother:sprites[1]?{width:sprites[1].w*H,height:sprites[1].h*H}:null});
   canvas.dataset.rendered='true';canvas.dataset.encounterRenderer='software-glb';
  }
  function resize(width,height,px,placement){if(disposed||!width||!height)return;w=width;h=height;ratio=Math.min(1.6,Math.max(1,px));canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);layout=placement??{x:width*.5,y:height*.64,height:Math.min(width*.30,height*.17,165)};draw();}
