@@ -267,20 +267,14 @@ try{
    await enterHomeBuilding('shop','.market-room');
    const marketCode=expr=>ev('(()=>{function q(d){const m=d.querySelector(".market-room");if(m)return {m,d};for(const f of d.querySelectorAll("iframe"))try{if(f.getBoundingClientRect().width&&!f.hidden){const a=q(f.contentDocument);if(a)return a}}catch{}return null}const z=q(document);if(!z)return null;const {m,d}=z,w=d.defaultView;return '+expr+'})()');
    await wait(()=>marketCode("m.dataset.r126City==='home'"),'actual Home shop',60000);
-   for(let n=0;n<3;n++){const q=await byText('^Continua$|^Ho capito$|^Continue$|^I understand,{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
-  await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await boot();await closeMapIfOpen();await verifyHomeStyle();
-  for(const city of cities){await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await boot();await closeMapIfOpen();console.log('NATIVE REWARD',city,width);rec.rewards.push(await verifyReward(city));console.log('PASS REWARD',city,rec.rewards.at(-1));}
-  assert.equal(errors.length,0,JSON.stringify(errors));rec.proxyFailures=proxyFailures;assert.ok(!proxyFailures.some(f=>/pacchetto|r134-pack-art|lock-guides|seal-intact|seal-peel|tray\.webp/i.test(f.path)),'no missing pack or guide assets '+JSON.stringify(proxyFailures));rec.result='PASS';
- }catch(e){rec.failure=String(e);console.error(String(e),JSON.stringify(await details()));await capture(width+'-failure').catch(()=>{});throw e}
- finally{rec.errors=errors;writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));}
-}finally{socket?.close();proc.kill();server.close();}
-);if(!q)break;await tap(q);await sleep(300);}
+   for(let n=0;n<3;n++){const q=await byText('^Continua$|^Ho capito$|^Continue$|^I understand$');if(!q)break;await tap(q);await sleep(300);}
    const shelf=await wait(()=>marketCode("(()=>{const p=m.querySelector('[data-stall=packs] .shelf>.foil');if(!p||!p.offsetWidth)return null;const a=w.getComputedStyle(p,'::before'),b=w.getComputedStyle(p,'::after');return{body:a.backgroundImage,bodyFit:a.backgroundSize,plateFit:b.backgroundSize,w:p.offsetWidth,h:p.offsetHeight,plateWidth:parseFloat(b.width)}})()"),'reference Home sleeve material',25000);
    assert.match(shelf.body,/home-body.webp/);assert.equal(shelf.bodyFit,'contain');assert.equal(shelf.plateFit,'contain');assert.ok(Math.abs(shelf.plateWidth-Math.min(shelf.w,shelf.h*2/3)*.78)<3);
    rec.homeReference=shelf;await capture(width+'-home-shop-reference');await sleep(500);
  }
  try{
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+  await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await boot();await closeMapIfOpen();await verifyHomeStyle();
   for(const city of cities){await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await boot();await closeMapIfOpen();console.log('NATIVE REWARD',city,width);rec.rewards.push(await verifyReward(city));console.log('PASS REWARD',city,rec.rewards.at(-1));}
   assert.equal(errors.length,0,JSON.stringify(errors));rec.proxyFailures=proxyFailures;assert.ok(!proxyFailures.some(f=>/pacchetto|r134-pack-art|lock-guides|seal-intact|seal-peel|tray\.webp/i.test(f.path)),'no missing pack or guide assets '+JSON.stringify(proxyFailures));rec.result='PASS';
  }catch(e){rec.failure=String(e);console.error(String(e),JSON.stringify(await details()));await capture(width+'-failure').catch(()=>{});throw e}
