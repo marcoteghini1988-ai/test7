@@ -1,0 +1,41 @@
+name: R158 high-definition residents Fold retry and Fulmine arena
+on:
+  push:
+    branches: [qa/r158-nonindustrial-C-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 393, city: fulmine, dpr: 2}
+          - {width: 720, city: fulmine, dpr: 1}
+          - {width: 720, city: acqua, dpr: 1}
+          - {width: 720, city: ombra, dpr: 1}
+          - {width: 720, city: metallo, dpr: 1}
+          - {width: 720, city: ghiaccio, dpr: 1}
+          - {width: 393, city: vento, dpr: 2}
+          - {width: 720, city: vento, dpr: 1}
+          - {width: 720, city: acqua, dpr: 2}
+    steps:
+      - name: Fetch exact QA harness
+        run: |
+          mkdir -p candidate
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/scripts/staging/r158-nonindustrial/qa-C.mjs" -o qa.mjs
+          node --check qa.mjs
+      - name: True city map entry, HD custodians, dialogue and arena doors
+        env:
+          R134_WIDTH: ${{ matrix.width }}
+          R158_CITY: ${{ matrix.city }}
+          R158_DPR: ${{ matrix.dpr }}
+          R134_SHA: b6472fa06300e1438b28c4fe00019f7b37856c71
+        run: node qa.mjs candidate out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r158-nonindustrial-${{ matrix.city }}-${{ matrix.width }}-dpr${{ matrix.dpr }}
+          path: out/
