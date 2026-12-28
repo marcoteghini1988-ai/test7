@@ -213,10 +213,15 @@ try{
  const mount=async()=>{
   await closeMapIfOpen();await sleep(400);
   const oldEntry=await touchRect('button.enter,button#enter');
-  if(oldEntry){await tap(oldEntry);}
-  else{await safeTap('button.edificio[data-edificio="landmark"]',35000);await sleep(550);}
-  if(!(await rect(room))){const entry=await wait(async()=>await touchRect('button.enter,button#enter')||await byText('^Entra$|^Enter$'),'actual landmark entry',15000);await tap(entry);}
-  await wait(()=>rect(room),'native Casa degli Specchi',35000);
+  if(oldEntry){
+   // An entry tap already starts the room. Never reuse that coordinate while the scene mounts.
+   await tap(oldEntry);await wait(()=>rect(room),'native Casa degli Specchi after single entry tap',35000);
+  }else{
+   await safeTap('button.edificio[data-edificio="landmark"]',35000);await sleep(650);
+   const target=await wait(async()=>{if(await rect(room))return {opened:true};const r=await touchRect('button.enter,button#enter')||await byText('^Entra$|^Enter$');return r?{entry:r}:null},'actual landmark entry or opened room',15000);
+   if(target.entry&&!(await rect(room))){const live=await touchRect('button.enter,button#enter');if(live&&!(await rect(room)))await tap(live);}
+   await wait(()=>rect(room),'native Casa degli Specchi after landmark tap',35000);
+  }
   await wait(async()=>{const s=await snap();return s?.background?.naturalWidth>0&&s.actor.img>0&&s.actor.motion==='ready'?s:null},'actual authored artwork loaded',30000);
  };
  async function goSequence(replay=false){
@@ -278,7 +283,7 @@ try{
  await sleep(550);await capture(width+'-preview-altar-both');await pick('clue',true);await pick('fragment',true);await expect(3,'raccolto');assert.equal(await ev("localStorage.getItem("+JSON.stringify(key)+")"),ledgerBefore,'exact real ledger unchanged after visual preview');
  // Replay all three actual rooms, including the formerly hidden final rewards.
  await sleep(650);await safeTap(room+' .r143-repeat:not([hidden])');await goSequence(true);preview=await expect(3,'premio');assert.equal(preview.data.r146Preview,'true');assert.equal(preview.gem.hidden,false);assert.equal(preview.clue.hidden,false);await capture(width+'-replay-both');
- await pick('fragment',true);await pick('clue',true);await expect(3,'raccolto');assert.equal(await ev("localStorage.getItem("+JSON.stringify(key)+")"),ledgerBefore);await exitRoom();await mount();await sleep(650);saved=await expect(3,'raccolto');assert.equal(saved.gem.hidden,true);assert.equal(saved.clue.hidden,true);await exitRoom();
+ await pick('fragment',true);await pick('clue',true);await expect(3,'raccolto');assert.equal(await ev("localStorage.getItem("+JSON.stringify(key)+")"),ledgerBefore);await exitRoom();rec.afterExitLedger=await ev("localStorage.getItem("+JSON.stringify(key)+")");assert.equal(rec.afterExitLedger,ledgerBefore);await mount();await sleep(650);rec.reopenObserved=await snap();saved=await expect(3,'raccolto');assert.equal(saved.gem.hidden,true);assert.equal(saved.clue.hidden,true);await exitRoom();
  await boot();await safeTap('.kit53-inventory-trigger');await wait(()=>rect('.inv53-object-pocket'),'real inventory pocket',30000);
  await ev("window.__r143Clicks=[];document.addEventListener('click',e=>window.__r143Clicks.push({el:e.target.outerHTML?.slice(0,160),at:Date.now()}),true);true");
  await sleep(1400);await capture(width+'-inventory-open');

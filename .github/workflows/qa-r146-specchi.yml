@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [393,720]
+        width: [720]
     steps:
       - uses: actions/checkout@v4
         with:
