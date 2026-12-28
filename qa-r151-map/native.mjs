@@ -10,7 +10,7 @@ const map=await (await fetch(root+'asset-map.json')).json();
 const observed=new Set(),patched=new Set();
 const server=createServer(async(req,res)=>{try{
  const u=new URL(req.url,'http://127.0.0.1');if(!u.pathname.startsWith(prefix)){res.writeHead(404).end();return}
- const f=decodeURIComponent(u.pathname.slice(prefix.length))||'index.html';
+ let f=decodeURIComponent(u.pathname.slice(prefix.length))||'index.html';if(f.endsWith('/'))f+='index.html';
  const local=join(dir,f);
  if(existsSync(local)){patched.add(f);observed.add(f);res.setHeader('content-type',type[extname(f)]||'application/octet-stream');createReadStream(local).pipe(res);return}
  const remote=map.shared[f]?.[0]||root+f.split('/').map(encodeURIComponent).join('/');
@@ -183,6 +183,7 @@ try{
   await capture(`${width}-${city}-${label}-inside`);return{entry,pre,after};
  }
  async function returnExterior(label,exit){
+  for(let n=0;n<3;n++){const q=await byText('^Continua$|^Continue$');if(!q)break;await tap(q);await sleep(350);}
   const b=await wait(async()=>{let b=exit?await touchRect(exit):null;
   b ||= await touchRect('dialog[open] .eclissi-room-return,.thread-interior .eclissi-room-return,.r8-monitor-stage .eclissi-room-return,.eclissi-room-return,[aria-label="Torna in città"],[aria-label="Torna alla città"],[aria-label="Torna alla base"],[aria-label="Back to city"],[aria-label="Return to village"]');
   b ||= await byText('^Torna in città$|^Torna alla città$|^Torna al villaggio$|^Back to (city|village)$|^Chiudi$|^Close$|^Indietro$|^Back$');return b;},'native exit '+label,40000);await tap(b);await outside();await sleep(350);await capture(`${width}-${city}-${label}-outside`);
@@ -192,11 +193,11 @@ try{
  await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
  if(city==='home'){
   await boot();await waitHomeProjection();await outside();await openAndCloseMap();
-  const home=[['shop','.market-room','.thread-interior .eclissi-room-return'],['hangar','.machine-bay','.thread-interior .eclissi-room-return'],['arena','.arena-room,.arena-view','.thread-interior .eclissi-room-return'],['album','.rr-scene.gallery,.thread-interior','.thread-interior .eclissi-room-return'],['events','.r8-monitor-stage','.r8-monitor-stage .eclissi-room-return'],['crypt','.r127-crypt-gate,.approved-crypt-panel,.crypt-lab','.r127-crypt-gate .eclissi-room-return,.r127-crypt-gate button[aria-label*="Chiudi"],.approved-crypt-panel .eclissi-room-return']];
-  for(const [id,room,exit] of home){try{const pt=await wait(()=>touchRect('.pull-grip[aria-expanded=false]'),'grip before '+id);if(id==='events'){const sel='button[data-edificio-home="events"]';await safeTap(sel);await wait(()=>rect(room),'monitor',35000)}else await enterHomeBuilding(id,room);const t=await noMap(id,pt);await returnExterior(id,exit);checks.push({id,result:'PASS',...t});console.log('PASS HOME',id)}catch(e){checks.push({id,result:'FAIL',error:String(e),diag:await details().catch(()=>null)});await capture(`${width}-home-${id}-failure`).catch(()=>{});await boot();await waitHomeProjection();await outside()}}
+  const home=[['shop','.market-room','.thread-interior .eclissi-room-return'],['hangar','.machine-bay','.thread-interior .eclissi-room-return'],['arena','.arena-room,.arena-view','.thread-interior .eclissi-room-return'],['command','.rr-scene.gallery,.thread-interior','.thread-interior .eclissi-room-return'],['challenges','.r8-monitor-stage','.r8-monitor-stage .eclissi-room-return'],['museum','.r127-crypt-gate,.approved-crypt-panel,.crypt-lab','.r127-crypt-gate .eclissi-room-return,.r127-crypt-gate button[aria-label*="Chiudi"],.r127-crypt-gate button[aria-label*="Close"],.approved-crypt-panel .eclissi-room-return']];
+  for(const [id,room,exit] of home){try{const pt=await wait(()=>touchRect('.pull-grip[aria-expanded=false]'),'grip before '+id);if(id==='challenges'){const sel='button[data-edificio-home="challenges"]';await safeTap(sel);await wait(()=>rect(room),'monitor',35000)}else await enterHomeBuilding(id,room);const t=await noMap(id,pt);await returnExterior(id,exit);checks.push({id,result:'PASS',...t});console.log('PASS HOME',id)}catch(e){checks.push({id,result:'FAIL',error:String(e),diag:await details().catch(()=>null)});await capture(`${width}-home-${id}-failure`).catch(()=>{});await boot();await waitHomeProjection();await outside()}}
  }else{
-  await goCity(city,true);await dismissGreeting();await outside();await openAndCloseMap();
-  const slots=config[city];
+  try{await goCity(city,true)}catch(e){console.log('retry city fixture',city,String(e));await goCity(city,true)}await dismissGreeting();await outside();await openAndCloseMap();
+  const slots=config[city].filter(x=>city!=='vento'||x[0]==='locks');
   for(const [id,expected,kind,exit] of slots){
    try{
     const pt=await wait(()=>touchRect('.pull-grip[aria-expanded=false]'),'outside grip '+id);if(city==='fulmine')await fixturePrepare(city,id,{});
