@@ -2,6 +2,8 @@
    native motion captures as Voltèra; localized original appearance, no
    skeletal cutouts or frame stretching. Economy remains native. */
 const base=new URL('./r134-crew/',import.meta.url);
+const luceHDBase=new URL('../r158-luce-hd/',base);
+const luceHD=await (new URL(location.href).searchParams.get('c')==='luce'?Promise.all(['mira','ennio'].map(rig=>fetch(new URL('motion-'+rig+'.json',luceHDBase)).then(r=>{if(!r.ok)throw Error('Registro Luce HD');return r.json()}))).then(([mira,ennio])=>({mira,ennio})).catch(()=>null):Promise.resolve(null));
 const acquaBase=new URL('../r157-acqua-crew/',base);
 const acquaHD=await (/(?:[?&](?:c|city|slug)=acqua(?:&|$))|acqua/i.test(location.search+location.pathname)?Promise.all(['mira','ennio'].map(rig=>fetch(new URL('motion-'+rig+'.json',acquaBase)).then(r=>{if(!r.ok)throw Error('Registro Acqua HD');return r.json()}))).then(([mira,ennio])=>({mira,ennio})).catch(()=>null):Promise.resolve(null));
 const meta=await fetch(new URL('motion.json',base)).then(r=>{if(!r.ok)throw Error('Registro movimenti della centrale');return r.json()});
@@ -76,7 +78,7 @@ export async function prepareLuceCrews(){
  const art=new URL('../r143-luce/art/',base);
  const entries=['crediti','energia'].map(id=>{
   const key='luce-'+id+'-0';let e=luceWarmPages.get(key);
-  if(!e||e.failed){e=makePage(new URL(key+'.webp',id==='energia'?new URL('../r151-mira/art/',base):art));luceWarmPages.set(key,e);}
+  if(!e||e.failed){e=makePage(new URL(key+'.webp',luceHD?.[id==='energia'?'mira':'ennio']?new URL('art/',luceHDBase):id==='energia'?new URL('../r151-mira/art/',base):art));luceWarmPages.set(key,e);}
   return e;
  });
  return (await Promise.all(entries.map(e=>e.done))).every(Boolean);
@@ -114,8 +116,8 @@ function profile(slug,id,pane){
  return p;
 }
 function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=null){
- const rig=RIG[slug]?.[id==='crediti'?0:1],mira2=slug==='luce'&&id==='energia',waterHD=slug==='acqua'&&!!acquaHD?.[rig],regionalHD=!!regionalMotion,nativeWhole=mira2||waterHD||regionalHD,motion=regionalHD?{...meta.rigs[rig],clips:meta.rigs.mira.clips,...regionalMotion}:waterHD?{...meta.rigs[rig],clips:meta.rigs.mira.clips,...acquaHD[rig]}:mira2?{...meta.rigs[rig],...r151Motion}:meta.rigs[rig];
- const atlas=(waterHD||regionalHD)?{tile:[320,384],columns:8,rows:8,pageFrames:64}:{tile:[192,230],columns:meta.columns,rows:meta.rows,pageFrames:meta.pageFrames},[tw,th]=atlas.tile;
+ const rig=RIG[slug]?.[id==='crediti'?0:1],mira2=slug==='luce'&&id==='energia',waterHD=slug==='acqua'&&!!acquaHD?.[rig],luceNativeHD=slug==='luce'&&!!luceHD?.[rig],ennioHD=luceNativeHD&&id==='crediti',regionalHD=!!regionalMotion,nativeWhole=mira2||waterHD||luceNativeHD||regionalHD,motion=regionalHD?{...meta.rigs[rig],clips:meta.rigs.mira.clips,...regionalMotion}:luceNativeHD?{...meta.rigs[rig],...luceHD[rig]}:waterHD?{...meta.rigs[rig],clips:meta.rigs.mira.clips,...acquaHD[rig]}:mira2?{...meta.rigs[rig],...r151Motion}:meta.rigs[rig];
+ const atlas=(waterHD||luceNativeHD||regionalHD)?{tile:[320,384],columns:8,rows:8,pageFrames:64}:{tile:[192,230],columns:meta.columns,rows:meta.rows,pageFrames:meta.pageFrames},[tw,th]=atlas.tile;
  if(!motion)return null;
  const register=pane.querySelector('.cdt-shadow-register,.cdt-foundry-register,.cdt-element-register,.cdt-hyd-picture,.luce-superficie')||pane;
  const roomImg=pane.querySelector('.cdt-paint,.luce-paint');
@@ -127,7 +129,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const local=slug+'-'+id;
  // R143 Luce-only whole-body native material frames, no transferred neutral limb textures.
- const artBase=regionalHD?new URL(slug+'/',r158Base):waterHD?acquaBase:mira2?new URL('../r151-mira/',base):slug==='luce'?new URL('../r143-luce/',base):base;if(slug==='luce')layer.dataset.r143Art='native-whole-pose';if(mira2)layer.dataset.r151Rig='native-whole-rotational-3d';if(waterHD)layer.dataset.r157Rig='native-whole-rotational-3d-hd';if(regionalHD)layer.dataset.r158Rig='native-whole-rotational-3d-hd';
+ const artBase=regionalHD?new URL(slug+'/',r158Base):luceNativeHD?luceHDBase:waterHD?acquaBase:mira2?new URL('../r151-mira/',base):slug==='luce'?new URL('../r143-luce/',base):base;if(slug==='luce')layer.dataset.r143Art='native-whole-pose';if(mira2)layer.dataset.r151Rig='native-whole-rotational-3d';if(luceNativeHD)layer.dataset.r158LuceRig='native-whole-rotational-3d-hd';if(waterHD)layer.dataset.r157Rig='native-whole-rotational-3d-hd';if(regionalHD)layer.dataset.r158Rig='native-whole-rotational-3d-hd';
  let dead=false,raf=0,previous=0,frameDebt=0,route=[],segment=null,mode='deposito',build=null,activeLevel=-1,p=null,facing=3,gaitDistance=0,pendingPhase=0,fromTurn=false,lastClip='',lastFrame=-1,lastActive=false,railKey='',geometryKey='',pendingBuild=null,entryPending=slug==='luce'||waterHD;
  function page(n){
   const key=local+'-'+n;let e=pageCache.get(key);
@@ -262,7 +264,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
    const name=side===2?'turn-minus-3':'turn-plus-3';
    const cut=nativeWhole?23:side===2?5:rig==='mira'?12:13;
    route.unshift(next);
-   segment={kind:'turn',name,desired,cut,reverse,duration:nativeWhole?(side===2?650:940):Math.max(300,Math.round(cut*65)),age:0,startPhase:0,from:{...p},to:{...p}};
+   segment={kind:'turn',name,desired,cut,reverse,duration:ennioHD?(side===2?325:845):nativeWhole?(side===2?650:940):Math.max(300,Math.round(cut*65)),age:0,startPhase:0,from:{...p},to:{...p}};
    return true;
   }
   let delta=((desired-facing+12)%8)-4;if(delta===-4)delta=4;
@@ -299,7 +301,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
    return {name:seg.name,index:seg.reverse?seg.cut-i:i};
   }
   if(seg.kind==='walk'){
-   const phase=((travel/motion.stride)%1+1)%1,window=Math.min(nativeWhole?190:145,seg.duration*.27),stopName='stop-'+facing;
+   const phase=((travel/motion.stride)%1+1)%1,window=Math.min(ennioHD?145:nativeWhole?190:145,seg.duration*.27),stopName='stop-'+facing;
    if(!seg.fromTurn&&age<=window){
     if(seg.startBin===null)seg.startBin=gaitBin(travel);
     return {name:stopName,index:seg.startBin*4+3-Math.min(3,Math.floor(age/Math.max(1,window)*4))};
@@ -320,7 +322,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
    let dx=0,dy=0;
    // Match original feet at the two endpoint poses. No limb or body
    // scaling: every cel is translated together, at native pixel size.
-   if(slug==='luce'&&!mira2&&/^turn-(?:minus|plus)-3$/.test(name)){
+   if(slug==='luce'&&!mira2&&!ennioHD&&/^turn-(?:minus|plus)-3$/.test(name)){
     const left=name==='turn-minus-3',cut=left?5:rig==='mira'?12:13;
     const delta=rig==='mira'?(left?[-9,3]:[17,2]):(left?[-4,3]:[3,3]);
     const f=clamp(i/cut,0,1),t=f*f*(3-2*f);

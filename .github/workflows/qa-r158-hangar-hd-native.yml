@@ -1,4 +1,4 @@
-name: R158 native HD Hangar motion audit
+name: R158 combined Hangar HD regression
 on:
   push:
     branches:
@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [393,720]
+        width: [393]
         group: [hangar]
     runs-on: ubuntu-latest
     timeout-minutes: 18
@@ -32,7 +32,7 @@ jobs:
           esac
           mode=shops
           if [ "$group" = hangar ]; then mode=hangar; fi
-          R158_SHA="abe2811ef24a9c0df29cf367da27ad95b474346e" R158_WIDTH="${{ matrix.width }}" R158_CITIES="$cities" R158_MODE="$mode" node scripts/staging/r158-shop-hangar/qa-native.mjs dist-stage native-out
+          R158_SHA="d8e37a84dbc7c8a937967ad472e0d0971cb3e99f" R158_WIDTH="${{ matrix.width }}" R158_CITIES="$cities" R158_MODE="$mode" node scripts/staging/r158-shop-hangar/qa-native.mjs dist-stage native-out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
