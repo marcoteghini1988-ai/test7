@@ -2,6 +2,8 @@
    native motion captures as Voltèra; localized original appearance, no
    skeletal cutouts or frame stretching. Economy remains native. */
 const base=new URL('./r134-crew/',import.meta.url);
+const acquaBase=new URL('../r157-acqua-crew/',base);
+const acquaHD=await (/(?:[?&](?:c|city|slug)=acqua(?:&|$))|acqua/i.test(location.search+location.pathname)?Promise.all(['mira','ennio'].map(rig=>fetch(new URL('motion-'+rig+'.json',acquaBase)).then(r=>{if(!r.ok)throw Error('Registro Acqua HD');return r.json()}))).then(([mira,ennio])=>({mira,ennio})).catch(()=>null):Promise.resolve(null));
 const meta=await fetch(new URL('motion.json',base)).then(r=>{if(!r.ok)throw Error('Registro movimenti della centrale');return r.json()});
 // R151: Mira complete, fixed-scale native rotational rig only.
 const r151Motion={"tips":{"work":[[74.434,107.018],[74.433,107.018],[74.429,107.015],[74.422,107.006],[74.408,106.988],[74.364,106.953],[74.264,106.898],[74.033,106.801],[73.587,106.631],[72.847,106.287],[71.776,105.606],[70.325,104.396],[68.458,102.535],[66.107,99.809],[63.467,95.996],[60.988,91.137],[59.104,85.605],[57.989,80.017],[57.366,74.949],[57.063,70.496],[57.233,66.413],[57.668,63.211],[58.24,60.676],[58.907,58.826],[59.529,57.705],[59.971,57.139],[60.231,57.114],[60.48,57.207],[60.635,57.428],[60.781,57.725],[60.839,58.168],[60.891,57.78],[60.877,58.305],[60.818,58.791],[60.925,59.185],[61.097,59.433],[61.326,59.657],[61.445,59.985],[61.231,60.331],[60.745,60.692],[59.921,60.942],[59.171,60.997],[58.46,61.043],[57.927,61.156],[57.539,61.251],[57.203,61.386],[57.127,61.532],[57.114,61.661],[57.049,61.947],[56.911,62.184],[56.817,62.325],[56.752,62.429],[56.741,62.507],[56.802,62.646],[56.784,62.892],[56.63,63.009],[56.017,63.029],[54.882,62.999],[53.343,63.013],[51.527,62.826],[49.635,62.661],[47.949,62.504],[46.576,62.369],[45.715,62.259],[45.219,62.244],[44.874,62.242],[44.549,62.247],[44.363,62.182],[44.224,62.102],[44.069,61.929],[43.889,61.81],[43.648,61.769],[43.418,61.713],[43.152,61.709],[42.916,61.736],[42.747,61.717],[42.561,61.646],[42.361,61.642],[42.193,61.675],[42.062,61.621],[42.09,61.601],[42.222,61.528],[42.369,61.55],[42.504,61.578],[42.672,61.646],[42.832,61.709],[42.978,61.751],[43.0,61.791],[42.927,61.858],[42.754,61.961],[42.464,61.983],[42.237,62.0],[42.063,61.987],[41.929,61.987],[41.875,62.064],[42.04,62.06],[42.297,62.019],[42.498,61.992],[42.58,62.004],[42.607,61.966],[42.518,61.969],[42.482,61.919],[42.344,61.996],[42.228,62.189],[42.037,62.455],[41.837,62.849],[41.786,63.238],[41.796,63.629],[41.829,63.914],[41.868,64.05],[41.9,64.133],[41.932,64.166],[41.966,64.179],[41.927,64.368],[41.891,64.572],[41.857,64.759],[41.93,64.924],[42.006,65.429],[42.143,66.45],[42.296,67.808],[42.524,69.649],[42.858,71.884],[43.419,74.432],[44.13,77.259],[45.059,80.248],[46.216,83.23],[47.615,86.129],[49.25,88.902],[51.105,91.493],[53.184,93.942],[55.307,96.308],[57.583,98.464],[59.877,100.33],[62.222,101.908],[64.583,104.029],[66.885,105.019],[68.992,105.764],[70.835,106.294],[72.354,106.647],[73.492,106.864],[74.195,106.981],[74.434,107.018]],"tool":[[74.434,107.018],[74.208,106.967],[73.551,106.812],[72.496,106.555],[71.073,106.172],[69.327,105.619],[67.34,104.833],[65.187,103.764],[62.918,101.549],[60.597,99.832],[58.281,97.779],[56.004,95.376],[53.849,92.701],[51.926,89.716],[50.266,86.571],[49.003,83.388],[52.806,89.974],[51.326,87.24],[50.19,84.591],[49.197,82.067],[48.6,79.723],[47.996,77.509],[47.411,75.557],[46.987,73.904],[46.659,72.603],[46.503,71.774],[46.464,71.376],[46.482,71.278],[46.659,71.326],[46.827,70.973],[46.856,70.319],[46.542,69.399],[45.914,68.402],[45.139,67.459],[44.207,66.592],[43.02,65.793],[41.902,65.125],[41.08,64.246],[40.716,62.672],[40.676,61.682],[41.088,61.718],[41.651,62.214],[42.488,62.991],[43.314,63.722],[43.993,64.518],[44.642,65.008],[45.126,65.315],[45.534,65.588],[45.898,65.766],[46.263,65.975],[46.585,66.142],[46.87,66.313],[47.259,66.54],[47.629,66.668],[48.048,66.833],[48.494,66.992],[48.957,67.092],[49.423,67.226],[49.704,67.335],[49.959,67.476],[50.159,67.653],[50.177,67.873],[50.048,68.205],[50.105,68.489],[50.222,68.75],[50.35,68.981],[50.418,69.297],[50.442,69.674],[50.602,69.906],[50.758,69.979],[51.082,69.955],[51.684,69.779],[52.414,69.589],[53.123,69.333],[53.713,69.129],[53.959,69.142],[53.97,69.279],[53.947,69.443],[53.798,69.573],[53.533,69.574],[53.216,69.609],[52.936,68.716],[52.397,68.41],[51.932,68.833],[51.661,68.539],[51.353,68.49],[51.046,68.513],[50.794,68.433],[50.658,68.185],[50.48,67.846],[50.282,67.544],[50.025,67.254],[49.808,67.086],[49.615,67.077],[49.395,67.221],[49.05,67.513],[48.709,67.849],[48.411,68.21],[48.302,68.382],[48.446,68.306],[48.784,67.981],[49.146,67.465],[49.501,66.903],[49.964,66.475],[50.45,65.957],[50.554,65.676],[50.577,65.511],[50.411,65.45],[50.255,64.831],[50.073,65.324],[49.859,65.834],[49.645,66.398],[49.428,67.066],[49.108,67.737],[48.859,68.333],[48.808,68.881],[48.647,69.263],[48.51,70.298],[48.479,70.534],[48.617,70.649],[48.737,70.74],[48.942,70.964],[49.217,71.631],[49.581,72.708],[50.089,74.125],[50.615,75.86],[51.208,77.834],[51.871,80.077],[52.558,82.653],[53.517,85.371],[54.798,88.021],[56.357,90.54],[51.219,86.371],[52.461,89.218],[53.935,91.923],[55.619,94.447],[57.49,96.751],[59.488,98.797],[61.568,100.558],[63.681,102.879],[65.772,104.086],[67.763,105.039],[69.596,105.76],[71.211,106.283],[72.552,106.638],[73.569,106.862],[74.211,106.981],[74.434,107.018]]},"contacts":{"work":{"first":65,"last":114,"track":[[44.874,62.242],[44.549,62.247],[44.363,62.182],[44.224,62.102],[44.069,61.929],[43.889,61.81],[43.648,61.769],[43.418,61.713],[43.152,61.709],[42.916,61.736],[42.747,61.717],[42.561,61.646],[42.361,61.642],[42.193,61.675],[42.062,61.621],[42.09,61.601],[42.222,61.528],[42.369,61.55],[42.504,61.578],[42.672,61.646],[42.832,61.709],[42.978,61.751],[43.0,61.791],[42.927,61.858],[42.754,61.961],[42.464,61.983],[42.237,62.0],[42.063,61.987],[41.929,61.987],[41.875,62.064],[42.04,62.06],[42.297,62.019],[42.498,61.992],[42.58,62.004],[42.607,61.966],[42.518,61.969],[42.482,61.919],[42.344,61.996],[42.228,62.189],[42.037,62.455],[41.837,62.849],[41.786,63.238],[41.796,63.629],[41.829,63.914],[41.868,64.05],[41.9,64.133],[41.932,64.166],[41.966,64.179],[41.927,64.368],[41.891,64.572]]},"tool":{"first":58,"last":107,"bolts":[[49.704,67.335],[49.959,67.476],[50.159,67.653],[50.177,67.873],[50.048,68.205],[50.105,68.489],[50.222,68.75],[50.35,68.981],[50.418,69.297],[50.442,69.674],[50.602,69.906],[50.758,69.979],[51.082,69.955],[51.684,69.779],[52.414,69.589],[53.123,69.333],[53.713,69.129],[53.959,69.142],[53.97,69.279],[53.947,69.443],[53.798,69.573],[53.533,69.574],[53.216,69.609],[52.936,68.716],[52.397,68.41],[51.932,68.833],[51.661,68.539],[51.353,68.49],[51.046,68.513],[50.794,68.433],[50.658,68.185],[50.48,67.846],[50.282,67.544],[50.025,67.254],[49.808,67.086],[49.615,67.077],[49.395,67.221],[49.05,67.513],[48.709,67.849],[48.411,68.21],[48.302,68.382],[48.446,68.306],[48.784,67.981],[49.146,67.465],[49.501,66.903],[49.964,66.475],[50.45,65.957],[50.554,65.676],[50.577,65.511],[50.411,65.45]]}}};
@@ -13,8 +15,8 @@ const RIG={
 // For raised work platforms, the exact painted rail strips remain foreground.
 const P={
  acqua:{
-  crediti:{x:[.322,.478,.638,.791],floor:.646,control:.548,wide:{x:[.322,.478,.638,.791],floor:.741,control:.645},role:'valvole delle vasche'},
-  energia:{x:[.153,.392,.627,.861],floor:.731,control:.638,wide:{x:[.148,.395,.637,.863],floor:.827,control:.751},role:'chiuse e telaio dei canali'}},
+  crediti:{x:[.322,.478,.638,.791],floor:.556,scale:.107,wide:{x:[.322,.478,.638,.791],floor:.703,scale:.158},role:'valvole e tubi di ciascun deposito'},
+  energia:{x:[.37,.48,.60,.71],floor:.423,scale:.102,machine:.52,entry:.80,rail:[[.28,.80,.421,.430]],wide:{x:[.37,.48,.60,.71],floor:.516,scale:.145,machine:.52,entry:.82,rail:[[.28,.85,.516,.526]]},role:'turbina sulla passerella posteriore'}},
  ombra:{
   crediti:{x:[.198,.404,.608,.81],floor:.704,control:.614,role:'regolatori delle celle schermate'},
   energia:{x:[.234,.412,.591,.769],floor:.709,control:.612,role:'alimentatori schermati'}},
@@ -78,31 +80,33 @@ style.textContent=`
 .luce-plant .luce-operatore{display:none!important}
 /* The animated canvas has its native 192:230 ratio at every frame. No
    scale/transform interpolation (or inherited transition) alters anatomy. */
-.luce-plant .r134-central-worker,.luce-plant .r134-central-worker canvas{transition:none!important;animation:none!important}
+.luce-plant .r134-central-worker,.luce-plant .r134-central-worker canvas,.r134-crew-layer[data-r157-rig] .r134-central-worker,.r134-crew-layer[data-r157-rig] canvas{transition:none!important;animation:none!important}
 .luce-plant .r134-central-worker canvas{object-fit:contain;transform:none!important}
 .luce-plant .r134-crew-layer:not([data-r134-ready=true]) .r134-central-shadow{visibility:hidden}
 `;
 if(!style.isConnected)document.head.append(style);
 function profile(slug,id,pane){
  let p=P[slug]?.[id];if(!p)return null;
+ if(slug==='acqua'&&!acquaHD)p=id==='crediti'?{x:[.322,.478,.638,.791],floor:.646,control:.548,wide:{floor:.741,control:.645},role:'valvole delle vasche'}:{x:[.153,.392,.627,.861],floor:.731,control:.638,wide:{x:[.148,.395,.637,.863],floor:.827,control:.751},role:'chiuse e telaio dei canali'};
  if(slug==='acqua'&&pane.clientWidth/pane.clientHeight>0.75&&p.wide)return {...p,...p.wide};
  return p;
 }
 function createCrew(dialog,pane,slug,id,pageCache,disposeList){
- const rig=RIG[slug]?.[id==='crediti'?0:1],mira2=slug==='luce'&&id==='energia',motion=mira2?{...meta.rigs[rig],...r151Motion}:meta.rigs[rig];
+ const rig=RIG[slug]?.[id==='crediti'?0:1],mira2=slug==='luce'&&id==='energia',waterHD=slug==='acqua'&&!!acquaHD?.[rig],nativeWhole=mira2||waterHD,motion=waterHD?{...meta.rigs[rig],clips:meta.rigs.mira.clips,...acquaHD[rig]}:mira2?{...meta.rigs[rig],...r151Motion}:meta.rigs[rig];
+ const atlas=waterHD?{tile:[320,384],columns:8,rows:8,pageFrames:64}:{tile:[192,230],columns:meta.columns,rows:meta.rows,pageFrames:meta.pageFrames},[tw,th]=atlas.tile;
  if(!motion)return null;
  const register=pane.querySelector('.cdt-shadow-register,.cdt-foundry-register,.cdt-element-register,.cdt-hyd-picture,.luce-superficie')||pane;
  const roomImg=pane.querySelector('.cdt-paint,.luce-paint');
  const layer=document.createElement('div');layer.className='r134-crew-layer';layer.dataset.city=slug;layer.dataset.station=id;layer.dataset.rig=rig;layer.setAttribute('aria-hidden','true');
  const shadow=document.createElement('span');shadow.className='r134-central-shadow';
  const worker=document.createElement('div');worker.className='r134-central-worker';
- const canvas=document.createElement('canvas');canvas.width=192;canvas.height=230;canvas.setAttribute('aria-hidden','true');worker.append(canvas);layer.append(shadow,worker);register.append(layer);
+ const canvas=document.createElement('canvas');canvas.width=tw;canvas.height=th;worker.style.aspectRatio=tw+'/'+th;canvas.setAttribute('aria-hidden','true');worker.append(canvas);layer.append(shadow,worker);register.append(layer);
  const ctx=canvas.getContext('2d',{alpha:true});ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const local=slug+'-'+id;
  // R143 Luce-only whole-body native material frames, no transferred neutral limb textures.
- const artBase=mira2?new URL('../r151-mira/',base):slug==='luce'?new URL('../r143-luce/',base):base;if(slug==='luce')layer.dataset.r143Art='native-whole-pose';if(mira2)layer.dataset.r151Rig='native-whole-rotational-3d';
- let dead=false,raf=0,previous=0,frameDebt=0,route=[],segment=null,mode='deposito',build=null,activeLevel=-1,p=null,facing=3,gaitDistance=0,pendingPhase=0,fromTurn=false,lastClip='',lastFrame=-1,lastActive=false,railKey='',geometryKey='',pendingBuild=null,entryPending=slug==='luce';
+ const artBase=waterHD?acquaBase:mira2?new URL('../r151-mira/',base):slug==='luce'?new URL('../r143-luce/',base):base;if(slug==='luce')layer.dataset.r143Art='native-whole-pose';if(mira2)layer.dataset.r151Rig='native-whole-rotational-3d';if(waterHD)layer.dataset.r157Rig='native-whole-rotational-3d-hd';
+ let dead=false,raf=0,previous=0,frameDebt=0,route=[],segment=null,mode='deposito',build=null,activeLevel=-1,p=null,facing=3,gaitDistance=0,pendingPhase=0,fromTurn=false,lastClip='',lastFrame=-1,lastActive=false,railKey='',geometryKey='',pendingBuild=null,entryPending=slug==='luce'||waterHD;
  function page(n){
   const key=local+'-'+n;let e=pageCache.get(key);
   if(!e){
@@ -119,10 +123,10 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList){
  }
  function frameRef(name,i){
   const clip=motion.clips[name];if(!clip)return null;
-  const n=clip.offset+clamp(Math.floor(i),0,clip.count-1),pageId=Math.floor(n/meta.pageFrames),localIndex=n%meta.pageFrames;
+  const n=clip.offset+clamp(Math.floor(i),0,clip.count-1),pageId=Math.floor(n/atlas.pageFrames),localIndex=n%atlas.pageFrames;
   return {pageId,localIndex,entry:page(pageId),clip};
  }
- function prewarm(name,i=0){const r=frameRef(name,i);if(r&&r.localIndex>meta.pageFrames-12&&motion.clips[name].offset+motion.clips[name].count>(r.pageId+1)*meta.pageFrames)page(r.pageId+1);}
+ function prewarm(name,i=0){const r=frameRef(name,i);if(r&&r.localIndex>atlas.pageFrames-12&&motion.clips[name].offset+motion.clips[name].count>(r.pageId+1)*atlas.pageFrames)page(r.pageId+1);}
  function handTip(kind){
   const pts=kind==='tool'?motion.contacts.tool.bolts:motion.contacts.work.track;
   return [pts.reduce((a,x)=>a+x[0],0)/pts.length,pts.reduce((a,x)=>a+x[1],0)/pts.length];
@@ -156,22 +160,25 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList){
    if(control<upper+.04){control=upper+.04;foot=Math.min(limit,control+h*(1-workTip[1]/192));}
    if(control>lower-.02)control=lower-.02;
    x=(actual.left+actual.width*.48-r.left)/W;
+  }else if(waterHD){
+   foot=pr.floor;h=pr.scale;x=id==='energia'&&kind!=='tool'?pr.machine:pr.x[slot];control=foot-h*(1-tip[1]/192);
   }else{
    foot=pr.floor;control=pr.control;x=pr.x[slot];
    h=clamp((foot-control)/(1-workTip[1]/192),.096,.165);
   }
   if(!Number.isFinite(x)||!Number.isFinite(foot)||!Number.isFinite(h))return null;
-  const cow=h*H*(192/230)/W;
+  const cow=h*H*(tw/th)/W;
   const tx=x,ty=kind==='tool'?foot-h*(1-tip[1]/192):control;
   let px=tx-(tip[0]/160-.5)*cow;
   const left=(v.left-r.left)/W+.037,right=(v.right-r.left)/W-.037;
   px=clamp(px,Math.max(.045,left),Math.min(.955,right));
-  return {x:px,y:foot,h,tx,ty,slot,kind,role:pr.role,zone:pr.rail?'passerella':'pavimento'};
+  return {x:px,y:foot,h,tx,ty,slot,kind,role:pr.role,zone:waterHD&&id==='energia'?'passerella posteriore rialzata':pr.rail?'passerella':'pavimento'};
  }
  // R147 Luce aisle: start on the painted dry paving to the side of
  // the modules, rather than materialising on top of the selected machine.
  function entrySite(target){
-  if(slug!=='luce')return target;
+  if(slug!=='luce'&&!waterHD)return target;
+  if(waterHD){const pr=profile(slug,id,pane);return {...target,x:id==='energia'?pr.entry:.15,slot:-1,kind:'idle',zone:id==='energia'?'accesso laterale alla passerella':'corridoio dei depositi'};}
   const {r,v,width:W,height:H}=dimensions();
   const margin=Math.max(.026,target.h*H*(192/230)*.29/W);
   const left=clamp((v.left-r.left)/W+margin,.035,.94),right=clamp((v.right-r.left)/W-margin,.06,.965);
@@ -201,8 +208,8 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList){
   if(!p)p=entrySite(target);
   const toward=geo(lv>1?(slot+1)%lv:3);const destination=toward||target;
   const visit=lv>1?destination:{...destination,slot:-1,kind:'idle'};
-  const steps=[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),move(visit),action(lv>1?'work':'idle',visit,lv>1?undefined:1200),move(target),action('idle',target,400)];
-  if(slug==='luce'&&entryPending){
+  const steps=waterHD?(id==='energia'?[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),action('idle',target,1000)]:[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),...(lv>1?[move(destination),action('work',destination)]:[]),action('idle',lv>1?destination:target,700)]):[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),move(visit),action(lv>1?'work':'idle',visit,lv>1?undefined:1200),move(target),action('idle',target,400)];
+  if((slug==='luce'||waterHD)&&entryPending){
    layer.dataset.r147Entry='aisle';
    steps.unshift({...action('idle',p,480),heading:facing});
   }
@@ -212,7 +219,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList){
   const target=geo(slot,'tool');if(!target)return;
   if(!p)p=entrySite(target);build=slot;mode='costruzione';
   route=[move(target),action('tool',target),action('idle',target,500)];
-  if(slug==='luce'&&entryPending)route.unshift({...action('idle',p,480),heading:facing});
+  if((slug==='luce'||waterHD)&&entryPending)route.unshift({...action('idle',p,480),heading:facing});
   segment=null;
  }
  function sequence(){
@@ -223,7 +230,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList){
  }
  function distance(a,b){const {width,height}=dimensions();return Math.hypot((b.x-a.x)*width,(b.y-a.y)*height)}
  function turn(desired,next){
-  if(slug==='luce'){
+  if(slug==='luce'||waterHD){
    // Match the END of each recorded turn to its actual facing, using the
    // intact original cels. The old yaw cutoff could land Mira facing front
    // before a jump to rear-view work. Reverse the same measured sequence
@@ -231,9 +238,9 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList){
    if(facing!==3&&desired!==3)desired=3;
    const side=facing===3?desired:facing,reverse=facing!==3;
    const name=side===2?'turn-minus-3':'turn-plus-3';
-   const cut=mira2?23:side===2?5:rig==='mira'?12:13;
+   const cut=nativeWhole?23:side===2?5:rig==='mira'?12:13;
    route.unshift(next);
-   segment={kind:'turn',name,desired,cut,reverse,duration:mira2?(side===2?650:940):Math.max(300,Math.round(cut*65)),age:0,startPhase:0,from:{...p},to:{...p}};
+   segment={kind:'turn',name,desired,cut,reverse,duration:nativeWhole?(side===2?650:940):Math.max(300,Math.round(cut*65)),age:0,startPhase:0,from:{...p},to:{...p}};
    return true;
   }
   let delta=((desired-facing+12)%8)-4;if(delta===-4)delta=4;
@@ -270,7 +277,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList){
    return {name:seg.name,index:seg.reverse?seg.cut-i:i};
   }
   if(seg.kind==='walk'){
-   const phase=((travel/motion.stride)%1+1)%1,window=Math.min(mira2?190:145,seg.duration*.27),stopName='stop-'+facing;
+   const phase=((travel/motion.stride)%1+1)%1,window=Math.min(nativeWhole?190:145,seg.duration*.27),stopName='stop-'+facing;
    if(!seg.fromTurn&&age<=window){
     if(seg.startBin===null)seg.startBin=gaitBin(travel);
     return {name:stopName,index:seg.startBin*4+3-Math.min(3,Math.floor(age/Math.max(1,window)*4))};
@@ -297,8 +304,8 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList){
     const f=clamp(i/cut,0,1),t=f*f*(3-2*f);
     dx=Math.round(delta[0]*t);dy=Math.round(delta[1]*t);
    }
-   ctx.clearRect(0,0,192,230);
-   ctx.drawImage(im,(k%meta.columns)*192,Math.floor(k/meta.columns)*230,192,230,dx,dy,192,230);
+   ctx.clearRect(0,0,tw,th);
+   ctx.drawImage(im,(k%atlas.columns)*tw,Math.floor(k/atlas.columns)*th,tw,th,dx,dy,tw,th);
    lastClip=name;lastFrame=i;
   }
   for(const node of [worker,shadow]){
@@ -307,7 +314,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList){
   layer.dataset.r134Ready='true';layer.dataset.r134Frame=name+':'+i;layer.dataset.r134Task=task;layer.dataset.r134Mode=mode;layer.dataset.r134Facing=String(facing);layer.dataset.r134X=loc.x.toFixed(5);layer.dataset.r134Y=loc.y.toFixed(5);layer.dataset.r134Height=loc.h.toFixed(5);layer.dataset.r134Zone=loc.zone;layer.dataset.r134Station=String(loc.slot);layer.dataset.r134Role=loc.role;
   const contact=motion.contacts[name],tip=motion.tips[name]?.[i];
   if(contact&&tip&&i>=contact.first&&i<=contact.last&&loc.slot>=0){
-    const d=dimensions(),w=loc.h*d.height*(192/230);
+    const d=dimensions(),w=loc.h*d.height*(tw/th);
     const hx=loc.x+(tip[0]/160-.5)*w/d.width,hy=loc.y-loc.h*(1-tip[1]/192);
     const gap=Math.hypot((hx-loc.tx)*d.width,(hy-loc.ty)*d.height);
     layer.dataset.r134HandX=hx.toFixed(5);layer.dataset.r134HandY=hy.toFixed(5);layer.dataset.r134ContactGap=gap.toFixed(2);
@@ -319,7 +326,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList){
  function schedule(){if(!raf&&!dead)raf=requestAnimationFrame(tick)}
  function tick(ts){
   raf=0;if(dead||!dialog.isConnected)return;
-  const on=enabled(),mountedLuce=slug==='luce'&&dialog.open&&!document.hidden;
+  const on=enabled(),mountedLuce=(slug==='luce'||waterHD)&&dialog.open&&!document.hidden;
   layer.hidden=!on&&!mountedLuce;
   // Prepaint the second room while it is off-screen (not yet moving) so
   // the technician is present as the camera slides across; never re-spawn.
@@ -344,10 +351,10 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList){
   const targetBuild=desiredBuild(),lv=level();
   if(!p){
    const target=geo(targetBuild??0,targetBuild!==null?'tool':'work');if(!target){schedule();return;}
-   p=entrySite(target);if(slug==='luce')facing=id==='crediti'?6:2;
+   p=entrySite(target);if(slug==='luce'||waterHD)facing=id==='crediti'?6:2;
    sequence();
   }
-  if(slug==='luce'&&entryPending&&!route.length&&!segment)sequence();
+  if((slug==='luce'||waterHD)&&entryPending&&!route.length&&!segment)sequence();
   if(targetBuild!==build||lv!==activeLevel){pendingBuild=targetBuild;if(!segment||segment.kind==='idle'){sequence();}}
   if(paused()){previous=0;frameDebt=0;schedule();return;}
   if(reduced.matches){
@@ -361,8 +368,8 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList){
   const raw=previous?Math.max(0,ts-previous):0;previous=ts;let dt=Math.min(42,raw);
   if(raw>42)frameDebt=Math.min(96,frameDebt+raw-42);else if(raw<=25&&frameDebt){const repay=Math.min(5,frameDebt);dt+=repay;frameDebt-=repay;}
   const s=segment,nextAge=Math.min(s.duration,s.age+dt),t=nextAge/s.duration,progress=ease(t,s),a=s.from,b=s.to;
-  const loc=s.kind==='walk'?{...b,x:mix(a.x,b.x,progress),y:mix(a.y,b.y,progress),h:slug==='luce'?a.h:mix(a.h,b.h,t*t*(3-2*t)),slot:-1}:{...p};
-  if(slug==='luce'&&entryPending&&s.kind==='walk')layer.dataset.r147Entry='approach';
+  const loc=s.kind==='walk'?{...b,x:mix(a.x,b.x,progress),y:mix(a.y,b.y,progress),h:(slug==='luce'||waterHD)?a.h:mix(a.h,b.h,t*t*(3-2*t)),slot:-1}:{...p};
+  if((slug==='luce'||waterHD)&&entryPending&&s.kind==='walk')layer.dataset.r147Entry='approach';
   const stride= s.kind==='walk'?gaitDistance+distance(p,loc)*384/Math.max(1,p.h*d.height):gaitDistance;
   const q=frameFor(s,nextAge,stride);
   prewarm(s.name,Math.floor(t*motion.clips[s.name].count)+5);
@@ -370,10 +377,10 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList){
   if(!paint(q.name,q.index,loc,s.kind)){layer.dataset.r134Waiting='true';previous=ts;frameDebt=0;schedule();return;}
   delete layer.dataset.r134Waiting;s.age=nextAge;p=loc;gaitDistance=stride;
   if(t>=1){
-   if(s.kind==='turn'){facing=s.desired;pendingPhase=s.startPhase;fromTurn=slug!=='luce';}
+   if(s.kind==='turn'){facing=s.desired;pendingPhase=s.startPhase;fromTurn=slug!=='luce'&&!waterHD;}
    else if(s.kind==='walk'){
     p={...s.to};pendingPhase=0;
-    if(slug==='luce'&&entryPending){entryPending=false;layer.dataset.r147Entry='arrived';}
+    if((slug==='luce'||waterHD)&&entryPending){entryPending=false;layer.dataset.r147Entry='arrived';}
    }
    segment=null;
    if(pendingBuild!==null||targetBuild!==build||lv!==activeLevel)sequence();
