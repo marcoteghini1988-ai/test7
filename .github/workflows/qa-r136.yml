@@ -1,0 +1,36 @@
+name: R136 native crypt door QA
+on:
+  push:
+    branches: [qa/r136-crypt-*]
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Fetch candidate exact files and test
+        run: |
+          PIN=869aaa262b7bbdb7be1ff80928a41062ded636e3
+          mkdir -p dist-stage/assets
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$PIN/dist-stage/assets/index-4C3M3Nce.js" -o dist-stage/assets/index-4C3M3Nce.js
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$PIN/dist-stage/r127-crypt-door.css" -o dist-stage/r127-crypt-door.css
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/qa-r136-crypt/ui.mjs" -o ui.mjs
+          node --input-type=module --check < dist-stage/assets/index-4C3M3Nce.js
+          node --check ui.mjs
+          sha256sum dist-stage/assets/index-4C3M3Nce.js dist-stage/r127-crypt-door.css > manifest.txt
+          cat manifest.txt
+      - name: Actual standalone gate via Home
+        env:
+          QA_WIDTH: ${{ matrix.width }}
+          QA_COMPAT: 0
+        run: node ui.mjs dist-stage r136-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r136-native-${{ matrix.width }}
+          path: |
+            manifest.txt
+            r136-out
