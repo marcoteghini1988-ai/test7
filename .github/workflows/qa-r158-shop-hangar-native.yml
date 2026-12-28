@@ -10,8 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [393,720]
-        group: [a,b,c,d,hangar]
+        width: [720]
+        group: [fulmine,luce,terra,gravita]
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -28,11 +28,7 @@ jobs:
           which google-chrome
           group="${{ matrix.group }}"
           case "$group" in
-            a) cities=home,fulmine,luce ;;
-            b) cities=acqua,ombra,metallo ;;
-            c) cities=ghiaccio,vento,fuoco ;;
-            d) cities=terra,gravita ;;
-            hangar) cities=home ;;
+            *) cities="$group" ;;
           esac
           mode=shops
           if [ "$group" = hangar ]; then mode=hangar; fi

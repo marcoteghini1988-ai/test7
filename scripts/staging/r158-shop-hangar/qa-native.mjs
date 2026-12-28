@@ -146,19 +146,39 @@ try{
  const cityFrame=city=>'document.querySelector('+JSON.stringify('iframe[data-territorio="'+city+'"]')+')';
  const cityCode=(city,expr)=>ev('(()=>{const f='+cityFrame(city)+',d=f?.contentDocument,w=f?.contentWindow;if(!f||!d||!w)return null;return '+expr+'})()');
  async function mapToCity(city){
-  await closeMapIfOpen();await safeTap('.pull-grip[aria-expanded=false]',25000);
-  const sel='button.collaudo2040-hotspot[data-territorio="'+city+'"]';
-  await safeTap(sel,35000);await sleep(1300);
-  if(!(await cityCode(city,"!!f"))){console.log('Native map tap did not activate; use exact map button fallback');await ev('document.querySelector('+JSON.stringify(sel)+')?.click();true')}
-  await wait(()=>cityCode(city,"!!d.querySelector('#app')&&!!d.querySelector('#strutture')"),'native city iframe '+city,120000);
-  await sleep(900);await closeMapIfOpen();await dismissGreeting();
+  const sel='button.collaudo2040-hotspot[data-territorio="'+city+'"]',active='.pull-sheet[data-open=true][data-moving=false] '+sel;
+  const arrived=()=>cityCode(city,"!!f&&!f.hidden&&!f.closest('[hidden],[inert],[aria-hidden=true]')&&!!d?.querySelector('#app')&&!!d.querySelector('#strutture')&&f.getClientRects().length>0");
+  for(let k=0;k<5;k++){
+   await closeMapIfOpen();await safeTap('.pull-grip[aria-expanded=false]',25000);
+   await wait(()=>touchRect(active),'active settled map point '+city,35000);await sleep(600);
+   await tap(await wait(()=>touchRect(active),'native map tap '+city,15000));
+   if(await wait(arrived,'active city '+city,9000).catch(()=>false))break;
+   // Same visible live button fallback after touch misses, never spoof the app.
+   if(await touchRect(active)){console.log('Native map tap missed, exact active map fallback '+city);await ev('document.querySelector('+JSON.stringify(active)+')?.click();true');if(await wait(arrived,'active city fallback '+city,12000).catch(()=>false))break}
+  }
+  await wait(arrived,'native city iframe '+city,120000);await sleep(1200);await closeMapIfOpen();await dismissGreeting();
  }
+  const fulminePoint=(id,offset=0)=>ev(`(()=>{const id=${JSON.stringify(id)},offset=${offset};function scan(d,dx=0,dy=0,sx=1,sy=1){const img=d.querySelector('#strutture img.edificio[data-edificio="'+id+'"]');if(img&&img.complete&&img.naturalWidth){const b=img.parentElement.getBoundingClientRect(),c=d.createElement('canvas');c.width=Math.max(16,Math.round(b.width*3));c.height=Math.max(16,Math.round(b.height*3));const x=c.getContext('2d',{willReadFrequently:true});const canvases=[...img.parentElement.querySelectorAll('.corpo-fulmine canvas')];
+ if(canvases.length){for(const plane of canvases){const r=plane.getBoundingClientRect();x.drawImage(plane,(r.x-b.x)*c.width/b.width,(r.y-b.y)*c.height/b.height,r.width*c.width/b.width,r.height*c.height/b.height)}}else x.drawImage(img,0,0,c.width,c.height);const a=x.getImageData(0,0,c.width,c.height).data;
+ let points=[];for(const fy of [.48,.36,.25,.60,.7,.13,.8,.53,.42,.3,.2,.65,.76])for(const fx of [.5,.4,.6,.3,.7,.2,.8,.45,.55,.35,.65]){const xx=b.left+b.width*fx,yy=b.top+b.height*fy,t=d.elementFromPoint(xx,yy);if(xx>4&&yy>4&&xx<d.defaultView.innerWidth-4&&yy<d.defaultView.innerHeight-4&&a[(Math.floor(c.height*fy)*c.width+Math.floor(c.width*fx))*4+3]>100&&t&&!t.closest('button,#azioni-pannello'))points.push({x:dx+xx*sx,y:dy+yy*sy});}return points[offset]||null;}
+ for(const fr of d.querySelectorAll('iframe'))try{if(fr.closest('[inert],[hidden],[aria-hidden=true]'))continue;const r=fr.getBoundingClientRect(),x=r.width/fr.offsetWidth||1,y=r.height/fr.offsetHeight||1;const ans=scan(fr.contentDocument,dx+(r.x+fr.clientLeft*x)*sx,dy+(r.y+fr.clientTop*y)*sy,sx*x,sy*y);if(ans)return ans;}catch{}return null;}return scan(document)})()`);
+
+  async function fulminePlot(){
+   if(await ev("document.querySelector('#collaudo-fulmine iframe[data-territorio=fulmine]')?.contentDocument?.querySelector('#app')?.dataset.selezione==='shop'"))return true;
+   for(let j=0;j<7;j++){
+    const q=await wait(()=>fulminePoint('shop',j*3),'opaque Fulmine shop pixel '+j,15000);await tap(q);
+    let ok=await wait(()=>ev("document.querySelector('#collaudo-fulmine iframe[data-territorio=fulmine]')?.contentDocument?.querySelector('#app')?.dataset.selezione==='shop'"),'actual Fulmine shop selected',1600).catch(()=>false);if(ok)return true;
+    const c=await byText('^Chiudi$');if(c)await tap(c);await sleep(250)
+   }return false
+  }
+
  async function cityBuilding(city,id){
   const sel=city==='fulmine'?'#e-'+id:'button[data-edificio="'+id+'"]';
   if(city==='fulmine'){
-   const point=await wait(()=>cityCode(city,'(()=>{const e=d.querySelector('+JSON.stringify(sel)+');if(!e?.complete||!e.naturalWidth)return null;const fr=f.getBoundingClientRect(),r=e.getBoundingClientRect(),c=d.createElement("canvas");c.width=e.naturalWidth;c.height=e.naturalHeight;const g=c.getContext("2d");g.drawImage(e,0,0);const data=g.getImageData(0,0,c.width,c.height).data;let best=null;for(let x=Math.max(2,r.left+1);x<Math.min(w.innerWidth-2,r.right);x+=4)for(let y=Math.max(2,r.top+1);y<Math.min(w.innerHeight-2,r.bottom);y+=4){if(d.elementFromPoint(x,y)?.closest("button"))continue;const ix=Math.floor((x-r.left)/r.width*c.width),iy=Math.floor((y-r.top)/r.height*c.height);if(data[(iy*c.width+ix)*4+3]<240)continue;const px=fr.x+x*fr.width/f.offsetWidth,py=fr.y+y*fr.height/f.offsetHeight;if(document.elementFromPoint(px,py)!==f)continue;const dist=(x-r.left-r.width/2)**2+(y-r.top-r.height/2)**2;if(!best||dist<best.dist)best={x:px,y:py,dist};}return best})()'),'opaque native '+id,120000);await tap(point);
+   const intro=await byText('^Entra in città$|^Enter the city$');if(intro){await tap(intro);await sleep(650)}
+   assert.ok(await wait(fulminePlot,'actual opaque Fulmine shop selected',50000));
   }else {await safeTap(sel,120000);await sleep(650);if(!(await touchRect('button.enter'))){const ok=await cityCode(city,'(()=>{const b=d.querySelector('+JSON.stringify(sel)+');if(!b)return false;b.click();return true})()');assert.ok(ok,'exact native building selection fallback');await sleep(800);}}
-  await sleep(400);await safeTap('button.enter',30000);
+  await sleep(400);const target=await wait(()=>touchRect('button.enter,button#enter,button[data-action=enter]')||byText('^Entra$|^Enter$'),'real building entry '+city,35000);await tap(target);
  }
 
 
