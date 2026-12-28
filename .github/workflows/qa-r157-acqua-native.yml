@@ -1,0 +1,33 @@
+name: R157 Acqua native HD crew
+on:
+  push:
+    branches: [qa-r157-acqua-native]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/asset-map.json
+            dist-stage/campagna/centrali/r134-crew.mjs
+            dist-stage/campagna/centrali/r157-acqua-crew/
+            qa-r157-acqua-native.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check dist-stage/campagna/centrali/r134-crew.mjs
+          node --check qa-r157-acqua-native.mjs
+          R157_WIDTH=${{ matrix.width }} QA_BASE=${{ github.sha }} node qa-r157-acqua-native.mjs dist-stage native-acqua
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r157-native-acqua-${{ matrix.width }}
+          path: native-acqua/
