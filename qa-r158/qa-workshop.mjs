@@ -141,7 +141,13 @@ try{
  let points=[];for(const fy of [.48,.36,.25,.60,.7,.13,.8,.53,.42,.3,.2,.65,.76])for(const fx of [.5,.4,.6,.3,.7,.2,.8,.45,.55,.35,.65]){const xx=b.left+b.width*fx,yy=b.top+b.height*fy,t=d.elementFromPoint(xx,yy);if(xx>4&&yy>4&&xx<d.defaultView.innerWidth-4&&yy<d.defaultView.innerHeight-4&&a[(Math.floor(c.height*fy)*c.width+Math.floor(c.width*fx))*4+3]>100&&t&&!t.closest('button,#azioni-pannello'))points.push({x:dx+xx*sx,y:dy+yy*sy});}return points[offset]||null;}
  for(const fr of d.querySelectorAll('iframe'))try{if(fr.closest('[inert],[hidden],[aria-hidden=true]'))continue;const r=fr.getBoundingClientRect(),x=r.width/fr.offsetWidth||1,y=r.height/fr.offsetHeight||1;const ans=scan(fr.contentDocument,dx+(r.x+fr.clientLeft*x)*sx,dy+(r.y+fr.clientTop*y)*sy,sx*x,sy*y);if(ans)return ans;}catch{}return null;}return scan(document)})()`);
  async function selectBuilding(city,id){
-  for(let n=0;n<12;n++){const q=await fulminePoint(id,n*3);if(!q)continue;await tap(q);await sleep(450);if(await ev(`Boolean(${docExpr(city)}?.querySelector('#strutture img.edificio[data-edificio="${id}"]')?.dataset.inRilievo==='true')`))return;const close=await byText('^Chiudi$');if(close)await tap(close);}
+  await wait(async()=>await fulminePoint(id,0),'actual visible Fulmine building pixels',45000);
+  for(let n=0;n<16;n++){const q=await fulminePoint(id,n*2);if(!q)continue;await tap(q);await sleep(450);
+   const button=await touchRect('button.enter');
+   const chosen=await ev(`(()=>{const d=${docExpr(city)};if(!d)return false;const selected=d.querySelector('#strutture img.edificio[data-edificio="${id}"]');const tagged=d.querySelector('[data-r116-city-tag]:not([hidden])')?.textContent||'';return !!selected&&/Hangar workshop|Officina di Fulmine/i.test(tagged);})()`);
+   if(button&&chosen)return;
+   const close=await touchRect('button.close');if(close)await tap(close);
+  }
   throw Error('Building not visually selected '+id);
  }
  async function cancelQuote(rec,label,openSelector){
