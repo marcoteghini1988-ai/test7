@@ -146,19 +146,31 @@ try{
  const cityFrame=city=>'document.querySelector('+JSON.stringify('iframe[data-territorio="'+city+'"]')+')';
  const cityCode=(city,expr)=>ev('(()=>{const f='+cityFrame(city)+',d=f?.contentDocument,w=f?.contentWindow;if(!f||!d||!w)return null;return '+expr+'})()');
  async function mapToCity(city){
-  await closeMapIfOpen();await safeTap('.pull-grip[aria-expanded=false]',25000);
+  const ready=()=>cityCode(city,"!!f&&!f.closest('[inert],[hidden]')&&!!f.getBoundingClientRect().width&&!!d.querySelector('#app')&&!!d.querySelector('#strutture')");
   const sel='button.collaudo2040-hotspot[data-territorio="'+city+'"]';
-  await safeTap(sel,35000);await sleep(1300);
-  if(!(await cityCode(city,"!!f"))){console.log('Native map tap did not activate; use exact map button fallback');await ev('document.querySelector('+JSON.stringify(sel)+')?.click();true')}
-  await wait(()=>cityCode(city,"!!d.querySelector('#app')&&!!d.querySelector('#strutture')"),'native city iframe '+city,120000);
+  for(let turn=0;turn<5&&!await ready();turn++){
+   if(await touchRect('.pull-grip[aria-expanded=false]')){await safeTap('.pull-grip[aria-expanded=false]');await sleep(1000);}
+   if(!(await touchRect('.pull-grip[aria-expanded=true]'))){await sleep(900);continue;}
+   await sleep(900);const target=await touchRect(sel);
+   if(target){if(turn<2)await tap(target);else await ev('document.querySelector('+JSON.stringify(sel)+')?.click();true');try{await wait(ready,'city click '+city,10000);break}catch(e){console.log('Native map target retry',city,turn)}}
+  }
+  await wait(ready,'native city iframe '+city,70000);
   await sleep(900);await closeMapIfOpen();await dismissGreeting();
  }
+ const fulminePoint=(id,offset=0)=>ev(`(()=>{const id=${JSON.stringify(id)},offset=${offset};function scan(d,dx=0,dy=0,sx=1,sy=1){const img=d.querySelector('#strutture img.edificio[data-edificio="'+id+'"]');if(img&&img.complete&&img.naturalWidth){const b=img.parentElement.getBoundingClientRect(),c=d.createElement('canvas');c.width=Math.max(16,Math.round(b.width*3));c.height=Math.max(16,Math.round(b.height*3));const x=c.getContext('2d',{willReadFrequently:true});const canvases=[...img.parentElement.querySelectorAll('.corpo-fulmine canvas')];
+ if(canvases.length){for(const plane of canvases){const r=plane.getBoundingClientRect();x.drawImage(plane,(r.x-b.x)*c.width/b.width,(r.y-b.y)*c.height/b.height,r.width*c.width/b.width,r.height*c.height/b.height)}}else x.drawImage(img,0,0,c.width,c.height);const a=x.getImageData(0,0,c.width,c.height).data;
+ let points=[];for(const fy of [.48,.36,.25,.60,.7,.13,.8,.53,.42,.3,.2,.65,.76])for(const fx of [.5,.4,.6,.3,.7,.2,.8,.45,.55,.35,.65]){const xx=b.left+b.width*fx,yy=b.top+b.height*fy,t=d.elementFromPoint(xx,yy);if(xx>4&&yy>4&&xx<d.defaultView.innerWidth-4&&yy<d.defaultView.innerHeight-4&&a[(Math.floor(c.height*fy)*c.width+Math.floor(c.width*fx))*4+3]>100&&t&&!t.closest('button,#azioni-pannello'))points.push({x:dx+xx*sx,y:dy+yy*sy});}return points[offset]||null;}
+ for(const fr of d.querySelectorAll('iframe'))try{if(fr.closest('[inert],[hidden],[aria-hidden=true]'))continue;const r=fr.getBoundingClientRect(),x=r.width/fr.offsetWidth||1,y=r.height/fr.offsetHeight||1;const ans=scan(fr.contentDocument,dx+(r.x+fr.clientLeft*x)*sx,dy+(r.y+fr.clientTop*y)*sy,sx*x,sy*y);if(ans)return ans;}catch{}return null;}return scan(document)})()`);
  async function cityBuilding(city,id){
   const sel=city==='fulmine'?'#e-'+id:'button[data-edificio="'+id+'"]';
   if(city==='fulmine'){
-   const point=await wait(()=>cityCode(city,'(()=>{const e=d.querySelector('+JSON.stringify(sel)+');if(!e?.complete||!e.naturalWidth)return null;const fr=f.getBoundingClientRect(),r=e.parentElement.getBoundingClientRect();let best=null;for(let x=Math.max(2,r.left+1);x<Math.min(w.innerWidth-2,r.right);x+=4)for(let y=Math.max(2,r.top+1);y<Math.min(w.innerHeight-2,r.bottom);y+=4){if(d.elementFromPoint(x,y)?.closest("button,#azioni-pannello"))continue;let target;try{target=w.eval("pick({clientX:"+x+",clientY:"+y+"})")}catch{}if(target!=='+JSON.stringify(id)+')continue;const px=fr.x+x*fr.width/f.offsetWidth,py=fr.y+y*fr.height/f.offsetHeight;if(document.elementFromPoint(px,py)!==f)continue;const dist=(x-r.left-r.width/2)**2+(y-r.top-r.height/2)**2;if(!best||dist<best.dist)best={x:px,y:py,ix:x,iy:y,dist};}return best})()'),'opaque native picker '+id,120000);
-   await tap(point);await sleep(850);
-   if(!(await touchRect('button.enter,button#enter'))){const ok=await cityCode(city,'(()=>{const p='+JSON.stringify(point)+',e=d.elementFromPoint(p.ix,p.iy);if(!e)return false;e.dispatchEvent(new w.MouseEvent("click",{bubbles:true,clientX:p.ix,clientY:p.iy}));return true})()');assert.ok(ok,'same native map point fallback');await sleep(850);}
+   let selected=false;
+   for(let n=0;n<16;n++){const q=await fulminePoint(id,n*3);if(!q)continue;await tap(q);await sleep(700);
+    const correct=await cityCode(city,"(()=>{const e=d.querySelector('#azioni-pannello');return !!e&&!e.hidden&&/Stanza delle decisioni|Decision Room|Chamber of Decisions|Room of Decisions/i.test(e.innerText||e.textContent||'')})()");
+    if(correct&&await touchRect('button.enter,button#enter')){selected=true;break;}
+    console.log('Retry actual Fulmine map point',n);
+   }
+   assert.ok(selected,'actual Fulmine Stanza delle decisioni selected from opaque volume');
 
   }else {await safeTap(sel,120000);await sleep(650);if(!(await touchRect('button.enter'))){const ok=await cityCode(city,'(()=>{const b=d.querySelector('+JSON.stringify(sel)+');if(!b)return false;b.click();return true})()');assert.ok(ok,'exact native building selection fallback');await sleep(800);}}
   await sleep(400);await safeTap('button.enter,button#enter',30000);
@@ -218,7 +230,7 @@ try{
   await safeTap('.r156-prism-receipt .f1-done');
   const prismFlight=await arrival('inventory',initialArr,1,width+'-'+city+'-prism-flight');await wait(async()=>!(await touchRect('.r156-prism-receipt .f1-done')),'prism collected');
   const first=await wallets();assert.equal(first[0].prisms,Math.min(1e9,before[0].prisms+10),'10 prisms real wallet capped in trial');assert.equal(first[0].claimed.filter(x=>x==='stage-'+city+'-fragment:prismi10:v1').length,1);
-  await safeTap(pack);await wait(()=>touchRect('.r156-fragment-pack'),'emerged pack',30000);await sleep(750);await safeTap('.r156-fragment-pack',30000);await sleep(150);if(!(await touchRect('.r156-reward-host .seal-pull'))&&await touchRect('.r156-fragment-pack'))await safeTap('.r156-fragment-pack',30000);await wait(()=>touchRect('.r156-reward-host .seal-pull'),'pack seal');await capture(width+'-'+city+'-sealed');assert.deepEqual(await wallets(),first,'pack opening alone does not grant cards');
+  await safeTap(pack);await wait(()=>touchRect('.r156-fragment-pack'),'emerged pack',30000);await sleep(750);await cityCode(city,"(()=>{const e=d.querySelector('.r156-fragment-pack');w.__r156packEvents=[];for(const k of ['pointerdown','pointerup','pointercancel','click'])e.addEventListener(k,v=>w.__r156packEvents.push({kind:v.type,x:v.clientX,y:v.clientY,disabled:e.disabled,hidden:e.hidden}),{capture:true});return true})()");{const p=await touchRect('.r156-fragment-pack');console.log('Pack physical hit',p);await tap(p);await sleep(300);if(!(await touchRect('.r156-reward-host .seal-pull'))&&await touchRect('.r156-fragment-pack')){await safeTap('.r156-fragment-pack',30000);await sleep(250)}console.log('Pack native pointer evidence',await cityCode(city,'w.__r156packEvents'));}await wait(()=>touchRect('.r156-reward-host .seal-pull'),'pack seal');await capture(width+'-'+city+'-sealed');assert.deepEqual(await wallets(),first,'pack opening alone does not grant cards');
   async function unbox(replay=false){const arr=await countArr();
    let a=await wait(()=>touchRect('.r156-reward-host .seal-pull'),'seal');await drag('.r156-reward-host .seal-pull',Math.min(83,Math.max(52,a.w*1.40))*.96,0);
    if(await touchRect('.r156-reward-host .seal-pull'))await safeTap('.r156-reward-host .seal-pull');
@@ -233,7 +245,7 @@ try{
    if(!replay)await arrival('assetto',arr,5,width+'-'+city+'-card-flight');else {await sleep(800);assert.equal(await countArr(),arr,'no replay card transfer')};return data;
   }
   const firstCards=await unbox();const after=await wallets();assert.equal(after[0].claimed.filter(x=>x==='stage-'+city+'-fragment:pack-2-2-1:v1').length,1);assert.deepEqual(after[0].pack[city],firstCards.map(x=>x.id));for(const card of firstCards){assert.equal(after.reduce((n,x)=>n+(x.owned[card.id]||0),0)-first.reduce((n,x)=>n+(x.owned[card.id]||0),0),1,'native wallet grant '+card.id)}
-  await safeTap(pack);await wait(()=>touchRect('.r156-fragment-pack'),'emerged pack',30000);await sleep(750);await safeTap('.r156-fragment-pack',30000);await sleep(150);if(!(await touchRect('.r156-reward-host .seal-pull'))&&await touchRect('.r156-fragment-pack'))await safeTap('.r156-fragment-pack',30000);const replay=await unbox(true);assert.deepEqual(replay,firstCards);assert.deepEqual(await wallets(),after,'no duplicate card grant');
+  await safeTap(pack);await wait(()=>touchRect('.r156-fragment-pack'),'emerged pack',30000);await sleep(750);await cityCode(city,"(()=>{const e=d.querySelector('.r156-fragment-pack');w.__r156packEvents=[];for(const k of ['pointerdown','pointerup','pointercancel','click'])e.addEventListener(k,v=>w.__r156packEvents.push({kind:v.type,x:v.clientX,y:v.clientY,disabled:e.disabled,hidden:e.hidden}),{capture:true});return true})()");{const p=await touchRect('.r156-fragment-pack');console.log('Pack physical hit',p);await tap(p);await sleep(300);if(!(await touchRect('.r156-reward-host .seal-pull'))&&await touchRect('.r156-fragment-pack')){await safeTap('.r156-fragment-pack',30000);await sleep(250)}console.log('Pack native pointer evidence',await cityCode(city,'w.__r156packEvents'));}const replay=await unbox(true);assert.deepEqual(replay,firstCards);assert.deepEqual(await wallets(),after,'no duplicate card grant');
   await safeTap(prism);await wait(()=>touchRect('.r156-prism-receipt .f1-done'),'prism replay');await safeTap('.r156-prism-receipt .f1-done');assert.deepEqual(await wallets(),after,'no duplicate prism grant');
   if(city==='ombra'){
    await safeTap(dialog+' .oc-gem');await wait(()=>touchRect(dialog+' .oc-panel .oc-quiet'),'existing special fragment');
