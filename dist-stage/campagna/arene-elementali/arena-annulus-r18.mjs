@@ -31,8 +31,11 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
  // canvas, so the detailed face/clothing does not inherit panorama blur.
  const actorLayer=document.createElement('div');actorLayer.className='r158-arena-residents';actorLayer.hidden=true;actorLayer.setAttribute('aria-hidden','true');
  Object.assign(actorLayer.style,{position:'absolute',inset:'0',overflow:'hidden',pointerEvents:'none',userSelect:'none'});
- const actorImages=workers.map((source,k)=>{if(!source)return null;const el=document.createElement('img');el.src=source.src;el.alt='';el.draggable=false;el.dataset.actorIndex=String(k);el.dataset.nativePixels=source.width+'x'+source.height;el.hidden=true;Object.assign(el.style,{position:'absolute',display:'block',objectFit:'contain',objectPosition:'center bottom',pointerEvents:'none',imageRendering:'auto',maxWidth:'none',maxHeight:'none',padding:'0',margin:'0'});actorLayer.append(el);return el;});
- if(actorImages.some(Boolean))canvas.insertAdjacentElement('afterend',actorLayer);
+ const actorImages=[];
+ // Regional guides are loaded lazily after painter construction; reconcile the
+ // live workers array when it is populated rather than snapshotting [] here.
+ function ensureActors(){for(const [k,source] of workers.entries()){if(!source||actorImages[k])continue;const el=document.createElement('img');el.src=source.src;el.alt='';el.draggable=false;el.dataset.actorIndex=String(k);el.dataset.nativePixels=source.width+'x'+source.height;el.hidden=true;Object.assign(el.style,{position:'absolute',display:'none',objectFit:'contain',objectPosition:'center bottom',pointerEvents:'none',imageRendering:'auto',maxWidth:'none',maxHeight:'none',padding:'0',margin:'0'});actorLayer.append(el);actorImages[k]=el;}if(actorImages.some(Boolean)&&!actorLayer.isConnected&&canvas.parentElement)canvas.insertAdjacentElement('afterend',actorLayer);}
+ ensureActors();
  function hideActors(){actorLayer.hidden=true;for(const im of actorImages)if(im){im.hidden=true;im.style.display='none';}}
  function placeActors(actors,w,h){
   if(!actorLayer.isConnected||!actors.length||canvas.hidden){hideActors();return;}
@@ -126,7 +129,7 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
    const regionalGuide=count===3&&canvas.dataset.r85ArenaCity!=='home',th=k*sector+(regionalGuide?Math.min(.115,w/h*.22):.145),rr=inner+(regionalGuide?.24:.32),wx=rr*Math.sin(th)-cam.px,wz=rr*Math.cos(th)-cam.pz,z=wx*cam.dx+wz*cam.dz;if(z<.20)continue;
    const ax=cam.cx+(wx*cam.rx+wz*cam.rz)*cam.fx/z,ay=cam.cy+cam.eye*cam.fx/z,ht=1.66*cam.fx/z,wi=ht*im.width/im.height;if(ax+wi/2<0||ax-wi/2>w||ay-ht>h)continue;actors.push({k,im,ax,ay,ht,wi,z});
   }
-  actors.sort((a,b)=>b.z-a.z);
+  actors.sort((a,b)=>b.z-a.z);ensureActors();
   for(const a of actors){
    const {im,k,ax,ay,ht,wi}=a;
    ctx.save();ctx.translate(ax,ay);ctx.scale(wi*.42,ht*.036);const shadow=ctx.createRadialGradient(0,0,0,0,0,1);shadow.addColorStop(0,'#0006');shadow.addColorStop(1,'#0000');ctx.fillStyle=shadow;ctx.fillRect(-1,-1,2,2);ctx.restore();if(!actorImages[k]||!actorLayer.isConnected)ctx.drawImage(im,ax-wi*.5,ay-ht,wi,ht);
