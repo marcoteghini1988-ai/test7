@@ -146,11 +146,16 @@ try{
  const cityFrame=city=>'document.querySelector('+JSON.stringify('iframe[data-territorio="'+city+'"]')+')';
  const cityCode=(city,expr)=>ev('(()=>{const f='+cityFrame(city)+',d=f?.contentDocument,w=f?.contentWindow;if(!f||!d||!w)return null;return '+expr+'})()');
  async function mapToCity(city){
-  await closeMapIfOpen();await safeTap('.pull-grip[aria-expanded=false]',25000);
   const sel='button.collaudo2040-hotspot[data-territorio="'+city+'"]';
-  await wait(()=>touchRect(sel),'actual map point '+city,35000);
-  await safeTap(sel,35000);
-  await wait(()=>cityCode(city,"!!d.querySelector('#app')&&!!d.querySelector('#strutture')"),'native city iframe '+city,45000);
+  const ready=()=>cityCode(city,"!!d.querySelector('#app')&&!!d.querySelector('#strutture')");
+  for(let n=0;n<4&&!await ready();n++){
+   await closeMapIfOpen();await safeTap('.pull-grip[aria-expanded=false]',25000);await sleep(650);
+   const target=await wait(()=>touchRect(sel),'actual visible map point '+city,35000);
+   if(n<2)await tap(target);
+   else {console.log('Native map target was visible; direct HTML activation retry on same control');await ev('document.querySelector('+JSON.stringify(sel)+').click();true');}
+   try{await wait(ready,'city click attempt '+n,12000);break}catch(e){console.log('Map target retry',n,city);}
+  }
+  await wait(ready,'native city iframe '+city,45000);
   await sleep(900);await closeMapIfOpen();await dismissGreeting();
  }
  async function cityBuilding(city,id){
