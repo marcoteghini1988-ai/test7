@@ -80,6 +80,22 @@ globalThis.__r138QA={
    }
    if(!plan)throw Error('Could not prepare real card engine fixture '+name);
    this.caseName=name;this.plan=plan;this.initialPly=b.ply;this.history=[];
+   const probes=[];
+   for(let n=0;n<45;n++){
+    let cpu=structuredClone(initial);cpu.turn="B";cpu.scouting=null;cpu.deadlineMs=stamp+60000;cpu.turnStartedAtMs=stamp;
+    const c=cpu.sides.B;c.commander=null;c.energyPile=[];c.sequentialPlayed=[];delete c.characterPlayed;delete c.counterRemainderTacticalPly;delete c.chaos;
+    c.hand=[pick(terrains,n),pick(strats,n*2),pick(strats,n*2+1),pick(counters,n),pick(counters,n+1),pick(robots,n),pick(energies,n)].filter(Boolean);
+    const played=[];let result;
+    for(let k=0;k<8;k++){result=EUe(cpu,"B",stamp+100);if(!result?.ok)break;cpu=result.battle;played.push(...(result.shot?.played||[]));if(cpu.turn!=="B"||cpu.phase!=="playing")break}
+    const used=cpu.sides.B.sequentialPlayed?.length||0;
+    if(used===4&&!result&&cpu.turn==="B"&&Ux(cpu,"B",Uy(cpu.sides.B))===0){
+      const ended=rO(cpu,"B",Xoe(cpu,"B"),stamp+100);
+      if(ended.ok&&ended.battle.turn==="A"){this.cpu={used,played,remaining:Ux(cpu,"B",Uy(cpu.sides.B)),turned:ended.battle.turn};break;}
+    }
+    probes.push({n,used,remaining:Ux(cpu,"B",Uy(cpu.sides.B)),result:!!result});
+   }
+   if(!this.cpu)throw Error("CPU four legal plays not verified "+JSON.stringify(probes));
+   console.log("CPU REAL",JSON.stringify(this.cpu));
    console.log('R138 fixture',name,JSON.stringify({hand:b.sides.A.hand,path:plan.path,target:plan.target,ply:b.ply,deadline:b.deadlineMs}));
    return {...result,battle:b};
   },
@@ -91,6 +107,6 @@ globalThis.__r138QA={
    if(this.history.at(-1)?.key!==key){this.history.push({...state,key});if(this.history.length>250)this.history.shift();}
    this.current=state;
   },
-  status(){return {caseName:this.caseName,plan:this.plan,initialPly:this.initialPly,current:this.current,history:this.history}},
+  status(){return {cpu:this.cpu,caseName:this.caseName,plan:this.plan,initialPly:this.initialPly,current:this.current,history:this.history}},
   setCase(name){sessionStorage.setItem('r138Case',name);return name}
 };

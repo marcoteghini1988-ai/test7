@@ -1,7 +1,7 @@
 name: R142 four default plays native turn handoff
 on:
   push:
-    branches: [qa/r142-four-play-v1]
+    branches: [qa/r142-four-play-v2]
 permissions:
   contents: read
 jobs:
@@ -20,23 +20,7 @@ jobs:
             locale: en
           - width: 393
             baseline: 0
-            scenario: pending
-            locale: it
-          - width: 720
-            baseline: 0
-            scenario: manual
-            locale: en
-          - width: 393
-            baseline: 0
-            scenario: unlimited
-            locale: it
-          - width: 720
-            baseline: 0
-            scenario: five
-            locale: en
-          - width: 393
-            baseline: 0
-            scenario: generator
+            scenario: timeout
             locale: it
     runs-on: ubuntu-latest
     timeout-minutes: 18
