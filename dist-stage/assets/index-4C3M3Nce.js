@@ -4599,12 +4599,15 @@ function r155InstallRimessaWallet(frame,city){
  const descriptor=id=>{const c=ue(id),detail=mc(id,"it");return{id,name:detail?.name||c?.nome||c?.name||id,rarity:c?.rarita,path:Td(id,"en")||Gf(id)||Hh(id)}};
  function receivePrisms(){
   const inv=Pt();
-  if(inv.claimedRewards.includes(prismReceipt))return{ok:true,already:true,prisms:10};
+  if(inv.claimedRewards.includes(prismReceipt))return{ok:true,already:true,prisms:10,credited:0,unlimitedTrial:inv.village.specialCurrency===1e9&&ua()};
   const mark=mp(inv,prismReceipt,0);if(!mark.ok)return{ok:false,reason:mark.reason};
   const before=mark.inventory.village.specialCurrency,after=Math.min(1e9,before+10);
-  if(after-before!==10)return{ok:false,reason:"capienza"};
+  // Stage storage deliberately replenishes Prisms to the sandbox cap. Still
+  // record the authentic one-time award and show its receipt in that trial.
+  const unlimitedTrial=before===1e9&&ua();
+  if(after-before!==10&&!unlimitedTrial)return{ok:false,reason:"capienza"};
   const saved=va({...mark.inventory,village:{...mark.inventory.village,specialCurrency:after}});
-  return saved.claimedRewards.includes(prismReceipt)&&saved.village.specialCurrency===after?{ok:true,already:false,prisms:10}:{ok:false,reason:"salvataggio"};
+  return saved.claimedRewards.includes(prismReceipt)&&saved.village.specialCurrency===after?{ok:true,already:false,prisms:10,credited:after-before,unlimitedTrial}:{ok:false,reason:"salvataggio"};
  }
  function receivePack(){
   const inv=Pt();
