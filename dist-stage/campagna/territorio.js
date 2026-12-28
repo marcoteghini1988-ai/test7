@@ -529,13 +529,14 @@
           read:()=>[['Crediti',demo.restoreCost]],valid,perform});
        }});
      }
+     if(it.role==='shop'&&done&&eco.market.level?.()>0&&eco.market.level()<4){buttons.push({kind:'upgrade',caption:'Migliora',fire:()=>window.upgradeCampaignMarket?.({city:slug,eco,target:buildings.get(it.id)?.node,valid:()=>app.dataset.scena==='citta'&&chosen?.id===it.id&&!plate.hidden,onUpdate:()=>{refreshEconomy();renderPopover();jade.focus()}})});}
      if(central&&done&&!luceCentral&&resource.nextUpgrade!==null){
        buttons.push({kind:'upgrade',cost:resource.nextUpgrade,fire:()=>{
          if(potenziaCentrale()){renderPopover();jade.focus();}
        }});
      }
      jade.show({city:slug,id:it.id,label:it.name,node:buildings.get(it.id).node,restored:done,
-      level:central&&!luceCentral?resource.level:null,centralStyle:centraleADueDepositi,busy:luceCentral&&luceRebuilding,
+      level:it.role==='shop'?eco.market.level?.():central&&!luceCentral?resource.level:null,centralStyle:centraleADueDepositi,busy:luceCentral&&luceRebuilding,
       depositAllAtMax:luceCentral&&done&&Object.values(eco.plantDeposits?.snapshot()?.deposits??{})
         .filter(d=>d.level>=4&&d.nextCost===null&&!d.remaining).length===2,buttons,exit:()=>unchoose(true),
       description:central?(CityJade.lang==='en'?'Produces '+cfg.element+' Credits and Energy. '+(done?'Enter to view stocks, hourly output and each deposit upgrade.':'Rebuild first; production stays off until restoration.'):'Produce Crediti ed Energia '+cfg.element+'. '+(done?'Entra per vedere scorte, produzione oraria e potenziamenti dei due depositi.':'Ricostruisci prima: la produzione resta inattiva fino al restauro.')):undefined,summary:done?words.done:words.ruin,status:!open?words.locked+' ('+wins.size+'/9)':!done&&!wonBoss&&!officinaStage?.staged?words.boss:''});

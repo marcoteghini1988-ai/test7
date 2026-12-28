@@ -484,9 +484,10 @@ const reasonsVoltera={normal:'Crediti normali insufficienti.',energy:'Energia Fu
     });
    
   }});
+  if(id==='shop'&&done&&eco.market.level?.()>0&&eco.market.level()<4)buttons.push({kind:'upgrade',caption:'Migliora',fire:()=>window.upgradeCampaignMarket?.({city:'fulmine',eco,target:buildingEls.get(id),valid:()=>scene==='citta'&&sel===id,onUpdate:()=>{render();jade.focus()}})});
   jade.show({city:'fulmine',id:sel,node:buildingEls.get(sel),label:tit,buttons,
     restored:done,entryNote:locked?words.locked:Jade.words(CityJade.lang).restore,
-    level:null,exit:()=>scegli(null),summary:done?words.done:words.ruin,
+    level:id==='shop'?eco.market.level?.():null,exit:()=>scegli(null),summary:done?words.done:words.ruin,
     description:id==='centrale'?(CityJade.lang==='en'?'Produces Lightning Credits and Energy. Enter the restored plant to view stocks, output and independent upgrades.':'Produce Crediti ed Energia Fulmine. Entra nella centrale restaurata per consultare scorte, resa e potenziamenti dei due depositi.'):undefined,status:info});
  }
  allineaAzioni();

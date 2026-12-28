@@ -39,6 +39,11 @@
  };
  const centralKey='eclissi-stage-2040-centrale-v1:';
  const STAGE_FUNDS=1_000_000_000;
+ // R141: same three elemental deposit improvement costs; city Shop L1 restoration unchanged.
+ const R141ShopCosts=Object.freeze([35,75,125]);
+ const R141ShopLevel=s=>Number.isSafeInteger(s.shopLevel)&&s.shopLevel>=0&&s.shopLevel<=4?s.shopLevel:s.shopRestored===true?1:0;
+ function R141ShopQuote(level,quote){if(level<1||level>=4)return null;const q=quote(R141ShopCosts[level-1]);return q?{...q,from:level,target:level+1}:null;}
+ const R141Match=(q,a)=>!!q&&!!a&&q.payable===true&&['revision','price','credits','missing','prisms','from','target'].every(k=>q[k]===a[k]);
  const copy=value=>JSON.parse(JSON.stringify(value));
  function register(element,provider){
   if(LABELS.includes(element)&&typeof provider==='function')live.set(element,provider);
@@ -88,7 +93,7 @@ function createVoltera(options={}){
    return {...record,credits,earnedCredits:credits,claims,
     earnedResource:whole(original.stageTreasureEnergy)?original.stageTreasureEnergy:0,
     revision:whole(original.revision)?original.revision:0,receipt:original.receipt??null,
-    shopRestored:original.shopRestored===true,workshopRestored:original.workshopRestored===true};
+    shopRestored:original.shopRestored===true,shopLevel:R141ShopLevel(original),workshopRestored:original.workshopRestored===true};
   }
   return record;
  };
@@ -174,7 +179,8 @@ function createVoltera(options={}){
  function saveCredits(s,cost,extra={}){
   return s.credits>=cost&&write({...s,credits:s.credits-cost,revision:s.revision+1,...extra});
  }
- const marketView=s=>({credits:Math.floor(s.credits),earnedCredits:s.earnedCredits,capacity:capacities[s.cLevel],rate:rates.crediti[s.cLevel]/60,revision:s.revision,receipt:copy(s.receipt??null),unlimited:false});
+ const shopLevel=s=>Math.max(R141ShopLevel(s),rawWorld(access())?.restored?.includes?.('shop')===true?1:0);
+ const marketView=s=>({level:shopLevel(s),credits:Math.floor(s.credits),earnedCredits:s.earnedCredits,capacity:capacities[s.cLevel],rate:rates.crediti[s.cLevel]/60,revision:s.revision,receiptRevision:s.receiptRevision??s.revision,receipt:copy(s.receipt??null),unlimited:false});
  function grant(id,amount,resource=0){
   const s=tick();if(!id||!whole(amount)||!whole(resource))return null;
   if(s.claims[id]===true)return {ok:true,already:true,earned:s.earnedCredits};
@@ -196,7 +202,7 @@ function createVoltera(options={}){
  let attempts=0;
  function marketPrismQuote(price,s=tick()){
   const w=rawWorld(access());
-  if(!s.activeAt||!w?.restored?.includes?.('shop'))return null;
+  if(shopLevel(s)<1||!w)return null;
   return quoteElemental(price,Math.floor(s.credits),w.prisms,s.revision,w.unlimitedPrisms===true);
  }
  const market=Object.freeze({
@@ -223,20 +229,22 @@ function createVoltera(options={}){
    return grant('fourth',30,30);
   },
   creditStageTreasure(){return null;},
-  isRestored:()=>rawWorld(access())?.restored?.includes?.('shop')===true||read().shopRestored===true,
-  restore(){const s=tick();return s.shopRestored===true||write({...s,shopRestored:true});},
+  level:()=>shopLevel(tick()),isRestored:()=>shopLevel(tick())>0,
+  restore(){const s=tick();return R141ShopLevel(s)>0||write({...s,shopRestored:true,shopLevel:1});},
+  upgradeQuote(){const s=tick();return R141ShopQuote(shopLevel(s),cost=>marketPrismQuote(cost,s));},
+  upgrade(approved){const s=tick(),q=R141ShopQuote(shopLevel(s),cost=>marketPrismQuote(cost,s));if(!R141Match(q,approved))return null;const w=access(),id='shop-upgrade:voltera:'+s.revision+':'+Date.now()+':'+(++attempts);if(q.prisms&&!w?.spendPrisms(q.prisms,id)?.ok)return null;if(!saveCredits(s,q.credits,{shopRestored:true,shopLevel:q.target,receiptRevision:s.receiptRevision??s.revision})){if(q.prisms)w.creditPrisms(q.prisms,{transactionId:id+':refund'});return null}return marketView(read());},
   commit({cost,revision,receipt,confirmedQuote}={}){
    if(!whole(cost)||!whole(revision)||!receipt||typeof receipt!=='object'||!Object.hasOwn(receipt,'inventory')||!Object.hasOwn(receipt,'pack'))return null;
    let saved;try{saved=copy(receipt);}catch{return null;}
    const s=tick();
-   if(s.revision!==revision)return null;
+   if(s.revision!==revision||shopLevel(s)<1)return null;
    // Reconcile pack-opening/exchange receipts without charging either wallet.
-   if(cost===0||(!confirmedQuote&&Math.floor(s.credits)>=cost))return saveCredits(s,cost,{receipt:saved})?marketView(read()):null;
+   if(cost===0||(!confirmedQuote&&Math.floor(s.credits)>=cost))return saveCredits(s,cost,{receipt:saved,receiptRevision:s.revision+1})?marketView(read()):null;
    const q=marketPrismQuote(cost,s);
    if(!q?.payable||!confirmedQuote||!['revision','price','credits','prisms'].every(k=>q[k]===confirmedQuote[k]))return null;
    const w=access(), id='shop:voltera:'+revision+':'+Date.now()+':'+(++attempts)+':'+Math.random().toString(36).slice(2);
    if(q.prisms&&!w?.spendPrisms(q.prisms,id)?.ok)return null;
-   if(!saveCredits(s,q.credits,{receipt:saved})){
+   if(!saveCredits(s,q.credits,{receipt:saved,receiptRevision:s.revision+1})){
     if(q.prisms)w.creditPrisms(q.prisms,{transactionId:id+':refund'});
     return null;
    }
@@ -456,7 +464,7 @@ function createVoltera(options={}){
   }
   function marketView(s){
    const rates=ratesFor(s);
-   return {credits:actualMarketCredits(s),earnedCredits:earned(s),capacity:rates.creditCapacity,rate:rates.creditsPerMinute,revision:s.revision,receipt:copy(s.receipt??null),unlimited:false};
+   return {level:R141ShopLevel(s),credits:actualMarketCredits(s),earnedCredits:earned(s),capacity:rates.creditCapacity,rate:rates.creditsPerMinute,revision:s.revision,receiptRevision:s.receiptRevision??s.revision,receipt:copy(s.receipt??null),unlimited:false};
   }
   function reserveTreasure(id,expected){
    if(label!==expected||!storage||id!=='riserva')return{ok:false,reason:'scope'};
@@ -553,18 +561,20 @@ function createVoltera(options={}){
     return grantEnergy()?.ok?{ok:true,already:false}:null;
    },
    creditStageTreasure(){return null;},
-   isRestored(){return read().shopRestored===true;},
-   restore(){const s=read();return s.shopRestored===true||write({...s,shopRestored:true});},
+   level(){return R141ShopLevel(read());},isRestored(){return R141ShopLevel(read())>0;},
+   restore(){const s=read();return R141ShopLevel(s)>0||write({...s,shopRestored:true,shopLevel:1});},
+   upgradeQuote(){const s=read();return R141ShopQuote(R141ShopLevel(s),cost=>marketPrismQuote(cost,s));},
+   upgrade(approved){const s=read(),q=R141ShopQuote(R141ShopLevel(s),cost=>marketPrismQuote(cost,s));if(!R141Match(q,approved))return null;const next={...s,credits:s.credits-q.credits,revision:s.revision+1,shopRestored:true,shopLevel:q.target,receiptRevision:s.receiptRevision??s.revision};return write(next)?marketView(next):null;},
    commit({cost,revision,receipt,confirmedQuote}={}){
     if(!safeInt(cost)||!safeInt(revision)||!receipt||typeof receipt!=='object'||
        !Object.hasOwn(receipt,'inventory')||!Object.hasOwn(receipt,'pack'))return null;
     let saved;try{saved=copy(receipt);}catch{return null;}
     const s=read();
-    if(s.revision!==revision)return null;
+    if(s.revision!==revision||R141ShopLevel(s)<1)return null;
     const q=cost>0?marketPrismQuote(cost,s):null;
     const required=!!q&&q.prisms>0;
     if(required!==!!confirmedQuote||confirmedQuote&&!['revision','price','credits','missing','prisms'].every(k=>confirmedQuote[k]===q[k]))return null;
-    const next={...s,credits:s.credits-(q?.credits??0),revision:s.revision+1,receipt:saved};
+    const next={...s,credits:s.credits-(q?.credits??0),revision:s.revision+1,receipt:saved,receiptRevision:s.revision+1};
     return write(next)?marketView(next):null;
    }
   });
