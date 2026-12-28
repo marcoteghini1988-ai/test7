@@ -21,7 +21,7 @@ jobs:
       - name: True city map entry, HD custodians, dialogue and arena doors
         env:
           R134_WIDTH: ${{ matrix.width }}
-          R134_SHA: 3026b19e5a815ae85cbba94dafda826ab9ba7b04
+          R134_SHA: 0c9c0882d25a9373349b451d5db9343f70929373
         run: node qa.mjs candidate out
       - uses: actions/upload-artifact@v4
         if: always()
