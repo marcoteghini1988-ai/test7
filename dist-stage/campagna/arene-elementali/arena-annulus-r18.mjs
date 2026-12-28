@@ -34,7 +34,7 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
  const actorImages=[];
  // Regional guides are loaded lazily after painter construction; reconcile the
  // live workers array when it is populated rather than snapshotting [] here.
- function ensureActors(){for(const [k,source] of workers.entries()){if(!source||actorImages[k])continue;const el=document.createElement('img');el.src=source.src;el.alt='';el.draggable=false;el.dataset.actorIndex=String(k);el.dataset.nativePixels=source.width+'x'+source.height;el.hidden=true;Object.assign(el.style,{position:'absolute',display:'none',objectFit:'contain',objectPosition:'center bottom',pointerEvents:'none',imageRendering:'auto',maxWidth:'none',maxHeight:'none',padding:'0',margin:'0'});actorLayer.append(el);actorImages[k]=el;}if(actorImages.some(Boolean)&&!actorLayer.isConnected&&canvas.parentElement)canvas.insertAdjacentElement('afterend',actorLayer);}
+ function ensureActors(){for(const [k,source] of workers.entries()){if(!source||actorImages[k])continue;const el=source instanceof HTMLImageElement?source:document.createElement('img');if(el!==source)el.src=source.src;el.alt='';el.draggable=false;el.dataset.actorIndex=String(k);el.dataset.nativePixels=(source.naturalWidth||source.width)+'x'+(source.naturalHeight||source.height);el.hidden=true;Object.assign(el.style,{position:'absolute',display:'none',objectFit:'contain',objectPosition:'center bottom',pointerEvents:'none',imageRendering:'auto',maxWidth:'none',maxHeight:'none',padding:'0',margin:'0'});actorLayer.append(el);actorImages[k]=el;}if(actorImages.some(Boolean)&&!actorLayer.isConnected&&canvas.parentElement)canvas.insertAdjacentElement('afterend',actorLayer);}
  ensureActors();
  function hideActors(){actorLayer.hidden=true;for(const im of actorImages)if(im){im.hidden=true;im.style.display='none';}}
  function placeActors(actors,w,h){
@@ -127,7 +127,7 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
   for(let k=0;k<count;k++){
    const im=workers[k];if(!im)continue;
    const regionalGuide=count===3&&canvas.dataset.r85ArenaCity!=='home',th=k*sector+(regionalGuide?Math.min(.115,w/h*.22):.145),rr=inner+(regionalGuide?.24:.32),wx=rr*Math.sin(th)-cam.px,wz=rr*Math.cos(th)-cam.pz,z=wx*cam.dx+wz*cam.dz;if(z<.20)continue;
-   const ax=cam.cx+(wx*cam.rx+wz*cam.rz)*cam.fx/z,ay=cam.cy+cam.eye*cam.fx/z,ht=1.66*cam.fx/z,wi=ht*im.width/im.height;if(ax+wi/2<0||ax-wi/2>w||ay-ht>h)continue;actors.push({k,im,ax,ay,ht,wi,z});
+   const ax=cam.cx+(wx*cam.rx+wz*cam.rz)*cam.fx/z,ay=cam.cy+cam.eye*cam.fx/z,ht=1.66*cam.fx/z,wi=ht*(im.naturalWidth||im.width)/(im.naturalHeight||im.height);if(ax+wi/2<0||ax-wi/2>w||ay-ht>h)continue;actors.push({k,im,ax,ay,ht,wi,z});
   }
   actors.sort((a,b)=>b.z-a.z);ensureActors();
   for(const a of actors){
