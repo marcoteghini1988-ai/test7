@@ -23,17 +23,18 @@ jobs:
           mkdir -p dist-stage/collaudo/officine/crew-r55/r158-native
           for p in asset-map.json collaudo/officine/index.html collaudo/officine/crew-r55/crew.{mjs,css} collaudo/officine/crew-r55/r158-native/manifest.json; do curl --retry 4 -fsSL "$r/$BASE/dist-stage/$p" -o "dist-stage/$p"; done
           for p in frames.json mother.webp support.webp portrait-mother.webp portrait-support.webp; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158/frames/$p" -o "candidate/collaudo/officine/crew-r55/r158-native/metallo/$p"; done
-          for p in install-workshop.py qa-all-workshops.mjs; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158/$p" -o "$p"; done
+          for p in install-workshop.py install-metallo-contact.py qa-metallo-contact.mjs; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158/$p" -o "$p"; done
           python install-workshop.py dist-stage candidate
+          python install-metallo-contact.py dist-stage
           node --check dist-stage/collaudo/officine/crew-r55/crew.mjs
-          node --check qa-all-workshops.mjs
+          node --check qa-metallo-contact.mjs
           sha256sum dist-stage/collaudo/officine/crew-r55/crew.{mjs,css} dist-stage/collaudo/officine/crew-r55/r158-native/metallo/* > manifest.txt
       - name: Native actual touch entry and workshop motion
         env:
           R158_CITY: metallo
           R158_WIDTH: ${{ matrix.width }}
           R158_PIN: de10fe978ecc9c451a17289745f565acf6d8981c
-        run: node qa-all-workshops.mjs dist-stage native-out
+        run: node qa-metallo-contact.mjs dist-stage native-out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
