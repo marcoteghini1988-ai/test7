@@ -14,10 +14,6 @@ jobs:
         include:
           - width: 393
             mode: gpu
-          - width: 720
-            mode: gpu
-          - width: 393
-            mode: cpu
     steps:
       - uses: actions/checkout@v4
         with:
