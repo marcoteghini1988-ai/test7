@@ -62327,6 +62327,7 @@ function installMotherDrag(canvas,signal,getBounds,rotate,isVisible){
 // R147 retry transient fetch failures only for the opted-in authored Luce pair.
 async function r147Load(load,signal,tries=3){let error;for(let i=0;i<tries;i++){if(signal.aborted)throw new DOMException('Arena closed','AbortError');try{return await load();}catch(e){error=e;if(i<tries-1)await new Promise(r=>setTimeout(r,280*(i+1)));}}throw error;}
 async function makeEncounter(canvas,base,signal,localEncounter){
+ const regionalHdMother=/(?:\/)(?:C01|C02|C03|R01|E01|E02|L03|L-GRAVITY)-Leggendaria\.glb$/.test(localEncounter?.models?.[1]||'');
  let renderer=null,frame=0,running=false,disposed=false,last=0,painted=false;
  const abort=()=>{disposed=true;cancelAnimationFrame(frame);renderer?.dispose();};
  signal.addEventListener('abort',abort,{once:true});
@@ -62346,7 +62347,7 @@ async function makeEncounter(canvas,base,signal,localEncounter){
  const key=new DirectionalLight('#fff0d6',2.95);key.position.set(-0.76,1.26,.42);
  key.target.position.set(0,0,-0.8);key.castShadow=true;
  Object.assign(key.shadow.camera,{left:-0.54,right:.54,top:.54,bottom:-0.54,near:.05,far:2.8});
- key.shadow.mapSize.set(512,512);key.shadow.normalBias=.0013;key.shadow.bias=-2e-4;
+ key.shadow.mapSize.set(regionalHdMother?1024:512,regionalHdMother?1024:512);key.shadow.normalBias=.0013;key.shadow.bias=-2e-4;
  const rim=new DirectionalLight(localEncounter?.ink||'#b7d9ff',1.05);rim.position.set(.9,.69,-1.25);
  const bounce=new DirectionalLight('#dfebff',.82);bounce.position.set(.48,.35,.8);
  scene.add(fill,key,key.target,rim,bounce);
@@ -62388,7 +62389,10 @@ async function makeEncounter(canvas,base,signal,localEncounter){
    sceneRoot.traverse(obj=>{
     if(!obj.isMesh)return;
     obj.castShadow=true;obj.receiveShadow=true;obj.frustumCulled=false;
-    if(isMother)for(const m of Array.isArray(obj.material)?obj.material:[obj.material])r143Material(file,m);
+    if(isMother)for(const m of Array.isArray(obj.material)?obj.material:[obj.material]){
+      r143Material(file,m);
+      if(regionalHdMother&&m){for(const tex of [m.map,m.normalMap,m.emissiveMap,m.roughnessMap,m.metalnessMap])if(tex){tex.anisotropy=Math.min(12,renderer.capabilities.getMaxAnisotropy());tex.needsUpdate=true;}}
+    }
     if(!isMother)for(const m of Array.isArray(obj.material)?obj.material:[obj.material]){
      if(m?.emissive&&m.map){m.emissive.set('#fff3dc');m.emissiveMap=m.map;m.emissiveIntensity=.23;}
     }
@@ -62434,7 +62438,10 @@ async function makeEncounter(canvas,base,signal,localEncounter){
    const projected=(e)=>{if(!e)return null;const box=new Box3().setFromObject(e.root),xs=[],ys=[];for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z]){const p=new Vector3(x,y,z).project(camera);xs.push((p.x+1)*width/2);ys.push((1-p.y)*height/2);}return {width:Math.max(...xs)-Math.min(...xs),height:Math.max(...ys)-Math.min(...ys)};};
    canvas.dataset.r144Proportions=JSON.stringify({boss:projected(mixers.find(e=>!e.isMother)),mother:projected(mixers.find(e=>e.isMother))});
   }
-  renderer.setPixelRatio(Math.min(1.6,ratio));renderer.setSize(width,height,false);draw();
+  const pixelRatio=regionalHdMother?Math.min(2.4,2304/Math.max(width,height),Math.max(ratio,devicePixelRatio||1)):Math.min(1.6,ratio);
+  renderer.setPixelRatio(pixelRatio);renderer.setSize(width,height,false);
+  if(regionalHdMother)canvas.dataset.r153MachineGpuHd=JSON.stringify({pixelRatio,resolution:[canvas.width,canvas.height],source:'native-glb-textures',maxAnisotropy:renderer.capabilities.getMaxAnisotropy()});
+  draw();
  }
  function draw(){
   if(disposed)return;

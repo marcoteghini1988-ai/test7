@@ -142,7 +142,7 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
  // used by paint(). Ground anchors therefore track the same stone in both
  // the narrow phone and folded/tablet view, not a screen-space percentage.
  const fieldCenters=Object.freeze({
-  fulmine:[.522,.574,.083],luce:[.505,.649,.094],acqua:[.502,.560,.083],
+  fulmine:[.522,.574,.083],luce:[.505,.649,.094],acqua:[.482,.595,.083],
   ombra:[.501,.603,.089],metallo:[.501,.601,.088],ghiaccio:[.502,.565,.088],
   vento:[.501,.597,.090],fuoco:[.500,.585,.090],terra:[.499,.581,.090],gravita:[.512,.625,.102]
  });
@@ -150,10 +150,11 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
   const r=canvas.getBoundingClientRect(),slug=canvas.dataset.r85ArenaCity,mark=fieldCenters[slug];
   if(phase!=='prima'||!mark)return{x:r.width*.5,y:r.height*.64,height:Math.min(r.height*.17,r.width*.30,165)};
   const scale=Math.max(r.width/field.width,r.height/field.height),fw=field.width*scale,fh=field.height*scale;
-  // R150 Fulmine: the user marked the crossing of the front gold arc and center aisle.
-  // Luce and Fulmine anchors follow the authored floor under the same .55 cover crop.
-  // Other arenas retain their existing placement and geometry.
-  const x=(r.width-fw)*.5+mark[0]*fw,y=(slug==='luce'||slug==='fulmine')?(r.height-fh)*.55+mark[1]*fh:r.height*.75;
+  // R153/R154: use the actual authored floor point, never a fixed screen-height offset.
+  // Acqua matches the user's marked stone inside the circular field. Each other
+  // region uses its individually measured center under the same cover crop.
+  // Fulmine/Luce retain their already approved source anchors byte-for-byte.
+  const x=(r.width-fw)*.5+mark[0]*fw,y=(r.height-fh)*.55+mark[1]*fh;
   const height=Math.min(fh*mark[2]*1.78,r.width*.34,r.height*.23,206);
   canvas.dataset.r132FieldCenter=JSON.stringify({x,y,height,source:mark.slice(0,2)});
   return{x,y,height};
