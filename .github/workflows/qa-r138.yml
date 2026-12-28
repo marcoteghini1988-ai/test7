@@ -17,7 +17,7 @@ jobs:
     steps:
       - name: Fetch R137 and R138 exact files and test guarded replay
         run: |
-          PIN=5a0b6012d6ff86b97aab416cbee766adc6c59882
+          PIN=17945a961b91268240105f90996724ebff0791dc
           BASE=97eb7c9586d07a0927f902628682f8fe83a0e331
           mkdir -p dist-stage/assets candidate/assets
           for p in assets/CryptLab-BWQ46auk.js assets/ApprovedCryptPanel-DM8JgXOX.js assets/CryptLab-CxMgg0PN.css; do
