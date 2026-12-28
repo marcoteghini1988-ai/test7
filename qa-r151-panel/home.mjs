@@ -1,0 +1,199 @@
+#!/usr/bin/env node
+import {createServer} from 'node:http';import {spawn} from 'node:child_process';
+import {existsSync,createReadStream,statSync,mkdirSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {resolve,join,extname} from 'node:path';import {tmpdir} from 'node:os';import assert from 'node:assert/strict';
+const dir=resolve(process.argv[2]||'dist-staging'),out=resolve(process.argv[3]||'r95-library-native'),publicRoot=resolve('public'),prefix='/test7/collaudo-gioco/';mkdirSync(out,{recursive:true});
+const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.mjs':'text/javascript','.glb':'model/gltf-binary','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg'};
+const pin='ddb6f429a03cf9e762fd9ebc8c4ef083e19c03e0';
+const root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/'+pin+'/dist-stage/';
+const map=await (await fetch(root+'asset-map.json')).json();
+const observed=new Set(),patched=new Set();
+const server=createServer(async(req,res)=>{try{
+ const u=new URL(req.url,'http://127.0.0.1');if(!u.pathname.startsWith(prefix)){res.writeHead(404).end();return}
+ const f=decodeURIComponent(u.pathname.slice(prefix.length))||'index.html';
+ const local=join(dir,f);
+ if(existsSync(local)){patched.add(f);observed.add(f);res.setHeader('content-type',type[extname(f)]||'application/octet-stream');createReadStream(local).pipe(res);return}
+ const remote=map.shared[f]?.[0]||root+f.split('/').map(encodeURIComponent).join('/');
+ const mime=map.shared[f]?.[1]||map.paths[f]||type[extname(f)]||'application/octet-stream';
+ let rsp;for(let i=0;i<6;i++){rsp=await fetch(remote,{signal:AbortSignal.timeout(30000)}).catch(()=>null);if(rsp?.ok||rsp?.status===404)break;await new Promise(r=>setTimeout(r,200*(i+1)))}
+ if(!rsp?.ok){res.writeHead(rsp?.status||502).end();return}
+ const buf=Buffer.from(await rsp.arrayBuffer());observed.add(f);res.setHeader('content-type',mime);res.end(buf)
+}catch(e){res.writeHead(502).end()}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;
+const baseURL='http://127.0.0.1:'+port+prefix+'index.html?finale=1';const baseOrigin=new URL(baseURL).origin;
+const chrome=process.env.CHROME_BIN||['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium','/usr/bin/chromium-browser'].find(existsSync);assert.ok(chrome);const proc=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--remote-debugging-port=0','--user-data-dir='+mkdtempSync(join(tmpdir(),'r95-library-')),'--no-first-run','about:blank'],{stdio:['ignore','ignore','pipe']});const sleep=ms=>new Promise(r=>setTimeout(r,ms));let output='';proc.stderr.on('data',d=>output+=d.toString());let socket;
+try{
+ for(let i=0;i<350&&!output.includes('DevTools listening on')&&proc.exitCode===null;i++)await sleep(100);assert(output.includes('DevTools listening on'),'CDP browser unavailable: '+output.slice(-2200));const d=new URL(output.match(/DevTools listening on (ws:\/\/[^\s]+)/)[1]);const target=(await (await fetch('http://'+d.host+'/json/list')).json()).find(x=>x.type==='page');socket=new WebSocket(target.webSocketDebuggerUrl);await new Promise((ok,fail)=>{socket.addEventListener('open',ok,{once:true});socket.addEventListener('error',fail,{once:true})});const inf=new Map();let seq=0,errors=[],dialogs=[];const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;inf.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params}));});socket.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&inf.has(m.id)){const f=inf.get(m.id);inf.delete(m.id);m.error?f.reject(Error(JSON.stringify(m.error))):f.resolve(m.result)}else if(m.method==='Runtime.exceptionThrown'){errors.push(m.params.exceptionDetails.text+' '+(m.params.exceptionDetails.exception?.description||''))}else if(m.method==='Page.javascriptDialogOpening'){dialogs.push(m.params.message);void send('Page.handleJavaScriptDialog',{accept:false});}});const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+ async function wait(fn,label,ms=20000){const t=Date.now();while(Date.now()-t<ms){try{const x=await fn();if(x)return x}catch{}await sleep(180)}throw Error('Missing '+label+': '+String(await ev('document.body?.innerText?.slice(0,2000)')))}
+ const rect=sel=>ev(`(()=>{const sel=${JSON.stringify(sel)};function f(doc,dx=0,dy=0){for(const e of doc.querySelectorAll(sel)){const r=e.getBoundingClientRect();const cs=doc.defaultView.getComputedStyle(e);if(r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&!e.disabled){return {x:r.x+r.width/2+dx,y:r.y+r.height/2+dy,w:r.width,h:r.height,text:e.textContent,aria:e.getAttribute('aria-label'),checked:e.getAttribute('aria-checked'),background:cs.backgroundColor}}}for(const fr of doc.querySelectorAll('iframe')){try{const r=fr.getBoundingClientRect();const a=f(fr.contentDocument,dx+r.x,dy+r.y);if(a)return a}catch{}}return null}return f(document)})()`);const byText=rx=>ev(`(()=>{const re=new RegExp(${JSON.stringify(rx)},'i');function f(doc,dx=0,dy=0){for(const e of doc.querySelectorAll('button')){const r=e.getBoundingClientRect(),cs=doc.defaultView.getComputedStyle(e);if(r.width&&r.height&&cs.visibility!=='hidden'&&cs.display!=='none'&&!e.disabled&&re.test((e.innerText||e.getAttribute('aria-label')||'').trim()))return {x:r.x+r.width/2+dx,y:r.y+r.height/2+dy,text:e.innerText}}for(const fr of doc.querySelectorAll('iframe')){try{const r=fr.getBoundingClientRect(),a=f(fr.contentDocument,dx+r.x,dy+r.y);if(a)return a}catch{}}return null}return f(document)})()`);
+ const tap=async(r)=>{assert.ok(r);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:r.x,y:r.y,id:1}]});await sleep(75);await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});};const touchRect=sel=>ev(`(()=>{const sel=${JSON.stringify(sel)};
+ function localHit(doc,elem,x,y){let n=doc.elementFromPoint(x,y);for(let i=0;n?.shadowRoot&&i<6;i++){const deep=n.shadowRoot.elementFromPoint(x,y);if(!deep||deep===n)break;n=deep;}return n&&(n===elem||elem.contains(n))}
+ function deepQuery(root,sel){const out=[...root.querySelectorAll(sel)];for(const e of root.querySelectorAll('*'))if(e.shadowRoot)out.push(...deepQuery(e.shadowRoot,sel));return out}
+ function search(doc,sx=1,sy=1,dx=0,dy=0,ancestor=(x,y)=>true){
+   const vw=doc.defaultView.innerWidth,vh=doc.defaultView.innerHeight;
+   for(const e of deepQuery(doc,sel)){const r=e.getBoundingClientRect(),cs=doc.defaultView.getComputedStyle(e);
+     if(!r.width||!r.height||cs.visibility==='hidden'||cs.display==='none'||e.disabled||e.closest('[inert],[hidden],[aria-hidden=true]'))continue;
+     // Building hit boxes may overlap the map grip at their centre. Probe only
+     // points actually inside the desired visible control and frame hit path.
+     for(const fy of [.50,.68,.82,.35,.20,.90,.10])for(const fx of [.50,.35,.65,.20,.80,.10,.90]){
+       const x=r.x+r.width*fx,y=r.y+r.height*fy;
+       if(x<12||x>vw-12||y<12||y>vh-12||dx+x*sx<12||dx+x*sx>window.innerWidth-12||dy+y*sy<12||dy+y*sy>window.innerHeight-12||!localHit(doc,e,x,y)||!ancestor(x,y))continue;
+       return{x:dx+x*sx,y:dy+y*sy,w:r.width*sx,h:r.height*sy,text:e.textContent,aria:e.getAttribute('aria-label'),hit:doc.elementFromPoint(x,y)?.outerHTML?.slice(0,250)};
+     }
+   }
+   for(const fr of doc.querySelectorAll('iframe'))try{if(fr.closest('[inert],[hidden],[aria-hidden=true]'))continue;const r=fr.getBoundingClientRect(),inner=fr.contentDocument;
+      const fx=r.width/fr.offsetWidth||1,fy=r.height/fr.offsetHeight||1;
+      const bx=r.x+fr.clientLeft*fx,by=r.y+fr.clientTop*fy;
+      const v=search(inner,sx*fx,sy*fy,dx+bx*sx,dy+by*sy,(x,y)=>localHit(doc,fr,bx+x*fx,by+y*fy)&&ancestor(bx+x*fx,by+y*fy));if(v)return v;
+   }catch{}
+   return null;
+ }return search(document)})()`);
+ const hit=async(sel)=>tap(await wait(()=>touchRect(sel),sel));
+ async function closeMapIfOpen(){
+  // Wait for the real moving grip to settle before tapping its new position.
+  for(let n=0;n<3;n++){if(!(await rect('.pull-grip[aria-expanded=true]')))return;await sleep(650);const m=await touchRect('.pull-grip[aria-expanded=true]');if(!m)continue;await tap(m);try{await wait(async()=>!(await rect('.pull-grip[aria-expanded=true]')),'map closed',3000);await sleep(550);return}catch{}}
+  const m=await touchRect('.pull-grip[aria-expanded=true]');if(m){await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:m.x,y:m.y,id:1}]});for(let i=1;i<=10;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:m.x,y:m.y-i*20,id:1}]});await sleep(25)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await wait(async()=>!(await rect('.pull-grip[aria-expanded=true]')),'native map closed by swipe',8000);await sleep(600)}
+ }
+ // qv() is ONLY called after the terrain texture and patches have loaded
+ // and the WebGL renderer's first animation frame runs. The six buttons are
+ // created before those awaits, with unset style.left/top and overlap at a
+ // CSS static fallback position. They are NOT ready merely when DOM exists.
+ const projectedHome=()=>ev(`(()=>{const frame=document.querySelector('iframe.approved-village-city');if(!frame||frame.closest('[inert],[hidden]'))return null;const doc=frame.contentDocument;if(!doc)return null;const plots=[...doc.querySelectorAll('button[data-edificio-home]')];if(plots.length!==6)return null;const out=plots.map(e=>{const r=e.getBoundingClientRect(),img=e.querySelector('img[data-plot]');return{id:e.dataset.edificioHome,left:e.style.left,top:e.style.top,iw:img?.style.width,loaded:!!img?.complete&&img.naturalWidth>0,x:r.x,y:r.y,w:r.width,h:r.height};});if(out.some(p=>!p.left||!p.top||!p.iw||!p.loaded||p.w<20||p.h<20))return null;if(new Set(out.map(p=>p.left+':'+p.top)).size!==6)return null;return out;})()`);
+ async function waitHomeProjection(){try{return await wait(async()=>{const a=await projectedHome();if(!a)return null;await sleep(300);const b=await projectedHome();if(JSON.stringify(a)!==JSON.stringify(b))return null;await sleep(300);const c=await projectedHome();if(JSON.stringify(b)!==JSON.stringify(c))return null;return c;},'Home real qv projection/terrain ready',150000);}catch(e){console.error('Home projection diagnostics',await ev(`(()=>{const f=document.querySelector('iframe.approved-village-city'),d=f?.contentDocument;return{outerText:document.body?.innerText?.slice(0,1000),frameSrc:f?.src,frameInert:f?.inert,frameRect:f?.getBoundingClientRect()?.toJSON(),message:d?.querySelector('#message')?.textContent,plots:[...(d?.querySelectorAll('button[data-edificio-home]')||[])].map(b=>({id:b.dataset.edificioHome,left:b.style.left,top:b.style.top,image:b.querySelector('img')?.src,loaded:b.querySelector('img')?.complete,naturalWidth:b.querySelector('img')?.naturalWidth,rect:b.getBoundingClientRect().toJSON()}))}})()`));await capture('home-projection-timeout-'+Date.now());throw e}}
+ async function enterHomeBuilding(id,inside){const sel='button[data-edificio-home="'+id+'"]';await closeMapIfOpen();const projection=await waitHomeProjection();console.log('Home projected plots',projection);await capture('home-'+id+'-before-touch-'+Date.now());const target=await wait(()=>touchRect(sel),'touchable visible '+sel,30000);console.log('Native building tap',id,target);await tap(target);await sleep(500);await capture('home-'+id+'-after-touch-'+Date.now());
+   // The building must be genuinely selected before pressing the entry button.
+   await wait(async()=>await rect(sel+'[aria-pressed="true"]')||await rect(inside),'selected '+id,12000);
+   if(!(await rect(inside))){await hit('button.enter,button#enter');}
+   await wait(()=>rect(inside),'native room '+id,35000);
+ }const capture=async(name)=>{const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(join(out,name+'.png'),Buffer.from(shot.data,'base64'));};
+
+ // Native public-path QA. All storage isolated by fresh temporary Chromium profile.
+ // No real purchase, paid pack or actual user account. Optional setup only uses
+ // the trial economy helper, explicitly recorded as fixture-prepared.
+ await send('Page.enable');await send('Runtime.enable');
+ const report=[];
+ const fsel=city=>'#collaudo-'+city+' iframe,iframe[data-territorio="'+city+'"]';
+ const frameExpr=city=>'document.querySelector('+JSON.stringify(fsel(city))+')';
+ const docExpr=city=>'('+frameExpr(city)+')?.contentDocument';
+ const details=()=>ev(`(()=>{const out=[];function scan(d,n=0){if(!d||n>4)return;const buttons=[];function add(r){for(const b of r.querySelectorAll('button')){const a=b.getBoundingClientRect(),c=b.ownerDocument.defaultView.getComputedStyle(b);if(a.width>0&&a.height>0&&c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>0&&buttons.length<45)buttons.push({label:b.innerText.trim().slice(0,100)||b.getAttribute('aria-label')||b.title,disabled:b.disabled,w:Math.round(a.width),h:Math.round(a.height)});}for(const h of r.querySelectorAll('*'))if(h.shadowRoot)add(h.shadowRoot);}add(d);out.push({url:d.URL,text:d.body?.innerText?.slice(0,2200),buttons,dialogs:[...d.querySelectorAll('dialog[open]')].map(e=>({label:e.getAttribute('aria-label'),id:e.id,klass:e.className,text:e.innerText.slice(0,900)})),brokenImages:[...d.images].filter(e=>e.complete&&!e.naturalWidth&&!e.hidden&&e.getBoundingClientRect().width>0).map(e=>e.src).slice(0,12)});for(const fr of d.querySelectorAll('iframe'))try{if(!fr.closest('[hidden],[inert]'))scan(fr.contentDocument,n+1)}catch{}}scan(document);return out})()`);
+ const selectorText=(sel)=>ev(`(()=>{const s=${JSON.stringify(sel)};function find(d){const e=d?.querySelector(s);if(e)return{label:e.getAttribute('aria-label'),text:e.innerText?.slice(0,1600),dataset:{...e.dataset}};for(const f of d?.querySelectorAll('iframe')||[])try{const r=find(f.contentDocument);if(r)return r}catch{}return null}return find(document)})()`);
+ const safeTap=async(sel,ms=12000)=>tap(await wait(()=>touchRect(sel),sel,ms));
+ const maybeTap=async(sel)=>{let r=await touchRect(sel);if(!r)return false;await tap(r);await sleep(250);return true;};
+ async function swipe(sel,left=true,ms=10000){const r=await wait(()=>rect(sel),sel,ms);const y=r.y+r.h*.22,x1=r.x+(left?.28:-.28)*r.w,x2=r.x+(left?-.28:.28)*r.w;await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x1,y,id:1}]});for(let i=1;i<=16;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x1+(x2-x1)*i/16,y,id:1}]});await sleep(22)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(700);}
+ async function boot(){
+  await send('Page.navigate',{url:baseURL});
+  const splash=await wait(async()=>await byText('ENTRA ALLA BASE|ENTER.*BASE')||await touchRect('.pull-grip[aria-expanded]'),'boot',35000);
+  if(await byText('ENTRA ALLA BASE|ENTER.*BASE'))await tap(splash);
+  const end=Date.now()+55000;while(Date.now()<end){if(await touchRect('.pull-grip[aria-expanded]'))return;const input=await rect('input[type="text"]:not([hidden]),input:not([type]):not([hidden])');if(input){await tap(input);await send('Input.insertText',{text:'Collaudo QA Fulmine Luce'});const c=await byText('CONFERMA.*ENTRA|CONFIRM.*ENTER');if(c)await tap(c);}
+   const skip=await byText('^Salta$|^Skip$|^Avanti$|^Next$|^Continua$|^Continue$');if(skip)await tap(skip);await sleep(350);}
+  throw Error('Home map handle not found');
+ }
+ async function dismissGreeting(){
+  for(let n=0;n<6;n++){const q=await touchRect('dialog.fd-vignetta[open] button.jade-key,dialog[open][aria-label*="Arrivo"] button.jade-key');if(!q)break;await tap(q);await sleep(350);}
+ }
+ const common=(landmark,locks,salvage)=>[
+ ['production','dialog.cgc-room[open],dialog.cdt-room[open]','central','.cgc-exit'],
+ ['workshop','dialog.officina-urbana-staging[open],#inside:not([hidden])','workshop','#inside button#exit'],
+ ['shop','dialog[open][aria-label="Mercato del territorio"]','shop','.market-room .eclissi-room-return,.market-room button[aria-label="Torna in città"]'],
+ ['landmark',landmark,'tower','button.eclissi-room-return'],
+ ['locks',locks,'locks','button.eclissi-room-return'],
+ ['salvage',salvage,'choices','button.eclissi-room-return'],
+ ['arena','dialog.fa-room[open]','arena','.fa-exit']];
+ const config={
+  fulmine:[
+   ['centrale','dialog.fc-room[open]','central','button[aria-label="Torna a Città Fulmine"]'],
+   ['torre','dialog.tf-room[open]','tower','.tf-exit'],
+   ['hangar','dialog.officina-urbana-staging[open],#inside:not([hidden])','workshop','#inside button#exit'],
+   ['shop','dialog[open][aria-label="Mercato del territorio"]','shop','.market-room .eclissi-room-return,.market-room button[aria-label="Torna in città"]'],
+   ['serrature','dialog.f1-room[open]','locks','.f1-return'],
+   ['recupero','dialog.fd-room[open]','choices','.fd-exit'],
+   ['arena','dialog.fa-room[open]','arena','.fa-exit']],
+  luce:[
+   ['landmark','dialog.specchi-room[open]','mirrors','.specchi-exit'],
+   ['production','dialog.cgc-room[open],dialog.cdt-room[open]','central','.cgc-exit'],
+   ['workshop','dialog.officina-urbana-staging[open],#inside:not([hidden])','workshop','#inside button#exit'],
+   ['shop','dialog[open][aria-label="Mercato del territorio"]','shop','.market-room .eclissi-room-return,.market-room button[aria-label="Torna in città"]'],
+   ['locks','dialog.f1-room[open]','locks','.f1-return'],
+   ['salvage','dialog.lsc-room[open]','choices','.lsc-exit'],
+   ['arena','dialog.fa-room[open]','arena','.fa-exit']]
+ ,
+  acqua:common('dialog.loggia-scene[open]','dialog.cc-scena[open]','dialog[open][aria-label*="Imbarcazioni"]'),
+  ombra:common('dialog.castello-scene[open]','dialog.os-scena[open]','dialog.ombra-custode[open]'),
+  metallo:common('dialog.term-scene[open]','dialog.cv-scena[open]','dialog.metallo-cantiere[open]'),
+  ghiaccio:common('dialog.ice-belvedere[open]','dialog.ig-scena[open]','dialog.ghiaccio-turbine[open]'),
+  vento:common('dialog.wind-landmark[open]','dialog.vw-scena[open]','dialog.vento-rimessa[open]'),
+  fuoco:common('dialog.braciere-scene[open]','dialog.fd-scena[open]','dialog.fuoco-cantiere[open]'),
+  gravita:common('dialog.pendolo-scene[open]','dialog.gv-scena[open]','dialog.gravita-cantiere[open]'),
+  terra:common('dialog.terra-room[open]','dialog.terra-locks[open]','dialog.terra-room[open]')
+ };
+ async function goCity(city,force=false){
+  if(!force&&!(await touchRect('.pull-grip[aria-expanded="true"]'))&&await ev(`(()=>{const f=${frameExpr(city)},r=f?.getBoundingClientRect();return !!f&&!f.closest('[inert],[hidden]')&&!!r?.width&&!!r?.height&&!!f.contentDocument?.querySelector(${JSON.stringify(city==='fulmine'?'#e-centrale':'button.edificio[data-edificio="production"]')})})()`))return;
+  if(force||!(await touchRect('.pull-grip[aria-expanded]')))await boot();
+  const ready=()=>ev(`(()=>{const f=${frameExpr(city)},r=f?.getBoundingClientRect();return !!f&&!f.closest('[inert],[hidden]')&&!!r?.width&&!!r?.height&&!!f.contentDocument?.querySelector(${JSON.stringify(city==='fulmine'?'#e-centrale':'button.edificio[data-edificio="production"]')})})()`);
+  for(let turn=0;turn<5&&!await ready();turn++){
+   if(await touchRect('.pull-grip[aria-expanded="false"]')){await safeTap('.pull-grip[aria-expanded="false"]');await sleep(900);}
+   const map=await touchRect('.pull-grip[aria-expanded="true"]');if(!map){await sleep(1000);continue;}
+   await sleep(900);
+   const target=await touchRect('button[data-territorio="'+city+'"]');
+   if(target){await tap(target);try{await wait(ready,'city click '+city,8000);break}catch(e){console.log('Retry city target '+city+' '+turn);}}
+   await sleep(700);
+  }
+  await wait(ready,'actual city iframe '+city,35000);await sleep(1000);await dismissGreeting();
+ }
+ const fulminePoint=(id,offset=0)=>ev(`(()=>{const id=${JSON.stringify(id)},offset=${offset};function scan(d,dx=0,dy=0,sx=1,sy=1){const img=d.querySelector('#strutture img.edificio[data-edificio="'+id+'"]');if(img&&img.complete&&img.naturalWidth){const b=img.parentElement.getBoundingClientRect(),c=d.createElement('canvas');c.width=Math.max(16,Math.round(b.width*3));c.height=Math.max(16,Math.round(b.height*3));const x=c.getContext('2d',{willReadFrequently:true});const canvases=[...img.parentElement.querySelectorAll('.corpo-fulmine canvas')];
+ if(canvases.length){for(const plane of canvases){const r=plane.getBoundingClientRect();x.drawImage(plane,(r.x-b.x)*c.width/b.width,(r.y-b.y)*c.height/b.height,r.width*c.width/b.width,r.height*c.height/b.height)}}else x.drawImage(img,0,0,c.width,c.height);const a=x.getImageData(0,0,c.width,c.height).data;
+ let points=[];for(const fy of [.48,.36,.25,.60,.7,.13,.8,.53,.42,.3,.2,.65,.76])for(const fx of [.5,.4,.6,.3,.7,.2,.8,.45,.55,.35,.65]){const xx=b.left+b.width*fx,yy=b.top+b.height*fy,t=d.elementFromPoint(xx,yy);if(xx>4&&yy>4&&xx<d.defaultView.innerWidth-4&&yy<d.defaultView.innerHeight-4&&a[(Math.floor(c.height*fy)*c.width+Math.floor(c.width*fx))*4+3]>100&&t&&!t.closest('button,#azioni-pannello'))points.push({x:dx+xx*sx,y:dy+yy*sy});}return points[offset]||null;}
+ for(const fr of d.querySelectorAll('iframe'))try{if(fr.closest('[inert],[hidden],[aria-hidden=true]'))continue;const r=fr.getBoundingClientRect(),x=r.width/fr.offsetWidth||1,y=r.height/fr.offsetHeight||1;const ans=scan(fr.contentDocument,dx+(r.x+fr.clientLeft*x)*sx,dy+(r.y+fr.clientTop*y)*sy,sx*x,sy*y);if(ans)return ans;}catch{}return null;}return scan(document)})()`);
+ async function selectBuilding(city,id){
+  for(let n=0;n<12;n++){const q=await fulminePoint(id,n*3);if(!q)continue;await tap(q);await sleep(450);if(await ev(`Boolean(${docExpr(city)}?.querySelector('#strutture img.edificio[data-edificio="${id}"]')?.dataset.inRilievo==='true')`))return;const close=await byText('^Chiudi$');if(close)await tap(close);}
+  throw Error('Building not visually selected '+id);
+ }
+ async function cancelQuote(rec,label,openSelector){
+  const q=await touchRect(openSelector);if(!q){rec.tests.push({name:label,status:'not available'});return false;}
+  await tap(q);await sleep(450);
+  const c=await byText('^Annulla$|^Cancel$');
+  if(!c){rec.tests.push({name:label,status:'unverified',reason:'No explicit Annulla/Cancel appeared'});return false;}
+  await capture(rec.key+'-'+label+'-quote');const before=await details();
+  await tap(c);await sleep(350);
+  const closed=!(await byText('^Annulla$|^Cancel$'));
+  rec.tests.push({name:label,status:closed?'observed':'unverified',quote:before,explicitCancelClosed:closed});return closed;
+ }
+ async function fixturePrepare(city,id,rec){
+  if(city!=='fulmine'||id==='torre'||id==='arena')return false;
+  const r=await ev(`(()=>{const f=${frameExpr(city)},w=f?.contentWindow,v=w?.VolteraEconomia;if(w?.__eclissiStageStorage!==true||!v?.start||!v?.snapshot)return {ok:false,reason:'fixture disabled'};if(v.snapshot().restored.includes('${id}'))return {ok:true,already:true};let q=v.start('${id}');if(!q.ok&&q.reason==='confirm-prisms')q=v.start('${id}',q.prisms);if(q.ok)v.advance(180);return{ok:v.snapshot().restored.includes('${id}'),setup:q};})()`);
+  rec.fixturePreparation=r;return r?.ok;
+ }
+
+ const width=Number(process.env.R151_WIDTH||393),height=width===393?852:920,city=process.env.R151_CITY||'luce';
+ const checks=[],errorsBefore=errors.length;
+ const map=()=>ev(`(()=>{const b=document.querySelector('.pull-grip'),s=document.querySelector('.pull-window'),h=document.querySelector('.pull-home-hud');return{grip:!!b,window:!!s,expanded:b?.getAttribute('aria-expanded'),inert:h?.inert===true}})()`);
+ const outside=async()=>await wait(async()=>{const v=await map();return v.grip&&v.window&&v.expanded==='false'&&!v.inert?v:null},'native map grip returned in exterior',30000);
+ const nativeInside=()=>ev(`(()=>{const d=${city==='home'?'document':docExpr(city)};if(!d)return null;const app=d.getElementById('app'),stage=d.getElementById('stage');let dialogs=[...d.querySelectorAll('dialog[open]:not([hidden]),[role=dialog][aria-modal=true]:not([hidden]),.thread-interior,.r8-monitor-stage,.approved-crypt-panel')].filter(e=>e.getClientRects().length&&!e.closest('[hidden],[inert]')).map(e=>({id:e.id,cls:e.className,title:e.getAttribute('aria-label')}));const extra=${city==='home'?'document.querySelector(".approved-village-home")?.dataset.homeScenica||null':'null'};const markers=app?.dataset||{},inside=dialogs.length>0||!!extra||(${JSON.stringify(city)}!=='home'&&(markers.scena!==undefined&&markers.scena!=='citta'||!!markers.interno||!!stage?.hidden||['mercatoAperto','officinaAperta','salaFrammento','centraleInterno','torreInterno','arenaInterno','decisioniInterno','specchiInterno'].some(k=>markers[k]!==undefined)));return{inside,app:{...markers},stageHidden:stage?.hidden,dialogs,extra}})()`);
+ async function noMap(label,point){
+  const entry=await wait(async()=>{const q=await nativeInside();return q?.inside?q:null},'native inside '+label,40000);
+  await wait(async()=>!(await map()).grip&&!(await map()).window,'map grip and sheet unmounted '+label,10000);
+  const pre=await map();assert.equal(pre.grip,false);assert.equal(pre.window,false);assert.equal(pre.inert,false);
+  if(label==='workshop')await wait(()=>rect('#inside:not([hidden]) #stage'),'actual workshop loaded, not just loading curtain',75000);await sleep(500);assert.equal((await map()).grip,false);
+  // User's former top-middle grip location cannot open a map by dragging.
+  const y=Math.min(point.y,120),x=point.x;
+  await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]});for(let i=1;i<=8;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y+i*18,id:1}]});await sleep(22)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(300);
+  // ArrowDown has no map action without its actual grip.
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowDown',code:'ArrowDown',windowsVirtualKeyCode:40});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowDown',code:'ArrowDown',windowsVirtualKeyCode:40});await sleep(200);
+  const after=await map();assert.equal(after.grip,false,'no map grip during touch '+label);assert.equal(after.window,false,'no map sheet during touch '+label);assert.equal(after.inert,false,'HUD remains usable');assert.ok((await nativeInside())?.inside,'still inside '+label);
+  await capture(`${width}-${city}-${label}-inside`);return{entry,pre,after};
+ }
+ async function returnExterior(label,exit){
+  const b=await wait(async()=>{let b=exit?await touchRect(exit):null;
+  b ||= await touchRect('dialog[open] .eclissi-room-return,.thread-interior .eclissi-room-return,.r8-monitor-stage .eclissi-room-return,.eclissi-room-return,[aria-label="Torna in città"],[aria-label="Torna alla città"],[aria-label="Torna alla base"],[aria-label="Back to city"],[aria-label="Return to village"]');
+  b ||= await byText('^Torna in città$|^Torna alla città$|^Torna al villaggio$|^Back to (city|village)$|^Chiudi$|^Close$|^Indietro$|^Back$');return b;},'native exit '+label,40000);await tap(b);await outside();await sleep(350);await capture(`${width}-${city}-${label}-outside`);
+ }
+ async function openAndCloseMap(){const grip=await wait(()=>touchRect('.pull-grip[aria-expanded=false]'),'outside map opener');await tap(grip);await wait(async()=>{const m=await map();return m.expanded==='true'},'outside actual map opens',8000);await closeMapIfOpen();await outside()}
+ try{
+ await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+
+ await boot();await waitHomeProjection();await enterHomeBuilding('arena','.arena-room,.arena-view');await safeTap('.arena-attendant-dialog button').catch(()=>{});
+ const panel=()=>ev(`(()=>{const d=document.querySelector('.arena-room'),ro=d?.querySelector('.arena-rostrum');if(!ro)return null;const get=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return{text:e.innerText,rect:{x:r.x,y:r.y,w:r.width,h:r.height},background:s.backgroundImage,color:s.color,borderRadius:s.borderRadius,visibility:s.visibility,pointer:s.pointerEvents,disabled:e.disabled}};return{ready:d.dataset.arenaPortalReady,locked:d.dataset.r126LockedReady,outer:get(ro),title:get(ro.querySelector('h2')),status:get(ro.querySelector('.arena-status')),buttons:[...ro.querySelectorAll('.arena-actions button')].map(get)}})()`);
+ const p=await wait(async()=>{let x=await panel();return x&&(x.ready==='true'||x.locked==='true')&&x.outer.visibility==='visible'?x:null},'native Home gallery settled',50000);assert(p.outer.background.includes('linear-gradient'));assert.equal(p.outer.borderRadius,'16px');assert(p.buttons.length===2);assert(p.buttons.every(b=>b.rect.h>=44&&b.rect.x>=0&&b.rect.y>=0&&b.rect.x+b.rect.w<=width&&b.rect.y+b.rect.h<=height));await capture('home-'+width+'-aperta');await safeTap('.arena-rostrum .arena-actions button:first-child');await wait(()=>rect('.arena-room dialog[open]'),'real Home info',20000);await capture('home-'+width+'-info');checks.push({id:'arena',result:'PASS',panel:p});console.log('PASS HOME',JSON.stringify(p));
+ const result=checks.length>0&&checks.every(x=>x.result==='PASS')&&errors.length===errorsBefore?'PASS':'FAIL';const rec={result,width,height,city,checks,errors};writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2));console.log('R151 result',JSON.stringify({result,city,width,checks:checks.map(({id,result,error})=>({id,result,error})),errors}));assert.equal(result,'PASS');
+ }catch(e){console.error('R151 outer failure',e);await capture(`${width}-${city}-fatal`).catch(()=>{});writeFileSync(join(out,'fatal.json'),JSON.stringify({city,width,error:String(e),checks,details:await details().catch(()=>null),errors},null,2));throw e}
+ }finally{socket?.close();proc.kill();server.close();}

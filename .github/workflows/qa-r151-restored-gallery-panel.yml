@@ -1,0 +1,36 @@
+name: R151 restored gallery panel QA
+on:
+  push:
+    branches: [qa/r151-restored-gallery-panel]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        group: [home, fulmine-luce-acqua, ombra-metallo-ghiaccio, vento-gravita-fuoco-terra]
+    steps:
+      - name: Fetch QA installer and pinned original R150 files
+        run: |
+          for p in install.py qa.mjs home.mjs; do curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/qa-r151-panel/$p" -o "$p"; done
+          for p in asset-map.json fulmine/arena/scene.css campagna/arena-luce/room.css campagna/arene-elementali/room.css campagna/arene-elementali/acqua-room.css assets/index-NOLCrPSa.css; do mkdir -p "$(dirname "candidate/$p")"; curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/ddb6f429a03cf9e762fd9ebc8c4ef083e19c03e0/dist-stage/$p" -o "candidate/$p"; done
+          ECLISSI_STAGE_ONLY=1 python install.py candidate > manifest.txt
+      - name: Verify actual restored gallery and Info touch
+        env:
+          R132_WIDTH: ${{ matrix.width }}
+          R132_PIN: ddb6f429a03cf9e762fd9ebc8c4ef083e19c03e0
+          R151_WIDTH: ${{ matrix.width }}
+          R151_CITY: home
+        run: |
+          if [ '${{ matrix.group }}' = home ]; then node home.mjs candidate out; else export R132_CITIES="$(echo '${{ matrix.group }}' | tr - ,)"; export R145_CPU=1; node qa.mjs candidate out; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r151-panel-${{ matrix.width }}-${{ matrix.group }}
+          path: |
+            out/
+            manifest.txt
