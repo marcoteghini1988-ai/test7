@@ -62324,6 +62324,8 @@ function installMotherDrag(canvas,signal,getBounds,rotate,isVisible){
  host.addEventListener('pointerdown',down,opts);host.addEventListener('pointermove',move,opts);
  for(const type of ['pointerup','pointercancel','lostpointercapture'])host.addEventListener(type,end,opts);
 }
+// R147 retry transient fetch failures only for the opted-in authored Luce pair.
+async function r147Load(load,signal,tries=3){let error;for(let i=0;i<tries;i++){if(signal.aborted)throw new DOMException('Arena closed','AbortError');try{return await load();}catch(e){error=e;if(i<tries-1)await new Promise(r=>setTimeout(r,280*(i+1)));}}throw error;}
 async function makeEncounter(canvas,base,signal,localEncounter){
  let renderer=null,frame=0,running=false,disposed=false,last=0,painted=false;
  const abort=()=>{disposed=true;cancelAnimationFrame(frame);renderer?.dispose();};
@@ -62336,7 +62338,7 @@ async function makeEncounter(canvas,base,signal,localEncounter){
  }catch(err){
   signal.removeEventListener('abort',abort);
   const cpu=await import(new URL('../arene-elementali/encounter-cpu-r3.mjs',import.meta.url).href);
-  return cpu.makeEncounterCPU(canvas,base,signal,{loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),Box3,Vector3,disposeAsset,installMotherDrag,airborne:localEncounter?.airborne===true},(localEncounter?.models??['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/character-art-compact/boss-character-17.glb','https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/mother-art-compact/L01-Leggendaria.glb']));
+  return cpu.makeEncounterCPU(canvas,base,signal,{loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),Box3,Vector3,disposeAsset,installMotherDrag,airborne:localEncounter?.airborne===true,bossArt:localEncounter?.bossArt,loadRetry:r147Load},(localEncounter?.models??['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/character-art-compact/boss-character-17.glb','https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/mother-art-compact/L01-Leggendaria.glb']));
  }
  const scene=new Scene(),camera=new PerspectiveCamera(55,1,.04,8);
  camera.position.set(0,.71,.84); // looks at -Z; model coordinates below
@@ -62358,7 +62360,20 @@ async function makeEncounter(canvas,base,signal,localEncounter){
    ['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/mother-art-compact/L01-Leggendaria.glb',.156,.027,floorDepth.voltillery,.085,-.37,true]
   ].map(async ([file,x,y,z,height,angle,hover],i)=>{
    if(localEncounter)file=localEncounter.models[i];if(!file)return null;const isMother=i===1;hover=isMother&&localEncounter?.airborne===true;x=isMother?(localEncounter?.models?.[0]===null?0:.095):-.093;y=hover?.038:0;z=floorDepth.soreno+(isMother?.006:0);angle=isMother?r143Front(file)-.08:.10;
-   const gltf=await loader.loadAsync(source(base,file));
+   // R147: only Luce opts into the authored 2.5D Vamor. Use the same physical
+   // ground, camera, contact shadow, pair-fit and target as the real machine.
+   if(!isMother&&localEncounter?.bossArt){
+    const tex=await r147Load(()=>new TextureLoader().loadAsync(source(base,localEncounter.bossArt)),signal);
+    if(disposed||signal.aborted){tex.dispose();return null;}
+    tex.colorSpace=SRGBColorSpace;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+    const aspect=tex.image.width/tex.image.height,W=height*aspect,root=new Group();
+    root.position.set(x,0,z);
+    const figure=new Mesh(new PlaneGeometry(W,height),new MeshBasicMaterial({map:tex,transparent:true,alphaTest:.02,depthWrite:false,toneMapped:false,side:DoubleSide}));
+    figure.position.y=height*.5;figure.castShadow=true;figure.frustumCulled=false;root.add(figure);
+    scene.add(root);canvas.dataset.r147BossArt='authored-vamor';
+    return {root,mixer:null,hover:false,angle:0,y:0,isMother:false,signedFront:0,radius:W*.5,halfHeight:height};
+   }
+   const gltf=await (localEncounter?.bossArt?r147Load(()=>loader.loadAsync(source(base,file)),signal):loader.loadAsync(source(base,file)));
    if(disposed||signal.aborted){disposeAsset(gltf.scene);return null;}
    const sceneRoot=gltf.scene;sceneRoot.updateMatrixWorld(true);
    const bounds=new Box3().setFromObject(sceneRoot),size=bounds.getSize(new Vector3()),center=bounds.getCenter(new Vector3());

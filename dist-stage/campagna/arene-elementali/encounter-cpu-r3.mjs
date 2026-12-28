@@ -63,13 +63,20 @@ function bake(scene,{Box3,Vector3},mother,file,solo,rotation=0){
  }
  return {canvas:cv,minX,minY,w:maxX-minX,h:maxY-minY,front,radius:Math.sqrt(radialSq)};
 }
-export async function makeEncounterCPU(canvas,base,signal,{loader,Box3,Vector3,disposeAsset,installMotherDrag,airborne=false},files){
+export async function makeEncounterCPU(canvas,base,signal,{loader,Box3,Vector3,disposeAsset,installMotherDrag,airborne=false,bossArt,loadRetry},files){
  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)throw Error('Canvas 2D personaggi non disponibile');
  let disposed=false,layout=null,visible=true,w=0,h=0,ratio=1,sprites=[],scenes=[],lastTarget=null,motherTarget=null,angle=0,queued=0;
  const abort=()=>{disposed=true;clearTimeout(queued);for(const s of scenes)if(s)disposeAsset?.(s);scenes=[];sprites=[];lastTarget=null;motherTarget=null;};signal.addEventListener('abort',abort,{once:true});
  try{
   sprites=await Promise.all(files.map(async (file,i)=>{
-   if(!file)return null;const gltf=await loader.loadAsync(new URL(file,base).href);
+   if(!file)return null;
+   if(i===0&&bossArt){
+    const art=await new Promise((ok,fail)=>{const a=new Image();a.crossOrigin='anonymous';a.onload=()=>ok(a);a.onerror=()=>fail(Error('Vamor non disponibile'));a.src=new URL(bossArt,base).href;});
+    if(disposed||signal.aborted)throw new DOMException('Arena chiusa','AbortError');
+    const aspect=art.width/art.height;canvas.dataset.r147BossArt='authored-vamor';
+    return {canvas:art,minX:-aspect*.5,minY:-1,w:aspect,h:1,front:0,radius:aspect*.5};
+   }
+   const gltf=await (bossArt&&loadRetry?loadRetry(()=>loader.loadAsync(new URL(file,base).href),signal):loader.loadAsync(new URL(file,base).href));
    if(disposed||signal.aborted){disposeAsset?.(gltf.scene);throw new DOMException('Arena chiusa','AbortError');}scenes[i]=gltf.scene;return bake(gltf.scene,{Box3,Vector3},i===1,file,!files[0]);
   }));
  }catch(e){abort();signal.removeEventListener('abort',abort);throw e;}

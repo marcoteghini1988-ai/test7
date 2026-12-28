@@ -89,7 +89,11 @@
 
 /* Same arena chrome and the same controls as Fulmine, with the original Luce plate. */
 .arena-luce-native .fa-panorama::after{background:linear-gradient(180deg,#131e2160,transparent 28% 66%,#28221b9f);background-size:auto}
-.arena-luce-native .fa-sky{background:#596e76 url('./ambulacro-spento.webp') center /cover no-repeat}
+/* R147: during canvas startup render the SAME approved star field and crop, never the older ambulacro. */
+.arena-luce-native .fa-sky{background:#294d6b url('../arene-elementali/arena-art-r8/luce-field.webp') center 55% /cover no-repeat}
+.arena-luce-native[data-r147-luce-boot=loading]:not([data-fase=prima]) .fa-sky{background:#16222b}
+.arena-luce-native[data-r147-luce-boot=ready] .fa-sky{visibility:hidden}
+.arena-luce-native button.fa-boss-hit{-webkit-tap-highlight-color:transparent!important;outline:none!important;box-shadow:none!important;background:transparent!important}
 .arena-luce-native .fa-sign{top:calc(var(--luce-arena-clear,env(safe-area-inset-top,0px)) + 9px);width:min(calc(100vw - 106px),38rem)}
 .arena-luce-native button.fa-exit{top:calc(var(--luce-arena-clear,env(safe-area-inset-top,0px)) + 7px)}
 .arena-luce-native button.fa-door{left:var(--luce-arena-varco-x,50%);top:var(--luce-arena-varco-y,56%);height:var(--luce-arena-varco-h,11%);width:clamp(70px,12dvh,130px);border-radius:0;padding:0 6px}
@@ -206,3 +210,7 @@ html body dialog.fa-room[open] .fa-rostrum .fa-name{font:700 clamp(17px,4.2vw,25
 html body dialog.fa-room[open] .fa-rules:not([hidden]){position:absolute!important;z-index:18!important;inset:auto auto max(8%,env(safe-area-inset-bottom)) 50%!important;transform:translateX(-50%)!important;width:min(88%,410px)!important;box-sizing:border-box!important;max-height:44%!important;overflow:auto!important;padding:clamp(12px,2.8vw,20px)!important;background:linear-gradient(155deg,#173b3df0,#10252bea)!important;border:1px solid #c5a36d!important;border-radius:12px!important;box-shadow:0 6px 24px #0008!important;text-align:center!important}
 html body dialog.fa-room[open] .fa-rules p{font-size:clamp(12px,3vw,16px)!important;line-height:1.35!important;margin:.42em 0}
 html body dialog.fa-room[open] .fa-speech-portrait{object-fit:contain!important;object-position:center bottom!important;background:none!important}
+/* R147 Luce mobile: the sandbox's phase control sits below the full arena title. */
+@media (max-width:480px){
+ .arena-luce-native>.arena-fasi-collaudo[data-stage-only=arena-phases]{top:calc(var(--arena-hud-clear,0px) + 146px)!important}
+}

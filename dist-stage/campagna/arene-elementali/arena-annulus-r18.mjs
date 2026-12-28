@@ -142,7 +142,7 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
  // used by paint(). Ground anchors therefore track the same stone in both
  // the narrow phone and folded/tablet view, not a screen-space percentage.
  const fieldCenters=Object.freeze({
-  fulmine:[.501,.450,.083],luce:[.507,.659,.094],acqua:[.502,.560,.083],
+  fulmine:[.501,.450,.083],luce:[.505,.649,.094],acqua:[.502,.560,.083],
   ombra:[.501,.603,.089],metallo:[.501,.601,.088],ghiaccio:[.502,.565,.088],
   vento:[.501,.597,.090],fuoco:[.500,.585,.090],terra:[.499,.581,.090],gravita:[.512,.625,.102]
  });
@@ -150,7 +150,8 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
   const r=canvas.getBoundingClientRect(),slug=canvas.dataset.r85ArenaCity,mark=fieldCenters[slug];
   if(phase!=='prima'||!mark)return{x:r.width*.5,y:r.height*.64,height:Math.min(r.height*.17,r.width*.30,165)};
   const scale=Math.max(r.width/field.width,r.height/field.height),fw=field.width*scale,fh=field.height*scale;
-  const x=(r.width-fw)*.5+mark[0]*fw,y=r.height*.75;
+  // R147 Luce: feet centered on the measured gold star, at the exact same crop as the painted field. Other cities retain their approved R145 near placement.
+  const x=(r.width-fw)*.5+mark[0]*fw,y=slug==='luce'?(r.height-fh)*.55+mark[1]*fh:r.height*.75;
   const height=Math.min(fh*mark[2]*1.78,r.width*.34,r.height*.23,206);
   canvas.dataset.r132FieldCenter=JSON.stringify({x,y,height,source:mark.slice(0,2)});
   return{x,y,height};

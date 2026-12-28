@@ -14,13 +14,17 @@ const create=(name,cls,value)=>{const n=document.createElement(name);n.className
 const button=(cls,label,text)=>{const b=create('button',cls,text);b.type='button';b.setAttribute('aria-label',label);return b;};
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v)), wrap=(i,n)=>(i%n+n)%n;
 const arenaReady=()=>import(new URL('./orbit-hd.js',base).href);
+// R147 Luce: prime the exact approved field and authored Vamor before entering.
+const r147Field=new URL('../arene-elementali/arena-art-r8/luce-field.webp',base).href;
+const r147Boss=new URL('r147-vamor-standing.webp',base).href;
+if(new URLSearchParams(location.search).get('c')==='luce'){for(const src of [r147Field,r147Boss]){const art=new Image();art.src=src;art.decode?.().catch(()=>{});}}
 const sorenoLines=[
  'L’Eclisse Reale custodisce il riflesso della valle. Ora è nelle mie mani.',
  'Se vuoi restituirla alla Cripta, vieni a prendertela.'
 ];
 function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  if(dialog?.isConnected||typeof progress!=='function'||typeof challenge!=='function')return false;
- const el=create('dialog','fa-room arena-luce-native');el.setAttribute('aria-label','Arena di Eclisse Reale');
+ const el=create('dialog','fa-room arena-luce-native');el.setAttribute('aria-label','Arena di Eclisse Reale');el.dataset.r147LuceBoot='loading';
  dialog=el;
  let stopHUD=()=>{};
  function arenaHUD(){
@@ -73,13 +77,13 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  actors.setAttribute('aria-label','Vamor Vemarquil in piedi accanto a Eclisse Reale leggendaria.');
  const rest=create('img','fa-actor-preview');
  rest.alt='';rest.hidden=true;rest.setAttribute('aria-hidden','true');
- rest.src=new URL("vamor-eclisse.webp",base).href;
+ // Legacy flat preview deliberately never loaded: the real machine and new boss share one scene.
  encounter.append(rest,actors);
  viewport.append(encounter);
  const modelStatus=create('p','fa-model-state');modelStatus.hidden=true;modelStatus.setAttribute('role','status');el.append(modelStatus);
  const bossTap=button('fa-boss-hit','Parla con Vamor Vemarquil');bossTap.hidden=true;el.append(bossTap);
  const speech=create('section','fa-speech');speech.hidden=true;speech.setAttribute('aria-label','Dialogo con Vamor Vemarquil');
- const portrait=create('img','fa-speech-portrait');portrait.alt='';portrait.src=new URL('vamor-portrait.webp',base).href;
+ const portrait=create('img','fa-speech-portrait');portrait.alt='';portrait.src=new URL('r147-vamor-portrait.webp',base).href;
  const textBox=create('div','fa-speech-copy');
  const quote=create('p','fa-quote');quote.setAttribute('aria-live','polite');
  const next=button('fa-speech-next jade-key','Continua','Continua');
@@ -128,11 +132,11 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  async function tryEncounter(){
   if(figuresLoading||figuresError||ended)return;
   figuresLoading=import(new URL('./encounter3d.js',base).href)
-   .then(({makeEncounter})=>makeEncounter(actors,base,encounterAbort.signal,{models:['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/character-art-compact/boss-character-17.glb','https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/world2475/assets/mother-art-compact/L01-Leggendaria.glb'],airborne:false}))
+   .then(({makeEncounter})=>makeEncounter(actors,base,encounterAbort.signal,{models:['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/character-art-compact/boss-character-17.glb',new URL('../../world2475/assets/mother-art-compact/L01-Leggendaria.glb',base).href],airborne:false,bossArt:r147Boss}))
    .then(model=>{if(ended){model.dispose();return;}figures=model;refresh();resize();})
    .catch(err=>{
     if(ended||err.name==='AbortError')return;
-    figuresError=true;encounter.dataset.error='true';refresh();
+    figuresError=true;encounter.dataset.error='true';notice='Non riesco a caricare i modelli. Riapri l’Arena per riprovare.';refresh();
    });
  }
  function visibilityChanged(){figures?.visible(!encounter.hidden&&!document.hidden);}
@@ -161,13 +165,13 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
    bossTap.style.left=target.x+'px';bossTap.style.top=target.y+'px';
    bossTap.style.width=target.width+'px';bossTap.style.height=target.height+'px';
   }
-  bossTap.hidden=phase()!=='prima'||!speech.hidden||!info.hidden;
+  bossTap.hidden=phase()!=='prima'||!paint||!figures||!speech.hidden||!info.hidden;
  }
  async function startOrbit(){
   if(load)return load;
   load=arenaReady().then(({nativeOrbit})=>nativeOrbit(canvas,base)).then(draw=>{
    if(ended){draw.dispose?.();return;}
-   paint=draw;refresh();resize();
+   paint=draw;refresh();resize();el.dataset.r147LuceBoot='ready';
   }).catch(()=>{if(!ended){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
   return load;
  }
@@ -210,9 +214,10 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   viewport.inert=talking||!info.hidden;
   roster.hidden=intro;swipeHint.hidden=!rotating;steps.hidden=!rotating;
   jewels.forEach((j,i)=>{j.textContent=i===selected-1?'◆':'◇';j.dataset.lit=String(i===selected-1);});
-  bossTap.hidden=!intro||talking||!info.hidden;
-  encounter.hidden=!intro||!info.hidden;
-  if(!encounter.hidden)void tryEncounter();
+  bossTap.hidden=!intro||!paint||!figures||talking||!info.hidden;
+  // The scene and encounter become visible only after the actual field and figures are ready.
+  encounter.hidden=!intro||!paint||!figures||!info.hidden;
+  if(intro)void tryEncounter();
   visibilityChanged();
   door.hidden=!rotating||!paint||!info.hidden;
   door.disabled=!can&&!canTry;

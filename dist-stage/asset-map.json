@@ -1189,6 +1189,8 @@
     "campagna/arena-luce/orbit.js": "application/javascript; charset=utf-8",
     "campagna/arena-luce/proiezione-hd.js": "application/javascript; charset=utf-8",
     "campagna/arena-luce/proiezione.js": "application/javascript; charset=utf-8",
+    "campagna/arena-luce/r147-vamor-portrait.webp": "image/webp",
+    "campagna/arena-luce/r147-vamor-standing.webp": "image/webp",
     "campagna/arena-luce/room.css": "text/css; charset=utf-8",
     "campagna/arena-luce/room.js": "application/javascript; charset=utf-8",
     "campagna/arena-luce/vamor-eclisse.webp": "image/webp",

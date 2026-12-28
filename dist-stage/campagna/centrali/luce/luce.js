@@ -2,6 +2,13 @@
 'use strict';
 if(window.__eclissiStageStorage!==true)return;
 const here=new URL('./',document.currentScript.src), plantId=['crediti','energia'];
+// R147-luce-aisle: prepare both original first frames as the city loads.
+// Modal entry is held until the two workers can be painted in their aisle.
+let crewModule;
+const warmCrew=()=>crewModule??=(import(new URL('../r134-crew.mjs',here).href)
+ .then(async m=>{await m.prepareLuceCrews();return m;})
+ .catch(error=>{crewModule=null;console.warn('Preparazione tecnici Luce',error);return null;}));
+if(new URL(location.href).searchParams.get('c')==='luce')void warmCrew();
 const titleFor={crediti:'Deposito Crediti',energia:'Deposito Energia'};
 const unit={crediti:'Crediti Luce',energia:'Energia Luce'};
 const fmt=new Intl.NumberFormat('it-IT',{maximumFractionDigits:2});
@@ -81,7 +88,7 @@ function open({slug,eco,onClose,onUpdate,payment}){
  const pName=n=>n+(n===1?' Prisma':' Prismi');
  meter.append(nav,level,amount,rate,growth,timer,upgrade,speed,maxLevel,notice);
  dialog.append(art,top,back,meter);
- void import(new URL('../r134-crew.mjs',here).href).then(m=>m.mountRegionalCrews(dialog,views,'luce')).catch(error=>{dialog.dataset.r134CrewError=String(error);console.warn('Tecnici della Centrale delle Tre Lampade',error)});
+
  let i=0,tick,gesture,lastState;
  const seenKey='eclissi-stage-luce-art-levels-v1';
  let seen={};try{seen=JSON.parse(localStorage.getItem(seenKey)||'{}')||{};}catch{}
@@ -209,8 +216,16 @@ function open({slug,eco,onClose,onUpdate,payment}){
  const releaseHud=()=>{hudSize?.disconnect();if(parentFrame)delete parentFrame.dataset.luceImmersione;};
  dialog.addEventListener('close',()=>{machineAudio?.close();clearInterval(tick);clearTimeout(finishTimer);releaseHud();payment.close();dialog.remove();opened=false;onClose?.();},{once:true});
  document.body.append(dialog);
- try{draw();dialog.showModal();opened=true;machineAudio?.arm();frameHud();tick=setInterval(draw,1000);back.focus({preventScroll:true});return true;}
- catch{machineAudio?.close();releaseHud();dialog.remove();opened=false;return false;}
+ opened=true;
+ const show=m=>{
+  if(!dialog.isConnected){opened=false;return;}
+  try{
+   draw();m?.mountRegionalCrews(dialog,views,'luce');dialog.showModal();
+   machineAudio?.arm();frameHud();tick=setInterval(draw,1000);back.focus({preventScroll:true});
+  }catch(error){machineAudio?.close();releaseHud();dialog.remove();opened=false;onClose?.();console.warn('Apertura Centrale delle Tre Lampade',error);}
+ };
+ void warmCrew().then(show);
+ return true;
 }
 window.CentraleTreLampade=Object.freeze({open});
 })();
