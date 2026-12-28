@@ -5,7 +5,7 @@
 const local=Object.freeze({
  fulmine:['../../fulmine/residenti/arte/arena-a.webp','../../fulmine/residenti/arte/decisioni-a.webp','../../fulmine/residenti/arte/officina-a.webp'],
  luce:['../specchi/elara.webp','../specchi/orin.webp','../specchi/nessa.webp'],
- acqua:['../loggia/arte/custode-1.webp','../loggia/arte/custode-2.webp','../loggia/arte/custode-3.webp'],
+ acqua:['../loggia/arte/r158-custode-1.webp','../loggia/arte/r158-custode-2.webp','../loggia/arte/r158-custode-3.webp'],
  ombra:['../castello/arte/custode-1.webp','../castello/arte/custode-2.webp','../castello/arte/custode-3.webp'],
  metallo:['../terminale-metallo/arte/custode-1.webp','../terminale-metallo/arte/custode-2.webp','../terminale-metallo/arte/custode-3.webp'],
  ghiaccio:['../ghiaccio-interni/landmark/arte/custode-1.webp','../ghiaccio-interni/landmark/arte/custode-2.webp','../ghiaccio-interni/landmark/arte/custode-3.webp'],

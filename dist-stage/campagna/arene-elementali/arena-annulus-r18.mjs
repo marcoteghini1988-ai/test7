@@ -24,6 +24,23 @@ function portalBounds(meta={}){
 }
 export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
  const ctx=canvas.getContext('2d',{alpha:false}),{atlas,field,door}=pics;
+ // R158: draw resident art as an independent native-resolution layer. The
+ // expensive tunnel texture continues to use its bounded software raster.
+ // Pixel geometry and hit boxes remain those of the same original projection.
+ // Native cutouts use device compositing rather than the tunnel's downsampled
+ // canvas, so the detailed face/clothing does not inherit panorama blur.
+ const actorLayer=document.createElement('div');actorLayer.className='r158-arena-residents';actorLayer.hidden=true;actorLayer.setAttribute('aria-hidden','true');
+ Object.assign(actorLayer.style,{position:'absolute',inset:'0',overflow:'hidden',pointerEvents:'none',userSelect:'none'});
+ const actorImages=workers.map((source,k)=>{if(!source)return null;const el=document.createElement('img');el.src=source.src;el.alt='';el.draggable=false;el.dataset.actorIndex=String(k);el.dataset.nativePixels=source.width+'x'+source.height;el.hidden=true;Object.assign(el.style,{position:'absolute',display:'block',objectFit:'contain',objectPosition:'center bottom',pointerEvents:'none',imageRendering:'auto',maxWidth:'none',maxHeight:'none',padding:'0',margin:'0'});actorLayer.append(el);return el;});
+ if(actorImages.some(Boolean))canvas.insertAdjacentElement('afterend',actorLayer);
+ function hideActors(){actorLayer.hidden=true;for(const im of actorImages)if(im){im.hidden=true;im.style.display='none';}}
+ function placeActors(actors,w,h){
+  if(!actorLayer.isConnected||!actors.length||canvas.hidden){hideActors();return;}
+  actorLayer.hidden=false;actorLayer.style.opacity=String(1-smooth((travel-.68)/.18));const seen=new Set();
+  for(const [rank,a] of actors.entries()){const im=actorImages[a.k];if(!im)continue;seen.add(a.k);im.hidden=false;im.style.display='block';Object.assign(im.style,{left:100*(a.ax-a.wi*.5)/w+'%',top:100*(a.ay-a.ht)/h+'%',width:100*a.wi/w+'%',height:100*a.ht/h+'%',zIndex:String(rank)});im.dataset.projectedBounds=JSON.stringify([a.ax-a.wi*.5,a.ay-a.ht,a.ax+a.wi*.5,a.ay]);}
+  for(const [k,im] of actorImages.entries())if(im&&!seen.has(k)){im.hidden=true;im.style.display='none';}
+ }
+
  const n=atlas.width>>1,m=atlas.height>>1;
  const portal=bitmap(atlas,0,0,n,m),outerWall=bitmap(atlas,n,0,n,m),floor=bitmap(atlas,0,m,n,m),ceiling=bitmap(atlas,n,m,n,m);
  const {left,right,top,bottom,archCenterY,polygon}=portalBounds(meta);
@@ -109,17 +126,19 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
    const regionalGuide=count===3&&canvas.dataset.r85ArenaCity!=='home',th=k*sector+(regionalGuide?Math.min(.115,w/h*.22):.145),rr=inner+(regionalGuide?.24:.32),wx=rr*Math.sin(th)-cam.px,wz=rr*Math.cos(th)-cam.pz,z=wx*cam.dx+wz*cam.dz;if(z<.20)continue;
    const ax=cam.cx+(wx*cam.rx+wz*cam.rz)*cam.fx/z,ay=cam.cy+cam.eye*cam.fx/z,ht=1.66*cam.fx/z,wi=ht*im.width/im.height;if(ax+wi/2<0||ax-wi/2>w||ay-ht>h)continue;actors.push({k,im,ax,ay,ht,wi,z});
   }
-  for(const a of actors.sort((a,b)=>b.z-a.z)){
+  actors.sort((a,b)=>b.z-a.z);
+  for(const a of actors){
    const {im,k,ax,ay,ht,wi}=a;
-   ctx.save();ctx.translate(ax,ay);ctx.scale(wi*.42,ht*.036);const shadow=ctx.createRadialGradient(0,0,0,0,0,1);shadow.addColorStop(0,'#0006');shadow.addColorStop(1,'#0000');ctx.fillStyle=shadow;ctx.fillRect(-1,-1,2,2);ctx.restore();ctx.drawImage(im,ax-wi*.5,ay-ht,wi,ht);
+   ctx.save();ctx.translate(ax,ay);ctx.scale(wi*.42,ht*.036);const shadow=ctx.createRadialGradient(0,0,0,0,0,1);shadow.addColorStop(0,'#0006');shadow.addColorStop(1,'#0000');ctx.fillStyle=shadow;ctx.fillRect(-1,-1,2,2);ctx.restore();if(!actorImages[k]||!actorLayer.isConnected)ctx.drawImage(im,ax-wi*.5,ay-ht,wi,ht);
    if(k===current)actorHit=[ax-wi*.5,ay-ht,ax+wi*.5,ay];
   }
+  placeActors(actors,w,h);
   const b=wallBounds,hit=canHit&&Number.isFinite(b.l)?[clamp(b.l/w),clamp(b.t/h),clamp(b.r/w)-clamp(b.l/w),clamp(b.b/h)-clamp(b.t/h)]:null;
   onHit?.(hit,hit?actorHit:null);
  }
  function paint(now=performance.now()){
   if(dead||!canvas.width||!canvas.height)return;const w=canvas.width,h=canvas.height,current=wrap(Math.round(pos),count),fraction=pos-Math.round(pos);
-  if(phase!=='aperta'){cover(ctx,field,0,0,w,h,.55);if(phase==='prima'&&ambient.active()){ambient.draw(now);if(!ambientRAF)ambientRAF=requestAnimationFrame(animateAmbient);}else stopAmbient();if(phase==='rovina'){ctx.fillStyle='rgba(20,25,30,.19)';ctx.fillRect(0,0,w,h);}canvas.dataset.arenaProjection='regional-field-r18';canvas.dataset.orbitPosition=String(pos);onHit?.(null);paintStable=true;paintKey=[pos,phase,settled,travel,w,h].join(':');return;}
+  if(phase!=='aperta'){hideActors();cover(ctx,field,0,0,w,h,.55);if(phase==='prima'&&ambient.active()){ambient.draw(now);if(!ambientRAF)ambientRAF=requestAnimationFrame(animateAmbient);}else stopAmbient();if(phase==='rovina'){ctx.fillStyle='rgba(20,25,30,.19)';ctx.fillRect(0,0,w,h);}canvas.dataset.arenaProjection='regional-field-r18';canvas.dataset.orbitPosition=String(pos);onHit?.(null);paintStable=true;paintKey=[pos,phase,settled,travel,w,h].join(':');return;}
   stopAmbient();const dt=last?Math.min(50,now-last):16;last=now;
   lookDirection+=reduce.matches?targetDirection-lookDirection:clamp(targetDirection-lookDirection,-.17,.17);
   let animation=false;
@@ -129,7 +148,7 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
    if(Math.abs(f-g.open)>.0001){window.__eclissiR85Actions?.gate(canvas,g,target,f,canvas.dataset.r85ArenaCity);buildGate(g,f);}animation||=Math.abs(target-f)>.001;
   }
   const cam=projection(w,h);
-  if(travel>=.86||cam.rad<inner+.04){cover(ctx,field,0,0,w,h,.55);onHit?.(null);}
+  if(travel>=.86||cam.rad<inner+.04){hideActors();cover(ctx,field,0,0,w,h,.55);onHit?.(null);}
   else {renderWorld(w,h,cam,current,settled&&Math.abs(fraction)<.045&&!travel&&gates[current].open>=.999&&!walkPose);
     if(travel>.68){ctx.save();ctx.globalAlpha=smooth((travel-.68)/.18);cover(ctx,field,0,0,w,h,.55);ctx.restore();}
   }
@@ -168,7 +187,7 @@ export function newArenaPainter(canvas,pics,meta,count,onHit,workers=[]){
   raf=requestAnimationFrame(go);return true;
  };
  render.invalidate=()=>{if(dead)return;paintStable=false;paint();};
- render.dispose=()=>{dead=true;stopAmbient();document.removeEventListener('visibilitychange',ambientVisibility);cancelAnimationFrame(raf);cancelAnimationFrame(auto);clearTimeout(walk)};
+ render.dispose=()=>{dead=true;hideActors();actorLayer.remove();stopAmbient();document.removeEventListener('visibilitychange',ambientVisibility);cancelAnimationFrame(raf);cancelAnimationFrame(auto);clearTimeout(walk)};
  return render;
 }
 
