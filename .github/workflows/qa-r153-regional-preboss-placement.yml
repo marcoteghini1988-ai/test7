@@ -1,0 +1,40 @@
+name: R154 Regional preboss field placement native QA
+on:
+  push:
+    branches: [qa/r153-regional-preboss-placement]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        group: [acqua-ombra,metallo-ghiaccio,vento-fuoco,terra-gravita]
+    steps:
+      - name: Fetch candidate, pinned current stage map, native harness
+        run: |
+          mkdir -p candidate/campagna/arene-elementali
+          BASE=${{ github.sha }}
+          for p in install.py qa.mjs; do curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/qa-r153-placement/$p" -o "$p"; done
+          PIN=ee2f74ff51ee46806d9d40fb5806454946426bfe
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$PIN/dist-stage/campagna/arene-elementali/arena-annulus-r18.mjs" -o candidate/campagna/arene-elementali/arena-annulus-r18.mjs
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$PIN/dist-stage/asset-map.json" -o candidate/asset-map.json
+          ECLISSI_STAGE_ONLY=1 python install.py candidate > manifest.txt
+          node --check qa.mjs; node --check candidate/campagna/arene-elementali/arena-annulus-r18.mjs
+      - name: Enter native city arena, verify floor mark, machine/boss scale and full touch rotation
+        env:
+          R132_WIDTH: ${{ matrix.width }}
+          R132_PIN: ee2f74ff51ee46806d9d40fb5806454946426bfe
+        run: |
+          export R132_CITIES="$(echo '${{ matrix.group }}' | tr - ,)"
+          node qa.mjs candidate out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r153-placement-${{ matrix.width }}-${{ matrix.group }}
+          path: |
+            out/
+            manifest.txt
