@@ -1,0 +1,47 @@
+name: R142 combined turns and deck quotas native QA
+on:
+  push:
+    branches: ['qa/r142-combined-*']
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Fetch actual base and both guarded installers
+        run: |
+          mkdir -p dist-stage/assets proof
+          BASE=81236554f943806b5076200d1ba39080c0f69528
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/dist-stage/assets/index-4C3M3Nce.js" -o dist-stage/assets/index-4C3M3Nce.js
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/ae5b7afb5d37b4e5a868bebca781dc7f30e6df8b/qa-r142-turn/install.py" -o turn-install.py
+          for p in ui.mjs audit.js install.py; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/qa-r142-mazzi/$p" -o "$p"; done
+          ECLISSI_STAGE_ONLY=1 python turn-install.py dist-stage
+          ECLISSI_STAGE_ONLY=1 python install.py dist-stage
+          cp dist-stage/assets/index-4C3M3Nce.js proof/exact-app.js
+          sha256sum turn-install.py install.py proof/exact-app.js > proof/manifest.txt
+          git hash-object proof/exact-app.js >> proof/manifest.txt
+          cat proof/manifest.txt
+          node --input-type=module --check < dist-stage/assets/index-4C3M3Nce.js
+          node --check ui.mjs
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("dist-stage/assets/index-4C3M3Nce.js")
+          s=p.read_text()
+          a=":DWe(C),[M,V]=G.useState(x)"
+          b=":(()=>{const result=DWe(C);window.__r142Last=result;return result})(),[M,V]=G.useState(x)"
+          assert s.count(a)==1
+          p.write_text(s.replace(a,b)+Path("audit.js").read_text())
+          PY
+      - name: Real quota UI and legal duel entry
+        env:
+          QA_WIDTH: ${{ matrix.width }}
+          QA_PIN: 81236554f943806b5076200d1ba39080c0f69528
+        run: node ui.mjs dist-stage proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r142-combined-native-${{ matrix.width }}
+          path: proof
