@@ -19,10 +19,15 @@ function texturePixels(tex){
   textureCache.set(tex,ret);return ret;
  }catch{return null;}
 }
-function matData(m){
+function matData(m,gravity=false){
  const rgb=m?.color?[m.color.r,m.color.g,m.color.b].map(x=>clamp(Math.pow(Math.max(x,0),1/2.2),0,1)):[1,1,1];
  const emissive=m?.emissive?[m.emissive.r,m.emissive.g,m.emissive.b].map(x=>clamp(Math.pow(Math.max(x,0),1/2.2)*(m.emissiveIntensity??1),0,2)):[0,0,0];
- return {rgb,map:texturePixels(m?.map),emissive,em:texturePixels(m?.emissiveMap),opacity:m?.opacity??1,alphaTest:m?.alphaTest??0};
+ const name=String(m?.name||'');
+ // Event Horizon has TWO authored meshes: opaque black singularity and a
+ // single-sided inward-facing emissive rim. Backface culling here is essential
+ // to see the black core exactly as on the original WebGL material.
+ const inwardRim=gravity&&name.includes('Event horizon rim'),blackCore=gravity&&name.includes('Singularity / opaque black');
+ return {rgb,map:texturePixels(m?.map),emissive,em:texturePixels(m?.emissiveMap),opacity:m?.opacity??1,alphaTest:m?.alphaTest??0,inwardRim,side:m?.side??0,blackCore};
 }
 function sample(t,u,v,out){
  if(!t){out[0]=out[1]=out[2]=out[3]=255;return;}
@@ -56,7 +61,7 @@ function prepare(scene,{Box3,Vector3},file,solo){
    if(uv){tex[i*2]=uv.getX(i);tex[i*2+1]=uv.getY(i);}
   }
   const mats=Array.isArray(obj.material)?obj.material:[obj.material];
-  const groups=(g.groups?.length?g.groups:[{start:0,count:total,materialIndex:0}]).map(group=>({...group,mat:matData(mats[group.materialIndex]||mats[0])}));
+  const groups=(g.groups?.length?g.groups:[{start:0,count:total,materialIndex:0}]).map(group=>({...group,mat:matData(mats[group.materialIndex]||mats[0],file.includes('/event-horizon-approved/'))}));
   for(const {mat} of groups)maxTexture=Math.max(maxTexture,mat.map?.w||0,mat.map?.h||0);
   triangles+=Math.floor(total/3);meshes.push({xyz,norm,tex,index:index?.array?.slice()??null,total,groups});
  });
@@ -94,6 +99,9 @@ function bakePrepared(model,rotation=0,quality=880){
     const a=idx?idx[j]:j,b=idx?idx[j+1]:j+1,c=idx?idx[j+2]:j+2;
     const ax=px[a],ay=py[a],bx=px[b],by=py[b],cx=px[c],cy=py[c],den=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy);
     if(!Number.isFinite(den)||Math.abs(den)<1e-6)continue;
+    // Screen Y is downward: a camera-facing counterclockwise glTF surface
+    // has negative projected area. Honor the rim's actual single-sided GLB.
+    if(mat.inwardRim&&((mat.side===0&&den>0)||(mat.side===1&&den<0)))continue;
     const left=Math.max(0,Math.floor(Math.min(ax,bx,cx))),right=Math.min(w-1,Math.ceil(Math.max(ax,bx,cx))),top=Math.max(0,Math.floor(Math.min(ay,by,cy))),bottom=Math.min(h-1,Math.ceil(Math.max(ay,by,cy)));
     const da=(by-cy)/den,db=(cy-ay)/den,va=(cx-bx)/den,vb=(ax-cx)/den;
     for(let y=top;y<=bottom;y++){
@@ -105,7 +113,7 @@ function bakePrepared(model,rotation=0,quality=880){
       sample(mat.map,u,v,rgba);const alpha=rgba[3]*mat.opacity;if(alpha<Math.max(32,mat.alphaTest*255))continue;
       const l=A*shade[a]+B*shade[b]+C*shade[c],o=p*4;zbuf[p]=z;
       if(hasEm)sample(mat.em,u,v,em);
-      for(let k=0;k<3;k++)out[o+k]=clamp(rgba[k]*mat.rgb[k]*l+(hasEm?em[k]*mat.emissive[k]*.78:0)+(k===2?3:4),0,255);
+      for(let k=0;k<3;k++)out[o+k]=clamp(rgba[k]*mat.rgb[k]*l+(hasEm?em[k]*mat.emissive[k]*.78:0)+(mat.blackCore?0:(k===2?3:4)),0,255);
       out[o+3]=alpha;pixels++;
      }
     }

@@ -19,7 +19,7 @@ for path,original,expected,replacements in patches:
     if base_exact: assert blob(output)==expected
     p.write_bytes(output);print(path,blob(output))
 p=base/'campagna/arene-elementali/machine-raster-hd-r153.mjs';b=module.read_bytes()
-assert blob(b)=='4f839938be76866244fa6382cf053897bce091cb'
+assert blob(b)=='49e40d46a7dccecd0cd490c7765c81be3b0d510b'
 p.write_bytes(b);print(p,blob(b))
 map_file=base/'asset-map.json';m=json.loads(map_file.read_text())
 key='campagna/arene-elementali/machine-raster-hd-r153.mjs'

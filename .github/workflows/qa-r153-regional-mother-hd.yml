@@ -1,7 +1,7 @@
-name: R153 native regional HD worker and fallback
+name: R153 Gravity official black singularity native
 on:
   push:
-    branches: [qa/r153-regional-mother-worker]
+    branches: [qa/r153-gravity-black-core]
 permissions:
   contents: read
 jobs:
@@ -11,12 +11,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        city: [acqua,ombra,metallo,ghiaccio,vento,fuoco,terra,gravita]
+        city: [gravita]
         width: [393,720]
     steps:
       - name: Fetch source and apply guarded HD replay
         env:
-          BASE: ee2f74ff51ee46806d9d40fb5806454946426bfe
+          BASE: 0f811df891b78ce6b573e31bbb9f8c882eabe26c
           HEAD: ${{ github.sha }}
         run: |
           mkdir -p dist-stage/campagna/arene-elementali dist-stage/campagna/arena-luce
@@ -30,7 +30,7 @@ jobs:
           sha256sum dist-stage/campagna/arene-elementali/{machine-raster-hd-r153.mjs,encounter-cpu-r3.mjs} dist-stage/campagna/arena-luce/encounter3d.js > manifest.txt
       - name: Real arena entry, full native GLB rotation and shaded texture
         env:
-          R132_PIN: ee2f74ff51ee46806d9d40fb5806454946426bfe
+          R132_PIN: 0f811df891b78ce6b573e31bbb9f8c882eabe26c
           R132_CITIES: ${{ matrix.city }}
           R132_WIDTH: ${{ matrix.width }}
           R132_AFTER: 1
@@ -44,36 +44,3 @@ jobs:
           path: |
             native-out/
             manifest.txt
-  no-worker:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        width: [393]
-    steps:
-      - name: Fetch source and replay
-        env:
-          BASE: ee2f74ff51ee46806d9d40fb5806454946426bfe
-          HEAD: ${{ github.sha }}
-        run: |
-          mkdir -p dist-stage/campagna/arene-elementali dist-stage/campagna/arena-luce
-          r=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
-          for p in asset-map.json campagna/arene-elementali/encounter-cpu-r3.mjs campagna/arena-luce/encounter3d.js; do curl --retry 4 -fsSL "$r/$BASE/dist-stage/$p" -o "dist-stage/$p"; done
-          for p in install.py machine-raster-hd-r153.mjs qa.mjs; do curl --retry 4 -fsSL "$r/$HEAD/qa-r153-machines/$p" -o "$p"; done
-          python install.py dist-stage machine-raster-hd-r153.mjs
-      - name: Real CPU arena without Worker capability 
-        env:
-          R132_PIN: ee2f74ff51ee46806d9d40fb5806454946426bfe
-          R132_CITIES: acqua
-          R132_WIDTH: ${{ matrix.width }}
-          R132_AFTER: 1
-          R145_PATCH: 1
-          R145_CPU: 1
-          R153_NO_WORKER: 1
-        run: node qa.mjs dist-stage native-out
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: r153-no-worker-acqua-${{ matrix.width }}
-          path: native-out/
