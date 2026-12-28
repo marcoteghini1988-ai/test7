@@ -1,0 +1,42 @@
+name: R146 native Mirror guardians and visual reward replay
+on:
+  push:
+    branches: [qa/r146-specchi]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r146-specchi
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Materialize exact R145 and guarded R146
+        run: |
+          mkdir -p candidate/campagna/specchi
+          BASE=5f232e3dd192fa60646ed9e80248dd873930df71
+          for p in casa.js casa.css; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/dist-stage/campagna/specchi/$p" -o "candidate/campagna/specchi/$p"; done
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/dist-stage/asset-map.json" -o candidate/asset-map.json
+          ECLISSI_STAGE_ONLY=1 python3 qa-r146-specchi/install.py candidate | tee manifest.txt
+          node --check qa-r146-specchi/native.mjs
+          node --check candidate/campagna/specchi/casa.js
+      - name: Real three chambers, many cels, both real rewards and isolated replay
+        env:
+          R143_WIDTH: ${{ matrix.width }}
+        run: node qa-r146-specchi/native.mjs candidate native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r146-specchi-${{ matrix.width }}
+          path: |
+            native-out/
+            manifest.txt
