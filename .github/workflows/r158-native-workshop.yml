@@ -22,8 +22,9 @@ jobs:
           mkdir -p dist-stage/collaudo/officine/crew-r55 candidate/collaudo/officine/crew-r55/r158-native/fulmine
           for p in asset-map.json collaudo/officine/index.html collaudo/officine/crew-r55/crew.{mjs,css}; do curl --retry 4 -fsSL "$r/$BASE/dist-stage/$p" -o "dist-stage/$p"; done
           for p in frames.json mother.webp support.webp portrait-mother.webp portrait-support.webp; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158/frames/$p" -o "candidate/collaudo/officine/crew-r55/r158-native/fulmine/$p"; done
-          for p in install-workshop.py qa-workshop.mjs; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158/$p" -o "$p"; done
+          for p in install-workshop.py install-fulmine-contact.py qa-workshop.mjs; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158/$p" -o "$p"; done
           python install-workshop.py dist-stage candidate
+          python install-fulmine-contact.py dist-stage
           node --check dist-stage/collaudo/officine/crew-r55/crew.mjs
           node --check qa-workshop.mjs
           sha256sum dist-stage/collaudo/officine/crew-r55/crew.{mjs,css} dist-stage/collaudo/officine/crew-r55/r158-native/fulmine/* > manifest.txt
