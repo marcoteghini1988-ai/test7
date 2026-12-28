@@ -1,0 +1,25 @@
+name: R155 native Loggia altar individual rewards
+on:
+  push:
+    branches: [qa/r155-loggia-rewards]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          curl -fsSL --retry 7 --retry-all-errors 'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/scripts/staging/r155-loggia/qa.mjs' -o qa.mjs
+          node --check qa.mjs
+          R134_SHA='${{ github.sha }}' R134_WIDTH=${{ matrix.width }} R134_CITIES=acqua node qa.mjs /tmp/empty-r155 evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r155-loggia-${{ matrix.width }}
+          path: evidence
