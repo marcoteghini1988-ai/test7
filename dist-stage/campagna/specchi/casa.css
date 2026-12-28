@@ -233,31 +233,80 @@
 .r133-specchi .specchi-premio .r143-repeat{min-height:37px;float:none;white-space:nowrap;font-size:.81rem;padding:4px 10px}
 @media (prefers-reduced-motion:reduce){.r133-specchi .r133-treasures button.r143-reward img{transition:none}}
 
-/* R143 — four authored poses per actual guardian, all registered at the
-   same feet.  No transforms, opacity pulse, duplicate exposure or drift. */
-.r133-specchi .r143-pose{position:absolute;inset:0;display:none;background-position:0 0;background-size:400% 100%;background-repeat:no-repeat;pointer-events:none;filter:drop-shadow(0 2px 2px #251c1266);animation-timing-function:steps(1,end);animation-iteration-count:infinite}
+/* R146 — sixty motion-compensated cels of the approved, registered artwork.
+   One clean frame at a time; hands and props interpolate together. */
+.r133-specchi .r143-pose{position:absolute;inset:0;display:none;background-position:0 0;background-size:1000% 600%;background-repeat:no-repeat;pointer-events:none;filter:drop-shadow(0 2px 2px #251c1266);animation:r146-study 4.45789s steps(1,end) infinite}
 .r133-specchi .r133-guardian[data-r143-motion=ready] .r133-person-art{visibility:hidden}
 .r133-specchi .r133-guardian[data-r143-motion=ready] .r143-pose{display:block}
-.r133-specchi .r133-guardian[data-guardian=elara] .r143-pose{animation-name:r143-elara-check;animation-duration:5.8s}
-.r133-specchi .r133-guardian[data-guardian=orin] .r143-pose{animation-name:r143-orin-read;animation-duration:5.35s}
-.r133-specchi .r133-guardian[data-guardian=nessa] .r143-pose{animation-name:r143-nessa-prism;animation-duration:6.25s}
+.r133-specchi .r133-guardian[data-guardian=orin] .r143-pose{animation-duration:4.7s}
+.r133-specchi .r133-guardian[data-guardian=nessa] .r143-pose{animation-duration:5.25s}
 .r133-specchi .r133-stage[hidden] .r143-pose{animation-play-state:paused}
-@keyframes r143-elara-check{
- 0%,24%,68%,100%{background-position:0 0}
- 26%,65%{background-position:100% 0}
- 29%,62%{background-position:33.333333% 0}
- 32%,59%{background-position:66.666667% 0}
+@keyframes r146-study{
+ 0.000000%{background-position:0.000000% 0.000000%}
+ 13.518300%{background-position:11.111111% 0.000000%}
+ 14.698937%{background-position:22.222222% 0.000000%}
+ 15.879575%{background-position:33.333333% 0.000000%}
+ 17.060213%{background-position:44.444444% 0.000000%}
+ 18.240850%{background-position:55.555556% 0.000000%}
+ 19.421488%{background-position:66.666667% 0.000000%}
+ 20.602125%{background-position:77.777778% 0.000000%}
+ 21.782763%{background-position:88.888889% 0.000000%}
+ 22.963400%{background-position:100.000000% 0.000000%}
+ 24.144038%{background-position:0.000000% 20.000000%}
+ 25.324675%{background-position:11.111111% 20.000000%}
+ 26.505313%{background-position:22.222222% 20.000000%}
+ 27.685950%{background-position:33.333333% 20.000000%}
+ 28.866588%{background-position:44.444444% 20.000000%}
+ 30.047226%{background-position:55.555556% 20.000000%}
+ 31.227863%{background-position:66.666667% 20.000000%}
+ 32.408501%{background-position:77.777778% 20.000000%}
+ 33.589138%{background-position:88.888889% 20.000000%}
+ 34.769776%{background-position:100.000000% 20.000000%}
+ 35.950413%{background-position:0.000000% 40.000000%}
+ 37.131051%{background-position:11.111111% 40.000000%}
+ 38.311688%{background-position:22.222222% 40.000000%}
+ 39.492326%{background-position:33.333333% 40.000000%}
+ 40.672963%{background-position:44.444444% 40.000000%}
+ 41.853601%{background-position:55.555556% 40.000000%}
+ 43.034238%{background-position:66.666667% 40.000000%}
+ 44.214876%{background-position:77.777778% 40.000000%}
+ 45.395514%{background-position:88.888889% 40.000000%}
+ 46.576151%{background-position:100.000000% 40.000000%}
+ 47.756789%{background-position:0.000000% 60.000000%}
+ 65.761511%{background-position:11.111111% 60.000000%}
+ 66.942149%{background-position:22.222222% 60.000000%}
+ 68.122786%{background-position:33.333333% 60.000000%}
+ 69.303424%{background-position:44.444444% 60.000000%}
+ 70.484061%{background-position:55.555556% 60.000000%}
+ 71.664699%{background-position:66.666667% 60.000000%}
+ 72.845336%{background-position:77.777778% 60.000000%}
+ 74.025974%{background-position:88.888889% 60.000000%}
+ 75.206612%{background-position:100.000000% 60.000000%}
+ 76.387249%{background-position:0.000000% 80.000000%}
+ 77.567887%{background-position:11.111111% 80.000000%}
+ 78.748524%{background-position:22.222222% 80.000000%}
+ 79.929162%{background-position:33.333333% 80.000000%}
+ 81.109799%{background-position:44.444444% 80.000000%}
+ 82.290437%{background-position:55.555556% 80.000000%}
+ 83.471074%{background-position:66.666667% 80.000000%}
+ 84.651712%{background-position:77.777778% 80.000000%}
+ 85.832349%{background-position:88.888889% 80.000000%}
+ 87.012987%{background-position:100.000000% 80.000000%}
+ 88.193625%{background-position:0.000000% 100.000000%}
+ 89.374262%{background-position:11.111111% 100.000000%}
+ 90.554900%{background-position:22.222222% 100.000000%}
+ 91.735537%{background-position:33.333333% 100.000000%}
+ 92.916175%{background-position:44.444444% 100.000000%}
+ 94.096812%{background-position:55.555556% 100.000000%}
+ 95.277450%{background-position:66.666667% 100.000000%}
+ 96.458087%{background-position:77.777778% 100.000000%}
+ 97.638725%{background-position:88.888889% 100.000000%}
+ 98.819362%{background-position:100.000000% 100.000000%}
+ 100%{background-position:0 0}
 }
-@keyframes r143-orin-read{
- 0%,23%,68%,100%{background-position:0 0}
- 25%,65%{background-position:33.333333% 0}
- 28%,62%{background-position:66.666667% 0}
- 31%,59%{background-position:100% 0}
-}
-@keyframes r143-nessa-prism{
- 0%,23%,68%,100%{background-position:0 0}
- 26%,65%{background-position:100% 0}
- 29%,62%{background-position:33.333333% 0}
- 32%,59%{background-position:66.666667% 0}
-}
-@media (prefers-reduced-motion:reduce){.r133-specchi .r143-pose{animation:none!important;background-position:0 0}}
+.r133-specchi .specchi-premio .r146-review{min-height:37px;float:none;white-space:nowrap;font-size:.81rem;padding:4px 10px}
+.r133-specchi .specchi-premio{flex-wrap:wrap;gap:6px 9px}
+.r133-specchi .specchi-premio [hidden]{display:none!important}
+.r133-specchi .r133-treasures[data-r146-reveal=true] button.r143-reward:not([hidden]) img{animation:r146-reveal .46s ease-out both}
+@keyframes r146-reveal{from{opacity:0;filter:brightness(1.7) drop-shadow(0 0 7px #fff3bd)}to{opacity:1;filter:drop-shadow(0 1px 2px #50351dc4)}}
+@media (prefers-reduced-motion:reduce){.r133-specchi .r143-pose,.r133-specchi .r133-treasures[data-r146-reveal=true] button.r143-reward img{animation:none!important;background-position:0 0}}

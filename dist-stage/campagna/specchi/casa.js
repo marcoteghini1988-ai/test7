@@ -63,7 +63,7 @@ const rooms=[
  {art:'r133-sala-3.webp',mx:25.2,my:75.5,mh:35.0,gx:68.0,gy:60.0,gw:31.4,gh:37.7,ax:78.0,ay:77.5,tx:679,ty:500},
 ];
 const svgNS='http://www.w3.org/2000/svg';
-const r133Warm=[...rooms.map(r=>src(r.art)),...guardians.flatMap(g=>[src(g.asset+'.webp'),src(g.asset+'-ritratto.webp'),src('r143-'+g.asset+'-pose.webp')]),src('porta-specchio.webp'),src('sigillo.webp'),new URL('../arena-luce/hd/portale.webp',art).href,new URL('../../r127-gems/luce.webp',art).href].map(url=>{const im=new Image();im.decoding='async';im.src=url;im.decode?.().catch(()=>{});return im;});
+const r133Warm=[...rooms.map(r=>src(r.art)),...guardians.flatMap(g=>[src(g.asset+'.webp'),src(g.asset+'-ritratto.webp'),src('r146-'+g.asset+'-motion.webp')]),src('porta-specchio.webp'),src('sigillo.webp'),new URL('../arena-luce/hd/portale.webp',art).href,new URL('../../r127-gems/luce.webp',art).href].map(url=>{const im=new Image();im.decoding='async';im.src=url;im.decode?.().catch(()=>{});return im;});
 function opticalLayer(i,room){
  const svg=document.createElementNS(svgNS,'svg');svg.setAttribute('viewBox','0 0 1000 1000');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');svg.classList.add('r133-rays');
  const defs=document.createElementNS(svgNS,'defs');
@@ -125,9 +125,9 @@ function open({onClose}={}){
   }
   const stand=node('span','r133-shadow');stage.append(stand);
   const actor=button('r133-guardian',person.title);actor.dataset.guardian=person.asset;const personArt=aImg(src(person.asset+'.webp'),'r133-person-art');
-  const pose=node('span','r143-pose');pose.setAttribute('aria-hidden','true');const poseUrl=src('r143-'+person.asset+'-pose.webp');pose.style.backgroundImage='url("'+poseUrl+'")';actor.append(personArt,pose);stage.append(actor);
+  const pose=node('span','r143-pose');pose.setAttribute('aria-hidden','true');const poseUrl=src('r146-'+person.asset+'-motion.webp');pose.style.backgroundImage='url("'+poseUrl+'")';actor.append(personArt,pose);stage.append(actor);
   const loaded=r133Warm.find(im=>im.src===poseUrl);const ready=()=>{if(actor.isConnected||!done)actor.dataset.r143Motion='ready';};
-  if(loaded?.complete&&loaded.naturalWidth===928)actor.dataset.r143Motion='ready';else loaded?.decode().then(()=>{if(loaded.naturalWidth===928)ready();}).catch(()=>{});
+  if(loaded?.complete&&loaded.naturalWidth===2080&&loaded.naturalHeight===2850)actor.dataset.r143Motion='ready';else loaded?.decode().then(()=>{if(loaded.naturalWidth===2080&&loaded.naturalHeight===2850)ready();}).catch(()=>{});
   let treasure=null,gem=null,clue=null,gemButton=null,clueButton=null;
   if(i===2){
    treasure=node('div','r133-treasures');treasure.setAttribute('aria-label','Gemma e indizio posati sull’altare');
@@ -151,13 +151,22 @@ function open({onClose}={}){
  const prizes=node('section','specchi-premio');prizes.hidden=true;prizes.setAttribute('aria-label','Reperti dell’altare');
  const receipt=node('p','specchi-ricevuta');receipt.setAttribute('role','status');
  const repeat=button('specchi-key r143-repeat','Ripeti il percorso di prova','Ripeti prova');repeat.hidden=true;
- prizes.append(receipt,repeat);
+ const review=button('specchi-key r146-review','Rivedi la comparsa di gemma e indizio','Rivedi premi');review.hidden=true;
+ prizes.append(receipt,review,repeat);
  d.append(scenic,heading,exit,out,card,next,prizes);document.body.append(d);
- let done=false,index=Math.min(2,Math.max(0,state.shown-1)),phase=state.reward?'premio':state.cleared>index?'pronto':'attesa',note='',timer=0,raf=0;
+ const enteredAt=performance.now();
+ let done=false,index=Math.min(2,Math.max(0,state.shown-1)),phase=state.reward?'premio':state.cleared>index?'pronto':'attesa',note='',timer=0,raf=0,visualPreview=false,previewGot={gem:false,clue:false};
  const audio=(name,ms,vol)=>window.__eclissiR82Local?.play(d,name,ms/1000,vol);
  function existing(){
   const s=window.EclissiAnelloCripta?.read?.();
   return {gem:s?.fragments?.luce===true,clue:s?.clues?.['anello-indizio-luce']===true};
+ }
+ function shownReceipts(){return visualPreview?previewGot:existing();}
+ function revealPreview(){
+  visualPreview=true;previewGot={gem:false,clue:false};phase='premio';
+  const t=actorNodes[2].treasure;delete t.dataset.r146Reveal;render();
+  // Start the same short reveal at the physical altar, without touching the actual inventory.
+  void t.offsetWidth;t.dataset.r146Reveal='true';window.EclissiRewardFx?.play('reveal',{count:2});
  }
  function restoreRoom(){
   for(let i=0;i<actorNodes.length;i++){
@@ -180,10 +189,13 @@ function open({onClose}={}){
   out.hidden=!['attesa','orienta','apertura','transito'].includes(phase);
   out.textContent=note||(phase==='attesa'?'Tocca il custode davanti al passaggio.':phase==='orienta'?'Lo specchio si orienta.':phase==='apertura'?'Il raggio libera il passaggio.':'');
   if(r.treasure){
-   const got=existing(),revealed=state.reward&&['premio','raccolto'].includes(phase),collected=got.gem&&got.clue;
+   const got=shownReceipts(),real=existing(),revealed=state.reward&&['premio','raccolto'].includes(phase),collected=got.gem&&got.clue;d.dataset.r146Preview=String(visualPreview);
    r.treasure.hidden=!revealed;r.gemButton.hidden=got.gem;r.clueButton.hidden=got.clue;
    r.gemButton.disabled=!revealed||got.gem;r.clueButton.disabled=!revealed||got.clue;
-   if(revealed){receipt.textContent=collected?'Gemma e indizio raccolti.':got.gem?'Raccogli l’indizio sull’altare.':got.clue?'Raccogli la gemma sull’altare.':'Tocca la gemma e l’indizio sull’altare.';repeat.hidden=!trial();}
+   if(revealed){
+    receipt.textContent=visualPreview?(collected?'Prova completata · nessun premio duplicato.':'Prova visiva · tocca i reperti sull’altare.'):collected?'Gemma e indizio raccolti.':got.gem?'Raccogli l’indizio sull’altare.':got.clue?'Raccogli la gemma sull’altare.':'Tocca la gemma e l’indizio sull’altare.';
+    repeat.hidden=!trial();review.hidden=!trial()||(!visualPreview&&!(real.gem&&real.clue))||visualPreview&&!collected;
+   }
    if(collected&&phase==='premio'){phase='raccolto';d.dataset.fase=phase;}
   }
  }
@@ -202,8 +214,11 @@ function open({onClose}={}){
     r.gate.dataset.closed='false';audio('gate',reduced.matches?110:950,.60);
     timer=setTimeout(()=>{if(done)return;phase='pronto';write();render();next.focus({preventScroll:true});},reduced.matches?110:950);
    }else{
-    state={...state,reward:true};phase='premio';write();render();
-    const got=existing(),count=Number(!got.gem)+Number(!got.clue);if(count)window.EclissiRewardFx?.play('reveal',{count});
+    state={...state,reward:true};phase='premio';write();
+    if(replay){revealPreview();}else{
+     render();const got=existing(),count=Number(!got.gem)+Number(!got.clue);
+     if(count){delete r.treasure.dataset.r146Reveal;void r.treasure.offsetWidth;r.treasure.dataset.r146Reveal='true';window.EclissiRewardFx?.play('reveal',{count});}
+    }
    }
   };
   raf=requestAnimationFrame(tick);
@@ -230,15 +245,20 @@ function open({onClose}={}){
  fight.onclick=()=>{if(done||phase!=='dialogo'||state.cleared!==index)return;beamVictory();};
  function collect(kind){
   if(done||phase!=='premio'||!state.reward||index!==2)return;
-  const r=actorNodes[2],isGem=kind==='fragment',before=existing(),item=isGem?r.gem:r.clue,control=isGem?r.gemButton:r.clueButton;
+  const r=actorNodes[2],isGem=kind==='fragment',before=shownReceipts(),item=isGem?r.gem:r.clue,control=isGem?r.gemButton:r.clueButton;
   if(isGem?before.gem:before.clue)return;control.disabled=true;
+  if(visualPreview){
+   previewGot={...previewGot,[isGem?'gem':'clue']:true};
+   window.EclissiRewardFx?.landmark(control,'img,svg',{preview:true});render();return;
+  }
   const earned=window.EclissiAnelloCripta?.collectPart('luce',kind);
   if(!earned?.ok){control.disabled=false;receipt.textContent='Non è stato possibile salvare. Riprova.';return;}
   if(earned.first)window.EclissiRewardFx?.pickup(item,'inventory');
   render();
  }
  actorNodes[2].gemButton.onclick=()=>collect('fragment');actorNodes[2].clueButton.onclick=()=>collect('clue');
- repeat.onclick=()=>{if(done||!state.reward||!trial())return;replay=true;state={cleared:0,shown:1,reward:false};pending=null;index=0;phase='attesa';note='';restoreRoom();render();exit.focus({preventScroll:true});};
+ review.onclick=()=>{if(done||performance.now()-enteredAt<550||!state.reward||!trial()||index!==2)return;const real=existing();if(visualPreview||real.gem&&real.clue)revealPreview();};
+ repeat.onclick=()=>{if(done||performance.now()-enteredAt<550||!state.reward||!trial())return;replay=true;visualPreview=false;previewGot={gem:false,clue:false};state={cleared:0,shown:1,reward:false};pending=null;index=0;phase='attesa';note='';restoreRoom();render();exit.focus({preventScroll:true});};
  function close(){if(done)return;done=true;clearTimeout(timer);cancelAnimationFrame(raf);window.__eclissiR82Local?.stop(d);view=null;libera();d.close();d.remove();
   delete root.dataset.specchiInterno;root.dataset.scena='citta';root.dispatchEvent(new Event('fulmine:presenza'));onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();close();});
