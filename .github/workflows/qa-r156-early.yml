@@ -22,7 +22,7 @@ jobs:
       - name: Native sharing sequence, two hinged chests, wallet receipts, visual transfer, replay
         env:
           R156_WIDTH: ${{ matrix.width }}
-          R156_SHA: 704fab605d4ba1361dfbea8b55aa3948a8b15879
+          R156_SHA: 63bcff428dc254aa2f0e7b541fec1f4a744ce288
           R156_CITIES: ${{ matrix.city }}
         run: node qa.mjs candidate out
       - uses: actions/upload-artifact@v4

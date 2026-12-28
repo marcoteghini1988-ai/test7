@@ -164,6 +164,7 @@ try{
  async function cityBuilding(city,id){
   const sel=city==='fulmine'?'#e-'+id:'button[data-edificio="'+id+'"]';
   if(city==='fulmine'){
+   await wait(()=>fulminePoint(id,0),'native Fulmine selected volume decoded',120000);
    let selected=false;
    for(let n=0;n<16;n++){const q=await fulminePoint(id,n*3);if(!q)continue;await tap(q);await sleep(700);
     const correct=await cityCode(city,"(()=>{const e=d.querySelector('#azioni-pannello');return !!e&&!e.hidden&&/Stanza delle decisioni|Building to restore|Decision Room|Chamber of Decisions|Room of Decisions/i.test(e.innerText||e.textContent||'')})()");
