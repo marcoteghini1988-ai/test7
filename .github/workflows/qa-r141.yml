@@ -9,8 +9,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {city: fulmine, width: 393}
-          - {city: fulmine, width: 720}
+          - {city: acqua, width: 393, level: 2}
+          - {city: luce, width: 720, level: 4}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -21,6 +21,7 @@ jobs:
         env:
           QA_WIDTH: ${{ matrix.width }}
           QA_CITY: ${{ matrix.city }}
+          QA_LEVEL: ${{ matrix.level }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
