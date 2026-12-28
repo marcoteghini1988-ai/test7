@@ -33,7 +33,7 @@ const guardians=[
  {name:'Vesper',role:'Custode del Sigillo',line:'La pietra non è la vera barriera. È il patto che custodiamo da generazioni. Dimostrami di essere degno di spezzarlo.'},
  {name:'Edran',role:'Custode della Soglia',line:'Tre ombre, un solo segreto. Quando l’ultima svanirà, la sala rivelerà ciò che custodiamo.'}
 ];
-const url=n=>new URL('arte/'+n+'.webp',media).href;
+const url=n=>new URL('arte/'+(/^(?:custode|ritratto)-[1-3]$/.test(n)?'r158-':'')+n+'.webp',media).href;
 const node=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt)a.textContent=txt;return a;};
 const btn=(cls,label,txt)=>{const a=node('button',cls,txt);a.type='button';a.setAttribute('aria-label',label);return a;};
 const img=(cls,name)=>Object.assign(node('img',cls),{src:url(name),alt:'',decoding:'async',draggable:false});
@@ -93,7 +93,7 @@ function open({onClose}={}){
   base.hidden=phase==='secret';secret.hidden=phase!=='secret';gate.hidden=phase==='secret'||won.size!==3;
   gate.classList.toggle('aperta',won.size===3&&!busy);
   shadows.forEach((s,i)=>{s.hidden=phase!=='hall'||won.has(i);s.disabled=busy||dialogue||held;s.classList.toggle('distacco',active===i&&(busy||dialogue));s.classList.toggle('vinta',won.has(i));});
-  actors.forEach((a,i)=>{a.hidden=phase!=='hall'||won.has(i)||active!==i;a.classList.toggle('comparsa',busy&&active===i);a.disabled=busy||dialogue;const pic=a.firstElementChild,pose=(!a.hidden&&false&&!document.hidden)?new URL('../../npc-custodi-r7/ombra-'+(i+1)+'.webp',url('custode-1')).href:null;const next=pose||url('custode-'+(i+1));if(pic.src!==next)pic.src=next;});
+  actors.forEach((a,i)=>{a.hidden=phase!=='hall'||won.has(i)||active!==i;a.classList.toggle('comparsa',busy&&active===i);a.disabled=busy||dialogue;const pic=a.firstElementChild,next=url('custode-'+(i+1));if(pic.src!==next)pic.src=next;});
   entry.hidden=phase!=='hall'||won.size!==3||busy;
   altar.hidden=phase!=='secret'||held;
   dialogueBox.hidden=!dialogue;prize.hidden=!held;

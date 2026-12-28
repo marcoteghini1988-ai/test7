@@ -33,7 +33,7 @@ const rooms=[
  {name:'Rhea',role:'Operatrice del carroponte magnetico',line:'Quel blocco pesa più di qualunque macchina io abbia mai caricato. Solo il magnete del carroponte può liberare il passaggio. Dimostrami di meritare la strada.'},
  {name:'Darek',role:'Custode del deposito blindato',line:'Tra tutte le merci che sono passate dalla Darsena, una soltanto non compare nei registri. Supera la mia ultima prova e il carroponte ti consegnerà il contenitore.'}
 ];
-const url=n=>new URL('arte/'+n+'.webp',media).href;
+const url=n=>new URL('arte/'+(/^(?:custode|ritratto)-[1-3]$/.test(n)?'r158-':'')+n+'.webp',media).href;
 const node=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt)a.textContent=txt;return a;};
 const btn=(cls,label,txt)=>{const a=node('button',cls,txt);a.type='button';a.setAttribute('aria-label',label);return a;};
 const img=(cls,name)=>Object.assign(node('img',cls),{src:url(name),alt:'',decoding:'async',loading:'eager',draggable:false});
