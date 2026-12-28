@@ -39,6 +39,20 @@ export async function prepareLuceCrews(){
    pageCache.set(key,e);
    e.done.then(ok=>{if(!ok)layer.dataset.r134AssetError=key;});
   }''')
+    s=edit(s,"  if(name!==lastClip||i!==lastFrame){ctx.clearRect(0,0,192,230);ctx.drawImage(im,(k%meta.columns)*192,Math.floor(k/meta.columns)*230,192,230,0,0,192,230);lastClip=name;lastFrame=i;}",'''  if(name!==lastClip||i!==lastFrame){
+   let dx=0,dy=0;
+   // Match original feet at the two endpoint poses. No limb or body
+   // scaling: every cel is translated together, at native pixel size.
+   if(slug==='luce'&&/^turn-(?:minus|plus)-3$/.test(name)){
+    const left=name==='turn-minus-3',cut=left?5:rig==='mira'?12:13;
+    const delta=rig==='mira'?(left?[-9,3]:[17,2]):(left?[-4,3]:[3,3]);
+    const f=clamp(i/cut,0,1),t=f*f*(3-2*f);
+    dx=Math.round(delta[0]*t);dy=Math.round(delta[1]*t);
+   }
+   ctx.clearRect(0,0,192,230);
+   ctx.drawImage(im,(k%meta.columns)*192,Math.floor(k/meta.columns)*230,192,230,dx,dy,192,230);
+   lastClip=name;lastFrame=i;
+  }''')
     s=edit(s," function installRail(){",''' // R147 Luce aisle: start on the painted dry paving to the side of
  // the modules, rather than materialising on top of the selected machine.
  function entrySite(target){
