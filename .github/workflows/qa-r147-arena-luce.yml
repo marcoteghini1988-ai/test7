@@ -11,7 +11,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [393,720]
+        include:
+          - width: 393
+            mode: gpu
+          - width: 720
+            mode: gpu
+          - width: 393
+            mode: cpu
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,6 +34,7 @@ jobs:
           ECLISSI_STAGE_ONLY=1 python3 qa-r147-arena-luce/install.py candidate | tee manifest.txt
       - name: Native Luce city entry, star placement, real machine rotation and Vamor
         env:
+          MODE: ${{ matrix.mode }}
           R132_WIDTH: ${{ matrix.width }}
           R132_CITIES: luce
           R132_PIN: 2aae2733c4e8c602922e5e597407969d682a6dfb
@@ -36,14 +43,15 @@ jobs:
           R145_PATCH: '1'
           R132_AFTER: '1'
         run: |
-          node qa-r147-arena-luce/qa.mjs candidate out
-          if [ "$R132_WIDTH" = 393 ]; then
-            R145_CPU=1 node qa-r147-arena-luce/qa.mjs candidate out-cpu
+          if [ "$MODE" = cpu ]; then
+            R145_CPU=1 node qa-r147-arena-luce/qa.mjs candidate out
+          else
+            node qa-r147-arena-luce/qa.mjs candidate out
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r147-luce-${{ matrix.width }}
+          name: r147-luce-${{ matrix.width }}-${{ matrix.mode }}
           path: |
             out/
             out-cpu/
