@@ -2255,10 +2255,16 @@ async function switchCity(k){
     const picture=new Image();picture.src=new URL('./crew-r55/r147-luce/'+side+'.webp',document.baseURI).href;await picture.decode();return [side,picture];
    })).then(entries=>Object.fromEntries(entries)).catch(()=>null);
   }
+  if(k==='acqua'){
+   window.__eclissiR155AcquaWorkshopWarm??=Promise.all(['support','mother'].map(async side=>{
+    const picture=new Image();picture.src=new URL('./crew-r55/r155-acqua/'+side+'.webp',document.baseURI).href;await picture.decode();return [side,picture];
+   })).then(entries=>Object.fromEntries(entries)).catch(()=>null);
+  }
   const decoded=await Promise.all(paths.map(async path=>{
    const picture=new Image();picture.src=path;await picture.decode();return picture;
   }));
   if(k==='luce')await Promise.race([window.__eclissiR147LuceWorkshopWarm,new Promise(resolve=>setTimeout(resolve,4500))]);
+  if(k==='acqua')await Promise.race([window.__eclissiR155AcquaWorkshopWarm,new Promise(resolve=>setTimeout(resolve,5000))]);
   if(id!==k||ticket!==territoryToken)return;
   mountReadyCity(k);
   indicateTerritory('ready');
@@ -2270,6 +2276,11 @@ async function switchCity(k){
   if(embeddedWorkshop&&k==='luce'){
    const workerDeadline=performance.now()+2200;
    while(id===k&&ticket===territoryToken&&performance.now()<workerDeadline&&document.querySelectorAll('.r55-workshop-technician[data-city="luce"][data-ready="true"]').length<2)await new Promise(resolve=>setTimeout(resolve,40));
+   if(id!==k||ticket!==territoryToken)return;
+  }
+  if(embeddedWorkshop&&k==='acqua'){
+   const workerDeadline=performance.now()+2400;
+   while(id===k&&ticket===territoryToken&&performance.now()<workerDeadline&&document.querySelectorAll('.r55-workshop-technician[data-city="acqua"][data-ready="true"]').length<2)await new Promise(resolve=>setTimeout(resolve,40));
    if(id!==k||ticket!==territoryToken)return;
   }
   if(embeddedWorkshop&&decoded.every(art=>art.naturalWidth)&&!$('inside').hidden){

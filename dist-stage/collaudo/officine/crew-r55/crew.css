@@ -27,3 +27,12 @@
 #inside .bay-cell[data-element] .bay-hauler>.physical-shadow{z-index:2!important}
 #inside .bay-cell[data-element] .bay-machine{z-index:3!important}
 #inside .bay-cell[data-element] .bay-hauler>.fulmine-near{z-index:4!important}
+/* R155: Acqua native HD silhouettes are scaled against the painted benches
+   (not against the transparent sprite tile from another workshop). */
+#inside .bay-cell[data-element=acqua]>.r55-workshop-technician[data-city=acqua]{
+ height:clamp(130px,var(--tech-height,192px),264px);
+ transform:translate(-50%,-91.3%);
+}
+#inside .r55-workshop-technician[data-city=acqua]::before{
+ top:91.3%;left:33%;width:35%;height:2.6%;
+}

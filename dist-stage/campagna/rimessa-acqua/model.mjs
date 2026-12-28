@@ -16,9 +16,11 @@ export function readProgress(storage,draw){
  const count=own&&Number.isInteger(previous.count)?Math.max(0,Math.min(3,previous.count)):0;
  const unlocked=count===3&&previous.unlocked===true;
  const islandChests=unlocked&&Array.isArray(previous.islandChests)?[previous.islandChests[0]===true,previous.islandChests[1]===true]:[false,false];
- return {code,count,unlocked,islandChests};
+ return {code,count,unlocked,islandChests,replay:previous.replay===true,replayFragment:previous.replay===true&&previous.replayFragment===true};
 }
 export function saveProgress(storage,state){try{storage.setItem(STORAGE_KEY,JSON.stringify(state));return true;}catch{return false;}}
+// Sandbox replay resets only the room sequence, never the canonical inventory or receipt ledger.
+export function resetProof(storage,state,draw){const fresh=readProgress({getItem:()=>null},draw);fresh.replay=true;fresh.replayFragment=false;if(!saveProgress(storage,fresh))return false;Object.assign(state,fresh);return true;}
 export function advanceHelp(state,index){
  if(!Number.isInteger(index)||index!==state.count||index<0||index>=3)return false;
  state.count=THRESHOLDS[index];return true;

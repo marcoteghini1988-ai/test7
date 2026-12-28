@@ -121,15 +121,23 @@ function makeFall(canvas){
 }
 function open({onClose}={}){
  if(opened||!root)return false;opened=true;
- let cleared=read(), index=Math.min(cleared,2), pending=false, story=false, finished=cleared===3, closed=false, wait=0, generation=0, held=false;
+ let cleared=read(), index=Math.min(cleared,2), pending=false, story=false, finished=cleared===3, closed=false, wait=0, generation=0, visualPreview=false, previewGot={gem:false,clue:false}, note='';
+ const trial=()=>window.__eclissiStageStorage===true&&window.__eclissiProgressionTrial!==true;
  const d=node('dialog','loggia-scene');d.id='loggia-delle-maree';d.setAttribute('aria-label',title);
  const world=node('div','loggia-world'), canvas=node('div','loggia-canvas'), base=img('loggia-fondo','sala-'+(index+1));
  const door=node('div','loggia-porta'), water=node('canvas','loggia-acqua');water.setAttribute('aria-hidden','true');door.append(water);
  const fall=makeFall(water);
  const actor=btn('loggia-custode','Parla con il custode'), actorPic=img('loggia-figura','custode-'+(index+1));actor.append(actorPic);
  const through=btn('loggia-passo','Attraversa l’arco');
- const altar=btn('loggia-altare','Esamina l’altare');
- canvas.append(base,door,actor,through,altar);world.append(canvas);
+ // R155: the two real objects sit on the now-empty stone altar, independent hit targets.
+ const treasure=node('div','loggia-tesori');treasure.setAttribute('aria-label','Gemma Acqua e indizio posati sull’altare');
+ const gem=node('img','loggia-reward-icon loggia-gem');Object.assign(gem,{src:new URL('../../r127-gems/acqua.webp',media).href,alt:'Gemma Acqua',decoding:'async',draggable:false});
+ const officialClue=window.EclissiAnelloCripta?.rewards?.acqua?.clue;
+ const clue=window.EclissiAnelloCripta?.clueImage('acqua','loggia-reward-icon loggia-clue')||node('img','loggia-reward-icon loggia-clue');
+ clue.alt=officialClue?.title||'Indizio 3 · Acqua';clue.draggable=false;
+ const gemButton=btn('loggia-reward loggia-gem-button','Raccogli Gemma Acqua'),clueButton=btn('loggia-reward loggia-clue-button','Raccogli '+clue.alt);
+ gemButton.dataset.reward='fragment';clueButton.dataset.reward='clue';gemButton.append(gem);clueButton.append(clue);treasure.append(gemButton,clueButton);treasure.hidden=true;
+ canvas.append(base,door,actor,through,treasure);world.append(canvas);
  const top=node('header','loggia-top'), heading=node('h2','',title);
  const exit=btn('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');
  exit.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';top.append(exit,heading);
@@ -139,39 +147,40 @@ function open({onClose}={}){
  const speaker=node('h3'), subtitle=node('small'), line=node('p','fa-quote');
  const proceed=btn('loggia-btn','Continua senza duello','Continua'), dismiss=btn('loggia-btn loggia-alt','Chiudi dialogo','Chiudi');
  const tools=node('div','loggia-options');tools.append(proceed,dismiss);speech.append(speaker,subtitle,line,tools);card.append(portrait,speech);
- const prize=node('section','loggia-premio');prize.setAttribute('aria-label','Gemma Acqua e indizio');
- const prizeTitle=node('h3','','Gemma Acqua'), hint=node('p','','Indizio 3 · 💧 Acqua');
- const claim=btn('loggia-btn','Raccogli gemma Acqua e indizio','Raccogli'), closePrize=btn('loggia-btn loggia-alt','Chiudi ricompensa','Chiudi'), receipt=node('p','loggia-ricevuta');receipt.setAttribute('role','status');
- const r140Clue=window.EclissiAnelloCripta?.clueImage('acqua');if(r140Clue){Object.assign(r140Clue.style,{width:'min(30vw,120px)',height:'min(12vh,80px)',display:'block',margin:'0 auto 2px'});hint.prepend(r140Clue)}
- prize.append(img('loggia-reperto','altare'),prizeTitle,hint,claim,closePrize,receipt);
- d.append(world,top,caption,card,prize);document.body.append(d);
+ const review=btn('jade-key loggia-review','Rivedi la comparsa di gemma e indizio (prova)','Rivedi premi');review.hidden=true;
+ d.append(world,top,caption,card,review);document.body.append(d);
  for(const prefix of ['sala','custode','ritratto'])for(let i=1;i<=3;i++)warm(prefix+'-'+i,i===index+1?'high':'low');
  const audio=makeAudio();
  const syncAudio=()=>audio.volume(pending?1:cleared>index?2:0);
  const activity=()=>{audio.unlock();syncAudio();};
- const setting=e=>{if(e.key===null||e.key==='eclissi_muted_sfx'||e.type==='visibilitychange')syncAudio();};
+ const setting=e=>{if(e.key===null||e.key==='eclissi_muted_sfx'||e.type==='visibilitychange')syncAudio();if((e.key===null||e.key==='eclissi.campagna.chiave-cripta.v1')&&e.type==='storage'&&!closed)render();};
  addEventListener('storage',setting);document.addEventListener('visibilitychange',setting);d.addEventListener('pointerdown',activity);
  let life=null;
  try{
   const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;
   if(hdr&&frame){const resize=()=>d.style.setProperty('--loggia-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');life=new ResizeObserver(resize);life.observe(hdr);life.observe(frame);resize();}
  }catch{}
+ function existing(){const s=window.EclissiAnelloCripta?.read?.();return {gem:s?.fragments?.acqua===true,clue:s?.clues?.['anello-indizio-acqua']===true};}
+ function shown(){return visualPreview?previewGot:existing();}
+ function reveal(){const receipts=shown(),count=Number(!receipts.gem)+Number(!receipts.clue);if(!count)return;
+  delete treasure.dataset.r155Reveal;void treasure.offsetWidth;treasure.dataset.r155Reveal='true';window.EclissiRewardFx?.play('reveal',{count});
+ }
  function render(){
   const g=rooms[index],openDoor=cleared>index;
   d.dataset.sala=String(index+1);d.dataset.soglia=pending?'drenaggio':openDoor?'aperta':'chiusa';
   actor.hidden=openDoor||story||pending;actor.setAttribute('aria-label','Parla con '+g.name);
   const residentSprite=(!actor.hidden&&false&&!document.hidden)?new URL('../../npc-custodi-r7/acqua-'+(index+1)+'.webp',url('custode-1')).href:url('custode-'+(index+1));if(actorPic.src!==residentSprite)actorPic.src=residentSprite;
   through.hidden=!openDoor||pending||index===2;through.setAttribute('aria-label','Entra nella sala '+(index+2));
-  altar.hidden=!openDoor||pending||index!==2||held;
-  caption.hidden=story||held;
-  caption.textContent=pending?'':openDoor?(index===2?'Tocca l’altare':'Attraversa l’arco'):'Tocca il custode';
-  card.hidden=!story;
-  prize.hidden=!held;
-  const collected=window.EclissiAnelloCripta?.hasReceipt('acqua')===true;
-  claim.hidden=collected;receipt.textContent=collected?'Gemma Acqua e indizio raccolti.':'';
+  caption.hidden=story;card.hidden=!story;
+  const atAltar=finished&&openDoor&&!pending&&index===2,got=shown(),real=existing(),both=got.gem&&got.clue;
+  d.dataset.r155Preview=String(visualPreview);d.dataset.r155Reward=atAltar?(both?'raccolto':'premio'):'attesa';d.dataset.r155Cleared=String(cleared);
+  treasure.hidden=!atAltar;gemButton.hidden=!atAltar||got.gem;clueButton.hidden=!atAltar||got.clue;
+  gemButton.disabled=gemButton.hidden;clueButton.disabled=clueButton.hidden;
+  review.hidden=!(atAltar&&trial()&&real.gem&&real.clue&&both);
+  caption.textContent=note||(pending?'':atAltar?(visualPreview?(both?'Prova completata · nessun premio duplicato.':got.gem?'Prova visiva · tocca l’indizio sull’altare.':got.clue?'Prova visiva · tocca la gemma sull’altare.':'Prova visiva · tocca i reperti sull’altare.'):both?'Gemma Acqua e indizio raccolti.':got.gem?'Raccogli l’indizio sull’altare.':got.clue?'Raccogli la gemma sull’altare.':'Tocca la gemma e l’indizio sull’altare.'):openDoor?'Attraversa l’arco':'Tocca il custode');
  }
  function load(i){
-  index=i;story=false;held=false;pending=false;
+  index=i;story=false;pending=false;visualPreview=false;previewGot={gem:false,clue:false};note='';
   base.src=url('sala-'+(i+1));actorPic.src=url('custode-'+(i+1));fall.reset(cleared>index);render();syncAudio();
  }
  actor.onclick=()=>{
@@ -186,15 +195,26 @@ function open({onClose}={}){
    if(closed||id!==generation)return;
    cleared=index+1;pending=false;finished=cleared===3;
    try{localStorage.setItem(KEY,JSON.stringify({cleared}));}catch{}
-   fall.reset(true);render();syncAudio();(finished?altar:through).focus({preventScroll:true});
+   fall.reset(true);render();syncAudio();
+   if(finished){reveal();const next=!gemButton.hidden?gemButton:!clueButton.hidden?clueButton:exit;next.focus({preventScroll:true});}else through.focus({preventScroll:true});
   },reduce.matches?65:FLOW_DUR);
  };
  through.onclick=()=>{if(!pending&&cleared>index&&index<2){load(index+1);actor.focus({preventScroll:true});}};
- altar.onclick=()=>{if(!finished||pending)return;held=true;render();window.EclissiRewardFx?.revealLandmark(prize);(claim.hidden?closePrize:claim).focus({preventScroll:true});};
- claim.onclick=()=>{if(!held||!finished)return;const earned=window.EclissiAnelloCripta?.collect('acqua');if(earned?.first)window.EclissiRewardFx?.landmark(prize,'img');render();closePrize.focus({preventScroll:true});};
- closePrize.onclick=()=>{held=false;render();altar.focus({preventScroll:true});};
+ function collect(kind){
+  if(closed||!finished||pending||index!==2||story)return;
+  const isGem=kind==='fragment',before=shown(),control=isGem?gemButton:clueButton,item=isGem?gem:clue;
+  if((isGem?before.gem:before.clue)||control.hidden||control.disabled)return;control.disabled=true;note='';
+  if(visualPreview){previewGot={...previewGot,[isGem?'gem':'clue']:true};window.EclissiRewardFx?.landmark(control,'img,svg',{preview:true});render();return;}
+  // Store ONLY the object actually touched. Use official per-part ledger and native reward flight.
+  const earned=window.EclissiAnelloCripta?.collectPart('acqua',kind);
+  if(!earned?.ok){control.disabled=false;note='Non è stato possibile salvare. Riprova.';caption.textContent=note;return;}
+  if(earned.first)window.EclissiRewardFx?.pickup(item,'inventory');
+  render();
+ }
+ gemButton.onclick=()=>collect('fragment');clueButton.onclick=()=>collect('clue');
+ review.onclick=()=>{const real=existing(),got=shown();if(closed||!trial()||!finished||pending||index!==2||!real.gem||!real.clue||!got.gem||!got.clue)return;visualPreview=true;previewGot={gem:false,clue:false};note='';render();reveal();};
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);fall.destroy();life?.disconnect();audio.end();removeEventListener('storage',setting);document.removeEventListener('visibilitychange',setting);d.close();d.remove();onClose?.();}
- exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(held)closePrize.click();else if(story)dismiss.click();else close();});
+ exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(story)dismiss.click();else close();});
  d.showModal();load(index);activity();exit.focus({preventScroll:true});return true;
 }
 window.LoggiaMaree=Object.freeze({open});
