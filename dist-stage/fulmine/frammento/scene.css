@@ -241,6 +241,7 @@ dialog.f1-room .f1-world[data-sala=destra]:has(.f1-resources) .f1-plate{overflow
 .f1-room .f1-r132-custode::before{content:"";position:absolute;bottom:-1%;left:18%;width:65%;height:3.9%;background:radial-gradient(ellipse,#060a0de6 10%,#0a11198c 46%,transparent 73%);z-index:-1;pointer-events:none}
 .f1-room .f1-r132-figure{display:block;width:100%;height:100%;background:url('./custodi-r132.png') left center / 200% 100% no-repeat;filter:drop-shadow(1.3px 1.8px 1.7px #160e0b78);pointer-events:none}
 .f1-room .f1-r132-custode[data-art=special] .f1-r132-figure{background-position:right center}
+.f1-room .f1-r132-custode img.f1-r132-figure{background:none!important;object-fit:contain;object-position:center bottom}
 .f1-room .f1-r132-custode[data-art=special]::before{left:29%;width:59%}
 .f1-room .f1-r132-custode:focus:not(:focus-visible){outline:none!important}
 .f1-room .f1-r132-custode:focus-visible{outline:2px solid #fff3bd!important;outline-offset:3px}
