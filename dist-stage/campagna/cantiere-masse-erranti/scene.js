@@ -139,7 +139,7 @@ function open({onClose}={}){
   const nearPad=lift.cloneNode(true),padArt=nearPad.querySelector('img');nearPad.className='gvcs-object gvcs-lift r10-gravity-boarding-pad';nearPad.removeAttribute('aria-label');nearPad.tabIndex=-1;nearPad.disabled=true;nearPad.setAttribute('aria-hidden','true');nearPad.style.left=outbound?'57%':'10%';nearPad.style.top=outbound?'53%':'58%';nearPad.style.width=outbound?'31%':'44%';nearPad.style.height=outbound?'14%':'12%';source.append(nearPad);
   await Promise.allSettled([activeRig.decode(),deck.decode(),upper.decode(),lower.decode(),padArt.decode()]);
   if(!d.isConnected){nearPad.remove();delete d.dataset.boarding;return}
-  if(reduce.matches){nearPad.remove();delete d.dataset.boarding;mode=target;update();(outbound&&!gem.hidden?gem:lift).focus({preventScroll:true});return}
+  if(reduce.matches){nearPad.remove();delete d.dataset.boarding;mode=target;if(mode==='upper')rewards?.reset();update();(outbound&&!gem.hidden?gem:lift).focus({preventScroll:true});return}
   const eye=outsideEye(activeRig,outbound),eyeX=eye.x,eyeY=eye.y;
   const startZoom=Math.max(1.30,51/Math.max(1,eyeX),51/Math.max(1,100-eyeX),47/Math.max(1,eyeY),55/Math.max(1,100-eyeY));
   d.dataset.direction=outbound?'outbound':'return';mode='moving';update();shaftView.hidden=false;

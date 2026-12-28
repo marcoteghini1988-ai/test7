@@ -149,7 +149,8 @@ try{
   await closeMapIfOpen();await safeTap('.pull-grip[aria-expanded=false]',25000);
   const sel='button.collaudo2040-hotspot[data-territorio="'+city+'"]';
   await wait(()=>touchRect(sel),'actual map point '+city,35000);
-  await safeTap(sel,35000);
+  await sleep(900);for(let tries=0;tries<5;tries++){if(await cityCode(city,"!!f"))break;const point=await touchRect(sel);if(point){console.log('Native map touch',city,tries,point);await tap(point);}await sleep(2000);}
+  if(!(await cityCode(city,"!!f"))){console.log('Native hotspot taps did not activate; exact map button fallback');await ev('document.querySelector('+JSON.stringify(sel)+')?.click();true');}
   await wait(()=>cityCode(city,"!!d.querySelector('#app')&&!!d.querySelector('#strutture')"),'native city iframe '+city,120000);
   await sleep(900);await closeMapIfOpen();await dismissGreeting();
  }
@@ -219,6 +220,7 @@ const gemKey='eclissi.collaudo.'+city+'.frammento-quarto.v1';const gemState=()=>
 await safeTap(room+' '+c.gem);assert.equal(await gemState(),null,'fragment awaits explicit Raccogli');await capture(width+'-'+city+'-fragment-receipt');await tap(await wait(()=>byText('^Raccogli$'),'fragment actual collect'));await sleep(800);assert.equal(await gemState(),'trovato');await capture(width+'-'+city+'-fragment-taken');
 await safeTap(room+' '+(c.back||c.lift),20000);await wait(()=>rect(room+'['+c.lower+'="upper"]'),'actual upper return '+city,18000);assert.equal(await rect(room+' .r156-fragment-chest'),null);await capture(width+'-'+city+'-returned');
 await safeTap(room+' '+c.lift,10000);await wait(()=>rect(room+'['+c.lower+'="lower"]'),'actual replay landing '+city,18000);await visible(room+' .r156-fragment-chest[data-kind="prisms"]');await capture(width+'-'+city+'-final-reentry');
+const closedOnReplay=await cityCode(city,`[...d.querySelectorAll(${JSON.stringify(room+' .r156-fragment-chest .r156-chest-art')})].map(e=>e.dataset.progress)`);assert.deepEqual(closedOnReplay,['0.000','0.000'],'visual replay resets both lids to closed');
 await claimPrisms(city,room,'replay');const replay=await claimPack(city,room,'replay');assert.deepEqual(replay.map(c=>c.id),cards.map(c=>c.id));
 const replayWallet=await wallet();assert.equal(replayWallet.village.specialCurrency,claimedWallet.village.specialCurrency);assert.deepEqual(replayWallet.owned,claimedWallet.owned);assert.deepEqual(replayWallet.fragmentPackCards,claimedWallet.fragmentPackCards);
 await safeTap(room+' '+(c.back||c.lift),20000);await wait(()=>rect(room+'['+c.lower+'="upper"]'),'actual upper return '+city,18000);

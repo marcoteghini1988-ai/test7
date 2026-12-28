@@ -1,4 +1,4 @@
-name: R156 native fragment rewards late cities
+name: R156 native fragment rewards late cities V3
 on:
   push:
     branches: [qa/r156-cities-late]
@@ -18,7 +18,7 @@ jobs:
       - run: |
           curl -fsSL --retry 7 --retry-all-errors 'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/scripts/staging/r156-cities-late/qa.mjs' -o qa.mjs
           node --check qa.mjs
-          R134_SHA='d5028799a6371fb48e266f695d42dc9c43fe53d1' R134_WIDTH=${{ matrix.width }} R134_CITIES=${{ matrix.city }} node qa.mjs /tmp/empty-r156 evidence
+          R134_SHA='e1faebbb709c15452d154302ae1fa5bea6ad1f0d' R134_WIDTH=${{ matrix.width }} R134_CITIES=${{ matrix.city }} node qa.mjs /tmp/empty-r156 evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:

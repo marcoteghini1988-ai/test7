@@ -60,7 +60,7 @@ function mount(config){const {city,dialog}=config;
  }
  function refresh(){
   if(dead)return;const current=isActive();
-  if(!current&&was&&!busy()&&!visible(cfg.host)){opened=[false,false];packReady=false;for(let i=0;i<2;i++)if(decoded[i])paint(canvases[i],decoded[i],0);}
+  if(!current&&!busy()&&!visible(cfg.host)&&(opened.some(Boolean)||packReady)){opened=[false,false];packReady=false;for(let i=0;i<2;i++)if(decoded[i])paint(canvases[i],decoded[i],0);}
   if(current!==was)was=current;
   const show=current&&ready;layer.hidden=!show;
   if(show)layer.dataset.r156FragmentRewards=city;else delete layer.dataset.r156FragmentRewards;

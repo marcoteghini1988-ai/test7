@@ -206,7 +206,7 @@ function open({onClose}={}){
    window.__eclissiR82Local.stop(d,"copper");activeAudio?.pause();window.__eclissiR82Local.play(d,"brake",.4);shaftView.hidden=true;shaftView.style.opacity='';
    [upper,lower,upperScene,lowerScene].forEach((el,i)=>el.style.cssText=originalStyles[i]);
    overlays.forEach(el=>el.remove());
-   delete d.dataset.rideProgress;delete d.dataset.boarding;mode=target;update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
+   delete d.dataset.rideProgress;delete d.dataset.boarding;mode=target;if(mode==='upper')rewards?.reset();update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
   }
   play('incastro',.17);rideFrame=requestAnimationFrame(tick);
  }
