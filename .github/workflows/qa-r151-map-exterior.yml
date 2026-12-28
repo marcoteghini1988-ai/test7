@@ -1,0 +1,53 @@
+name: R151 native map exterior-only regression
+on:
+  push:
+    branches: [qa/r151-map-exterior]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {width: 393, city: home}
+          - {width: 393, city: fulmine}
+          - {width: 393, city: luce}
+          - {width: 393, city: acqua}
+          - {width: 393, city: ombra}
+          - {width: 393, city: metallo}
+          - {width: 393, city: ghiaccio}
+          - {width: 393, city: vento}
+          - {width: 393, city: fuoco}
+          - {width: 393, city: terra}
+          - {width: 393, city: gravita}
+          - {width: 720, city: home}
+          - {width: 720, city: luce}
+          - {width: 720, city: fulmine}
+          - {width: 720, city: acqua}
+    steps:
+      - name: Fetch exact map candidate and native driver
+        run: |
+          mkdir -p dist-stage/assets
+          BASE=${{ github.sha }}
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/dist-stage/assets/index-4C3M3Nce.js" -o dist-stage/assets/index-4C3M3Nce.js
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/qa-r151-map/native.mjs" -o native.mjs
+          node --check native.mjs
+          cp dist-stage/assets/index-4C3M3Nce.js bundle.mjs
+          node --check bundle.mjs
+          sha256sum dist-stage/assets/index-4C3M3Nce.js > manifest.txt
+      - name: Enter actual buildings with touch and verify zero map grip or sheet
+        env:
+          R151_WIDTH: ${{ matrix.width }}
+          R151_CITY: ${{ matrix.city }}
+        run: node native.mjs dist-stage native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r151-map-${{ matrix.width }}-${{ matrix.city }}
+          path: |
+            native-out/
+            manifest.txt
