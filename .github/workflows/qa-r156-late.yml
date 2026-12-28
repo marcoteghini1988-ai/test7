@@ -1,4 +1,4 @@
-name: R156 native fragment rewards narrow replay QA
+name: R156 native fragment rewards late V4 final
 on:
   push:
     branches: [qa/r156-cities-late]
@@ -8,8 +8,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [393]
-        city: [terra,gravita]
+        width: [393,720]
+        city: [fuoco,terra,gravita]
     timeout-minutes: 14
     steps:
       - uses: actions/setup-node@v4
@@ -18,7 +18,7 @@ jobs:
       - run: |
           curl -fsSL --retry 7 --retry-all-errors 'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/scripts/staging/r156-cities-late/qa.mjs' -o qa.mjs
           node --check qa.mjs
-          R134_SHA='e1faebbb709c15452d154302ae1fa5bea6ad1f0d' R134_WIDTH=${{ matrix.width }} R134_CITIES=${{ matrix.city }} node qa.mjs /tmp/empty-r156 evidence
+          R134_SHA='704fab605d4ba1361dfbea8b55aa3948a8b15879' R134_WIDTH=${{ matrix.width }} R134_CITIES=${{ matrix.city }} node qa.mjs /tmp/empty-r156 evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:

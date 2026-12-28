@@ -54,6 +54,13 @@ function mount(config){const {city,dialog}=config;
   const c=n('canvas','r156-chest-art');c.setAttribute('aria-hidden','true');chest.append(c);layer.append(chest);chests.push(chest);canvases.push(c);
  }
  const pack=btn('r156-fragment-pack','',()=>openPack(),'Apri il pacchetto '+TITLES[city]+' del secondo forziere');pack.append(packArt(city));pack.hidden=true;layer.append(pack);
+ // Catch the native touch release on the physical package (Fold/Android),
+ // even if browser's synthetic click is cancelled by the animated layer.
+ // Keyboard/accessible click remains supported, and drags do not open it.
+ let packTouch=null;
+ pack.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||pack.disabled)return;e.stopPropagation();packTouch={id:e.pointerId,x:e.clientX,y:e.clientY};try{pack.setPointerCapture(e.pointerId)}catch{}});
+ pack.addEventListener('pointerup',e=>{if(packTouch?.id!==e.pointerId)return;const p=packTouch;packTouch=null;e.stopPropagation();if(Math.hypot(e.clientX-p.x,e.clientY-p.y)<18)openPack();});
+ for(const type of ['pointercancel','lostpointercapture'])pack.addEventListener(type,e=>{if(packTouch?.id===e.pointerId)packTouch=null});
  function position(){
   cfg.positions.forEach(([x,y,w],i)=>{const b=chests[i];b.style.setProperty('--x',x+'%');b.style.setProperty('--y',y+'%');b.style.setProperty('--w',w+'%');if(decoded[i])b.style.setProperty('--ratio',decoded[i].W+'/'+decoded[i].H);});
   const [x,y,w]=cfg.positions[1];const ratio=decoded[1]?decoded[1].H/decoded[1].W:1,r=cfg.host.getBoundingClientRect();pack.style.setProperty('--x',x+'%');pack.style.setProperty('--y',(y-w*ratio*.46*(r.width/Math.max(1,r.height)))+'%');pack.style.setProperty('--w',Math.min(13,w*.57)+'%');
