@@ -1,0 +1,30 @@
+name: R158 Iva native inner portrait audit
+on:
+  push:
+    branches: [qa/r158-home-iva-inside]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - name: Fetch exact visual QA harness
+        run: |
+          mkdir -p candidate out
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/scripts/staging/r158-home-custodi/iva-inside.mjs" -o qa.mjs
+          node --check qa.mjs
+      - name: Actual Iva native exterior, ten gems, doorway and interior guidance
+        env:
+          R128_WIDTH: ${{ matrix.width }}
+          R128_COMBINED_PIN: 6ed2063b97110d120f54bf94ba0e02a17d58d69e
+        run: node qa.mjs candidate out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r158-iva-inside-${{ matrix.width }}
+          path: out/
