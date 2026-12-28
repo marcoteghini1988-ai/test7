@@ -1,4 +1,4 @@
-name: R136 native crypt gate and machine platform QA
+name: R136 refined doorway visual QA
 on:
   push:
     branches: [qa/r136-crypt-*]
@@ -13,7 +13,7 @@ jobs:
     steps:
       - name: Fetch candidate exact files and test replay
         run: |
-          PIN=a3c220ed7ce12b263a3fe11a97c66b4e79baeab2
+          PIN=965a1ae8b4c26fa592e566904ee020f70e7e408b
           BASE=85f2fd460a558923bcb2a454898743c5e7ab2b97
           mkdir -p dist-stage/assets candidate/assets
           for p in assets/index-4C3M3Nce.js assets/ApprovedCryptPanel-DM8JgXOX.js assets/CryptLab-BWQ46auk.js r127-crypt-exterior.js r127-crypt-door.css; do
