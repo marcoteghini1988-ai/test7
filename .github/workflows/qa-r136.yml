@@ -21,7 +21,7 @@ jobs:
             curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$PIN/dist-stage/$p" -o "candidate/$p"
           done
           for p in ui.mjs install.py; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/qa-r136-crypt/$p" -o "$p"; done
-          python install.py dist-stage
+          ECLISSI_STAGE_ONLY=1 python install.py dist-stage
           diff -r dist-stage candidate
           for p in assets/index-4C3M3Nce.js assets/ApprovedCryptPanel-DM8JgXOX.js assets/CryptLab-BWQ46auk.js r127-crypt-exterior.js; do node --input-type=module --check < "dist-stage/$p"; done
           node --check ui.mjs
