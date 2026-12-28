@@ -1,5 +1,6 @@
 // Static CPU rendering of the official GLB meshes for software-only browsers.
 // Mesh geometry is decoded by the existing GLTF loader, not replaced by a portrait.
+import {isRegionalHdMother,createRegionalHdSession} from './machine-raster-hd-r153.mjs';
 const cap=(x,a,b)=>Math.max(a,Math.min(b,x));
 let materialCache=new WeakMap();
 function matInfo(m){
@@ -65,8 +66,29 @@ function bake(scene,{Box3,Vector3},mother,file,solo,rotation=0){
 }
 export async function makeEncounterCPU(canvas,base,signal,{loader,Box3,Vector3,disposeAsset,installMotherDrag,airborne=false,bossArt,loadRetry},files){
  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)throw Error('Canvas 2D personaggi non disponibile');
- let disposed=false,layout=null,visible=true,w=0,h=0,ratio=1,sprites=[],scenes=[],lastTarget=null,motherTarget=null,angle=0,queued=0;
- const abort=()=>{disposed=true;clearTimeout(queued);for(const s of scenes)if(s)disposeAsset?.(s);scenes=[];sprites=[];lastTarget=null;motherTarget=null;};signal.addEventListener('abort',abort,{once:true});
+ let disposed=false,layout=null,visible=true,w=0,h=0,ratio=1,sprites=[],scenes=[],lastTarget=null,motherTarget=null,angle=0,queued=0,settle=0,hdSession=null,hdPending=null,hdDrawing=false;
+ const regionalHd=isRegionalHdMother(files[1]),rasterApi={Box3,Vector3};
+ const paintMother=async(scene,angle=0,quality=880)=>{
+  const start=performance.now();hdSession??=createRegionalHdSession(scene,rasterApi,files[1],!files[0]);
+  const result=await hdSession.render(angle,quality);
+  if(disposed){result.canvas?.close?.();throw new DOMException('Arena chiusa','AbortError');}
+  canvas.dataset.r153MachineHd=JSON.stringify({maxTexture:result.maxTexture,triangles:result.triangles,pixels:result.rasterPixels,resolution:[result.canvas.width,result.canvas.height],yaw:result.yaw,ms:result.ms,roundTripMs:Math.round(performance.now()-start),worker:result.worker});
+  return result;
+ };
+ // Coalesce to the latest touch angle: at most one raster is in flight.
+ // The existing interaction remains live while heavy native meshes shade.
+ async function pumpMother(){
+  if(hdDrawing||disposed||!hdPending||!scenes[1])return;
+  const target=hdPending;hdPending=null;hdDrawing=true;
+  try{
+   const next=await paintMother(scenes[1],target.angle,target.quality);
+   if(disposed){next.canvas?.close?.();return;}
+   sprites[1]?.canvas?.close?.();sprites[1]=next;draw();
+  }catch(error){if(!disposed)console.warn('Mother HD rotation',error);}
+  finally{hdDrawing=false;if(hdPending&&!disposed)pumpMother();}
+ }
+ function queueMother(quality){hdPending={angle,quality};void pumpMother();}
+ const abort=()=>{disposed=true;clearTimeout(queued);clearTimeout(settle);hdSession?.dispose();hdPending=null;for(const sprite of sprites)if(sprite?.hd)sprite.canvas?.close?.();for(const s of scenes)if(s)disposeAsset?.(s);scenes=[];sprites=[];lastTarget=null;motherTarget=null;};signal.addEventListener('abort',abort,{once:true});
  try{
   sprites=await Promise.all(files.map(async (file,i)=>{
    if(!file)return null;
@@ -77,7 +99,7 @@ export async function makeEncounterCPU(canvas,base,signal,{loader,Box3,Vector3,d
     return {canvas:art,minX:-aspect*.5,minY:-1,w:aspect,h:1,front:0,radius:aspect*.5};
    }
    const gltf=await (bossArt&&loadRetry?loadRetry(()=>loader.loadAsync(new URL(file,base).href),signal):loader.loadAsync(new URL(file,base).href));
-   if(disposed||signal.aborted){disposeAsset?.(gltf.scene);throw new DOMException('Arena chiusa','AbortError');}scenes[i]=gltf.scene;return bake(gltf.scene,{Box3,Vector3},i===1,file,!files[0]);
+   if(disposed||signal.aborted){disposeAsset?.(gltf.scene);throw new DOMException('Arena chiusa','AbortError');}scenes[i]=gltf.scene;return i===1&&regionalHd?await paintMother(gltf.scene):bake(gltf.scene,{Box3,Vector3},i===1,file,!files[0]);
   }));
  }catch(e){abort();signal.removeEventListener('abort',abort);throw e;}
  function draw(){
@@ -91,10 +113,18 @@ export async function makeEncounterCPU(canvas,base,signal,{loader,Box3,Vector3,d
   canvas.dataset.r107Models=String(raw.length);canvas.dataset.r107GroupCenter=String(layout.x/w);canvas.dataset.r107GroupWidth=String((hi-lo)*H/w);canvas.dataset.r107Ground=airborne?'airborne':'grounded';canvas.dataset.r143Front=String(sprites[1]?.front??0);canvas.dataset.r143ActorScale=String(H);canvas.dataset.r144Proportions=JSON.stringify({boss:sprites[0]?{width:sprites[0].w*H,height:sprites[0].h*H}:null,mother:sprites[1]?{width:sprites[1].w*H,height:sprites[1].h*H}:null});
   canvas.dataset.rendered='true';canvas.dataset.encounterRenderer='software-glb';
  }
- function resize(width,height,px,placement){if(disposed||!width||!height)return;w=width;h=height;ratio=Math.min(1.6,Math.max(1,px));canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);layout=placement??{x:width*.5,y:height*.64,height:Math.min(width*.30,height*.17,165)};draw();}
+ function resize(width,height,px,placement){if(disposed||!width||!height)return;w=width;h=height;ratio=regionalHd?Math.min(2.4,2304/Math.max(width,height),Math.max(1,px,devicePixelRatio||1)):Math.min(1.6,Math.max(1,px));canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);layout=placement??{x:width*.5,y:height*.64,height:Math.min(width*.30,height*.17,165)};draw();}
  function bossTarget(){return lastTarget;}
  installMotherDrag?.(canvas,signal,()=>motherTarget,delta=>{
   angle+=delta;canvas.dataset.r145Yaw=String(angle);
+  if(regionalHd){
+   clearTimeout(settle);settle=setTimeout(()=>{if(!disposed)queueMother(880);},185);
+   // Aim for the actual projected device footprint; keep full source
+   // texture sampling, use 360–500px while dragging and 880px when still.
+   const projected=Math.max((motherTarget?.right??0)-(motherTarget?.left??0),(motherTarget?.bottom??0)-(motherTarget?.top??0));
+   const preview=Math.round(Math.min(500,Math.max(360,projected*ratio*1.1)));
+   queueMother(preview);return;
+  }
   if(queued)return;
   queued=setTimeout(()=>{queued=0;if(!disposed&&scenes[1]){sprites[1]=bake(scenes[1],{Box3,Vector3},true,files[1],!files[0],angle);draw();}},55);
  },()=>visible&&!disposed&&!canvas.closest('[hidden]'));

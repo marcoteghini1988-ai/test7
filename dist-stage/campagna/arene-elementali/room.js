@@ -178,8 +178,8 @@ function open(o){
   profile=m.profilo(o.slug);if(!profile)return;
   if(profile.portrait)portrait.src=profile.portrait;refresh();resize();
   return import(new URL('../arena-luce/encounter3d.js',base).href)
-   .then(m=>m.makeEncounter(figures,base,signal,{models:profile.models,airborne:profile.airborne,trim:profile.trim,ink:profile.ink}))
-   .then(m=>{if(signal.aborted){m.dispose();return;}model=m;refresh();resize();});
+   .then(m=>m.makeEncounter(figures,base,signal,{models:profile.models,airborne:profile.airborne,trim:profile.trim,ink:profile.ink,bossArt:profile.bossArt}))
+   .then(m=>{if(signal.aborted){m.dispose();return;}model=m;if(profile.bossArt)figures.dataset.r153BossArt='native-official-'+profile.boss;refresh();resize();});
  }).catch(()=>{if(!signal.aborted){actorError=true;refresh();}});
  return true;
 }
