@@ -18,7 +18,9 @@ for d in sorted(src.iterdir()):
   assert all((d/'art'/f'{d.name}-{side}-{i}.webp').exists() for i in range(11))
  shutil.copytree(d,dst/d.name,dirs_exist_ok=True);cities.append(d.name)
 assert cities
-(dst/'manifest.json').write_text(json.dumps({'cities':cities},separators=(',',':'))+'\n')
+manifest=dst/'manifest.json'
+prior=json.loads(manifest.read_text()).get('cities',[]) if manifest.exists() else []
+manifest.write_text(json.dumps({'cities':sorted(set(prior+cities))},separators=(',',':'))+'\n')
 def once(s,old,new):
  assert s.count(old)==1,old
  return s.replace(old,new)
@@ -50,9 +52,16 @@ async function loadR158Crew(slug){
  s=once(s,"function createCrew(dialog,pane,slug,id,pageCache,disposeList){","function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=null){")
  a="waterHD=slug==='acqua'&&!!acquaHD?.[rig],nativeWhole=mira2||waterHD,motion=waterHD?{...meta.rigs[rig],clips:meta.rigs.mira.clips,...acquaHD[rig]}:"
  b="waterHD=slug==='acqua'&&!!acquaHD?.[rig],regionalHD=!!regionalMotion,nativeWhole=mira2||waterHD||regionalHD,motion=regionalHD?{...meta.rigs[rig],clips:meta.rigs.mira.clips,...regionalMotion}:waterHD?{...meta.rigs[rig],clips:meta.rigs.mira.clips,...acquaHD[rig]}:"
- s=once(s,a,b)
- s=once(s,"const atlas=waterHD?","const atlas=(waterHD||regionalHD)?")
- s=once(s,"const artBase=waterHD?acquaBase:","const artBase=regionalHD?new URL(slug+'/',r158Base):waterHD?acquaBase:")
+ if 'luceNativeHD=' in s:
+  a="nativeWhole=mira2||waterHD||luceNativeHD,motion=luceNativeHD?"
+  b="regionalHD=!!regionalMotion,nativeWhole=mira2||waterHD||luceNativeHD||regionalHD,motion=regionalHD?{...meta.rigs[rig],clips:meta.rigs.mira.clips,...regionalMotion}:luceNativeHD?"
+  s=once(s,a,b)
+  s=once(s,"const atlas=(waterHD||luceNativeHD)?","const atlas=(waterHD||luceNativeHD||regionalHD)?")
+  s=once(s,"const artBase=luceNativeHD?luceHDBase:","const artBase=regionalHD?new URL(slug+'/',r158Base):luceNativeHD?luceHDBase:")
+ else:
+  s=once(s,a,b)
+  s=once(s,"const atlas=waterHD?","const atlas=(waterHD||regionalHD)?")
+  s=once(s,"const artBase=waterHD?acquaBase:","const artBase=regionalHD?new URL(slug+'/',r158Base):waterHD?acquaBase:")
  s=once(s,"if(waterHD)layer.dataset.r157Rig='native-whole-rotational-3d-hd';","if(waterHD)layer.dataset.r157Rig='native-whole-rotational-3d-hd';if(regionalHD)layer.dataset.r158Rig='native-whole-rotational-3d-hd';")
  # Retain exact old routes and P geometry; fix only turn continuity/whole-stature.
  s=once(s,"function turn(desired,next){\n  if(slug==='luce'||waterHD){","function turn(desired,next){\n  if(slug==='luce'||waterHD||regionalHD){")
@@ -78,7 +87,7 @@ for p in dst.rglob('*'):
  if not p.is_file():continue
  key=str(p.relative_to(base));mime='application/json' if p.suffix=='.json' else 'image/webp'
  assert key not in m['shared']
- if key in m['paths']:assert m['paths'][key]==mime
+ if key in m['paths']:assert m['paths'][key].split(';')[0]==mime
  else:m['paths'][key]=mime
 f.write_text(json.dumps(m,separators=(',',':'),ensure_ascii=False)+'\n')
 print('R158 native regional centrals ready:',cities)

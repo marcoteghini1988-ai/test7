@@ -207,7 +207,18 @@ try{
 
 
 
-const width=Number(process.env.R158_WIDTH||393),height=width===393?852:920;const city='ombra',citySel='iframe[data-territorio="ombra"]',rec={width,height,city,checks:[],result:'FAIL'};
+const width=Number(process.env.R158_WIDTH||393),height=width===393?852:920;
+const city=process.env.R158_CITY||'ombra',citySel='iframe[data-territorio="'+city+'"]',rec={width,height,city,checks:[],result:'FAIL'};
+const cfg={
+ ombra:{key:'Ombra',crediti:[.704,.198,.404],energia:[.709,.234,.412]},
+ metallo:{key:'Metallo',crediti:[.664,.205,.414],energia:[.792,.205,.410]},
+ ghiaccio:{key:'Ghiaccio',crediti:[.733,.193,.403],energia:[.672,.192,.400]},
+ vento:{key:'Vento',crediti:[.724,.189,.401],energia:[.621,.188,.405]},
+ fuoco:{key:'Fuoco',crediti:[.735,.209,.405],energia:[.672,.190,.401]},
+ terra:{key:'Terra',crediti:[.686,.188,.401],energia:[.731,.175,.396]},
+ gravita:{key:'Gravità',crediti:[.662,.211,.405],energia:[.700,.162,.385]}
+}[city];assert(cfg,city);
+
 const evCity=expression=>ev('document.querySelector('+JSON.stringify(citySel)+').contentWindow.eval('+JSON.stringify(expression)+')');
 const get=side=>evCity(`(()=>{const d=document.querySelector('dialog.cdt-room[open]'),a=d?.querySelector('.r134-crew-layer[data-station="${side}"]');if(!a)return null;const p=a.parentElement.getBoundingClientRect(),r=a.querySelector('.r134-central-worker').getBoundingClientRect(),c=a.querySelector('canvas'),img=d.querySelector('.cdt-pane[data-view="${side}"] .cdt-paint');return {...a.dataset,box:r.toJSON(),surface:p.toJSON(),canvas:[c.width,c.height],image:img.currentSrc,hidden:a.hidden,phase:d.dataset.phase,chamber:d.dataset.chamber}})()`);
 const sample=async(side,task,mode)=>wait(async()=>{let x=await get(side);return x&&!x.hidden&&x.r134Task===task&&(!mode||x.r134Mode===mode)&&(task==='work'||task==='tool'?!!x.r134Contact:true)&&x},side+':'+task+':'+mode,90000);
@@ -216,8 +227,8 @@ async function approve(sel){await tap(await wait(()=>touchRect(sel),'native depo
 try{
  await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
  await boot();
- await ev("(()=>{const k='eclissi-stage-2040-centrale-v1:Ombra',s=JSON.parse(localStorage.getItem(k)||'null')||{level:0,energy:0,credits:0,last:Date.now()/1000,revision:0,receipt:null};s.level=1;s.luceEnergyLevel=1;s.luceJobs={crediti:null,energia:null};localStorage.setItem(k,JSON.stringify(s));return true})()");
- await goCity('ombra');const building=await wait(()=>touchRect('button[data-edificio="central"],button[data-edificio="production"],button[data-edificio="centrale"],button[data-edificio="plant"]'),'Centrale Ombra exterior',30000);await tap(building);await sleep(650);
+ await ev(`(()=>{const k='eclissi-stage-2040-centrale-v1:'+${JSON.stringify(cfg.key)},s=JSON.parse(localStorage.getItem(k)||'null')||{level:0,energy:0,credits:0,last:Date.now()/1000,revision:0,receipt:null};s.level=1;s.luceEnergyLevel=1;s.luceJobs={crediti:null,energia:null};localStorage.setItem(k,JSON.stringify(s));return true})()`);
+ await goCity(city);const building=await wait(()=>touchRect('button[data-edificio="central"],button[data-edificio="production"],button[data-edificio="centrale"],button[data-edificio="plant"]'),'regional Central exterior',30000);await tap(building);await sleep(650);
  const entry=await wait(async()=>{if(await rect('dialog.cdt-room[open]'))return {opened:true};const r=await touchRect('button.enter,button#enter')||await byText('^Entra$|^Enter$');return r?{entry:r}:null},'actual central entry or opened plant',15000);
  if(entry.entry&&!(await rect('dialog.cdt-room[open]'))){const live=await touchRect('button.enter,button#enter');if(live&&!(await rect('dialog.cdt-room[open]')))await tap(live);}
  await wait(()=>evCity("!!document.querySelector('dialog.cdt-room[open]')"),'native Central room',30000);
@@ -226,7 +237,7 @@ try{
  for(const [i,side] of [[0,'crediti'],[1,'energia']]){
   if(i){await swipe('dialog.cdt-room[open]');await wait(()=>evCity("document.querySelector('dialog.cdt-room')?.dataset.chamber==='energia'"),'native energy chamber');await finishGuide();}
   const first=await sample(side,'work','deposito');const entryRows=[first];assert.equal(first.r158Rig,'native-whole-rotational-3d-hd');assert.deepEqual(first.canvas,[320,384]);await capture(width+'-'+side+'-native-work-initial');
-  const floor=side==='crediti'?.704:.709,workX=side==='crediti'?.198:.234,buildX=side==='crediti'?.404:.412;
+  const [floor,workX,buildX]=cfg[side];
   const check=(a,x)=>{assert.ok(Math.abs(+a.r134Y-floor)<.006,'ground/upper platform '+JSON.stringify(a));assert.ok(Math.abs(+a.r134HandX-x)<.031,'physical valve/turbine/upper fastening contact '+JSON.stringify(a));assert.ok(+a.r134ContactGap<15,'actual projected hand gap '+JSON.stringify(a));assert.equal(a.r158Rig,'native-whole-rotational-3d-hd');assert.deepEqual(a.canvas,[320,384]);};
   check(first,workX);const work=await record(side,'work',15,180);
   const hits=work.filter(x=>x?.r134Contact&&x.r134Task==='work');assert.ok(hits.length>=3&&new Set(hits.map(x=>x.r134Frame)).size>=3,'native inspection motion');
@@ -238,7 +249,7 @@ try{
   assert.ok(bodyRows.every(x=>Math.abs(x.box.width/x.box.height-320/384)<.015),'whole-body aspect ratio maintained');
   const metrics=await evCity(`(()=>{const c=document.querySelector('.r134-crew-layer[data-station="${side}"] canvas'),a=c.getContext('2d').getImageData(0,0,c.width,c.height).data,w=c.width,h=c.height,seen=new Uint8Array(w*h),groups=[];let total=0,x0=w,x1=0,y0=h,y1=0;for(let i=0;i<w*h;i++)if(a[i*4+3]>32){total++;let x=i%w,y=i/w|0;x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1);if(seen[i])continue;let stack=[i],size=0;seen[i]=1;while(stack.length){let k=stack.pop();size++;let x=k%w,y=k/w|0;for(let n of [x>0?k-1:-1,x<w-1?k+1:-1,y>0?k-w:-1,y<h-1?k+w:-1])if(n>=0&&!seen[n]&&a[n*4+3]>32){seen[n]=1;stack.push(n)}}groups.push(size)}return{w,h,total,bounds:[x0,y0,x1,y1],largest:Math.max(...groups),groups:groups.sort((a,b)=>b-a).slice(0,4)}})()`);
   assert.ok(metrics.total>1000&&metrics.largest/metrics.total>.96,'intact whole native silhouette '+JSON.stringify(metrics));assert.ok(metrics.bounds[0]>=2&&metrics.bounds[2]<318&&metrics.bounds[3]>=378,'ground registered complete body '+JSON.stringify(metrics));
-  const assets=await evCity("performance.getEntriesByType('resource').map(e=>e.name).filter(s=>s.includes('/r158-native/ombra/art/'))");assert.ok(assets.some(u=>u.includes('ombra-'+side+'-')),'actual HD atlases loaded');
+  const assets=await evCity(`performance.getEntriesByType('resource').map(e=>e.name).filter(s=>s.includes('/r158-native/${city}/art/'))`);assert.ok(assets.some(u=>u.includes(city+'-'+side+'-')),'actual HD atlases loaded');
   await approve('.cdt-button:not([hidden]):not([disabled]):not([aria-label*="Migliora"])');
   await wait(()=>evCity("document.querySelector('.cdt-pane[data-view="+side+"]')?.dataset.r134Level==='2'"),'actual L2 completed',30000);
   await sample(side,'work','deposito');await capture(width+'-'+side+'-level2-resumed');
