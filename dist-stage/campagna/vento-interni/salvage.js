@@ -264,7 +264,7 @@ const isClaimed=()=>['trovato','usato'].includes(gemState());
 
 function open({onClose,onUpdate}={}){
  if(opened||window.__eclissiStageStorage!==true)return false;
- opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null;
+ opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null,fragmentRewards=null;
  const d=mk('dialog','vento-rimessa');d.id='rimessa-delle-pale';d.setAttribute('aria-label','Rimessa delle Pale');const view=mk('div','wr-view'),world=mk('div','wr-world'),upper=art('rimessa','wr-bg wr-upper'),lower=art('segreta','wr-bg wr-lower'),shaft=art('route','wr-shaft'),shaftRear=art('route-return','wr-shaft wr-shaft-rear'),platform=art('cabina','wr-cabina'),shaftView=mk('div','wr-ride-space'),fog=mk('div','wr-ride-fog');
  // A real vertical camera path in a full-height shaft, independent cabin in the foreground.
  shaftView.append(shaft,shaftRear,fog,platform);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','wr-landing wr-upper-scene'),lowerScene=mk('div','wr-landing wr-lower-scene');upperScene.append(upper);lowerScene.append(lower,art('cabina','wr-parcheggiato'));const gate=mk('div','wr-gate');gate.append(art('anta','wr-anta left'),art('anta','wr-anta right'));upperScene.append(gate);world.append(upperScene,lowerScene,shaftView);
@@ -279,6 +279,12 @@ function open({onClose,onUpdate}={}){
  const footer=mk('div','wr-footer'),help=btn('Simula un amico',showHelp),count=mk('span');footer.append(count,help);
  const cue=mk('div','wr-cue');cue.setAttribute('role','status');
  const panel=mk('section','wr-panel');panel.hidden=true;panel.setAttribute('aria-label','Interazione');d.append(view,header,footer,cue,panel);d.dataset.cittaUniforme='';exit.dataset.cittaRoomBack='';header.querySelector('h2').dataset.cittaRoomTitle='';document.body.append(d);
+ // R156 — cache rewards only at destination, independent of the three letters.
+ void import(new URL('../../r156-fragment-rewards.mjs',base).href).then(m=>{
+   if(!d.isConnected)return;
+   fragmentRewards=m.mountFragmentRewards({city:'vento',dialog:d,host:lowerScene,positions:[[29,73,18],[71,73,18]],active:()=>mode==='lower'&&s.unlocked&&!panelMode&&!d.dataset.boarding});
+   fragmentRewards.refresh();
+ }).catch(e=>console.warn('R156 vento reward scene not ready',e));
  let hudResize;try{const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;if(hdr&&frame){const resize=()=>d.style.setProperty('--citta-interior-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');hudResize=new ResizeObserver(resize);hudResize.observe(hdr);hudResize.observe(frame);resize()}}catch{}
  function play(name,v=.35,loop=false){try{if(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden)return;activeAudio?.pause();activeAudio=new Audio(new URL('../../../fulmine/frammento/'+name+'.ogg',base));activeAudio.volume=v;activeAudio.loop=loop;void activeAudio.play().catch(()=>{})}catch{}}
  function message(t){cue.textContent=t}
@@ -294,7 +300,8 @@ function open({onClose,onUpdate}={}){
   lift.hidden=mode==='moving';lift.disabled=!can||!s.unlocked;
   lift.setAttribute('aria-label',upstairs?'Sali sulla funivia per il rifugio':'Torna alla rimessa con la cabina');
   gem.hidden=(mode!=='lower'&&mode!=='moving')||isClaimed();gem.disabled=!can;
-  if(panelMode)message('');else if(mode==='upper')message(s.unlocked?'Il portone è libero. Tocca il passaggio per salire nella cabina.':'Le lettere dei tre bauli aprono il lucchetto.');else if(mode==='lower')message(isClaimed()?'Torna alla Rimessa delle Pale con la cabina.':'Raccogli il frammento nascosto.');
+  fragmentRewards?.refresh();
+  if(panelMode)message('');else if(mode==='upper')message(s.unlocked?'Il portone è libero. Tocca il passaggio per salire nella cabina.':'Le lettere dei tre bauli aprono il lucchetto.');else if(mode==='lower')message(isClaimed()?'Torna alla Rimessa delle Pale con la cabina.':'Raccogli il frammento e apri i due forzieri.');
  }
  function showHelp(){
   if(mode!=='upper'||panelMode||s.count>=5)return;
@@ -329,8 +336,8 @@ function open({onClose,onUpdate}={}){
  }
 
  async function travel(target){
-  if(mode==='moving'||panelMode||d.dataset.boarding||!s.unlocked||mode===target)return;
-  d.dataset.boarding='true';
+  if(fragmentRewards?.busy()||mode==='moving'||panelMode||d.dataset.boarding||!s.unlocked||mode===target)return;
+  d.dataset.boarding='true';fragmentRewards?.refresh();
   const from=mode,down=target==='lower';
   // Same actual mast on outbound and reverse leg; the authored valley is a
   // far field and the transparent cabin is the player's foreground.
@@ -345,8 +352,8 @@ function open({onClose,onUpdate}={}){
    (down&&!gem.hidden?gem:lift).focus({preventScroll:true});
   }});
  }
- function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');onUpdate?.();play('incastro');panelOpen('gem','Frammento speciale Vento','Il frammento apre la serratura speciale della Camera della Rosa dei Venti.');panel.append(art('frammento-speciale','wr-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
- function close(){if(mode!=='upper'||panelMode||d.dataset.boarding)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}
+ function takeGem(){if(mode!=='lower'||panelMode||fragmentRewards?.busy()||isClaimed())return;localStorage.setItem(GEM,'trovato');onUpdate?.();play('incastro');panelOpen('gem','Frammento speciale Vento','Il frammento apre la serratura speciale della Camera della Rosa dei Venti.');panel.append(art('frammento-speciale','wr-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
+ function close(){if(mode!=='upper'||panelMode||d.dataset.boarding)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();fragmentRewards?.dispose();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(panelMode)panelClose();else close()});d.showModal();update();exit.focus({preventScroll:true});return true;
 }
 window.VentoSalvage=Object.freeze({open,get opened(){return opened}});
