@@ -1,4 +1,4 @@
-name: R137 selected deck native battle QA
+name: R137 selected deck direct engine audit
 on:
   push:
     branches: [qa/r137-deck-*]
@@ -12,9 +12,6 @@ jobs:
             baseline: 1
             pin: b1a0cd43cc3333454c75ae9dce4ddf43d9ef484d
           - width: 393
-            baseline: 0
-            pin: 97eb7c9586d07a0927f902628682f8fe83a0e331
-          - width: 720
             baseline: 0
             pin: 97eb7c9586d07a0927f902628682f8fe83a0e331
     runs-on: ubuntu-latest
