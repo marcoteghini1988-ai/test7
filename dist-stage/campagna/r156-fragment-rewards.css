@@ -1,0 +1,45 @@
+/* R156 fragments: registration is tied to the actual painted room surface.
+   Alpha sprites are physically grounded on the calibrated floor. */
+.r156-fragment-rewards{position:absolute!important;inset:0!important;overflow:visible!important;pointer-events:none!important;z-index:8;isolation:isolate}
+.r156-fragment-rewards[hidden],.r156-fragment-pack[hidden]{display:none!important}
+.r156-fragment-rewards .r156-fragment-chest,.r156-fragment-rewards .r156-fragment-pack{
+ position:absolute!important;left:var(--x)!important;top:var(--y)!important;bottom:auto!important;right:auto!important;
+ width:var(--w)!important;height:auto!important;min-width:0!important;min-height:0!important;
+ transform:translate(-50%,-100%);transform-origin:50% 100%;display:block;box-sizing:border-box;
+ border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;
+ padding:0!important;margin:0!important;overflow:visible!important;pointer-events:auto!important;
+ touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent!important;isolation:isolate;
+}
+.r156-fragment-rewards .r156-fragment-chest{aspect-ratio:var(--ratio);z-index:2}
+.r156-fragment-rewards .r156-fragment-chest::before{content:"";position:absolute;z-index:-1;left:6%;right:5%;height:11%;bottom:-2%;border-radius:50%;background:radial-gradient(ellipse,#0008,transparent 72%);filter:blur(1px);pointer-events:none}
+.r156-fragment-rewards .r156-chest-art{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;transform-origin:50% 100%}
+.r156-fragment-rewards .r156-fragment-chest:active:not(:disabled) .r156-chest-art{transform:translateY(-3%);filter:brightness(1.05) drop-shadow(0 2px 2px #0007)}
+.r156-fragment-rewards .r156-fragment-chest:disabled{opacity:1!important;cursor:default;pointer-events:none!important}
+.r156-fragment-rewards .r156-fragment-chest:focus-visible,.r156-fragment-rewards .r156-fragment-pack:focus-visible{outline:none!important;filter:drop-shadow(0 0 2px #ffe4a3)}
+.r156-fragment-rewards .r156-fragment-pack{aspect-ratio:2/3;z-index:5;filter:drop-shadow(0 2px 3px #000a)}
+.r156-fragment-rewards .r156-fragment-pack:disabled{pointer-events:none!important}
+.r156-pack-art{position:relative;display:block;width:100%;height:100%;background:none!important;box-shadow:none!important;border:0!important;pointer-events:none;overflow:visible!important}
+.r156-pack-art .r156-pack-body{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.r156-pack-art .r156-pack-plaque{position:absolute;left:12%;right:12%;bottom:5%;width:76%;height:19%;object-fit:contain;pointer-events:none}
+.r156-reward-host.f1-room{position:absolute!important;inset:0!important;z-index:96!important;overflow:hidden;container-type:size;color:#fff4db;pointer-events:auto!important;background:radial-gradient(ellipse at center,#1c3039d9,#061219b5);touch-action:none}
+.r156-reward-host .f1-resources,.r156-reward-host .f1-sample{--x:50%;--y:52%;--w:86%;text-align:center;max-width:520px;pointer-events:auto}
+.r156-reward-host .f1-prize-footer{justify-content:center;gap:8px;margin-top:12px}
+.r156-reward-host .f1-receipt-note{font:650 .83rem system-ui;color:#fff4db;margin:12px 0}
+.r156-prism-receipt .f1-loot{grid-template-columns:1fr;justify-items:center;max-width:250px;margin:auto}
+.r156-prism-receipt .f1-loot-art{height:clamp(88px,18cqh,132px);width:min(90%,150px)}
+.r156-prism-receipt .f1-loot-art img{height:100%;width:100%;object-fit:contain}
+/* The crystal and +10 are the visual reward; reserve the separate status line. */
+.r156-prism-receipt .f1-loot-caption{display:none!important}
+.r156-prism-receipt .f1-receipt-note{position:relative;z-index:1;margin:8px 0 4px;line-height:1.35}
+.r156-five-receipt .f1-card-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px 5px;margin:12px auto;max-width:440px}
+.r156-five-receipt .f1-card{grid-column:span 2;min-width:0!important}.r156-five-receipt .f1-card:nth-child(4){grid-column:2 / span 2}
+.r156-native-face{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:1;backface-visibility:hidden;transition:transform 330ms cubic-bezier(.21,.82,.22,1),opacity 150ms ease}.r156-native-face:empty{display:none}
+.r156-native-face>*{width:100%;height:100%}
+.r156-inspect-wrap{position:relative;width:min(390px,85vw);height:100%;max-height:70dvh;min-height:0;display:grid;place-items:center;overflow:hidden}
+.r156-inspect-wrap .r156-native-large{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.r156-native-large:empty{display:none}
+.r156-inspect-wrap .r156-native-large>*{width:100%;height:100%}
+.r156-reward-host .r156-pack-cancel{position:absolute;right:14px;top:max(calc(var(--stage-control-offset,var(--mc-hud,var(--iturb-hud,var(--citta-interior-hud,var(--wr-hud,58px))))) + 10px),74px);z-index:20}
+.r156-reward-host .f1-unbox .slipcase{height:min(53%,55cqw);top:14%}.r156-reward-host .f1-unbox[data-stage=tray] .slipcase{height:min(42%,46cqw);top:9%}
+.r156-reward-host .f1-unbox footer{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(calc(100vw - 28px),540px);text-align:center;padding:0 8px;box-sizing:border-box}
+.r156-reward-host .f1-done:disabled{opacity:.52!important;cursor:default}
+@media (prefers-reduced-motion:reduce){.r156-fragment-chest *,.r156-fragment-pack *,.r156-reward-host *{animation-duration:1ms!important;transition-duration:1ms!important}}

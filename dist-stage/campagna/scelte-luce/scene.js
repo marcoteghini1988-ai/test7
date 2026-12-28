@@ -467,7 +467,7 @@ async function open({onClose,onError}={}){
   const output=node('span','lsc-count');
   const collected=node('output','r30-collected');collected.setAttribute('aria-label','Lettere raccolte');
   const simulate=button('Simula l’aiuto di un amico',showFriend);
-  const reset=button('Azzera gli aiuti simulati',()=>{s={count:0,unlocked:false};save();clearPanel();update();simulate.focus();},'lsc-reset');
+  const reset=button('Azzera gli aiuti simulati',()=>{s={count:0,unlocked:false};el._cellar?.rewards?.reset();save();clearPanel();update();simulate.focus();},'lsc-reset');
   footer.append(output,collected,simulate,reset);
   let s=load(), mode='owner', input=[], sound=null, timer=0, toastTimer=0, closing=false;
   const save=()=>{try{sessionStorage.setItem(demoKey,JSON.stringify(s));}catch{}};
@@ -697,11 +697,14 @@ async function open({onClose,onError}={}){
    };
    const observer=new ResizeObserver(resizeBelow);observer.observe(el);
    el.addEventListener('close',()=>observer.disconnect(),{once:true});
-   return el._cellar={layer,picture,travelPicture,stairs,fragment,resizeBelow};
+   const result=el._cellar={layer,picture,travelPicture,stairs,fragment,resizeBelow,rewards:null};
+   // R156 final fragment-room treasure; no change to the letter chests.
+   void import(new URL('../r156-fragment-rewards.mjs',base).href).then(m=>{if(!closing&&el.isConnected){result.rewards=m.mountFragmentRewards({city:'luce',dialog:el,host:view,positions:[[28, 78, 18], [72, 78, 18]],active:()=>mode==='underground'&&s.unlocked&&!layer.hidden&&!layer.inert});result.rewards?.refresh();}}).catch(console.warn);
+   return result;
   }
   function fragmentCollected(){try{return localStorage.getItem('eclissi.collaudo.luce.frammento-quarto.v1')==='trovato';}catch{return false;}}
   function collectFragment(){
-   if(mode!=='underground'||fragmentCollected())return;
+   if(mode!=='underground'||fragmentCollected()||el._cellar?.rewards?.busy())return;
    try{
     localStorage.setItem('eclissi.collaudo.luce.frammento-quarto.v1','trovato');
     const c=cellar();if(!window.EclissiRewardFx?.pickup(c.fragment))ding('incastro');c.fragment.hidden=true;c.stairs.focus({preventScroll:true});
@@ -716,12 +719,12 @@ async function open({onClose,onError}={}){
    world.inert=true;footer.hidden=true;exit.hidden=true;
    await EclissiTravelR7.stairs10({host:el,upper:await r134Travel(),lower:c.picture,style:'light',city:'luce',mouth:[[253,1172],[755,1172],[841,1410],[176,1410]],flight:r10Flights.down,up:false,valid:()=>!closing&&el.isConnected,onFinish:()=>{
     c.fragment.hidden=fragmentCollected();c.layer.hidden=false;c.resizeBelow();
-    el.dataset.cellar='open';title.querySelector('h2').textContent='Sotterraneo';mode='underground';c.stairs.focus({preventScroll:true});
+    el.dataset.cellar='open';title.querySelector('h2').textContent='Sotterraneo';mode='underground';c.rewards?.refresh();c.stairs.focus({preventScroll:true});
    }});
   }
   async function ascend(){
-   if(mode!=='underground'||closing)return;
-   const c=cellar();mode='ascend';c.layer.inert=true;
+   if(mode!=='underground'||closing||el._cellar?.rewards?.busy())return;
+   const c=cellar();mode='ascend';c.layer.inert=true;c.rewards?.refresh();
    await EclissiTravelR7.stairs10({host:el,upper:await r134Travel(),lower:c.travelPicture,turnStart:c.picture,style:'light',city:'luce',mouth:[[253,1172],[755,1172],[841,1410],[176,1410]],flight:r10Flights.up,landing:r10Flights.landing,up:true,valid:()=>!closing&&el.isConnected,onFinish:()=>{
     delete el.dataset.cellar;c.layer.hidden=true;c.layer.inert=false;exit.hidden=false;
     title.querySelector('h2').textContent='Sala delle Scelte';showRearLanding();
