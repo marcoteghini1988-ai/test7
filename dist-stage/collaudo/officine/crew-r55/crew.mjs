@@ -127,7 +127,7 @@ function resize(s){
  const rect=s.cell.getBoundingClientRect();
  if(!rect.width||!rect.height)return;
  s.width=rect.width;s.height=rect.height;
- const h=clamp(rect.height*(s.p[5]+.8)/100,76,165),w=rect.width*(s.p[2]-s.p[0]+14)/100;
+ const h=clamp(rect.height*(s.p[5]+.8)/100,76,165),w=rect.width*(s.node.dataset.city==='luce'?39.4:(s.p[2]-s.p[0]+14))/100;
  const loops=clamp(Math.round((w/(h/DATA.ortho)-metres('start')-metres('stop'))/metres('walk')),1,7);
  if(loops!==s.loops){s.elapsed*=durationFrames(DATA,loops)/durationFrames(DATA,s.loops);s.loops=loops;s.frame=null;}
 }
@@ -137,13 +137,21 @@ function paint(s){
  const [l0,y0,r0,y1,arc,baseHeight]=s.p;const h=baseHeight+.8;
  // Keep the worker along the outer edges of the real side benches, outside the
  // circular safety screen. Raised wall may occlude the feet, not the whole body.
- const lx=l0-7,ly=y0+1.5,rx=r0+7,ry=y1+1.5;
+ let lx=l0-7,ly=y0+1.5,rx=r0+7,ry=y1+1.5,bend=arc;
+ // R151 Luce: the actual painted optical worktable is on the left and the
+ // optical lathe is on the small rear-right cabinet, not on the display rack.
+ // The workers face outward into those two worktops. Match the perspective
+ // at both phone and unfolded aspect ratios, with feet on the rear aisle.
+ if(s.node.dataset.city==='luce'){
+  const fold=clamp(((s.width/s.height)-393/852)/(720/920-393/852),0,1);
+  lx=25.3;ly=58.10-.40*fold;rx=64.7;ry=56.45-1.23*fold;bend=.22;
+ }
  // Same measured bone trajectory as Hangar; coordinates are normalized on the
  // actual lane from the left workbench to the right workbench. The lane bends
  // behind the rear edge of the service ring, never across its centre.
  const t=clamp((q.x-LEFT)/(RIGHT-LEFT),-.012,1.012), f=clamp(t,0,1);
  const x=lx+(rx-lx)*t;
- const y=ly+(ry-ly)*f-arc*Math.sin(Math.PI*f)+(q.y-53.8)*.55;
+ const y=ly+(ry-ly)*f-bend*Math.sin(Math.PI*f)+(q.y-53.8)*.55;
  const depth=(y-(ly+ry)/2)*.24;
  const margin=s.width&&s.height ? (clamp(s.height*(h+depth)/100,76,165)*.375+3+Math.max(0,(s.width-innerWidth)/2))*100/s.width : 13;
  s.node.style.left=clamp(x,margin,100-margin).toFixed(3)+'%';s.node.style.top=y.toFixed(3)+'%';
