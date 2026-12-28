@@ -854,7 +854,49 @@ addEventListener('DOMContentLoaded',()=>{
 #inside .bay-cell[data-element=ombra][data-parete-chiusa=true][data-dome-active=true][aria-hidden=false] .fulmine-near .fulmine-storm{display:block;position:absolute;inset:0;width:100%;height:100%;transform:none;mask-image:none;opacity:calc(var(--current) * .98);z-index:12;clip-path:inset(100%);overflow:hidden}
 #inside .bay-cell[data-element=ombra] .fulmine-near .ombra-vortice{left:calc(50% - var(--half) * .88);top:calc(var(--crown) + var(--span) * .16);width:calc(var(--half) * 1.76);height:calc(var(--span) * .78);object-fit:fill;mix-blend-mode:screen}
 </style>
-<link rel="stylesheet" href="../../campagna/residenti-locali/scene.css"/><link rel="stylesheet" href="./workshop-r112.css"><script defer src="./workshop-ux-r112.js"></script></head>
+<link rel="stylesheet" href="../../campagna/residenti-locali/scene.css"/><link rel="stylesheet" href="./workshop-r112.css"><script defer src="./workshop-ux-r112.js"></script><style id="r135-placed-machine-feedback">
+/* Placed machines: no rectangular UA tap tint or focus frame over the artwork.
+   Native button semantics and tab order remain; keyboard focus follows the
+   actual rendered machine silhouette, not the transparent hit rectangle. */
+#inside .bay-machine[data-empty="false"]{
+  -webkit-tap-highlight-color:transparent;
+  outline:none!important;
+}
+#inside .bay-machine[data-empty="false"]:focus-visible{
+  outline:none!important;
+}
+#inside .bay-machine[data-empty="false"]:focus-visible> :is(.r55-machine-native,.fleet3d-model-slot,img:not([hidden])){
+  filter:brightness(1.09) drop-shadow(0 0 4px #ffe6acb5);
+}
+#inside .bay-stage:not([data-dragging=true]) .bay-machine[data-empty="false"]:active> :is(.r55-machine-native,.fleet3d-model-slot,img:not([hidden])){
+  translate:0 -2px;
+  filter:brightness(1.10) drop-shadow(0 3px 4px #190e08b0);
+  transition:translate .12s ease,filter .12s ease;
+}
+@media (prefers-reduced-motion:reduce){
+  #inside .bay-stage:not([data-dragging=true]) .bay-machine[data-empty="false"]:active> :is(.r55-machine-native,.fleet3d-model-slot,img:not([hidden])){translate:none;transition:none}
+}
+</style><script id="r135-placed-machine-pulse">
+(()=>{'use strict';
+ const running=new WeakMap();
+ document.addEventListener('click',event=>{
+  if(!event.isTrusted||event.detail===0||!(event.target instanceof Element))return;
+  const b=event.target.closest('#inside .bay-machine[data-empty="false"]');
+  if(!b||b.disabled||b.closest('.bay-stage[data-dragging=true]')||document.getElementById('r135-placed-machine-feedback')?.sheet?.disabled)return;
+  // Only the existing native artwork is animated; the hitbox and controller
+  // are not moved, and this passive listener never prevents the native action.
+  const visual=Array.from(b.children).find(n=>n.matches('.r55-machine-native,.fleet3d-model-slot,img:not([hidden])')&&getComputedStyle(n).display!=='none'&&getComputedStyle(n).visibility!=='hidden');
+  if(!visual||typeof visual.animate!=='function')return;
+  try{
+   running.get(visual)?.cancel();
+   const filter=getComputedStyle(visual).filter,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const lift=reduce?'0px 0px':'0px -2px';
+   const a=visual.animate([{translate:'0px 0px',filter,offset:0},{translate:lift,filter:'brightness(1.10) drop-shadow(0 3px 4px #190e08b0)',offset:.38},{translate:'0px 0px',filter,offset:1}],{duration:180,easing:'ease-out'});
+   a.id='r135-machine-relief';running.set(visual,a);a.finished.catch(()=>{});
+  }catch{}
+ },{passive:true});
+})();
+</script></head>
 <body><main id="game">
 <section id="town" class="view"><div class="townsky"></div><header><small id="coerenza-badge">COLLAUDO · ECLISSI STELLARE</small><h1 id="town-name"></h1></header>
 <button id="building" type="button" aria-label="Entra nell’Officina"><img alt="" draggable="false"></button>

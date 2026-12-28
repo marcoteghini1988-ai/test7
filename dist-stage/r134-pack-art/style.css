@@ -80,3 +80,47 @@
  background:url('./seal-detached.webp') center/contain no-repeat!important;
  border:0!important;border-radius:0!important;box-shadow:none!important;
 }
+/* R135: native image proportions & original official rank palette.
+   Previous 100% 100% backgrounds stretched to the shelf/viewport rectangle.
+   Each real body remains a 480×720 image; plate coordinates use that fitted
+   image's width/height, not the differently shaped shelf hit box. */
+.market-room .foil{container-type:size!important}
+.market-room .foil:before{background-size:contain!important;background-position:center!important}
+.market-room .foil[data-rank="1"]{--r134-plaque:url('./r135-rare-plaque.webp')}
+.market-room .foil[data-rank="2"]{--r134-plaque:url('./r135-epic-plaque.webp')}
+.market-room .foil[data-rank="3"]{--r134-plaque:url('./r135-legendary-plaque.webp')}
+.market-room .foil[data-rank="0"][data-mixed="true"]{--r134-plaque:url('./r135-mixed-common-plaque.webp')}
+.market-room .foil[data-rank="1"][data-mixed="true"]{--r134-plaque:url('./r135-mixed-rare-plaque.webp')}
+.market-room .foil:after,
+.market-room .market-world[data-home-bar-r34="true"] .shelf>.foil:after{
+ display:block!important;
+ inset:auto auto calc((100cqh - min(150cqw,100cqh))/2 + min(7.5cqw,5cqh)) 50%!important;
+ width:min(78cqw,52cqh)!important;height:auto!important;aspect-ratio:419/173;
+ transform:translateX(-50%)!important;
+ background-size:contain!important;background-position:center!important;
+}
+/* Real drawer already has its own drawing, whose size is 368×604.
+   It retains that independent aspect ratio during the physical pull. */
+:is(.market-room,.f1-room) .unboxing .inner-tray{background-size:contain!important;background-position:center!important}
+/* Fulmine & Acqua use the approved legacy artwork (375×590, 377×630);
+   the other eight special packs use 480×720. Preserve all original ratios. */
+.f1-room .f1-unbox .slipcase img.foil{object-fit:contain!important;object-position:center!important}
+/* Equal-sized, centred offers. Legacy percentage height depended on the
+   variable row height, shrinking some covers to a few pixels. Give each
+   real 2:3 cover an explicit width and automatic native height instead. */
+.market-room .ledger .pack-table .rack{
+ grid-auto-rows:1fr!important;align-items:stretch!important;
+}
+.market-room .ledger .pack-table .rack button{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:6px!important;padding:8px 3px 4px!important;
+}
+.market-room .ledger .pack-table .rack button>.foil{
+ position:relative!important;inset:auto!important;display:block!important;
+ width:min(76px,78%)!important;height:auto!important;min-height:0!important;
+ max-height:none!important;aspect-ratio:2/3!important;flex:0 0 auto!important;
+ margin:0 auto!important;align-self:center!important;
+}
+.market-room .ledger .pack-table .rack button>span:last-child:not(.foil){
+ flex:none;min-height:2.3em;display:grid;place-items:center;
+}
