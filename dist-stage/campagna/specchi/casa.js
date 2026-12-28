@@ -123,7 +123,7 @@ function open({onClose}={}){
   let treasure=null,gem=null,clue=null;
   if(i===2){
    treasure=node('div','r133-treasures');treasure.setAttribute('aria-label','Gemma e indizio posati sull’altare');
-   gem=aImg(gemSrc,'r133-gem');gem.alt='Gemma di Luce';clue=aImg(src('sigillo.webp'),'r133-clue');clue.alt='Custodia dell’indizio della Cripta';treasure.append(gem,clue);stage.append(treasure);
+   gem=aImg(gemSrc,'r133-gem');gem.alt='Gemma di Luce';clue=window.EclissiAnelloCripta?.clueImage('luce','r133-clue')||aImg(src('sigillo.webp'),'r133-clue');clue.alt='Custodia dell’indizio della Cripta';treasure.append(gem,clue);stage.append(treasure);
   }
   plate.append(stage);actorNodes.push({stage,actor,rotor,optics,gate,gem,clue,treasure});
  }
@@ -139,7 +139,7 @@ function open({onClose}={}){
  const prizes=node('section','specchi-premio');prizes.hidden=true;prizes.setAttribute('aria-label','Reperti dell’altare');
  const claim=button('specchi-key','Raccogli la gemma di Luce e l’indizio','Raccogli');
  const receipt=node('p','specchi-ricevuta');receipt.setAttribute('role','status');
- prizes.append(node('h3','','Gemma di Luce'),node('p','','Indizio sulla sequenza'),claim,receipt);
+ prizes.append(node('h3','','Gemma di Luce'),node('p','','Indizio 2 · 🔥 Fuoco'),claim,receipt);
  d.append(scenic,heading,exit,out,card,next,prizes);document.body.append(d);
  let done=false,index=0,phase='attesa',note='',timer=0,raf=0;
  const audio=(name,ms,vol)=>window.__eclissiR82Local?.play(d,name,ms/1000,vol);

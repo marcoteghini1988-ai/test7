@@ -79,9 +79,9 @@ function open({onClose}={}){
  const challenge=btn('pendolo-btn','Sfida il custode senza duello nel collaudo','Sfida'),dismiss=btn('pendolo-btn pendolo-alt','Chiudi dialogo','Chiudi');
  const opts=node('div','pendolo-opzioni');opts.append(challenge,dismiss);speech.append(speaker,role,line,opts);dialogueBox.append(portrait,speech);
  const prize=node('section','pendolo-premio');prize.setAttribute('aria-label','Gemma Gravità e indizio');
- const prizeTitle=node('h3','','Gemma Gravità'),hint=node('p','','Un indizio inciso sulla tavoletta accompagna la gemma.');
+ const prizeTitle=node('h3','','Gemma Gravità'),hint=node('p','','Indizio 10 · ⚡ Fulmine');
  const claim=btn('pendolo-btn','Raccogli Gemma Gravità e indizio','Raccogli'),closePrize=btn('pendolo-btn pendolo-alt','Chiudi ricompensa','Chiudi'),receipt=node('p','pendolo-ricevuta');receipt.setAttribute('role','status');
- const prizeArt=node('div','pendolo-reward-art');prizeArt.append(img('pendolo-reperto','reperto'),img('pendolo-indizio','indizio-r10'));prize.append(prizeArt,prizeTitle,hint,claim,closePrize,receipt);
+ const prizeArt=node('div','pendolo-reward-art');prizeArt.append(img('pendolo-reperto','reperto'),window.EclissiAnelloCripta?.clueImage('gravita','pendolo-indizio')||img('pendolo-indizio','indizio-r10'));prize.append(prizeArt,prizeTitle,hint,claim,closePrize,receipt);
  d.append(world,top,replayBtn,dialogueBox,prize);document.body.append(d);
  let hudObserver=null;
  try{

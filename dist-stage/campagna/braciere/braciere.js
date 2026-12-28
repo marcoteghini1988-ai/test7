@@ -78,8 +78,9 @@ function open({onClose}={}){
  const challenge=btn('braciere-btn','Sfida il custode senza duello nel collaudo','Sfida'),dismiss=btn('braciere-btn braciere-alt','Chiudi dialogo','Chiudi');
  const opts=node('div','braciere-opzioni');opts.append(challenge,dismiss);speech.append(speaker,role,line,opts);dialogueBox.append(portrait,speech);
  const prize=node('section','braciere-premio');prize.setAttribute('aria-label','Gemma Fuoco e indizio');
- const prizeTitle=node('h3','','Gemma Fuoco'),hint=node('p','','Un indizio inciso sul reperto accompagna la gemma.');
+ const prizeTitle=node('h3','','Gemma Fuoco'),hint=node('p','','Indizio 8 · 🪨 Terra');
  const claim=btn('braciere-btn','Raccogli Gemma Fuoco e indizio','Raccogli'),closePrize=btn('braciere-btn braciere-alt','Chiudi ricompensa','Chiudi'),receipt=node('p','braciere-ricevuta');receipt.setAttribute('role','status');
+ const r140Clue=window.EclissiAnelloCripta?.clueImage('fuoco');if(r140Clue){Object.assign(r140Clue.style,{width:'min(30vw,120px)',height:'min(12vh,80px)',display:'block',margin:'0 auto 2px'});hint.prepend(r140Clue)}
  prize.append(img('braciere-reperto','reperto'),prizeTitle,hint,claim,closePrize,receipt);
  d.append(world,top,dialogueBox,prize);document.body.append(d);
  let hudObserver=null;

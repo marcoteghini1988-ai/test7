@@ -159,13 +159,13 @@ const base=new URL('./',script.src);
 const figures=script.dataset.figures==='1';
 const app=document.querySelector('#app');
 const rooms=[
- {art:'piano-terra-r69',floor:'Piano terra',keeper:'Custode della salita',portrait:'r128-reader-portrait',figure:'custode-1',
+ {art:'piano-terra-r69',floor:'Piano terra',keeper:'Custode della salita',portrait:'r140-reader-portrait',figure:'custode-1',
   lines:'La scala è stata ricostruita dopo il blackout, ma la vetta è ancora protetta. Se vuoi salire, dimostrami di essere pronto.',after:'Hai superato la prova. Ti lascio passare: ora posso tornare alle cronache della torre.'},
- {art:'piano-primo-r71',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'r128-tech-portrait',figure:'custode-2',
+ {art:'piano-primo-r71',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'r140-tech-portrait',figure:'custode-2',
   lines:'Questo quadro alimenta la vetta. Non posso lasciare che uno sconosciuto salga senza aver dimostrato di sapersi difendere.',after:'Ben combattuto. Prosegui pure; devo controllare il condotto prima che si interrompa la corrente.'},
- {art:'piano-secondo-r71',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'r128-window-portrait',figure:'custode-3',
+ {art:'piano-secondo-r71',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'r140-window-portrait',figure:'custode-3',
   lines:'Sorveglio il segnale dalla finestra e proteggo l’ultima scala. Prima di salire mi devi affrontare.',after:'La via è libera. Torno al segnale: l’addetta all’osservatorio ti aspetta in cima.'},
- {art:'vetta-r73',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'r128-roof-portrait',lines:'Benvenuto alla vetta. Guarda nel binocolo: da qui si distingue il retro della Cripta. Hai superato i tre custodi, quindi puoi aprire il forziere.',after:'Hai raccolto ciò che la torre custodiva. Conservalo con cura. Se vuoi, il binocolo resta a tua disposizione.'},
+ {art:'vetta-r73',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'r140-roof-portrait',lines:'Benvenuto alla vetta. Guarda nel binocolo: da qui si distingue il retro della Cripta. Hai superato i tre custodi, quindi puoi aprire il forziere.',after:'Hai raccolto ciò che la torre custodiva. Conservalo con cura. Se vuoi, il binocolo resta a tua disposizione.'},
 ];
 // Hit areas follow the stairs painted in each 2:3 backdrop, also when the scene crops.
 const stairZones=[
@@ -175,7 +175,7 @@ const stairZones=[
  {down:[[0,56],[17,58],[28,62],[41,66],[45,75],[41,88],[34,94],[0,95]]}
 ];
 const src=name=>new URL(name+'.webp',base).href;
-const poses=['reader','tech','window','roof'].map((role,i)=>{const pose='r128-'+role+'-'+(i===3?'activity':'guard')+'-poster';return [pose,pose]});
+const poses=['reader','tech','window','roof'].map((role,i)=>{const pose='r140-'+role+'-'+(i===3?'activity':'guard')+'-poster';return [pose,pose]});
 const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.map(x=>x.portrait),...poses.flat(),'baule-vetta-r71','r73-clue','r73-chest-base','r73-chest-lid-closed','r73-chest-lid-open','r73-chest-cavity'].map(name=>{const img=new Image();img.decoding='async';img.src=src(name);return img;});
 let session=null;
 const create=(name,cls,value)=>{
@@ -237,7 +237,7 @@ function open({onClose}={}){
    'Mette a fuoco il binocolo'
   ][i];
   actor.setAttribute('aria-expanded','false');
-  fallback.addEventListener('error',()=>{if(fallback.src.includes('/r128-'))fallback.src=fallback.src.replace('/r128-','/r118-');else if(fallback.src.includes('/r118-'))fallback.src=fallback.src.replace('/r118-','/r80-');});
+  fallback.addEventListener('error',()=>{if(fallback.src.includes('/r140-')){const old=/\/r140-reader-(?:activity|route)-poster\.webp/.test(fallback.src)?'r131-':'r128-';fallback.src=fallback.src.replace('/r140-','/'+old);}else if(fallback.src.includes('/r131-'))fallback.src=fallback.src.replace('/r131-','/r128-');else if(fallback.src.includes('/r128-'))fallback.src=fallback.src.replace('/r128-','/r118-');else if(fallback.src.includes('/r118-'))fallback.src=fallback.src.replace('/r118-','/r80-');});
   actor.append(reflectCanvas,fallback,actorCanvas);
   actor.addEventListener('click',()=>{if(!inOptic&&!ended&&!walking&&i===floor)setSpeech(!speechOpen);});
   // The R67 painted civilian is the visible resident on every floor; no old astronaut atlas.
@@ -269,8 +269,8 @@ function open({onClose}={}){
  }
  const chestReady=Promise.all(Object.values(chestParts).map(im=>im.decode()));
  const rewardSpecs=[
-   {kind:'fragment',title:'Gemma di Fulmine',url:new URL('../../campagna/anello-cripta/fulmine.webp',base).href,x:64.5,y:52.4},
-   {kind:'clue',title:'Indizio sulla sequenza',url:src('r73-clue'),x:77.2,y:52.4}
+   {kind:'fragment',title:'Gemma di Fulmine',url:new URL('../../r127-gems/fulmine.webp',base).href,x:64.5,y:52.4},
+   {kind:'clue',title:'Indizio 1 · 🌪️ Vento',url:window.EclissiAnelloCripta?.clueArt('fulmine')||src('r73-clue'),x:77.2,y:52.4}
  ];
  const rewardNodes=new Map();
  const hasReward=(kind)=>{
@@ -461,8 +461,10 @@ function open({onClose}={}){
      im.onerror=()=>finish(Error('Atlante non disponibile '+name));im.src=src(name);if(im.complete&&im.naturalWidth&&im.onload)im.onload();
    })}
    value.promise=(async()=>{
-     try{const revised=key==='reader-activity'||key==='reader-route';const prefix=revised?'r131-':'r128-';const im=await load(prefix+key,v=>v.naturalWidth===q.cols*q.w&&v.naturalHeight===q.rows*q.h);im.__r131Book=revised;im.__r128=q;value.im=im;value.done=true;return im}
-     catch{try{const [im,detail]=await Promise.all([load('r80-'+key),ensureDetail(m,key)]);im.__r118Detail=detail;value.im=im;value.done=true;return im}catch(e){cache.delete(key);throw e}}
+     const revised=key==='reader-activity'||key==='reader-route',check=v=>v.naturalWidth===q.cols*q.w&&v.naturalHeight===q.rows*q.h;
+     try{const im=await load('r140-'+key,check);im.__r140=true;im.__r131Book=revised;im.__r128=q;value.im=im;value.done=true;return im}
+     catch{try{const im=await load((revised?'r131-':'r128-')+key,check);im.__r131Book=revised;im.__r128=q;value.im=im;value.done=true;return im}
+       catch{try{const [im,detail]=await Promise.all([load('r80-'+key),ensureDetail(m,key)]);im.__r118Detail=detail;value.im=im;value.done=true;return im}catch(e){cache.delete(key);throw e}}}
    })();
    return value.promise;
  }
@@ -475,7 +477,7 @@ function open({onClose}={}){
    }).catch(()=>{});
  }
  function showPoster(i,mode){
-   const actor=floors[i].querySelector('.tf-presenza');const img=actor.querySelector('.tf-presidio-posa');const key=atlasKey(i,mode),prefix=key==='reader-activity'||key==='reader-route'?'r131-':'r128-';const p=src(prefix+key+'-poster');
+   const actor=floors[i].querySelector('.tf-presenza');const img=actor.querySelector('.tf-presidio-posa');const key=atlasKey(i,mode);const p=src('r140-'+key+'-poster');
    if(img.src!==p)img.src=p;actor.dataset.r80Mode='poster-'+mode;delete actor.dataset.r80Canvas;actor.dataset.frame='0';
  }
  function paintAt(i,mode,im,k){
@@ -488,13 +490,13 @@ function open({onClose}={}){
      // Dest rect is in the authoritative R80 canvas; feet/scale stay exact.
      const q=im.__r128;
      g.drawImage(im,(k%q.cols)*q.w,Math.floor(k/q.cols)*q.h,q.w,q.h,q.x,q.y,q.w,q.h);
-     actor.dataset.r128Quality='painted-full-body-2x';actor.dataset.r131Book=im.__r131Book?'painted-contact':'original';
+     actor.dataset.r128Quality='painted-full-body-2x';actor.dataset.r140Quality=im.__r140?'contextual-tower-uniform':'legacy-fallback';actor.dataset.r131Book=im.__r131Book?'painted-contact':'original';
      actor.dataset.r118Detail='registered-2x';
    }else{
      const sx=(k%m.cols)*m.w,sy=Math.floor(k/m.cols)*m.h;g.drawImage(im,sx,sy,m.w,m.h,0,0,cvs.width,cvs.height);
      const detail=im.__r118Detail;if(detail){g.clearRect(72,32,224,180);g.drawImage(detail,(k%m.cols)*224,Math.floor(k/m.cols)*180,224,180,72,32,224,180);}
      actor.dataset.r118Detail=detail?'registered-2x':'base-fallback';
-     actor.dataset.r128Quality='fallback';
+     actor.dataset.r128Quality='fallback';actor.dataset.r140Quality='legacy-fallback';
    }
    const rg=ref.getContext('2d',{alpha:true});rg.clearRect(0,0,ref.width,ref.height);rg.drawImage(cvs,0,0);
    actor.dataset.r80Mode=mode;actor.dataset.r80Canvas='true';actor.dataset.frame=String(k);actor.dataset.frameCount=String(m.count);
