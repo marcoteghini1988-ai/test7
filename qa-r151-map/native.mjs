@@ -49,7 +49,11 @@ try{
    return null;
  }return search(document)})()`);
  const hit=async(sel)=>tap(await wait(()=>touchRect(sel),sel));
- async function closeMapIfOpen(){const m=await touchRect('.pull-grip[aria-expanded="true"]');if(m){console.log('Closing map before Home building touch');await tap(m);await wait(async()=>!(await rect('.pull-grip[aria-expanded="true"]')),'map closed',6000);await sleep(550);}}
+ async function closeMapIfOpen(){
+  // Wait for the real moving grip to settle before tapping its new position.
+  for(let n=0;n<3;n++){if(!(await rect('.pull-grip[aria-expanded=true]')))return;await sleep(650);const m=await touchRect('.pull-grip[aria-expanded=true]');if(!m)continue;await tap(m);try{await wait(async()=>!(await rect('.pull-grip[aria-expanded=true]')),'map closed',3000);await sleep(550);return}catch{}}
+  const m=await touchRect('.pull-grip[aria-expanded=true]');if(m){await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:m.x,y:m.y,id:1}]});for(let i=1;i<=10;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:m.x,y:m.y-i*20,id:1}]});await sleep(25)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await wait(async()=>!(await rect('.pull-grip[aria-expanded=true]')),'native map closed by swipe',8000);await sleep(600)}
+ }
  // qv() is ONLY called after the terrain texture and patches have loaded
  // and the WebGL renderer's first animation frame runs. The six buttons are
  // created before those awaits, with unset style.left/top and overlap at a
@@ -169,6 +173,7 @@ try{
   const entry=await wait(async()=>{const q=await nativeInside();return q?.inside?q:null},'native inside '+label,40000);
   await wait(async()=>!(await map()).grip&&!(await map()).window,'map grip and sheet unmounted '+label,10000);
   const pre=await map();assert.equal(pre.grip,false);assert.equal(pre.window,false);assert.equal(pre.inert,false);
+  if(label==='workshop')await wait(()=>rect('#inside:not([hidden]) #stage'),'actual workshop loaded, not just loading curtain',75000);await sleep(500);assert.equal((await map()).grip,false);
   // User's former top-middle grip location cannot open a map by dragging.
   const y=Math.min(point.y,120),x=point.x;
   await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]});for(let i=1;i<=8;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y+i*18,id:1}]});await sleep(22)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(300);
@@ -178,10 +183,9 @@ try{
   await capture(`${width}-${city}-${label}-inside`);return{entry,pre,after};
  }
  async function returnExterior(label,exit){
-  let b=exit?await touchRect(exit):null;
+  const b=await wait(async()=>{let b=exit?await touchRect(exit):null;
   b ||= await touchRect('dialog[open] .eclissi-room-return,.thread-interior .eclissi-room-return,.r8-monitor-stage .eclissi-room-return,.eclissi-room-return,[aria-label="Torna in città"],[aria-label="Torna alla città"],[aria-label="Torna alla base"],[aria-label="Back to city"],[aria-label="Return to village"]');
-  b ||= await byText('^Torna in città$|^Torna alla città$|^Torna al villaggio$|^Back to (city|village)$|^Chiudi$|^Close$|^Indietro$|^Back$');
-  assert.ok(b,'native exit for '+label);await tap(b);await outside();await sleep(350);await capture(`${width}-${city}-${label}-outside`);
+  b ||= await byText('^Torna in città$|^Torna alla città$|^Torna al villaggio$|^Back to (city|village)$|^Chiudi$|^Close$|^Indietro$|^Back$');return b;},'native exit '+label,40000);await tap(b);await outside();await sleep(350);await capture(`${width}-${city}-${label}-outside`);
  }
  async function openAndCloseMap(){const grip=await wait(()=>touchRect('.pull-grip[aria-expanded=false]'),'outside map opener');await tap(grip);await wait(async()=>{const m=await map();return m.expanded==='true'},'outside actual map opens',8000);await closeMapIfOpen();await outside()}
  try{
