@@ -1,0 +1,25 @@
+name: R140 native objects and Crypt
+on:
+  push:
+    branches: ['qa/r140-*']
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa-r140/ui.mjs dist-stage proof
+        env:
+          QA_WIDTH: ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r140-${{ matrix.width }}
+          path: proof
