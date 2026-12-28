@@ -2250,9 +2250,15 @@ async function switchCity(k){
   const paths=[...new Set(['support','mother'].map(side=>localRoomURL(k,side,payload.room)))];
   if(Object.hasOwn({"fuoco": ["fuoco-officina-npc.webp", "fuoco-officina-fx.webp"], "gravita": ["gravita-officina-npc.webp", "gravita-officina-fx.webp"], "terra": ["terra-officina-fx.webp", "terra-officina-npc.webp"], "ghiaccio": ["ghiaccio-officina-npc.webp", "ghiaccio-officina-fx.webp"], "vento": ["vento-officina-fx.webp", "vento-officina-npc.webp"]},k))paths.push(...{"fuoco": ["fuoco-officina-npc.webp", "fuoco-officina-fx.webp"], "gravita": ["gravita-officina-npc.webp", "gravita-officina-fx.webp"], "terra": ["terra-officina-fx.webp", "terra-officina-npc.webp"], "ghiaccio": ["ghiaccio-officina-npc.webp", "ghiaccio-officina-fx.webp"], "vento": ["vento-officina-fx.webp", "vento-officina-npc.webp"]}[k].map(asset=>new URL(asset,document.baseURI).href));
   if(k==='metallo')paths.push(...["metallo-corona-scintille.webp", "metallo-corona-tecnico.webp"].map(asset=>new URL(asset,document.baseURI).href));
+  if(k==='luce'){
+   window.__eclissiR147LuceWorkshopWarm??=Promise.all(['support','mother'].map(async side=>{
+    const picture=new Image();picture.src=new URL('./crew-r55/r147-luce/'+side+'.webp',document.baseURI).href;await picture.decode();return [side,picture];
+   })).then(entries=>Object.fromEntries(entries)).catch(()=>null);
+  }
   const decoded=await Promise.all(paths.map(async path=>{
    const picture=new Image();picture.src=path;await picture.decode();return picture;
   }));
+  if(k==='luce')await Promise.race([window.__eclissiR147LuceWorkshopWarm,new Promise(resolve=>setTimeout(resolve,4500))]);
   if(id!==k||ticket!==territoryToken)return;
   mountReadyCity(k);
   indicateTerritory('ready');
@@ -2260,6 +2266,11 @@ async function switchCity(k){
    $('inside').dataset.cittaOfficina='true';
    try{$('luce-workshop-title').textContent=frameElement?.title?.trim()||'Officina';}catch{$('luce-workshop-title').textContent='Officina';}
    enterWorkshop();
+  }
+  if(embeddedWorkshop&&k==='luce'){
+   const workerDeadline=performance.now()+2200;
+   while(id===k&&ticket===territoryToken&&performance.now()<workerDeadline&&document.querySelectorAll('.r55-workshop-technician[data-city="luce"][data-ready="true"]').length<2)await new Promise(resolve=>setTimeout(resolve,40));
+   if(id!==k||ticket!==territoryToken)return;
   }
   if(embeddedWorkshop&&decoded.every(art=>art.naturalWidth)&&!$('inside').hidden){
    parent.postMessage({type:'officina-collaudo:ready',city:k},location.origin);

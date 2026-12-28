@@ -8,7 +8,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const MODEL = {
  // [left x, left foot, right x, right foot, back-aisle depth, tile height, palette, bench roles]
  fulmine:{support:[21,56.9,79,56.6,1.8,13.4,'tessa','connettori e bobine'],mother:[21,56.9,79,56.6,1.8,13.8,'nora','alimentazione e diagnostica']},
- luce:{support:[20,56.2,80,56.1,1.4,13.6,'tessa','lenti e dispositivi ottici'],mother:[20,56.2,80,56.1,1.4,13.9,'nora','calibrazione e diagnostica']},
+ luce:{support:[25,59.2,75,59.1,2.4,13.6,'tessa','lenti e dispositivi ottici'],mother:[25,59.2,75,59.1,2.4,13.9,'nora','calibrazione e diagnostica']},
  acqua:{support:[23,58.8,77,58.9,2.1,14.1,'nora','pressione e valvole'],mother:[21,55.8,79,55.7,1.3,13.9,'tessa','circuiti idraulici']},
  metallo:{support:[21,59.0,79,58.9,1.4,14.1,'rafi','utensili e alimentazione'],mother:[20,59.1,80,59.1,1.4,14.1,'nora','diagnostica e saldatura']},
  ombra:{support:[21,59.0,79,59.1,1.4,13.6,'nora','rilevatori a campo schermato'],mother:[21,59.1,79,59.3,1.6,14.0,'tessa','banchi schermati']},
@@ -30,7 +30,7 @@ const guideSeen=s=>hasGuide(guideKey(s));
 function rememberGuide(s){const k=guideKey(s);encountered.add(k);try{localStorage.setItem(k,'1')}catch{}}
 function portrait(s){
  const img=document.createElement('img');img.alt='';img.className='r131-guide-portrait';
- const url=new URL('./r131/portrait-'+s.node.dataset.city+'-'+s.node.dataset.side+'.webp',import.meta.url);
+ const url=new URL(s.node.dataset.city==='luce'&&s.node.dataset.r131Art==='r147'?'./r147-luce/portrait-'+s.node.dataset.side+'.webp':'./r131/portrait-'+s.node.dataset.city+'-'+s.node.dataset.side+'.webp',import.meta.url);
  img.src=url.href;
  const fallback=()=>{try{img.src=s.canvas.toDataURL('image/png');img.onerror=null;}catch{img.remove()}};
  img.onerror=fallback;
@@ -70,6 +70,16 @@ guideStyle.textContent=`
 `;
 document.head.append(guideStyle);
 const cache=new Map(), staff=new Map();
+// R147: two native, whole-body 288x384 renders of the Luce workers. Their trimmed rectangles
+// reassemble the original pose frame exactly, with no interpolation or body-part projection.
+let luceMeta;
+async function luceAtlas(side){
+ luceMeta??=fetch(new URL('./r147-luce/frames.json',import.meta.url),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Luce motion manifest');return r.json()});
+ const meta=await luceMeta;const part=meta.frames[side];if(!part||part.frames.length!==245||meta.resolution[0]!==288||meta.resolution[1]!==384)throw Error('Luce motion frames');
+ const warm=await window.__eclissiR147LuceWorkshopWarm;let img=warm?.[side];if(!img){img=new Image();img.src=new URL('./r147-luce/'+part.file,import.meta.url).href;await img.decode();}
+ if(img.naturalWidth!==part.size[0]||img.naturalHeight!==part.size[1])throw Error('Luce motion atlas');
+ return {img,factor:2,art:'r147',refined:true,frames:part.frames,resolution:meta.resolution};
+}
 const workFrames=DATA.clips.work.length, workMS=workFrames*1000/DATA.fps;
 const metres=(name)=>DATA.clips[name].at(-1).dx;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
@@ -79,6 +89,7 @@ function atlas(model,city,side){
   // Preserve the approved motion ledger, use the individually painted regional texture.
   // Source atlas pixel density is independent from the original rig's footprint.
   const load=(async()=>{
+   if(city==='luce'){try{return await luceAtlas(side)}catch(error){console.warn('Atlante Luce R147 non disponibile',side,error);}}
    for(const [path,factor,art] of [['./r131/tecnico-'+key+'.webp',1.5,'r131'],['./r128/tecnico-'+key+'.webp',1,'r128'],['./tecnico-'+model+'.webp',1,'r55']]){
     const img=new Image();img.src=new URL(path,import.meta.url).href;
     try{await img.decode();return {img,factor,art,refined:art!=='r55'}}catch(error){console.warn('Aspetto tecnico non disponibile',key,path,error)}
@@ -108,7 +119,7 @@ function make(cell,p){
  btn.tabIndex=-1;btn.disabled=true;node.append(btn);s.btn=btn;
  btn.onclick=()=>maybeGuide(s);
  staff.set(cell,s);
- atlas(s.model,s.node.dataset.city,s.node.dataset.side).then(result=>{if(!result||staff.get(cell)!==s)return;s.image=result.img;s.factor=result.factor;s.node.dataset.r128Atlas=result.refined?s.node.dataset.city+'-'+s.node.dataset.side:'fallback';s.node.dataset.r131Art=result.art;s.ready=true;paint(s);wake();});
+ atlas(s.model,s.node.dataset.city,s.node.dataset.side).then(result=>{if(!result||staff.get(cell)!==s)return;s.image=result.img;s.factor=result.factor;s.packedFrames=result.frames||null;if(result.resolution){s.canvas.width=result.resolution[0];s.canvas.height=result.resolution[1]}s.node.dataset.r128Atlas=result.refined?s.node.dataset.city+'-'+s.node.dataset.side:'fallback';s.node.dataset.r131Art=result.art;s.ready=true;paint(s);wake();});
  resize(s);
  return s;
 }
@@ -140,7 +151,8 @@ function paint(s){
  if(s.frame!==q.frame||s.flip!==q.flip){
   const c=s.ctx,w=s.canvas.width,h=s.canvas.height,sw=DATA.width*s.factor,sh=DATA.height*s.factor;c.clearRect(0,0,w,h);c.save();
   if(q.flip){c.translate(w,0);c.scale(-1,1)}
-  c.drawImage(s.image,(q.frame%DATA.atlasCols)*sw,Math.floor(q.frame/DATA.atlasCols)*sh,sw,sh,0,0,w,h);c.restore();
+  if(s.packedFrames){const a=s.packedFrames[q.frame];c.drawImage(s.image,a[0],a[1],a[2],a[3],a[4],a[5],a[2],a[3]);}
+  else c.drawImage(s.image,(q.frame%DATA.atlasCols)*sw,Math.floor(q.frame/DATA.atlasCols)*sh,sw,sh,0,0,w,h);c.restore();
   s.frame=q.frame;s.flip=q.flip;
  }
  s.node.dataset.nativeFrame=String(q.frame);s.node.dataset.task=q.task;s.node.dataset.lato=q.side;s.node.dataset.ready='true';
