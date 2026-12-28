@@ -9,8 +9,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {city: metallo, width: 393}
-          - {city: terra, width: 393}
+          - {city: fulmine, width: 393}
+          - {city: fulmine, width: 720}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
