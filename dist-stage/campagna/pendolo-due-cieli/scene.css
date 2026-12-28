@@ -109,3 +109,16 @@ dialog.pendolo-scene button.pendolo-btn,dialog.ombra-custode .oc-action,dialog.o
 .pendolo-r10 .pendolo-reward-art{display:flex;align-items:center;justify-content:center;gap:8px;}
 .pendolo-r10 .pendolo-reward-art .pendolo-reperto{width:52%;height:clamp(85px,15vh,140px);object-fit:contain;background:none;}
 .pendolo-r10 .pendolo-reward-art .pendolo-indizio{width:35%;height:clamp(60px,12vh,110px);object-fit:contain;}
+
+/* R158: fixed floor feet and native aspect ratio for the three original
+ * observatory residents. No generated limb interpolation or low-res R7 frames. */
+.pendolo-r10 .pendolo-custode{width:auto!important;min-width:44px;aspect-ratio:var(--r158-aspect);height:var(--r158-h);top:auto!important;bottom:var(--r158-feet);display:block;overflow:visible;isolation:isolate}
+.pendolo-r10 .pendolo-custode[data-i="0"],.pendolo-r10 .pendolo-custode[data-i="2"]{--r158-h:22%;--r158-feet:23%}
+.pendolo-r10 .pendolo-custode[data-i="1"]{--r158-h:25%;--r158-feet:13%}
+.pendolo-r10 .pendolo-custode .pendolo-figura{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:auto;transform-origin:50% 100%;position:relative;z-index:1;filter:drop-shadow(0 2px 2px #18101b80);animation:r158-gravity-light 6s ease-in-out infinite}
+.pendolo-r10 .pendolo-custode[data-i="1"] .pendolo-figura{animation-delay:-2s}
+.pendolo-r10 .pendolo-custode[data-i="2"] .pendolo-figura{animation-delay:-4s}
+.pendolo-r10 .pendolo-custode::before{inset:auto 12% -1% 12%;height:4%;z-index:0;background:#120d16a0;filter:blur(3px)}
+@keyframes r158-gravity-light{0%,100%{filter:drop-shadow(0 2px 2px #18101b80) brightness(1)}50%{filter:drop-shadow(0 2px 2px #18101b80) brightness(1.025)}}
+.pendolo-r10 .pendolo-ritratto{object-fit:cover;object-position:50% 0;image-rendering:auto}
+@media(prefers-reduced-motion:reduce){.pendolo-r10 .pendolo-figura{animation:none!important}}
