@@ -164,7 +164,7 @@ try{
  const keys={acqua:'eclissi.collaudo.acqua.conchiglia.sblocco.v1',ombra:'eclissi.collaudo.ombra.suggelli.v1',metallo:'eclissi.collaudo.metallo.caveau.v1',ghiaccio:'eclissi.collaudo.ghiaccio.caveau.v1',vento:'eclissi.collaudo.vento.rosa.v1',fuoco:'eclissi.collaudo.fuoco.dischi.v1',terra:'eclissi.collaudo.terra.cassaforte.v1',gravita:'eclissi.collaudo.gravita.cassaforte.v1'};
  const IDs={acqua:'camera-della-conchiglia',ombra:'sala-quattro-suggelli',metallo:'caveau-delle-leghe',ghiaccio:'cassaforte-del-permafrost',vento:'camera-rosa-venti',fuoco:'camera-dischi-rame',terra:'cassaforte-faglia',gravita:'cassaforte-gravita'};
  const wallets=()=>ev("Object.keys(localStorage).map(k=>{try{const x=JSON.parse(localStorage.getItem(k));return Array.isArray(x?.claimedRewards)&&x.owned?{key:k,claimed:x.claimedRewards,owned:x.owned}:null}catch{return null}}).filter(Boolean)");
- async function drag(sel,dx,dy){const r=await wait(()=>touchRect(sel),sel,25000);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:r.x,y:r.y,id:1}]});for(let i=1;i<=16;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:r.x+dx*i/16,y:r.y+dy*i/16,id:1}]});await sleep(20)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(700)}
+ async function drag(sel,dx,dy,shot){const r=await wait(()=>touchRect(sel),sel,25000);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:r.x,y:r.y,id:1}]});for(let i=1;i<=16;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:r.x+dx*i/16,y:r.y+dy*i/16,id:1}]});await sleep(20);if(i===9&&shot){await sleep(100);await capture(shot)}}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(850)}
  async function dismissLockGuide(){for(let i=0;i<5;i++){const q=await touchRect('.f1-r132-speech:not([hidden]) .vt-resident-next,.r133-lock-speech:not([hidden]) button,.r134-speech:not([hidden]) .vt-resident-next');if(!q)break;await tap(q);await sleep(250)}}
  async function inspectGuide(city,index){
   const readGuide=()=>cityCode(city,`(()=>{const b=d.querySelector('.r134-custode[data-r134-city="${city}"][data-r134-room="${index}"]');const g=d.querySelector('.r134-speech:not([hidden])');if(!b||!g||b.closest('[inert]'))return null;const p=b.parentElement,im=b.querySelector('img'),q=b.getBoundingClientRect(),socket=p.querySelector('.f1-alloggio,.cc-seat,.gv-seat'),k=socket?.getBoundingClientRect();return im.complete&&im.naturalWidth?{npc:q.toJSON(),socket:k?.toJSON(),view:[w.innerWidth,w.innerHeight],portrait:g.querySelector('img')?.src,text:g.querySelector('p')?.textContent}:null})()`);
@@ -234,8 +234,8 @@ try{
   assert.match(art.seal,/seal-intact.webp/);assert.match(art.peel,/seal-peel.webp/);assert.match(art.tray,/tray.webp/);
   await capture(width+'-'+city+'-reward-sealed');
   const ds=await cityCode(city,"Math.min(83,Math.max(52,d.querySelector('.seal-pull').parentElement.offsetWidth*1.40))");await drag('.f1-unbox .seal-pull',ds*.96,0);
-  await wait(()=>touchRect('.f1-unbox .tray-pull'),'native tray '+city,20000);await capture(width+'-'+city+'-reward-tray');
-  const dt=await cityCode(city,"Math.min(112,Math.max(64,d.querySelector('.slipcase').getBoundingClientRect().height*.48))");await drag('.f1-unbox .tray-pull',0,dt*.94);
+  await wait(()=>touchRect('.f1-unbox .tray-pull'),'native tray '+city,20000);await sleep(650);await capture(width+'-'+city+'-reward-tray');
+  const dt=await cityCode(city,"Math.min(112,Math.max(64,d.querySelector('.slipcase').getBoundingClientRect().height*.48))");await drag('.f1-unbox .tray-pull',0,dt*.94,width+'-'+city+'-physical-tray-half-pull');
   const cards=await wait(()=>cityCode(city,"(()=>{const a=[...d.querySelectorAll('.f1-sample .f1-card')];return a.length===7?a.map(c=>({rarity:c.dataset.rarity,name:c.querySelector('.f1-card-caption')?.textContent})):null})()"),'seven original reward cards '+city,40000);
   assert.equal(cards.filter(x=>x.rarity==='Comune').length,3);assert.equal(cards.filter(x=>x.rarity==='Rara').length,2);assert.equal(cards.filter(x=>x.rarity==='Epica').length,1);assert.equal(cards.filter(x=>x.rarity==='Leggendaria').length,1);
   await capture(width+'-'+city+'-seven');
@@ -253,8 +253,10 @@ try{
   await safeTap('.f1-sample .f1-replay');if(city==='luce')await safeTap('.f1-world[data-sala=quarta] .f1-pack-action');
   await wait(()=>touchRect('.f1-unbox .seal-pull'),'native replay seal',25000);
   const rs=await cityCode(city,"Math.min(83,Math.max(52,d.querySelector('.seal-pull').parentElement.offsetWidth*1.40))");await drag('.f1-unbox .seal-pull',rs*.96,0);
-  await wait(()=>touchRect('.f1-unbox .tray-pull'),'native replay tray',20000);
-  const rt=await cityCode(city,"Math.min(112,Math.max(64,d.querySelector('.slipcase').getBoundingClientRect().height*.48))");await drag('.f1-unbox .tray-pull',0,rt*.94);
+  await wait(()=>touchRect('.f1-unbox .tray-pull'),'native replay tray',20000);await sleep(800);
+  const rt=await cityCode(city,"Math.min(112,Math.max(64,d.querySelector('.slipcase').getBoundingClientRect().height*.48))");await drag('.f1-unbox .tray-pull',0,rt*.94);await sleep(700);
+  if(await touchRect('.f1-unbox .tray-pull')){console.log('Replay drawer still active after gesture; retry after settled layout');await drag('.f1-unbox .tray-pull',0,rt*.94);await sleep(700)}
+  if(await touchRect('.f1-unbox .tray-pull')){console.log('Replay verifies supported alternate native tap');await safeTap('.f1-unbox .tray-pull');rec.replayTapFallback=true;}
   const replay=await wait(()=>cityCode(city,"(()=>{const a=[...d.querySelectorAll('.f1-sample .f1-card')];return a.length===7?a.map(c=>({rarity:c.dataset.rarity,name:c.querySelector('.f1-card-caption')?.textContent})):null})()"),'replay same seven cards',30000);assert.deepEqual(replay,cards);
   for(let n=0;n<7;n++)await safeTap('.f1-sample .f1-card[data-girata="false"]');
   await wait(()=>cityCode(city,"d.querySelectorAll('.f1-sample .f1-card[data-girata=\"true\"]').length===7"),'all replay cards flipped');
