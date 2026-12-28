@@ -1,0 +1,54 @@
+name: R142 lock inspection isolated candidate
+on:
+  push:
+    branches: [qa/r142-lock-motion-install]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/staging/r142-lock-motion/
+            /dist-stage/asset-map.json
+            /dist-stage/campagna/prismi/scene.js
+            /dist-stage/campagna/conchiglia/conchiglia.js
+            /dist-stage/campagna/suggelli-ombra/scene.js
+            /dist-stage/campagna/caveau-metallo/scene.js
+            /dist-stage/campagna/ghiaccio-interni/locks/scene.js
+            /dist-stage/campagna/vento-interni/locks.js
+            /dist-stage/campagna/dischi-rame/scene.js
+            /dist-stage/campagna/terra-interiors/locks.js
+            /dist-stage/campagna/cassaforte-gravita/scene.js
+            /dist-stage/fulmine/frammento/scene.js
+            /dist-stage/fulmine/frammento/scene.css
+      - uses: actions/download-artifact@v4
+        with:
+          name: r142-lock-motion
+          run-id: 52274552373
+          github-token: ${{ github.token }}
+          path: r142-motion
+      - run: |
+          node scripts/staging/r142-lock-motion/install.mjs dist-stage r142-motion
+          for f in dist-stage/campagna/prismi/scene.js dist-stage/campagna/conchiglia/conchiglia.js dist-stage/campagna/suggelli-ombra/scene.js dist-stage/campagna/caveau-metallo/scene.js dist-stage/campagna/ghiaccio-interni/locks/scene.js dist-stage/campagna/vento-interni/locks.js dist-stage/campagna/dischi-rame/scene.js dist-stage/campagna/terra-interiors/locks.js dist-stage/campagna/cassaforte-gravita/scene.js dist-stage/fulmine/frammento/scene.js; do node --check "$f"; done
+          node --check scripts/staging/r142-lock-motion/install.mjs
+          git add --sparse dist-stage/asset-map.json dist-stage/campagna/prismi/scene.js dist-stage/campagna/conchiglia/conchiglia.js dist-stage/campagna/suggelli-ombra/scene.js dist-stage/campagna/caveau-metallo/scene.js dist-stage/campagna/ghiaccio-interni/locks/scene.js dist-stage/campagna/vento-interni/locks.js dist-stage/campagna/dischi-rame/scene.js dist-stage/campagna/terra-interiors/locks.js dist-stage/campagna/cassaforte-gravita/scene.js dist-stage/fulmine/frammento/scene.js dist-stage/fulmine/frammento/scene.css dist-stage/campagna/lock-guides/r142
+          git config user.name "QA visual assets"
+          git config user.email "qa@users.noreply.github.com"
+          git commit -m "R142 native lock custodian inspection sprites (isolated candidate)"
+          git push origin HEAD:refs/heads/qa/r142-lock-motion-candidate
+          git rev-parse HEAD > r142-motion/candidate.txt
+          git rev-parse HEAD^{tree} >> r142-motion/candidate.txt
+          git diff-tree --no-commit-id --name-status -r HEAD > r142-motion/paths.txt
+          git ls-tree -r HEAD dist-stage/campagna/lock-guides/r142 dist-stage/campagna/prismi/scene.js dist-stage/campagna/conchiglia/conchiglia.js dist-stage/campagna/suggelli-ombra/scene.js dist-stage/campagna/caveau-metallo/scene.js dist-stage/campagna/ghiaccio-interni/locks/scene.js dist-stage/campagna/vento-interni/locks.js dist-stage/campagna/dischi-rame/scene.js dist-stage/campagna/terra-interiors/locks.js dist-stage/campagna/cassaforte-gravita/scene.js dist-stage/fulmine/frammento/scene.js dist-stage/fulmine/frammento/scene.css dist-stage/asset-map.json > r142-motion/manifest.txt
+          sha256sum scripts/staging/r142-lock-motion/install.mjs > r142-motion/installer-sha.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r142-candidate-manifest
+          path: |
+            r142-motion/*txt
+            r142-motion/metrics.json
