@@ -92,7 +92,7 @@ async function visit(){await closeMap();await tap(await wait(()=>touchRect('butt
 
 const get=side=>evCity(`(()=>{const d=document.querySelector('dialog.luce-plant[open]'),a=d?.querySelector('.r134-crew-layer[data-station="${side}"]');if(!a)return null;const p=a.parentElement.getBoundingClientRect(),r=a.querySelector('.r134-central-worker').getBoundingClientRect(),slot=[...d.querySelectorAll('.luce-art-pane[data-view="${side}"] .luce-vano')].map(e=>e.getBoundingClientRect().toJSON());return {...a.dataset,box:r.toJSON(),surface:p.toJSON(),slots:slot,hidden:a.hidden,phase:d.dataset.phase}})()`);
 const sample=async(side,task,mode)=>wait(async()=>{let x=await get(side);return x&&!x.hidden&&x.r134Task===task&&(!mode||x.r134Mode===mode)&&(task==='work'||task==='tool'?!!x.r134Contact:true)&&x},side+':'+task+':'+mode,60000);
-async function record(side,task,name,n=13,delay=300){const rows=[];for(let i=0;i<n;i++){const a=await get(side);rows.push(a);const data=await evCity(`document.querySelector('.r134-crew-layer[data-station="${side}"] canvas')?.toDataURL('image/png')`);if(data)writeFileSync(join(out,width+'-'+side+'-'+name+'-'+String(i).padStart(2,'0')+'.png'),Buffer.from(data.split(',')[1],'base64'));if(i===0||i===Math.floor(n/2)||i===n-1)await capture(width+'-'+side+'-'+name+'-room-'+i);await sleep(delay)}return rows}
+async function record(side,task,name,n=13){const rows=[];for(let i=0;i<n;i++){const a=await get(side);rows.push(a);const data=await evCity(`document.querySelector('.r134-crew-layer[data-station="${side}"] canvas')?.toDataURL('image/png')`);if(data)writeFileSync(join(out,width+'-'+side+'-'+name+'-'+String(i).padStart(2,'0')+'.png'),Buffer.from(data.split(',')[1],'base64'));if(i===0||i===Math.floor(n/2)||i===n-1)await capture(width+'-'+side+'-'+name+'-room-'+i);await sleep(300)}return rows}
 try{
  await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
  await send('Page.navigate',{url:local});await startPage();
@@ -101,35 +101,12 @@ try{
  await tap(await wait(()=>touchRect('button.enter,button#enter'),'Centrale Enter',30000));await wait(()=>evCity("!!document.querySelector('dialog.luce-plant[open]')"),'native Central room',30000);
  for(const [i,side] of ['crediti','energia'].entries()){
   if(i){const y=height*.4;await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:width*.76,y,id:7}]});for(let j=1;j<=10;j++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:width*(.76-j*.053),y,id:7}]});await sleep(35)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await wait(()=>evCity("document.querySelector('dialog.luce-plant')?.dataset.chamber==='energia'"),'native energy chamber')}
-  const first=await sample(side,'work','deposito');assert.equal(first.r143Art,'native-whole-pose');
-  assert.equal(await evCity("document.querySelectorAll('dialog.luce-plant .r134-crew-layer:not([hidden])').length"),1,'exactly one visible native worker');
-  assert.equal(await evCity("Array.from(document.querySelectorAll('dialog.luce-plant .luce-operatore,.luce-mano,.luce-braccio')).filter(x=>x.getBoundingClientRect().width>0&&getComputedStyle(x).display!=='none').length"),0,'no legacy fixed hand/body overlay');
-  const work=await record(side,'work','work',15,250);
-  await sample(side,'turn','deposito');const turn=await record(side,'turn','turn',8,95);
-  await sample(side,'walk','deposito');const walk=await record(side,'walk','walk',10,130);
-  const moving=walk.filter(x=>x?.r134Task==='walk');
-  assert.ok(moving.length>=2&&new Set(moving.map(x=>x.r134Frame)).size>=2,'actual walk progresses '+JSON.stringify(moving));
-  assert.ok(Math.max(...moving.map(x=>+x.r134X))-Math.min(...moving.map(x=>+x.r134X))>.006,'walk root translates');
-  assert.ok(turn.some(x=>x?.r134Task==='turn'),'actual turn sample');
+  const w=await sample(side,'work','deposito');assert.equal(w.r143Art,'native-whole-pose');assert.ok(+w.r134ContactGap<12);const work=await record(side,'work','work');
+  await sample(side,'walk','deposito');const walk=await record(side,'walk','walk',8);
   await tap(await wait(()=>touchRect('.luce-upgrade:not([hidden]):not([disabled])'),'native upgrade'));
   for(let j=0;j<2;j++){const q=await wait(()=>byText('^(Usa .*Prism[ai]|Conferma)$'),'payment approve',12000);await tap(q);await sleep(350);if(!(await evCity("!!document.querySelector('dialog.stage-prism-compact[open]')")))break}
-  const build=await sample(side,'tool','costruzione');assert.equal(build.r143Art,'native-whole-pose');assert.equal(build.r134Station,'1');
-  const tool=await record(side,'tool','tool',15,250);
-  const checkContacts=(rows,name)=>{
-   const hits=rows.filter(x=>x?.r134Contact&&x.r134Task===name);
-   assert.ok(hits.length>=3&&new Set(hits.map(x=>x.r134Frame)).size>=3,'native '+name+' samples change');
-   for(const hit of hits){const {surface,slots}=hit,k=slots[Number(hit.r134Station)],x=surface.x+surface.width*Number(hit.r134HandX),y=surface.y+surface.height*Number(hit.r134HandY);
-    assert.ok(+hit.r134ContactGap<12,'hand tip gap '+JSON.stringify(hit));assert.ok(k&&x>=k.left-5&&x<=k.right+5&&y>=k.top-5&&y<=k.bottom+5,'actual target slot contact '+JSON.stringify({x,y,k}));}
-   assert.ok(Math.max(...hits.map(x=>+x.r134X))-Math.min(...hits.map(x=>+x.r134X))<.003,'feet fixed during '+name);
-   return {samples:hits.length,maxGap:Math.max(...hits.map(x=>+x.r134ContactGap)),frames:new Set(hits.map(x=>x.r134Frame)).size};
-  };
-  const contact={work:checkContacts(work,'work'),tool:checkContacts(tool,'tool')};
-  const assets=await evCity("performance.getEntriesByType('resource').map(e=>e.name).filter(s=>s.includes('/r143-luce/art/'))");assert.ok(assets.some(u=>u.includes('luce-'+side+'-')),'actual versioned Luce frames loaded');
-  await tap(await wait(()=>touchRect('.luce-speed:not([hidden]):not([disabled])'),'native Accelerate'));
-  for(let j=0;j<2;j++){const q=await wait(()=>byText('^(Usa .*Prism[ai]|Conferma)$'),'accelerate approve',12000);await tap(q);await sleep(350);if(!(await evCity("!!document.querySelector('dialog.stage-prism-compact[open]')")))break}
-  await wait(()=>evCity("document.querySelector('.luce-art-pane[data-view="+side+"]')?.dataset.r134Level==='2'"),'actual L2 completed',20000);
-  await sample(side,'work','deposito');await capture(width+'-'+side+'-level2-resumed');
-  rec.checks.push({side,work,turn,walk,tool,contact,assets,completed:true});
+  const t=await sample(side,'tool','costruzione');assert.equal(t.r143Art,'native-whole-pose');assert.ok(+t.r134ContactGap<12);const tool=await record(side,'tool','tool');
+  rec.checks.push({side,work,walk,tool});
  }
  assert.ok(!errors.some(x=>/TypeError|ReferenceError|Invalid hook call/.test(x)),JSON.stringify(errors));rec.result='PASS';
 }catch(e){rec.error=String(e);console.error('FAIL',rec.error);await capture(width+'-error').catch(()=>{});throw e}

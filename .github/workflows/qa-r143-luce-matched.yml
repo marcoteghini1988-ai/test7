@@ -1,7 +1,7 @@
-name: R143 native two Luce technicians final QA
+name: R143 native matched before-after frame audit
 on:
   push:
-    branches: [qa/r143-luce-after]
+    branches: [qa/r143-luce-matched]
 permissions:
   contents: read
 jobs:
@@ -16,12 +16,12 @@ jobs:
         with:
           sparse-checkout: |
             qa-r143
-      - run: node --check qa-r143/after.mjs
-      - run: node qa-r143/after.mjs /tmp/empty-stage qa-output
+      - run: node --check qa-r143/matched.mjs
+      - run: node qa-r143/matched.mjs /tmp/empty-stage qa-output
         env:
           R143_WIDTH: ${{ matrix.width }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r143-after-${{ matrix.width }}
+          name: r143-matched-${{ matrix.width }}
           path: qa-output/
