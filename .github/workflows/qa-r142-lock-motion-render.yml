@@ -1,0 +1,21 @@
+name: R142 lock inspection render
+on:
+  push:
+    branches: [qa/r142-lock-motion-render]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/staging/r142-lock-motion
+            dist-stage/campagna/lock-guides
+      - run: pip install pillow numpy opencv-python-headless
+      - run: python scripts/staging/r142-lock-motion/render.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r142-lock-motion
+          path: r142-motion/
