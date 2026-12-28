@@ -139,3 +139,29 @@
 .rimessa-acqua .rai-chest[data-chest="0"]{left:7.3%;top:58%}
 .rimessa-acqua .rai-chest[data-chest="1"]{left:10.85%;top:58%}
 .rimessa-acqua .rai-chest[data-chest="2"]{left:14.4%;top:58%}
+
+/* R155 Rimessa: independently painted rigid lid, fixed shadow and body baseline. */
+.rimessa-acqua .rai-rigid-chest-r155{position:absolute;inset:auto -12% 0!important;width:124%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;z-index:1;filter:drop-shadow(0 2px 2px #09151aad)}
+.rimessa-acqua .rai-rigid-chest-r155[hidden]{display:none!important}
+.rimessa-acqua .rai-chest .rai-letter{z-index:2;bottom:43%;top:auto;left:54%;pointer-events:none;font-size:clamp(.65rem,2.1vmin,1.1rem);color:#fff3c9;text-shadow:0 1px 5px #06141a,0 0 7px #3adbe8}
+.rimessa-acqua .rai-reset{min-height:44px;font-size:.73rem;padding:5px 10px;opacity:.95}
+.rimessa-acqua .rai-island-pack{position:absolute;left:92.9%;top:54.8%;width:2.8%;height:9%;transform:translate(-50%,-100%);z-index:7;display:block;min-width:44px;min-height:44px;appearance:none;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;cursor:pointer;filter:drop-shadow(0 4px 4px #07151b9c)}
+.rimessa-acqua .rai-island-pack[hidden]{display:none!important}.rimessa-acqua .rai-island-pack:disabled{pointer-events:none}
+.rai-pack-art{position:relative;display:block;width:100%;height:100%;background:none!important;box-shadow:none!important;border:0!important;pointer-events:none;overflow:visible!important}
+.rai-pack-art .rai-pack-body{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.rai-pack-art .rai-pack-plaque{position:absolute;left:12%;right:12%;bottom:5%;width:76%;height:19%;object-fit:contain;pointer-events:none}
+.rimessa-acqua .rai-reward-host.f1-room{position:absolute;inset:0;z-index:29;overflow:hidden;container-type:size;color:#fff4db;pointer-events:auto;background:radial-gradient(ellipse at center,#1c3039d9,#061219b5)}
+.rimessa-acqua .rai-reward-host .f1-resources,.rimessa-acqua .rai-reward-host .f1-sample{--x:50%;--y:52%;--w:86%;text-align:center;max-width:520px;pointer-events:auto}
+.rimessa-acqua .rai-reward-host .f1-prize-footer{justify-content:center;gap:8px;margin-top:12px}
+.rimessa-acqua .rai-reward-host .f1-receipt-note{font:650 .83rem system-ui;color:#fff4db;margin:12px 0}
+.rimessa-acqua .rai-prism-receipt .f1-loot{grid-template-columns:1fr;justify-items:center;max-width:250px;margin:auto}
+.rimessa-acqua .rai-prism-receipt .f1-loot-art{height:clamp(88px,18cqh,132px);width:min(90%,150px)}
+.rimessa-acqua .rai-prism-receipt .f1-loot-art img{height:100%;width:100%;object-fit:contain}
+.rimessa-acqua .rai-five-receipt .f1-card-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px 5px;margin:12px auto;max-width:440px}
+.rimessa-acqua .rai-five-receipt .f1-card{grid-column:span 2;min-width:0}.rimessa-acqua .rai-five-receipt .f1-card:nth-child(4){grid-column:2 / span 2}
+.rimessa-acqua .rai-native-face{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:1}.rimessa-acqua .rai-native-face:empty{display:none}
+.rimessa-acqua .rai-native-face>*{width:100%;height:100%}.rimessa-acqua .rai-inspect-wrap{position:relative;width:min(390px,85vw);height:100%;max-height:70dvh;min-height:0;display:grid;place-items:center;overflow:hidden}
+.rimessa-acqua .rai-inspect-wrap .rai-native-large{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.rimessa-acqua .rai-native-large:empty{display:none}
+.rimessa-acqua .rai-pack-cancel{position:absolute;right:14px;top:max(calc(var(--rai-hud) + 10px),16px);z-index:20}
+.rimessa-acqua .rai-reward-host .f1-unbox .slipcase{height:min(53%,55cqw);top:14%}.rimessa-acqua .rai-reward-host .f1-unbox[data-stage=tray] .slipcase{height:min(42%,46cqw);top:9%}
+.rimessa-acqua .rai-reward-host .f1-unbox footer{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(calc(100vw - 28px),540px);text-align:center;padding:0 8px;box-sizing:border-box}
