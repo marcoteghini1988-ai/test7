@@ -1,0 +1,67 @@
+name: R138 automatic native turn handoff
+on:
+  push:
+    branches: [qa/r139-turn-unlimited]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - width: 393
+            baseline: 0
+            scenario: unlimited
+            locale: it
+          - width: 720
+            baseline: 0
+            scenario: unlimited
+            locale: en
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Fetch R137 exact stage and QA-only instrumented replay
+        env:
+          BASELINE: ${{ matrix.baseline }}
+        run: |
+          mkdir -p dist-stage/assets
+          BASE=403c0b3c04e3b2ea6244fd2a364b89ae1191c143
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/dist-stage/assets/index-4C3M3Nce.js" -o dist-stage/assets/index-4C3M3Nce.js
+          for p in ui.mjs audit.js install.py; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/qa-r138-turn/$p" -o "$p"; done
+          if [ "$BASELINE" = "0" ]; then ECLISSI_STAGE_ONLY=1 python install.py dist-stage; fi
+          sha256sum install.py dist-stage/assets/index-4C3M3Nce.js > manifest.txt
+          cat manifest.txt
+          node --input-type=module --check < dist-stage/assets/index-4C3M3Nce.js
+          node --check ui.mjs
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("dist-stage/assets/index-4C3M3Nce.js")
+          s=p.read_text()
+          a=":DWe(C),[M,V]=G.useState(x)"
+          b=":(()=>{const result=DWe(C);return window.__r138QA.fixture(result)})(),[M,V]=G.useState(x)"
+          assert s.count(a)==1
+          s=s.replace(a,b)
+          a="function nn(){window.clearTimeout(wt.current)"
+          b="G.useEffect(()=>{window.__r138QA.observe(I,ra,H,J)},[I,ra,H,J]);"+a
+          assert s.count(a)==1
+          s=s.replace(a,b)
+          p.write_text(s+Path("audit.js").read_text())
+          PY
+          node --input-type=module --check < dist-stage/assets/index-4C3M3Nce.js
+      - name: Native Home arena, real card engine, effects, and handoff
+        env:
+          QA_WIDTH: ${{ matrix.width }}
+          QA_BASELINE: ${{ matrix.baseline }}
+          QA_PIN: 403c0b3c04e3b2ea6244fd2a364b89ae1191c143
+          QA_COMPAT: 0
+          QA_CASE: ${{ matrix.scenario }}
+          QA_LOCALE: ${{ matrix.locale }}
+        run: node ui.mjs dist-stage r138-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r138-native-${{ matrix.scenario }}-${{ matrix.width }}-${{ matrix.baseline }}
+          path: |
+            manifest.txt
+            r138-out
