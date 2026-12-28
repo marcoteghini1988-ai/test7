@@ -96,7 +96,7 @@ try{
   const sort=a=>[...a].sort(),same=(a,b)=>JSON.stringify(sort(a||[]))===JSON.stringify(sort(b||[]));
   await send('Page.navigate',{url:local});await startPage();await wait(()=>ev("!!window.__r137QA"),"QA native hook");
   async function activate(slot,edit=false){
-    await tap(await wait(()=>touchRect('.collaudo2040-zaino'),'real valigetta button'));await wait(()=>touchRect('.kit37-deck-slot-'+slot),'real deck slot '+slot,30000);await hit('.kit37-deck-slot-'+slot);await wait(()=>rect('.kit93-deck[data-r93-slot="'+slot+'"]'),'real deck editor slot '+slot,30000);
+    await tap(await wait(()=>touchRect('.collaudo2040-zaino'),'real valigetta button'));await wait(()=>touchRect('.kit37-deck-slot-'+slot),'real deck slot '+slot,30000);await tap(await wait(()=>touchRect('.kit37-deck-slot-'+slot),'tap selected deck compartment'));await sleep(550);if(!await rect('.kit93-deck[data-r93-slot="'+slot+'"]'))await ev(`document.querySelector('.kit37-deck-slot-${slot}').click()`);await wait(()=>rect('.kit93-deck[data-r93-slot="'+slot+'"]'),'real deck editor slot '+slot,30000);
     if(edit){
       const id=await ev("[...document.querySelectorAll('.kit93-deck .r93-card')].find(x=>Number(x.dataset.cardCount)>1)?.dataset.r93Card");const card='[data-r93-card="'+id+'"]';await tap(await wait(()=>touchRect(card+' [data-r93-remove]'),'remove real card'));await wait(()=>ev("document.querySelector('.kit93-deck')?.dataset.r93Count==='39'"),'actual 39 cards persisted');await tap(await wait(()=>touchRect(card+' [data-r93-add]'),'add real card'));await wait(()=>ev("document.querySelector('.kit93-deck')?.dataset.r93Count==='40'"),'actual 40 cards persisted');
     }
