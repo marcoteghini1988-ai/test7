@@ -1,0 +1,31 @@
+name: R142 final three native retry
+on:
+  push:
+    branches: [qa/r142-lock-motion-retry]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {city: fulmine, width: 393}
+          - {city: fulmine, width: 720}
+          - {city: ombra, width: 720}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            qa-r142
+      - run: node --check qa-r142/retry.mjs
+      - run: node qa-r142/retry.mjs /tmp/empty-stage qa-output
+        env:
+          R142_CITY: ${{ matrix.city }}
+          R142_WIDTH: ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r142-retry-${{ matrix.city }}-${{ matrix.width }}
+          path: qa-output/
