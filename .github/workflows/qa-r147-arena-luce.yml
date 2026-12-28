@@ -1,0 +1,51 @@
+name: R147 Luce star center and authored Vamor native QA
+on:
+  push:
+    branches: ['qa/r147-arena-luce']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa-r147-arena-luce
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch exact detached R146
+        run: |
+          BASE=2aae2733c4e8c602922e5e597407969d682a6dfb
+          mkdir -p candidate/campagna/{arena-luce,arene-elementali}
+          for p in asset-map.json campagna/arena-luce/room.js campagna/arena-luce/room.css campagna/arena-luce/encounter3d.js campagna/arene-elementali/encounter-cpu-r3.mjs campagna/arene-elementali/arena-annulus-r18.mjs; do curl -fsSL --retry 4 "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/dist-stage/$p" -o "candidate/$p"; done
+          ECLISSI_STAGE_ONLY=1 python3 qa-r147-arena-luce/install.py candidate | tee manifest.txt
+      - name: Native Luce city entry, star placement, real machine rotation and Vamor
+        env:
+          R132_WIDTH: ${{ matrix.width }}
+          R132_CITIES: luce
+          R132_PIN: 2aae2733c4e8c602922e5e597407969d682a6dfb
+          R143_PATCH: '1'
+          R144_PATCH: '1'
+          R145_PATCH: '1'
+          R132_AFTER: '1'
+        run: |
+          node qa-r147-arena-luce/qa.mjs candidate out
+          if [ "$R132_WIDTH" = 393 ]; then
+            R145_CPU=1 node qa-r147-arena-luce/qa.mjs candidate out-cpu
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r147-luce-${{ matrix.width }}
+          path: |
+            out/
+            out-cpu/
+            manifest.txt
+          retention-days: 7
