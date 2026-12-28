@@ -1,0 +1,33 @@
+name: R158 guardians actual native visual audit
+on:
+  push:
+    branches: [qa/r158-custodi-audit]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        room: [torre,casa]
+    steps:
+      - name: Fetch exact visual QA harness
+        run: |
+          mkdir -p candidate out
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/scripts/staging/r158-custodi/${{ matrix.room }}.mjs" -o qa.mjs
+          node --check qa.mjs
+      - name: Actual original actors, motion, dialogues, rewards and replay
+        env:
+          R140_WIDTH: ${{ matrix.width }}
+          R140_SHA: 607997b9765a14db1a96d79d17a1202a6fc8ac3f
+          R143_WIDTH: ${{ matrix.width }}
+          R158_SHA: 607997b9765a14db1a96d79d17a1202a6fc8ac3f
+        run: node qa.mjs candidate out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r158-current-${{ matrix.room }}-${{ matrix.width }}
+          path: out/
