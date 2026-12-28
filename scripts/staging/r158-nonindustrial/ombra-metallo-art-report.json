@@ -1,0 +1,146 @@
+[
+  {
+    "city": "ombra",
+    "id": 1,
+    "original": [
+      363,
+      869
+    ],
+    "new": [
+      667,
+      1517
+    ],
+    "portrait": [
+      667,
+      562
+    ],
+    "source": "94e35ab9-f61e-4ce1-a68d-8d8632b085e1",
+    "alpha_box": [
+      174,
+      10,
+      841,
+      1527
+    ],
+    "sourceBytes": 353438
+  },
+  {
+    "city": "ombra",
+    "id": 2,
+    "original": [
+      320,
+      859
+    ],
+    "new": [
+      593,
+      1516
+    ],
+    "portrait": [
+      593,
+      561
+    ],
+    "source": "82afcff3-a614-42d7-9fa2-340831e70edf",
+    "alpha_box": [
+      217,
+      7,
+      810,
+      1523
+    ],
+    "sourceBytes": 276330
+  },
+  {
+    "city": "ombra",
+    "id": 3,
+    "original": [
+      416,
+      875
+    ],
+    "new": [
+      732,
+      1513
+    ],
+    "portrait": [
+      732,
+      560
+    ],
+    "source": "e43a489e-34ad-4d2b-88c2-e3b40068062b",
+    "alpha_box": [
+      136,
+      10,
+      868,
+      1523
+    ],
+    "sourceBytes": 403038
+  },
+  {
+    "city": "metallo",
+    "id": 1,
+    "original": [
+      305,
+      828
+    ],
+    "new": [
+      553,
+      1508
+    ],
+    "portrait": [
+      553,
+      601
+    ],
+    "source": "c6960c01-ead3-4e1a-9267-57e5e338f2c2",
+    "alpha_box": [
+      229,
+      11,
+      782,
+      1519
+    ],
+    "sourceBytes": 310218
+  },
+  {
+    "city": "metallo",
+    "id": 2,
+    "original": [
+      323,
+      828
+    ],
+    "new": [
+      606,
+      1501
+    ],
+    "portrait": [
+      606,
+      598
+    ],
+    "source": "2db811c7-9280-4652-9687-bfcdb492a297",
+    "alpha_box": [
+      198,
+      11,
+      804,
+      1512
+    ],
+    "sourceBytes": 296736
+  },
+  {
+    "city": "metallo",
+    "id": 3,
+    "original": [
+      311,
+      831
+    ],
+    "new": [
+      574,
+      1500
+    ],
+    "portrait": [
+      574,
+      599
+    ],
+    "source": "c425fdd0-64fb-4b30-844f-dbc450f92e4c",
+    "alpha_box": [
+      223,
+      16,
+      797,
+      1516
+    ],
+    "sourceBytes": 287330
+  }
+]

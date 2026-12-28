@@ -1,0 +1,32 @@
+name: R158 high-definition residents regional native QA
+on:
+  push:
+    branches: [qa/r158-nonindustrial-B-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        city: [acqua,ombra,metallo,ghiaccio,vento]
+    steps:
+      - name: Fetch exact QA harness
+        run: |
+          mkdir -p candidate
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/scripts/staging/r158-nonindustrial/qa-B.mjs" -o qa.mjs
+          node --check qa.mjs
+      - name: True city map entry, HD custodians, dialogue and arena doors
+        env:
+          R134_WIDTH: ${{ matrix.width }}
+          R158_CITY: ${{ matrix.city }}
+          R134_SHA: c725bc7a66ddb39a455cd10924b719221082ef62
+        run: node qa.mjs candidate out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r158-nonindustrial-${{ matrix.city }}-${{ matrix.width }}
+          path: out/
