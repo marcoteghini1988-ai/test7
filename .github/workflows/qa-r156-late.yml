@@ -1,4 +1,4 @@
-name: R156 native fragment rewards late V4 final
+name: R156 native fragments V5 late Fold and narrow smoke
 on:
   push:
     branches: [qa/r156-cities-late]
@@ -8,8 +8,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [393,720]
-        city: [fuoco,terra,gravita]
+        include:
+          - width: 720
+            city: fuoco
+          - width: 720
+            city: terra
+          - width: 720
+            city: gravita
+          - width: 393
+            city: terra
     timeout-minutes: 14
     steps:
       - uses: actions/setup-node@v4
@@ -18,7 +25,7 @@ jobs:
       - run: |
           curl -fsSL --retry 7 --retry-all-errors 'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/scripts/staging/r156-cities-late/qa.mjs' -o qa.mjs
           node --check qa.mjs
-          R134_SHA='704fab605d4ba1361dfbea8b55aa3948a8b15879' R134_WIDTH=${{ matrix.width }} R134_CITIES=${{ matrix.city }} node qa.mjs /tmp/empty-r156 evidence
+          R134_SHA='63bcff428dc254aa2f0e7b541fec1f4a744ce288' R134_WIDTH=${{ matrix.width }} R134_CITIES=${{ matrix.city }} node qa.mjs /tmp/empty-r156 evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:

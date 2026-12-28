@@ -111,7 +111,7 @@ function mount(config){const {city,dialog}=config;
  }
  async function hinge(i){const c=canvases[i],a=decoded[i];if(opened[i]){paint(c,a,1);return true;}const ticket=++token;window.EclissiRewardFx?.chestOpen('fragment-'+city+'-'+i);return new Promise(resolve=>{let elapsed=0,last=null;function tick(now){if(dead||ticket!==token||!isActive()){resolve(false);return;}if(last!==null)elapsed+=Math.min(34,Math.max(0,now-last));last=now;let t=motion.matches?1:Math.min(1,elapsed/1080);paint(c,a,t*t*(3-2*t));if(t<1)raf=requestAnimationFrame(tick);else {opened[i]=true;resolve(true);}}raf=requestAnimationFrame(tick);});}
  async function open(i){if(!isActive()||busy()||!ready)return;lastSource=chests[i];working=true;packReady=false;refresh();const ok=await hinge(i);if(!ok||dead){working=false;refresh();return;}
-  if(i===1){working=false;packReady=true;refresh();pack.animate([{transform:'translate(-50%,-40%) scale(.55)',opacity:0},{transform:'translate(-50%,-100%) scale(1)',opacity:1}],{duration:motion.matches?30:550,fill:'both'});window.EclissiRewardFx?.play('reveal');pack.focus({preventScroll:true});return;}
+  if(i===1){working=false;packReady=true;refresh();pack.firstElementChild.animate([{transform:'translateY(60%) scale(.55)',opacity:0},{transform:'translateY(0) scale(1)',opacity:1}],{duration:motion.matches?30:550,fill:'none'});window.EclissiRewardFx?.play('reveal');pack.focus({preventScroll:true});return;}
   receiving=true;const r=await claim('prisms');receiving=false;working=false;if(dead||!isActive()){refresh();return;}if(!r?.ok||r.prisms!==10){notice('Premio non disponibile. Chiudi e riprova.');return;}showPrisms(r);
  }
  // Intercept native dialog cancel before its local return handler while reward
