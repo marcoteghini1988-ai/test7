@@ -1,0 +1,25 @@
+name: R143 guarded replay verification
+on:
+  push:
+    branches: [qa/r143-specchi-replay]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir -p dist-stage/campagna/specchi
+          BASE=6a50f3a10292ea8621f9dc5667377116321666f9
+          for p in campagna/specchi/casa.js campagna/specchi/casa.css asset-map.json; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/dist-stage/$p" -o "dist-stage/$p"; done
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/qa-r143-specchi/install.py" -o install.py
+          ECLISSI_STAGE_ONLY=1 python install.py dist-stage
+          node --check dist-stage/campagna/specchi/casa.js
+          sha256sum install.py
+          test "$(git hash-object 'dist-stage/campagna/specchi/casa.js')" = "c6149dca5d278f1ee409e1c1311544600140013e"
+          test "$(git hash-object 'dist-stage/campagna/specchi/casa.css')" = "a57f25faf3b3565bbefa3d76036432a0e0f8d25f"
+          test "$(git hash-object 'dist-stage/asset-map.json')" = "23641bbdd5ecf908438664ab7ab7ce6a3e03ff22"
+          test "$(git hash-object 'dist-stage/campagna/specchi/r143-elara-pose.webp')" = "125d45b0355e65c0fb7584e269f407d87ed4aa28"
+          test "$(git hash-object 'dist-stage/campagna/specchi/r143-orin-pose.webp')" = "a858a176e1c5269e5754200d81471d8fdf59578e"
+          test "$(git hash-object 'dist-stage/campagna/specchi/r143-nessa-pose.webp')" = "04bbcd7f6cf268a956be559fda40ac342a116808"
+          echo 'All six entries byte-identical'
