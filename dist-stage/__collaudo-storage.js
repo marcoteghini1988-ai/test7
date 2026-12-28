@@ -5,6 +5,19 @@
  const finale=!progression&&(()=>{try{if(parent!==window&&parent.__eclissiStageStorage===true)return parent.__eclissiFinaleTrial===true;}catch{}return new URLSearchParams(location.search).get('finale')==='1';})();
  const scope=progression?'eclissi:collaudo-gioco:progressione:v1:':finale?'eclissi:collaudo-gioco:finale:v1:':'eclissi:collaudo-gioco:v1:';
  if(window.__eclissiStageStorage)return;
+ // R147: visual policy is local to this document; no state or handlers changed.
+ const r147Style=document.createElement('style');r147Style.id='eclissi-r147-tap-feedback';r147Style.textContent=`
+/* R147 — keep native Android/WebKit tap rectangles out of every scene.
+   Explicit game controls keep their normal backgrounds, pressed states and
+   keyboard focus. World objects use their own relief / silhouette instead. */
+:root,:root *,:root *::before,:root *::after{-webkit-tap-highlight-color:transparent!important}
+:root body :is(#strutture button.edificio,#personaggi button.persona,main:not(.interior) button[data-edificio-home],button.r112-fallback-building,button.shg-resident,button.vt-resident-sprite,button.cf68-worker,button.fd70-worker,button.f1-r132-custode,button.tf-presenza,button.loggia-custode,button.ib-actor,button.tr-actor,button.wl-resident,button.lsc-custode-hit,button.pendolo-custode):focus{outline:none!important;outline-offset:0!important}
+:root body :is(#strutture button.edificio,#personaggi button.persona,main:not(.interior) button[data-edificio-home],button.r112-fallback-building,button.shg-resident,button.vt-resident-sprite,button.cf68-worker,button.fd70-worker,button.f1-r132-custode,button.tf-presenza,button.loggia-custode,button.ib-actor,button.tr-actor,button.wl-resident,button.lsc-custode-hit,button.pendolo-custode):focus-visible{filter:drop-shadow(0 0 2px #f7e5b3) drop-shadow(0 1px 3px #8f6e2d99)!important}
+:root body #serrature button.serratura:focus-visible{outline-color:#f7e5b3!important}
+:root body .collaudo2040-map .collaudo2040-hotspot:not([aria-current=location]):is(:hover,:focus-visible){background:transparent!important;outline-color:#fff0bd!important}
+@media (hover:none),(pointer:coarse){:root body .collaudo2040-map .collaudo2040-hotspot:not([aria-current=location]):hover:not(:focus-visible){outline:0!important;background:transparent!important}}
+`;
+ (document.head||document.documentElement).append(r147Style);
  const marker=Symbol.for(scope);
  const fleetKey='eclissi_fleet_collection_v2', cap=1_000_000_000, headroom=999_000_000;
  const migratedKey=scope+'finite-base-credits:v1';

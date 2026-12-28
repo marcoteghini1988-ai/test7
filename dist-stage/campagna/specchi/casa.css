@@ -310,3 +310,19 @@
 .r133-specchi .r133-treasures[data-r146-reveal=true] button.r143-reward:not([hidden]) img{animation:r146-reveal .46s ease-out both}
 @keyframes r146-reveal{from{opacity:0;filter:brightness(1.7) drop-shadow(0 0 7px #fff3bd)}to{opacity:1;filter:drop-shadow(0 1px 2px #50351dc4)}}
 @media (prefers-reduced-motion:reduce){.r133-specchi .r143-pose,.r133-specchi .r133-treasures[data-r146-reveal=true] button.r143-reward img{animation:none!important;background-position:0 0}}
+
+/* R147: guardian hit surface is transparent during tap, hover and focus.
+   Any keyboard-only indication follows alpha of the standing figure. */
+#casa-degli-specchi.r133-specchi button.r133-guardian,
+#casa-degli-specchi.r133-specchi button.r133-guardian:is(:hover,:focus,:active){
+ -webkit-tap-highlight-color:transparent!important;appearance:none!important;-webkit-appearance:none!important;
+ background:transparent!important;box-shadow:none!important;border:0!important;outline:0!important;outline-offset:0!important;
+}
+#casa-degli-specchi.r133-specchi button.r133-guardian:focus-visible :is(.r133-person-art,.r143-pose){
+ filter:drop-shadow(0 1px 2px #251c1266) drop-shadow(0 0 2px #ffedb9) drop-shadow(0 0 3px #bd9445a6)
+}
+#casa-degli-specchi.r133-specchi button.r133-guardian:active:not(:disabled) :is(.r133-person-art,.r143-pose){
+ filter:drop-shadow(0 2px 2px #251c1266) brightness(1.055)
+}
+#casa-degli-specchi.r133-specchi button:is(.r133-gate,.r143-reward){-webkit-tap-highlight-color:transparent!important}
+#casa-degli-specchi.r133-specchi button:is(.r133-gate,.r143-reward):focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
