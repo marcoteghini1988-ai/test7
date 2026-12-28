@@ -73,3 +73,38 @@ button.r127-crypt-curator::before,button.r127-crypt-curator::after{content:none!
 button.r127-crypt-curator:focus-visible img {filter:drop-shadow(0 0 3px #f7e9be) drop-shadow(0 2px 1px #1c1c23aa)}
 .r128-iva-inside-wrap{position:fixed;inset:0;z-index:420;background:#06121b99;display:grid;place-items:center;touch-action:manipulation;isolation:isolate}
 .r128-iva-inside{overflow:visible}
+
+/* R136: jewels seat in actual stone recesses, energise their engraved route,
+   then the existing bronze leaves slide apart to reveal the real interior. */
+.r127-door-socket{isolation:isolate;-webkit-tap-highlight-color:transparent}
+.r127-door-socket[data-r127-inserted=true] img{filter:drop-shadow(0 1px 2px #000b) drop-shadow(0 0 4px var(--gem-ink));animation:none}
+.r127-door-socket[data-r127-inserted=true]::before{content:"";position:absolute;inset:12%;border-radius:50%;box-shadow:0 0 7px var(--gem-ink), inset 0 0 5px var(--gem-ink);opacity:.56;z-index:-1}
+.r127-door-socket.r136-seating img{animation:r136-seat .65s cubic-bezier(.22,.62,.48,1) both}
+.r127-door-socket.r136-seating::after{content:"";position:absolute;inset:16%;border:1.5px solid var(--gem-ink);border-radius:50%;box-shadow:0 0 9px var(--gem-ink);pointer-events:none;animation:r136-wave .78s ease-out both}
+@keyframes r136-seat{0%{transform:scale(1.13) translateY(-4%);filter:drop-shadow(0 0 12px var(--gem-ink))}45%{transform:scale(.88) translateY(3%)}100%{transform:scale(1);filter:drop-shadow(0 1px 2px #000b) drop-shadow(0 0 4px var(--gem-ink))}}
+@keyframes r136-wave{0%{opacity:1;transform:scale(.75)}100%{opacity:0;transform:scale(1.65)}}
+.r136-door-conduits{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;mix-blend-mode:screen;overflow:visible}
+.r136-conduit{opacity:0;fill:none;stroke:var(--gem-ink);stroke-width:.35;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2px var(--gem-ink));stroke-dasharray:110;stroke-dashoffset:110}
+.r127-crypt-gate[data-r136-charge=true][data-r127-open=false] .r136-conduit[data-lit=yes]{animation:r136-flow .88s ease-out var(--r136-delay) both}
+.r127-crypt-gate[data-r127-open=true] .r136-conduit{opacity:0;transition:opacity .24s}
+@keyframes r136-flow{0%{opacity:0;stroke-dashoffset:110}15%{opacity:.7}70%{opacity:.93;stroke-dashoffset:0}100%{opacity:.5;stroke-dashoffset:0}}
+.r136-door-seam{position:absolute;left:50%;top:1%;bottom:1%;width:2px;transform:translateX(-50%);z-index:3;opacity:0;background:#fff2ba;box-shadow:0 0 10px 4px #ffe2a8,0 0 24px 12px #fff3ae80;pointer-events:none}
+.r127-crypt-gate[data-r136-charge=true] .r136-door-seam{animation:r136-unseal 1.65s ease-in-out both}
+@keyframes r136-unseal{0%,34%{opacity:0;transform:translateX(-50%) scaleY(.02)}63%{opacity:1;transform:translateX(-50%) scaleY(1)}100%{opacity:0;transform:translateX(-50%) scaleY(1)}}
+.r127-door-leaf{transition-duration:1.4s;box-shadow:inset 0 0 1px #321f14}
+.r127-crypt-gate[data-r127-open=true] .r127-door-depth{animation:r136-depth 1.4s cubic-bezier(.3,.04,.22,1) both}
+@keyframes r136-depth{from{filter:brightness(.5)}to{filter:brightness(1)}}
+.r127-crypt-gem-tray>div{height:40px}
+.r127-tray-gem{height:38px;flex-basis:40px;-webkit-tap-highlight-color:transparent}
+.r127-crypt-gate[data-r136-replay=true] .r127-crypt-gem-tray small::before{content:"Prova • "}
+@media(prefers-reduced-motion:reduce){.r136-conduit,.r136-door-seam,.r127-door-socket.r136-seating img,.r127-door-socket.r136-seating::after,.r127-door-depth{animation-duration:.01ms!important;transition:none!important}}
+
+.r136-order-test{font-size:12px;max-width:320px;margin:3px auto;color:#e8d1a3}
+.crypt-look[data-r136-finale=rotating],.crypt-look[data-r136-finale=opening]{cursor:wait}
+.crypt-look .r136-fallback-secret{display:none;background:linear-gradient(90deg,#514134,#77624b,#514134);border:4px solid #a68b6b;box-shadow:inset 0 0 12px #000b;overflow:hidden}
+.crypt-look[data-r136-finale] .r136-fallback-secret{display:block}
+.r136-fallback-secret-depth{position:absolute;inset:10% 12% 0;background:linear-gradient(#121415,#38342c 80%,#171c1b);border:3px inset #c3a16a}
+.r136-fallback-secret-leaf{position:absolute;top:10%;bottom:0;width:38%;background:repeating-linear-gradient(0deg,#51412f 0 1%,#76654c 1% 26%,#a28b64 26% 27%);box-shadow:inset 0 0 0 2px #ad945f;transition:transform 1.35s ease-in-out}
+.r136-fallback-secret-leaf.left{left:12%}.r136-fallback-secret-leaf.right{right:12%}
+.crypt-look:is([data-r136-finale=opening],[data-r136-finale=settled]) .r136-fallback-secret-leaf.left{transform:translateX(-104%)}
+.crypt-look:is([data-r136-finale=opening],[data-r136-finale=settled]) .r136-fallback-secret-leaf.right{transform:translateX(104%)}
