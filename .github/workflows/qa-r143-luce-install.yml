@@ -1,0 +1,42 @@
+name: R143 isolated Luce stage replay
+on:
+  push:
+    branches: [qa/r143-luce-install]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/staging/r143-central-luce/
+            /dist-stage/campagna/centrali/r134-crew.mjs
+            /dist-stage/asset-map.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: r143-luce-motion
+          run-id: 52282565643
+          github-token: ${{ github.token }}
+          path: r143-luce-motion
+      - run: |
+          ECLISSI_STAGE_ONLY=1 node scripts/staging/r143-central-luce/install.mjs dist-stage r143-luce-motion
+          node --check dist-stage/campagna/centrali/r134-crew.mjs
+          git add --sparse dist-stage/asset-map.json dist-stage/campagna/centrali/r134-crew.mjs dist-stage/campagna/centrali/r143-luce
+          git config user.name "QA visual assets"
+          git config user.email "qa@users.noreply.github.com"
+          git commit -m "R143 localized Luce whole-pose corrected technicians (isolated)"
+          git push origin HEAD:refs/heads/qa/r143-luce-candidate
+          git rev-parse HEAD > r143-luce-motion/candidate.txt
+          git rev-parse HEAD^{tree} >> r143-luce-motion/candidate.txt
+          git ls-tree -r HEAD dist-stage/asset-map.json dist-stage/campagna/centrali/r134-crew.mjs dist-stage/campagna/centrali/r143-luce > r143-luce-motion/manifest.txt
+          sha256sum scripts/staging/r143-central-luce/install.mjs > r143-luce-motion/installer-sha.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r143-luce-candidate-manifest
+          path: |
+            r143-luce-motion/*txt
+            r143-luce-motion/metrics.json
