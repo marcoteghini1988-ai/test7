@@ -1,0 +1,30 @@
+name: R155 Rimessa actual native chests and one-time rewards
+on:
+  push:
+    branches: [qa/r155-rimessa-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - name: Fetch exact native QA harness
+        run: |
+          mkdir -p candidate
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/scripts/staging/r155-rimessa/qa.mjs" -o qa.mjs
+          node --check qa.mjs
+      - name: Real map entry, rigid chests, wallet receipts and replay
+        env:
+          R134_WIDTH: ${{ matrix.width }}
+          R134_SHA: 56eef1d247b36b598a34dac738a0c7c1207c7575
+        run: node qa.mjs candidate out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r155-rimessa-${{ matrix.width }}
+          path: out/
