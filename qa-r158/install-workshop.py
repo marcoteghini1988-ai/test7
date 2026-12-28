@@ -65,7 +65,7 @@ for p in dst.rglob('*'):
  if not p.is_file():continue
  key=str(p.relative_to(base));mime='application/json' if p.suffix=='.json' else 'image/webp'
  assert key not in m['shared']
- if key in m['paths']:assert m['paths'][key]==mime
+ if key in m['paths']:assert m['paths'][key].split(';')[0]==mime
  else:m['paths'][key]=mime
 f.write_text(json.dumps(m,separators=(',',':'),ensure_ascii=False)+'\n')
 print('R158 workshop ready:',cities)
