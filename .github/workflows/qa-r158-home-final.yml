@@ -1,0 +1,31 @@
+name: R158 Home noncombat residents final exact native QA
+on:
+  push:
+    branches: [qa/r158-home-custodi-final]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        scene: [home,iva]
+    steps:
+      - name: Fetch exact visual QA harness
+        run: |
+          mkdir -p candidate out
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/scripts/staging/r158-home-custodi/${{ matrix.scene }}.mjs" -o qa.mjs
+          node --check qa.mjs
+      - name: Actual HD Mira, Ada monitoring and Iva native guide
+        env:
+          R128_WIDTH: ${{ matrix.width }}
+          R128_COMBINED_PIN: d8e37a84dbc7c8a937967ad472e0d0971cb3e99f
+        run: node qa.mjs candidate out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r158-final-home-${{ matrix.scene }}-${{ matrix.width }}
+          path: out/
