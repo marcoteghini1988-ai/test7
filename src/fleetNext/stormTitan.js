@@ -2,7 +2,7 @@ export const titanArt=(_rarity,view,root='/assets')=>
  root+'/support-machines/storm-titan/legendary-'+view+'.webp';
 
 export const titanLines=it=>it?[
- 'Quando il Titano viene distrutto, i fulmini',
+ 'Quando il Mammut viene distrutto, i fulmini',
  'mandano negli scarti dei rispettivi proprietari',
  'il Personaggio e tutte le carte Robot Attack',
  'attive sul campo avversario.'

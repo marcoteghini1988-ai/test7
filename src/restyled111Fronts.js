@@ -4860,7 +4860,7 @@ const faces={
  "ET-RADIANT-EQ-C": {
   "it": {
    "locale": "it",
-   "name": "Alba Celeste",
+   "name": "Luce dell’Alba",
    "category": "TERRENO",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",
@@ -4886,7 +4886,7 @@ const faces={
   },
   "en": {
    "locale": "en",
-   "name": "Celestial Dawn",
+   "name": "Dawnlight Field",
    "category": "TERRAIN",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",
@@ -4914,7 +4914,7 @@ const faces={
  "ET-RADIANT-EQ-R": {
   "it": {
    "locale": "it",
-   "name": "Alba Celeste",
+   "name": "Luce dell’Alba",
    "category": "TERRENO",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",
@@ -4940,7 +4940,7 @@ const faces={
   },
   "en": {
    "locale": "en",
-   "name": "Celestial Dawn",
+   "name": "Dawnlight Field",
    "category": "TERRAIN",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",
@@ -4968,7 +4968,7 @@ const faces={
  "ET-RADIANT-EQ-E": {
   "it": {
    "locale": "it",
-   "name": "Alba Celeste",
+   "name": "Luce dell’Alba",
    "category": "TERRENO",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",
@@ -4994,7 +4994,7 @@ const faces={
   },
   "en": {
    "locale": "en",
-   "name": "Celestial Dawn",
+   "name": "Dawnlight Field",
    "category": "TERRAIN",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",
@@ -5022,7 +5022,7 @@ const faces={
  "ET-RADIANT-EQ-L": {
   "it": {
    "locale": "it",
-   "name": "Alba Celeste",
+   "name": "Luce dell’Alba",
    "category": "TERRENO",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",
@@ -5048,7 +5048,7 @@ const faces={
   },
   "en": {
    "locale": "en",
-   "name": "Celestial Dawn",
+   "name": "Dawnlight Field",
    "category": "TERRAIN",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",
@@ -5076,7 +5076,7 @@ const faces={
  "ET-VOID-EQ-C": {
   "it": {
    "locale": "it",
-   "name": "Eclisse Profonda",
+   "name": "Campo di Penombra",
    "category": "TERRENO",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",
@@ -5102,7 +5102,7 @@ const faces={
   },
   "en": {
    "locale": "en",
-   "name": "Deep Eclipse",
+   "name": "Penumbra Field",
    "category": "TERRAIN",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",
@@ -5130,7 +5130,7 @@ const faces={
  "ET-VOID-EQ-R": {
   "it": {
    "locale": "it",
-   "name": "Eclisse Profonda",
+   "name": "Campo di Penombra",
    "category": "TERRENO",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",
@@ -5156,7 +5156,7 @@ const faces={
   },
   "en": {
    "locale": "en",
-   "name": "Deep Eclipse",
+   "name": "Penumbra Field",
    "category": "TERRAIN",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",
@@ -5184,7 +5184,7 @@ const faces={
  "ET-VOID-EQ-E": {
   "it": {
    "locale": "it",
-   "name": "Eclisse Profonda",
+   "name": "Campo di Penombra",
    "category": "TERRENO",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",
@@ -5210,7 +5210,7 @@ const faces={
   },
   "en": {
    "locale": "en",
-   "name": "Deep Eclipse",
+   "name": "Penumbra Field",
    "category": "TERRAIN",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",
@@ -5238,7 +5238,7 @@ const faces={
  "ET-VOID-EQ-L": {
   "it": {
    "locale": "it",
-   "name": "Eclisse Profonda",
+   "name": "Campo di Penombra",
    "category": "TERRENO",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",
@@ -5264,7 +5264,7 @@ const faces={
   },
   "en": {
    "locale": "en",
-   "name": "Deep Eclipse",
+   "name": "Penumbra Field",
    "category": "TERRAIN",
    "accent": "#96f0b0",
    "labelColor": "#96f0b0",

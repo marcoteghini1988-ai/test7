@@ -46,13 +46,13 @@ const MODELS=Object.freeze([
     "radiant",
     "Piana Elioradente",
     "Cupola Radiante",
-    "Alba Celeste"
+    "Luce dell’Alba"
   ],
   [
     "void",
     "Vortice delle Tenebre",
     "Velo del Vuoto",
-    "Eclisse Profonda"
+    "Campo di Penombra"
   ],
   [
     "metallic",

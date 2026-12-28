@@ -6,8 +6,8 @@
   "background": "art/territorio.webp",
   "wideBackground": "art/largo.webp",
   "boss": {
-    "name": "Event Horizon",
-    "machine": "Event Horizon"
+    "name": "Nucleo del Collasso",
+    "machine": "Nucleo del Collasso"
   },
   "landmarks": [
     {

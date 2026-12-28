@@ -8,8 +8,8 @@ const rows=[
  ['ionic','Lightning','Fulmine','fulmine',0x292344,0x3c487d,0x9cc7ff,0xfcfe92,'ionic',['Ionic Arc Storm','Faraday Cage','Thunderbolt Core']],
  ['mineral','Earth','Terra','terra',0x241f1b,0x775b36,0xcf9a4f,0xecd19b,'geology',['Seismic Fault','Basalt Fortress','Heart of the Planet']],
  ['aerial','Wind','Vento','vento',0x153c46,0x407b85,0xb4eedb,0xf1fff9,'wind',['Stellar Cyclone','Wind Barrier','Turbulent Horizon']],
- ['radiant','Light','Luce','luce',0x564324,0xb1a56b,0xffdb78,0xffffff,'solar',['Solar-Radiant Plain','Radiant Dome','Celestial Dawn']],
- ['void','Shadow','Ombra','ombra',0x140e2e,0x351b52,0x9762ee,0xe3c1ff,'void',['Vortex of Darkness','Veil of the Void','Deep Eclipse']],
+ ['radiant','Light','Luce','luce',0x564324,0xb1a56b,0xffdb78,0xffffff,'solar',['Solar-Radiant Plain','Radiant Dome','Dawnlight Field']],
+ ['void','Shadow','Ombra','ombra',0x140e2e,0x351b52,0x9762ee,0xe3c1ff,'void',['Vortex of Darkness','Veil of the Void','Penumbra Field']],
  ['metallic','Metal','Metallo','metallo',0x212f3b,0x73808b,0x9de1ee,0xdef5ff,'metal',['Titanium Rain','Ferrous Fortress','Mechanical Citadel']],
  ['gravity','Gravity','Gravità','gravita',0x251d48,0x4e4c82,0xbd8aff,0xf3d7ff,'orbit',['Gravity Well','Orbital Shield','Controlled Singularity']]
 ];

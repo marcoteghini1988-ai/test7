@@ -222,7 +222,7 @@ export function CryptRoom({frame,words,noScene,inside,hidden,enter,close,cityPat
  const [shown,reveal]=useState(false);
  React.useLayoutEffect(()=>{if(!inside||hidden)reveal(false)},[inside,hidden]);
  const ring=true,[index,choose]=useState(0),[focus,zoom]=useState(false);
- const st=stations[index],trial=!!reset;
+ const st=stations[index],trial=!!reset,guardianName=st.guardian.motherId==='L-GRAVITY'&&words.lang!=='it'?'Collapse Core':st.guardian.name;
  const plot=useExteriorPlot(frame,trial&&!noScene);
  useEffect(()=>{
   if(!inside)return;
@@ -237,7 +237,7 @@ export function CryptRoom({frame,words,noScene,inside,hidden,enter,close,cityPat
   action(st);
  }
  const facade=<Facade ring={ring} stations={stations}/>;
- const state=st.motherPlaced?st.guardian.name:st.job?t[5]+' · '+Math.ceil(st.remainingMs/1000)+' s':st.restored?t[3]:t[4];
+ const state=st.motherPlaced?guardianName:st.job?t[5]+' · '+Math.ceil(st.remainingMs/1000)+' s':st.restored?t[3]:t[4];
  if(hidden)return null;
  return <>
  {(!inside||!shown)&&<>
@@ -254,12 +254,12 @@ export function CryptRoom({frame,words,noScene,inside,hidden,enter,close,cityPat
   <header><TrialButton aria-label={words.returnVillage} directTouch={noScene} onClick={()=>{zoom(false);close()}}>‹ {words.returnVillage}</TrialButton></header>
   <div className="crypt-direction">‹　{t[2]}　›</div>
   <footer>
-   <div aria-live="polite"><strong>{index+1}/10 · {st.guardian.name}</strong>
+   <div aria-live="polite"><strong>{index+1}/10 · {guardianName}</strong>
    <div>{!st.motherPlaced&&(trial||!st.job)&&state}</div></div>
-   {!trial?controls(st,t,<TrialButton directTouch className="crypt-key" onClick={act}>{st.motherPlaced?t[focus?9:8]:st.restored?t[7]+' '+st.guardian.name:t[6]}</TrialButton>):<>
+   {!trial?controls(st,t,<TrialButton directTouch className="crypt-key" onClick={act}>{st.motherPlaced?t[focus?9:8]:st.restored?t[7]+' '+guardianName:t[6]}</TrialButton>):<>
    {st.guardian.designPending&&(st.restored||!st.territoryUnlocked)?<p>{t[11]}</p>:!st.territoryUnlocked?<p>{t[10]} {stations.findIndex(s=>!s.completed)+1}</p>:
     st.job?<progress max="4000" value={4000-st.remainingMs} aria-label={t[5]}/>:
-    <TrialButton directTouch className="crypt-key" onClick={act}>{st.motherPlaced?t[focus?9:8]:st.restored?t[7]+' '+st.guardian.name:t[6]}</TrialButton>}
+    <TrialButton directTouch className="crypt-key" onClick={act}>{st.motherPlaced?t[focus?9:8]:st.restored?t[7]+' '+guardianName:t[6]}</TrialButton>}
    <small>{t[12]}</small></>}
   </footer>
  </section>}

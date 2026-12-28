@@ -31,7 +31,7 @@ export const SUPPORT_SKILL_LABELS=Object.freeze({
  'normal-boost':'Aumento attacchi normali',
  'special-boost':'Aumento Attacco Speciale',
  'energy-discount':'Raffreddamento rapido',
- 'death-storm':'Tempesta finale',
+ 'death-storm':'Scarica alla distruzione',
  'death-energy':'Conversione Energetica'
 });
 export const SUPPORT_SKILL_DESCRIPTIONS=Object.freeze({
@@ -205,7 +205,7 @@ export function settleIndependentSupportDamage(b,attackerWho=null){
     enemy.attackSlots=[];
     enemy.stagedComboCards=[];
     events.push(note(b,who,'support-death',e.name+
-     ' scatena Tempesta finale su Personaggio e Robot Attack avversari',
+     ' scatena Scarica alla distruzione su Personaggio e Robot Attack avversari',
      {skillId:'death-storm',clearedAttacks:robots.length||previousAttacks.length,
       clearedCharacter:!!commander}));
    }

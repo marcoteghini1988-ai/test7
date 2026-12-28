@@ -61,11 +61,11 @@ export default function SupportMachineCard({model,rarity='Comune'}){
   ...arkLines(it).map((line,i)=>[3560+96*i,85,line,i>=3?'#ffd690':'#fff']),
   [4248,102,(it?rarity:grade).toUpperCase()]
  ]:titan?[
-  [451,it?111:136,it?'TITANO DELLA TEMPESTA':'STORM TITAN'],
+  [451,it?111:136,it?'MAMMUT DI BASALTO':'BASALT MAMMOTH'],
   [731,82,it?'TERRA':'EARTH','#bcefff'],
   [2925,it?62:81,it?'MACCHINA DI SUPPORTO':'SUPPORT MACHINE'],
   [3180,114,'HP '+supportHpAtLevel(9,level)],
-  [3443,92,it?'TEMPESTA FINALE':'FINAL STORM','#bcefff'],
+  [3443,92,it?'SCARICA ALLA DISTRUZIONE':'DESTRUCTION DISCHARGE','#bcefff'],
   ...titanLines(it).map((line,i)=>[3578+113*i,96,line,i===2?'#ffd690':'#fff']),
   [4248,102,(it?rarity:grade).toUpperCase()]
  ]:thorn?[

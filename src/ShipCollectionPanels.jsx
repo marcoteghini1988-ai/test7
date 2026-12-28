@@ -292,23 +292,23 @@ export function ApprovedMachineAlbum({onRedeemMythic,onExitLibrary}={}){
   const native=collectibleMotherMinimumRarity(g.motherId);
   for(const rarity of SHIP_RARITIES.filter(r=>rarityIndex(r)>=rarityIndex(native))){
    const owned=ships.cards.filter(x=>x.shipId===g.motherId&&x.rarita===rarity).length;
-   entries.push({id:'mother:'+g.motherId+':'+rarity,kind:'mother',model:g.motherId,rarity,name:g.name,owned,discovered:motherRarityDiscovered(ships,g.motherId,rarity)});
+   entries.push({id:'mother:'+g.motherId+':'+rarity,kind:'mother',model:g.motherId,rarity,name:locale==='en'&&g.motherId==='L-GRAVITY'?'Collapse Core':g.name,owned,discovered:motherRarityDiscovered(ships,g.motherId,rarity)});
   }
  }
  for(const model of SUPPORT_CATALOG.filter(x=>Object.values(APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT_LOCAL).includes(x.shipModelId))){
   for(const rarity of SHIP_RARITIES.filter(r=>rarityIndex(r)>=rarityIndex(model.rarita))){
    const owned=support.owned.filter(x=>x.supportId===model.id&&x.rarita===rarity).length;
-   entries.push({id:'support:'+model.id+':'+rarity,kind:'support',model:model.shipModelId,rarity,name:model.name,owned,discovered:supportRarityDiscovered(support,model.id,rarity)});
+   entries.push({id:'support:'+model.id+':'+rarity,kind:'support',model:model.shipModelId,rarity,name:locale==='en'&&model.shipModelId==='L03'?'Basalt Mammoth':model.name,owned,discovered:supportRarityDiscovered(support,model.id,rarity)});
   }
  }
  for(const card of PREBOSS_CARDS)entries.push({id:card.id,kind:'preboss',name:card.name[locale==='it'?'it':'en'],front:card.fronts[locale==='it'?'it':'en'].replace(/^\/assets/,root),owned:fleet.owned[card.id]||0});
  const regularIds=new Set(entries.map(e=>e.id));
- for(const c of OFFICIAL_CARD_CATALOG)if(!regularIds.has(c.id)&&!GUARDIAN_COMBO_BY_ID[c.id])entries.push({id:c.id,kind:'generic',category:categoryOf(c),name:locale==='it'?(c.nome||c.name):(c.name||c.nome),front:cardDisplayFacePath(c.id),owned:fleet.owned[c.id]||0});
+ for(const c of OFFICIAL_CARD_CATALOG)if(!regularIds.has(c.id)&&!GUARDIAN_COMBO_BY_ID[c.id])entries.push({id:c.id,kind:'generic',category:categoryOf(c),name:locale==='it'?(c.nome||c.name):(/^ET-VOID-EQ-[CREL]$/.test(c.id)?'Penumbra Field':/^ET-RADIANT-EQ-[CREL]$/.test(c.id)?'Dawnlight Field':c.name||c.nome),front:cardDisplayFacePath(c.id),owned:fleet.owned[c.id]||0});
  for(const c of GUARDIAN_COMBO_CARDS.filter(x=>!x.mythic))entries.push({id:c.id,kind:'guardian',name:locale==='it'?c.nome:c.name,front:guardianComboFacePath(c.id,locale),owned:fleet.owned[c.id]||0});
  // Display only. Append so existing album numbers stay stable.
  if(onExitLibrary)for(const c of FUSION_PAIR_CARDS){
   if(hasFusion40(c.id)&&!entries.some(e=>e.id===c.id))
-   entries.push({id:c.id,kind:'generic',category:'Supporti',name:c.name,owned:fleet.owned[c.id]||0});
+   entries.push({id:c.id,kind:'generic',category:'Supporti',name:locale==='en'?c.name.replaceAll('Mammut di Basalto','Basalt Mammoth'):c.name,owned:fleet.owned[c.id]||0});
  }
  const mythic=GUARDIAN_COMBO_CARDS.find(c=>c.mythic),mysteryEntry={id:mythic.id,kind:'mythic',name:locale==='it'?mythic.nome:mythic.name,front:guardianComboFacePath(mythic.id,locale),owned:fleet.owned[mythic.id]||0};
  const selected=opened==='mythic'?mysteryEntry:entries.find(e=>e.id===opened);

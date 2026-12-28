@@ -114,14 +114,14 @@ test('Sconto Energia dei supporti toglie un turno al raffreddamento potente, non
 });
 
  
-test('Event Horizon: identity, native Gravity, actual combat initialization, 2/4 physical cards',async()=>{
+test('Nucleo del Collasso: identity, native Gravity, actual combat initialization, 2/4 physical cards',async()=>{
  const {EVENT_HORIZON}=await import('./fleetNext/officialMotherIds.js');
  const {getShipDefinition}=await import('./fleetNext/shipCore.js');
  const {createFleetNextBattle}=await import('./fleetNext/combat.js');
  const {HP_SYNC_RULESET}=await import('./fleetNext/hpSynchronization.js');
  const {hasOfficialMachineModel}=await import('./overhaul/officialMachineModels.js');
  const {id}=EVENT_HORIZON;
- assert.equal(getShipDefinition(id).nome,'Event Horizon');
+ assert.equal(getShipDefinition(id).nome,'Nucleo del Collasso');
  assert.equal(EVENT_HORIZON.releaseReady,true);
  assert.equal(hasOfficialMachineModel('mother',id,'Leggendaria'),true);
  assert.deepEqual(activeFleetElements(id,1),['gravity']);

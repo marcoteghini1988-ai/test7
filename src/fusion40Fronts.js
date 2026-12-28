@@ -78,11 +78,11 @@ const parts={
   "Reactive poison"
  ],
  "L03": [
-  "Titano della Tempesta",
+  "Mammut di Basalto",
   "TERRA",
   "EARTH",
-  "Tempesta finale",
-  "Final storm"
+  "Scarica alla distruzione",
+  "Destruction discharge"
  ],
  "L04": [
   "Arca Condensatrice",
@@ -142,7 +142,8 @@ export const hasFusion40=id=>Object.hasOwn(pairs,id)||addedFusion(id);
 export const fusion40Art=id=>addedFusion(id)?'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/39cc97be414c4528af366305cf4884e9e1998b76/asset-sources/fusion-final51/'+id+'.webp':'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/7865f88bf9539c200886816943e21549e6a8ef73/asset-sources/fusion40/'+id+'.webp';
 export function fusion40Fields(id,locale){
  const it=locale==='it', [a,b]=(pairs[id]??newPair(id)).map(key=>parts[key]), i=it?1:2;
- const name=a[0]+' + '+b[0],unit=[...new Set([a[i],b[i]])].join(' + ');
+ const title=part=>!it&&part===parts.L03?'Basalt Mammoth':part[0];
+ const name=title(a)+' + '+title(b),unit=[...new Set([a[i],b[i]])].join(' + ');
  const lines=it?['Con la coppia in mano, fondi il','Supporto Leggendario preparato.','HP invariati. Unisci gli elementi.']:['With this pair in hand, fuse your','prepared Legendary Support.','Keep HP and combine elements.'];
  lines.push(a[i+2],'+ '+b[i+2]);
  const primary=it?'GIOCA FUSIONE':'PLAY FUSION',accent='#84efda';

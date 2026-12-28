@@ -39,7 +39,7 @@ export const ELEMENTAL_COUNTER_CARDS=Object.freeze([
  family('D14','C','metal','metallic','Forged Shell','Corazza metallica',2,
   'For 2 enemy turns, the allied living machine with the lowest current HP receives 5% less damage.',
   'Per 2 turni avversari, la macchina alleata viva con meno HP attuali riceve il 5% di danni in meno.',{reduction:5,balancePending:true}),
- family('D15','L','shadow','void','Umbral Replica','Illusione oscura',3,
+ family('D15','L','shadow','void','Shadow Decoy','Esca d’Ombra',3,
   'Each of the next 3 enemy turns, an illusion secretly copies a random living allied Support and absorbs its first hit in full.',
   'Per 3 turni avversari, a ogni turno un’illusione copia in segreto un Supporto vivo casuale e assorbe completamente il primo colpo rivolto a esso.')
 ]);

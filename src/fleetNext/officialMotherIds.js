@@ -13,8 +13,8 @@ export const isOfficialMotherId=id=>OFFICIAL_MOTHER_ID_SET.has(id);
 // above stay intact and are not repurposed. Values here are engine candidates.
 const gravityEnabled=true; // Four approved rarities, asset bundle and balance verified.
 export const EVENT_HORIZON=Object.freeze({
- id:'L-GRAVITY',name:'Event Horizon',rarity:'Leggendaria',element:'gravity',
- identity:Object.freeze({id:'L-GRAVITY',nome:'Event Horizon',rarita:'Leggendaria',ruolo:'Controllo gravitazionale',hp_motore_L1:55,hp_motore_L5:55}),
+ id:'L-GRAVITY',name:'Nucleo del Collasso',rarity:'Leggendaria',element:'gravity',
+ identity:Object.freeze({id:'L-GRAVITY',nome:'Nucleo del Collasso',rarita:'Leggendaria',ruolo:'Controllo gravitazionale',hp_motore_L1:55,hp_motore_L5:55}),
  elements:Object.freeze(['gravity']),
  balanceCandidate:Object.freeze({maxHp:1000,attackPower:125,defensePercent:7,role:'tattica'}),
  generatorCandidate:Object.freeze({
