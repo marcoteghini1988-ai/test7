@@ -513,7 +513,7 @@ async function open({onClose,onError}={}){
   const output=node('span','fd-count');
   const collected=node('output','r30-collected');collected.setAttribute('aria-label','Lettere raccolte');
   const simulate=button('Chiedi aiuto · Simula un amico',showFriend);
-  const reset=button('Ricomincia prova',()=>{s={count:0,unlocked:false};chests.forEach(v=>{v.b.dataset.selected='false';v.b.setAttribute('aria-pressed','false');});save();clearPanel();update();simulate.focus();},'fd-reset');
+  const reset=button('Ricomincia prova',()=>{s={count:0,unlocked:false};el._cellar?.rewards?.reset();chests.forEach(v=>{v.b.dataset.selected='false';v.b.setAttribute('aria-pressed','false');});save();clearPanel();update();simulate.focus();},'fd-reset');
   footer.append(output,collected,simulate,reset);
   let s=load(), mode='owner', input=[], sound=null, timer=0, toastTimer=0, closing=false;
   const save=()=>{try{sessionStorage.setItem(demoKey,JSON.stringify(s));}catch{}};
@@ -736,10 +736,13 @@ async function open({onClose,onError}={}){
    view.append(picture,gem);layer.append(view,stairs);el.insertBefore(layer,title);
    const resizeBelow=()=>{const w=el.clientWidth,h=el.clientHeight,aw=picture.naturalWidth||810,ah=picture.naturalHeight||1440,scale=Math.max(w/aw,h/ah);view.style.width=aw*scale+'px';view.style.height=ah*scale+'px';view.style.left='50%';};
    const observer=new ResizeObserver(resizeBelow);observer.observe(el);el.addEventListener('close',()=>observer.disconnect(),{once:true});
-   return el._cellar={layer,picture,travelPicture,stairs,gem,resizeBelow};
+   const result=el._cellar={layer,picture,travelPicture,stairs,gem,resizeBelow,rewards:null};
+   // R156 final fragment-room treasure; no change to the letter chests.
+   void import(new URL('../../campagna/r156-fragment-rewards.mjs',base).href).then(m=>{if(!closing&&el.isConnected){result.rewards=m.mountFragmentRewards({city:'fulmine',dialog:el,host:view,positions:[[29, 77, 20], [81, 77, 18]],active:()=>mode==='underground'&&s.unlocked&&!layer.hidden&&!layer.inert});result.rewards?.refresh();}}).catch(console.warn);
+   return result;
   }
   function collectFragment(){
-   if(mode!=='underground'||fragmentCollected())return;
+   if(mode!=='underground'||fragmentCollected()||el._cellar?.rewards?.busy())return;
    try{localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');const c=cellar();if(!window.EclissiRewardFx?.pickup(c.gem))ding('incastro');c.gem.hidden=true;toast('Frammento speciale di Fulmine raccolto.');c.stairs.focus({preventScroll:true});}catch{toast('Impossibile salvare il frammento. Riprova.');}
   }
   async function descend(){
@@ -750,12 +753,12 @@ async function open({onClose,onError}={}){
    world.inert=true;footer.hidden=true;exit.hidden=true;
    await EclissiTravelR7.stairs10({host:el,upper:await R70_BAULI.travel(r8OpenPaint,chests),lower:c.picture,style:'lightning',city:'fulmine',mouth:[[262,1326],[763,1326],[846,1491],[178,1491]],flight:r10Flights.down,up:false,valid:()=>!closing&&el.isConnected,onFinish:()=>{
     c.gem.hidden=fragmentCollected();c.layer.hidden=false;c.resizeBelow();
-    el.dataset.cellar='open';title.querySelector('h2').textContent='Sotterraneo';mode='underground';c.stairs.focus({preventScroll:true});
+    el.dataset.cellar='open';title.querySelector('h2').textContent='Sotterraneo';mode='underground';c.rewards?.refresh();c.stairs.focus({preventScroll:true});
    }});
   }
   async function ascend(){
-   if(mode!=='underground'||closing)return;
-   const c=cellar();mode='ascend';c.layer.inert=true;
+   if(mode!=='underground'||closing||el._cellar?.rewards?.busy())return;
+   const c=cellar();mode='ascend';c.layer.inert=true;c.rewards?.refresh();
    await EclissiTravelR7.stairs10({host:el,upper:await R70_BAULI.travel(r8OpenPaint,chests),lower:c.travelPicture,turnStart:c.picture,style:'lightning',city:'fulmine',mouth:[[262,1326],[763,1326],[846,1491],[178,1491]],flight:r10Flights.up,landing:r10Flights.landing,up:true,valid:()=>!closing&&el.isConnected,onFinish:()=>{
     delete el.dataset.cellar;c.layer.hidden=true;c.layer.inert=false;exit.hidden=false;
     title.querySelector('h2').textContent='Stanza delle Decisioni';showRearLanding();

@@ -71,10 +71,10 @@ function landmark({onClose}={}){
 function salvage({onClose}={}){
  const ui=shell('pozzo-recuperi','Pozzo dei recuperi',onClose);if(!ui)return false;
  const {d,frame,panel,show,hide,lock,timeout,fx,status}=ui,K='eclissi.collaudo.terra.pozzo.v1';
- let s=read(K,null),floor='upper',moving=false;
+ let s=read(K,null),floor='upper',moving=false,rewards=null,mountGeneration=0;const rewardsActive=()=>floor==='lower'&&!moving&&panel.hidden;
  if(!s||!/^[A-Z]{3}$/.test(s.code)||new Set(s.code).size!==3){let pool=[...alphabet],code='';const vals=crypto.getRandomValues(new Uint32Array(3));for(const v of vals)code+=pool.splice(v%pool.length,1)[0];s={code,count:0,open:false};save(K,s)}
  s.count=Math.max(0,Math.min(5,Number(s.count)||0));s.open=!!s.open&&s.count===5;
- function render(){const previous=Array.from(frame.querySelectorAll('.tr-chest')).map(e=>Number(e.querySelector('canvas')?.dataset.progress??(e.dataset.aperto==='true'?1:0)));d.dataset.floor=floor;frame.replaceChildren(art(floor==='upper'?(s.open?'salvageTop-open':'salvageTop'):'salvageBottom','tr-bg'));lock(floor!=='upper'||moving);
+ function render(){const generation=++mountGeneration;const previous=Array.from(frame.querySelectorAll('.tr-chest')).map(e=>Number(e.querySelector('canvas')?.dataset.progress??(e.dataset.aperto==='true'?1:0)));d.dataset.floor=floor;rewards?.refresh();frame.replaceChildren(art(floor==='upper'?(s.open?'salvageTop-open':'salvageTop'):'salvageBottom','tr-bg'));lock(floor!=='upper'||moving);
   if(floor==='upper'){for(const [i,n] of max.entries()){const chest=button('',()=>chestInfo(i),'tr-chest','Baule degli amici '+(i+1));chest.dataset.chest=i;chest.dataset.aperto=String(s.count>=n);const closed=art('baule'),opened=art('baule-aperto');opened.hidden=s.count<n;closed.hidden=s.count>=n;chest.append(closed,opened);if(s.count>=n)chest.append(mk('strong','tr-letter',s.code[i]));frame.append(chest);window.EclissiRigidChests.attach(chest,'terra',closed.src,opened.src,s.count>=n,chest.querySelector('.tr-letter'),previous[i]);}
    const help=button('Simula un amico',helpPanel,'jade-key tr-btn tr-help');help.hidden=s.count>=5;frame.append(help);
    const gate=button('',()=>s.open?ride('lower'):combination(),'tr-salvagegate',s.open?'Entra nel montacarichi':'Esamina il lucchetto del pozzo');frame.append(gate);
@@ -82,7 +82,7 @@ function salvage({onClose}={}){
    status.textContent=s.open?'Il montacarichi ti aspetta.':'Aiuti ricevuti: '+s.count+' / 5';
   }else{
    const claimed=['trovato','usato'].includes(localStorage.getItem(key));const gem=button('',takeGem,'tr-gem','Raccogli frammento speciale Terra');gem.append(art('frammento-speciale'));gem.hidden=claimed;
-   const lift=button('',()=>ride('upper'),'tr-returnlift','Torna in superficie con il montacarichi');lift.append(art('gabbia'));frame.append(gem,lift);status.textContent=claimed?'Tocca il montacarichi per risalire.':'Raccogli il frammento della Cassaforte.';
+   const lift=button('',()=>ride('upper'),'tr-returnlift','Torna in superficie con il montacarichi');lift.append(art('gabbia'));frame.append(gem,lift);import(new URL('../r156-fragment-rewards.mjs',base)).then(({mountFragmentRewards})=>{if(!d.isConnected||generation!==mountGeneration||floor!=='lower')return;rewards=mountFragmentRewards({city:'terra',dialog:d,host:frame,positions:[[23,81,27],[58,82,27]],active:rewardsActive});rewards.refresh();}).catch(error=>console.error('R156 terra',error));status.textContent=claimed?'Apri i forzieri oppure risali con il montacarichi.':'Raccogli il frammento e apri i due forzieri.';
   }
  }
  function closePanel(){hide();render();}
@@ -97,8 +97,8 @@ function salvage({onClose}={}){
  }
 
  async function ride(to){
-  if(moving||!s.open||floor===to)return;
-  moving=true;lock(true);
+  if(rewards?.busy()||moving||!s.open||floor===to)return;
+  moving=true;rewards?.refresh();lock(true);
   const down=to==='lower',shaft=art('shaft','tr-shaft-r3'),rail=art('shaft','tr-rail-r3'),incoming=art(down?'salvageBottom':'salvageTop-open','tr-bg tr-arrival-r3');
   await Promise.allSettled([shaft.decode(),rail.decode(),incoming.decode()]);
   if(!d.isConnected)return;
@@ -126,7 +126,7 @@ function salvage({onClose}={}){
   }
   requestAnimationFrame(tick)
  }
- function takeGem(){if(floor!=='lower'||moving||['trovato','usato'].includes(localStorage.getItem(key)))return;show('Frammento speciale Terra','Apre la serratura speciale della Cassaforte di faglia.');panel.append(art('frammento-speciale','tr-receipt'),button('Raccogli',()=>{localStorage.setItem(key,'trovato');if(!window.EclissiRewardFx?.landmark(panel,'img'))fx('gem');closePanel()}),button('Chiudi',closePanel));window.EclissiRewardFx?.revealLandmark(panel); }
+ function takeGem(){if(rewards?.busy()||floor!=='lower'||moving||['trovato','usato'].includes(localStorage.getItem(key)))return;show('Frammento speciale Terra','Apre la serratura speciale della Cassaforte di faglia.');panel.append(art('frammento-speciale','tr-receipt'),button('Raccogli',()=>{localStorage.setItem(key,'trovato');if(!window.EclissiRewardFx?.landmark(panel,'img'))fx('gem');closePanel()}),button('Chiudi',closePanel));window.EclissiRewardFx?.revealLandmark(panel); }
  render();return true;
 }
 window.TerraLandmark=Object.freeze({open:landmark});window.TerraSalvage=Object.freeze({open:salvage});})();
