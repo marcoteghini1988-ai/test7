@@ -158,7 +158,7 @@ function MetalloTrackR3(shaftView,shaft,lower,upper){
 
 function open({onClose}={}){
  if(opened||window.__eclissiStageStorage!==true)return false;
- opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null;
+ opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null,fragmentRewards=null;
  const d=mk('dialog','metallo-cantiere');d.id='cantiere-del-rottame';d.setAttribute('aria-label','Cantiere del Rottame');const view=mk('div','mc-view'),world=mk('div','mc-world'),upper=art('sala','mc-bg mc-upper'),lower=art('segreta','mc-bg mc-lower'),shaft=art('corridoio-viaggio','mc-shaft'),shaftRear=art('corridoio-viaggio','mc-shaft mc-shaft-rear'),platform=art('carrello-viaggio','mc-cabina'),shaftView=mk('div','mc-ride-space'),fog=mk('div','mc-ride-fog');
  // A real vertical camera path in a full-height shaft, independent cabin in the foreground.
  shaftView.append(shaft,shaftRear,fog,platform);const track=MetalloTrackR3(shaftView,shaft,lower,upper);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','mc-landing mc-upper-scene'),lowerScene=mk('div','mc-landing mc-lower-scene');upperScene.append(upper);lowerScene.append(lower,art('carrello-viaggio','mc-parcheggiato'));const gate=mk('div','mc-gate');gate.append(art('anta','mc-anta left'),art('anta','mc-anta right'));upperScene.append(gate);world.append(upperScene,lowerScene,shaftView);
@@ -173,6 +173,12 @@ function open({onClose}={}){
  const footer=mk('div','mc-footer'),help=btn('Simula un amico',showHelp),count=mk('span');footer.append(count,help);
  const cue=mk('div','mc-cue');cue.setAttribute('role','status');
  const panel=mk('section','mc-panel');panel.hidden=true;panel.setAttribute('aria-label','Interazione');d.append(view,header,footer,cue,panel);document.body.append(d);
+ // R156 — cache rewards only at destination, independent of the three letters.
+ void import(new URL('../../r156-fragment-rewards.mjs',base).href).then(m=>{
+   if(!d.isConnected)return;
+   fragmentRewards=m.mountFragmentRewards({city:'metallo',dialog:d,host:lowerScene,positions:[[33,75,18],[67,75,18]],active:()=>mode==='lower'&&s.unlocked&&!panelMode&&!d.dataset.boarding});
+   fragmentRewards.refresh();
+ }).catch(e=>console.warn('R156 metallo reward scene not ready',e));
  let hudResize;try{const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;if(hdr&&frame){const resize=()=>d.style.setProperty('--mc-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');hudResize=new ResizeObserver(resize);hudResize.observe(hdr);hudResize.observe(frame);resize()}}catch{}
  function play(name,v=.35,loop=false){try{if(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden)return;activeAudio?.pause();activeAudio=new Audio(new URL('../../../fulmine/frammento/'+name+'.ogg',base));activeAudio.volume=v;activeAudio.loop=loop;void activeAudio.play().catch(()=>{})}catch{}}
  function message(t){cue.textContent=t}
@@ -188,7 +194,8 @@ function open({onClose}={}){
   lift.hidden=mode==='moving';lift.disabled=!can||!s.unlocked;
   lift.setAttribute('aria-label',upstairs?'Entra nel deposito con il carrello':'Torna al cantiere con il carrello');
   gem.hidden=(mode!=='lower'&&mode!=='moving')||isClaimed();gem.disabled=!can;
-  if(panelMode)message('');else if(mode==='upper')message(s.unlocked?'Il portone è libero. Tocca il passaggio per salire sul carrello.':'Le lettere dei tre bauli aprono il lucchetto.');else if(mode==='lower')message(isClaimed()?'Torna al Cantiere del Rottame con il carrello.':'Raccogli il frammento nascosto.');
+  fragmentRewards?.refresh();
+  if(panelMode)message('');else if(mode==='upper')message(s.unlocked?'Il portone è libero. Tocca il passaggio per salire sul carrello.':'Le lettere dei tre bauli aprono il lucchetto.');else if(mode==='lower')message(isClaimed()?'Torna al Cantiere del Rottame con il carrello.':'Raccogli il frammento e apri i due forzieri.');
  }
  function showHelp(){
   if(mode!=='upper'||panelMode||s.count>=5)return;
@@ -222,7 +229,7 @@ function open({onClose}={}){
   }));dismiss();
  }
  function travel(target){
-  if(panelMode||!s.unlocked||mode==='moving'||target===mode)return;
+  if(fragmentRewards?.busy()||panelMode||!s.unlocked||mode==='moving'||target===mode)return;
   const from=mode,down=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
   d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;
   message(down?'Viaggio verso il deposito nascosto':'Ritorno verso il Cantiere del Rottame');
@@ -252,8 +259,8 @@ function open({onClose}={}){
   }
   play('incastro',.17);tick(start);
  }
- function takeGem(){if(mode!=='lower'||panelMode||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Metallo','Il frammento apre la serratura speciale del Caveau delle Leghe.');panel.append(art('gemma-speciale','mc-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
- function close(){if(mode!=='upper'||panelMode)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();track.destroy();d.remove();opened=false;onClose?.()}
+ function takeGem(){if(mode!=='lower'||panelMode||fragmentRewards?.busy()||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Metallo','Il frammento apre la serratura speciale del Caveau delle Leghe.');panel.append(art('gemma-speciale','mc-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
+ function close(){if(mode!=='upper'||panelMode)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();fragmentRewards?.dispose();track.destroy();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(panelMode)panelClose();else close()});d.showModal();update();exit.focus({preventScroll:true});return true;
 }
 window.MetalloCantiere=Object.freeze({open,get opened(){return opened}});
