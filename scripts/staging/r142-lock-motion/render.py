@@ -40,12 +40,12 @@ def flow(a,b):
  return f
 def warp(a,f,t):
  h,w=a.shape[:2];x,y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32))
- return cv2.remap(premul(a),x-f[:,:,0]*t,y-f[:,:,1]*t,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT)
+ return cv2.remap(premul(a),(x-f[:,:,0]*t).astype(np.float32),(y-f[:,:,1]*t).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT)
 def compose(a,b):
  # Freeze thighs, legs and boots in exact planted neutral frame; feather at coat waist.
  h,w=a.shape[:2];y=np.arange(h)[:,None]/h
  m=np.clip((.64-y)/.17,0,1)[:,:,None]
- return straight(premul(a)*(1-m)+premul(b)*m)
+ o=straight(premul(a)*(1-m)+premul(b)*m);o[int(h*.64):]=a[int(h*.64):];return o
 def transition(a,b):
  f=flow(a,b);r=flow(b,a);out=[]
  for i in range(1,13):
