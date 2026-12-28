@@ -1,0 +1,50 @@
+name: R150 Fulmine exact marked placement native QA
+on:
+  push:
+    branches: [qa/r150-fulmine-anchor]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - width: 393
+            renderer: gpu
+          - width: 720
+            renderer: gpu
+          - width: 393
+            renderer: cpu
+    steps:
+      - name: Fetch candidate and exact R149 asset map
+        run: |
+          mkdir -p candidate/campagna/arene-elementali
+          BASE=${{ github.sha }}
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/dist-stage/campagna/arene-elementali/arena-annulus-r18.mjs" -o candidate/campagna/arene-elementali/arena-annulus-r18.mjs
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/2a116e9082b595d5f6453f2656a1bbcc9830f4c4/dist-stage/asset-map.json" -o candidate/asset-map.json
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/qa-r150/qa.mjs" -o qa.mjs
+          node --check qa.mjs
+          node --check candidate/campagna/arene-elementali/arena-annulus-r18.mjs
+          sha256sum candidate/campagna/arene-elementali/arena-annulus-r18.mjs > manifest.txt
+      - name: Enter actual arena, verify X at same physical floor position and full rotation
+        env:
+          R132_WIDTH: ${{ matrix.width }}
+          R132_PIN: 2a116e9082b595d5f6453f2656a1bbcc9830f4c4
+          R132_CITIES: fulmine
+          R143_PATCH: '1'
+          R144_PATCH: '1'
+          R145_PATCH: '1'
+          R132_AFTER: '1'
+        run: |
+          if [ '${{ matrix.renderer }}' = cpu ]; then export R145_CPU=1; fi
+          node qa.mjs candidate out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r150-${{ matrix.width }}-${{ matrix.renderer }}
+          path: |
+            out/
+            manifest.txt
