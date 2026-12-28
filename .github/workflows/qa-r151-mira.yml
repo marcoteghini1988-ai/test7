@@ -1,0 +1,35 @@
+name: R151 native Mira movement
+on:
+  push:
+    branches: [qa/r151-mira]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - name: Fetch exact detached changes and QA runner
+        run: |
+          mkdir -p dist-stage/campagna/centrali/r151-mira/art
+          BASE=${{ github.sha }}
+          for p in asset-map.json campagna/centrali/r134-crew.mjs campagna/centrali/r151-mira/art/luce-energia-{0,1,2,3}.webp; do curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/dist-stage/$p" -o "dist-stage/$p"; done
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$BASE/qa-r151-mira/native.mjs" -o native.mjs
+          node --check native.mjs
+          node --check dist-stage/campagna/centrali/r134-crew.mjs
+          sha256sum dist-stage/campagna/centrali/r134-crew.mjs dist-stage/campagna/centrali/r151-mira/art/*.webp > manifest.txt
+      - name: Native Luce Centre room 2, motion and real upgrades
+        env:
+          R143_WIDTH: ${{ matrix.width }}
+        run: node native.mjs dist-stage native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r151-mira-${{ matrix.width }}
+          path: |
+            native-out/
+            manifest.txt
