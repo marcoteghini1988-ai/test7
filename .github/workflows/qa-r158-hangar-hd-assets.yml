@@ -22,7 +22,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run watch 52410421379 --exit-status --interval 20
+          while [ "$(gh run view 52410421379 --json status -q .status)" != completed ]; do sleep 20; done
+          test "$(gh run view 52410421379 --json conclusion -q .conclusion)" = success
           mkdir -p original-render-artifacts
           gh run download 52410421379 --dir original-render-artifacts
       - name: Collect exact 15 verified atlas/fallback assets
