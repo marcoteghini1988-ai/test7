@@ -1,0 +1,38 @@
+name: R154 Combined regional preboss HD and placement native QA
+on:
+  push:
+    branches: [qa/r154-combined-boss-hd]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        group: [acqua-ombra,metallo-ghiaccio,vento-fuoco,terra-gravita]
+    steps:
+      - name: Fetch exact merged candidate map and native harness
+        run: |
+          mkdir -p candidate
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/qa-r154-combined/qa.mjs" -o qa.mjs
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/ada98f8ccd9d5298c821d1dfd41510d44b55b92f/dist-stage/asset-map.json" -o candidate/asset-map.json
+          node --check qa.mjs
+          sha256sum qa.mjs candidate/asset-map.json > manifest.txt
+      - name: Native HD encounter at DPR2, real 360 touch and official portrait
+        env:
+          R132_WIDTH: ${{ matrix.width }}
+          R132_PIN: ada98f8ccd9d5298c821d1dfd41510d44b55b92f
+        run: |
+          export R132_CITIES="$(echo '${{ matrix.group }}' | tr - ,)"
+          if [ '${{ matrix.width }}' = 393 ]; then export R145_CPU=1; fi
+          node qa.mjs candidate out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r154-combined-${{ matrix.width }}-${{ matrix.group }}
+          path: |
+            out/
+            manifest.txt
