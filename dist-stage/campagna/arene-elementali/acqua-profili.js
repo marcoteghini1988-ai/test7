@@ -20,5 +20,6 @@ export function profilo(slug){
  const p=profiles[slug];
  if(!p)return null;
  return {...p,models:[p.boss==null?null:art+'character-art-compact/boss-character-'+p.boss+'.glb',motherModel(p.mother)],airborne:airborne(p.mother),
- portrait:p.boss==null?null:art+'world-overhaul/boss-'+p.boss+'-portrait.webp'};
+ bossArt:p.boss==null?null:new URL('bosses-r153/boss-'+p.boss+'-standing.webp',import.meta.url).href,
+ portrait:p.boss==null?null:new URL('bosses-r153/boss-'+p.boss+'-portrait.webp',import.meta.url).href};
 }
