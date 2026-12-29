@@ -99,3 +99,21 @@
 
 /* R9 local replay */
 .term-scene .term-replay{position:absolute;z-index:8;left:50%;bottom:max(70px,calc(env(safe-area-inset-bottom) + 60px));transform:translateX(-50%);white-space:nowrap;touch-action:manipulation}.term-scene .term-replay[hidden]{display:none!important}
+
+/* Terminale: coherent foreground custodians retain their original
+   identity/scale and animation after the simulated victory. */
+.term-scene .term-world .term-actor:disabled{opacity:1!important;filter:none!important;pointer-events:none}
+.term-scene[data-room="1"] .term-actor{left:18%;top:50%;width:21%;height:28%}
+.term-scene[data-room="2"] .term-actor{left:20%;top:49%;width:22%;height:28%}
+.term-scene[data-room="3"] .term-actor{left:61%;top:49%;width:20%;height:28%}
+.term-scene .term-person{transform:none!important;animation:none!important;image-rendering:auto}
+.term-scene .term-world .term-actor:focus:not(:focus-visible),.term-scene .term-world .term-treasure-item:focus:not(:focus-visible){outline:none!important}
+.term-treasure{position:absolute;inset:0;z-index:6;pointer-events:none}
+.term-scene .term-treasure .term-treasure-item{position:absolute;display:grid;place-items:center;pointer-events:auto!important;touch-action:manipulation;min-width:36px;min-height:36px;background:none!important;box-shadow:none!important;border:none!important;overflow:visible}
+.term-gem-button{left:40.8%;top:70.25%;width:9.1%;height:5.8%}
+.term-clue-button{left:51.1%;top:70.05%;width:9.7%;height:6.1%}
+.term-reward-icon{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 2px #0e0a07c4)}
+.term-treasure[data-reveal=true] .term-reward-icon{animation:term-r162-reveal .42s cubic-bezier(.2,.8,.25,1) both}
+@keyframes term-r162-reveal{from{transform:translateY(4px) scale(.92);opacity:0}to{transform:none;opacity:1}}
+.term-scene[data-term-opening=true] .term-treasure{display:none!important}
+@media(prefers-reduced-motion:reduce){.term-treasure .term-reward-icon{animation:none!important}}

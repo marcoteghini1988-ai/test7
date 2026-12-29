@@ -39,8 +39,8 @@ const btn=(cls,label,txt)=>{const a=node('button',cls,txt);a.type='button';a.set
 const img=(cls,name)=>Object.assign(node('img',cls),{src:url(name),alt:'',decoding:'async',loading:'eager',draggable:false});
 const saved=()=>{try{const n=JSON.parse(localStorage.getItem(KEY))?.cleared;return Number.isInteger(n)&&n>=0&&n<=3?n:0;}catch{return 0;}};
 const save=cleared=>{try{localStorage.setItem(KEY,JSON.stringify({cleared}));}catch{}};
-const durations=[2200,6200,7600];
-const warm=[];if(new URLSearchParams(location.search).get('c')==='metallo') for(const name of ['sala-1','sala-2','sala-3','hall-clean-2','hall-clean-3','custode-1','custode-2','custode-3','ritratto-1','ritratto-2','ritratto-3','anta','magnete','magnete-vista-superiore-r10','blocco','contenitore-chiuso','contenitore-aperto']){const i=new Image();i.fetchPriority=['sala-1','custode-1','anta'].includes(name)?'high':'low';i.src=url(name);warm.push(i);void i.decode().catch(()=>{});}
+const durations=[2200,7400,7600];
+const warm=[];if(new URLSearchParams(location.search).get('c')==='metallo') for(const name of ['sala-1','sala-2','sala-3','hall-clean-2','hall-clean-3','custode-1','custode-2','custode-3','ritratto-1','ritratto-2','ritratto-3','anta','magnete','magnete-vista-superiore-r10','blocco','contenitore-chiuso','contenitore-aperto','r162-hall-clean-2','r162-contenitore-vuoto','r162-custode-1-motion','r162-custode-2-motion','r162-custode-3-motion']){const i=new Image();i.fetchPriority=['sala-1','custode-1','anta'].includes(name)?'high':'low';i.src=url(name);warm.push(i);void i.decode().catch(()=>{});}
 let opened=false;
 function effects(){
  let ctx;const active=()=>{try{return localStorage.getItem('eclissi_muted_sfx')!=='true'&&!document.hidden;}catch{return false;}};
@@ -77,46 +77,86 @@ function termPlane(a,ground=false){
 function termMotionR7(room,t,side=1){
  const clamp=n=>Math.max(0,Math.min(1,n)), q=n=>{n=clamp(n);return n*n*n*(n*(n*6-15)+10)}, mix=(a,b,u)=>a+(b-a)*q(u), u=(a,b)=>clamp((t-a)/(b-a));
  t=clamp(t);
- const block=room===1, center=294, source=block?center:(side<0?-112:697), target=block?440:center;
- // Larger block; both cargo tops stay below the room's horizon while
- // carried. Their plane still foreshortens realistically during hoisting.
- const ground=block?750:735,w=block?208:175,face=block?160:99,depth=block?.76:.75,lift=block?93:135,magnetHome=block?365:370;
- let a={x:source,pb:ground,ground,w,face,depth,mag:magnetHome,attached:false};
- const contact=()=>termPlane(a).centerY;
- const finish=()=>Object.assign(a,{mx:a.x,px:termPlane(a).frontX,contact:contact()});
- if(!block){
-  if(t<.62){a.attached=true;a.x=mix(source,target,u(0,.62));a.pb=ground-lift;a.mag=contact();}
-  else if(t<.84){a.attached=true;a.x=target;a.pb=mix(ground-lift,ground,u(.62,.84));a.mag=contact();}
-  else if(t<.90){a.x=target;a.mag=contact();}
-  else{a.x=target;a.mag=mix(contact(),magnetHome,u(.90,1));}
-  return finish();
+ const block=room===1, center=294, source=block?center:(side<0?-112:697);
+ if(block){
+  // The bridge is on a far transverse rail, close to the vault door. The
+  // whole bridge, trolley and load then advance on the longitudinal rails
+  // towards the camera while the trolley shifts toward the outgoing bay.
+  const ground=715,w=208,face=160,depth=.76,lift=60,home=365,far=.55;
+  let x=center,pb=ground,mag=home,scale=far,attached=false,visible=t<.78;
+  const contact=()=>termPlane({x,pb,ground,w,face,depth}).centerY;
+  if(t<.20)mag=mix(home,contact(),u(0,.20));
+  else if(t<.24)mag=contact();
+  else if(t<.42){attached=true;pb=mix(ground,ground-lift,u(.24,.42));mag=contact();}
+  else if(t<.58){attached=true;pb=ground-lift;x=mix(center,500,u(.42,.58));mag=contact();}
+  else if(t<.78){attached=true;pb=ground-lift;x=500;scale=mix(far,2.4,u(.58,.78));mag=contact();}
+  else{visible=false;x=500;scale=2.4;pb=ground-lift;mag=contact();attached=true;}
+  const projectX=v=>TERM_VP.x+(v-TERM_VP.x)*scale,projectY=v=>TERM_VP.y+(v-TERM_VP.y)*scale;
+  const pose={x:projectX(x),pb:projectY(pb),ground:projectY(ground),w:w*scale,face:face*scale,depth,mag:projectY(mag),attached,visible,scale,worldX:x,anchorY:projectY(265)};
+  return Object.assign(pose,{mx:pose.x,px:termPlane(pose).frontX,contact:termPlane(pose).centerY,doorTurn:q(u(.78,.87)),doorOpen:q(u(.87,1))});
  }
- if(t<.21){a.mag=mix(magnetHome,contact(),u(0,.21));}
- else if(t<.26){a.mag=contact();}
- else if(t<.45){a.attached=true;a.pb=mix(ground,ground-lift,u(.26,.45));a.mag=contact();}
- else if(t<.71){a.attached=true;a.x=mix(source,target,u(.45,.71));a.pb=ground-lift;a.mag=contact();}
- else if(t<.86){a.attached=true;a.x=target;a.pb=mix(ground-lift,ground,u(.71,.86));a.mag=contact();}
- else if(t<.91){a.x=target;a.mag=contact();}
- else{a.x=target;a.mag=mix(contact(),magnetHome,u(.91,1));}
- return finish();
+ const target=center,ground=735,w=175,face=99,depth=.75,lift=135,home=370;
+ let a={x:source,pb:ground,ground,w,face,depth,mag:home,attached:false,scale:1,anchorY:265,visible:true};
+ const contact=()=>termPlane(a).centerY;
+ if(t<.62){a.attached=true;a.x=mix(source,target,u(0,.62));a.pb=ground-lift;a.mag=contact();}
+ else if(t<.84){a.attached=true;a.x=target;a.pb=mix(ground-lift,ground,u(.62,.84));a.mag=contact();}
+ else if(t<.90){a.x=target;a.mag=contact();}
+ else{a.x=target;a.mag=mix(contact(),home,u(.90,.96));}
+ // Leave the deposited chest on the floor while the now unloaded magnet
+ // retracts and moves back to a side of the overhead rail.
+ const magnetX=t<.96?a.x:mix(target,side<0?95:495,u(.96,1));
+ return Object.assign(a,{mx:magnetX,worldX:magnetX,px:termPlane(a).frontX,contact:contact()});
 }
 
 function TerminaleRigR2(scene){
  const c=document.createElement('canvas'),g=c.getContext('2d',{alpha:true});c.className='term-rig-r2';c.width=585;c.height=885;c.hidden=true;c.setAttribute('aria-hidden','true');scene.append(c);
- let images={},ready=false,raf=0,last=null,seq='',start=0,dead=false,lastAttachment=null;
+ let images={},ready=false,raf=0,last=null,seq='',start=0,dead=false,lastAttachment=null,lastDoorStep=0;
  const side=(()=>{try{const key='eclissi.collaudo.metallo.rig.side';const side=localStorage.getItem(key)==='right'?-1:1;localStorage.setItem(key,side===1?'right':'left');return side}catch{return 1}})();
  function cleanAlpha(i){const t=document.createElement('canvas');t.width=i.naturalWidth;t.height=i.naturalHeight;const a=t.getContext('2d');a.drawImage(i,0,0);try{const d=a.getImageData(0,0,t.width,t.height);for(let n=3;n<d.data.length;n+=4){const x=d.data[n];d.data[n]=x<68?0:x>240?255:Math.round((x-68)*255/172)}a.putImageData(d,0,0)}catch{}return t;}
- const names=['sala-2','sala-3','hall-clean-2','hall-clean-3','magnete','magnete-vista-superiore-r10','blocco','contenitore-chiuso','contenitore-aperto'];
- const loaded=Promise.all(names.map(async n=>{let i=new Image();i.src=url(n);await i.decode();images[n]=n.startsWith('sala-')||n.startsWith('hall-clean-')?i:cleanAlpha(i)})).then(()=>{ready=!!g;if(!dead&&last)update(...last);return ready}).catch(()=>false);
+ const names=['sala-2','sala-3','hall-clean-2','hall-clean-3','r162-hall-clean-2','magnete','magnete-vista-superiore-r10','blocco','contenitore-chiuso','contenitore-aperto','r162-contenitore-vuoto'];
+ const loaded=Promise.all(names.map(async n=>{let i=new Image();i.src=url(n);await i.decode();images[n]=n.startsWith('sala-')||n.includes('hall-clean-')?i:cleanAlpha(i)})).then(()=>{prepareGate();prepareBridge();ready=!!g;if(!dead&&last)update(...last);return ready}).catch(()=>false);
  const clamp=x=>Math.min(1,Math.max(0,x));
  // The mask follows the actual trolley silhouette on the original room art;
  // the newly authored background already has an uninterrupted fixed girder.
  const outline=[[218,178],[219,164],[222,164],[222,147],[229,143],[242,141],[257,141],[263,150],[275,148],[318,148],[327,142],[345,142],[353,151],[363,158],[368,167],[370,205],[363,216],[352,224],[351,248],[341,264],[326,269],[254,269],[237,258],[232,225],[220,212]];
  function carriage(room,x){const offset=room===2?7:0,dx=x-294-offset;const original=images['sala-'+(room+1)];g.save();g.beginPath();outline.forEach(([px,py],i)=>{const xx=px+offset+dx;i?g.lineTo(xx,py):g.moveTo(xx,py)});g.closePath();g.clip();g.drawImage(original,dx,0,585,885);g.restore();}
+ // The completed hall background has no baked bridge. Reproject the
+ // authored bridge (girder and rail brackets) into the same depth plane
+ // as the trolley/cargo so that the complete moving assembly leaves view.
+ function prepareBridge(){const c=document.createElement('canvas');c.width=585;c.height=885;const k=c.getContext('2d');
+  const pts=[[15,164],[25,163],[25,185],[43,185],[46,167],[542,167],[542,161],[559,161],[559,179],[573,181],[572,212],[558,222],[548,231],[34,231],[22,222],[15,212]];
+  k.beginPath();pts.forEach(([x,y],i)=>i?k.lineTo(x,y):k.moveTo(x,y));k.closePath();k.clip();k.drawImage(images['hall-clean-2'],0,0,585,885);
+  // Remove the old ceiling from the open spaces between the actual
+  // golden railing bars, leaving the painted girder and brackets intact.
+  try{const pix=k.getImageData(43,165,499,25),d=pix.data;for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2];const warmth=Math.min((r-g)/12,(g-b)/10);d[i+3]=Math.round(d[i+3]*clamp(warmth));}k.putImageData(pix,43,165);}catch{}images.r162Bridge=c;
+ }
+ function bridge(a){g.save();g.translate(TERM_VP.x,TERM_VP.y);g.scale(a.scale,a.scale);g.translate(-TERM_VP.x,-TERM_VP.y);g.drawImage(images.r162Bridge,0,0);g.restore();}
+ function movingCarriage(room,a){if(room===1){g.save();g.translate(TERM_VP.x,TERM_VP.y);g.scale(a.scale,a.scale);g.translate(-TERM_VP.x,-TERM_VP.y);carriage(room,a.worldX);g.restore();}else carriage(room,a.mx);}
+ // Far gate: rotate the actual raster wheel inside its circular mask,
+ // then slide the heavy door leaves into the jambs. The next hall is
+ // projected through the real opening; no black rectangle or ghost door.
+ function drawFarDoor(a){
+  const turn=a.doorTurn||0,open=a.doorOpen||0;if(turn<=0&&open<=0)return;
+  const bg=images['r162-hall-clean-2'],next=images['hall-clean-3'],X=249,Y=445,W=91,H=91,cx=294,cy=492,r=16;
+  if(open<=0){g.save();g.translate(cx,cy);g.rotate(turn*Math.PI*1.35);g.beginPath();g.arc(0,0,r,0,2*Math.PI);g.clip();g.drawImage(bg,cx-r,cy-r,r*2,r*2,-r,-r,r*2,r*2);g.restore();return;}
+  g.save();g.beginPath();g.rect(X,Y,W,H);g.clip();
+  // View into the adjoining hall; the light falls off within the aperture.
+  g.drawImage(next,192,270,205,345,X,Y,W,H);g.fillStyle='#16141622';g.fillRect(X,Y,W,H);
+  const half=W/2,travel=(half+2)*open;
+  // Restore the steel beneath the central handwheel from the adjoining
+  // panel before splitting the leaves; attach the unlocked wheel to left leaf.
+  const gateImage=images.r162GateFaces;
+  g.drawImage(gateImage,0,0,Math.ceil(half),H,X-travel,Y,half,H);
+  g.drawImage(gateImage,Math.floor(half),0,Math.ceil(half),H,X+half+travel,Y,half,H);
+  g.save();g.translate(cx-travel,cy);g.rotate(Math.PI*1.35);g.beginPath();g.arc(0,0,r,0,2*Math.PI);g.clip();g.drawImage(bg,cx-r,cy-r,r*2,r*2,-r,-r,r*2,r*2);g.restore();g.restore();
+ }
+ function prepareGate(){const c=document.createElement('canvas');c.width=91;c.height=91;const k=c.getContext('2d'),bg=images['r162-hall-clean-2'];k.drawImage(bg,249,445,91,91,0,0,91,91);
+  // A central circular patch of the original steel skin, not a featureless fill.
+  k.save();k.beginPath();k.arc(45,47,17,0,Math.PI*2);k.clip();k.drawImage(bg,257,450,35,34,28,30,35,34);k.restore();images.r162GateFaces=c;}
  // R10 projection of the original photographic metal surfaces. The room's
  // horizontal vanishing point is used for the load's front, top and sides.
  function shadow(a){const p=termPlane(a,true),raised=Math.max(0,a.ground-a.pb)/140;g.save();g.globalAlpha=.48-.23*clamp(raised);g.filter='blur('+(4+7*clamp(raised))+'px)';g.fillStyle='#140d08';g.beginPath();g.ellipse(p.centerX,p.centerY,a.w*(.39+.10*clamp(raised)),Math.max(5,(p.frontY-p.backY)*.38),0,0,Math.PI*2);g.fill();g.restore();}
- function chain(m,x,y,xx,yy){const dy=yy-y;if(dy<=1)return;const dx=xx-x,L=Math.hypot(dx,dy);g.save();g.translate(x,y);g.rotate(-Math.atan2(dx,dy));for(let along=0;along<L;along+=19){const h=Math.min(19,L-along);g.drawImage(m,140,0,43,82*(h/19),-7,along,14,h+0.5)}g.restore();}
+ function chain(m,x,y,xx,yy,scale=1){const dy=yy-y;if(dy<=1)return;const dx=xx-x,L=Math.hypot(dx,dy),step=Math.max(2,19*scale);g.save();g.translate(x,y);g.rotate(-Math.atan2(dx,dy));for(let along=0;along<L;along+=step){const h=Math.min(step,L-along);g.drawImage(m,140,0,43,82*(h/step),-7*scale,along,14*scale,h+.5)}g.restore();}
  // Texture on a visible side; slices keep the source metal texture intact
  // while the far edge follows the same vanishing point as the roof.
  function sideSurface(load,room,a,p){
@@ -154,7 +194,7 @@ function TerminaleRigR2(scene){
  // As it rises across the horizon after release, its underside appears.
  function paintMagnet(room,a){
   const old=images.magnete,upper=images['magnete-vista-superiore-r10'];
-  const w=room===1?120:112,delta=a.mag-TERM_VP.y,ratio=w/(2*500),near=a.mag+delta*ratio/(1-ratio),far=a.mag-delta*ratio/(1+ratio);
+  const w=room===1?120*a.scale:112,delta=a.mag-TERM_VP.y,ratio=w/(2*500),near=a.mag+delta*ratio/(1-ratio),far=a.mag-delta*ratio/(1+ratio);
   let blend=clamp((delta+8)/16);blend=blend*blend*(3-2*blend);
   const upperBottom=delta>=0?near:a.mag,lowerBottom=delta<=0?far:a.mag;
   // The upper plate becomes thinner when the magnet rises towards eye level;
@@ -163,26 +203,60 @@ function TerminaleRigR2(scene){
   const h1=y1*scale,h3=(upper.height-y2)*scale,upTop=upperBottom-(h1+plate+h3);
   const lowH=w*(old.height-100)/old.width,lowTop=lowerBottom-lowH;
   const top=(1-blend)*lowTop+blend*upTop;
-  chain(old,a.x,265,a.mx,top+3);
+  chain(old,a.mx,a.anchorY,a.mx,top+3,a.scale);
   g.save();g.shadowColor='#08050499';g.shadowBlur=1.5;g.shadowOffsetY=1;
   if(blend<1){g.globalAlpha=1-blend;g.drawImage(old,0,100,old.width,old.height-100,a.mx-w/2,lowTop,w,lowH);}
   if(blend>0){g.globalAlpha=blend;const x=a.mx-w/2;g.drawImage(upper,0,0,upper.width,y1,x,upTop,w,h1+.2);g.drawImage(upper,0,y1,upper.width,y2-y1,x,upTop+h1,w,plate+.25);g.drawImage(upper,0,y2,upper.width,upper.height-y2,x,upTop+h1+plate,w,h3);}
   g.restore();
  }
- function paint(room,t,open){if(!ready||dead)return;const bg=images['hall-clean-'+(room+1)];g.clearRect(0,0,585,885);g.drawImage(bg,0,0,585,885);const a=termMotionR7(room,t,side),load=images[room===1?'blocco':open?'contenitore-aperto':'contenitore-chiuso'];
-  if(lastAttachment!==null&&a.attached!==lastAttachment&&seq.endsWith('-moving')&&t>0&&t<1){const roomDialog=c.closest('dialog');window.__eclissiR82Local.play(roomDialog,a.attached?'lock':'brake',.4,.7);}lastAttachment=a.attached;shadow(a);drawLoad(load,room,a,open);paintMagnet(room,a);carriage(room,a.x);
+
+ // Chest opening uses its independent painted upper shell and fixed base.
+ // The back hinges remain fixed; the physical lip lifts toward vertical.
+ function drawOpenChest(a,p){
+  const load=images['r162-contenitore-vuoto'],closed=images['contenitore-chiuso'],plane=termPlane(a);
+  p=clamp(p);if(p<.001){drawLoad(closed,2,a,false);return;}
+  const scale=a.w/load.width,left=plane.frontX-a.w/2,hinge=196,baseH=(load.height-hinge)*scale,yBase=a.pb-baseH,fullH=hinge*scale;
+  const ang=p*Math.PI/2,shape=Math.sin(ang),topOfLid=yBase-fullH*(.24+.76*shape);
+  // Fixed base, unchanged during the opening and subsequent individual pickups.
+  g.drawImage(load,0,hinge,load.width,load.height-hinge,left,yBase,a.w,baseH);
+  // The inside and outer skin meet at the back-edge pin rather than
+  // dissolving the chest. Draw a thick front lip in the first part of the hinge motion.
+  const lidH=yBase-topOfLid;
+  if(p<.20){
+   const q=p/.20,closedTop=closed.height*.43,outerH=lidH+8*(1-q);
+   g.drawImage(closed,0,0,closed.width,closedTop,left,yBase-outerH,a.w,outerH);
+   if(q>.35){g.save();g.globalAlpha=(q-.35)/.65;g.drawImage(load,0,0,load.width,hinge,left,topOfLid,a.w,lidH);g.restore();}
+  }else g.drawImage(load,0,0,load.width,hinge,left,topOfLid,a.w,lidH);
+ }
+ function paint(room,t,open){if(!ready||dead)return;const bg=images[room===1?'r162-hall-clean-2':'hall-clean-3'];g.clearRect(0,0,585,885);g.drawImage(bg,0,0,585,885);
+  const a=termMotionR7(room,t,side),load=images[room===1?'blocco':'contenitore-chiuso'];
+  // Debug-free semantic pose aids accessible/native verification of the
+  // real canvas drawing and the exact magnet/load/door sequence.
+  c.dataset.termVisible=String(a.visible);c.dataset.termAttached=String(a.attached);c.dataset.termX=String(a.x);c.dataset.termScale=String(a.scale);c.dataset.termLift=String(a.ground-a.pb);c.dataset.termDoorTurn=String(a.doorTurn||0);c.dataset.termDoorOpen=String(a.doorOpen||0);c.dataset.termChestOpen=String(open||0);c.dataset.termMagnetX=String(a.mx);
+  if(lastAttachment!==null&&a.attached!==lastAttachment&&seq.endsWith('-moving')&&t>0&&t<1){const roomDialog=c.closest('dialog');window.__eclissiR82Local.play(roomDialog,a.attached?'lock':'brake',.4,.7);}lastAttachment=a.attached;
+  if(room===1){
+   if(seq.endsWith('-moving')&&t>=.78&&lastDoorStep===0){lastDoorStep=1;window.__eclissiR82Local.play(c.closest('dialog'),'lock',.62,.65);}
+   if(seq.endsWith('-moving')&&t>=.87&&lastDoorStep===1){lastDoorStep=2;window.__eclissiR82Local.play(c.closest('dialog'),'gate',.96,.68);}
+   drawFarDoor(a);if(a.visible){shadow(a);drawLoad(load,room,a,false);paintMagnet(room,a);bridge(a);movingCarriage(room,a);}}
+  else{shadow(a);if(open>0)drawOpenChest(a,open);else drawLoad(load,room,a,false);paintMagnet(room,a);movingCarriage(room,a);}
+ }
+ let oldOpen=false,openStart=0;
+ function update(room,action,open,duration,animateOpen=false){last=[room,action,open,duration,animateOpen];if(room===0||!ready||dead){c.hidden=true;return false}c.hidden=false;const key=room+'-'+action;if(key!==seq){seq=key;lastAttachment=null;lastDoorStep=0;start=performance.now();cancelAnimationFrame(raf)}
+  if(open&&!oldOpen){openStart=animateOpen&&!reduce.matches?performance.now():0;}if(!open)openStart=0;oldOpen=open;
+  const openedAt=now=>{if(!open)return 0;if(!openStart)return 1;const p=clamp((now-openStart)/860);return p*p*(3-2*p);};
+  if((action==='moving'&&!reduce.matches)||(open&&openStart&&performance.now()-openStart<860)){
+   const tick=now=>{let t=action==='moving'?clamp((now-start)/duration):action==='cleared'?1:0;const p=openedAt(now);paint(room,t,p);if((action==='moving'&&t<1||open&&p<1)&&!dead)raf=requestAnimationFrame(tick)};
+   cancelAnimationFrame(raf);tick(performance.now());
+  }else{cancelAnimationFrame(raf);paint(room,action==='cleared'||action==='moving'?1:0,open?1:0);}return true;
  }
 
- function update(room,action,open,duration){last=[room,action,open,duration];if(room===0||!ready||dead){c.hidden=true;return false}c.hidden=false;const key=room+'-'+action;if(key!==seq){seq=key;lastAttachment=null;start=performance.now();cancelAnimationFrame(raf)}
-  if(action==='moving'&&!reduce.matches){const tick=now=>{let t=clamp((now-start)/duration);paint(room,t,open);if(t<1&&!dead)raf=requestAnimationFrame(tick)};cancelAnimationFrame(raf);paint(room,clamp((performance.now()-start)/duration),open);raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);paint(room,action==='cleared'||action==='moving'?1:0,open)}return true;
- }
  return{update,whenReady:()=>loaded,destroy(){dead=true;cancelAnimationFrame(raf);c.remove()}};
 }
 
 
 function open({onClose}={}){
  if(opened||!root)return false;opened=true;
- /* R9 local replay */ let cleared=saved(),index=Math.min(cleared,2),busy=false,story=false,closed=false,held=false,wait=0,token=0,replay=false,replayClaimed=false;
+ /* R9 local replay */ let cleared=saved(),index=Math.min(cleared,2),busy=false,story=false,closed=false,held=false,wait=0,token=0,replay=false,replayGot={gem:false,clue:false},opening=false,openTimer=0;
  const d=node('dialog','term-scene');d.id='terminale-metallo';d.setAttribute('aria-label',title);
  const world=node('div','term-world'), scene=node('div','term-canvas'), base=img('term-base','sala-'+(index+1));
  const actor=btn('term-actor','Parla con il custode'), person=img('term-person','custode-'+(index+1));actor.append(person);
@@ -199,43 +273,52 @@ function open({onClose}={}){
  const speaker=node('h3'), subtitle=node('small'), quote=node('p','fa-quote');
  const challenge=btn('term-btn','Sfida senza duello nel collaudo','Continua'), dismiss=btn('term-btn term-alt','Chiudi dialogo','Chiudi'), tools=node('div','term-tools');
  tools.append(challenge,dismiss);speech.append(speaker,subtitle,quote,tools);speechBox.append(portrait,speech);
- const prize=node('section','term-prize'), prizeTitle=node('h3','','Gemma Metallo'), hint=node('p','','Indizio 5 · 🌑 Ombra'), claim=btn('term-btn','Raccogli Gemma Metallo e indizio','Raccogli'), closePrize=btn('term-btn term-alt','Chiudi ricompensa','Chiudi'), receipt=node('p','term-receipt');receipt.setAttribute('role','status');
+ const treasure=node('div','term-treasure');treasure.setAttribute('aria-label','Reperti nel contenitore');
+ const gemButton=btn('term-treasure-item term-gem-button','Raccogli Gemma Metallo');
+ const gem=node('img','term-reward-icon');Object.assign(gem,{src:new URL('../../r127-gems/metallo.webp',media).href,alt:'Gemma Metallo',decoding:'async',draggable:false});
+ const clue=window.EclissiAnelloCripta?.clueImage('metallo','term-reward-icon')||node('img','term-reward-icon');
+ const clueButton=btn('term-treasure-item term-clue-button','Raccogli '+(clue.alt||'Indizio Metallo'));
+ gemButton.append(gem);clueButton.append(clue);treasure.append(gemButton,clueButton);scene.append(treasure);
  
- prize.setAttribute('aria-label','Gemma Metallo e indizio');
- const loot=node('div','term-reward-objects');Object.assign(loot.style,{display:'flex',justifyContent:'center',alignItems:'center',gap:'8px',height:'min(24vh,140px)'});
- const NS='http://www.w3.org/2000/svg';
- function part(name,viewBox,polygon){const s=document.createElementNS(NS,'svg');s.classList.add('r114-reward-art');s.setAttribute('viewBox',viewBox);s.setAttribute('role','img');s.setAttribute('aria-label',name);Object.assign(s.style,{width:'42%',height:'100%',overflow:'visible'});
- const defs=document.createElementNS(NS,'defs'),clip=document.createElementNS(NS,'clipPath'),p=document.createElementNS(NS,'polygon'),a=document.createElementNS(NS,'image');clip.id='term-r114-'+(name==='Gemma Metallo'?'gem':'clue');p.setAttribute('points',polygon);clip.append(p);defs.append(clip);a.setAttribute('href',url('contenitore-aperto'));a.setAttribute('width','401');a.setAttribute('height','476');a.setAttribute('clip-path','url(#'+clip.id+')');s.append(defs,a);return s}
- loot.append(part('Gemma Metallo','67 215 121 111','69,286 78,260 102,239 132,226 153,218 173,219 182,237 185,261 175,287 157,306 121,319 86,324 75,310'),window.EclissiAnelloCripta?.clueImage('metallo','r114-reward-art')||part('Indizio sulla sequenza','180 211 174 114','213,215 351,251 320,325 181,301'));
- prize.append(loot,prizeTitle,hint,claim,closePrize,receipt);
  const caption=node('p','term-caption');caption.setAttribute('role','status');
- const retry=btn('term-btn term-replay','Ripeti la prova senza cambiare progressi o ricompense','Ripeti prova');retry.title='Ripeti la sequenza senza modificare i progressi salvati';d.append(world,top,caption,retry,speechBox,prize);document.body.append(d);
+ const retry=btn('term-btn term-replay','Ripeti la prova senza cambiare progressi o ricompense','Ripeti prova');retry.title='Ripeti la sequenza senza modificare i progressi salvati';d.append(world,top,caption,retry,speechBox);document.body.append(d);
  const fx=effects();let observer=null;
  try{
   const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;
   if(hdr&&frame){const resize=()=>d.style.setProperty('--term-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');observer=new ResizeObserver(resize);observer.observe(hdr);observer.observe(frame);resize();}
  }catch{}
+
+ function existing(){const s=window.EclissiAnelloCripta?.read?.();return{gem:s?.fragments?.metallo===true,clue:s?.clues?.['anello-indizio-metallo']===true};}
+ function shown(){return replay?replayGot:existing();}
+ function reveal(){const got=shown(),count=Number(!got.gem)+Number(!got.clue);if(!count)return;delete treasure.dataset.reveal;void treasure.offsetWidth;treasure.dataset.reveal='true';window.EclissiRewardFx?.play('reveal',{count});}
  function render(){
-  const done=cleared>index, g=rooms[index], collected=window.EclissiAnelloCripta?.hasReceipt('metallo')===true, shownCollected=replay?replayClaimed:collected;d.dataset.replay=String(replay);retry.hidden=busy||story||held||cleared===0;
-  d.dataset.room=String(index+1);d.dataset.action=busy?'moving':done?'cleared':'closed';d.dataset.chest=held||shownCollected?'open':'closed';
-  base.src=url('sala-'+(index+1));person.src=url('custode-'+(index+1));
+  const done=cleared>index,g=rooms[index],got=shown(),both=got.gem&&got.clue,openedChest=index===2&&(held||got.gem||got.clue),atChest=done&&openedChest&&!opening;
+  d.dataset.replay=String(replay);retry.hidden=busy||story||opening||cleared===0||(index===2&&held&&!both);
+  d.dataset.room=String(index+1);d.dataset.action=busy?'moving':done?'cleared':'closed';d.dataset.chest=openedChest?'open':'closed';
+  d.dataset.termOpening=String(opening);d.dataset.termReward=atChest?(both?'collected':'available'):'waiting';
+  const baseSrc=url('sala-'+(index+1));if(base.src!==baseSrc)base.src=baseSrc;
+  const personSrc=url(reduce.matches?'custode-'+(index+1):'r162-custode-'+(index+1)+'-motion');if(person.src!==personSrc)person.src=personSrc;
   gate.hidden=index!==0;crane.hidden=index===0;block.hidden=index!==1||done;
-  container.hidden=index!==2;container.disabled=busy||!done||held;
-  cargo.src=url(held||shownCollected?'contenitore-aperto':'contenitore-chiuso');
-  actor.hidden=busy||done||story||held;actor.setAttribute('aria-label','Parla con '+g.name);
+  container.hidden=index!==2;container.disabled=busy||!done||openedChest;
+  cargo.src=url(openedChest?'r162-contenitore-vuoto':'contenitore-chiuso');
+  actor.hidden=false;actor.disabled=busy||done||story||opening;actor.setAttribute('aria-label','Parla con '+g.name);
   path.hidden=busy||!done||index===2;path.setAttribute('aria-label','Entra nella sala '+(index+2));
-  speechBox.hidden=!story;prize.hidden=!held;claim.hidden=shownCollected;claim.textContent=replay?'Concludi prova':'Raccogli';claim.setAttribute('aria-label',replay?'Concludi prova senza assegnare premi':'Raccogli Gemma Metallo e indizio');receipt.textContent=replay?(replayClaimed?'Prova conclusa. Progressi invariati.':'Solo prova: nessuna nuova ricompensa.'):collected?'Gemma Metallo e indizio raccolti.':'';
-  caption.hidden=busy||story||held;
-  caption.textContent=!done?'Tocca il custode':index===2?'Tocca il contenitore':'Prosegui nel terminale';const rendered=rig.update(index,busy?'moving':done?'cleared':'closed',held||shownCollected,durations[index]);d.dataset.rig=String(rendered);
+  speechBox.hidden=!story;
+  treasure.hidden=!atChest;
+  gemButton.hidden=!atChest||got.gem;clueButton.hidden=!atChest||got.clue;
+  gemButton.disabled=gemButton.hidden;clueButton.disabled=clueButton.hidden;
+  caption.hidden=busy||story||opening;
+  caption.textContent=!done?'Tocca il custode':index!==2?'Prosegui nel terminale':!openedChest?'Tocca il contenitore':both?(replay?'Prova completata · nessun premio duplicato.':'Gemma Metallo e indizio raccolti.'):got.gem?'Raccogli l’indizio nel contenitore.':got.clue?'Raccogli la gemma nel contenitore.':'Tocca la gemma e l’indizio nel contenitore.';
+  const rendered=rig.update(index,busy?'moving':done?'cleared':'closed',openedChest,durations[index],opening);d.dataset.rig=String(rendered);
  }
- function load(i){index=i;story=false;held=false;busy=false;render();}
- retry.onclick=()=>{if(busy||story||held||!cleared)return;++token;clearTimeout(wait);replay=true;replayClaimed=false;cleared=0;delete d.dataset.transit;load(0);actor.focus({preventScroll:true});};
+ function load(i){index=i;story=false;held=false;busy=false;opening=false;render();}
+ retry.onclick=()=>{if(busy||story||opening||!cleared)return;++token;clearTimeout(wait);clearTimeout(openTimer);replay=true;replayGot={gem:false,clue:false};cleared=0;delete d.dataset.transit;load(0);actor.focus({preventScroll:true});};
  // The player advances physically towards the far portal.
  async function nextRoom(){
   if(busy||cleared<=index||index>=2)return;
   const next=index+1;busy=true;retry.hidden=true;path.disabled=true;caption.hidden=true;
   const picture=new Image();picture.src=url('sala-'+(next+1));
-  const npc=new Image();npc.src=url('custode-'+(next+1));
+  const npc=new Image();npc.src=url(reduce.matches?'custode-'+(next+1):'r162-custode-'+(next+1)+'-motion');
   try{await Promise.all([picture.decode(),npc.decode(),rig.whenReady()]);}catch{}
   if(closed)return;
   if(!reduce.matches){
@@ -255,16 +338,30 @@ function open({onClose}={}){
  challenge.onclick=()=>{
   if(!story||busy||cleared!==index)return;
   // In collaudo soltanto. Il futuro esito del duello chiama questa transizione, non assegna premi direttamente.
-  story=false;busy=true;render();if(index===0){window.__eclissiR82Local.play(d,"gate",reduce.matches?.12:durations[index]/1000);}else{window.__eclissiR82Local.play(d,"magnet",reduce.matches?.12:durations[index]/1000);}
+  story=false;busy=true;render();if(index===0){window.__eclissiR82Local.play(d,"gate",reduce.matches?.12:durations[index]/1000);}else{window.__eclissiR82Local.play(d,"magnet",reduce.matches?.12:durations[index]/1000*(index===1?.78:1));}
   const current=++token;
   wait=setTimeout(()=>{if(closed||current!==token)return;cleared=index+1;if(!replay)save(cleared);busy=false;render();(index===2?container:path).focus({preventScroll:true});},reduce.matches?80:durations[index]);
  };
  path.onclick=()=>void nextRoom();
- container.onclick=()=>{if(index!==2||cleared!==3||busy)return;held=true;if(!window.EclissiRewardFx?.chestOpen('metallo'))fx.play('gem');render();window.EclissiRewardFx?.revealLandmark(loot);(claim.hidden?closePrize:claim).focus({preventScroll:true});};
- claim.onclick=()=>{if(cleared!==3||!held)return;if(replay){replayClaimed=true;render();closePrize.focus({preventScroll:true});return;}if(window.EclissiAnelloCripta?.hasReceipt('metallo')===true)return;const earned=window.EclissiAnelloCripta?.collect('metallo');if(earned?.first&&!window.EclissiRewardFx?.landmark(loot,'.r114-reward-art'))fx.play('gem');render();closePrize.focus({preventScroll:true});};
- closePrize.onclick=()=>{held=false;render();container.focus({preventScroll:true});};
- function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);rig.destroy();observer?.disconnect();fx.close();d.close();d.remove();onClose?.();}
- exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(held)closePrize.click();else if(story)dismiss.click();else close();});
+
+ container.onclick=()=>{
+  if(index!==2||cleared!==3||busy||held||opening)return;
+  held=true;opening=true;if(!window.EclissiRewardFx?.chestOpen('metallo'))fx.play('gem');render();
+  openTimer=setTimeout(()=>{if(closed)return;opening=false;render();reveal();(!gemButton.hidden?gemButton:!clueButton.hidden?clueButton:exit).focus({preventScroll:true});},reduce.matches?40:900);
+ };
+ function collect(kind){
+  if(closed||cleared!==3||busy||opening||index!==2||story)return;
+  const isGem=kind==='fragment',before=shown(),control=isGem?gemButton:clueButton,item=isGem?gem:clue;
+  if((isGem?before.gem:before.clue)||control.hidden||control.disabled)return;control.disabled=true;
+  if(replay){replayGot={...replayGot,[isGem?'gem':'clue']:true};window.EclissiRewardFx?.landmark(control,'img,svg',{preview:true});render();return;}
+  const earned=window.EclissiAnelloCripta?.collectPart('metallo',kind);
+  if(!earned?.ok){control.disabled=false;caption.textContent='Non è stato possibile salvare. Riprova.';return;}
+  if(earned.first&&!window.EclissiRewardFx?.pickup(item,'inventory'))fx.play('gem');
+  render();
+ }
+ gemButton.onclick=()=>collect('fragment');clueButton.onclick=()=>collect('clue');
+ function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);clearTimeout(openTimer);rig.destroy();observer?.disconnect();fx.close();d.close();d.remove();onClose?.();}
+ exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(story)dismiss.click();else close();});
  d.showModal();load(index);exit.focus({preventScroll:true});return true;
 }
 window.TerminaleMetallo=Object.freeze({open});
