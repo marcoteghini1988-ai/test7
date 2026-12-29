@@ -71,6 +71,15 @@ try{
  const active=await ev('document.querySelector(".fa-action")?.disabled===false');assert.equal(active,true,'actual boss available with no fake preboss wins');
  assert.equal(await ev('window.VolteraEconomia.snapshot().boss'),false);assert.equal(await ev('Object.keys(window.VolteraEconomia.snapshot().wins).length'),0);
  await shot('arena');
+ await tap(await wait(()=>point('.fa-boss-hit'),'native boss hit target',90000));
+ await wait(()=>ev('!document.querySelector(".fa-speech").hidden'),'boss dialogue');
+ await tap(await wait(()=>point('.fa-speech-next'),'next boss dialogue'));
+ await tap(await wait(()=>point('.fa-speech-next'),'launch boss duel'));
+ frameMode=false;
+ await wait(()=>ev('window.bridgeMessages.some(m=>m.type==="campagna2040:sfida"&&m.opponent==="boss")'),'actual boss challenge message',90000);
+ assert.equal(await ev('window.bridgeMessages.some(m=>m.type==="campagna2040:duello-soreno"||m.type==="campagna2040:prova-arena-fulmine")'),false,'no practice message');
+ console.log('Actual boss duel bridge message verified (no simulation).');
+ frameMode=true;
  console.log('PASS native map',w);
  }
  console.log('Exceptions',exceptions);
