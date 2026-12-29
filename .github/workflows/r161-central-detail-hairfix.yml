@@ -1,0 +1,41 @@
+name: R161 central F004 native coherent hair
+on:
+  push:
+    branches: [qa/r161-central-detail-hairfix]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        actor:
+          - central-fuoco-energia
+          - central-vento-crediti
+          - special-acqua-mira
+          - special-luce-mira
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/r161-central-detail-hairfix
+      - run: |
+          curl --retry 4 -fsSL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          python -m pip install pillow numpy
+      - run: |
+          d=qa/r161-central-detail-hairfix
+          case "${{ matrix.actor }}" in
+            special-acqua-mira) bash "$d/render-special-ci.sh" acqua mira;;
+            special-luce-mira) bash "$d/render-special-ci.sh" luce mira;;
+            *) bash "$d/render-ci.sh" "${{ matrix.actor }}";;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r161-hairfix-${{ matrix.actor }}
+          path: |
+            qa/r161-central-detail-hairfix/candidate/
+            qa/r161-central-detail-hairfix/*-review.jpg
+            qa/r161-central-detail-hairfix/render.log
+          if-no-files-found: warn
