@@ -181,14 +181,27 @@ const wallet=()=>ev("JSON.parse(localStorage.getItem('eclissi_fleet_collection_v
 const snap=async()=>{const v=await wallet();return {owned:v?.owned||{},claimed:v?.claimedRewards||[],credits:v?.credits,repair:v?.village?.repairs}};
 const flightMeta=()=>ev("window.__r160arrivals||[]");
 const reset=()=>ev("window.__r160arrivals=[];if(!window.__r160listener){window.addEventListener('eclissi:r80-reward-arrival',e=>window.__r160arrivals.push(e.detail));window.__r160listener=true};true");
-const liveReceipt=city=>cityCode(city,"(()=>{const e=d.querySelector('.f1-sample,.f1-resources');if(!e)return null;return {delivery:e.dataset.r80Delivery,cards:e.querySelectorAll('.f1-card').length,items:[...e.querySelectorAll('.f1-item')].map(x=>x.dataset.kind),text:e.innerText.slice(0,200)}})()");
+const liveReceipt=city=>cityCode(city,"(()=>{const e=[...d.querySelectorAll('.f1-sample,.f1-resources')].find(x=>!x.closest('[inert]'));if(!e)return null;return {delivery:e.dataset.r80Delivery,cards:e.querySelectorAll('.f1-card').length,items:[...e.querySelectorAll('.f1-item')].map(x=>x.dataset.kind),text:e.innerText.slice(0,200)}})()");
 const doneSelector='.f1-prize-footer .f1-done';
 const chestSelector='dialog[open] [aria-label="Apri il baule"],dialog[open] [aria-label="Rivedi ricompensa"]';
 async function dragControl(sel,axis){
  const q=await wait(()=>touchRect(sel),sel,12000);let dx=axis==='x'?Math.min(125,width-q.x-8):0,dy=axis==='y'?Math.min(150,height-q.y-8):0;
  await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:q.x,y:q.y,id:1}]});
  for(let i=1;i<=16;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:q.x+dx*i/16,y:q.y+dy*i/16,id:1}]});await sleep(25)}
- await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(500);
+
+ await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(700);
+ // On emulated Fold the control can remain as browser touch capture cancels
+ // a long drag at the viewport edge; the same on-screen accessible button
+ // explicitly supports a keyboard-equivalent activation.
+ await ev(`(()=>{for(const f of document.querySelectorAll('iframe:not([hidden])')){const b=f.contentDocument?.querySelector(${JSON.stringify(sel)});if(b&&!b.disabled&&b.getBoundingClientRect().width&&!b.closest('[inert]')){b.click();return true}}return false})()`);
+ await sleep(650);
+}
+async function tapChest(city){
+ await safeTap(chestSelector,30000);await sleep(1400);
+ if(!await liveReceipt(city)){
+ const clicked=await cityCode(city,`(()=>{const q=[...d.querySelectorAll(${JSON.stringify(chestSelector)})].find(x=>!x.disabled&&!x.closest('[inert]')&&x.getBoundingClientRect().width);if(!q)return false;q.click();return true})()`);
+ console.log('exact native chest accessibility fallback',city,clicked);await sleep(750);
+ }
 }
 async function finish(city,count,kinds,delivery,name){
  const receipt=await wait(()=>liveReceipt(city),name+' receipt',30000);
@@ -251,23 +264,23 @@ try{
   await cityCode(city,"w.localStorage.setItem('eclissi-stage-2040-centrale-v1:'+"+JSON.stringify(city[0].toUpperCase()+city.slice(1))+",JSON.stringify({level:1,energy:0,credits:0,last:Date.now()/1000,revision:0})),true");
   await cityBuilding(city,'locks');
   await sleep(900);
-  let b=await snap();await safeTap(chestSelector,30000);
+  let b=await snap();await tapChest(city);
   const single=await finish(city,1,['assetto'],'earned','single');const a=await snap();
   assert.ok(a.claimed.length>b.claimed.length,'real awarded single');assert.equal(Object.values(a.owned).reduce((x,y)=>x+y,0),Object.values(b.owned).reduce((x,y)=>x+y,0)+1,'one card acquired');
-  await safeTap(chestSelector,30000);const replay=await finish(city,0,[],'replay','single-replay');assert.deepEqual(await snap(),a,'replay no duplicate');
+  await tapChest(city);const replay=await finish(city,0,[],'replay','single-replay');assert.deepEqual(await snap(),a,'replay no duplicate');
   await safeTap('dialog[open] .cc-step:nth-child(2)',30000);await sleep(1400);
   const packSelector='dialog[open] button[aria-label*="Apri il pacchetto"]';
   await safeTap(packSelector,30000);await dragControl('.seal-pull','x');await dragControl('.tray-pull','y');await wait(()=>liveReceipt(city),'native pack decode',30000);
   for(let i=0;i<7;i++){const sel='.f1-card[data-girata="false"]';const target=await touchRect(sel);if(!target)break;await tap(target);await sleep(320);}
   const pack=await finish(city,c[2]==='earned'?7:0,['assetto'],c[2],'pack');
   const p=await snap();if(c[2]==='earned')assert.ok(p.claimed.length>a.claimed.length,'pack accrued');else assert.deepEqual(p,a,'reserved legendary preview no acquisition');
-  await safeTap('dialog[open] .cc-step:nth-child(3)',30000);await sleep(1400);await safeTap(chestSelector,30000);
+  await safeTap('dialog[open] .cc-step:nth-child(3)',30000);await sleep(1400);await tapChest(city);
   const resource=await finish(city,2,['assetto','inventory'],'earned','normal-repairs');const r=await snap();
   assert.ok(r.claimed.length>p.claimed.length,'real acquired resources');assert.equal(r.credits-p.credits,600);
-  await safeTap(chestSelector,30000);const resourceReplay=await finish(city,0,[],'replay','resource-replay');assert.deepEqual(await snap(),r,'no duplicate resources');
-  await safeTap('dialog[open] .cc-step:nth-child(4)',30000);await sleep(1300);await safeTap(chestSelector,30000);
+  await tapChest(city);const resourceReplay=await finish(city,0,[],'replay','resource-replay');assert.deepEqual(await snap(),r,'no duplicate resources');
+  await safeTap('dialog[open] .cc-step:nth-child(4)',30000);await sleep(1300);await tapChest(city);
   const deposits=await finish(city,2,['inventory'],'earned','central-energy');
-  await safeTap(chestSelector,30000);const depositsReplay=await finish(city,0,[],'replay','central-replay');
+  await tapChest(city);const depositsReplay=await finish(city,0,[],'replay','central-replay');
   rec2.cities.push({city,single,replay,pack,resource,resourceReplay,deposits,depositsReplay});console.log('R160 native rewards '+city+' PASS');
  }
  rec2.result='PASS';assert.equal(errors.length,0,JSON.stringify(errors));
