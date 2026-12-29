@@ -178,12 +178,12 @@ async function captureResidents(city,cfg){
  const first=await wait(async()=>{let x=await instance(city,cfg);return x?.length===3&&x.every(y=>y.visible&&y.w&&y.h)&&x},'three visible decoded residents '+city,45000);
  await capture(city+'-hall-before');
  const distinct=first.map(()=>new Set());
- for(let frame=0;frame<7;frame++){
-   await sleep(580);
+ for(let frame=0;frame<10;frame++){
+   await sleep(490);
    for(let i=0;i<first.length;i++){
     const clip=first[i].clip;if(clip.width<15||clip.height<15)continue;
     const shot=await send('Page.captureScreenshot',{format:'png',clip});distinct[i].add(shot.data);
-    if(frame===0||frame===3||frame===6)writeFileSync(join(out,city+'-actor-'+(i+1)+'-'+frame+'.png'),Buffer.from(shot.data,'base64'));
+    if(frame===0||frame===3||frame===6||frame===9)writeFileSync(join(out,city+'-actor-'+(i+1)+'-'+frame+'.png'),Buffer.from(shot.data,'base64'));
    }
  }
  const last=await instance(city,cfg);
