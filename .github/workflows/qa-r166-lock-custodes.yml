@@ -1,7 +1,7 @@
-name: R166 V2 visible crop native visual QA
+name: R166 V3 stable plate native visual QA
 on:
   push:
-    branches: [qa/r166-lock-custodes-v2]
+    branches: [qa/r166-lock-custodes-v3]
 jobs:
   native:
     runs-on: ubuntu-latest
