@@ -50,7 +50,7 @@ Da definire: prezzi dei misti, mazzi preconfezionati, carte singole, scambi, val
 | Guadagni dei crediti normali per vittoria, sconfitte, obiettivi e livelli | Da definire |
 | Guadagni dei crediti elementali, capacità e produzione dei depositi | Da riesaminare rispetto alle regole di campagna già definite |
 | Ricostruzione e miglioramento di tutti gli edifici, tempi, costi e prerequisiti | Da definire |
-| Primo e secondo supporto: quando si incontrano/si ottengono e quando si equipaggiano | Verifica dello stato effettivo in corso |
+| Primo e secondo supporto: quando si incontrano/si ottengono e quando si equipaggiano | Proposta di progressione aggiornata nella sezione 7 |
 | Hangar, miglioramenti e riparazioni di madri e supporti | Tempi e costi da bilanciare |
 | Conversione Prismi-tempo e copertura crediti mancanti | Da definire |
 | Prezzi e tempi evoluzione macchine per rarità, nei rispettivi elementi | Da definire |
@@ -70,3 +70,17 @@ Riferimento alla campagna già definita: [CAMPAGNA_2040_DECISIONI_2026-12-15.md]
 - Il collaudo con dotazione preimpostata non prova da solo i tempi effettivi di acquisizione nella campagna normale.
 
 Riferimenti tecnici: src/shipCampaignRewards.js, src/fleetNext/supportShop.js, src/fleetNext/supportCampaign.js, src/OfficialFleetBattle3D.jsx, src/overhaul/villageProgression.js. Solo verifica: nessun parametro modificato.
+
+
+## 7. Sblocco dei supporti — proposta dell’autore, 29 dicembre (non ancora implementata)
+
+| Momento | Nuova possibilità | Capienza crediti normali |
+| --- | --- | ---: |
+| Dopo la sconfitta del boss Luce (2°) | Primo supporto | 30.000 |
+| Dopo la sconfitta del boss Ombra (4°) | Secondo supporto | 40.000 |
+
+Calcolo secondo la capienza confermata: 20.000 iniziali + 5.000 per ogni boss effettivamente sconfitto. Da definire: costo e modalità di acquisizione del supporto, eventuale miglioramento Hangar necessario, durata e costo dei miglioramenti, distribuzione progressiva di supporti avversari. I precedenti sblocchi a settore 20/60 sono da confrontare e sostituire solo quando l’autore autorizzerà i nuovi parametri. Nessuna modifica alle statistiche di battaglia.
+
+## 8. Chiavi della condivisione — criterio confermato, 29 dicembre
+
+Ogni baule delle sale della condivisione richiede 10 chiavi. Le chiavi sono una risorsa dell’inventario. Al lancio saranno guadagnate condividendo il link promozionale del gioco; quantità e verifica server da definire. Nel collaudo la disponibilità è illimitata, senza simulare condivisioni reali, ma vengono registrate le aperture una sola volta.
