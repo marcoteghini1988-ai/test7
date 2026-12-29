@@ -1,0 +1,31 @@
+name: QA R185 Terra physical mountain fault
+on:
+  push:
+    branches: [qa/r185-terra-faglia-v4]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r185-terra-faglia
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Chrome mobile QA
+        env:
+          R134_SHA: ${{ github.sha }}
+          R134_WIDTH: ${{ matrix.width }}
+          R134_CITIES: terra
+        run: node scripts/staging/r185-terra-faglia/qa.mjs /tmp/empty-stage qa-output
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r185-faglia-${{ matrix.width }}
+          path: qa-output/

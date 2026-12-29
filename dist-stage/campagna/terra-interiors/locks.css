@@ -92,3 +92,33 @@
 .terra-locks .os-frame .os-key{top:clamp(65%,81%,calc(100% - 118px));}
 .terra-locks .os-socket[data-r112-mask]{clip-path:none!important;aspect-ratio:1;border:0!important;background:linear-gradient(155deg,#120f13,#241d25 75%,#08070a)!important;mask:var(--r112-gem-alpha) center/contain no-repeat;box-shadow:none!important;}
 
+
+/* R185 Terra physical fault: authentic raster rock surfaces, fixed shelf,
+   no moving chest, rail/lift, circular gate, or fake screen overlay. */
+.terra-locks .r185-fault-aperture{position:absolute;overflow:hidden;pointer-events:none;z-index:5;isolation:isolate;}
+.terra-locks .r185-fault-slab{position:absolute;width:50.5%;height:100%;top:0;object-fit:fill;display:block;max-width:none;transform:none;pointer-events:none;will-change:transform}
+.terra-locks .r185-fault-slab.left{left:0}
+.terra-locks .r185-fault-slab.right{right:0}
+.terra-locks .os-pane[data-motion=turn] .r185-fault-slab.left{animation:r185-fault-left 3.1s cubic-bezier(.44,.035,.28,1) both}
+.terra-locks .os-pane[data-motion=turn] .r185-fault-slab.right{animation:r185-fault-right 3.1s cubic-bezier(.44,.035,.28,1) both}
+.terra-locks .os-pane:is([data-phase="2"],[data-phase="3"]) .r185-fault-slab.left{transform:translateX(-104%)}
+.terra-locks .os-pane:is([data-phase="2"],[data-phase="3"]) .r185-fault-slab.right{transform:translateX(104%)}
+@keyframes r185-fault-left{0%,22%{transform:translateX(0)}100%{transform:translateX(-104%)}}
+@keyframes r185-fault-right{0%,22%{transform:translateX(0)}100%{transform:translateX(104%)}}
+.terra-locks .r185-fault-seams{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:4;pointer-events:none;opacity:0}
+.terra-locks .os-pane[data-motion=turn] .r185-fault-seams{animation:r185-fault-pulse 3.1s ease both}
+@keyframes r185-fault-pulse{0%,100%{opacity:0}18%,60%{opacity:.72}}
+.terra-locks .os-frame button.os-seat{left:var(--seat-x);top:var(--seat-y);width:var(--fault-socket-size);height:auto;aspect-ratio:1;z-index:6;transform:translate(-50%,-50%);border:none;outline:none!important;box-shadow:none;background:none;filter:none;padding:0;display:grid;place-items:center}
+.terra-locks .os-seat .os-socket{width:85%;height:85%;background:#130d08!important;box-shadow:none!important;opacity:1;filter:drop-shadow(0 1px 1px #e1b45c80);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:0}
+.terra-locks .os-pane[data-motion=turn] .os-seat{visibility:visible!important}
+.terra-locks .os-seat .os-installed-gem{width:85%;height:85%;object-fit:contain;filter:drop-shadow(0 0 7px #ffd78c);animation:none!important;transform:translate(-50%,-50%)!important;left:50%;top:50%}
+.terra-locks .os-pane:is([data-phase="1"],[data-phase="2"],[data-phase="3"]) .os-seat .os-installed-gem{display:block;opacity:1}
+.terra-locks .os-frame button.os-cart,.terra-locks .os-pane[data-phase="1"] .os-frame button.os-cart,.terra-locks .os-pane[data-motion="arrive"] .os-frame button.os-cart{left:var(--fault-cart-x);top:var(--fault-cart-base);width:var(--fault-cart-w);aspect-ratio:433/442;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 4px #000b);animation:none!important;z-index:3}
+.terra-locks .os-foil{top:calc(var(--fault-cart-base) - 13%);left:var(--fault-cart-x);z-index:10;pointer-events:auto!important}
+.terra-locks .os-frame .r134-custode{z-index:8}
+.terra-locks .os-pane[data-motion=pack] .os-foil{animation:r185-fault-pack .85s cubic-bezier(.15,.83,.3,1) both}
+@keyframes r185-fault-pack{0%{top:calc(var(--fault-cart-base) - 6.5%);transform:translate(-50%,-50%) scale(.3);opacity:0}30%{opacity:1}100%{top:calc(var(--fault-cart-base) - 13%);transform:translate(-50%,-50%) scale(1);opacity:1}}
+.terra-locks .os-frame .os-key{z-index:8}
+.terra-locks .r185-fault-shadow{display:none}
+.terra-locks .os-frame button[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.terra-locks .r185-fault-slab,.terra-locks .r185-fault-seams{animation:none!important}}
