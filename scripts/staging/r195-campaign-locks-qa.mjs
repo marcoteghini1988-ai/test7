@@ -61,6 +61,7 @@ try{
  const result=[];
  const shot=async n=>{const z=await send('Page.captureScreenshot',{format:'png'});writeFileSync(join(qa,n+'.png'),Buffer.from(z.data,'base64'))};
  const click=async(sel,label)=>tap(await wait(()=>center(sel).then(x=>x||point(sel)),label||sel,12000));
+ const dismissGuide=async()=>{const sel='.r134-speech:not([hidden]) .vt-resident-next';await sleep(250);const pos=await point(sel);if(pos){await tap(pos);await sleep(300);}};
  const visible=sel=>ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});return !!e&&!e.hidden&&!e.disabled&&e.getClientRects().length>0})()`);
  for(const [city,[dlg,common,special,key,seat,exit,marker,lock]] of Object.entries(specs)){
   try{
@@ -72,7 +73,7 @@ try{
     await wait(map,'map');
     await tap(await wait(()=>point('[data-edificio="locks"]'),'native lock building'));await wait(()=>ev("document.querySelector('[data-edificio=locks]').getAttribute('aria-pressed')==='true'"),'native building selected');
     await tap(await wait(enter,'native Enter or Inspect',30000));await wait(()=>ev(`!!document.querySelector(${JSON.stringify(dlg+'[open]')})`),'four locks dialog');
-    await sleep(600);
+    await sleep(600);await dismissGuide();
    }
    const q=which=>dlg+' '+which;
    const navSpecial=city==='luce'?'.lp-step:nth-child(3)':'.cc-nav button:nth-child(2)';
@@ -85,7 +86,7 @@ try{
    await click(q(common+' '+key),'select common');await click(q(common+' '+seat),'seat common');
    await wait(()=>ev(`document.querySelector(${JSON.stringify(q(common))})?.dataset.${city==='luce'?'fase':'phase'}!==${JSON.stringify(city==='luce'?'inizio':'0')}`),'common phase changed',10000);
    await sleep(1200);await shot(city+'-common');
-   await click(q(navSpecial),'special navigation');await sleep(600);
+   await click(q(navSpecial),'special navigation');await sleep(600);await dismissGuide();
    assert.equal(await state(),city==='luce'?'quarta':'2');
    assert.equal(await visible(q(special+' '+key)),false,'special key absent');
    await shot(city+'-special-missing');
@@ -96,13 +97,13 @@ try{
    await ev(`localStorage.setItem(${JSON.stringify(marker)},'trovato');true`);
    await open();
    assert.equal(await visible(q(common+' '+key)),false,'common key permanently consumed');
-   await click(q(navSpecial),'reopen special');await sleep(500);
+   await click(q(navSpecial),'reopen special');await sleep(500);await dismissGuide();
    assert.equal(await visible(q(special+' '+key)),true,'collected key available');
    await click(q(special+' '+key),'select real special fragment');await click(q(special+' '+seat),'seat special offline');
    await wait(()=>ev(`document.querySelector(${JSON.stringify(q(special))})?.dataset.${city==='luce'?'fase':'phase'}!==${JSON.stringify(city==='luce'?'inizio':'0')}`),'special phase changed',10000);
    await sleep(900);await shot(city+'-special-open');
    await click(q(exit),'exit special');await wait(map,'map again');await open();
-   await click(q(navSpecial),'special persistence');await sleep(350);assert.equal(await visible(q(special+' '+key)),false,'special remains consumed');
+   await click(q(navSpecial),'special persistence');await sleep(350);await dismissGuide();assert.equal(await visible(q(special+' '+key)),false,'special remains consumed');
    await click(q(exit),'final exit');
    result.push({city,common:true,specialGate:true,reserveGate:true,persisted:true});console.log('PASS',city);
   }catch(error){result.push({city,error:String(error)});console.log('FAIL',city,String(error));try{await shot(city+'-failure')}catch{};}
