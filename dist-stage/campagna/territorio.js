@@ -577,7 +577,8 @@
   lockOpen(id){return Object.hasOwn(readLucePrismi(),id);},
   openLock(id,kind){
    if(!['sinistra','centro','destra','quarta'].includes(id)||kind!==(id==='quarta'?'speciale':'comune'))return {ok:false};
-   if((id==='destra'||id==='quarta')&&!isLuceCentralOnline())return {ok:false};
+   // Only the far-right energy reserve requires an operating Central.
+   if(id==='destra'&&!isLuceCentralOnline())return {ok:false};
    const saved=readLucePrismi();if(saved[id]===kind)return{ok:true,already:true};
    if(kind==='comune'&&this.commonFragments()<1)return {ok:false};
    try{

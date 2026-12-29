@@ -128,7 +128,7 @@ function open(params={}){
    ledger()?.claimed?.(spec.id)===true;
  const needs=spec=>spec.index===2?fourthGate():spec.index===1&&!centralOnline?.()?'Restaura la Centrale per avere i depositi delle risorse.':
   !ownFragment(spec.index)?'Serve un frammento di Luce comune. Si ottiene a tre stelle dai tre sfidanti che lo custodiscono.':null;
- const fourthGate=()=>!centralOnline?.()?'Prima restaura la Centrale delle Tre Lampade.':!hasFragment()?'Recupera il quarto frammento dalla botola della Sala delle Scelte.':null;
+ const fourthGate=()=>!hasFragment()?'Recupera il quarto frammento dalla botola della Sala delle Scelte.':null;
  if(session?.isConnected)return false;
  // The stable indices/IDs still address their original economy, reward and art.
  // Layout is independent: reserves are the far-right room. Its index is present
@@ -225,7 +225,10 @@ function open(params={}){
   });
   function drop(e,cancel){
    if(!held||held.id!==e.pointerId)return;const moved=held.moved;held=null;world.dataset.drag='false';delete world.dataset.vicino;
-   if(!moved)return;blockClickUntil=performance.now()+360;const p=moveAt(e);
+   // Touch pointer capture may suppress the synthesized click. Handle a
+   // short release directly, suppress its matching click, preserve keyboard.
+   if(!moved){if(!cancel){blockClickUntil=performance.now()+360;choose(!armed);if(armed&&document.activeElement===piece)seat.focus({preventScroll:true});}return;}
+   blockClickUntil=performance.now()+360;const p=moveAt(e);
    if(!cancel&&matching(p)){seatPiece();return;}
    position(piece,g.piece);choose(false);
   }
