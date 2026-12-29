@@ -242,7 +242,7 @@ try{
  rec.routes=[];for(const [id,room,kind,exit] of config[city]){
   try{await chooseNative(id);await sleep(450);const b=await wait(async()=>await touchRect('button.enter')||await byText('^Enter$|^Entra$'),'entry '+id,10000);await tap(b);
   await wait(()=>rect(room),'actual room '+id,60000);await sleep(1600);await capture(city+'-'+width+'-'+id+'-native-room');rec.routes.push({id,status:'entered',room,ui:await details()});
-  const escaped=await maybeTap(exit)||await maybeTap('button.eclissi-room-return')||await maybeTap('button[aria-label*="Torna in città"]')||await maybeTap('button[aria-label*="Return to"]');if(!escaped)throw Error('Native return not visible '+id);await waitMap();await maybeTap('button.close');
+  for(let n=0;n<6;n++){const guide=await touchRect('dialog[open]#r131-workshop-guide button,button.r126-guide-close,dialog.r131-workshop-dialog[open] button.jade-key,dialog[open] button.r126-guide-close');if(!guide)break;await tap(guide);await sleep(550);} const escaped=await maybeTap(exit)||await maybeTap('button.eclissi-room-return')||await maybeTap('button[aria-label*="Torna in città"]')||await maybeTap('button[aria-label*="Return to"]');if(!escaped)throw Error('Native return not visible '+id);await waitMap();await maybeTap('button.close');
   }catch(e){rec.routes.push({id,status:'error',error:String(e),ui:await details()});throw e}
  }
  rec.result='PASS';
