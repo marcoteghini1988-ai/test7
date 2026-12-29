@@ -1,7 +1,7 @@
 name: R161 native Fulmine exact historical multiview pose reconstruction
 on:
   push:
-    branches: [qa/r161-fulmine-reconstruction-render]
+    branches: [qa/r161-fulmine-render-retry]
 permissions:
   contents: read
 jobs:
@@ -12,8 +12,9 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        role: [mira,ennio]
-        group: [0,1,2,3,4,5,6,7,8,9]
+        include:
+          - {role: mira, group: 0}
+          - {role: ennio, group: 3}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,7 +24,8 @@ jobs:
           persist-credentials: false
       - name: Native render dependencies
         run: |
-          curl --retry 4 -fsSL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          for i in 1 2 3 4; do curl --retry 2 -fsSL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz && break; sleep 6; done
+          test -s /tmp/blender.tar.xz
           tar -xf /tmp/blender.tar.xz -C /tmp
           echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
           python -m pip install pillow numpy
