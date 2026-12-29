@@ -1,0 +1,33 @@
+name: R164 actual HOME UI cosmetic audit no spend
+on:
+  push:
+    branches: [qa/r164-home-ui-native-audit]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        section: [arena,shop,hangar,crypt,asset-settings,settings]
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/r164-home-ui-native-audit
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Actual Chrome mobile Home UI read-only interactions and canceled quotes
+        env:
+          R134_SHA: 6aae03c4db89b2e2c64e5bca00df5aa8ea43b221
+          R134_WIDTH: ${{ matrix.width }}
+          TEST_SECTION: ${{ matrix.section }}
+        run: mkdir -p overlay && node qa/r164-home-ui-native-audit/qa-native.mjs overlay evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r164-home-ui-${{ matrix.section }}-${{ matrix.width }}
+          path: evidence
