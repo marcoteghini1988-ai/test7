@@ -1,0 +1,86 @@
+name: R161 native Fulmine exact poses in actual Central
+on:
+  push:
+    branches: [qa/r161-fulmine-runtime]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  prepare:
+    if: github.event.head_commit.message != 'R161 QA-only native Fulmine compact exact patches'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      candidate: ${{ steps.commit.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/asset-map.json
+            dist-stage/fulmine/residenti/scene.js
+            dist-stage/fulmine/residenti/arte/cf161/
+            qa/r161-fulmine-runtime/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r161-fulmine-*
+          run-id: 52486550631
+          github-token: ${{ github.token }}
+          path: /tmp/fulmine-native-artifacts
+          merge-multiple: false
+      - run: python -m pip install pillow numpy
+      - run: python qa/r161-fulmine-runtime/repack-fulmine16.py /tmp/fulmine-native-artifacts dist-stage/fulmine/residenti/arte/cf161
+      - name: Commit only QA candidate exact repacked art
+        id: commit
+        run: |
+          python - <<'PYMAP'
+          from pathlib import Path
+          import json
+          p=Path('dist-stage/asset-map.json');m=json.loads(p.read_text())
+          for x in Path('dist-stage/fulmine/residenti/arte/cf161').glob('*'):
+           m['paths'][str(x.relative_to('dist-stage'))]='image/webp' if x.suffix=='.webp' else 'application/json'
+          p.write_text(json.dumps(m,separators=(',',':')))
+          PYMAP
+          git add --sparse dist-stage/asset-map.json dist-stage/fulmine/residenti/arte/cf161/
+          git -c user.email='41898282+github-actions[bot]@users.noreply.github.com' -c user.name='github-actions[bot]' commit -m 'R161 QA-only native Fulmine compact exact patches'
+          git push origin HEAD:refs/heads/qa/r161-fulmine-runtime
+          echo "candidate=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git ls-tree -r HEAD dist-stage/asset-map.json dist-stage/fulmine/residenti/scene.js dist-stage/fulmine/residenti/arte/cf161 >stage-fulmine-hd16-blobs.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r161-fulmine-hd16-blob-map
+          path: |
+            stage-fulmine-hd16-blobs.txt
+            dist-stage/fulmine/residenti/arte/cf161/manifest.json
+  native:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.candidate }}
+          sparse-checkout: |
+            dist-stage/asset-map.json
+            dist-stage/fulmine/residenti/scene.js
+            dist-stage/fulmine/residenti/arte/cf161/
+            qa/r161-fulmine-runtime/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Fulmine cart/lever/tool and both actual upgrades
+        env:
+          QA_BASE: 80bcbf792104d3478f67418299f3ccfa50496a36
+          R161_WIDTH: ${{ matrix.width }}
+        run: node qa/r161-fulmine-runtime/qa-native-fulmine.mjs dist-stage evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r161-fulmine-hd16-actual-${{ matrix.width }}
+          path: evidence
