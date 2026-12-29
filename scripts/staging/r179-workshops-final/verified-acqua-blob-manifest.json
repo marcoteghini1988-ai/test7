@@ -1,0 +1,29 @@
+{
+  "city": "acqua",
+  "runtime": "5d82ded9328464dda59a5e79c3801fd71c89d120",
+  "assets": {
+    "frames.json": "0a0af91e6655f7d99f2d123a7e43cbd3b8307095",
+    "mother-p1.webp": "8dd16a046e3f986fb06e91110b3f8cc3351f464b",
+    "mother-p2.webp": "4285762ba23f62ed5b9b7a7ec392863f79bddf6c",
+    "mother-p3.webp": "ad4bd5b5e137b6d66674fdfd6187da9c0cd25676",
+    "mother-p4.webp": "32feb335a7380f14db42afb377c8ead8cbf1d51e",
+    "mother-p5.webp": "683ebbfca67a5d897aac215c0a774f4a97ca109b",
+    "mother-p6.webp": "269a0f818f751e41da96edb36abf5bd4f7c94307",
+    "mother-p7.webp": "2475154f131fcde05a85ed169e5e8478b2060d47",
+    "mother-p8.webp": "87b40db1750bd445e0408d77375305eaebca154c",
+    "mother-p9.webp": "42e5472d95771b6e11c405b4d5d45de203344e8d",
+    "mother.webp": "845be0265ce8bd403bcda18f992c65fdecdb9a6d",
+    "portrait-mother.webp": "4e0763855e1a51ece2371b4bf22be89670702284",
+    "portrait-support.webp": "ddda5182e17820519a64e5d60b4342cf56858d4b",
+    "support-p1.webp": "6220906c797c4269d3e4d672e69ce8851b7e74c5",
+    "support-p2.webp": "814b943346bcca570737e9cdb533ff122e4f7687",
+    "support-p3.webp": "d54b307f9dd46bf0010d1ffb9bcf22becc1861d5",
+    "support-p4.webp": "3ff4def9b8736fcaf315060bda754c20ce2690b3",
+    "support-p5.webp": "ab3ef07aa93d2151f00b297d83703582dba34b88",
+    "support-p6.webp": "823573769bbefe2d759c39198d50409987bde5a6",
+    "support-p7.webp": "de3073ca127b74167bbbbcce1474d71a11268633",
+    "support-p8.webp": "e14d131d460b40dce656bef8ffcb114a69f44888",
+    "support-p9.webp": "d8a16638a069b1ffb9c1c405a5a136397d86a7fb",
+    "support.webp": "f25b4215ce9a75d4d8722b65c71e488727272361"
+  }
+}

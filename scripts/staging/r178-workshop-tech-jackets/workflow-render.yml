@@ -1,0 +1,31 @@
+name: R178 subtle native technical workshop jackets
+on:
+  push:
+    branches: [qa/r178-workshop-tech-jacket-render]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        role: [workshop-luce-mother,workshop-acqua-support,workshop-ombra-support,workshop-metallo-mother,workshop-gravita-mother]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/r178-workshop-tech-jacket-render
+      - run: |
+          curl --retry 4 -fsSL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          python -m pip install pillow numpy
+      - run: bash qa/r178-workshop-tech-jacket-render/render-ci.sh "${{ matrix.role }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r178-${{ matrix.role }}
+          path: |
+            qa/r178-workshop-tech-jacket-render/final/
+            qa/r178-workshop-tech-jacket-render/render.log
+          if-no-files-found: warn

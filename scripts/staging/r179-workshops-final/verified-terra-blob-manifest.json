@@ -1,0 +1,18 @@
+{
+  "city": "terra",
+  "runtime": "5d82ded9328464dda59a5e79c3801fd71c89d120",
+  "assets": {
+    "frames.json": "aa56b59b8aa5c6a0590218360e598b67ef9c1569",
+    "mother-p1.webp": "551bbaa2ccbbbd99782ec1ecd6bb2d753804b3a3",
+    "mother-p2.webp": "26e1182efc848db0d3eae9e6afbb5bcbb9815576",
+    "mother-p3.webp": "3d4c8b61ca3025a84044d425be5bde26b0acb776",
+    "mother-p4.webp": "f55df2d07f698d8eea598749fe7f6924a7939ea7",
+    "mother-p5.webp": "072b934a7e8fbcd27fceeda61348e8e66b2289a6",
+    "mother-p6.webp": "062513e9043773b3cac21e142a30ab5b520ed6c4",
+    "mother-p7.webp": "d2e32d782cbf21033441ce7f673cebcecab98b32",
+    "mother-p8.webp": "bbd09f6b6c5679788e9fde72fba17492c8a08275",
+    "mother-p9.webp": "8cc8748ee6463f6ddfd2bd9c50a2c3025d968032",
+    "mother.webp": "3ede205ec8e07e23178341a619990b39507df9b7",
+    "portrait-mother.webp": "a0b9bca6e1e822ecfe8543d4ddb8779577c61f2b"
+  }
+}

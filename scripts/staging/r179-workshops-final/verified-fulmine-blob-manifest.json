@@ -1,0 +1,18 @@
+{
+  "city": "fulmine",
+  "runtime": "5d82ded9328464dda59a5e79c3801fd71c89d120",
+  "assets": {
+    "frames.json": "66443dc3ab870ceda3287f91371b256ebe20c430",
+    "portrait-support.webp": "f0e12623f9baf1134dfdf88267cd31e02b4d1faf",
+    "support-p1.webp": "b47e405eab8f8ea0c6cc14024944db1f03b9c140",
+    "support-p2.webp": "28d4fcae58da8368d9d56bb612ff8190b4619532",
+    "support-p3.webp": "46a43e128020f8aebbea44a53039f8f5a048f92a",
+    "support-p4.webp": "d43b5a70c0e6512ebbc253a47c92970a799753ca",
+    "support-p5.webp": "85d45e287a229785c4b7c330b4fd323c8de329ff",
+    "support-p6.webp": "f71b41e44930fbb4a9c85779e2bb22e6e5c8b284",
+    "support-p7.webp": "ff4543da73d0bcc884d817cce9fe434850166b59",
+    "support-p8.webp": "af9f2ce142e8206aa235b9cf1a65df8fc34dd77c",
+    "support-p9.webp": "afa50ad800d315cb647f90fe1de72e31a569ce79",
+    "support.webp": "eddfdbbfcb12fd2aa36b63026238c9d3b74f32c1"
+  }
+}

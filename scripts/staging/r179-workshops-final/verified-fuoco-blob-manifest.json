@@ -1,0 +1,32 @@
+{
+  "city": "fuoco",
+  "runtimeGuarded": "e4d8b4634312635b3e8222516383dd22903a9111",
+  "runtimeAllCandidates": "5d82ded9328464dda59a5e79c3801fd71c89d120",
+  "qaCandidate": "4230c38b6200df1717ddf7bac35545919be95a44",
+  "qaRun": 52509911290,
+  "assets": {
+    "frames.json": "c3a3015bd3d7eccf755e1654748d935273320e19",
+    "mother-p1.webp": "f8f249d1de450dc519e57b7ca3fc198fde487d38",
+    "mother-p2.webp": "4ec0907d446195a3c7b44d044c0d58a3d4d0e4d8",
+    "mother-p3.webp": "68e914dede734e5f148cc5cc65840077c6ae4995",
+    "mother-p4.webp": "dc051581eb56edfbd26de50faa1405d5f0629e92",
+    "mother-p5.webp": "5239dd67c5c53e0c8ff476ed24215eb90acad64a",
+    "mother-p6.webp": "9b08692893ef24309fa81944dcf9955cd2caa1ac",
+    "mother-p7.webp": "9aed2a09c0a44731e79546d218c8f1a7ea0bfeaf",
+    "mother-p8.webp": "1ee4fbbcd6242377afdb7756bc43fbaa1438ca28",
+    "mother-p9.webp": "c657df867957f32019443d351f69dbce889377f5",
+    "mother.webp": "c4a0cc47fa30bac3c0d75693c999f73f7c2783ff",
+    "portrait-mother.webp": "27809ad6841f4545e6cbe5c1c6acf399b50fb7d7",
+    "portrait-support.webp": "cd3a152de5464a68b1e4d3681eaf63d394e784f8",
+    "support-p1.webp": "4c9baaa37c0a5278106835d6adf057e6cb98bf5c",
+    "support-p2.webp": "06df41027e1e9b1f82984d38a2f8c9776515eeef",
+    "support-p3.webp": "bb5344429fc392824b9d8d216d05f4e938220e5a",
+    "support-p4.webp": "7c78e1654f4af3bdf2429920a687711f1fc7c707",
+    "support-p5.webp": "13ec555154212f5217efb14f946d34eff5523e6f",
+    "support-p6.webp": "24e8021a528f5ac21d1671629d0b6e1e7865c3ae",
+    "support-p7.webp": "17400b0dcd7ad6f97482858d8fe8ed94ede9af94",
+    "support-p8.webp": "436c6e028ca1bb9d4519f93f7c505f1f0d708bdc",
+    "support-p9.webp": "3f8916c30f24dc0f1e6c89970fc34b889a0895f4",
+    "support.webp": "8b7a439f01d04c97656bbdce1f4d19d114176cc5"
+  }
+}
