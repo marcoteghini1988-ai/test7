@@ -205,9 +205,44 @@ async function finish(city,count,kinds,delivery,name){
  }
  await sleep(1450);assert.equal((await flightMeta()).length,0,'no duplicate or unearned flight');return {receipt,gathered,arrivals:[]};
 }
+
+async function auditTraditional(city){
+ await boot();await mapToCity(city);
+ const locks={sinistra:'comune',centro:'comune',destra:'comune',quarta:'speciale'};
+ if(city==='fulmine')await cityCode(city,"(()=>{const v=JSON.parse(w.localStorage.getItem('eclissi.collaudo.voltera.v1')||'null')||w.VolteraEconomia.snapshot();v.locks="+JSON.stringify(locks)+";v.restored=[...new Set([...(v.restored||[]),'centrale'])];v.restoredAt={...(v.restoredAt||{}),centrale:Date.now()-10000};w.localStorage.setItem('eclissi.collaudo.voltera.v1',JSON.stringify(v));w.localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');return true})()");
+ else await cityCode(city,"(()=>{w.localStorage.setItem('eclissi.collaudo.luce.prismi-locks.v1',JSON.stringify("+JSON.stringify(locks)+"));w.localStorage.setItem('eclissi-stage-2040-centrale-v1:Luce',JSON.stringify({level:1,energy:0,credits:0,last:Date.now()/1000,revision:0}));w.localStorage.setItem('eclissi.collaudo.luce.frammento-quarto.v1','trovato');return true})()");
+ await cityBuilding(city,city==='fulmine'?'serrature':'locks');await sleep(1000);
+ // City-specific actual room navigation, close any native first-time guide.
+ async function closeGuide(){for(let n=0;n<3;n++){if(!await maybeTap('dialog[open] :is(.r134-speech,.f1-r132-speech):not([hidden]) button'))break;await sleep(400)}}
+ async function nav(direction,id){await safeTap(direction==='left'?'.f1-nav-sin':'.f1-nav-des',30000);await wait(()=>cityCode(city,"d.querySelector('dialog.f1-room[open]')?.dataset.stanza==="+JSON.stringify(id)),'room '+id,15000);await sleep(1500);await closeGuide()}
+ async function openReceipt(){await closeGuide();if(city==='fulmine')await safeTap('dialog[open] .f1-world:not([inert]) .f1-baule[aria-label="Apri il baule"]',25000);await wait(()=>liveReceipt(city),'native '+city+' receipt',30000)}
+ const b=await snap();await openReceipt();const single=await finish(city,1,['assetto'],'earned','traditional-single');const a=await snap();assert.ok(a.claimed.length>b.claimed.length);
+ await safeTap('.f1-replay.f1-pack-action',20000);const replay=await finish(city,0,[],'replay','traditional-single-replay');assert.deepEqual(await snap(),a);
+ await nav('left','sinistra');await openReceipt();const resources=await finish(city,2,['assetto','inventory'],'earned','traditional-credits-repairs');assert.equal((await snap()).credits-a.credits,600);
+ await nav('right','centro');await nav('right','quarta'); // layout native order: centre, special, reserve
+ const packBefore=await snap();
+ if(city==='fulmine'){
+   await closeGuide();await safeTap('dialog[open] .f1-world:not([inert]) .f1-baule[aria-label="Apri il baule"]',25000);
+   await safeTap('.f1-pack-action:not(.f1-replay),.f1-pack',25000);
+ }else{
+   // Normal Luce pack intentionally remains pending approval. Enter labeled native training to see draft.
+   const direct=await touchRect('.lp-direct');if(direct){await tap(direct);await sleep(1000);await closeGuide();}
+   await safeTap('dialog[open] .f1-world:not([inert]) .f1-frammento',25000);await safeTap('dialog[open] .f1-world:not([inert]) .f1-alloggio',25000);
+   await safeTap('.f1-pack-action:not(.f1-replay),.f1-pack',25000);
+ }
+ await dragControl('.seal-pull','x');await dragControl('.tray-pull','y');await wait(()=>liveReceipt(city),'traditional pack receipt',30000);
+ for(let i=0;i<7;i++){const q=await touchRect('.f1-card[data-girata="false"]');if(!q)break;await tap(q);await sleep(320)}
+ const pack=await finish(city,city==='fulmine'?7:0,['assetto'],city==='fulmine'?'earned':'preview','traditional-pack');
+ if(city==='luce'){assert.deepEqual(await snap(),packBefore);await safeTap('.lp-preview');await sleep(1000);await closeGuide();}
+ const curr=await cityCode(city,"d.querySelector('dialog.f1-room[open]')?.dataset.stanza");
+ if(curr!=='destra')await nav('right','destra');
+ await openReceipt();const deposits=await finish(city,2,['inventory'],'earned','traditional-deposit');
+ return {city,single,replay,resources,pack,deposits};
+}
 try{
  await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
  for(const city of cities){
+  if(city==='fulmine'||city==='luce'){rec2.cities.push(await auditTraditional(city));console.log('R160 traditional rewards '+city+' PASS');continue}
   const c=cfg[city];assert.ok(c);
   await boot();await mapToCity(city);
   // Prepare only chest progression, not currency, cards or reward receipts:
