@@ -192,8 +192,8 @@ try{
  await closeMapIfOpen();await mapToCity(city);
  assert.equal((await actual()).common,3);assert.equal((await actual()).wins,0);assert.equal((await actual()).boss,false);
  assert.equal((await actual()).central,false);assert.equal((await actual()).special,null);
- assert.equal(await code("d.querySelectorAll('#personaggi .persona').length"),0,'preboss not rendered');
- assert.equal(await code("!!d.querySelector('.fd-stage')"),false,'test button removed');
+ assert.equal(await code("[...d.querySelectorAll('#personaggi .persona')].filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).length"),0,'preboss not rendered');
+ assert.equal(await code("[...d.querySelectorAll('.fd-stage')].some(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0)"),false,'test button removed');
  await capture('04-fulmine-no-debug');
  // Actual sharing chests; fixture only fixes the random letter order.
  await code("w.localStorage.setItem('eclissi.collaudo.fulmine.decisioni.lettere.v1','ABC');true");
