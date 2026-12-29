@@ -1,0 +1,105 @@
+--- a/dist-stage/campagna/territorio.js
++++ b/dist-stage/campagna/territorio.js
+@@ -267,12 +267,15 @@
+  }
+  
+  const arenaStage=()=>window.__eclissiStageStorage===true;
++ // Exterior pre-boss encounters remain in cfg.opponents for the later campaign playtest.
++ const exteriorPrebossPaused=true;
++ const finalCityMap=()=>arenaStage()&&exteriorPrebossPaused;
+  const stageInspection=()=>arenaStage()&&window.parent!==window&&ponte?.active===true;
+  const arenaSupported=new Set(["fuoco","acqua","ombra","metallo","ghiaccio","vento","luce","terra","gravita"]);
+  const arenaTiers={"1":{"name":"Facile","amount":15},"5":{"name":"Media","amount":30},"9":{"name":"Difficile","amount":45}};
+  let arenaPending=null,arenaSequence=0,arenaPreview=false,arenaNotice='';
+  const arenaPhaseKey=()=> 'eclissi.collaudo.arena-fase.v2:'+slug;
+- function readArenaPhase(){if(!arenaStage()||!slug)return null;try{const p=localStorage.getItem(arenaPhaseKey());return ['prima','rovina','aperta'].includes(p)?p:null;}catch{return null;}}
++ function readArenaPhase(){if(finalCityMap()||!arenaStage()||!slug)return null;try{const p=localStorage.getItem(arenaPhaseKey());return ['prima','rovina','aperta'].includes(p)?p:null;}catch{return null;}}
+  function syncArenaPhase(){
+   if(!arenaStage())return;
+   const phase=readArenaPhase();
+@@ -282,7 +285,7 @@
+   if(ready&&wonBoss)restored.add('arena');else restored.delete('arena');
+  }
+  function setArenaPhase(phase){
+-  if(!arenaStage())return;
++  if(finalCityMap()||!arenaStage())return;
+   try{if(phase)localStorage.setItem(arenaPhaseKey(),phase);else localStorage.removeItem(arenaPhaseKey());}catch{return;}
+   syncArenaPhase();arenaPreview=false;
+   if(cfg&&buildings.size){updateMarkers();refreshEconomy();if(chosen&&!plate.hidden)renderPopover();
+@@ -340,7 +343,7 @@
+    }
+    insActions.append(entries);
+   }
+-  if(!booked&&it.restoredInterior){
++  if(!finalCityMap()&&!booked&&it.restoredInterior){
+    const toggle=button(arenaPreview?'Rivedi le rovine':'Anteprima visiva del restauro',()=>{
+     arenaPreview=!arenaPreview;view(it);renderRoom(false);
+    },{alt:true,control:'arena-anteprima'});
+@@ -706,7 +709,7 @@
+    if(arenaStage()&&it.role==='arena'&&window.CampagnaArena?.open({
+      slug,element:cfg.element,accent:cfg.accent,title:it.name,boss:cfg.boss,tiers:arenaTiers,
+      interior:it.interior,restoredInterior:it.restoredInterior,phaseControl:arenaPhaseControl,
+-     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),wonCount:arenaStage()&&!window.__eclissiProgressionTrial?9:wins.size,arenaNotice}),
++     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),wonCount:finalCityMap()||arenaStage()&&!window.__eclissiProgressionTrial?9:wins.size,arenaNotice}),
+      available:id=>id==='boss'?!wonBoss&&(arenaStage()||wins.size===9)&&!!ponte?.active&&ponte.available('boss'):earnedArenaReady()&&ponte.available(id),
+      challenge:id=>{if(id==='boss'){if(!wonBoss&&(arenaStage()||wins.size===9)&&ponte?.active&&ponte.available('boss'))ponte.challenge('boss');}else startEarnedArena(id);},
+      close:()=>{sceneToMap();choose('building',it.id,true,false);}
+@@ -716,7 +719,7 @@
+    }
+    if(slug==='luce'&&arenaStage()&&it.role==='arena'&&window.LuceArena?.open({
+      title:it.name,boss:cfg.boss,tiers:arenaTiers,phaseControl:arenaPhaseControl,
+-     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),boss:!!ponte?.available('boss'),wonCount:arenaStage()&&!window.__eclissiProgressionTrial?9:wins.size,crossCity:!!ponte?.active,arenaNotice}),
++     state:()=>({won:wonBoss,restored:wonBoss&&restored.has(it.id),boss:!!ponte?.available('boss'),wonCount:finalCityMap()||arenaStage()&&!window.__eclissiProgressionTrial?9:wins.size,crossCity:!!ponte?.active,arenaNotice}),
+      available:id=>id==='boss'?!wonBoss&&!!ponte?.active&&ponte.available('boss'):earnedArenaReady()&&ponte.available(id),
+      challenge:id=>{if(id==='boss'){if(!wonBoss&&ponte?.active&&ponte.available('boss'))ponte.challenge('boss');}else startEarnedArena(id);},
+      close:()=>{sceneToMap();choose('building',it.id,true,false);}
+@@ -778,7 +781,7 @@
+      insActions.append(roomControls.levels,roomControls.resources);
+      roomControls.up=button('Potenziamento',potenziaCentrale,{control:'potenzia-produzione'});
+      insActions.append(roomControls.up);
+-     if(demo.consumeCost){roomControls.consume=button('Prova consumo · '+demo.consumeCost+' energia',()=>{
++     if(!finalCityMap()&&demo.consumeCost){roomControls.consume=button('Prova consumo · '+demo.consumeCost+' energia',()=>{
+        const perform=()=>{const r=eco.consume(demo.consumeCost);if(!r.ok){failure(r.reason);return;}refreshEconomy();say('Consumo di '+demo.consumeCost+' energia registrato nel collaudo.');};
+        if(window.__eclissiStageStorage!==true){perform();return;}
+        confirmTerritoryTrialCost({id:'costo-consumo-territorio',title:'Costo del consumo di prova',
+@@ -793,7 +796,7 @@
+      text(cat,'Arena di '+cfg.element);text(title,it.name);
+      text(body,!wonBoss?'Boss presente · duello non ancora disponibile.':!isRestored?'Boss sconfitto · ricostruisci l’Arena.':'Arena ricostruita · veduta di prova; rotazione e duelli non ancora disponibili.');
+     }else restoredArenaActions(it,title,body,cat,isRestored);
+-    if(slug==='gravita'){
++    if(!finalCityMap()&&slug==='gravita'){
+      const panel=inspection.querySelector(':scope > .arena-fasi-collaudo');
+      if(!panel)window.ArenaCollaudo?.mount(inspection,{get:readArenaPhase,set:setArenaPhase,note:'Stato del collaudo di Nadir. Le sfide locali si aprono dopo il restauro.'});
+     }
+@@ -814,7 +817,7 @@
+      },{disabled:wonBoss,control:'boss'});insActions.append(b);
+      }
+    }
+-   if(it.role==='locks'&&(isRestored||officinaStage?.staged)){
++   if(!finalCityMap()&&it.role==='locks'&&(isRestored||officinaStage?.staged)){
+      const set=locksSet(it.id);
+      text(body,(it.description?it.description+' ':'')+set.size+'/3 chiavi usate nel collaudo. Nessun premio è assegnato.');
+      for(let i=1;i<=3;i++)insActions.append(button(set.has(i)?'Serratura '+i+' aperta':'Prova chiave '+i,()=>{
+@@ -956,8 +959,9 @@
+      app.style.setProperty('--larghezza-tavola',(ratio*100).toFixed(4)+'dvh');
+      if(typeof cfg.accent==='string'&&/^#[a-f0-9]{3}(?:[a-f0-9]{3})?$/i.test(cfg.accent))app.style.setProperty('--accento',cfg.accent);
+      app.dataset.citta=cfg.id;document.title=cfg.name+' · Campagna 2040';text(q('#nome-citta'),cfg.name);text(q('#elemento'),cfg.element);
+-     updateAmbient();mountBuildings();mountPeople();sceneToMap();updateMarkers();refreshEconomy();
+-     q('#stato').hidden=true;q('#saldo').hidden=false;q('#apri-sfidanti').hidden=false;
++     updateAmbient();mountBuildings();if(!finalCityMap())mountPeople();sceneToMap();updateMarkers();refreshEconomy();
++     q('#stato').hidden=true;q('#saldo').hidden=false;q('#apri-sfidanti').hidden=finalCityMap();
++     if(finalCityMap()){q('#apri-sfidanti').remove();register.remove();}
+      clearInterval(tickTimer);tickTimer=setInterval(()=>{if(!document.hidden)refreshEconomy();},1300);
+    }catch(e){console.warn('Territorio 2040:',e.message);showState('Territorio non disponibile','Manca una tavola o un dato del territorio. Torna alla mappa della Home.');}
+  }
+--- a/dist-stage/campagna/territorio.html
++++ b/dist-stage/campagna/territorio.html
+@@ -43,7 +43,7 @@
+ #apri-home .luce-ritorno-ufficiale[aria-hidden=true]{position:absolute}
+ #app:not([data-citta=luce][data-scena=citta]) #apri-home .luce-ritorno-ufficiale{display:none}
+ </style><link rel="stylesheet" href="./arena-luce/room.css"><script defer src="./arena-luce/room.js"></script><link rel="stylesheet" href="./arene-elementali/room.css"><script defer src="./arene-elementali/room.js"></script><link rel="stylesheet" href="./scelte-luce/scene.css"><script defer src="./scelte-luce/scene.js"></script><link rel="stylesheet" href="./ui-comune/comune.css"><script defer src="./ui-comune/intestazioni.js"></script><link rel="stylesheet" href="./centrali/depositi-territori.css">
+-<link rel="stylesheet" href="./arene-elementali/acqua-room.css"><script defer src="./arene-elementali/acqua-room.js"></script><link rel="stylesheet" href="./loggia/loggia.css"><link rel="stylesheet" href="./conchiglia/conchiglia.css"><link rel="stylesheet" href="./rimessa-acqua/rimessa.css"><script src="./arena-fasi-collaudo.js" defer></script><script defer src="./braciere/braciere.js"></script><link rel="stylesheet" href="./braciere/braciere.css"><script defer src="./dischi-rame/scene.js"></script><link rel="stylesheet" href="./dischi-rame/scene.css"><script defer src="./cantiere-fuoco/cantiere.js"></script><link rel="stylesheet" href="./cantiere-fuoco/cantiere.css"><link rel="stylesheet" href="./terra-interiors/locks.css"><link rel="stylesheet" href="./terra-interiors/other.css"><script defer src="./terra-interiors/locks.js"></script><script defer src="./terra-interiors/other.js"></script><script defer src="./pendolo-due-cieli/scene.js"></script><link rel="stylesheet" href="./pendolo-due-cieli/scene.css"><script defer src="./cassaforte-gravita/scene.js"></script><link rel="stylesheet" href="./cassaforte-gravita/scene.css"><script defer src="./cantiere-masse-erranti/scene.js"></script><link rel="stylesheet" href="./cantiere-masse-erranti/scene.css"><link rel="stylesheet" href="./npc-motion/foundry.css"/><script defer src="./npc-motion/foundry.js"></script><link rel="stylesheet" href="./residenti-locali/scene.css"/><script defer src="./residenti-locali/scene.js"></script><style id="eclissi-r48-rilievo-touch">
++<link rel="stylesheet" href="./arene-elementali/acqua-room.css"><script defer src="./arene-elementali/acqua-room.js"></script><link rel="stylesheet" href="./loggia/loggia.css"><link rel="stylesheet" href="./conchiglia/conchiglia.css"><link rel="stylesheet" href="./rimessa-acqua/rimessa.css"><script defer src="./braciere/braciere.js"></script><link rel="stylesheet" href="./braciere/braciere.css"><script defer src="./dischi-rame/scene.js"></script><link rel="stylesheet" href="./dischi-rame/scene.css"><script defer src="./cantiere-fuoco/cantiere.js"></script><link rel="stylesheet" href="./cantiere-fuoco/cantiere.css"><link rel="stylesheet" href="./terra-interiors/locks.css"><link rel="stylesheet" href="./terra-interiors/other.css"><script defer src="./terra-interiors/locks.js"></script><script defer src="./terra-interiors/other.js"></script><script defer src="./pendolo-due-cieli/scene.js"></script><link rel="stylesheet" href="./pendolo-due-cieli/scene.css"><script defer src="./cassaforte-gravita/scene.js"></script><link rel="stylesheet" href="./cassaforte-gravita/scene.css"><script defer src="./cantiere-masse-erranti/scene.js"></script><link rel="stylesheet" href="./cantiere-masse-erranti/scene.css"><link rel="stylesheet" href="./npc-motion/foundry.css"/><script defer src="./npc-motion/foundry.js"></script><link rel="stylesheet" href="./residenti-locali/scene.css"/><script defer src="./residenti-locali/scene.js"></script><style id="eclissi-r48-rilievo-touch">
+ /* All nine remaining cities share this native scene. Keep the existing
+    aria-pressed architecture/roof/facade movement; suppress only the tap mask. */
+ #app[data-scena="citta"] #stage,

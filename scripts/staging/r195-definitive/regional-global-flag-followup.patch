@@ -1,0 +1,32 @@
+--- a/dist-stage/campagna/territorio.js
++++ b/dist-stage/campagna/territorio.js
+@@ -269,7 +269,7 @@
+  const arenaStage=()=>window.__eclissiStageStorage===true;
+  // Exterior pre-boss encounters remain in cfg.opponents for the later campaign playtest.
+  const exteriorPrebossPaused=true;
+- const finalCityMap=()=>arenaStage()&&exteriorPrebossPaused;
++ const finalCityMap=()=>arenaStage()&&exteriorPrebossPaused&&window.__eclissiDefinitiveCities!==false;
+  const stageInspection=()=>arenaStage()&&window.parent!==window&&ponte?.active===true;
+  const arenaSupported=new Set(["fuoco","acqua","ombra","metallo","ghiaccio","vento","luce","terra","gravita"]);
+  const arenaTiers={"1":{"name":"Facile","amount":15},"5":{"name":"Media","amount":30},"9":{"name":"Difficile","amount":45}};
+--- a/dist-stage/campagna/territorio.html
++++ b/dist-stage/campagna/territorio.html
+@@ -43,7 +43,7 @@
+ #apri-home .luce-ritorno-ufficiale[aria-hidden=true]{position:absolute}
+ #app:not([data-citta=luce][data-scena=citta]) #apri-home .luce-ritorno-ufficiale{display:none}
+ </style><link rel="stylesheet" href="./arena-luce/room.css"><script defer src="./arena-luce/room.js"></script><link rel="stylesheet" href="./arene-elementali/room.css"><script defer src="./arene-elementali/room.js"></script><link rel="stylesheet" href="./scelte-luce/scene.css"><script defer src="./scelte-luce/scene.js"></script><link rel="stylesheet" href="./ui-comune/comune.css"><script defer src="./ui-comune/intestazioni.js"></script><link rel="stylesheet" href="./centrali/depositi-territori.css">
+-<link rel="stylesheet" href="./arene-elementali/acqua-room.css"><script defer src="./arene-elementali/acqua-room.js"></script><link rel="stylesheet" href="./loggia/loggia.css"><link rel="stylesheet" href="./conchiglia/conchiglia.css"><link rel="stylesheet" href="./rimessa-acqua/rimessa.css"><script defer src="./braciere/braciere.js"></script><link rel="stylesheet" href="./braciere/braciere.css"><script defer src="./dischi-rame/scene.js"></script><link rel="stylesheet" href="./dischi-rame/scene.css"><script defer src="./cantiere-fuoco/cantiere.js"></script><link rel="stylesheet" href="./cantiere-fuoco/cantiere.css"><link rel="stylesheet" href="./terra-interiors/locks.css"><link rel="stylesheet" href="./terra-interiors/other.css"><script defer src="./terra-interiors/locks.js"></script><script defer src="./terra-interiors/other.js"></script><script defer src="./pendolo-due-cieli/scene.js"></script><link rel="stylesheet" href="./pendolo-due-cieli/scene.css"><script defer src="./cassaforte-gravita/scene.js"></script><link rel="stylesheet" href="./cassaforte-gravita/scene.css"><script defer src="./cantiere-masse-erranti/scene.js"></script><link rel="stylesheet" href="./cantiere-masse-erranti/scene.css"><link rel="stylesheet" href="./npc-motion/foundry.css"/><script defer src="./npc-motion/foundry.js"></script><link rel="stylesheet" href="./residenti-locali/scene.css"/><script defer src="./residenti-locali/scene.js"></script><style id="eclissi-r48-rilievo-touch">
++<link rel="stylesheet" href="./arene-elementali/acqua-room.css"><script defer src="./arene-elementali/acqua-room.js"></script><link rel="stylesheet" href="./loggia/loggia.css"><link rel="stylesheet" href="./conchiglia/conchiglia.css"><link rel="stylesheet" href="./rimessa-acqua/rimessa.css"><script src="./arena-fasi-collaudo.js" defer></script><script defer src="./braciere/braciere.js"></script><link rel="stylesheet" href="./braciere/braciere.css"><script defer src="./dischi-rame/scene.js"></script><link rel="stylesheet" href="./dischi-rame/scene.css"><script defer src="./cantiere-fuoco/cantiere.js"></script><link rel="stylesheet" href="./cantiere-fuoco/cantiere.css"><link rel="stylesheet" href="./terra-interiors/locks.css"><link rel="stylesheet" href="./terra-interiors/other.css"><script defer src="./terra-interiors/locks.js"></script><script defer src="./terra-interiors/other.js"></script><script defer src="./pendolo-due-cieli/scene.js"></script><link rel="stylesheet" href="./pendolo-due-cieli/scene.css"><script defer src="./cassaforte-gravita/scene.js"></script><link rel="stylesheet" href="./cassaforte-gravita/scene.css"><script defer src="./cantiere-masse-erranti/scene.js"></script><link rel="stylesheet" href="./cantiere-masse-erranti/scene.css"><link rel="stylesheet" href="./npc-motion/foundry.css"/><script defer src="./npc-motion/foundry.js"></script><link rel="stylesheet" href="./residenti-locali/scene.css"/><script defer src="./residenti-locali/scene.js"></script><style id="eclissi-r48-rilievo-touch">
+ /* All nine remaining cities share this native scene. Keep the existing
+    aria-pressed architecture/roof/facade movement; suppress only the tap mask. */
+ #app[data-scena="citta"] #stage,
+--- a/dist-stage/campagna/arena-fasi-collaudo.js
++++ b/dist-stage/campagna/arena-fasi-collaudo.js
+@@ -1,6 +1,7 @@
+ (() => {
+  'use strict';
+  if(window.__eclissiStageStorage!==true||window.__eclissiProgressionTrial===true)return;
++ if(/\/campagna\/territorio\.html$/.test(location.pathname)&&window.__eclissiDefinitiveCities!==false)return;
+  const labels={prima:'Boss presente',rovina:'Boss sconfitto',aperta:'Arena ricostruita',reale:'Stato della partita'};
+  const style=document.createElement('style');
+  style.textContent=`
