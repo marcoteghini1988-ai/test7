@@ -212,22 +212,27 @@ function TerminaleRigR2(scene){
 
  // Chest opening uses its independent painted upper shell and fixed base.
  // The back hinges remain fixed; the physical lip lifts toward vertical.
+
  function drawOpenChest(a,p){
   const load=images['r162-contenitore-vuoto'],closed=images['contenitore-chiuso'],plane=termPlane(a);
   p=clamp(p);if(p<.001){drawLoad(closed,2,a,false);return;}
   const scale=a.w/load.width,left=plane.frontX-a.w/2,hinge=196,baseH=(load.height-hinge)*scale,yBase=a.pb-baseH,fullH=hinge*scale;
-  const ang=p*Math.PI/2,shape=Math.sin(ang),topOfLid=yBase-fullH*(.24+.76*shape);
-  // Fixed base, unchanged during the opening and subsequent individual pickups.
+  const angle=p*Math.PI/2,front=fullH*(.46*Math.cos(angle)-Math.sin(angle)),thickness=Math.max(5,fullH*.095);
+  // Fixed painted chest base with the back hinge at yBase.
   g.drawImage(load,0,hinge,load.width,load.height-hinge,left,yBase,a.w,baseH);
-  // The inside and outer skin meet at the back-edge pin rather than
-  // dissolving the chest. Draw a thick front lip in the first part of the hinge motion.
-  const lidH=yBase-topOfLid;
-  if(p<.20){
-   const q=p/.20,closedTop=closed.height*.43,outerH=lidH+8*(1-q);
-   g.drawImage(closed,0,0,closed.width,closedTop,left,yBase-outerH,a.w,outerH);
-   if(q>.35){g.save();g.globalAlpha=(q-.35)/.65;g.drawImage(load,0,0,load.width,hinge,left,topOfLid,a.w,lidH);g.restore();}
-  }else g.drawImage(load,0,0,load.width,hinge,left,topOfLid,a.w,lidH);
+  // The actual front lip begins over the cavity and follows a hinge arc.
+  // At the edge-on angle it retains its physical thickness, and only then
+  // does the inside of the lid become visible. No sheet/fade of whole chest.
+  if(front>=0){
+   const topCut=107,lipCut=62,top=yBase-thickness*.32;
+   g.drawImage(closed,0,0,closed.width,topCut,left,top,a.w,Math.max(1,front));
+   g.drawImage(closed,0,topCut,closed.width,lipCut,left,top+Math.max(1,front)-.3,a.w,thickness);
+  }else{
+   const h=Math.min(fullH,Math.max(thickness,-front+thickness*.2));
+   g.drawImage(load,0,0,load.width,hinge,left,yBase-h,a.w,h);
+  }
  }
+
  function paint(room,t,open){if(!ready||dead)return;const bg=images[room===1?'r162-hall-clean-2':'hall-clean-3'];g.clearRect(0,0,585,885);g.drawImage(bg,0,0,585,885);
   const a=termMotionR7(room,t,side),load=images[room===1?'blocco':'contenitore-chiuso'];
   // Debug-free semantic pose aids accessible/native verification of the
