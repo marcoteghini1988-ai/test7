@@ -111,6 +111,15 @@ async function nativePager(folder,part,pageCount=6){
 }
 function nextPagedFrames(s,elapsed=s.elapsed){
  const frames=s.packedFrames;
+ // R179 Ombra native gait can briefly visit a page for 5 frames (~208ms).
+ // Sparse time probes can miss that repeated short phase, evict its page and
+ // force a decode at the next footfall. Scan actual upcoming native poses,
+ // retain only the nearest 3 distinct page IDs (current plus next two).
+ if(s.node.dataset.city==='ombra'&&s.canvas.width===672){
+  const dense=new Set();
+  for(let t=0;t<=2300&&dense.size<3;t+=40)dense.add(frames[frameAt(DATA,elapsed+t,s.idx,reduced.matches,s.loops).frame][6]);
+  return dense;
+ }
  // Look ahead through the actual motion ledger; page changes are prefetched
  // before traversal, including wrapped work/walk clips.
  const ids=new Set([0,300,800,1500,2300].map(t=>frames[frameAt(DATA,elapsed+t,s.idx,reduced.matches,s.loops).frame][6]));
@@ -158,7 +167,7 @@ async function r158WorkshopAtlas(city,side){
  const registry=await r158WorkshopManifest;if(!registry?.cities?.includes(city))return null;
  const folder=new URL('./r158-native/'+city+'/',import.meta.url);
  const meta=await fetch(new URL('frames.json',folder),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Registro tecnico HD');return r.json()});
- const part=meta.frames?.[side];const refinedHD=['fuoco','gravita'].includes(city)||(['terra','vento'].includes(city)&&side==='mother')||(['fulmine'].includes(city)&&side==='support');const res=refinedHD&&part?.resolution?part.resolution:meta.resolution;
+ const part=meta.frames?.[side];const refinedHD=['fuoco','gravita','ombra'].includes(city)||(['metallo','terra','vento'].includes(city)&&side==='mother')||(['fulmine'].includes(city)&&side==='support');const res=refinedHD&&part?.resolution?part.resolution:meta.resolution;
  if(!part||part.frames.length!==245||!([[336,448],[504,672],...(refinedHD?[[672,896]]:[])].some(([w,h])=>res[0]===w&&res[1]===h)))throw Error('Cel tecnico HD non valido');
  if(part.pages){const pager=await nativePager(folder,part,refinedHD&&res[0]===672?10:6);return {pager,factor:res[0]/DATA.width,art:'r158',refined:true,frames:part.frames,resolution:res};}
  let img;for(let attempt=0;attempt<3;attempt++){img=new Image();img.src=new URL(part.file,folder).href;try{await img.decode();break}catch(error){if(attempt===2)throw error;await new Promise(r=>setTimeout(r,200*(attempt+1)));}}

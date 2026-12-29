@@ -17,6 +17,11 @@ support=sorted(go & {'fulmine'})
 arr=lambda vals:'['+','.join("'"+v+"'" for v in vals)+']'
 expr=f"{arr(both)}.includes(city)||({arr(mother)}.includes(city)&&side==='mother')"+(f"||({arr(support)}.includes(city)&&side==='support')" if support else '')
 s=s.replace(old,"const refinedHD="+expr+";")
+# Ombra alone: dense actual upcoming pose ledger replaces naive sparse probes after native GO.
+if 'ombra' in go:
+ needle=' const frames=s.packedFrames;\n // Look ahead through the actual motion ledger;'
+ assert s.count(needle)==1
+ s=s.replace(needle,(D/'ombra-dense-patch.txt').read_text())
 # copy only special city's matching entire loader if GO; fallback remains byte-exact otherwise
 for city in ['luce','acqua']:
  if city not in go:continue

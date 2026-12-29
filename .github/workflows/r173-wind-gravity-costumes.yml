@@ -1,0 +1,94 @@
+name: R173 native wind and gravity sci-fi technicians
+on:
+  push:
+    branches: [qa/r173-wind-gravity-costumes]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  render:
+    if: github.event.head_commit.message != 'R173 QA-only costume pages'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        actor: [central-vento-crediti,central-vento-energia,central-gravita-crediti,central-gravita-energia]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r173-wind-gravity-costumes
+      - run: |
+          curl --retry 5 --retry-all-errors --retry-delay 4 -fsSL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          python -m pip install pillow numpy scipy
+      - run: bash scripts/staging/r173-wind-gravity-costumes/render-ci-r172.sh "${{ matrix.actor }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r173-native-${{ matrix.actor }}
+          path: |
+            scripts/staging/r173-wind-gravity-costumes/candidate/
+            scripts/staging/r173-wind-gravity-costumes/*-review.jpg
+            scripts/staging/r173-wind-gravity-costumes/render.log
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      candidate: ${{ steps.commit.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/campagna/centrali/r161-central-detail/vento
+            dist-stage/campagna/centrali/r161-central-detail/gravita
+            scripts/staging/r173-wind-gravity-costumes/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r173-native-central-*
+          path: rendered
+      - run: python scripts/staging/r173-wind-gravity-costumes/install-r173-costumes.py rendered dist-stage
+      - name: Commit only QA asset pages
+        id: commit
+        run: |
+          git add dist-stage/campagna/centrali/r161-central-detail/vento dist-stage/campagna/centrali/r161-central-detail/gravita
+          git -c user.email='41898282+github-actions[bot]@users.noreply.github.com' -c user.name='github-actions[bot]' commit -m 'R173 QA-only costume pages'
+          git push origin HEAD:refs/heads/qa/r173-wind-gravity-costumes
+          echo "candidate=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git ls-tree -r HEAD dist-stage/campagna/centrali/r161-central-detail/vento dist-stage/campagna/centrali/r161-central-detail/gravita >stage-costume-blobs.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r173-native-costume-blob-map
+          path: stage-costume-blobs.txt
+  native:
+    needs: assemble
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        city: [vento,gravita]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.assemble.outputs.candidate }}
+          sparse-checkout: scripts/staging/r173-wind-gravity-costumes
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Actual native model contact and room QA
+        env:
+          QA_BASE: ${{ needs.assemble.outputs.candidate }}
+          R158_WIDTH: ${{ matrix.width }}
+          R158_CITY: ${{ matrix.city }}
+        run: node scripts/staging/r173-wind-gravity-costumes/qa-native-room.mjs /tmp/empty-stage qa-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r172-costume-actual-${{ matrix.city }}-${{ matrix.width }}
+          path: qa-output/

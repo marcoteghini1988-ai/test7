@@ -1,0 +1,18 @@
+{
+  "city": "metallo",
+  "runtime": "5d82ded9328464dda59a5e79c3801fd71c89d120",
+  "assets": {
+    "frames.json": "c904a1f735a889b953932ce854653ef2ff52faf6",
+    "mother-p1.webp": "b6625828950a5718348e9788d9821065e04cf535",
+    "mother-p2.webp": "c8525feb87e4a378fee13a29baece55e1eb89dfe",
+    "mother-p3.webp": "4975fde4989a4779e66b2525e701b8f0a3df55d5",
+    "mother-p4.webp": "041ae423d570535627fe4042e219d06bc992458c",
+    "mother-p5.webp": "7ba2564032e05ecbb82e3701f7dff11ba68c78bf",
+    "mother-p6.webp": "cb6108683f3380a724ab177499898a4df04c7381",
+    "mother-p7.webp": "e7c2f0baa819651b63bacdce2af8976833b9d7b8",
+    "mother-p8.webp": "4e2ed42788cb3db223dd2a4d8eda2de5b7502256",
+    "mother-p9.webp": "25fabab319ce423aa29146dd22dc9d1d79ab1279",
+    "mother.webp": "f47523324288d3258d4c7be1cbc7851002c718d5",
+    "portrait-mother.webp": "004fa532fd43b2482a0cc3a38e86b2eb5b1bdf78"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "city": "ombra",
+  "runtime": "1091d8b9358d8f23679b65f27728c90ffe81bbad",
+  "assets": {
+    "frames.json": "8317298ad78015a90519af8112d07f7b91d534a4",
+    "mother-p1.webp": "1f5ecb3af8646a87aaa14441a76c2a2d49b877cc",
+    "mother-p2.webp": "128f8e903d286c9ee1eec708116ea0a86efa2d4f",
+    "mother-p3.webp": "6deedb963159fa04f63811ac6d15c83b04e69db0",
+    "mother-p4.webp": "3f22339486f629b5e49b20a9c09b70de3909b219",
+    "mother-p5.webp": "52d1afb56569f6e538ed9272632fbef88cb51d27",
+    "mother-p6.webp": "639b3439e993a217447929926ef3b81a81bb5fcb",
+    "mother-p7.webp": "1ab10fe117ac6fe55e1e22b6538c785549cbc743",
+    "mother-p8.webp": "e00c0ab90a623644b51f569870e094a6451f7667",
+    "mother-p9.webp": "d8d9810976799946555f4320388281800e52447f",
+    "mother.webp": "bf2b48c428ffc2e4b935f0cda3d410d564220003",
+    "portrait-mother.webp": "f96cef4a2a2385c3cb33884142afe5543e1723b8",
+    "portrait-support.webp": "d888a8937a3baf84fbd19ce47fd8f4a87d623611",
+    "support-p1.webp": "9f5dc0ffc51491815e86a0a6eaa44c062d01a14e",
+    "support-p2.webp": "bd45207d426972334e8667c097ce19ee7b629395",
+    "support-p3.webp": "81614f54f6fcc4f78e005e7e8943594abdc5b88f",
+    "support-p4.webp": "64b8a585e43643ccb8a38d4624e556d69280e7de",
+    "support-p5.webp": "0c83c31c27a7cf48e0d67a7e23e93237f2af7e6a",
+    "support-p6.webp": "089c61162d2e2cd7d1e2306102f2527b7e6956da",
+    "support-p7.webp": "759c5a18ef83442643fef5ffe3b2bc3ab7b8786c",
+    "support-p8.webp": "ce894b68c164c7ebed5261180d4e53a30f3e87ed",
+    "support-p9.webp": "bea0b4672a3155db67fcc6716fac4badbef61f20",
+    "support.webp": "29248290b0e372855f9f3862cca5b7560c0d807b"
+  }
+}
