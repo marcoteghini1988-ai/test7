@@ -1,0 +1,30 @@
+name: R174 native gravity workshop detail
+on:
+  push:
+    branches: [qa/r174-gravita-workshop-render]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [mother, support]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/r174-gravita-workshop-render
+      - run: |
+          curl --retry 4 -fsSL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          python -m pip install pillow numpy
+      - run: bash qa/r174-gravita-workshop-render/render-ci.sh "${{ matrix.side }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r174-gravita-${{ matrix.side }}
+          path: |
+            qa/r174-gravita-workshop-render/final/
+            qa/r174-gravita-workshop-render/render.log
+          if-no-files-found: warn
