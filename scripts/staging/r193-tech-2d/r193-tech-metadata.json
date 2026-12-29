@@ -1,0 +1,273 @@
+{
+  "q": {
+    "guard": {
+      "count": 3,
+      "cols": 4,
+      "rows": 1,
+      "x": 0,
+      "y": 0,
+      "w": 384,
+      "h": 480,
+      "canvasW": 384,
+      "canvasH": 480,
+      "contact": [
+        [
+          47.79,
+          -1.83,
+          30.57
+        ],
+        [
+          47.79,
+          -1.83,
+          30.57
+        ],
+        [
+          47.79,
+          -1.83,
+          30.57
+        ]
+      ]
+    },
+    "route": {
+      "count": 10,
+      "cols": 4,
+      "rows": 3,
+      "x": 0,
+      "y": 0,
+      "w": 384,
+      "h": 480,
+      "canvasW": 384,
+      "canvasH": 480,
+      "contact": [
+        [
+          47.79,
+          -1.83,
+          30.57
+        ],
+        [
+          48.18,
+          -1.62,
+          30.83
+        ],
+        [
+          53.12,
+          -1.62,
+          24.58
+        ],
+        [
+          44.66,
+          -1.62,
+          47.76
+        ],
+        [
+          45.05,
+          -1.62,
+          58.44
+        ],
+        [
+          48.18,
+          -1.42,
+          45.94
+        ],
+        [
+          46.09,
+          -1.62,
+          31.88
+        ],
+        [
+          48.83,
+          -1.62,
+          32.14
+        ],
+        [
+          48.7,
+          -1.62,
+          30.83
+        ],
+        [
+          48.83,
+          -1.62,
+          32.14
+        ]
+      ]
+    },
+    "activity": {
+      "count": 9,
+      "cols": 4,
+      "rows": 3,
+      "x": 0,
+      "y": 0,
+      "w": 384,
+      "h": 480,
+      "canvasW": 384,
+      "canvasH": 480,
+      "contact": [
+        [
+          48.83,
+          -1.62,
+          32.14
+        ],
+        [
+          49.09,
+          -1.62,
+          32.14
+        ],
+        [
+          49.09,
+          -1.62,
+          32.14
+        ],
+        [
+          48.96,
+          -1.62,
+          31.88
+        ],
+        [
+          48.96,
+          -1.62,
+          31.88
+        ],
+        [
+          49.09,
+          -1.62,
+          32.14
+        ],
+        [
+          48.83,
+          -1.42,
+          32.14
+        ],
+        [
+          49.09,
+          -1.62,
+          32.14
+        ],
+        [
+          49.09,
+          -1.62,
+          32.14
+        ]
+      ]
+    }
+  },
+  "m": {
+    "guard": {
+      "count": 3,
+      "w": 384,
+      "h": 480,
+      "cols": 4,
+      "rows": 1,
+      "duration": 6,
+      "holds": [
+        6000,
+        0,
+        0
+      ]
+    },
+    "route": {
+      "count": 10,
+      "w": 384,
+      "h": 480,
+      "cols": 4,
+      "rows": 3,
+      "duration": 0.9,
+      "fps": 10,
+      "turnN": 2,
+      "walkN": 7,
+      "endN": 1,
+      "setupN": 0,
+      "path": [
+        0.0,
+        0.0,
+        0.08080808080808081,
+        0.20202020202020202,
+        0.41414141414141414,
+        0.7575757575757576,
+        0.9494949494949495,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pathX": [
+        0.0,
+        0.0,
+        0.08080808080808081,
+        0.20202020202020202,
+        0.41414141414141414,
+        0.7575757575757576,
+        0.9494949494949495,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rootPixels": [
+        0,
+        0,
+        8,
+        20,
+        41,
+        75,
+        94,
+        99,
+        99,
+        99
+      ]
+    },
+    "activity": {
+      "count": 9,
+      "w": 384,
+      "h": 480,
+      "cols": 4,
+      "rows": 3,
+      "duration": 3.7,
+      "holds": [
+        900,
+        150,
+        150,
+        150,
+        300,
+        160,
+        590,
+        250,
+        1050
+      ]
+    }
+  },
+  "position": {
+    "fromXPercent": 62.2,
+    "feetYPercent": 60,
+    "heightCqh": 25.5,
+    "direction": "left",
+    "distanceAtlasPixels": 99,
+    "nominalToXPercent": 54.31
+  },
+  "rootOffsetsPx": [
+    0,
+    0,
+    8,
+    20,
+    41,
+    75,
+    94,
+    99,
+    99,
+    99
+  ],
+  "rearContactByRouteFrames0to4": [
+    196,
+    196,
+    204,
+    216,
+    237
+  ],
+  "frontContactByRouteFrames4to9": [
+    114,
+    148,
+    167,
+    172,
+    172,
+    172
+  ],
+  "activityTitle": "Controlla il condotto elettrico con il tester, regola il selettore e osserva il flusso",
+  "notes": "Both boots point left during full-body step and world displacement exclusively left, same floor depth and scale. The actuator keeps the left foot planted, checks the handheld instrument, briefly looks up at the actual conduit. Holds are milliseconds."
+}

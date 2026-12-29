@@ -1,0 +1,26 @@
+[
+  {
+    "chest": 0,
+    "frameCount": 36,
+    "frameWidth": 162,
+    "frameHeight": 183,
+    "stableBodyY": 141,
+    "maxVisibleRGBAChange": 0
+  },
+  {
+    "chest": 1,
+    "frameCount": 36,
+    "frameWidth": 157,
+    "frameHeight": 176,
+    "stableBodyY": 136,
+    "maxVisibleRGBAChange": 0
+  },
+  {
+    "chest": 2,
+    "frameCount": 36,
+    "frameWidth": 165,
+    "frameHeight": 185,
+    "stableBodyY": 142,
+    "maxVisibleRGBAChange": 0
+  }
+]

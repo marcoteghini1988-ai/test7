@@ -1,0 +1,97 @@
+{
+  "role": "roof",
+  "onlyActivity": true,
+  "q": {
+    "count": 10,
+    "cols": 4,
+    "rows": 3,
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 480,
+    "canvasW": 384,
+    "canvasH": 480,
+    "contact": [
+      [
+        48.57,
+        -1.62,
+        37.34
+      ],
+      [
+        48.57,
+        -1.62,
+        37.34
+      ],
+      [
+        48.57,
+        -1.62,
+        36.82
+      ],
+      [
+        48.57,
+        -1.83,
+        37.34
+      ],
+      [
+        48.44,
+        -1.83,
+        37.08
+      ],
+      [
+        48.57,
+        -1.83,
+        36.82
+      ],
+      [
+        48.57,
+        -1.62,
+        36.82
+      ],
+      [
+        48.7,
+        -1.62,
+        37.08
+      ],
+      [
+        48.7,
+        -1.62,
+        36.56
+      ],
+      [
+        48.57,
+        -1.62,
+        37.34
+      ]
+    ]
+  },
+  "m": {
+    "count": 10,
+    "duration": 8.36,
+    "w": 384,
+    "h": 480,
+    "cols": 4,
+    "rows": 3,
+    "holds": [
+      2200,
+      200,
+      1000,
+      180,
+      700,
+      220,
+      1000,
+      200,
+      180,
+      2480
+    ]
+  },
+  "anchor": {
+    "xPercent": 32,
+    "yPercent": 49.5,
+    "heightCqh": 24
+  },
+  "gutterPercent": 7.2917,
+  "drawing": "indivisible 2D hand-painted cels",
+  "activity": "Gazes out left window; subtly raises chin, adjusts jacket cuff, restores neutral pose.",
+  "source": "source/roof-sheet.png",
+  "notes": "No independent movement, no prop interaction, no blocking binoculars or chest. Preserve first frame as ending. Contact coords refer to full transparent 384x480 canvas."
+}

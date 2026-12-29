@@ -1,0 +1,5 @@
+# R193 Luce: viale around arena
+
+Target stage asset: `dist-stage/campagna/luce-terreno-valle-finale.webp`, original at stage commit `e9f968ecb2ce5b91e9505c902a3d5f3f4538e552`. Original arena layer, exact polygon, state images and native interactions are unchanged. The old path touched and appeared to slice the right-hand facade because pavement occupied x≈45–48% at the same y as the x≈54.6% arena edge. Imagegen generated a new path crop (1536×1024, `edited-source.png`) from the original terrain crop at `(0,1320,1160,2100)` with facade composite as a guide; the new path bends to the right, with a matching golden turf border and existing stairs and right branch joining seamlessly. `assemble_patch.py` selects only the local generated route polygon with turf-blended boundary and keeps the original 1160×2290 terrain composition, then packs the revised game WebP. No manifest addition.
+
+The native candidate checks both mobile formats (393×852 and 720×920), ruined/restored phases and real arena taps. Asset-only change `9693fe09b90253b01efaf794bbc7156ae634f2a9`. This is a separate QA branch, not published.
