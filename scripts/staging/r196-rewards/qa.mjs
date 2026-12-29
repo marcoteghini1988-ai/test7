@@ -211,6 +211,8 @@ try{
   await wait(()=>code("d.querySelectorAll("+JSON.stringify(sel+" .f1-card")+").length===7"),'seven official cards',30000);
  }else await wait(()=>touchRect(sel+' .f1-resources .f1-done'),'actual resource receipt',30000);
  const rootSel=sel+(mode==='pack'?' .f1-sample':' .f1-resources');
+ await sleep(1450);
+ if(mode==='pack'){for(let i=1;i<=7;i++){const cardSel=rootSel+' .f1-card:nth-child('+i+')';for(let n=0;n<3&&!await code("d.querySelector("+JSON.stringify(cardSel)+")?.dataset.girata==='true'");n++){await safeTap(cardSel);await sleep(450);}assert.equal(await code("d.querySelector("+JSON.stringify(cardSel)+")?.dataset.girata"),'true');}await sleep(450);}
  const items=await code("(()=>{const root=d.querySelector("+JSON.stringify(rootSel)+");return {delivery:root.dataset.r80Delivery,items:w.EclissiRewardFx.gather(root).map(x=>({kind:x.kind,target:x.dest.node.getAttribute('aria-label')||x.dest.node.id,w:x.w,h:x.h})),replay:[...root.querySelectorAll('button')].map(b=>b.textContent).filter(t=>/rivedi/i.test(t))}})()");
  rec.items=items;assert.equal(items.delivery,'earned');assert.equal(items.replay.length,0);assert.ok(items.items.length>0,'reward artwork and real HUD destinations');assert.ok(items.items.some(x=>x.kind==='assetto'),'assetto destination');if(mode!=='pack')assert.ok(items.items.some(x=>x.kind==='inventory'),'inventory destination');
  const after=await receipt();assert.ok(after.claimedRewards.length>before.claimedRewards.length,'actual receipt persisted');
