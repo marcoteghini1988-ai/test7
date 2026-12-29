@@ -322,7 +322,7 @@ function makeCentraleResident(dialog,pane,conf){
  const r74Motion=r74Manifest[key],r74Stride=r74Motion.walkCyclePixels;
  const atlas=new Map(),types=Object.keys(r74Motion.types);
  const dense=el(doc,'canvas','cf68-worker-frame cf71-dense');
- dense.width=192;dense.height=230;dense.hidden=true;dense.setAttribute('aria-hidden','true');
+ dense.width=480;dense.height=576;dense.hidden=true;dense.setAttribute('aria-hidden','true');
  button.append(dense);const ctx=dense.getContext('2d',{alpha:true});
  let denseKey='',denseIndex=-1,gaitDistance=0,motionKind='',lastNormalIndex=0,change=null;
  for(const type of types)atlas.set(type,null);const atlasImages=[];function legacy(name){if(!atlas.has(name))return null;let im=atlas.get(name);if(!im){im=new win.Image();im.src=abs('arte/cf74/'+key+'-'+name+'.webp');atlas.set(name,im);}return im;}
@@ -332,14 +332,31 @@ function makeCentraleResident(dialog,pane,conf){
  // R80: micro pose raccords only. All other R79 frames, stride, routes, economy and layout stay intact.
  const motionMeta80=name=>r80Motion.types[name]||r79Motion.types[name];
  let atlasUse=0;
- function ensure79(name){if(!name||!motionMeta80(name))return null;let e=a79.get(name);if(!e){const im=new win.Image();im.src=abs('arte/'+(r80Motion.types[name]?'cf80':'cf79')+'/'+key+'-'+name+'.webp');e={im,failed:false,ready:typeof im.decode!=='function',used:++atlasUse};a79.set(name,e);if(typeof im.decode==='function')im.decode().then(()=>{e.ready=true;}).catch(()=>{e.failed=true;});}e.used=++atlasUse;
-  // Decode only the current view and likely next view. Keep the active
-  // canvas intact, do not force ~400 MB of mobile bitmap cache residency.
-  while(a79.size>8){const old=[...a79.entries()].filter(([k,v])=>k!==name&&k!==denseKey&&(v.ready||v.failed)).sort((a,b)=>a[1].used-b[1].used)[0];if(!old)break;a79.delete(old[0]);}pane.dataset.cf79AtlasCache=String(a79.size);return e;}
- const frames79=(isCredits?['idle-2','push-3','cart-release']:['idle-2','work','turn-plus-2']).map(name=>ensure79(name)?.im).filter(Boolean);
+ // Native 16-cel pages; decode one at a time and pin the displayed pose.
+ let decodeChain=Promise.resolve(),pageRequest='',pageWait=false,crewEpoch=0;
+ function close79(entry){entry?.im?.close();if(entry)entry.im=null;}
+ function clear79(){crewEpoch++;for(const e of a79.values())close79(e);a79.clear();}
+ function ensure79(name,index=0,required=false){
+  if(!name||!motionMeta80(name))return null;
+  const page=Math.floor(index/16),tag=name+':'+page;
+  if(required)pageRequest=tag;
+  let e=a79.get(tag);
+  if(e?.failed){a79.delete(tag);close79(e);e=null;}
+  if(!e){const epoch=crewEpoch;e={im:null,ready:false,failed:false,used:++atlasUse};a79.set(tag,e);
+   const item=e,url=abs('arte/cf161/'+key+'-'+name+'-'+page+'.webp');
+   const run=async()=>{if(epoch!==crewEpoch)return;let timer,expired=false;try{
+    const controller=new win.AbortController();
+    const job=(async()=>{const r=await win.fetch(url,{signal:controller.signal,cache:'force-cache'});if(!r.ok)throw Error('HTTP '+r.status);const im=await win.createImageBitmap(await r.blob());if(expired||epoch!==crewEpoch){im.close();throw Error('stale page');}return im;})();
+    item.im=await Promise.race([job,new Promise((_,reject)=>{timer=win.setTimeout(()=>{expired=true;controller.abort();reject(Error('decode timeout'));},12000);})]);item.ready=true;
+   }catch(error){item.failed=true;item.reason=String(error);}finally{win.clearTimeout(timer);}};
+   e.done=decodeChain.then(run,run);decodeChain=e.done.catch(()=>{});
+  }e.used=++atlasUse;
+  while(a79.size>5){const old=[...a79.entries()].filter(([k,v])=>k!==tag&&k!==pageRequest&&k!==denseKey+':'+Math.floor(denseIndex/16)&&(v.ready||v.failed)).sort((a,b)=>a[1].used-b[1].used)[0];if(!old)break;close79(old[1]);a79.delete(old[0]);}
+  pane.dataset.cf79AtlasCache=String(a79.size);return e;
+ }
+ const frames79=[];ensure79('idle-2',0,true);
  function atlasName79(kind,face=facing){if(kind.startsWith('turn-'))return kind;if(kind==='walk')return 'walk-'+face;if(kind==='push'&&face===2)return 'push-3';if(kind==='cart-release')return 'cart-release';if(['work','tool','kneel','lower','rise'].includes(kind))return kind;if(kind==='idle'||kind.startsWith('reach-')||kind.startsWith('release-'))return 'idle-'+face;return null;}
- function warmNext79(){const n=route[0];if(!n||!segment)return;const from=segment.to,face=segment.desired??facing,motion=n.kind==='walk'||n.kind==='push',to=n.to||from,desired=motion?heading(from,to,n.kind):cf75ActionKinds.has(n.kind)?3:face;ensure79(atlasName79(n.kind,desired));if(n.kind==='walk')ensure79('stop-'+desired);if(n.kind==='cart-release')ensure79('cart-bridge');if(desired!==face){let d=((desired-face+12)%8)-4;if(d===-4)d=4;const turn='turn-'+(d>0?'plus':'minus')+'-'+face;ensure79(turn);ensure79('bridge-'+turn+'-'+desired+'-'+(motion?'walk':'idle'));}}
- 
+ function warmNext79(){const n=route[0];if(!n||!segment||segment.duration-segment.age>500)return;const from=segment.to,face=segment.desired??facing,motion=n.kind==='walk'||n.kind==='push',to=n.to||from,desired=motion?heading(from,to,n.kind):cf75ActionKinds.has(n.kind)?3:face;if(desired!==face){let d=((desired-face+12)%8)-4;if(d===-4)d=4;ensure79('turn-'+(d>0?'plus':'minus')+'-'+face);}else ensure79(atlasName79(n.kind,desired));}
  const faceName=i=>['front','front-left','left','back-left','back','back-right','right','front-right'][i];
  function heading(from,to,kind){
   const r=pane.getBoundingClientRect(),dx=(to.x-from.x)*r.width,dy=(to.y-from.y)*r.height;
@@ -363,10 +380,16 @@ function micro80(kind,phase){
   if(segment.decel&&segment.stopBin80===undefined&&segment.age>=segment.duration-w){segment.stopStart80=segment.age;segment.stopBin80=gaitBin80(gaitDistance);}
  }
  function preloadMicro80(){if(!segment)return;if(segment.bridge80)ensure79(segment.bridge80);if(segment.kind==='walk')ensure79('stop-'+facing);if(segment.kind==='push'||segment.kind==='cart-release')ensure79('cart-bridge');}
-  function render79(kind,phase){
-  const micro=micro80(kind,phase),name=micro?.name||atlasName79(kind);if(!name)return false;const m=motionMeta80(name),entry=ensure79(name),im=entry?.im;if(!m||entry?.failed)return false;if(!entry.ready||!im||!im.complete||!im.naturalWidth)return true;
+ function selection79(kind,phase){
+  const micro=micro80(kind,phase),name=micro?.name||atlasName79(kind);if(!name)return null;const m=motionMeta80(name);if(!m)return null;
   const loop=kind==='walk'||kind==='push'||kind==='idle'||kind.startsWith('reach-')||kind.startsWith('release-');const t=loop?((phase%1+1)%1):Math.max(0,Math.min(.999,phase));const release=kind==='cart-release'&&segment?.releaseBin!==undefined;const end=release?11:kind.startsWith('turn-')&&segment?.cut!==undefined?segment.cut:m.count-1;const i=micro?micro.index:(release?segment.releaseBin*12:0)+Math.max(0,Math.min(end,Math.floor(t*(end+1))));
-  if(denseKey!==name||denseIndex!==i||dense.hidden){ctx.clearRect(0,0,dense.width,dense.height);ctx.drawImage(im,(i%8)*192,Math.floor(i/8)*230,192,230,0,0,dense.width,dense.height);for(const sprite of sprites)sprite.hidden=true;dense.hidden=false;denseKey=name;denseIndex=i;button.dataset.frame=kind+':'+name+':'+i;}
+  return {micro,name,m,i,loop,end};
+ }
+ function render79(kind,phase){
+  const selected=selection79(kind,phase);if(!selected)return false;const {micro,name,m,i,loop,end}=selected,entry=ensure79(name,i,true);if(!entry?.ready||!entry.im){pageWait=true;return true;}
+  const j=i%16,im=entry.im;
+  if(denseKey!==name||denseIndex!==i||dense.hidden){ctx.clearRect(0,0,dense.width,dense.height);ctx.drawImage(im,(j%4)*480,Math.floor(j/4)*576,480,576,0,0,dense.width,dense.height);for(const sprite of sprites)sprite.hidden=true;dense.hidden=false;denseKey=name;denseIndex=i;button.dataset.frame=kind+':'+name+':'+i;}
+  if(j>=9&&i+7<m.count)ensure79(name,i+7);else if(loop&&i>=m.count-5)ensure79(name,0);
   motionKind=kind;pane.dataset.cf80Bridge=micro?micro.name:'';button.style.setProperty('--cf68-flip','1');lastFlip=0;pane.dataset.cf79Facing=String(facing);pane.dataset.cf79Direction=faceName(facing);pane.dataset.cf76Facing=[1,2,3].includes(facing)?'l':[5,6,7].includes(facing)?'r':facing===0?'front':'back';return true;
  }
  const images=[...sprites,...frames79];
@@ -437,6 +460,8 @@ function micro80(kind,phase){
  function paint(frame,kind,phase){
   if(cf75ActionKinds.has(kind)&&!detail.target(p,build)){kind='idle';frame=0;phase=0;}
   const show=p.visible&&active;
+  if(show){const selected=selection79(kind,phase??0);if(selected&&!ensure79(selected.name,selected.i,true)?.ready){pageWait=true;return false;}}
+  pageWait=false;
   actor.hidden=!show;actor.dataset.zone=p.zone;actor.dataset.action=kind;
   actor.style.zIndex=p.zone==='upper'?'3':p.zone==='rear'?'0':kind==='push'?'5':'4';
   if(show){at(actor,p);displayPose(frame,p.dir,kind,phase);}
@@ -452,7 +477,7 @@ function micro80(kind,phase){
    cartLayer.hidden=!active;cartLayer.style.zIndex=kind==='push'?'4':'5';
   }
   pane.dataset.cf68Mode=mode;pane.dataset.cf68Zone=p.zone;pane.dataset.cf68Action=kind;
-  pane.dataset.cf68X=p.x.toFixed(3);pane.dataset.cf68Y=p.y.toFixed(3);
+  pane.dataset.cf68X=p.x.toFixed(3);pane.dataset.cf68Y=p.y.toFixed(3);return true;
  }
  // The native .fc-pane attributes are the only authoritative construction
  // state. While its completion art is visible, retain the same work target.
@@ -604,7 +629,9 @@ function micro80(kind,phase){
   }
   if(wasReduced){wasReduced=false;if(target===null)beginRoutine();else construct(target);}
   if(!segment)startNext();
-  if(segment){const frame=ensure79(atlasName79(segment.kind));warmNext79();preloadMicro80();const bridgeName=segment.bridge80||(segment.kind==='walk'&&r80Motion.types['stop-'+facing]?'stop-'+facing:segment.kind==='cart-release'?'cart-bridge':null),bridge=ensure79(bridgeName);if([frame,bridge].some(e=>e&&!e.failed&&(!e.ready||!e.im.complete||!e.im.naturalWidth))){previous=ts;frameDebt=0;pane.dataset.cf80Waiting='true';raf=win.requestAnimationFrame(tick);return;}delete pane.dataset.cf80Waiting;
+  if(segment){
+   const snapshot={segment:{...segment},p:{...p},workAge,gaitAge,gaitDistance,lastGait,lastGaitDir,pendingGaitPhase};
+   let painted=true;
    segment.age+=dt;workAge+=dt;
    const before={...p};
    const t=Math.min(1,segment.age/segment.duration),f=ease(t,segment),a=segment.from,b=segment.to;
@@ -612,7 +639,7 @@ function micro80(kind,phase){
       dir:b.dir,visible:segment.kind==='transit'?false:b.visible};
    const kind=segment.kind;
    // Work and tool animation remains attached to one contact position.
-   if(kind.startsWith('turn-')){lastGait='';paint(0,kind,t);}
+   if(kind.startsWith('turn-')){lastGait='';painted=paint(0,kind,t);}
    else if(kind==='walk'||kind==='push'){
     if(lastGait!==kind||lastGaitDir!==p.dir){gaitAge=0;gaitDistance=pendingGaitPhase*r74Stride;pendingGaitPhase=0;}
     gaitAge+=dt;lastGait=kind;lastGaitDir=p.dir;
@@ -621,9 +648,10 @@ function micro80(kind,phase){
     const rect=pane.getBoundingClientRect();
     const length=Math.hypot((p.x-before.x)*rect.width,(p.y-before.y)*rect.height);
     gaitDistance+=length*384/Math.max(1,p.h*rect.height);prepWalk80(segment);
-    paint(frameFor(kind,gaitAge),kind,gaitDistance/r74Stride);
+    painted=paint(frameFor(kind,gaitAge),kind,gaitDistance/r74Stride);
    }else{lastGait='';
-    paint(frameFor(kind,segment.age),kind,cf75PoseTime(kind,segment.age,segment.duration));}
+    painted=paint(frameFor(kind,segment.age),kind,cf75PoseTime(kind,segment.age,segment.duration));}
+   if(!painted){({segment,p,workAge,gaitAge,gaitDistance,lastGait,lastGaitDir,pendingGaitPhase}=snapshot);previous=ts;frameDebt=0;pane.dataset.cf80Waiting='true';raf=win.requestAnimationFrame(tick);return;}delete pane.dataset.cf80Waiting;warmNext79();
    if(t>=1){p={...b};if(segment.desired!==undefined){facing=segment.desired;pendingGaitPhase=segment.startPhase||0;nextAfterTurn=true;p.dir=[5,6,7].includes(facing)?1:-1;}segment=null;}
   }
   raf=win.requestAnimationFrame(tick);
@@ -639,7 +667,7 @@ function micro80(kind,phase){
  function update(on){
   if(dead||active===on)return;
   active=on;previous=0;
-  if(!active){win.cancelAnimationFrame(raf);raf=0;actor.hidden=true;if(cartLayer)cartLayer.hidden=true;bubble.hidden=true;a79.clear();for(const t of types)atlas.set(t,null);return;}
+  if(!active){win.cancelAnimationFrame(raf);raf=0;actor.hidden=true;if(cartLayer)cartLayer.hidden=true;bubble.hidden=true;clear79();for(const t of types)atlas.set(t,null);return;}
   if(speaking)bubble.hidden=false;
   if(ready){if(!started){started=true;setupEntry();}paint(lastPose<0?0:lastPose,'idle');raf=win.requestAnimationFrame(tick);}
  }
@@ -650,7 +678,7 @@ function micro80(kind,phase){
   // Preserve the resident and native controls if an image fails to decode.
   if(dead)return;ready=true;started=true;p={...main};beginRoutine();paint(0,'idle');if(active)raf=win.requestAnimationFrame(tick);
  });
- return {update,dispose(){dead=true;win.cancelAnimationFrame(raf);bubble.remove();detail.dispose();actor.remove();cartLayer?.remove();partial.remove();for(const n of pane.querySelectorAll('.cf68-rail'))n.remove();delete pane.dataset.cf68;}};
+ return {update,dispose(){dead=true;clear79();win.cancelAnimationFrame(raf);bubble.remove();detail.dispose();actor.remove();cartLayer?.remove();partial.remove();for(const n of pane.querySelectorAll('.cf68-rail'))n.remove();delete pane.dataset.cf68;}};
 }
 function syncCentraleResidents(){
  const dialog=document.querySelector('.fc-room[open]');
