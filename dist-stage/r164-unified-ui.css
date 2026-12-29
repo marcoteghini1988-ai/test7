@@ -1,0 +1,48 @@
+/* R164 — shared compact dialogue/confirmation materials from the approved Home R109/Fulmine UI.
+   Cosmetic only: no positioning, layout, visibility, pointer events, hit boxes, artwork or animation. */
+:root {
+  --r164-panel-bg:linear-gradient(150deg,#28403d,#142b2b 59%,#0f1d22);
+  --r164-panel-border:#ae9767;
+  --r164-panel-text:#fff3d4;
+  --r164-title:#ffe4ad;
+  --r164-action-bg:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b);
+  --r164-secondary-bg:radial-gradient(ellipse at top,#3c574e,#213e38 56%,#132a2e);
+  --r164-action-border:#d5b571;
+  --r164-action-text:#fff5d6;
+}
+html body :is(.r109-home-upgrade,.stage-prism-compact,.market-prism-confirm,.home-shop-upgrade-sheet:not(:has(.r109-direct-quote)),
+ .regional-market-resident-dialog,.mother-card-dialog,.r112-owned-catalog,.kit40-detail,
+ dialog.r7-arena-desk,dialog[data-r130-info=true],.fa-rules,.fa-speech,.tf-speech,.tf-baule-vignetta,
+ .cgc-confirm,.cc-overlay,.ib-dialogue,.ib-prize,.term-speech,.term-prize,.wl-prize,.wl-vignetta,.loggia-vignetta,.specchi-vignetta,
+ .braciere-vignetta,.braciere-premio,.pendolo-vignetta,.pendolo-premio,.castello-vignetta,.castello-premio,
+ .mc-panel,.fc-panel,.gvcs-panel,.wr-panel,.tr-panel,.rai-panel,.oc-panel,.iturb-panel,
+ .fd-vignetta,.vt-resident-copy,.f3d-escort-overlay,.live-choice-panel):not(.r163-lock-panel) {
+ background:var(--r164-panel-bg)!important;
+ border:1px solid var(--r164-panel-border)!important;
+ border-radius:12px!important;
+ color:var(--r164-panel-text)!important;
+ box-shadow:0 10px 24px #0009,inset 0 1px 0 #e8c68a18!important;
+}
+html body :is(.r109-home-upgrade,.stage-prism-compact,.market-prism-confirm,.regional-market-resident-dialog,.mother-card-dialog,.r112-owned-catalog,
+ dialog.r7-arena-desk,dialog[data-r130-info=true],.fa-rules,.fa-speech,.tf-speech,.tf-baule-vignetta,.cgc-confirm,.cc-overlay,.ib-dialogue,
+ .ib-prize,.term-speech,.term-prize,.wl-prize,.wl-vignetta,.loggia-vignetta,.specchi-vignetta,.braciere-vignetta,.braciere-premio,.pendolo-vignetta,.pendolo-premio,.castello-vignetta,
+ .castello-premio,.mc-panel,.fc-panel,.gvcs-panel,.wr-panel,.tr-panel,.rai-panel,.oc-panel,.iturb-panel,.fd-vignetta,.vt-resident-copy,
+ .f3d-escort-overlay,.live-choice-panel):not(.r163-lock-panel) :is(h2,h3) {
+ color:var(--r164-title)!important;
+ font-family:Georgia,serif!important;
+}
+html body :is(.r109-home-upgrade,.stage-prism-compact,.market-prism-confirm,.regional-market-resident-dialog,.mother-card-dialog,.r112-owned-catalog,
+ dialog.r7-arena-desk,dialog[data-r130-info=true],.cgc-confirm)::backdrop {background:#07141a99!important}
+html body button[data-r164-action] {
+ background:var(--r164-action-bg)!important;color:var(--r164-action-text)!important;
+ border:1px solid var(--r164-action-border)!important;border-radius:22px!important;
+ font-family:Georgia,serif!important;font-weight:700!important;
+ box-shadow:inset 0 1px 1px #ffedb95e,0 2px 0 #664820,0 3px 4px #0007!important;
+}
+html body button[data-r164-action=secondary] {background:var(--r164-secondary-bg)!important}
+html body button[data-r164-action=primary]:not(:disabled):active {background:linear-gradient(#17302e,#0d635d)!important;box-shadow:inset 0 3px 5px #0009!important}
+html body button[data-r164-action]:is([aria-pressed=true],.live-choice-selected,[aria-selected=true]) {border-color:#ffdc95!important;box-shadow:inset 0 0 0 1px #ffefb99e,0 2px 0 #664820!important}
+html body button[data-r164-action]:focus-visible {outline:2px solid #fff3c7!important;outline-offset:2px}
+html body button[data-r164-action]:disabled {opacity:.48!important;cursor:default!important}
+/* The physical lock, card faces, map labels, HUD, sliders, scene hotspots
+   and bespoke full-screen asset case remain untouched. */
