@@ -191,13 +191,11 @@ const EclissiTravelR7=(()=>{
  // Boarding projects the stationary portal along a camera approach in its actual
  // hall. The route and landing move behind the cabin glass: no cabin sticker
  // flying towards or away from the player, and no departure/arrival scene flash.
- async function cable({host,from,to,route,tower,cabin,outbound,valid=()=>host.isConnected,onFinish,duration=10400}){
+ async function cable({host,from,to,route,tower,cabin,approach,outbound,valid=()=>host.isConnected,onFinish,duration=9600}){
   if(reduced()){if(valid())onFinish?.();return true;}
-  await ready([from,to,route,tower,cabin]);if(!valid())return false;
+  await ready([from,to,route,tower,cabin,approach]);if(!valid())return false;
   const view=sheet(host),ctx=view.ctx;if(!ctx){view.remove();if(valid())onFinish?.();return false;}view.layer.style.visibility='hidden';
   const I=cabin.naturalWidth||cabin.width,J=cabin.naturalHeight||cabin.height;
-  const towerW=tower.naturalWidth||tower.width,towerH=tower.naturalHeight||tower.height;
-  const silhouette=[[.398,.355],[.425,.355],[.425,.351],[.571,.351],[.572,.355],[.61,.355],[.615,.376],[.596,.397],[.568,.405],[.548,.43],[.545,.64],[.55,.74],[.563,.81],[.587,.89],[.49,.94],[.397,.88],[.431,.80],[.449,.74],[.458,.64],[.46,.43],[.435,.405],[.404,.4],[.382,.382]];
   const U=.34,V=.35,P=.32,Q=.24;
   // Render the authored transparent cabin. Only the two lower front glass-door
   // leaves part on the rails; the roof, uprights and floor are rigid.
@@ -210,61 +208,60 @@ const EclissiTravelR7=(()=>{
    const slip=.43*opening;src(side,top,.5-side,bottom-top,side-slip,top);src(.5,top,.5-side,bottom-top,.5+slip,top);ctx.restore();
   }
   function landscape(W,H,progress,roll=0){
-   const p=clamp(progress),pos=smooth(p),dir=outbound?1:-1;
-   // Distant panorama approaches in perspective; the cable mast is independent
-   // and visibly passes along the side of the suspended vehicle.
-   const scale=1.03+.60*pos,shift=.010*Math.sin(p*4*Math.PI)*Math.sin(Math.PI*p);
-   ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-roll);ctx.translate(-W/2+shift*W,-H/2);
+   const p=clamp(progress),dir=outbound?1:-1;
+   // Two actual authored perspectives of the same valley. The first includes
+   // its whole support mast, cliff and cables as one physical environment; no
+   // cut-out tower can float. The camera overtakes it, then emerges beyond the
+   // low natural cloud bank toward the terminal visible in the second view.
+   const early=clamp(p/.55),late=clamp((p-.43)/.57),blend=smooth((p-.40)/.20);
+   ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-roll);ctx.translate(-W/2,-H/2);
    if(!outbound){ctx.translate(W,0);ctx.scale(-1,1);}
-   cover(ctx,route,W,H,scale,.5,.40-.035*pos);
+   if(blend<1)cover(ctx,tower,W,H,1.02+.95*smooth(early),.5+.22*smooth((early-.30)/.70),.42);
+   if(blend>0){ctx.globalAlpha=blend;cover(ctx,route,W,H,1.02+.67*smooth(late),.5,.40-.026*late);ctx.globalAlpha=1;}
    if(!outbound){ctx.scale(-1,1);ctx.translate(-W,0);}
-   const m=clamp(p/.65),d=1.22-m;
-   if(p<.65){
-    const sc=.25/d,tw=W*sc,th=tw*towerH/towerW;
-    const lateral=dir*-1*2.35*W*smooth((m-.45)/.55);
-    const dx=W*.5-tw*.5+lateral,dy=H*(.51-.69*m*m)-th*.355;
-    ctx.save();ctx.beginPath();silhouette.forEach(([u,v],i)=>i?ctx.lineTo(dx+u*tw,dy+v*th):ctx.moveTo(dx+u*tw,dy+v*th));ctx.closePath();ctx.clip();ctx.drawImage(tower,dx,dy,tw,th);ctx.restore();
-   }
+   // Mountain mist passes beneath and beside the cabin, concealing the
+   // parallax seam between the two views without dimming the rigid interior.
+   const veil=Math.sin(Math.PI*blend);if(veil>.01){const g=ctx.createLinearGradient(0,H*.10,W*.75,H*.94);g.addColorStop(0,'rgba(226,237,233,0)');g.addColorStop(.55,'rgba(226,237,233,'+(.83*veil)+')');g.addColorStop(1,'rgba(224,235,237,'+(.55*veil)+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
    ctx.restore();
   }
-  // The destination is viewed first as a far terminal arch, not as a screen cut.
-  // Its approach is perspective growth behind the windshield, then its actual
-  // hall fills the view continuously as the cabin docks.
+  // The actual grounded terminal facade advances across the full windshield.
+  // Only after we cross its own stone arch does the interior landing become
+  // the camera view. No floating interior-shaped patch or rectangular inset.
   function terminal(W,H,t){
-   const q=clamp(t),f=smooth(q),w=W*(.06+1.50*f*f),h=H*(.09+1.48*f*f),x=(W-w)*.5,y=H*(.42+.08*f)-h*.5;
-   ctx.save();ctx.globalAlpha=smooth(q/.25);ctx.beginPath();const arch=Math.min(w*.34,h*.25);ctx.moveTo(x,y+h);ctx.lineTo(x,y+arch);ctx.quadraticCurveTo(x,y,x+w*.5,y);ctx.quadraticCurveTo(x+w,y,x+w,y+arch);ctx.lineTo(x+w,y+h);ctx.closePath();ctx.clip();
-   ctx.drawImage(to,x,y,w,h);ctx.restore();
-   // Last part is already entirely inside the actual hall; the transition matches
-   // the exact static landing art at the end of the approach.
-   if(q>.85){ctx.globalAlpha=smooth((q-.85)/.15);ctx.drawImage(to,0,0,W,H);ctx.globalAlpha=1;}
+   const q=clamp(t),blend=smooth(q/.27),approachProgress=smooth((q-.10)/.78);
+   landscape(W,H,1);
+   if(blend>0){const z=1+(outbound?1.80:2.24)*approachProgress;ctx.globalAlpha=blend;cover(ctx,approach,W,H,z,.5,outbound?.47:.54);ctx.globalAlpha=1;}
+   if(q<.34){const veil=Math.sin(Math.PI*blend);const g=ctx.createLinearGradient(0,H*.22,0,H);g.addColorStop(0,'rgba(226,237,233,0)');g.addColorStop(.55,'rgba(226,237,233,'+(.46*veil)+')');g.addColorStop(1,'rgba(224,235,237,'+(.72*veil)+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+   if(q>.75){const a=smooth((q-.75)/.25);ctx.globalAlpha=a;ctx.drawImage(to,0,0,W,H);ctx.globalAlpha=1;}
   }
   function boarding(W,H,t){
    const q=clamp(t),f=smooth(q),z=1+(1/P-1)*f;
    // Start on exactly the original station image. The portal is fixed in world
    // space and its projection grows because the camera advances towards it.
-   const cy=V+Q/2,px=(W-W*z)*.5,py=-H*cy*(z-1)+(H*.5-H*cy)*f;
-   ctx.drawImage(from,px,py,W*z,H*z);
+   const cy=V+Q/2,px=(W-W*z)*.5-.16*W*Math.sin(Math.PI*q)*Math.sin(Math.PI*q),py=-H*cy*(z-1)+(H*.5-H*cy)*f;
+   ctx.drawImage(from.r168Background||from,px,py,W*z,H*z);
    const settle=smooth((q-.76)/.24),x=(px+U*W*z)*(1-settle),y=(py+V*H*z)*(1-settle),w=P*W*z*(1-settle)+W*settle,h=Q*H*z*(1-settle)+H*settle;
    ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.translate(x,y);ctx.scale(w/W,h/H);landscape(W,H,0);ctx.restore();
    // The distant cabin sits in the portal, and its open doorway/pillars grow
    // together with that portal. The final projected doorway meets the view
    // boundaries exactly, without cross-fading a second cabin into existence.
    interior(x,y,w,h,smooth(q/.22)*(1-smooth((q-.68)/.32)));
+   if(from.r168Foreground){const near=1+(z-1)*1.95,fx=(W-W*near)*.5-.22*W*Math.sin(Math.PI*q)**2,fy=(H-H*near)*.35;ctx.drawImage(from.r168Foreground,fx,fy,W*near,H*near);}
   }
   let last=null,elapsed=0,phase='',passed=false;
   return new Promise(resolve=>{
    function complete(ok){window.__eclissiR82Local.stop(host,'cable');view.remove();if(ok&&valid())onFinish?.();resolve(ok);}
    function tick(now){
     if(!valid()){complete(false);return;}
-    if(last!==null)elapsed+=Math.min(50,Math.max(0,now-last));last=now;
+    if(last!==null)elapsed+=Math.min(80,Math.max(0,now-last));last=now;
     const t=clamp(elapsed/duration),[W,H]=view.size();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#182a2e';ctx.fillRect(0,0,W,H);
     if(t<.23){boarding(W,H,t/.23);}
-    else if(t<.76){const q=(t-.23)/.53,roll=.008*Math.sin(q*5*Math.PI)*Math.sin(q*Math.PI);landscape(W,H,q,roll);interior(0,0,W,H);}
-    else if(t<.92){const q=(t-.76)/.16;landscape(W,H,1);terminal(W,H,q);interior(0,0,W,H,smooth((q-.65)/.35));}
+    else if(t<.70){const q=(t-.23)/.47,roll=.008*Math.sin(q*5*Math.PI)*Math.sin(q*Math.PI);landscape(W,H,q,roll);interior(0,0,W,H);}
+    else if(t<.92){const q=(t-.70)/.22;terminal(W,H,q);interior(0,0,W,H,smooth((q-.65)/.35));}
     else{const q=smooth((t-.92)/.08);ctx.drawImage(to,0,0,W,H);const z=1+3.0*q;interior((W-W*z)/2,-H*(z-1)*.52,W*z,H*z,1);if(q>.75){ctx.globalAlpha=smooth((q-.75)/.25);ctx.drawImage(to,0,0,W,H);ctx.globalAlpha=1;}}
-    const S=window.__eclissiR82Local, p=t<.23?'board':t<.76?'ride':t<.92?'dock':'exit';host.dataset.ridePhase=p;
+    const S=window.__eclissiR82Local, p=t<.23?'board':t<.70?'ride':t<.92?'dock':'exit';host.dataset.ridePhase=p;
     if(p!==phase){phase=p;if(p==='board')S.play(host,'stairs',duration*.23/1000,.32);else if(p==='ride')S.play(host,'cable',duration*.69/1000,.56);else if(p==='dock'){S.play(host,'brake',.85,.44)}else{S.stop(host,'cable');S.play(host,'stairs',duration*.08/1000,.28)}}
-    if(!passed&&t>.49&&t<.76){passed=true;S.play(host,'chain',.30,.26)}
+    if(!passed&&t>.45&&t<.70){passed=true;S.play(host,'chain',.30,.26)}
     view.layer.style.visibility='visible';host.dataset.rideProgress=String(Math.round(t*100));if(t<1)requestAnimationFrame(tick);else{delete host.dataset.rideProgress;delete host.dataset.ridePhase;complete(true);}
    }
    requestAnimationFrame(tick);
@@ -298,7 +295,7 @@ function open({onClose,onUpdate}={}){
  opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null,fragmentRewards=null,chestAnimating=false;
  const d=mk('dialog','vento-rimessa');d.id='rimessa-delle-pale';d.setAttribute('aria-label','Rimessa delle Pale');const view=mk('div','wr-view'),world=mk('div','wr-world'),upper=art('rimessa','wr-bg wr-upper'),lower=art('segreta','wr-bg wr-lower'),shaft=art('route','wr-shaft'),shaftRear=art('route-return','wr-shaft wr-shaft-rear'),platform=art('r168-cabin-interior','wr-cabina'),shaftView=mk('div','wr-ride-space'),fog=mk('div','wr-ride-fog');
  // A real vertical camera path in a full-height shaft, independent cabin in the foreground.
- shaftView.append(shaft,shaftRear,fog,platform);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','wr-landing wr-upper-scene'),lowerScene=mk('div','wr-landing wr-lower-scene');upperScene.append(upper);lowerScene.append(lower);const parked=mk('div','wr-r168-parked');parked.setAttribute('aria-hidden','true');parked.append(art('route-return','wr-r168-parked-view'),art('r168-cabin-interior','wr-r168-parked-frame'));upperScene.append(parked);const gate=mk('div','wr-gate');gate.append(art('anta','wr-anta left'),art('anta','wr-anta right'));upperScene.append(gate);world.append(upperScene,lowerScene,shaftView);
+ shaftView.append(shaft,shaftRear,fog,platform);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','wr-landing wr-upper-scene'),lowerScene=mk('div','wr-landing wr-lower-scene');upperScene.append(upper);lowerScene.append(lower);const parked=mk('div','wr-r168-parked');parked.setAttribute('aria-hidden','true');parked.append(art('route','wr-r168-parked-view'),art('r168-cabin-interior','wr-r168-parked-frame'));upperScene.append(parked);const gate=mk('div','wr-gate');gate.append(art('anta','wr-anta left'),art('anta','wr-anta right'));upperScene.append(gate);world.append(upperScene,lowerScene,shaftView);
  for(const a of [shaft,shaftRear,platform]){a.fetchPriority='high';a.loading='eager';}
  const lockArt=()=>{let el=mk('span','wr-lock-art');const pic=mk('img','r163-scene-lock');pic.src=new URL('../campagna/r163-lock-art/closed.webp',document.baseURI).href;pic.alt='';pic.draggable=false;pic.style.setProperty('object-fit','contain','important');el.append(pic);return el};
  const lock=btn('',showLock,'wr-object wr-lock','Esamina il lucchetto del portone');lock.append(lockArt());
@@ -353,6 +350,16 @@ function open({onClose,onUpdate}={}){
   void import(new URL('../campagna/r163-combination-lock.mjs',document.baseURI).href).then(m=>{if(panelMode!=='lock'||!panel.isConnected){panel.style.removeProperty('visibility');return}m.mountCombination({panel,root:d,letters:thresholds.map((t,i)=>s.count>=t?s.code[i]:null),code:s.code,ready:()=>s.count===5,active:()=>panelMode==='lock',onCancel:panelClose,onSuccess:()=>{s.unlocked=true;persist(s);panelClose();lock.hidden=false;d.dataset.release='true';timer=setTimeout(()=>{delete d.dataset.release;update()},reduce.matches?20:800);}})}).catch(e=>{panel.style.removeProperty('visibility');panelClose();console.warn(e)});
  }
 
+ // Compose the actual fixed, already-open chests and found items into a
+ // resolution-matched landing plate for the camera, so they remain in the
+ // physical station as the player walks past them and reappear on return.
+ function stationSnapshot(img,side){
+  const rect=d.getBoundingClientRect(),c=document.createElement('canvas'),factor=Math.min(1.7,1200/Math.max(1,rect.width),1700/Math.max(1,rect.height));c.width=Math.max(1,Math.round(rect.width*factor));c.height=Math.max(1,Math.round(rect.height*factor));const W=c.width,H=c.height,baseCtx=c.getContext('2d'),foreground=document.createElement('canvas');foreground.width=W;foreground.height=H;const g=foreground.getContext('2d');baseCtx.drawImage(img,0,0,W,H);
+  function overlay(canvas,x,y,width,letter=''){if(!canvas?.width||!canvas?.height)return;const w=W*width,h=w*canvas.height/canvas.width,dx=W*x-w/2,dy=H*y-h;g.save();g.shadowColor='#16110b77';g.shadowBlur=W*.006;g.shadowOffsetY=W*.005;g.drawImage(canvas,dx,dy,w,h);g.restore();if(letter){g.font='850 '+Math.max(14,W*.035)+'px Georgia';g.textAlign='center';g.fillStyle='#fff2c7';g.shadowColor='#24130b';g.shadowBlur=2;g.fillText(letter,W*x,dy+h*.69);g.shadowBlur=0;}}
+  if(side==='upper'){for(const [i,b] of chests.entries())overlay(b.querySelector('.wr-r168-art'),[.183,.5,.817][i],.647,.185,s.count>=thresholds[i]?s.code[i]:'');}
+  else{if(!isClaimed()){const a=gem.querySelector('img');if(a?.naturalWidth){const sw=W*.14,sh=H*.11,scale=Math.min(sw/a.naturalWidth,sh/a.naturalHeight),w=a.naturalWidth*scale,h=a.naturalHeight*scale;g.drawImage(a,W*.5-w/2,H*.53-h,w,h);}}const rewards=[...lowerScene.querySelectorAll('.r156-fragment-chest')];for(const [i,b] of rewards.entries())overlay(b.querySelector('canvas'),[.29,.71][i],.73,.18);}
+  baseCtx.drawImage(foreground,0,0);c.r168Background=img;c.r168Foreground=foreground;return c;
+ }
  async function travel(target){
   if(fragmentRewards?.busy()||chestAnimating||mode==='moving'||panelMode||d.dataset.boarding||!s.unlocked||mode===target)return;
   d.dataset.boarding='true';update();fragmentRewards?.refresh();
@@ -360,12 +367,13 @@ function open({onClose,onUpdate}={}){
   // Same actual mast on outbound and reverse leg; the authored valley is a
   // far field and the transparent cabin is the player's foreground.
   const route=shaftRear,tower=shaft;
-  const entrance=down?upper:lower,arrival=down?lower:upper;
-  await Promise.allSettled([route.decode(),tower.decode(),platform.decode(),entrance.decode(),arrival.decode()]);
+  const entrance=down?upper:lower,arrival=down?lower:upper,approach=art(down?'r168-approach-refuge':'r168-approach-rimessa');
+  await Promise.allSettled([route.decode(),tower.decode(),platform.decode(),approach.decode(),entrance.decode(),arrival.decode(),gem.querySelector('img')?.decode()]);
+  if(![route,tower,platform,approach,entrance,arrival].every(x=>x.naturalWidth)){delete d.dataset.boarding;update();message('La cabina non è ancora pronta. Riprova.');return;}
   if(!d.isConnected){delete d.dataset.boarding;return}
   d.dataset.direction=down?'down':'up';mode='moving';update();
   message(down?'Viaggio in funivia verso il rifugio nascosto':'Ritorno verso la Rimessa delle Pale');
-  await EclissiTravelR7.cable({host:d,from:entrance,to:arrival,route,tower,cabin:platform,outbound:down,valid:()=>d.isConnected,onFinish:()=>{
+  await EclissiTravelR7.cable({host:d,from:stationSnapshot(entrance,from),to:stationSnapshot(arrival,target),route,tower,cabin:platform,approach,outbound:down,valid:()=>d.isConnected,onFinish:()=>{
    delete d.dataset.boarding;window.__eclissiR82Local.stop(d,'cable');mode=target;update();
    (down&&!gem.hidden?gem:lift).focus({preventScroll:true});
   }});

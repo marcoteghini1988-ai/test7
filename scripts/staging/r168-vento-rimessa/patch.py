@@ -29,7 +29,26 @@ css=(R/'base/campagna/vento-interni/salvage.css').read_text()+'''\n/* R168: uppe
 original=s.index(' async function cable(');end=s.index(' return Object.freeze({stairs,cable,',original)
 s=s[:original]+(R/'ride.mjs').read_text()+s[end:]
 replace("platform=art('cabina','wr-cabina'),shaftView", "platform=art('r168-cabin-interior','wr-cabina'),shaftView")
-replace("lowerScene.append(lower,art('cabina','wr-parcheggiato'));", "lowerScene.append(lower);const parked=mk('div','wr-r168-parked');parked.setAttribute('aria-hidden','true');parked.append(art('route-return','wr-r168-parked-view'),art('r168-cabin-interior','wr-r168-parked-frame'));upperScene.append(parked);")
+replace("lowerScene.append(lower,art('cabina','wr-parcheggiato'));", "lowerScene.append(lower);const parked=mk('div','wr-r168-parked');parked.setAttribute('aria-hidden','true');parked.append(art('route','wr-r168-parked-view'),art('r168-cabin-interior','wr-r168-parked-frame'));upperScene.append(parked);")
 replace("d.dataset.boarding='true';fragmentRewards?.refresh();", "d.dataset.boarding='true';update();fragmentRewards?.refresh();")
+
+# Preserve real 2.5D gameplay objects in the camera plate rather than making
+# them disappear when the view changes from the DOM to its journey canvas.
+replace("  const entrance=down?upper:lower,arrival=down?lower:upper;\n  await Promise.allSettled([route.decode(),tower.decode(),platform.decode(),entrance.decode(),arrival.decode()]);", """  const entrance=down?upper:lower,arrival=down?lower:upper,approach=art(down?'r168-approach-refuge':'r168-approach-rimessa');
+  await Promise.allSettled([route.decode(),tower.decode(),platform.decode(),approach.decode(),entrance.decode(),arrival.decode(),gem.querySelector('img')?.decode()]);
+  if(![route,tower,platform,approach,entrance,arrival].every(x=>x.naturalWidth)){delete d.dataset.boarding;update();message('La cabina non è ancora pronta. Riprova.');return;}""")
+replace("  await EclissiTravelR7.cable({host:d,from:entrance,to:arrival,route,tower,cabin:platform,outbound:down", "  await EclissiTravelR7.cable({host:d,from:stationSnapshot(entrance,from),to:stationSnapshot(arrival,target),route,tower,cabin:platform,approach,outbound:down")
+replace(" async function travel(target){", """ // Compose the actual fixed, already-open chests and found items into a
+ // resolution-matched landing plate for the camera, so they remain in the
+ // physical station as the player walks past them and reappear on return.
+ function stationSnapshot(img,side){
+  const rect=d.getBoundingClientRect(),c=document.createElement('canvas'),factor=Math.min(1.7,1200/Math.max(1,rect.width),1700/Math.max(1,rect.height));c.width=Math.max(1,Math.round(rect.width*factor));c.height=Math.max(1,Math.round(rect.height*factor));const W=c.width,H=c.height,baseCtx=c.getContext('2d'),foreground=document.createElement('canvas');foreground.width=W;foreground.height=H;const g=foreground.getContext('2d');baseCtx.drawImage(img,0,0,W,H);
+  function overlay(canvas,x,y,width,letter=''){if(!canvas?.width||!canvas?.height)return;const w=W*width,h=w*canvas.height/canvas.width,dx=W*x-w/2,dy=H*y-h;g.save();g.shadowColor='#16110b77';g.shadowBlur=W*.006;g.shadowOffsetY=W*.005;g.drawImage(canvas,dx,dy,w,h);g.restore();if(letter){g.font='850 '+Math.max(14,W*.035)+'px Georgia';g.textAlign='center';g.fillStyle='#fff2c7';g.shadowColor='#24130b';g.shadowBlur=2;g.fillText(letter,W*x,dy+h*.69);g.shadowBlur=0;}}
+  if(side==='upper'){for(const [i,b] of chests.entries())overlay(b.querySelector('.wr-r168-art'),[.183,.5,.817][i],.647,.185,s.count>=thresholds[i]?s.code[i]:'');}
+  else{if(!isClaimed()){const a=gem.querySelector('img');if(a?.naturalWidth){const sw=W*.14,sh=H*.11,scale=Math.min(sw/a.naturalWidth,sh/a.naturalHeight),w=a.naturalWidth*scale,h=a.naturalHeight*scale;g.drawImage(a,W*.5-w/2,H*.53-h,w,h);}}const rewards=[...lowerScene.querySelectorAll('.r156-fragment-chest')];for(const [i,b] of rewards.entries())overlay(b.querySelector('canvas'),[.29,.71][i],.73,.18);}
+  baseCtx.drawImage(foreground,0,0);c.r168Background=img;c.r168Foreground=foreground;return c;
+ }
+ async function travel(target){""")
+
 for f,v in [('salvage.js',s),('salvage.css',css)]:
  out=R/'candidate/campagna/vento-interni'/f;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(v)
