@@ -1,0 +1,134 @@
+:root body dialog.braciere-scene{--braciere-hud:0px;inset:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;padding:0!important;border:0!important;color:#fff4db;background:#19191d;overflow:hidden;isolation:isolate;text-align:left}
+.braciere-scene [hidden]{display:none!important}.braciere-scene::backdrop{background:#19191d}
+.braciere-world{position:absolute;inset:0;container-type:size;overflow:hidden}
+.braciere-canvas{position:absolute;left:50%;top:50%;width:100%;height:max(100cqh,177.68cqw);transform:translate(-50%,-50%);overflow:hidden}
+.braciere-fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.braciere-segreta{z-index:5;animation:braciere-room .65s ease both}
+@keyframes braciere-room{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
+.braciere-top{position:absolute;z-index:8;inset:max(calc(var(--braciere-hud) + 7px),env(safe-area-inset-top)) 8px auto;min-height:46px;display:grid;place-items:center;pointer-events:none}
+.braciere-top h2{margin:0 49px;text-align:center;color:#fff5e0;font:700 clamp(1.09rem,4vw,1.8rem)/1.08 Georgia;text-shadow:0 2px 6px #000,0 1px 3px #000}
+:root body .braciere-top button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){top:0!important;left:0!important;pointer-events:auto!important}
+.braciere-world button{position:absolute;appearance:none;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0;cursor:pointer}
+.braciere-ombra{z-index:2;transform-origin:50% 100%;transition:transform .95s ease,opacity .75s ease;filter:drop-shadow(0 0 1px #000);mix-blend-mode:multiply}
+.braciere-ombra .braciere-silhouette{width:100%;height:100%;object-fit:fill;filter:brightness(.04) blur(.45px);opacity:.84;animation:braciere-shadow 4.5s ease-in-out infinite alternate}
+.braciere-ombra[data-i="0"]{left:4%;top:37%;width:12%;height:25%;transform:skewY(-7deg) rotate(4deg)}
+.braciere-ombra[data-i="1"]{left:20%;top:41%;width:9%;height:22%;transform:skewY(-8deg) rotate(5deg)}
+.braciere-ombra[data-i="2"]{left:85%;top:36%;width:12%;height:25%;transform:skewY(7deg) rotate(-5deg)}
+.braciere-ombra.distacco[data-i="0"]{transform:translate(78%,14%) scale(1.65);opacity:0}.braciere-ombra.distacco[data-i="1"]{transform:translate(75%,17%) scale(1.77);opacity:0}.braciere-ombra.distacco[data-i="2"]{transform:translate(-110%,13%) scale(1.65);opacity:0}
+@keyframes braciere-shadow{0%,100%{opacity:.66}50%{opacity:.88}}
+.braciere-custode{z-index:3;transform-origin:center bottom;filter:drop-shadow(0 6px 6px #000a)}
+.braciere-custode[data-i="0"]{left:11%;top:52%;height:32%;width:25%}
+.braciere-custode[data-i="1"]{left:28%;top:51%;height:29%;width:24%}
+.braciere-custode[data-i="2"]{left:67%;top:52%;height:32%;width:25%}
+.braciere-figura{width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+.braciere-custode.comparsa{animation:braciere-reveal .95s ease both}
+@keyframes braciere-reveal{from{opacity:0;transform:translateY(-10%) scale(.66);filter:brightness(.05) blur(4px)}to{opacity:1;transform:translateY(0) scale(1)}}
+.braciere-custode.svanisce{animation:braciere-vanish .74s ease both!important}
+@keyframes braciere-vanish{to{opacity:0;filter:brightness(.08) blur(2px);transform:translateY(-3%) scale(.84)}}
+.braciere-porta{position:absolute;z-index:1;left:35.5%;top:40.6%;width:32%;height:23.3%;overflow:hidden}
+.braciere-porta-interno{position:absolute;inset:0;background:#17141c url('./arte/segreta.webp') center 53%/100% auto no-repeat;filter:brightness(.76)}
+.braciere-anta{position:absolute;top:0;height:100%;background-size:100% 100%;background-repeat:no-repeat;transition:transform 1.65s cubic-bezier(.68,.03,.35,1)}
+.braciere-anta.sinistra{left:0;width:47.8125%;background-image:none}.braciere-anta.destra{right:0;width:52.1875%;background-image:none}
+.braciere-porta.apertura .sinistra,.braciere-porta.aperta .sinistra{transform:translateX(-101%)}.braciere-porta.apertura .destra,.braciere-porta.aperta .destra{transform:translateX(101%)}
+.braciere-varco{z-index:4;left:35%;top:40%;width:33%;height:24%}
+.braciere-altare{z-index:7;left:17%;top:46%;width:65%;height:29%}
+.braciere-vignetta,.braciere-premio{z-index:6;position:absolute!important;left:50%;bottom:max(15px,env(safe-area-inset-bottom));top:auto!important;transform:translateX(-50%);width:min(calc(100% - 24px),520px);box-sizing:border-box;overflow:hidden;border:1px solid #bd9f66;border-radius:12px;background:#172a38f6;color:#fff4db;box-shadow:0 8px 26px #000a}
+.braciere-vignetta{display:grid!important;grid-template-columns:clamp(78px,27%,138px) 1fr}
+.braciere-scene .braciere-vignetta[hidden]{display:none!important}
+.braciere-ritratto{width:100%;height:100%;min-height:116px;object-fit:cover;object-position:top;background:#272137}
+.braciere-testo,.braciere-premio{padding:10px 12px!important}.braciere-testo h3,.braciere-premio h3,.braciere-premio p{margin:0 0 5px}
+.braciere-testo small{color:#d4be92}.braciere-testo p{font-size:clamp(.85rem,3.8vw,1rem);margin:.4em 0;line-height:1.35}
+.braciere-opzioni{display:flex;gap:8px;flex-wrap:wrap}
+.braciere-scene .braciere-btn{min-height:42px;padding:5px 13px;background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b);border:1px solid #d5b571;border-radius:7px;color:#fff5d6;font-weight:650;cursor:pointer}
+.braciere-scene .braciere-alt{background:linear-gradient(#3f4650,#232a34);margin-left:4px}
+.braciere-reperto{display:block;width:100%;height:clamp(80px,15vh,140px);object-fit:contain;margin-bottom:8px;border-radius:6px;background:#242025}
+.braciere-ricevuta{margin-top:5px!important;color:#c6e8d1}
+@media(prefers-reduced-motion:reduce){.braciere-scene *, .braciere-scene *::before{transition-duration:.05s!important;animation-duration:.05s!important;animation-iteration-count:1!important}}
+
+/* Official shared Home return button appearance in this room as well. */
+dialog.braciere-scene button.eclissi-room-return:not([hidden]),dialog.ombra-custode button.eclissi-room-return:not([hidden]){
+ display:grid!important;place-items:center!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border-radius:50%!important;border:1px solid #d0af73!important;color:#ffe4ad!important;background:#101b20ce!important;box-shadow:0 2px 5px #0006!important;filter:none!important;touch-action:manipulation;cursor:pointer;font-size:0!important;
+}
+dialog.braciere-scene button.braciere-btn,dialog.ombra-custode .oc-action,dialog.ombra-custode .oc-step{min-height:44px;border-radius:22px!important;text-shadow:0 1px 2px #0f1418;box-shadow:0 .2rem .32rem #0008;}
+
+/* The volcanic shrine is entirely open-air, with guardians standing on the
+ * drawn stone floor, not the shadow wall of the Ombra shrine. */
+.braciere-canvas{width:min(100%,67.5vh);height:100%;overflow:hidden}
+.braciere-world{background:#211914 url(arte/sala.webp) center/cover}
+.braciere-ombra{display:none!important}
+.braciere-custode[data-i="0"],.braciere-custode[data-i="1"],.braciere-custode[data-i="2"]{left:15%;top:47%;width:30%;height:34%}
+.braciere-custode::before{content:'';position:absolute;inset:auto 16% 1% 16%;height:4%;border-radius:50%;background:#0009;filter:blur(4px)}
+.braciere-varco{top:48%;left:40%;width:35%;height:15%}
+.braciere-altare{top:47%;left:43%;width:22%;height:13%;transform:translate(-50%,-50%);display:grid;place-items:center}
+.braciere-altare-gemma{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px #000)}
+.braciere-altare{top:53%;left:50%;width:25%;height:13%}
+.braciere-varco{top:47%;left:42%;width:37%;height:17%}
+
+/* R11 Braciere */
+.braciere-canvas{width:max(100cqw,56.25cqh);height:max(100cqh,177.7778cqw)}
+.braciere-hall-r11,.braciere-terrace-r11{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+.braciere-scene .braciere-hall-r11 .braciere-custode{width:18%;height:24%;top:auto;bottom:var(--feet);left:var(--x);transform:translateX(-50%);filter:drop-shadow(0 4px 3px #100a05aa);opacity:1!important;transition:none;animation:none}
+.braciere-scene .braciere-custode[data-i="0"]{--x:23%;--feet:31%}
+.braciere-scene .braciere-custode[data-i="1"]{--x:47%;--feet:22%}
+.braciere-scene .braciere-custode[data-i="2"]{--x:80%;--feet:31%}
+.braciere-scene .braciere-custode:disabled{opacity:1!important;cursor:default}
+.braciere-scene .braciere-custode::before{inset:auto 26% 0 26%;height:3%}
+.braciere-fiamma-r11{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform:translate(-50%,-78%);z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 69%,#ffe39a99 0%,#ff8b3344 38%,transparent 73%);opacity:.08;transition:opacity 1.15s ease;mix-blend-mode:screen}
+.braciere-fiamma-r11[data-i="0"]{--x:8.6%;--y:36.4%;--w:16%;--h:16%}
+.braciere-fiamma-r11[data-i="1"]{--x:19.1%;--y:38.2%;--w:14%;--h:14%}
+.braciere-fiamma-r11[data-i="2"]{--x:28.8%;--y:39.7%;--w:13%;--h:13%}
+.braciere-fiamma-r11[data-i="3"]{--x:37.5%;--y:40.9%;--w:12%;--h:12%}
+.braciere-fiamma-r11[data-i="4"]{--x:46%;--y:41.7%;--w:11%;--h:11%}
+.braciere-fiamma-r11[data-i="5"]{--x:54.4%;--y:42.5%;--w:10%;--h:10%}
+.braciere-fiamma-r11[data-active="true"]{opacity:1;animation:braciere-flicker-r11 1.85s ease-in-out infinite alternate}
+.braciere-fiamma-r11:nth-child(even){animation-delay:-.8s}
+@keyframes braciere-flicker-r11{0%{filter:brightness(.85)}35%{filter:brightness(1.13)}75%{filter:brightness(.98)}100%{filter:brightness(1.26)}}
+ .braciere-world button.braciere-varco{top:44.5%;left:58%;width:36%;height:auto;min-height:44px;z-index:4;border:1px solid #d5b571!important;background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b)!important;border-radius:22px!important;color:#fff5d6;font:650 clamp(11px,3vw,16px)/1.2 system-ui;box-shadow:0 .2rem .32rem #0008!important;padding:5px 8px!important}
+.braciere-terrace-r11{z-index:5;pointer-events:auto}
+.braciere-terrace-r11 .braciere-segreta{animation:none}
+.braciere-world .braciere-altare{top:43.9%;left:50%;width:34%;height:11%;transform:translate(-50%,0);z-index:7}
+.braciere-altare-gemma{object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 4px 2px #19120c88)}
+.braciere-scene[data-fase="approach"] .braciere-hall-r11{animation:braciere-approach-r11 2.05s cubic-bezier(.36,.03,.25,1) both;transform-origin:73% 49%}
+.braciere-scene[data-fase="approach"] .braciere-terrace-r11{animation:braciere-terrace-r11 2.05s ease both;transform-origin:50% 38%;pointer-events:none}
+@keyframes braciere-approach-r11{0%{transform:scale(1)}100%{transform:scale(2.6)}}
+@keyframes braciere-terrace-r11{0%,44%{opacity:0;transform:scale(1.14)}100%{opacity:1;transform:scale(1)}}
+.braciere-scene .braciere-replay-r11{position:absolute;right:5px;top:51px;pointer-events:auto;font-size:.82rem;min-height:34px!important}
+.braciere-top{z-index:12}
+.braciere-premio,.braciere-vignetta{z-index:11}
+@media(prefers-reduced-motion:reduce){.braciere-scene .braciere-fiamma-r11{animation:none!important}}
+
+/* R158: native full-resolution custodians, each exact source aspect ratio.
+ * The nearer central guardian is larger; the two at the side stand further back.
+ * No limb transforms, artificial scaling or old compressed R7 animation. */
+.braciere-scene .braciere-hall-r11 .braciere-custode{
+ width:auto!important;min-width:44px;aspect-ratio:var(--r158-aspect);height:var(--r158-h);
+ display:block;overflow:visible;filter:none;isolation:isolate
+}
+.braciere-scene .braciere-custode[data-i="0"],.braciere-scene .braciere-custode[data-i="2"]{--r158-h:22.5%}
+.braciere-scene .braciere-custode[data-i="1"]{--r158-h:26%}
+.braciere-scene .braciere-custode .braciere-figura{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:auto;transform-origin:50% 100%;position:relative;z-index:1;filter:drop-shadow(1px 2px 2px #1a0f07a0);animation:r158-braciere-lamp 5.2s ease-in-out infinite}
+.braciere-scene .braciere-custode[data-i="1"] .braciere-figura{animation-delay:-1.6s}
+.braciere-scene .braciere-custode[data-i="2"] .braciere-figura{animation-delay:-3.2s}
+.braciere-scene .braciere-custode::before{inset:auto 9% -1% 9%;height:4%;z-index:0;background:#0c0807a0;filter:blur(3px)}
+@keyframes r158-braciere-lamp{0%,100%{filter:drop-shadow(1px 2px 2px #1a0f07a0) brightness(1)}50%{filter:drop-shadow(1px 2px 2px #1a0f07a0) brightness(1.035)}}
+.braciere-scene .braciere-ritratto{object-fit:cover;object-position:50% 0;image-rendering:auto}
+@media(prefers-reduced-motion:reduce){.braciere-scene .braciere-figura{animation:none!important}}
+
+/* R163 authored human keyframes, not sheet scaling or oscillator filtering. */
+.braciere-scene .braciere-custode .braciere-figura{animation:none!important;transform:none!important}
+
+/* R170 physical gem and numbered clue, no one-button overlay and no baked reward duplicate. */
+.r170-landmark-pair{position:absolute;inset:0;z-index:7;pointer-events:none}
+.r170-landmark-pair[hidden],.r170-landmark-reward[hidden],.r170-landmark-status[hidden],.r170-landmark-review[hidden]{display:none!important}
+:root body dialog .r170-landmark-pair button.r170-landmark-reward{position:absolute;display:grid;place-items:center;min-width:42px;min-height:42px;appearance:none!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;outline:0!important;padding:0!important;margin:0!important;pointer-events:auto;cursor:pointer;touch-action:manipulation;transform:translate(-50%,-100%);-webkit-tap-highlight-color:transparent}
+:root body dialog .r170-landmark-pair button.r170-landmark-reward:disabled{pointer-events:none;cursor:default}
+:root body dialog .r170-landmark-pair button.r170-landmark-reward:focus-visible{outline:2px solid #d5b571!important;outline-offset:3px;border-radius:7px!important}
+.r170-landmark-item{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;filter:drop-shadow(0 3px 3px #000b)}
+.r170-landmark-pair[data-r170-reveal=true] .r170-landmark-item{animation:r170-landmark-reveal .58s cubic-bezier(.22,.62,.34,1) both}
+.r170-landmark-pair[data-r170-reveal=true] .r170-clue-item{animation-delay:.11s}
+@keyframes r170-landmark-reveal{from{opacity:0;transform:translateY(5px) scale(.90)}to{opacity:1;transform:translateY(0) scale(1)}}
+.r170-landmark-status{position:absolute;z-index:12;left:50%;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;margin:0;padding:7px 12px;border:1px solid #ae9767;border-radius:9px;background:#102928e8;color:#fff3d4;text-align:center;font:700 clamp(12px,3.8vw,15px)/1.25 Georgia,serif;text-shadow:0 1px 2px #000;pointer-events:none}
+:root body dialog button.r170-landmark-review{position:absolute;z-index:13;bottom:max(62px,calc(env(safe-area-inset-bottom) + 52px));right:16px;min-height:40px;padding:7px 12px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.r170-landmark-pair[data-r170-reveal=true] .r170-landmark-item{animation:none}}
+
+.braciere-scene .r170-fragment{left:41.5%;top:54.7%;width:19%;height:12%}.braciere-scene .r170-clue{left:58%;top:54.5%;width:16%;height:10%}

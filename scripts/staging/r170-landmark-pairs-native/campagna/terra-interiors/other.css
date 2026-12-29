@@ -1,0 +1,85 @@
+:root body dialog.terra-room{--tr-hud:0px;inset:0!important;margin:0!important;padding:0!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;border:0!important;overflow:hidden;background:#1a110c;color:#fff4db;font-family:Georgia,serif;isolation:isolate;}
+.terra-room [hidden]{display:none!important}.terra-room::backdrop{background:#1a110c}
+.terra-room .tr-world{position:absolute;inset:0;overflow:hidden;background:#24180f}
+.terra-room .tr-frame{position:absolute;left:50%;top:50%;width:min(100%,56.25dvh);height:100%;transform:translate(-50%,-50%);overflow:hidden;isolation:isolate;}
+.terra-room .tr-bg,.terra-room .tr-shaft{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.terra-room .tr-header{position:absolute;top:calc(var(--tr-hud) + 7px);left:8px;right:8px;height:48px;display:grid;place-items:center;z-index:6;pointer-events:none}
+.terra-room .tr-header h2{color:#fff3d3;text-align:center;margin:0 49px;text-shadow:0 2px 6px #000;font:700 clamp(1.02rem,4vw,1.8rem)/1.1 Georgia}
+.terra-room .tr-header button{top:0!important;left:0!important;pointer-events:auto!important}
+.terra-room .tr-status{position:absolute;z-index:4;bottom:max(15px,env(safe-area-inset-bottom));left:8px;right:8px;text-align:center;color:#fff3d3;text-shadow:0 2px 5px #000,0 1px 5px #000;font:650 clamp(.78rem,3.8vw,1.05rem)/1.2 system-ui;pointer-events:none}
+.terra-room button.tr-btn{min-height:44px;min-width:44px;padding:.5rem 1rem;border:1px solid #bf9c60;border-radius:22px;background:#1a2934f0;color:#ffefc9;font:700 .95rem Georgia;cursor:pointer;box-shadow:0 2px 7px #0009}
+.terra-room button:is(.tr-actor,.tr-passage,.tr-gem,.tr-chest,.tr-salvagegate,.tr-returnlift){display:grid;place-items:center;position:absolute;min-width:44px;min-height:44px;border:0!important;padding:0!important;box-shadow:none!important;background:transparent!important;cursor:pointer;touch-action:manipulation;}
+.terra-room button:is(.tr-actor,.tr-gem,.tr-chest,.tr-returnlift) img{width:100%;height:100%;object-fit:contain;pointer-events:none;}
+.terra-room button.tr-actor{left:43%;top:58%;width:26%;height:36%;transform:translate(-50%,-18%);filter:drop-shadow(3px 7px 4px #0e0808aa);z-index:2}
+.terra-room button.tr-passage{left:50%;top:48%;width:47%;height:31%;transform:translate(-50%,-50%);}
+.terra-room button.tr-gem{left:50%;top:59.2%;width:13%;height:10%;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 4px #1f0800) drop-shadow(0 0 11px #fbb44a66)}
+.terra-room[data-motion=apertura] .tr-bg{animation:tr-open 1.4s ease both}
+@keyframes tr-open{0%{filter:brightness(.93)}50%{filter:brightness(1.12)}100%{filter:none}}
+.terra-room .tr-panel{position:absolute;z-index:7;left:50%;bottom:max(18px,env(safe-area-inset-bottom));width:min(92%,460px);max-height:calc(95% - var(--tr-hud));overflow:auto;transform:translateX(-50%);padding:16px;box-sizing:border-box;border:1px solid #bba06c;border-radius:16px;background:linear-gradient(180deg,#26343ded,#151f23f8);text-align:center;box-shadow:0 5px 25px #0009}
+.terra-room .tr-panel h3{margin:0 0 .4rem;color:#ffe9bb;font:700 1.28rem Georgia}.terra-room .tr-panel p{margin:.5rem 0;text-shadow:0 1px 2px #000;color:#fff0d6;line-height:1.35}.terra-room .tr-panel button{margin:4px;}
+.terra-room .tr-portrait{height:clamp(100px,24dvh,230px);width:100%;object-fit:contain;object-position:center top}
+.terra-room .tr-receipt{height:min(25dvh,200px);width:100%;object-fit:contain;filter:drop-shadow(0 0 12px #f9b75377)}
+.terra-room .tr-chest{top:72%;width:26%;height:19%;transform:translate(-50%,-50%);filter:drop-shadow(0 5px 5px #0009)}
+.terra-room .tr-chest[data-chest="0"]{left:20%}.terra-room .tr-chest[data-chest="1"]{left:50%}.terra-room .tr-chest[data-chest="2"]{left:80%}
+.terra-room .tr-letter{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);color:#fff1b7;font:800 1.3rem Georgia;text-shadow:0 2px 6px #000}
+.terra-room .tr-help,.terra-room .tr-lock{position:absolute;left:50%;transform:translateX(-50%)}
+.terra-room .tr-help{bottom:8%}.terra-room .tr-lock{top:48%}
+.terra-room .tr-salvagegate{left:50%;top:50%;height:26%;width:43%;transform:translate(-50%,-50%);}
+.terra-room .tr-bank{display:flex;justify-content:center;gap:8px}.terra-room .tr-col{display:grid;justify-items:center;min-width:65px}
+.terra-room .tr-spin{display:grid;gap:6px;touch-action:none;cursor:ns-resize;box-sizing:border-box;min-width:64px;border:2px solid #bd9a57;border-radius:8px;background:linear-gradient(100deg,#221810,#5d4729,#221810);padding:6px 12px;color:#ffe6ad;overflow:hidden;text-align:center}
+.terra-room .tr-spin>span{opacity:.55;font-size:.85rem}.terra-room .tr-spin>strong{font-size:1.6rem}
+.terra-room .tr-error{color:#ffb5a4!important}.terra-room[data-floor=lower] .tr-gem{left:44%;top:63%;width:13%;height:10%}
+.terra-room .tr-returnlift{left:84%;top:58%;width:24%;height:22%;transform:translate(-50%,-50%);}.terra-room .tr-returnlift img{opacity:0}
+.terra-room .tr-cage{position:absolute;bottom:-6%;width:82%;height:30%;left:50%;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 4px 8px #000);z-index:2}
+.terra-room[data-floor=moving] .tr-shaft{height:180%;top:-40%;animation:tr-down 4.8s cubic-bezier(.15,.55,.3,1) both}
+.terra-room .tr-frame[data-direction=up] .tr-shaft{animation-direction:reverse}
+@keyframes tr-down{0%{transform:translateY(17%)}100%{transform:translateY(-17%)}}
+@media(prefers-reduced-motion:reduce){.terra-room *{animation-duration:1ms!important;transition-duration:1ms!important}}
+.terra-room .tr-chest{top:71.4%;height:17%;width:26%;transform:translate(-50%,-100%);}
+.terra-room .tr-chest[data-chest="0"]{left:18%}.terra-room .tr-chest[data-chest="1"]{left:50%}.terra-room .tr-chest[data-chest="2"]{left:82%}
+.terra-room .tr-salvagegate{left:48%;top:57%;width:29%;height:15%}
+.terra-room .tr-lock{top:41%}
+.terra-room[data-motion=apertura] .tr-bg:not(.tr-opened){animation:none}
+.terra-room .tr-opened{animation:tr-physical-open 1.4s ease both}
+@keyframes tr-physical-open{0%{opacity:0}100%{opacity:1}}
+#gallerie-vena-nera[data-room="1"] .tr-opened{animation:tr-mine-gate-1 1.4s cubic-bezier(.18,.67,.5,1) both}
+#gallerie-vena-nera[data-room="2"] .tr-opened{animation:tr-mine-gate-2 1.4s cubic-bezier(.18,.67,.5,1) both}
+@keyframes tr-mine-gate-1{0%{clip-path:inset(43% 49.8% 35.5% 49.8%)}100%{clip-path:inset(41% 32.5% 33.5% 32.5%)}}
+@keyframes tr-mine-gate-2{0%{clip-path:inset(40% 49.8% 34.5% 49.8%)}100%{clip-path:inset(39% 31% 33% 31%)}}
+.terra-room button.tr-chest img{object-position:center bottom}
+.terra-room button.tr-gem img{object-position:center bottom}
+.terra-room[data-floor=lower] .tr-gem{top:62%}
+
+.terra-room .tr-ride-r3{position:absolute;inset:0;overflow:hidden;isolation:isolate;z-index:5;pointer-events:none;background:#261b14;will-change:opacity}
+.terra-room .tr-shaft-r3{position:absolute;top:0;left:0;width:100%;height:200%;object-fit:fill;clip-path:inset(0 0 30% 0);will-change:transform}
+.terra-room .tr-rail-r3{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;clip-path:polygon(0 60%,8% 62%,13% 68%,13% 71%,87% 71%,87% 68%,92% 62%,100% 60%,100% 100%,0 100%);pointer-events:none}
+.terra-room .tr-arrival-r3{z-index:4;transform-origin:50% 58%;will-change:transform}
+
+/* R158: Gallerie della vena nera. The guardian's feet are registered on
+ * the foreground flagstones, with original high-resolution source ratios. */
+#gallerie-vena-nera .tr-actor{left:46%;top:auto!important;bottom:17%;width:auto!important;min-width:44px;height:30%;aspect-ratio:var(--r158-aspect);transform:translateX(-50%);display:block;overflow:visible;filter:none;isolation:isolate}
+#gallerie-vena-nera .tr-actor::before{content:'';position:absolute;inset:auto 10% -1% 10%;height:4%;border-radius:50%;background:#160c066f;filter:blur(4px);pointer-events:none}
+#gallerie-vena-nera .tr-actor .tr-figure-hd{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:auto;position:relative;z-index:1;filter:drop-shadow(1px 2px 2px #120c07a0);animation:r158-earth-lamp 5.6s ease-in-out infinite}
+@keyframes r158-earth-lamp{0%,100%{filter:drop-shadow(1px 2px 2px #120c07a0) brightness(1)}50%{filter:drop-shadow(1px 2px 2px #120c07a0) brightness(1.035)}}
+#gallerie-vena-nera .tr-portrait-hd{position:relative;width:min(100%,210px);height:clamp(120px,24dvh,215px);overflow:hidden;margin:6px auto 10px;background:radial-gradient(ellipse at 50% 48%,#694e3090,#171c2000 73%);}
+#gallerie-vena-nera .tr-portrait-native{display:block;width:100%;height:auto;object-fit:contain;object-position:50% 0;image-rendering:auto}
+@media(prefers-reduced-motion:reduce){#gallerie-vena-nera .tr-figure-hd{animation:none!important}}
+
+/* R163 authored human keyframes, not sheet scaling or oscillator filtering. */
+#gallerie-vena-nera .tr-actor .tr-figure-hd{animation:none!important;transform:none!important}
+
+/* R170 physical gem and numbered clue, no one-button overlay and no baked reward duplicate. */
+.r170-landmark-pair{position:absolute;inset:0;z-index:7;pointer-events:none}
+.r170-landmark-pair[hidden],.r170-landmark-reward[hidden],.r170-landmark-status[hidden],.r170-landmark-review[hidden]{display:none!important}
+:root body dialog .r170-landmark-pair button.r170-landmark-reward{position:absolute;display:grid;place-items:center;min-width:42px;min-height:42px;appearance:none!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;outline:0!important;padding:0!important;margin:0!important;pointer-events:auto;cursor:pointer;touch-action:manipulation;transform:translate(-50%,-100%);-webkit-tap-highlight-color:transparent}
+:root body dialog .r170-landmark-pair button.r170-landmark-reward:disabled{pointer-events:none;cursor:default}
+:root body dialog .r170-landmark-pair button.r170-landmark-reward:focus-visible{outline:2px solid #d5b571!important;outline-offset:3px;border-radius:7px!important}
+.r170-landmark-item{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;filter:drop-shadow(0 3px 3px #000b)}
+.r170-landmark-pair[data-r170-reveal=true] .r170-landmark-item{animation:r170-landmark-reveal .58s cubic-bezier(.22,.62,.34,1) both}
+.r170-landmark-pair[data-r170-reveal=true] .r170-clue-item{animation-delay:.11s}
+@keyframes r170-landmark-reveal{from{opacity:0;transform:translateY(5px) scale(.90)}to{opacity:1;transform:translateY(0) scale(1)}}
+.r170-landmark-status{position:absolute;z-index:12;left:50%;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;margin:0;padding:7px 12px;border:1px solid #ae9767;border-radius:9px;background:#102928e8;color:#fff3d4;text-align:center;font:700 clamp(12px,3.8vw,15px)/1.25 Georgia,serif;text-shadow:0 1px 2px #000;pointer-events:none}
+:root body dialog button.r170-landmark-review{position:absolute;z-index:13;bottom:max(62px,calc(env(safe-area-inset-bottom) + 52px));right:16px;min-height:40px;padding:7px 12px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.r170-landmark-pair[data-r170-reveal=true] .r170-landmark-item{animation:none}}
+
+.terra-room#gallerie-vena-nera .r170-fragment{left:43%;top:59.2%;width:10.8%;height:8%}.terra-room#gallerie-vena-nera .r170-clue{left:56.5%;top:59.3%;width:9.1%;height:5.7%}

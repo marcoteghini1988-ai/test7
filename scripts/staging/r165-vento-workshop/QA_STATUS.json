@@ -1,0 +1,482 @@
+{
+  "base": "6847faf50cae29f1a4555fc8fb87b84e2249d77b",
+  "physicalPhone": false,
+  "geometryCandidate": "ed7d5fadbeac9e2b6bc9abd445e76ac8c30a43b0",
+  "geometryRun": 52496553039,
+  "geometryPassed": 2,
+  "finalRuntime": "c030eba0edbba124c680dfccc5e1842da3800a10",
+  "assetsCandidate": "1b63516a86737afd995f264ff24a6f1871981ab2",
+  "foldRetestCandidate": "70e0dc87b78effe8477e2c9d39c616650cefffc4",
+  "geometry": [
+    {
+      "width": 393,
+      "height": 852,
+      "dpr": 2,
+      "artifactId": 18132434770,
+      "guideCatalog": true,
+      "visualReviewed": true,
+      "status": "PASS",
+      "actors": [
+        {
+          "side": "support",
+          "resolution": [
+            504,
+            672
+          ],
+          "portraitWidth": 376,
+          "sampledFrames": 96,
+          "phases": [
+            "banco",
+            "giro",
+            "passaggio"
+          ],
+          "pageWaitMotionRange": [
+            0,
+            0
+          ],
+          "decodedPeak": 71958528,
+          "hiddenDecodedPeak": 0,
+          "pageErrors": [],
+          "contact": [
+            {
+              "side": "sinistra",
+              "hand": [
+                73.90656001984127,
+                429.8788335890997
+              ],
+              "feet": [
+                113.28125,
+                483.48316963671874
+              ],
+              "height": 155.65625,
+              "frame": 28
+            },
+            {
+              "side": "destra",
+              "hand": [
+                363.16511656746036,
+                453.444815499442
+              ],
+              "feet": [
+                324.5625,
+                507.26438678515626
+              ],
+              "height": 156.28125,
+              "frame": 24
+            }
+          ]
+        },
+        {
+          "side": "mother",
+          "resolution": [
+            504,
+            672
+          ],
+          "portraitWidth": 349,
+          "sampledFrames": 102,
+          "phases": [
+            "banco",
+            "giro",
+            "passaggio"
+          ],
+          "pageWaitMotionRange": [
+            3,
+            3
+          ],
+          "decodedPeak": 65830912,
+          "hiddenDecodedPeak": 0,
+          "pageErrors": [],
+          "contact": [
+            {
+              "side": "destra",
+              "hand": [
+                363.4134114583333,
+                468.1760109492711
+              ],
+              "feet": [
+                333.15625,
+                521.3738098670655
+              ],
+              "height": 142.18753051757812,
+              "frame": 27
+            },
+            {
+              "side": "sinistra",
+              "hand": [
+                31.845052083333332,
+                468.2072609492711
+              ],
+              "feet": [
+                61.890625,
+                521.4050598670655
+              ],
+              "height": 142.18753051757812,
+              "frame": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 720,
+      "height": 920,
+      "dpr": 2,
+      "artifactId": 18133084501,
+      "guideCatalog": true,
+      "visualReviewed": true,
+      "status": "PASS",
+      "actors": [
+        {
+          "side": "support",
+          "resolution": [
+            504,
+            672
+          ],
+          "portraitWidth": 376,
+          "sampledFrames": 111,
+          "phases": [
+            "banco",
+            "giro",
+            "passaggio"
+          ],
+          "pageWaitMotionRange": [
+            0,
+            0
+          ],
+          "decodedPeak": 72056832,
+          "hiddenDecodedPeak": 0,
+          "pageErrors": [],
+          "contact": [
+            {
+              "side": "sinistra",
+              "hand": [
+                153.71812996031747,
+                444.15772646949404
+              ],
+              "feet": [
+                204.75,
+                513.559405671875
+              ],
+              "height": 191.59375,
+              "frame": 33
+            },
+            {
+              "side": "destra",
+              "hand": [
+                636.6929253472222,
+                478.26287660144624
+              ],
+              "feet": [
+                588.890625,
+                543.9344142850341
+              ],
+              "height": 192.35940551757812,
+              "frame": 25
+            }
+          ]
+        },
+        {
+          "side": "mother",
+          "resolution": [
+            504,
+            672
+          ],
+          "portraitWidth": 349,
+          "sampledFrames": 117,
+          "phases": [
+            "banco",
+            "giro",
+            "passaggio"
+          ],
+          "pageWaitMotionRange": [
+            5,
+            5
+          ],
+          "decodedPeak": 69607424,
+          "hiddenDecodedPeak": 0,
+          "pageErrors": [],
+          "contact": [
+            {
+              "side": "destra",
+              "hand": [
+                636.6196056547619,
+                492.68999953497024
+              ],
+              "feet": [
+                598.5625,
+                562.090656046875
+              ],
+              "height": 176.375,
+              "frame": 28
+            },
+            {
+              "side": "sinistra",
+              "hand": [
+                87.57403273809524,
+                496.1176409040179
+              ],
+              "feet": [
+                124.84375,
+                562.106281046875
+              ],
+              "height": 176.375,
+              "frame": 25
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "final": [
+    {
+      "width": 393,
+      "height": 852,
+      "dpr": 2,
+      "artifactId": 18135990290,
+      "guideCatalog": true,
+      "visualReviewed": true,
+      "status": "PASS",
+      "actors": [
+        {
+          "side": "support",
+          "resolution": [
+            504,
+            672
+          ],
+          "portraitWidth": 376,
+          "sampledFrames": 89,
+          "phases": [
+            "banco",
+            "giro",
+            "passaggio"
+          ],
+          "pageWaitMotionRange": [
+            0,
+            0
+          ],
+          "decodedPeak": 72056832,
+          "hiddenDecodedPeak": 0,
+          "pageErrors": [],
+          "contact": [
+            {
+              "side": "sinistra",
+              "hand": [
+                72.02430555555556,
+                427.75214640299475
+              ],
+              "feet": [
+                113.125,
+                483.4987804238281
+              ],
+              "height": 155.171875,
+              "frame": 32
+            },
+            {
+              "side": "destra",
+              "hand": [
+                363.4010416666667,
+                453.56476411365327
+              ],
+              "feet": [
+                324.453125,
+                507.21752808984377
+              ],
+              "height": 155.796875,
+              "frame": 27
+            }
+          ]
+        },
+        {
+          "side": "mother",
+          "resolution": [
+            672,
+            896
+          ],
+          "portraitWidth": 698,
+          "sampledFrames": 94,
+          "phases": [
+            "banco",
+            "giro",
+            "passaggio"
+          ],
+          "pageWaitMotionRange": [
+            3,
+            3
+          ],
+          "decodedPeak": 93675520,
+          "hiddenDecodedPeak": 0,
+          "pageErrors": [],
+          "contact": [
+            {
+              "side": "destra",
+              "hand": [
+                363.18017578125,
+                468.35032738958085
+              ],
+              "feet": [
+                333.1875,
+                521.3894348670655
+              ],
+              "height": 142.18753051757812,
+              "frame": 26
+            },
+            {
+              "side": "sinistra",
+              "hand": [
+                32.025390625,
+                468.52464382989064
+              ],
+              "feet": [
+                61.859375,
+                521.4050598670655
+              ],
+              "height": 142.18753051757812,
+              "frame": 24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 720,
+      "height": 920,
+      "dpr": 2,
+      "artifactId": 18135277697,
+      "guideCatalog": true,
+      "visualReviewed": true,
+      "status": "PASS",
+      "actors": [
+        {
+          "side": "support",
+          "resolution": [
+            504,
+            672
+          ],
+          "portraitWidth": 376,
+          "sampledFrames": 109,
+          "phases": [
+            "banco",
+            "giro",
+            "passaggio"
+          ],
+          "pageWaitMotionRange": [
+            0,
+            0
+          ],
+          "decodedPeak": 64643072,
+          "hiddenDecodedPeak": 0,
+          "pageErrors": [],
+          "contact": [
+            {
+              "side": "sinistra",
+              "hand": [
+                154.21307663690476,
+                442.6888662065778
+              ],
+              "feet": [
+                204.515625,
+                513.5750383162842
+              ],
+              "height": 190.98440551757812,
+              "frame": 36
+            },
+            {
+              "side": "destra",
+              "hand": [
+                636.3043154761905,
+                477.9104788643973
+              ],
+              "feet": [
+                588.9375,
+                543.9500307929687
+              ],
+              "height": 191.765625,
+              "frame": 24
+            }
+          ]
+        },
+        {
+          "side": "mother",
+          "resolution": [
+            672,
+            896
+          ],
+          "portraitWidth": 698,
+          "sampledFrames": 114,
+          "phases": [
+            "banco",
+            "giro",
+            "passaggio"
+          ],
+          "pageWaitMotionRange": [
+            4,
+            4
+          ],
+          "decodedPeak": 93675520,
+          "hiddenDecodedPeak": 0,
+          "pageErrors": [],
+          "contact": [
+            {
+              "side": "destra",
+              "hand": [
+                639.0099051339286,
+                493.9523228236607
+              ],
+              "feet": [
+                598.65625,
+                562.106281046875
+              ],
+              "height": 176.375,
+              "frame": 31
+            },
+            {
+              "side": "sinistra",
+              "hand": [
+                87.6396484375,
+                496.51133510044644
+              ],
+              "feet": [
+                124.84375,
+                562.106281046875
+              ],
+              "height": 176.375,
+              "frame": 25
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assetValidation": {
+    "nativeResolution": [
+      672,
+      896
+    ],
+    "poses": 245,
+    "portraitNative": [
+      1008,
+      1344
+    ],
+    "boundsNormalizedMax": [
+      0.003968253968253982,
+      0.0029761904761904656,
+      0.0024801587301587213,
+      0.002604166666666685
+    ],
+    "floorMax": 0.0014880952380952328,
+    "pages": 10,
+    "assetBytes": 9458470,
+    "pageMaxDecodedBytes": 29188096,
+    "unchangedSupport": true
+  },
+  "notes": [
+    "Prior ten-page validation was limited to six and corrected only for Vento mother. Failed attempts never released.",
+    "Fold previous run found sample-specific 7.43px fingertip movement against arbitrary 7px threshold; actual screenshot verified hand on turbine rim. Native 24\u201340 frame fingertip extrema measured 3.55%W/4.81%H; final Fold-only QA uses exact measured work envelope plus 2px registration, runtime and assets wholly unchanged."
+  ],
+  "finalPassed": 2,
+  "status": "PASS",
+  "finalRuns": {
+    "393": 52498458448,
+    "720": 52499400564
+  }
+}

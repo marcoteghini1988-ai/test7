@@ -1,0 +1,47 @@
+{
+  "base": "6847faf50cae29f1a4555fc8fb87b84e2249d77b",
+  "runtime": "c030eba0edbba124c680dfccc5e1842da3800a10",
+  "androidCandidate": "1b63516a86737afd995f264ff24a6f1871981ab2",
+  "foldCandidate": "70e0dc87b78effe8477e2c9d39c616650cefffc4",
+  "assets": {
+    "frames.json": "b3c2de8f801c93e9098c559a3e3b3761a41c2391",
+    "portrait-mother.webp": "2b40776cbb2be91094cbbd6b5c1dd64c588cfa9c",
+    "mother-p5.webp": "51dd6255910dcfffc15e4c9316a001bd22fe7411",
+    "mother-p8.webp": "e9d20d91f18317cb784e275db52c92a3528f1ca3",
+    "mother.webp": "4d79c51d493fcfb7008e20146d83ff6ab9398f3b",
+    "mother-p4.webp": "b45af4ff9f530b2d9832f6e9e79ea01bc92cb34b",
+    "mother-p9.webp": "531c54359667158e345cf2c2e019e9786b890060",
+    "mother-p1.webp": "cf12768de958c0ee18a24f7908e953c91032ffde",
+    "mother-p2.webp": "ef188302554d0e98c1ce9fcec3b72878d1328c06",
+    "mother-p6.webp": "5579a4abc7e7301129f14757238f83780b761ebc",
+    "mother-p7.webp": "7adf52eeef114fd608bf3d2bcbe8bb6a7a7f83c5",
+    "mother-p3.webp": "bcac7b33219c882b019d4f38710920eaaa4fdce9"
+  },
+  "source": {
+    "qa-final.mjs": "b782e387e3bfd06082f411c75a19bcbc5c068027",
+    "workflow-final.yml": "3b47ae9a50068542755c506ea750d4efc3d4a05b",
+    "render-workshop.py": "fc1e85167fafa5d95dae9ee765107f5697c4b64a",
+    "pack-vento-mother.py": "aeeeb280bcfcf54b61d5d36d2e9d4d4b54b58b95",
+    "README.md": "d7c8537fe94da175cff7e5a9212c83e3854a28e0",
+    "profiles.json": "17bd3351110e9af3aa1be6659f5bc5124ddeba69",
+    "asset-report.json": "b33d065fb7d7dca55c38b6287dc5b701cd9fb273",
+    "crew.patch": "0a21fea48ae27fb486159f5475a2a0f09cc5a333",
+    "workflow-final-fold.yml": "4584844ccded1cb9f618b1229572e43b4d14fbdc",
+    "QA_STATUS.json": "26ddddecf6f1ac746a047765c912e991ce62fded"
+  },
+  "qa": {
+    "status": "PASS",
+    "android": 52498458448,
+    "fold": 52499400564,
+    "androidArtifact": 18135990290,
+    "foldArtifact": 18135277697,
+    "emulatedDpr2": true,
+    "physicalPhone": false
+  },
+  "assetMapAdd": [
+    "collaudo/officine/crew-r55/r158-native/vento/mother-p6.webp",
+    "collaudo/officine/crew-r55/r158-native/vento/mother-p7.webp",
+    "collaudo/officine/crew-r55/r158-native/vento/mother-p8.webp",
+    "collaudo/officine/crew-r55/r158-native/vento/mother-p9.webp"
+  ]
+}

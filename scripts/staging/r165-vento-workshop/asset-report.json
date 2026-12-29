@@ -1,0 +1,22 @@
+{
+  "nativeResolution": [
+    672,
+    896
+  ],
+  "poses": 245,
+  "portraitNative": [
+    1008,
+    1344
+  ],
+  "boundsNormalizedMax": [
+    0.003968253968253982,
+    0.0029761904761904656,
+    0.0024801587301587213,
+    0.002604166666666685
+  ],
+  "floorMax": 0.0014880952380952328,
+  "pages": 10,
+  "assetBytes": 9458470,
+  "pageMaxDecodedBytes": 29188096,
+  "unchangedSupport": true
+}
