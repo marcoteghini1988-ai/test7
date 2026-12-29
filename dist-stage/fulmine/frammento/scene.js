@@ -565,17 +565,14 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
    if(active===spec.index){announcing('Pacchetto Fulmine da sette carte. Apri il pacchetto.');action.focus({preventScroll:true});}
   }
   chest.addEventListener('click',()=>{
-   if(spec.index===2&&state==='aperto'&&rewardClaimed(spec)&&!display&&!world.querySelector('.f1-pack,.f1-unbox,.f1-retry,.f1-replay')){
-    revealFoil();return;
-   }
    if(state!=='pronto')return;
    unlockSound();chest.disabled=true;set('solleva','Il baule si apre.');if(!window.EclissiRewardFx?.chestOpen('fulmine'))play(spec.index,'baule');
    later(reduced?160:560,()=>{set('aperto','Baule aperto.');if(spec.index===2){window.EclissiRewardFx?.play('reveal');revealFoil();}else void receive();});
   });
   set('inizio');choose(false);
   if(rewardClaimed(spec)&&wallet.lockOpen(spec.id)){
-   set('aperto');piece.hidden=true;seat.disabled=true;chest.disabled=spec.index!==2;
-   chest.setAttribute('aria-label',spec.index===2?'Rivedi pacchetto Fulmine già ricevuto':'Baule già aperto');
+   set('aperto');piece.hidden=true;seat.disabled=true;chest.disabled=true;
+   chest.setAttribute('aria-label','Baule già aperto, premio già ricevuto');
   }
   else if(wallet.lockOpen(spec.id)){set('pronto');seat.disabled=true;chest.disabled=false;piece.hidden=false;piece.disabled=true;position(piece,g.seated);}
   function refreshKey(){if(state==='inizio')piece.hidden=!ownFragment(spec.index);}
@@ -648,3 +645,4 @@ window.FulmineFrammento=Object.freeze({open});
 })();
 
 /* R80 reward hook */
+

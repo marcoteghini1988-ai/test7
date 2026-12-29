@@ -83,24 +83,25 @@ function r4Mechanism(el,frame,photo,track,seat,cart,i){
 
 function open({onClose,eco,onUpdate}={}){
  if(session)return false;session=true;let st=read(),index=0,steps=[],busy=false,dead=false,mode='',drag=null,swipe=null,timer,armed=false,watches;
- const packPreviewOnly=!['trovato','usato'].includes(localStorage.getItem(Key));const originalPackPhase=st[1];
- const save=()=>{const durable=[...st];durable[1]=originalPackPhase;write(durable);};
+ // Each of the three common locks owns one temporary starting fragment; their phases persist.
+ // The special lock requires its real, physically collected fragment.
+ const specialAvailable=()=>localStorage.getItem(Key)==='trovato';
+ if(!['trovato','usato'].includes(localStorage.getItem(Key)))st[1]=0;else if(localStorage.getItem(Key)==='usato'&&!st[1]){st[1]=1;write(st);}
+  const save=()=>write([...st]);
  let receipts;try{receipts=JSON.parse(localStorage.getItem(RK)||'[]')}catch{receipts=[]}
  if(receipts[0]?.preview||/anteprima|preview/i.test(receipts[0]?.note||''))delete receipts[0];
  // Older preview receipts were limited to six approved cards and a placeholder. Replace them when opened again; they never granted inventory.
  if(receipts[1]?.cards?.some(c=>c.reserved))delete receipts[1];
- const remember=(i,r)=>{receipts[i]=r;const durable=[...receipts];delete durable[1];localStorage.setItem(RK,JSON.stringify(durable));};
+ if(!['trovato','usato'].includes(localStorage.getItem(Key))||receipts[1]?.preview||/anteprima|preview|nessun accredito/i.test(receipts[1]?.note||'')||receipts[1]?.cards?.some(c=>!c.id||c.reserved))delete receipts[1];
+ const remember=(i,r)=>{receipts[i]=r;localStorage.setItem(RK,JSON.stringify(receipts));};
  const d=n('dialog','cc-scena os-scena terra-locks');d.id='cassaforte-faglia';d.setAttribute('aria-label','Cassaforte di faglia');
  const world=n('div','cc-world'),rail=n('div','cc-rail'),hdr=n('header','cc-top'),exit=b('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML=icon;world.append(rail);
  const subtitle=n('small','cc-sala'),status=n('p','cc-status');status.setAttribute('role','status');hdr.append(exit,n('h2','','Cassaforte di faglia'),subtitle);
  const nav=n('nav','cc-nav'),overlay=n('section','cc-overlay');overlay.hidden=true;
  const say=t=>status.textContent=t;const central=()=>eco?.plantDeposits?.snapshot()?.active===true;
- // Collaudo only: a temporary special fragment permits all pack interactions.
- // Nothing is granted to the wallet and the real Custode fragment is unchanged.
- const showPreview=()=>packPreviewOnly;
  const reward=async i=>{
   const w=bridge();if(!w)return{ok:false,reason:'portafoglio'};
-  if(i===1){const p=await w.previewPack?.();if(!p?.ok||!Array.isArray(p.cards))return{ok:false};let cards=p.cards.slice(0,7);if(cards.length===6)cards.push(legendReserved);if(cards.length!==7)return{ok:false};return{ok:true,cards,note:'Anteprima: sei carte Terra ufficiali, uno spazio leggendario riservato. Nessun pacchetto accreditato finché la carta esclusiva non è confermata.'}}
+  if(i===1)return {ok:false,reason:'legendary_pending'};
   if(i===0){d.dataset.r160Claim='single';let r;try{r=await frameElement?.r160SingleReward?.claim();}finally{delete d.dataset.r160Claim;}return r?.ok?{...r,note:r.already?'Carta già riscattata.':'Carta ricevuta.'}:r||{ok:false,reason:'catalogo'};}
   if(i===2){d.dataset.riscossione='true';let r;try{r=await w.claimCarico?.();}finally{delete d.dataset.riscossione}if(!r?.ok)return r||{ok:false};return{...r,normal:r.normal??r.credits??0,repairs:r.repairs??2};}
   if(i===3){const r=eco?.market?.creditTerraCassaforte?.('riserva');if(!r?.ok)return r||{ok:false};return{...r,credit:r.credit??r.credits??30,energy:r.energy??30};}
@@ -108,17 +109,17 @@ function open({onClose,eco,onUpdate}={}){
  };
  function refresh(){
   window.__eclissiR134Guides?.enter(d,'terra',index,steps[index]?.el.querySelector('.os-frame'));d.dataset.room=String(index+1);subtitle.textContent=rooms[index];rail.style.setProperty('--shift',(-100*index)+'%');for(const [i,s] of steps.entries()){
-  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0;s.seat.disabled=st[i]>=1;s.seat.hidden=false;s.cart.hidden=st[i]<1;s.cart.disabled=busy||st[i]<2;s.foil.hidden=i!==1||st[i]<3;s.foil.disabled=busy;
+  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0||(i===1&&!specialAvailable());s.seat.disabled=busy||st[i]>=1||(i===1&&!specialAvailable());s.seat.hidden=false;s.cart.hidden=st[i]<1;s.cart.disabled=busy||st[i]<2;s.foil.hidden=i!==1||st[i]<3;s.foil.disabled=busy;
   s.seat.setAttribute('aria-label',st[i]===1?'Frammento inserito':'Inserisci il frammento');s.cart.setAttribute('aria-label',st[i]>=3?'Rivedi ricompensa':'Apri il baule');window.EclissiRigidChests?.attach(s.cart,'terra',art('baule'),art('baule-aperto'),st[i]>=3);
   }
   [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;});
-  say(st[index]===0?(index===1?(showPreview()?'Trascina il frammento di prova nell’incavo.':'Trascina il frammento speciale Terra nell’incavo.'):'Trascina un frammento Terra nell’incavo.') :st[index]===1?'Le vene minerali si illuminano e la faglia si apre…':st[index]===2?'Tocca il baule per aprirlo.':index===1?'Tocca il pacchetto per aprirlo.':'Tocca il baule per rivedere il premio.');
+  say(st[index]===0?(index===1?(!specialAvailable()?'Recupera il frammento speciale in Pozzo dei Recuperi.':'Trascina il frammento speciale Terra nell’incavo.'):'Trascina un frammento Terra nell’incavo.') :st[index]===1?'Le vene minerali si illuminano e la faglia si apre…':st[index]===2?'Tocca il baule per aprirlo.':index===1?'Tocca il pacchetto per aprirlo.':'Tocca il baule per rivedere il premio.');
   if(!dead&&!busy&&st[index]===1&&(index!==3||central()))turn(index);
  }
  function go(i){if(dead||busy||mode==='pack'||packInspect||i<0||i>3||i===index)return;if(i===3&&!central()){say('Ricostruisci la Centrale per accedere.');return}if(mode)hide();index=i;armed=false;refresh();}
- function insert(i){if(i!==index||busy||st[i]||i===3&&!central())return;st[i]=1;save();/* special fragment remains reserved until legendary approval */armed=false;sound('incastra');refresh();}
+ function insert(i){if(i!==index||busy||st[i]||i===3&&!central()||i===1&&!specialAvailable())return;st[i]=1;save();if(i===1)localStorage.setItem(Key,'usato');armed=false;sound('incastra');refresh();}
  function turn(i){if(i!==index||busy||st[i]!==1)return;busy=true;const el=steps[i].el;el.dataset.motion='turn';window.__eclissiR82Local.play(d,"rock",reduced.matches?.12:3.6);timer=setTimeout(()=>{if(dead)return;st[i]=2;el.dataset.motion='arrive';save();refresh();timer=setTimeout(()=>{busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});},reduced.matches?30:500)},reduced.matches?30:3100);}
- function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i)});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo nella pietra.')}};seat.onclick=()=>{if(st[i]===1)turn(i);else if(armed)insert(i)};}
+ function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom,short=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i);else if(short){armed=true;key.setAttribute('aria-pressed','true');}});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo nella pietra.')}};seat.onclick=()=>{if(st[i]===1)turn(i);else if(armed)insert(i)};}
  const hide=()=>{if(d.dataset.r160Settling)return;removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
  // The exact receipt presentation of Camera dei Quattro Riflessi: real
  // collectibles eject in the room and the single card is already face up.
@@ -174,9 +175,9 @@ function open({onClose,eco,onUpdate}={}){
  function nativeCards(result,at=1){
    const host=nativeHost();mode='receipt';host.dataset.presentation='receipt';const list=result.cards||[],single=list.length===1;
    const display=label(create('section','f1-sample'+(single?' f1-single-receipt':'')),single?'Carta del baule':'Sette carte Terra del pacchetto');
-   display.dataset.r80Delivery=result.already?'replay':((typeof packPreviewOnly!=='undefined'&&packPreviewOnly&&!single)||result.preview||/anteprima|preview/i.test(String(result.note||'')))?'preview':'earned';
+   display.dataset.r80Delivery=result.already?'replay':(result.preview||/anteprima|preview/i.test(String(result.note||'')))?'preview':'earned';
    const grid=create('div','f1-card-grid'),caption=create('p','f1-sample-caption'),guide=create('p','f1-card-guide');
-   caption.textContent=single?'Carta del baule':(packPreviewOnly?'Pacchetto in anteprima':'Pacchetto Terra');let count=single?1:0;
+   caption.textContent=single?'Carta del baule':'Pacchetto Terra';let count=single?1:0;
    const updateGuide=()=>{guide.textContent=single||count===list.length?'Tocca una carta per esaminarla':'Tocca una carta coperta · '+count+'/'+list.length;};
    updateGuide();
    for(const [i,{id,name,rarity,path,reserved}] of list.entries()){
@@ -203,7 +204,7 @@ function open({onClose,eco,onUpdate}={}){
    display.append(caption,grid,guide,create('p','cc-native-note',result.note||''),footer);host.append(display);if(single){const one=grid.querySelector('button');setTimeout(()=>{if(one?.isConnected){one.disabled=false;one.focus({preventScroll:true});}},reduced.matches?30:580);}else grid.querySelector('button')?.focus({preventScroll:true});
  }
  function openPack(){
-   if(mode||busy||st[1]<2)return;mode='pack';const host=nativeHost();host.dataset.presentation='unbox';
+   if(mode||busy||st[1]<2)return;if(!receipts[1]){say('La ricompensa esclusiva è in preparazione. Il baule resta disponibile.');return;}mode='pack';const host=nativeHost();host.dataset.presentation='unbox';
    const box=label(create('section','f1-unbox unboxing'),'Apertura pacchetto Terra');box.dataset.stage='sealed';
    box.style.setProperty('--back','url("'+publicArt('deck-backs/neutral_starter.png')+'")');
    const pack=create('div','slipcase'),skin=im('foil',packetArt()),tray=create('div','inner-tray'),hint=create('footer');
@@ -240,7 +241,7 @@ function open({onClose,eco,onUpdate}={}){
       const pull=control(false,()=>{pack.dataset.away='true';pull.disabled=true;hint.textContent='Preparazione delle sette carte…';cancel.disabled=true;
        setTimeout(async()=>{if(dead||packHost!==host)return;
         d.dataset.r160Settling='true';let r;try{r=receipts[1]?{...receipts[1],already:true}:await reward(1);}catch{r={ok:false};}finally{delete d.dataset.r160Settling;}if(dead||packHost!==host)return;
-        if(!r?.ok){cancel.disabled=false;hint.textContent='Le carte non sono disponibili; chiudi e riprova.';return;}
+        if(!r?.ok){cancel.disabled=false;hint.textContent=r?.reason==='legendary_pending'?'La ricompensa esclusiva è in preparazione. Il baule resta disponibile.':'Le carte non sono disponibili; chiudi e riprova.';return;}
         remember(1,r);st[1]=3;save();refresh();nativeCards(r);
        },reduced.matches?30:450);
       });

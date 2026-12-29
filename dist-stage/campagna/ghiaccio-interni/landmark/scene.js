@@ -293,27 +293,27 @@ function open({onClose}={}){
  const sceneSrc=url('sala-'+(i+1));if(background.src!==sceneSrc)background.src=sceneSrc;
  const sceneReady=background.complete&&background.naturalWidth>0;
  d.dataset.sceneReady=String(sceneReady);plate.style.visibility=sceneReady?'visible':'hidden';
- const active=sceneReady&&!reduced.matches&&!done&&!moving&&!talking;
+ const active=sceneReady&&!reduced.matches&&!moving&&!talking;
  const cache=active?prepareMotion(i+1):null,animated=!!cache?.ready&&active;
  const custodeSrc=url('custode-'+(i+1)+(animated?'-motion':''));
  if(fig.src!==custodeSrc)fig.src=custodeSrc;
  actor.dataset.animation=animated?'native':active?'static-loading':'static';
- gate.hidden=!sceneReady||i===2;actor.hidden=!sceneReady||done||talking||moving;actor.setAttribute('aria-label','Parla con '+g.name);
+ gate.hidden=!sceneReady||i===2;actor.hidden=!sceneReady||done||talking||moving;actor.disabled=true;actor.setAttribute('aria-label','Parla con '+g.name);
  passage.hidden=!sceneReady||!done||moving||i===2;
  gem.hidden=!sceneReady||!summit||gemTaken;clueBtn.hidden=!sceneReady||!summit||clueTaken||!clueImage;
  speech.hidden=!talking;
- caption.hidden=talking||moving;caption.textContent=!sceneReady?'Caricamento…':rewardError||(!done?'Tocca il custode':i<2?'Entra nella sala successiva':gemTaken&&clueTaken?'Gemma e indizio raccolti':gemTaken?'Raccogli l’indizio':clueTaken?'Raccogli la gemma':'Raccogli la gemma e l’indizio');
+ caption.hidden=talking||moving;caption.textContent=!sceneReady?'Caricamento…':rewardError||(!done?'Il passaggio si libera…':i<2?'Entra nella sala successiva':gemTaken&&clueTaken?'Gemma e indizio raccolti':gemTaken?'Raccogli l’indizio':clueTaken?'Raccogli la gemma':'Raccogli la gemma e l’indizio');
  }
  actor.onclick=()=>{if(moving||cleared>i)return;talking=true;const g=rooms[i];name.textContent=g.name;role.textContent=g.role;quote.textContent=g.line;portrait.src=url('ritratto-'+(i+1));render();challenge.focus({preventScroll:true})};
  dismiss.onclick=()=>{talking=false;render();actor.focus({preventScroll:true})};
- challenge.onclick=()=>{if(!talking||moving||cleared!==i)return;talking=false;moving=true;render();window.__eclissiR82Local.play(d,"ice",reduced.matches?.12:1.85);tm=setTimeout(()=>{if(dead)return;cleared=i+1;persist(cleared);moving=false;render();if(i===2){if(!gem.hidden||!clueBtn.hidden)window.EclissiRewardFx?.play('reveal',{count:Number(!gem.hidden)+Number(!clueBtn.hidden),kind:'landmark'});(!gem.hidden?gem:!clueBtn.hidden?clueBtn:exit).focus({preventScroll:true});}else passage.focus({preventScroll:true})},reduced.matches?50:1850)};
+ function openPassage(){if(moving||cleared!==i||dead)return;talking=false;moving=true;render();window.__eclissiR82Local.play(d,"ice",reduced.matches?.12:1.85);tm=setTimeout(()=>{if(dead)return;cleared=i+1;persist(cleared);moving=false;render();if(i===2){if(!gem.hidden||!clueBtn.hidden)window.EclissiRewardFx?.play('reveal',{count:Number(!gem.hidden)+Number(!clueBtn.hidden),kind:'landmark'});(!gem.hidden?gem:!clueBtn.hidden?clueBtn:exit).focus({preventScroll:true});}else passage.focus({preventScroll:true})},reduced.matches?50:1850)};
  passage.onclick=async()=>{
   if(moving||cleared<=i||i>=2||dead)return;
   const next=i+1,from=art('sala-'+(i+1)),to=art('sala-'+(next+1)),wall=EclissiTravelR7.img(new URL('../locks/art/permafrost-room-1.webp',media).href);moving=true;
   // The door has already opened after the challenge. Do not replay the lock
   // animation while the player physically walks up the next staircase.
   d.dataset.action='cleared';passage.hidden=true;actor.hidden=true;caption.hidden=true;exit.hidden=true;
-  const finish=()=>{if(dead)return;i=next;moving=false;exit.hidden=false;render();actor.focus({preventScroll:true})};
+  const finish=()=>{if(dead)return;i=next;moving=false;exit.hidden=false;render();openPassage();actor.focus({preventScroll:true})};
   await EclissiTravelR7.stairs({host:d,from,to,materialImage:from,wallImage:wall,style:'ice',up:true,anchor:[i===0?.524:.499,i===0?.55:.52],valid:()=>!dead&&d.isConnected,onFinish:finish});
  };
  function pick(el,kind){
@@ -329,8 +329,8 @@ function open({onClose}={}){
  function close(){if(dead||d.dataset.journeyProgress!==undefined)return;dead=true;opened=false;motionCache.clear();clearTimeout(tm);resize?.disconnect();if(ctx)void ctx.close().catch(()=>{});d.close();d.remove();onClose?.()}
  exit.onclick=close;d.oncancel=e=>{e.preventDefault();if(d.dataset.journeyProgress!==undefined)return;if(talking)dismiss.click();else close()};
  try{const h=window.parent.document.querySelector('.pull-home-hud .helios-thread'),f=frameElement;if(h&&f){const update=()=>d.style.setProperty('--ib-hud',Math.max(0,h.getBoundingClientRect().bottom-f.getBoundingClientRect().top)+'px');resize=new ResizeObserver(update);resize.observe(h);resize.observe(f);update()}}catch{}
- background.addEventListener('load',()=>{if(!dead)render()});background.addEventListener('error',()=>{if(!dead){caption.textContent='Caricamento interrotto. Rientra nel Belvedere.';caption.hidden=false;}});
- d.showModal();render();exit.focus({preventScroll:true});return true;
+ background.addEventListener('load',()=>{if(!dead){render();openPassage();}});background.addEventListener('error',()=>{if(!dead){caption.textContent='Caricamento interrotto. Rientra nel Belvedere.';caption.hidden=false;}});
+ d.showModal();render();if(background.complete&&background.naturalWidth)openPassage();exit.focus({preventScroll:true});return true;
 }
 window.GhiaccioLandmark=Object.freeze({open});
 })();

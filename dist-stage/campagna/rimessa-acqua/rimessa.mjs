@@ -23,7 +23,7 @@ document.addEventListener('pointerdown',activate,true);document.addEventListener
 new MutationObserver(sweep).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['open','hidden','data-presente']});
 })();
 
-import {FRAGMENT_KEY,LETTERS,THRESHOLDS,advanceHelp,collectFragment,dial,fragmentStatus,readProgress,saveProgress,resetProof,wrap,routeAt,approachVelocity,traverse,revealIslandChest} from './model.mjs';
+import {FRAGMENT_KEY,LETTERS,THRESHOLDS,advanceHelp,collectFragment,dial,fragmentStatus,readProgress,saveProgress,wrap,routeAt,approachVelocity,traverse,revealIslandChest} from './model.mjs';
 import {paintChest,chestSettled} from './chest-r155.mjs';
 import {createIslandPrizes,packArtwork} from './rewards-r155.mjs';
 const path=new URL('./arte/',import.meta.url), app=document.querySelector('#app');
@@ -86,7 +86,7 @@ function sound(){
 function open({onClose}={}){
  if(opened||!app||!available)return false;
  opened=true;priority();
- const state=readProgress(localStorage,()=>crypto.getRandomValues(new Uint32Array(1))[0]&0x7fffffff);saveProgress(localStorage,state);
+ const state=readProgress(localStorage,()=>crypto.getRandomValues(new Uint32Array(1))[0]&0x7fffffff);state.replay=false;state.replayFragment=false;saveProgress(localStorage,state);
  let closed=false,mode='pier',panelMode='',camera=0,ride=null,raf=0,timeout=0,toastTimer=0,oldFocus=null,packReady=false;
  const fx=sound();
  const d=node('dialog','rimessa-acqua');d.dataset.luogo='pontile';d.setAttribute('aria-label',label);
@@ -95,7 +95,7 @@ function open({onClose}={}){
  const rope=node('span','rai-chain');rope.setAttribute('aria-hidden','true');
  const dockLock=button('',showLock,'rai-pontile-lock','Esamina il lucchetto della barca');dockLock.append(lockArt());
  const chests=THRESHOLDS.map((needed,i)=>{
-  const chest=button('',()=>examineChest(i),'rai-chest','Baule degli amici '+(i+1));chest.dataset.chest=String(i);
+  const chest=button('',()=>examineChest(i),'rai-chest','Baule '+(i+1));chest.dataset.chest=String(i);
   chest.append(entryImage('baule-chiuso.webp','rai-chest-closed'),entryImage('baule-aperto.webp','rai-chest-open'),node('strong','rai-letter'));
   return chest;
  });
@@ -113,7 +113,7 @@ function open({onClose}={}){
  viewport.append(world,shade);
  const heading=node('h2','',label), top=node('header','rai-header');
  const exit=button('',close,'cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML=icon;top.append(exit,heading);
- const footer=node('div','rai-pontile-ui'), counter=node('span','rai-counter'), help=button('Simula un amico',showFriend), reset=button('Ripristina prova',showReset,'rai-action rai-reset');footer.append(counter,help,reset);
+ const footer=node('div','rai-pontile-ui'), counter=node('span','rai-counter');footer.append(counter);
  const nav=node('div','rai-nav'), navigate=button('Avanza',switchCruise,'rai-action rai-accelera','Avanza');
  const travelProgress=node('span','rai-progress-text'), meter=node('progress','rai-meter');
  meter.max=100;meter.setAttribute('aria-label','Percorso in barca');
@@ -127,7 +127,7 @@ function open({onClose}={}){
   if(hdr&&frame){const resize=()=>d.style.setProperty('--rai-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');hudResize=new ResizeObserver(resize);hudResize.observe(hdr);hudResize.observe(frame);resize();}
  }catch{}
  const mounted=()=>!closed&&d.isConnected;
- const prizes=createIslandPrizes(d,{claim:claimWallet,closed:()=>{panelMode='';packReady=false;update();traveler.focus({preventScroll:true});},replay:()=>state.replay===true});
+ const prizes=createIslandPrizes(d,{claim:claimWallet,closed:()=>{panelMode='';packReady=false;update();traveler.focus({preventScroll:true});}});
  async function claimWallet(kind){const i=kind==='prisms'?0:1;if(mode!=='island'||!state.unlocked||state.count!==3||!state.islandChests[i]||!mounted())return {ok:false,reason:'sequenza'};const wallet=window.frameElement?.rimessaWallet;if(!wallet)return {ok:false,reason:'portafoglio'};d.dataset.r155Claim=kind;try{return await (kind==='prisms'?wallet.claimPrisms():wallet.claimPack());}catch{return {ok:false,reason:'portafoglio'};}finally{delete d.dataset.r155Claim;}}
  function announce(text){clearTimeout(toastTimer);cue.textContent=text;cue.dataset.notice='';toastTimer=setTimeout(()=>{if(mounted()){delete cue.dataset.notice;update();}},4200);}
  function panelOpen(kind,title,text){
@@ -136,53 +136,58 @@ function open({onClose}={}){
  }
  function panelClose(focus=oldFocus){panelMode='';panel.hidden=true;panel.replaceChildren();update();if(focus?.isConnected&&!focus.hidden&&!focus.disabled)focus.focus({preventScroll:true});}
  function dismiss(caption='Chiudi',focus){const b=button(caption,()=>panelClose(focus),'rai-action rai-quiet');panel.append(b);return b;}
+ const rewardClaimed=i=>{try{return window.frameElement?.rimessaWallet?.isClaimed?.(i===0?'prisms':'pack')===true}catch{return false}};
  function update(){
   const moving=mode==='aboard', pier=mode==='pier', island=mode==='island', canInteract=!panelMode&&!moving;
   d.dataset.luogo=moving?'viaggio':island?'isolotto':'pontile';
   d.dataset.blocco=state.unlocked?'aperto':'chiuso';d.dataset.busy=String(moving||!!panelMode);
   exit.hidden=!pier;exit.disabled=!pier;nav.hidden=!moving;
   footer.hidden=!pier||!!panelMode;
-  counter.hidden=state.count===3;counter.textContent=state.count+' / 3 amici · Collaudo';
-  help.hidden=state.count===3;help.disabled=!canInteract||!pier||state.count>=3;reset.disabled=!canInteract||!pier;
+  counter.hidden=state.count===3;counter.textContent=state.count+' / 3 lettere';
   traveler.disabled=!canInteract||!state.unlocked;
   traveler.setAttribute('aria-label',island?'Riprendi la barca per tornare alla Rimessa':'Sali sulla barca');
   dockLock.hidden=state.unlocked&&!d.hasAttribute('data-sgancio');dockLock.disabled=!canInteract||!pier;
   chests.forEach((c,i)=>{
    const accessible=state.count>=THRESHOLDS[i];
-   c.disabled=!canInteract||!pier;c.dataset.aperto=String(accessible);paintChest(c,accessible,c.querySelector('.rai-letter'));
+   c.disabled=!canInteract||!pier;c.dataset.aperto=String(accessible);paintChest(c,accessible,c.querySelector('.rai-letter'));shareLetterBadge(c,accessible);
    c.querySelector('.rai-letter').textContent=accessible?state.code[i]:'';
-   c.setAttribute('aria-label','Baule degli amici '+(i+1)+(accessible?' · lettera '+state.code[i]:' · chiuso'));
+   c.setAttribute('aria-label','Baule '+(i+1)+(accessible?' · lettera '+state.code[i]:' · 10 chiavi della condivisione'));
   });
-  const actual=['trovato','usato'].includes(fragmentStatus(localStorage)),claimed=state.replay?state.replayFragment===true:actual;
+  const actual=['trovato','usato'].includes(fragmentStatus(localStorage)),claimed=actual;
   gem.hidden=claimed;gem.disabled=!canInteract||!island||claimed;islandPack.hidden=!island||!packReady||!!panelMode;islandPack.disabled=!canInteract||!island||!packReady;
   islandChests.forEach((b,i)=>{
-   b.disabled=!canInteract||!island;b.dataset.aperto=String(state.islandChests[i]===true);paintChest(b,state.islandChests[i]===true);
+   const taken=rewardClaimed(i);if(taken)state.islandChests[i]=true;b.disabled=!canInteract||!island||taken;b.dataset.claimed=String(taken);b.dataset.aperto=String(state.islandChests[i]===true);paintChest(b,state.islandChests[i]===true);
    b.setAttribute('aria-label',(state.islandChests[i]?'Esamina':'Apri')+' il baule '+(i+1)+' dell’isolotto');
   });
   if(!cue.hasAttribute('data-notice'))cue.textContent=panelMode?'':moving?'':island?(claimed?'Esplora i bauli o risali sulla barca':'Raccogli il frammento sull’isolotto'):state.unlocked?'La barca è libera. Tocca per salire.':'Le lettere dei tre bauli aprono il lucchetto.';
  }
- function showFriend(){
-  if(!mounted()||mode!=='pier'||panelMode||state.count>=3)return;
-  const i=state.count;
-  panelOpen('friend','Vista dell’amico · prova','È una simulazione: non viene inviato alcun invito. Deposita una moneta per aiutare ad aprire il baule '+(i+1)+'.');
-  const give=button('Metti una moneta',async()=>{
-   if(panelMode!=='friend'||state.count!==i||!advanceHelp(state,i))return;
-   saveProgress(localStorage,state);window.__eclissiR84RegionalPhysical?.fire(d,'acqua','coin',.48);if(!window.EclissiRewardFx?.chestOpen('acqua'))fx.play('baule');panelMode='opening';panel.hidden=true;panel.replaceChildren();update();
-   await chestSettled(chests[i]);if(!mounted()||panelMode!=='opening')return;const letter=chests[i].querySelector('.rai-letter');letter.animate([{transform:'translate(-50%,35%) scale(.70)',opacity:0},{transform:'translate(-50%,-45%) scale(1)',opacity:1}],{duration:reduce.matches?10:450,fill:'both'});
-   panelOpen('receipt','Baule '+(i+1)+' aperto','Hai trovato la lettera '+state.code[i]+'. Come nel Fulmine, l’amico riceve una carta comune del luogo; qui è Acqua.');
-   panel.append(node('p','rai-footnote','Ricompensa simulata. Nessuna carta viene accreditata.'));
-   dismiss('Torna al pontile',state.count===3?dockLock:help).focus();
-  });
-  panel.append(give);dismiss('Annulla',help);give.focus();
+ function shareLetterSpend(city,i){
+  try{return window.EclissiShareKeys?.spend('letter:'+city+':'+(i+1),10)||{ok:false,reason:'unavailable'};}catch{return {ok:false,reason:'unavailable'};}
  }
- function showReset(){
-  if(mode!=='pier'||panelMode)return;panelOpen('reset','Ripristina prova','Riparti dalle tre lettere e ripeti il viaggio. Le ricompense realmente ricevute e i frammenti posseduti restano invariati.');
-  const confirm=button('Ripristina',()=>{if(panelMode!=='reset')return;if(!resetProof(localStorage,state,()=>crypto.getRandomValues(new Uint32Array(1))[0]&0x7fffffff)){announce('Non riesco a ripristinare la prova.');return}packReady=false;panelClose(reset);announce('Prova ripristinata. I premi già ricevuti restano invariati.');});panel.append(confirm);dismiss('Annulla',reset);confirm.focus();
+ function shareLetterBadge(chest,opened){
+  let badge=chest.querySelector('.eclissi-share-key-cost');
+  if(!badge){
+   badge=document.createElement('span');badge.className='eclissi-share-key-cost';badge.setAttribute('aria-hidden','true');
+   Object.assign(badge.style,{position:'absolute',bottom:'5%',left:'50%',transform:'translateX(-50%)',zIndex:'6',display:'inline-flex',gap:'3px',alignItems:'center',color:'#f9fff9',font:'bold clamp(11px,2.1vw,17px) system-ui',textShadow:'0 1px 3px #001c23,0 1px 5px #000',pointerEvents:'none',whiteSpace:'nowrap'});
+   const icon=new Image();icon.src='/test7/collaudo-gioco/campagna/share-key.webp';icon.alt='';icon.draggable=false;Object.assign(icon.style,{position:'static',width:'clamp(16px,3vw,23px)',height:'clamp(16px,3vw,23px)',objectFit:'contain',transform:'none',margin:'0',pointerEvents:'none'});
+   badge.append(icon,document.createTextNode('10'));chest.append(badge);
+  }
+  badge.hidden=opened;badge.style.display=opened?'none':'inline-flex';
+ }
+ function shareLetterError(r){return r?.reason==='keys'?'Servono 10 chiavi della condivisione.':'Chiavi della condivisione non disponibili. Riprova.';}
+ 
+ async function openLetter(i){
+  if(!mounted()||mode!=='pier'||panelMode||state.count!==i )return;
+  const payment=shareLetterSpend('acqua',i);if(!payment?.ok){announce(shareLetterError(payment));return;}if(!advanceHelp(state,i))return;
+  saveProgress(localStorage,state);if(!window.EclissiRewardFx?.chestOpen('acqua'))fx.play('baule');
+  panelMode='opening';update();await chestSettled(chests[i]);if(!mounted()||panelMode!=='opening')return;
+  const letter=chests[i].querySelector('.rai-letter');letter.animate([{transform:'translate(-50%,35%) scale(.70)',opacity:0},{transform:'translate(-50%,-45%) scale(1)',opacity:1}],{duration:reduce.matches?10:450,fill:'both'});
+  panelMode='';update();chests[i].focus({preventScroll:true});
  }
  function examineChest(i){
   if(mode!=='pier'||panelMode)return;
   if(state.count<THRESHOLDS[i]){
-   announce('Serve un amico per aprire il baule '+(i+1)+'.');return;
+   if(i===state.count)void openLetter(i);else announce('Apri prima il baule '+(state.count+1)+'.');return;
   }
   panelOpen('chest','Baule '+(i+1)+' · lettera '+state.code[i],'La lettera va sulla ruota '+(i+1)+' del lucchetto, contando da sinistra.');dismiss('Torna al pontile',chests[i]).focus();
  }
@@ -290,7 +295,7 @@ function open({onClose}={}){
   raf=requestAnimationFrame(tick);
  }
  async function openIslandChest(i){
-  if(mode!=='island'||panelMode||!state.unlocked)return;
+  if(mode!=='island'||panelMode||!state.unlocked||rewardClaimed(i))return;
   const first=revealIslandChest(state,i,true);if(first){saveProgress(localStorage,state);if(!window.EclissiRewardFx?.chestOpen('acqua'))fx.play('baule');}
   panelMode='opening';panel.hidden=true;packReady=false;update();await chestSettled(islandChests[i]);if(!mounted()||mode!=='island'||panelMode!=='opening')return;
   if(i===1){panelMode='';packReady=true;update();islandPack.animate([{transform:'translate(-50%,-45%) scale(.50)',opacity:0},{transform:'translate(-50%,-100%) scale(1)',opacity:1}],{duration:reduce.matches?30:550,fill:'both'});window.EclissiRewardFx?.play('reveal');announce('Il pacchetto Acqua emerge dal baule. Toccalo per aprirlo.');islandPack.focus({preventScroll:true});return;}
@@ -298,16 +303,14 @@ function open({onClose}={}){
   if(!result?.ok||result.prisms!==10){panelOpen('island-chest','Premio non disponibile','Non riesco a consegnare i prismi. Tocca nuovamente il baule per riprovare.');dismiss('Torna all’isolotto',islandChests[i]);return;}
   panelMode='reward';panel.hidden=true;update();prizes.showPrisms(result);
  }
- function openIslandPack(){if(mode!=='island'||panelMode||!packReady||!state.islandChests[1])return;panelMode='pack';panel.hidden=true;update();prizes.openPack();}
+ function openIslandPack(){if(mode!=='island'||panelMode||!packReady||!state.islandChests[1]||rewardClaimed(1))return;panelMode='pack';panel.hidden=true;update();prizes.openPack();}
  function takeFragment(){
   if(mode!=='island'||panelMode||gem.hidden||gem.disabled||!state.unlocked)return;
-  const existing=['trovato','usato'].includes(fragmentStatus(localStorage)),demo=state.replay&&existing;
-  if(demo){if(state.replayFragment)return;state.replayFragment=true;if(!saveProgress(localStorage,state)){state.replayFragment=false;return;}}
-  else{if(!collectFragment(localStorage,state,true))return;if(state.replay){state.replayFragment=true;saveProgress(localStorage,state);}}
+  if(!collectFragment(localStorage,state,true))return;
   // Capture the real visible fragment before update hides it; the single tap
   // launches the standard Inventory flight and arrival cue. No extra panel.
   if(window.EclissiRewardFx){window.EclissiRewardFx.play('reveal');window.EclissiRewardFx.pickup(gem,'inventory');}else fx.play('baule');
-  announce(demo?'Frammento ripreso in prova · nessun nuovo accredito.':'Frammento speciale Acqua riposto nell’inventario.');update();traveler.focus({preventScroll:true});
+  announce('Frammento speciale Acqua riposto nell’inventario.');update();traveler.focus({preventScroll:true});
  }
  function close(){
   if(closed||mode!=='pier')return;closed=true;opened=false;ride=null;cancelAnimationFrame(raf);cancelAnimationFrame(waterFrame);clearTimeout(timeout);clearTimeout(toastTimer);

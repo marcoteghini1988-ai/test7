@@ -101,7 +101,7 @@ function landmark({onClose}={}){
  const {d,frame,status,panel,show,hide,lock,timeout,fx}=ui,K='eclissi.collaudo.terra.galleria.v1';
  const actorDimensions=[[390,870],[342,868],[357,868]];
  let cleared=Math.max(0,Math.min(3,Number(read(K,0))||0)),room=Math.min(cleared,2),busy=false,finalScene=null,finalMoving=false;
- const pair=r170Pair({city:'terra',gemTitle:'Gemma Terra',clueTitle:'Indizio 9 · Gravità',media:base,dialog:d,status,visible:()=>room===2&&(cleared===3||finalMoving),ready:()=>room===2&&cleared===3&&!busy&&panel.hidden,fx:()=>fx('gem'),review:true});
+ const pair=r170Pair({city:'terra',gemTitle:'Gemma Terra',clueTitle:'Indizio 9 · Gravità',media:base,dialog:d,status,visible:()=>room===2&&(cleared===3||finalMoving),ready:()=>room===2&&cleared===3&&!busy&&panel.hidden,fx:()=>fx('gem'),review:false});
  // R184: the original vault door rolls aside within its actual circular rim;
  // the original plinth is a separate fixed-proportion piece and carries the
  // real reward buttons while moving along the authored rails.
@@ -117,13 +117,13 @@ function landmark({onClose}={}){
  }
  function render(){d.dataset.room=String(room+1);d.dataset.cleared=String(cleared);status.hidden=false;delete frame.dataset.r184Stage;finalScene=null;
   const bg=art(room===2?'r184-gallery3-clear':'gallery'+(room+1)+(cleared>room&&room<2?'-open':''),'tr-bg');frame.replaceChildren(bg);let g=guards[room];if(room===2)buildFinal(bg);
-  if(cleared<=room){const actor=button('',()=>story(g),'tr-actor','Parla con '+g.n);const resident=art(reduced.matches?'custode-'+(room+1):'r163-custode-'+(room+1)+'-motion','tr-figure-hd'),[w,h]=actorDimensions[room];resident.dataset.r158NativeHd=w+'x'+h;resident.loading='eager';actor.style.setProperty('--r158-aspect',w+'/'+h);actor.append(resident);frame.append(actor);status.textContent='Tocca il custode.';}
+  if(cleared<=room){status.textContent='Il passaggio si libera…';const activeRoom=room;bg.decode().then(()=>{if(!d.isConnected||room!==activeRoom||cleared>room||busy)return;void releasePassage();}).catch(()=>{if(d.isConnected)status.textContent='La sala non è pronta. Rientra.';});}
   else if(room<2){const next=button('',()=>{room++;render()},'tr-passage','Entra nella galleria successiva');frame.append(next);status.textContent='Il passaggio è libero. Tocca il varco.';}
   else {pair.refresh();}
  }
  async function openFinal(){
   if(!finalScene||busy||room!==2||cleared>=3)return;
-  busy=true;lock(true);status.textContent='Il custode libera il passaggio…';
+  busy=true;lock(true);status.textContent='La porta si prepara ad aprirsi…';
   // Decode the exact empty room, real door recess, original pedestal and
   // both physical reward icons before uncovering anything.
   try{await Promise.all([finalScene.bg,finalScene.aperture,finalScene.plinth,...pair.group.querySelectorAll('img')].map(img=>img.decode()));}
@@ -140,7 +140,8 @@ function landmark({onClose}={}){
    },2450);
   },1800);
  }
- function story(g){if(busy)return;show(g.n,g.r);const portrait=mk('div','tr-portrait-hd');portrait.append(art('custode-'+(room+1),'tr-portrait-native'));panel.append(portrait,mk('p','',g.line),button('Sfida',()=>{hide();if(room===2){void openFinal();return;}busy=true;d.dataset.motion='apertura';window.__eclissiR82Local.play(d,"rock",reduced.matches?.12:1.6);const open=art('gallery'+(room+1)+'-open','tr-bg tr-opened');frame.append(open);status.textContent='Il custode libera il passaggio…';timeout(()=>{cleared=Math.max(cleared,room+1);save(K,cleared);delete d.dataset.motion;busy=false;render();},1450)},'jade-key tr-btn','Sfida senza duello nella prova'),button('Chiudi',hide));}
+ function releasePassage(){if(busy)return;if(room===2){void openFinal();return;}busy=true;d.dataset.motion='apertura';window.__eclissiR82Local.play(d,"rock",reduced.matches?.12:1.6);const open=art('gallery'+(room+1)+'-open','tr-bg tr-opened');frame.append(open);status.textContent='La porta si apre…';timeout(()=>{cleared=Math.max(cleared,room+1);save(K,cleared);delete d.dataset.motion;busy=false;render();},1450);}
+
  render();return true;
 }
 let r163SalvageOpening=false;
@@ -157,11 +158,10 @@ function salvage({onClose}={}){
  if(!s||!/^[A-Z]{3}$/.test(s.code)||new Set(s.code).size!==3){let pool=[...alphabet],code='';const vals=crypto.getRandomValues(new Uint32Array(3));for(const v of vals)code+=pool.splice(v%pool.length,1)[0];s={code,count:0,open:false};save(K,s)}
  s.count=Math.max(0,Math.min(5,Number(s.count)||0));s.open=!!s.open&&s.count===5;
  function render(arrivalPlate=null){const generation=++mountGeneration;const previous=Array.from(frame.querySelectorAll('.tr-chest')).map(e=>Number(e.querySelector('canvas')?.dataset.progress??(e.dataset.aperto==='true'?1:0)));d.dataset.floor=floor;if(floor==='upper')rewards?.reset();rewards?.refresh();const bgName=floor==='upper'?(s.open?approachName:'r163-salvageTop'):lowerName,bg=warm.find(x=>x.src.endsWith('/'+bgName+'.webp')&&x.complete&&x.naturalWidth)||art(bgName);bg.className='tr-bg';frame.replaceChildren(bg);lock(floor!=='upper'||moving);
-  if(floor==='upper'){if(!s.open){for(const [i,n] of max.entries()){const chest=button('',()=>chestInfo(i),'tr-chest','Baule degli amici '+(i+1));chest.dataset.chest=i;chest.dataset.aperto=String(s.count>=n);const closed=art('baule'),opened=art('baule-aperto');opened.hidden=s.count<n;closed.hidden=s.count>=n;chest.append(closed,opened);if(s.count>=n)chest.append(mk('strong','tr-letter',s.code[i]));frame.append(chest);window.EclissiRigidChests.attach(chest,'terra',closed.src,opened.src,s.count>=n,chest.querySelector('.tr-letter'),previous[i]);}
-   const help=button('Simula un amico',helpPanel,'jade-key tr-btn tr-help');help.hidden=s.count>=5;frame.append(help);
+  if(floor==='upper'){if(!s.open){for(const [i,n] of max.entries()){const chest=button('',()=>chestInfo(i),'tr-chest','Baule '+(i+1));chest.dataset.chest=i;chest.dataset.aperto=String(s.count>=n);const closed=art('baule'),opened=art('baule-aperto');opened.hidden=s.count<n;closed.hidden=s.count>=n;chest.append(closed,opened);if(s.count>=n)chest.append(mk('strong','tr-letter',s.code[i]));frame.append(chest);window.EclissiRigidChests.attach(chest,'terra',closed.src,opened.src,s.count>=n,chest.querySelector('.tr-letter'),previous[i]);shareLetterBadge(chest,s.count>=n);chest.setAttribute('aria-label','Baule '+(i+1)+(s.count>=n?' · lettera '+s.code[i]:' · 10 chiavi della condivisione'));}
    }const gate=button('',()=>s.open?ride('lower'):combination(),'tr-salvagegate',s.open?'Entra nel montacarichi':'Esamina il lucchetto del pozzo');if(!s.open){const pic=mk('img','r163-scene-lock');pic.src=new URL('../campagna/r163-lock-art/closed.webp',document.baseURI).href;pic.alt='';pic.draggable=false;pic.style.cssText='position:absolute;width:37%;height:85%;max-width:none;object-fit:contain;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%)';gate.append(pic)}frame.append(gate);
    if(s.open)gate.classList.add('tr-cage-entry');
-   status.textContent=s.open?'Il montacarichi ti aspetta.':'Aiuti ricevuti: '+s.count+' / 5';
+   status.textContent=s.open?'Il montacarichi ti aspetta.':'Lettere raccolte: '+max.filter(t=>s.count>=t).length+' / 3';
   }else{
    const claimed=['trovato','usato'].includes(localStorage.getItem(key));const gem=button('',takeGem,'tr-gem','Raccogli frammento speciale Terra');gem.append(art('frammento-speciale'));gem.hidden=claimed;gem.style.left=gemPoint[0]+'%';gem.style.top=gemPoint[1]+'%';
    const lift=button('',()=>ride('upper'),'tr-returnlift','Torna in superficie con il montacarichi');lift.classList.add('tr-cage-entry');frame.append(gem,lift);import(new URL('../r156-fragment-rewards.mjs',base)).then(({mountFragmentRewards})=>{if(!d.isConnected||generation!==mountGeneration||floor!=='lower')return;rewards=mountFragmentRewards({city:'terra',dialog:d,host:frame,positions:prizePositions,active:rewardsActive});rewards.refresh();}).catch(error=>console.error('R156 terra',error));status.textContent=claimed?'Apri i forzieri oppure risali con il montacarichi.':'Raccogli il frammento e apri i due forzieri.';
@@ -171,8 +171,25 @@ function salvage({onClose}={}){
   }
  }
  function closePanel(){hide();render();}
- function chestInfo(i){const n=max[i];show('Baule '+(i+1),s.count>=n?'Lettera '+s.code[i]+' · ruota numero '+(i+1):(n===1?'Serve 1 amico':'Servono '+n+' amici')+' per aprire il baule.');if(s.count<n)panel.append(button('Simula un amico',helpPanel));panel.append(button('Chiudi',closePanel))}
- function helpPanel(){if(s.count>=5){closePanel();return}show('Aiuto di un amico','Collaudo: simula la moneta di un amico. Nessun invito viene inviato.');panel.append(button('Simula un amico · metti una moneta',()=>{if(s.count>=5)return;s.count++;save(K,s);fx('gem');let i=max.indexOf(s.count);if(i>=0)window.EclissiRewardFx?.chestOpen('terra');show(i>=0?'Baule '+(i+1)+' aperto':'Moneta depositata',i>=0?'Lettera '+s.code[i]:'Un amico ha contribuito.');panel.append(mk('p','','Chi aiuta riceve una carta comune Terra (ricompensa simulata nella prova).'),button('Fatto',closePanel));if(i>=0)render()}),button('Annulla',closePanel));}
+ function shareLetterSpend(city,i){
+  try{return window.EclissiShareKeys?.spend('letter:'+city+':'+(i+1),10)||{ok:false,reason:'unavailable'};}catch{return {ok:false,reason:'unavailable'};}
+ }
+ function shareLetterBadge(chest,opened){
+  let badge=chest.querySelector('.eclissi-share-key-cost');
+  if(!badge){
+   badge=document.createElement('span');badge.className='eclissi-share-key-cost';badge.setAttribute('aria-hidden','true');
+   Object.assign(badge.style,{position:'absolute',bottom:'5%',left:'50%',transform:'translateX(-50%)',zIndex:'6',display:'inline-flex',gap:'3px',alignItems:'center',color:'#f9fff9',font:'bold clamp(11px,2.1vw,17px) system-ui',textShadow:'0 1px 3px #001c23,0 1px 5px #000',pointerEvents:'none',whiteSpace:'nowrap'});
+   const icon=new Image();icon.src='/test7/collaudo-gioco/campagna/share-key.webp';icon.alt='';icon.draggable=false;Object.assign(icon.style,{position:'static',width:'clamp(16px,3vw,23px)',height:'clamp(16px,3vw,23px)',objectFit:'contain',transform:'none',margin:'0',pointerEvents:'none'});
+   badge.append(icon,document.createTextNode('10'));chest.append(badge);
+  }
+  badge.hidden=opened;badge.style.display=opened?'none':'inline-flex';
+ }
+ function shareLetterError(r){return r?.reason==='keys'?'Servono 10 chiavi della condivisione.':'Chiavi della condivisione non disponibili. Riprova.';}
+ 
+ function chestInfo(i){
+  const n=max[i];if(s.count<n){const next=max.findIndex(t=>s.count<t);if(i!==next){status.textContent='Apri prima il baule '+(next+1)+'.';return;}const payment=shareLetterSpend('terra',i);if(!payment?.ok){status.textContent=shareLetterError(payment);return;}s.count=n;save(K,s);window.EclissiRewardFx?.chestOpen('terra');render();return;}
+  show('Baule '+(i+1),'Lettera '+s.code[i]+' · ruota numero '+(i+1));panel.append(button('Chiudi',closePanel))
+ }
  function combination(){
   if(s.open)return;panel.style.visibility='hidden';show('Lucchetto a combinazione','Scorri le rotelle.');
   void import(new URL('../campagna/r163-combination-lock.mjs',document.baseURI).href).then(m=>{if(panel.hidden||!panel.isConnected){panel.style.removeProperty('visibility');return}m.mountCombination({panel,root:d,letters:max.map((t,i)=>s.count>=t?s.code[i]:null),code:s.code,ready:()=>s.count===5,active:()=>!panel.hidden,onCancel:closePanel,onSuccess:()=>{void revealApproach()}})}).catch(e=>{panel.style.removeProperty('visibility');closePanel();console.warn(e)});

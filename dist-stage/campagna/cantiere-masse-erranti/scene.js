@@ -54,12 +54,12 @@ function open({onClose}={}){
  for(const a of [outboundView,returnView,deck]){a.fetchPriority='high';a.loading='eager';}
  const lockArt=()=>{let el=mk('span','gvcs-lock-art');const pic=mk('img','r163-scene-lock');pic.src=new URL('../campagna/r163-lock-art/closed.webp',document.baseURI).href;pic.alt='';pic.draggable=false;pic.style.setProperty('object-fit','contain','important');el.append(pic);return el};
  const lock=btn('',showLock,'gvcs-object gvcs-lock','Esamina il lucchetto della pedana gravitazionale');lock.append(lockArt());
- const chests=thresholds.map((t,i)=>{const b=btn('',()=>showChest(i),'gvcs-object gvcs-chest','Baule degli amici '+(i+1));b.dataset.chest=i;const canvas=mk('canvas','gvcs-r173-art');canvas.setAttribute('aria-hidden','true');b.style.setProperty('--gvcs-r173-ratio',r173Art.a.W+'/'+r173Art.a.H);r173Art.m.paintFragmentChest(canvas,r173Art.a,s.count>=t?1:0);b.append(canvas,mk('strong','gvcs-letter'));return b});
+ const chests=thresholds.map((t,i)=>{const b=btn('',()=>showChest(i),'gvcs-object gvcs-chest','Baule '+(i+1));b.dataset.chest=i;const canvas=mk('canvas','gvcs-r173-art');canvas.setAttribute('aria-hidden','true');b.style.setProperty('--gvcs-r173-ratio',r173Art.a.W+'/'+r173Art.a.H);r173Art.m.paintFragmentChest(canvas,r173Art.a,s.count>=t?1:0);b.append(canvas,mk('strong','gvcs-letter'));return b});
  const lift=btn('',()=>travel(mode==='lower'?'upper':'lower'),'gvcs-object gvcs-lift','Sali sulla pedana gravitazionale');lift.append(art('piattaforma-viaggio','gvcs-platform-landing'));
  const gem=btn('',takeGem,'gvcs-object gvcs-gem','Raccogli il frammento speciale Gravità');gem.append(art('../../cassaforte-gravita/art/frammento-speciale-r10'));
  const gateWindow=mk('div','r10-gravity-gate-window'),gateLeft=mk('div','r10-gravity-gate-panel r10-gravity-gate-left'),gateRight=mk('div','r10-gravity-gate-panel r10-gravity-gate-right'),gateVista=art('volo-andata-r10','r10-gravity-gate-vista'),returnWindow=mk('div','r10-gravity-return-window'),returnVista=art('volo-ritorno-r10','r10-gravity-gate-vista');gateWindow.append(gateVista,gateLeft,gateRight);returnWindow.append(returnVista);gateWindow.setAttribute('aria-hidden','true');returnWindow.setAttribute('aria-hidden','true');upperScene.append(gateWindow,lock,...chests);lowerScene.append(returnWindow,gem);world.append(lift);view.append(world);
  const header=mk('header','gvcs-header'),exit=btn('',close,'cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 11 6 19v10h7v-7h7v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';header.append(exit,mk('h2','','Cantiere delle masse erranti'));
- const footer=mk('div','gvcs-footer'),help=btn('Simula un amico',showHelp),count=mk('span');footer.append(count,help);
+ const footer=mk('div','gvcs-footer'),count=mk('span');footer.append(count);
  const cue=mk('div','gvcs-cue');cue.setAttribute('role','status');
  const panel=mk('section','gvcs-panel');panel.hidden=true;panel.setAttribute('aria-label','Interazione');d.append(view,header,footer,cue,panel);document.body.append(d);
  let rewards;const activeRewards=()=>mode==='lower'&&!d.dataset.boarding&&!panelMode;
@@ -91,27 +91,37 @@ function open({onClose}={}){
   staticGateProjection();
   d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);rewards?.refresh();let upstairs=mode==='upper',can=!panelMode&&!chestAnimating&&!d.dataset.boarding&&mode!=='moving';
   upperScene.inert=!upstairs;lowerScene.inert=mode!=='lower';upperScene.setAttribute('aria-hidden',String(!upstairs));lowerScene.setAttribute('aria-hidden',String(mode!=='lower'));
-  exit.hidden=!upstairs;exit.disabled=!upstairs||chestAnimating||!!d.dataset.boarding;footer.hidden=!upstairs||s.count>=5||!!panelMode||chestAnimating||!!d.dataset.boarding;count.textContent=s.count+' / 5 amici';
+  exit.hidden=!upstairs;exit.disabled=!upstairs||chestAnimating||!!d.dataset.boarding;footer.hidden=!upstairs||s.count>=5||!!panelMode||chestAnimating||!!d.dataset.boarding;count.textContent=thresholds.filter(t=>s.count>=t).length+' / 3 lettere';
   lock.hidden=!upstairs||s.unlocked;lock.disabled=!can;
-  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);if(!chestAnimating){r173Art.m.paintFragmentChest(b.querySelector('canvas'),r173Art.a,yes?1:0);b.querySelector('.gvcs-letter').textContent=yes?s.code[i]:'';}b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
+  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);shareLetterBadge(b,yes);if(!chestAnimating){r173Art.m.paintFragmentChest(b.querySelector('canvas'),r173Art.a,yes?1:0);b.querySelector('.gvcs-letter').textContent=yes?s.code[i]:'';}b.setAttribute('aria-label','Baule '+(i+1)+(yes?' · lettera '+s.code[i]:' · 10 chiavi della condivisione'))});
   lift.hidden=mode==='moving'||!s.unlocked;lift.disabled=!can||!s.unlocked||gateOpening;
   lift.setAttribute('aria-label',upstairs?'Sali sulla pedana e attraversa il vuoto':'Sali sulla pedana e torna al Cantiere');
   gem.hidden=(mode!=='lower'&&mode!=='moving')||isClaimed();gem.disabled=!can;
   if(panelMode)message('');else if(mode==='upper')message(s.unlocked?(gateOpening?'Il cancello si sta aprendo…':'Cancello aperto. Sali sulla pedana per attraversare il vuoto.'):'Le lettere dei tre bauli aprono il lucchetto.');else if(mode==='lower')message(isClaimed()?'Apri i forzieri oppure torna con la pedana.':'Raccogli il frammento e apri i due forzieri.');
  }
- function showHelp(){
-  if(mode!=='upper'||panelMode||chestAnimating||s.count>=5)return;
-  panelOpen('help','Aiuto di un amico','Nella prova puoi simulare l’aiuto di un amico: non viene inviato alcun invito.');
-  panel.append(btn('Simula un amico · metti una moneta',async()=>{
-    if(panelMode!=='help'||s.count>=5)return;
-    const before=s.count++;persist(s);play('incastro');
-    const i=thresholds.indexOf(s.count);if(i>=0){chestAnimating=true;panelClose();message('Il baule si apre…');const b=chests[i];b.querySelector('.gvcs-letter').textContent='';window.EclissiRewardFx?.chestOpen('gravita-letter-'+i);try{await r173Art.m.animateFragmentChest(b.querySelector('canvas'),r173Art.a,()=>d.isConnected&&chestAnimating);if(!d.isConnected)return;}finally{chestAnimating=false;}update();}
-    panelOpen('receipt',i>=0?'Baule '+(i+1)+' aperto':'Moneta depositata',i>=0?'Hai trovato la lettera '+s.code[i]+'.':'Hai ricevuto l’aiuto di un amico.');
-    panel.append(mk('p','','Come negli altri villaggi, l’amico riceve una carta comune del luogo (qui Gravità). Ricompensa simulata nella prova.'));
-    dismiss('Torna alla sala');
-  }));dismiss('Annulla');
+ function shareLetterSpend(city,i){
+  try{return window.EclissiShareKeys?.spend('letter:'+city+':'+(i+1),10)||{ok:false,reason:'unavailable'};}catch{return {ok:false,reason:'unavailable'};}
  }
- function showChest(i){if(panelMode||chestAnimating||mode!=='upper')return;if(s.count<thresholds[i]){panelOpen('chest','Baule '+(i+1),(thresholds[i]===1?'Serve 1 amico':'Servono '+thresholds[i]+' amici')+' per aprire questo baule.');panel.append(btn('Simula un amico',()=>{panelClose();showHelp()}));dismiss();return}panelOpen('chest','Baule '+(i+1),'Lettera '+s.code[i]+' · ruota numero '+(i+1)+' del lucchetto.');dismiss()}
+ function shareLetterBadge(chest,opened){
+  let badge=chest.querySelector('.eclissi-share-key-cost');
+  if(!badge){
+   badge=document.createElement('span');badge.className='eclissi-share-key-cost';badge.setAttribute('aria-hidden','true');
+   Object.assign(badge.style,{position:'absolute',bottom:'5%',left:'50%',transform:'translateX(-50%)',zIndex:'6',display:'inline-flex',gap:'3px',alignItems:'center',color:'#f9fff9',font:'bold clamp(11px,2.1vw,17px) system-ui',textShadow:'0 1px 3px #001c23,0 1px 5px #000',pointerEvents:'none',whiteSpace:'nowrap'});
+   const icon=new Image();icon.src='/test7/collaudo-gioco/campagna/share-key.webp';icon.alt='';icon.draggable=false;Object.assign(icon.style,{position:'static',width:'clamp(16px,3vw,23px)',height:'clamp(16px,3vw,23px)',objectFit:'contain',transform:'none',margin:'0',pointerEvents:'none'});
+   badge.append(icon,document.createTextNode('10'));chest.append(badge);
+  }
+  badge.hidden=opened;badge.style.display=opened?'none':'inline-flex';
+ }
+ function shareLetterError(r){return r?.reason==='keys'?'Servono 10 chiavi della condivisione.':'Chiavi della condivisione non disponibili. Riprova.';}
+ 
+ async function openLetter(i){
+  if(mode!=='upper'||panelMode||chestAnimating||s.count>=5||i!==thresholds.findIndex(t=>s.count<t))return;
+  const payment=shareLetterSpend('gravita',i);if(!payment?.ok){message(shareLetterError(payment));return;}s.count=thresholds[i];persist(s);
+  if(i>=0){chestAnimating=true;panelClose();message('Il baule si apre…');const b=chests[i];b.querySelector('.gvcs-letter').textContent='';window.EclissiRewardFx?.chestOpen('gravita-letter-'+i);try{await r173Art.m.animateFragmentChest(b.querySelector('canvas'),r173Art.a,()=>d.isConnected&&chestAnimating);if(!d.isConnected)return;}finally{chestAnimating=false;}update();}
+    update();
+
+ }
+ function showChest(i){if(panelMode||chestAnimating||mode!=='upper')return;if(s.count<thresholds[i]){if(i===thresholds.findIndex(t=>s.count<t))void openLetter(i);else message('Apri prima il baule '+(thresholds.findIndex(t=>s.count<t)+1)+'.');return}panelOpen('chest','Baule '+(i+1),'Lettera '+s.code[i]+' · ruota numero '+(i+1)+' del lucchetto.');dismiss()}
  function showLock(){
   if(panelMode||chestAnimating||mode!=='upper'||s.unlocked)return;
   panel.style.visibility='hidden';panelOpen('lock','Lucchetto a combinazione','Scorri le rotelle.');

@@ -1,6 +1,7 @@
 (() => {
  'use strict';
  if(window.__eclissiStageStorage!==true||window.__eclissiProgressionTrial===true)return;
+ if(/\/campagna\/territorio\.html$/.test(location.pathname)&&window.__eclissiDefinitiveCities!==false)return;
  const labels={prima:'Boss presente',rovina:'Boss sconfitto',aperta:'Arena ricostruita',reale:'Stato della partita'};
  const style=document.createElement('style');
  style.textContent=`

@@ -54,7 +54,7 @@ function audio(){
 }
 /* R170 physical landmark rewards: independent real object hit targets, official per-part ledger and native inventory flight. */
 function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,preview,fx,legacyClass='',review=false}){
- const trial=()=>window.__eclissiStageStorage===true&&window.__eclissiProgressionTrial!==true;
+ const trial=()=>false;
  const make=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls});
  const group=make('div','r170-landmark-pair '+legacyClass);group.setAttribute('aria-label',gemTitle+' e indizio');
  const amount={gem:false,clue:false};
@@ -96,7 +96,7 @@ function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,pre
 let opened=false;
 function open({onClose}={}){
  if(opened||!root)return false;opened=true;
- const won=read();
+ const won=new Set([0,1,2]);const firstOpen=read().size!==3;
  let active=-1,phase='hall',busy=false,closed=false,wait=0,dialogue=false,held=false;
  const d=node('dialog','castello-scene');d.id='castello-della-soglia';d.setAttribute('aria-label',title);
  const world=node('div','castello-world'),canvas=node('div','castello-canvas'), base=img('castello-fondo','sala'), secret=img('castello-fondo castello-segreta','r170-segreta-vuota');secret.fetchPriority='high';const secretReady=secret.decode().then(()=>true).catch(()=>false);
@@ -121,7 +121,7 @@ function open({onClose}={}){
  const challenge=btn('castello-btn','Sfida il custode senza duello nel collaudo','Sfida'),dismiss=btn('castello-btn castello-alt','Chiudi dialogo','Chiudi');
  const opts=node('div','castello-opzioni');opts.append(challenge,dismiss);speech.append(speaker,role,line,opts);dialogueBox.append(portrait,speech);
  d.append(world,top,dialogueBox,status);document.body.append(d);
- const pair=r170Pair({city:'ombra',gemTitle:'Gemma Ombra',clueTitle:'Indizio 4 · Metallo',media,dialog:d,status,visible:()=>phase==='secret'&&!busy,ready:()=>phase==='secret'&&!busy&&!dialogue&&won.size===3,fx:()=>fx.play('gem'),review:true});
+ const pair=r170Pair({city:'ombra',gemTitle:'Gemma Ombra',clueTitle:'Indizio 4 · Metallo',media,dialog:d,status,visible:()=>phase==='secret'&&!busy,ready:()=>phase==='secret'&&!busy&&!dialogue&&won.size===3,fx:()=>fx.play('gem'),review:false});
  canvas.append(pair.group);
  let hudObserver=null;
  try{
@@ -167,7 +167,7 @@ function open({onClose}={}){
  };
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);hudObserver?.disconnect();fx.end();d.close();d.remove();onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(dialogue)dismiss.click();else close();});
- d.showModal();render();exit.focus({preventScroll:true});return true;
+ d.showModal();if(firstOpen){busy=true;render();base.decode().then(()=>{if(closed)return;window.__eclissiR82Local.play(d,'gate',reduce.matches?.12:1.8);gate.classList.add('apertura');wait=setTimeout(()=>{if(closed)return;busy=false;persist(won);render();entry.focus({preventScroll:true});},reduce.matches?60:1800);}).catch(()=>{if(!closed){busy=false;render();}});}else render();exit.focus({preventScroll:true});return true;
 }
 window.CastelloSoglia=Object.freeze({open});
 })();

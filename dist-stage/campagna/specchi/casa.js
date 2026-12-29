@@ -42,7 +42,7 @@ let state=read(),view=null,pending=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let replay=false;
 const write=()=>{if(replay)return true;try{const old=JSON.parse(localStorage.getItem(stateKey)||'{}')||{};localStorage.setItem(stateKey,JSON.stringify({...old,cleared:state.cleared,shown:state.shown,reward:state.reward,r143:1}));return true;}catch{return false;}};
-const trial=()=>window.__eclissiStageStorage===true&&window.__eclissiProgressionTrial!==true;
+const trial=()=>false;
 const node=(tag,c,txt)=>{const a=document.createElement(tag);if(c)a.className=c;if(txt)a.textContent=txt;return a;};
 const aImg=(src,c)=>Object.assign(node('img',c),{src,alt:'',decoding:'async',draggable:false});
 const src=f=>new URL(f,art).href;
@@ -179,7 +179,7 @@ function open({onClose}={}){
   const r=actorNodes[index],person=guardians[index];d.dataset.sala=String(index+1);d.dataset.fase=phase;d.dataset.cleared=String(state.cleared);d.dataset.custode=person.asset;
   if(pending)d.dataset.attesa=pending.attempt;else delete d.dataset.attesa;
   for(let i=0;i<actorNodes.length;i++){
-   const x=actorNodes[i];x.actor.disabled=i!==index||!['attesa','dialogo'].includes(phase);
+   const x=actorNodes[i];x.actor.disabled=true;
    if(x.gate)x.gate.disabled=i!==index||phase!=='pronto';
    x.stage.inert=i!==index;
   }
@@ -200,7 +200,7 @@ function open({onClose}={}){
   }
  }
  function beamVictory(){
-  if(done||phase!=='dialogo')return;
+  if(done||phase!=='attesa')return;
   state={...state,cleared:index+1};note='';phase='orienta';render();
   const r=actorNodes[index],duration=reduced.matches?90:820,start=performance.now();
   audio('mirror',duration,.62);
@@ -230,7 +230,7 @@ function open({onClose}={}){
    if(done||phase!=='transito')return;
    old.dataset.motion='forward';audio('glass',reduced.matches?90:420,.32);
    timer=setTimeout(()=>{
-    if(done)return;old.hidden=true;delete old.dataset.motion;index++;state={...state,shown:index+1};following.hidden=false;following.dataset.motion='arrive';phase='attesa';write();render();exit.focus({preventScroll:true});
+    if(done)return;old.hidden=true;delete old.dataset.motion;index++;state={...state,shown:index+1};following.hidden=false;following.dataset.motion='arrive';phase='attesa';write();render();beamVictory();exit.focus({preventScroll:true});
     timer=setTimeout(()=>{delete following.dataset.motion;},reduced.matches?80:420);
    },reduced.matches?90:860);
   };
@@ -238,11 +238,11 @@ function open({onClose}={}){
   else image.decode().then(begin).catch(()=>{if(!done){phase='pronto';note='Il passaggio non è pronto: riprova.';render();}});
  }
  for(let i=0;i<actorNodes.length;i++){
-  const r=actorNodes[i];r.actor.onclick=()=>{if(done||i!==index||phase!=='attesa')return;phase='dialogo';note='';render();fight.focus({preventScroll:true});};
+  const r=actorNodes[i];r.actor.onclick=null;
   if(r.gate)r.gate.onclick=advance;
  }
  next.onclick=advance;
- fight.onclick=()=>{if(done||phase!=='dialogo'||state.cleared!==index)return;beamVictory();};
+ fight.onclick=null;
  function collect(kind){
   if(done||phase!=='premio'||!state.reward||index!==2)return;
   const r=actorNodes[2],isGem=kind==='fragment',before=shownReceipts(),item=isGem?r.gem:r.clue,control=isGem?r.gemButton:r.clueButton;
@@ -263,7 +263,7 @@ function open({onClose}={}){
   delete root.dataset.specchiInterno;root.dataset.scena='citta';root.dispatchEvent(new Event('fulmine:presenza'));onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();close();});
  view={render,setMessage:m=>note=m,onVictory:beamVictory};root.dataset.specchiInterno='aperto';root.dataset.scena='specchi';
- d.showModal();misura(d);restoreRoom();render();exit.focus({preventScroll:true});return true;
+ d.showModal();misura(d);restoreRoom();render();if(phase==='attesa'){const image=actorNodes[index].stage.querySelector('.r133-background');image.decode().then(beamVictory).catch(()=>{if(!done){note='La sala non è pronta. Rientra.';render();}});}exit.focus({preventScroll:true});return true;
 }
 addEventListener('message',e=>{
  if(e.origin!==location.origin||e.source!==parent||!pending)return;

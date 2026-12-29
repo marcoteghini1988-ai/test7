@@ -494,7 +494,7 @@ const node=(tag,cls='',text='')=>{const e=document.createElement(tag);e.classNam
 const button=(text,action,cls='fd-action')=>{const b=node('button',cls,text);b.type='button';b.addEventListener('click',action);return b;};
 const pos=(el,[x,y,w,h])=>{for(const [k,v] of [['left',x/1024],['top',y/1536],['width',w/1024],['height',h/1536]])el.style[k]=(v*100)+'%';return el;};
 function load(){
- try{const x=JSON.parse(sessionStorage.getItem(demoKey)||'{}');
+ try{const x=JSON.parse(localStorage.getItem(demoKey)||sessionStorage.getItem(demoKey)||'{}');
   const count=Number.isInteger(x.count)?Math.min(3,Math.max(0,x.count)):0;
   return {count,unlocked:count===3&&x.unlocked===true};
  }catch{return{count:0,unlocked:false};}
@@ -511,14 +511,12 @@ async function open({onClose,onError}={}){
   const exit=button('',close,'fd-exit');exit.setAttribute('aria-label','Torna in città');exit.title='Torna in città';exit.innerHTML=officialExit;
   const panel=node('section','fd-panel');panel.hidden=true;
   const status=node('p','fd-status');status.setAttribute('role','status');
-  const footer=node('div','fd-footer');footer.setAttribute('aria-label','Aiuti ricevuti');
+  const footer=node('div','fd-footer');footer.setAttribute('aria-label','Lettere raccolte');
   const output=node('span','fd-count');
   const collected=node('output','r30-collected');collected.setAttribute('aria-label','Lettere raccolte');
-  const simulate=button('Chiedi aiuto · Simula un amico',showFriend);
-  const reset=button('Ricomincia prova',()=>{s={count:0,unlocked:false};el._cellar?.rewards?.reset();chests.forEach(v=>{v.b.dataset.selected='false';v.b.setAttribute('aria-pressed','false');});save();clearPanel();update();simulate.focus();},'fd-reset');
-  footer.append(output,collected,simulate,reset);
+  footer.append(output,collected);
   let s=load(), mode='owner', input=[], sound=null, timer=0, toastTimer=0, closing=false;
-  const save=()=>{try{sessionStorage.setItem(demoKey,JSON.stringify(s));}catch{}};
+  const save=()=>{try{localStorage.setItem(demoKey,JSON.stringify(s));sessionStorage.removeItem(demoKey);}catch{}};save();
   const coinLayer=pos(node('span','fd-coin-layer'),positions[0]);coinLayer.setAttribute('aria-hidden','true');
   coinLayer.append(node('span','fd-coin','✦'));
   const chests=positions.map((box,i)=>{
@@ -602,18 +600,17 @@ async function open({onClose,onError}={}){
    clearTimeout(c.letterTimer);c.letterTimer=setTimeout(()=>{c.label.hidden=true;c.label.classList.remove('r30-rise');c.revealing=false;showCollected();},matchMedia('(prefers-reduced-motion: reduce)').matches?30:1420);
   }
   function update(){
-   simulate.disabled=reset.disabled=mode!=='owner';
-   output.textContent=s.count+' / 3 amici';
-   simulate.hidden=s.count===3;reset.hidden=s.count===0;el.dataset.r10Ready=String(s.count===3);
+   output.textContent=s.count+' / 3 lettere';
+   el.dataset.r10Ready=String(s.count===3);
    chests.forEach((c,i)=>{const {b,label,art}=c;const opened=i<s.count,uri=(suffix)=>new URL('fulmine-chest'+i+'-'+suffix+'.webp',base).href;
     if(!opened){clearTimeout(c.timer);clearTimeout(c.letterTimer);art.hidden=false;R70_BAULI.set(art,i,0);label.hidden=true;label.classList.remove('r30-rise');c.opened=false;c.settled=false;c.revealing=false;}
     else if(!c.opened){art.hidden=false;c.opened=true;c.revealing=true;
       if(matchMedia('(prefers-reduced-motion: reduce)').matches){R70_BAULI.set(art,i,1);c.settled=true;revealLetter(c,i);}
       else{R70_BAULI.animate(art,i,1184,()=>{if(!closing&&c.opened&&art.isConnected){c.settled=true;revealLetter(c,i);}});}
     }else if(c.opened&&!c.revealing&&!c.settled){art.hidden=false;R70_BAULI.set(art,i,1);c.settled=true;}
-    b.dataset.state=i<s.count?'open':i===s.count?'next':'locked';
+    b.dataset.state=i<s.count?'open':i===s.count?'next':'locked';shareLetterBadge(b,i<s.count);
     if(!c.revealing){label.hidden=true;label.textContent='';}
-    b.setAttribute('aria-label','Baule '+(i+1)+(i<s.count?' aperto, lettera '+letters[i]:' chiuso'));
+    b.setAttribute('aria-label','Baule '+(i+1)+(i<s.count?' aperto, lettera '+letters[i]:' chiuso · 10 chiavi della condivisione'));
     b.tabIndex=mode==='owner'?0:-1;
    });
    showCollected();
@@ -631,36 +628,39 @@ async function open({onClose,onError}={}){
    mode=kind;delete status.dataset.toast;panel.hidden=false;panel.replaceChildren();panel.dataset.view=kind;
    panel.append(node('h3','',heading),node('p','',detail));update();
   }
-  function closePanel(label='Torna ai bauli',focus=simulate){
+  function closePanel(label='Torna ai bauli',focus=chests[Math.min(s.count,2)].b){
    const b=button(label,()=>{clearPanel();(focus.hidden?hatch:focus).focus();},'fd-quiet');
    panel.append(b);return b;
   }
-  function showFriend(){
-   if(closing||s.count>=3||mode!=='owner')return;
-   const i=s.count;
-   showPanel('friend','Aiuta ad aprire il baule '+(i+1),'Sei nella vista dell’amico, in prova. Metti una moneta: ricevi una carta comune Fulmine.');
-   const deposit=button('Metti una moneta',()=>{
-    if(mode!=='friend'||s.count!==i||closing)return;
-    mode='depositing';deposit.disabled=true;cancel.disabled=true;
-    pos(coinLayer,positions[i]);coinLayer.classList.remove('fd-drop');
-    void coinLayer.offsetWidth;coinLayer.classList.add('fd-drop');ding('incastro');
-    timer=window.setTimeout(()=>{
-     if(closing)return;
-     s.count=i+1;save();if(!window.EclissiRewardFx?.chestOpen('fulmine-letter-'+i))ding('baule');clearPanel();mode='chestOpening';update();
-     chests[i].b.dataset.pulse='';status.textContent='Baule '+(i+1)+' aperto.';
-     const finishReceipt=()=>{if(closing||mode!=='chestOpening'||s.count!==i+1)return;if(!chests[i].settled||chests[i].revealing){timer=setTimeout(finishReceipt,80);return}showPanel('receipt','Baule '+(i+1)+' aperto','L’amico riceve 1 carta comune Fulmine. Tu trovi la lettera '+letters[i]+'.');
-     panel.append(node('p','fd-footnote','L’aiuto dell’amico è simulato nella prova.'));
-     const done=closePanel('Torna nella stanza',s.count===3?hatch:simulate);done.focus();};timer=setTimeout(finishReceipt,matchMedia('(prefers-reduced-motion: reduce)').matches?100:2760);
-    },matchMedia('(prefers-reduced-motion: reduce)').matches?30:610);
-   });
-   panel.append(deposit);const cancel=closePanel('Annulla');deposit.focus();
+  function shareLetterSpend(city,i){
+   try{return window.EclissiShareKeys?.spend('letter:'+city+':'+(i+1),10)||{ok:false,reason:'unavailable'};}catch{return {ok:false,reason:'unavailable'};}
   }
-  // R71 physical selection: art only, native chest logic and hit region remain unchanged.
+  function shareLetterBadge(chest,opened){
+   let badge=chest.querySelector('.eclissi-share-key-cost');
+   if(!badge){
+    badge=document.createElement('span');badge.className='eclissi-share-key-cost';badge.setAttribute('aria-hidden','true');
+    Object.assign(badge.style,{position:'absolute',bottom:'5%',left:'50%',transform:'translateX(-50%)',zIndex:'6',display:'inline-flex',gap:'3px',alignItems:'center',color:'#f9fff9',font:'bold clamp(11px,2.1vw,17px) system-ui',textShadow:'0 1px 3px #001c23,0 1px 5px #000',pointerEvents:'none',whiteSpace:'nowrap'});
+    const icon=new Image();icon.src='/test7/collaudo-gioco/campagna/share-key.webp';icon.alt='';icon.draggable=false;Object.assign(icon.style,{position:'static',width:'clamp(16px,3vw,23px)',height:'clamp(16px,3vw,23px)',objectFit:'contain',transform:'none',margin:'0',pointerEvents:'none'});
+    badge.append(icon,document.createTextNode('10'));chest.append(badge);
+   }
+   badge.hidden=opened;badge.style.display=opened?'none':'inline-flex';
+  }
+  function shareLetterError(r){return r?.reason==='keys'?'Servono 10 chiavi della condivisione.':'Chiavi della condivisione non disponibili. Riprova.';}
+  
+  function openLetter(i){
+   if(closing||s.count!==i||i>=3||mode!=='owner')return;
+   const payment=shareLetterSpend('fulmine',i);if(!payment?.ok){toast(shareLetterError(payment));return;}s.count=i+1;save();
+   if(!window.EclissiRewardFx?.chestOpen('fulmine-letter-'+i))ding('baule');
+   mode='chestOpening';update();
+   chests[i].b.dataset.pulse='';status.textContent='Baule '+(i+1)+' aperto.';
+   const finish=()=>{if(closing||mode!=='chestOpening')return;if(!chests[i].settled||chests[i].revealing){timer=setTimeout(finish,80);return;}mode='owner';update();chests[i].b.focus({preventScroll:true});};
+   timer=setTimeout(finish,100);
+  }
   function inspect(i){
    if(mode!=='owner')return;
    const already=chests[i].b.dataset.selected==='true';
    chests.forEach((v,n)=>{v.b.dataset.selected=String(n===i&&!already);v.b.setAttribute('aria-pressed',String(n===i&&!already));});
-   if(i>=s.count){toast('Baule chiuso. Serve l’aiuto di un amico.');chests[i].b.dataset.pulse='';return;}
+   if(i>=s.count){if(i===s.count)openLetter(i);else toast('Apri prima il baule '+(s.count+1)+'.');return;}
    showPanel('chest','Baule '+(i+1)+' · lettera '+letters[i],'Lettera raccolta.');
    closePanel('Torna ai bauli',chests[i].b).focus();
   }
@@ -774,7 +774,7 @@ async function open({onClose,onError}={}){
    el.close();el.remove();dialog=null;delete app.dataset.decisioniInterno;
    app.dispatchEvent(new Event('fulmine:presenza'));onClose?.();
   }
-  el.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();if(mode==='depositing'||mode==='unlocking'||mode==='descend'||mode==='ascend')return;if(mode==='underground'){ascend();return;}if(!panel.hidden){clearPanel();(simulate.hidden?hatch:simulate).focus();}else close();});
+  el.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();if(mode==='depositing'||mode==='unlocking'||mode==='descend'||mode==='ascend')return;if(mode==='underground'){ascend();return;}if(!panel.hidden){clearPanel();(s.count===3?hatch:chests[s.count].b).focus();}else close();});
   dialog=el;document.body.append(el);el.showModal();liberaHud=allineaHudStanza();measure.observe(el);resize();update();
   app.dataset.decisioniInterno='aperto';app.dispatchEvent(new Event('fulmine:presenza'));
   exit.focus({preventScroll:true});return true;

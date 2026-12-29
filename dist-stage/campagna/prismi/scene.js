@@ -110,25 +110,20 @@ function attachRoomHud(dialog,room){
 }
 let session=null;
 function open(params={}){
- const {onClose,eco,onUpdate,preview=false,switchPreview,startIndex=0}=params;
+ const {onClose,eco,onUpdate,startIndex=0}=params;
+ const preview=false;
  const centralOnline=preview?()=>true:params.centralOnline;
- const mockKeys=new Set();
- const mockClaims=new Set();
- const wallet=params.preview?{
-    commonFragments:()=>3-[...mockKeys].filter(x=>x!=='quarta').length,
-    lockOpen:id=>mockKeys.has(id),
-    openLock(id){mockKeys.add(id);return{ok:true};}
-  }:params.wallet;
+ const wallet=params.wallet;
  if(!wallet)return false;
  const ledger=()=>window.frameElement?.luceRoomPrizes;
  const ownFragment=i=>i===2?hasFragment():wallet.commonFragments()>0;
  const hasFragment=()=>{if(preview)return true;try{return localStorage.getItem('eclissi.collaudo.luce.frammento-quarto.v1')==='trovato';}catch{return false;}};
- const rewardClaimed=spec=>preview?mockClaims.has(spec.id):spec.index===1?eco.market.prismiLuceClaimed('destra'):
+ const rewardClaimed=spec=>spec.index===1?eco.market.prismiLuceClaimed('destra'):
    spec.index===-1?ledger()?.claimed?.(spec.id)===true:
    ledger()?.claimed?.(spec.id)===true;
  const needs=spec=>spec.index===2?fourthGate():spec.index===1&&!centralOnline?.()?'Restaura la Centrale per avere i depositi delle risorse.':
-  !ownFragment(spec.index)?'Serve un frammento di Luce comune. Si ottiene a tre stelle dai tre sfidanti che lo custodiscono.':null;
- const fourthGate=()=>!centralOnline?.()?'Prima restaura la Centrale delle Tre Lampade.':!hasFragment()?'Recupera il quarto frammento dalla botola della Sala delle Scelte.':null;
+  !ownFragment(spec.index)?'Non hai altri frammenti di Luce comune.':null;
+ const fourthGate=()=>!hasFragment()?'Recupera il quarto frammento dalla botola della Sala delle Scelte.':null;
  if(session?.isConnected)return false;
  // The stable indices/IDs still address their original economy, reward and art.
  // Layout is independent: reserves are the far-right room. Its index is present
@@ -141,15 +136,6 @@ function open(params={}){
  const el=label(create('dialog','f1-room'),'Camera dei Quattro Riflessi');el.dataset.lucePrismi='';
  const heading=create('header','lp-heading'),name=create('h2','');name.textContent='Camera dei Quattro Riflessi';
  const selectedName=create('p','');heading.append(name,selectedName);el.append(heading);
- if(typeof switchPreview==='function'){const change=makeButton('lp-preview',preview?'Esci dall’allenamento':'Allenamento');
-  change.textContent=preview?'Esci dall’allenamento':'Allenamento';
-  change.onclick=()=>switchMode(!preview,active);el.append(change);
-  if(!preview){const direct=makeButton('lp-direct','Prova il pacchetto speciale');direct.textContent='Prova il pacchetto speciale';
-   direct.onclick=()=>switchMode(true,2);el.append(direct);}
- }
- function switchMode(mode,room){if(typeof switchPreview!=='function'||el.dataset.lucePremio)return;
-  el.dataset.lpSwitch=mode?'training':'normal';el.dataset.lpRoom=String(room);el.close();}
- if(preview){el.dataset.luceAnteprima='true';const badge=create('b','lp-preview-note');badge.textContent='Allenamento · nessun consumo o accredito';el.append(badge);}
 
  const seats=create('nav','lp-steps');seats.setAttribute('aria-label','Sale degli specchi');
  const steps=visibleSpecs.map((s,i)=>{const b=makeButton('lp-step','Vai a '+s.label);b.textContent=String(i+1);b.onclick=()=>show(s.index);seats.append(b);return b;});el.append(seats);
@@ -225,7 +211,10 @@ function open(params={}){
   });
   function drop(e,cancel){
    if(!held||held.id!==e.pointerId)return;const moved=held.moved;held=null;world.dataset.drag='false';delete world.dataset.vicino;
-   if(!moved)return;blockClickUntil=performance.now()+360;const p=moveAt(e);
+   // Touch pointer capture may suppress the synthesized click. Handle a
+   // short release directly, suppress its matching click, preserve keyboard.
+   if(!moved){if(!cancel){blockClickUntil=performance.now()+360;choose(!armed);if(armed&&document.activeElement===piece)seat.focus({preventScroll:true});}return;}
+   blockClickUntil=performance.now()+360;const p=moveAt(e);
    if(!cancel&&matching(p)){seatPiece();return;}
    position(piece,g.piece);choose(false);
   }
@@ -238,16 +227,6 @@ function open(params={}){
    if(receiving||ended||state!=='aperto'||(active!==spec.index&&spec.index!==2)||!wallet.lockOpen(spec.id))return null;
    receiving=true;el.dataset.lucePremio=spec.id;
    try{
-    if(preview){
-     const result=await ledger()?.preview?.(spec.id);
-     if(!result?.ok)return {ok:false};
-     mockClaims.add(spec.id);
-     if(spec.index===2&&result.reserved){
-      const draft={id:'weapon100-radiant-10',name:result.reserved+' · bozza',rarity:'Leggendaria',path:ref('solstizio-carta.webp')};
-      return {...result,reserved:null,received:{...result.received,cards:[...result.received.cards,draft]}};
-     }
-     return result;
-    }
     if(spec.index===1){const r=eco.market.creditLucePrismi('destra');onUpdate?.();return r?.ok?{...r,received:{central:30,resource:30}}:{ok:false};}
     if(spec.index===2&&!ledger()?.claimed?.(spec.id))return {ok:false,reason:'legendary_pending'};
     const result=await ledger()?.claim(spec.id);
@@ -375,7 +354,7 @@ function open(params={}){
    action.textContent='Apri il pacchetto';position(action,[.50,.86]);plate.append(action);
    if(spinning){foil.disabled=action.disabled=true;launchFromGlass(foil);later(reduced?30:1000,()=>{foil.disabled=action.disabled=false;});}
    const openFoil=()=>{if(foil.disabled)return;
-    if(!preview&&!ledger()?.claimed?.(spec.id)){switchMode(true,2);return;}
+    if(!ledger()?.claimed?.(spec.id)){const msg='La ricompensa esclusiva è in preparazione.';announcing(msg);plate.querySelector('.f1-fragment-tip')?.remove();const tip=create('p','f1-fragment-tip');tip.setAttribute('role','alert');tip.textContent=msg;plate.append(tip);later(4200,()=>tip.remove());return;}
     unlockSound();if(!window.EclissiRewardFx)play(spec.index,'baule');foil.remove();action.remove();
     const box=label(create('section','f1-unbox unboxing'),'Apertura pacchetto Luce');box.dataset.stage='sealed';
     box.style.setProperty('--back','url("'+publicArt('deck-backs/neutral_starter.png')+'")');
@@ -542,7 +521,7 @@ function open(params={}){
   if(ended)return;ended=true;for(const t of timeouts)clearTimeout(t);timeouts.clear();
   for(const s of sources){try{s.stop();}catch{}}
   if(actx&&actx.state!=='closed')void actx.close().catch(()=>{});
-  liberaHud();session=null;el.remove();cityAudio(false);if(el.dataset.lpSwitch)switchPreview?.(el.dataset.lpSwitch==='training',Number(el.dataset.lpRoom));else onClose?.();
+  liberaHud();session=null;el.remove();cityAudio(false);onClose?.();
  },{once:true});
  show(0);if(startIndex!==0)show(startIndex);for(const n of fxNames)void download(n);
  document.body.append(el);el.showModal();current().resumeReveal();liberaHud=attachRoomHud(el,'quattro-prismi');cityAudio(true);exit.focus({preventScroll:true});return true;

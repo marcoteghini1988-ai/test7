@@ -72,23 +72,23 @@ function r4Mechanism(el,frame,photo,track,seat,cart,i){
 function open({onClose,eco,onUpdate}={}){
  if(session)return false;session=true;let st=read(),index=0,steps=[],busy=false,dead=false,mode='',drag=null,swipe=null,timer,armed=false,watches;
  // The card rewards are reversible previews pending the user's card choices.
- const packPreviewOnly=!['trovato','usato'].includes(localStorage.getItem(Key)), originalPhases=[st[0],st[1]];
- const save=()=>{const durable=[...st];if(packPreviewOnly)durable[1]=originalPhases[1];write(durable);};
+ // Each of the three common locks owns one temporary starting fragment; their phases persist.
+ // The special lock requires its real, physically collected fragment.
+ const specialAvailable=()=>localStorage.getItem(Key)==='trovato';
+ if(!['trovato','usato'].includes(localStorage.getItem(Key)))st[1]=0;else if(localStorage.getItem(Key)==='usato'&&!st[1]){st[1]=1;write(st);}
+  const save=()=>write([...st]);
  let receipts;try{receipts=JSON.parse(localStorage.getItem(RK)||'[]')}catch{receipts=[]}
- if(receipts[0]?.preview||/anteprima|preview/i.test(receipts[0]?.note||''))delete receipts[0];if(packPreviewOnly)delete receipts[1];
- const remember=(i,r)=>{receipts[i]=r;const durable=[...receipts];if(packPreviewOnly)delete durable[1];localStorage.setItem(RK,JSON.stringify(durable));};
+ if(receipts[0]?.preview||/anteprima|preview/i.test(receipts[0]?.note||''))delete receipts[0];
+ if(!['trovato','usato'].includes(localStorage.getItem(Key))||receipts[1]?.preview||/anteprima|preview|nessun accredito/i.test(receipts[1]?.note||'')||receipts[1]?.cards?.some(c=>!c.id||c.reserved))delete receipts[1];
+ const remember=(i,r)=>{receipts[i]=r;localStorage.setItem(RK,JSON.stringify(receipts));};
  const d=n('dialog','cc-scena vw-scena');d.id='camera-rosa-venti';d.setAttribute('aria-label','Camera della Rosa dei Venti');
  const world=n('div','cc-world'),rail=n('div','cc-rail'),hdr=n('header','cc-top'),exit=b('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML=icon;world.append(rail);
  const subtitle=n('small','cc-sala'),status=n('p','cc-status');status.setAttribute('role','status');hdr.append(exit,n('h2','','Camera della Rosa dei Venti'),subtitle);
  const nav=n('nav','cc-nav'),overlay=n('section','cc-overlay');overlay.hidden=true;
- const say=t=>status.textContent=t;const central=()=>eco?.plantDeposits?.snapshot()?.active===true||eco?.status?.()?.level>0;
- // Collaudo only: a temporary special fragment permits all pack interactions.
- // Nothing is granted to the wallet and the real Custode fragment is unchanged.
- const previewKey=()=>!['trovato','usato'].includes(localStorage.getItem(Key));const showPreview=()=>previewKey();
+ const say=t=>status.textContent=t;const central=()=>eco?.plantDeposits?.snapshot()?.active===true;
  const reward=async i=>{
   if(i===1){
    let p;
-   if(packPreviewOnly){p=frameElement?.ventoWallet?.previewPack?.();if(!p?.ok||p.cards?.length!==7)return {ok:false,reason:'catalogo'};return {...p,note:'Anteprima: nessuna carta accreditata.'};}
    d.dataset.riscossione='pack';
    try{p=await frameElement?.ventoWallet?.claimPack?.();}finally{delete d.dataset.riscossione;}
    return p?.ok&&p.cards?.length===7?p:{ok:false,reason:p?.reason||'catalogo'};
@@ -99,17 +99,17 @@ function open({onClose,eco,onUpdate}={}){
  };
  function refresh(){
   window.__eclissiR134Guides?.enter(d,'vento',index,steps[index]?.el.querySelector('.vw-frame'));d.dataset.room=String(index+1);subtitle.textContent=rooms[index];rail.style.setProperty('--shift',(-100*index)+'%');for(const [i,s] of steps.entries()){
-  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0||(i===1&&previewKey());s.seat.disabled=st[i]>=1||(i===1&&previewKey());s.seat.hidden=st[i]>=2;s.cart.hidden=st[i]<2;s.cart.disabled=busy||st[i]<2;s.foil.hidden=i!==1||st[i]<3;s.foil.disabled=busy;
+  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0||(i===1&&!specialAvailable());s.seat.disabled=busy||st[i]>=1||(i===1&&!specialAvailable());s.seat.hidden=st[i]>=2;s.cart.hidden=st[i]<2;s.cart.disabled=busy||st[i]<2;s.foil.hidden=i!==1||st[i]<3;s.foil.disabled=busy;
   s.seat.setAttribute('aria-label',st[i]===1?'Ruota la serratura':'Inserisci il frammento');s.cart.setAttribute('aria-label',st[i]>=3?'Rivedi ricompensa':'Apri il baule');
   }
   [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;});
-  say(busy&&st[index]===2?'La corrente accompagna il baule sulla pedana…':st[index]===0?(index===1?(showPreview()?'Trova il frammento speciale nella Rimessa delle Pale.':'Trascina il frammento speciale Vento nella serratura.'):'Trascina il frammento Vento nella serratura.') :st[index]===1?'Il mozzo si mette in movimento…':st[index]===2?'Tocca il baule per aprirlo.':index===1?'Tocca il pacchetto per aprirlo.':'Tocca il baule per rivedere il premio.');
+  say(busy&&st[index]===2?'La corrente accompagna il baule sulla pedana…':st[index]===0?(index===1?(!specialAvailable()?'Trova il frammento speciale nella Rimessa delle Pale.':'Trascina il frammento speciale Vento nella serratura.'):'Trascina il frammento Vento nella serratura.') :st[index]===1?'Il mozzo si mette in movimento…':st[index]===2?'Tocca il baule per aprirlo.':index===1?'Tocca il pacchetto per aprirlo.':'Tocca il baule per rivedere il premio.');
   if(!dead&&!busy&&st[index]===1&&(index!==3||central()))turn(index);
  }
  function go(i){if(dead||busy||mode==='pack'||packInspect||i<0||i>3||i===index)return;if(i===3&&!central()){say('Ricostruisci la Centrale per accedere.');return}if(mode)hide();index=i;armed=false;refresh();}
- function insert(i){if(i!==index||busy||st[i]||i===3&&!central()||i===1&&previewKey())return;if(i===1&&!packPreviewOnly&&localStorage.getItem(Key)==='trovato')localStorage.setItem(Key,'usato');st[i]=1;save();armed=false;sound('incastra');refresh();}
+ function insert(i){if(i!==index||busy||st[i]||i===3&&!central()||i===1&&!specialAvailable())return;st[i]=1;save();if(i===1)localStorage.setItem(Key,'usato');armed=false;sound('incastra');refresh();}
  function turn(i){if(i!==index||busy||st[i]!==1)return;busy=true;const el=steps[i].el;el.dataset.motion='turn';window.__eclissiR82Local.play(d,'gate',reduced.matches?.12:1.2,.46);timer=setTimeout(()=>{if(dead)return;st[i]=2;el.dataset.motion='arrive';window.__eclissiR82Local.play(d,'canopy',reduced.matches?.12:3.8);save();refresh();timer=setTimeout(()=>{if(!reduced.matches)window.__eclissiR82Local.play(d,'rock',.24,.24);busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});},reduced.matches?30:3800)},reduced.matches?30:1200);}
- function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i)});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo della serratura.')}};seat.onclick=()=>{if(armed&&st[i]===0)insert(i)};}
+ function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom,short=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i);else if(short){armed=true;key.setAttribute('aria-pressed','true');}});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo della serratura.')}};seat.onclick=()=>{if(armed&&st[i]===0)insert(i)};}
  const hide=()=>{if(d.dataset.r160Settling)return;removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
  // The exact receipt presentation of Camera dei Quattro Riflessi: real
  // collectibles eject in the room and the single card is already face up.
@@ -169,9 +169,9 @@ function open({onClose,eco,onUpdate}={}){
  function nativeCards(result,at=1){
    const host=nativeHost();mode='receipt';host.dataset.presentation='receipt';const list=result.cards||[],single=list.length===1;
    const display=label(create('section','f1-sample'+(single?' f1-single-receipt':'')),single?'Carta del baule':'Sette carte Vento del pacchetto');
-   display.dataset.r80Delivery=result.already?'replay':((typeof packPreviewOnly!=='undefined'&&packPreviewOnly&&!single)||result.preview||/anteprima|preview/i.test(String(result.note||'')))?'preview':'earned';
+   display.dataset.r80Delivery=result.already?'replay':(result.preview||/anteprima|preview/i.test(String(result.note||'')))?'preview':'earned';
    const grid=create('div','f1-card-grid'),caption=create('p','f1-sample-caption'),guide=create('p','f1-card-guide');
-   caption.textContent=single?'Carta del baule':(packPreviewOnly?'Pacchetto in anteprima':'Pacchetto Vento');let count=single?1:0;
+   caption.textContent=single?'Carta del baule':'Pacchetto Vento';let count=single?1:0;
    const updateGuide=()=>{guide.textContent=single||count===list.length?'Tocca una carta per esaminarla':'Tocca una carta coperta · '+count+'/'+list.length;};
    updateGuide();
    for(const [i,{id,name,rarity,path,reserved}] of list.entries()){
@@ -235,7 +235,7 @@ function open({onClose,eco,onUpdate}={}){
       const pull=control(false,()=>{pack.dataset.away='true';pull.disabled=true;hint.textContent='Preparazione delle sette carte…';cancel.disabled=true;
        setTimeout(async()=>{if(dead||packHost!==host)return;
         d.dataset.r160Settling='true';let r;try{r=receipts[1]?{...receipts[1],already:true}:await reward(1);}catch{r={ok:false};}finally{delete d.dataset.r160Settling;}if(dead||packHost!==host)return;
-        if(!r?.ok){cancel.disabled=false;hint.textContent='Le carte non sono disponibili; chiudi e riprova.';return;}
+        if(!r?.ok){cancel.disabled=false;hint.textContent=r?.reason==='legendary_pending'?'La ricompensa esclusiva è in preparazione. Il baule resta disponibile.':'Le carte non sono disponibili; chiudi e riprova.';return;}
         remember(1,r);st[1]=3;save();refresh();nativeCards(r);
        },reduced.matches?30:450);
       });
