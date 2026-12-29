@@ -600,11 +600,11 @@ async function open({onClose,onError}={}){
     void coinLayer.offsetWidth;coinLayer.classList.add('lsc-drop');ding('incastro');
     timer=window.setTimeout(()=>{
      if(closing)return;
-     s.count=i+1;save();ding('baule');clearPanel();mode='chestOpening';update();
+     s.count=i+1;save();if(!window.EclissiRewardFx?.chestOpen('luce-letter-'+i))ding('baule');clearPanel();mode='chestOpening';update();
      chests[i].b.dataset.pulse='';status.textContent='Baule '+(i+1)+' aperto.';
-     const finishReceipt=()=>{if(closing||mode!=='chestOpening'||s.count!==i+1)return;if(!chests[i].settled||chests[i].revealing){timer=setTimeout(finishReceipt,80);return}showPanel('receipt','Baule '+(i+1)+' aperto','L’amico riceve 1 carta comune Luce. Tu trovi '+rewards[i].toLowerCase()+' e la lettera '+letters[i]+'.');
-     panel.append(node('p','lsc-footnote','Premi simulati. Nessun credito o carta viene accreditato.'));
-     const done=closePanel('Torna nella stanza',s.count===3?hatch:simulate);window.EclissiRewardFx?.sharingPreview(panel,'luce',i,done);done.focus();};timer=setTimeout(finishReceipt,matchMedia('(prefers-reduced-motion: reduce)').matches?100:2760);
+     const finishReceipt=()=>{if(closing||mode!=='chestOpening'||s.count!==i+1)return;if(!chests[i].settled||chests[i].revealing){timer=setTimeout(finishReceipt,80);return}showPanel('receipt','Baule '+(i+1)+' aperto','L’amico riceve 1 carta comune Luce. Tu trovi la lettera '+letters[i]+'.');
+     panel.append(node('p','lsc-footnote','L’aiuto dell’amico è simulato nella prova.'));
+     const done=closePanel('Torna nella stanza',s.count===3?hatch:simulate);done.focus();};timer=setTimeout(finishReceipt,matchMedia('(prefers-reduced-motion: reduce)').matches?100:2760);
     },matchMedia('(prefers-reduced-motion: reduce)').matches?30:610);
    });
    panel.append(deposit);const cancel=closePanel('Annulla');deposit.focus();
@@ -612,7 +612,7 @@ async function open({onClose,onError}={}){
   function inspect(i){
    if(mode!=='owner')return;
    if(i>=s.count){toast('Baule chiuso. Serve l’aiuto di un amico.');chests[i].b.dataset.pulse='';return;}
-   showPanel('chest','Baule '+(i+1)+' · lettera '+letters[i],rewards[i]+' · Premio di prova');
+   showPanel('chest','Baule '+(i+1)+' · lettera '+letters[i],'Lettera raccolta.');
    closePanel('Torna ai bauli',chests[i].b).focus();
   }
   function showLock(){

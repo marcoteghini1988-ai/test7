@@ -202,8 +202,8 @@ function open({onClose}={}){
   panelOpen('help','Aiuto di un amico','Nella prova puoi simulare l’aiuto di un amico: non viene inviato alcun invito.');
   panel.append(btn('Simula un amico · metti una moneta',()=>{
     if(panelMode!=='help'||s.count>=5)return;
-    const before=s.count++;s.trialHelpers.push('metallo-prova-'+s.count);persist(s);window.__eclissiR84RegionalPhysical?.fire(d,'metallo',thresholds.includes(s.count)?'coin-chest':'coin',.48);
-    const i=thresholds.indexOf(s.count);
+    const before=s.count++;s.trialHelpers.push('metallo-prova-'+s.count);persist(s);window.__eclissiR84RegionalPhysical?.fire(d,'metallo','coin',.48);
+    const i=thresholds.indexOf(s.count);if(i>=0&&!window.EclissiRewardFx?.chestOpen('metallo-letter-'+i))window.__eclissiR84RegionalPhysical?.fire(d,'metallo','chest-lid',.54);
     panelOpen('receipt',i>=0?'Baule '+(i+1)+' aperto':'Moneta depositata',i>=0?'Hai trovato la lettera '+s.code[i]+'.':'Hai ricevuto l’aiuto di un amico.');
     panel.append(mk('p','','Come negli altri villaggi, l’amico riceve una carta comune del luogo (qui Metallo). Ricompensa simulata nella prova.'));
     dismiss('Torna alla sala');

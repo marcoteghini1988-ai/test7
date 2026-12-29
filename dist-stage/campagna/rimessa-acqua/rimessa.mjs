@@ -167,7 +167,7 @@ function open({onClose}={}){
   panelOpen('friend','Vista dell’amico · prova','È una simulazione: non viene inviato alcun invito. Deposita una moneta per aiutare ad aprire il baule '+(i+1)+'.');
   const give=button('Metti una moneta',async()=>{
    if(panelMode!=='friend'||state.count!==i||!advanceHelp(state,i))return;
-   saveProgress(localStorage,state);window.__eclissiR84RegionalPhysical?.fire(d,'acqua','coin-chest',.48);if(!window.EclissiRewardFx?.chestOpen('acqua'))fx.play('baule');panelMode='opening';panel.hidden=true;panel.replaceChildren();update();
+   saveProgress(localStorage,state);window.__eclissiR84RegionalPhysical?.fire(d,'acqua','coin',.48);if(!window.EclissiRewardFx?.chestOpen('acqua'))fx.play('baule');panelMode='opening';panel.hidden=true;panel.replaceChildren();update();
    await chestSettled(chests[i]);if(!mounted()||panelMode!=='opening')return;const letter=chests[i].querySelector('.rai-letter');letter.animate([{transform:'translate(-50%,35%) scale(.70)',opacity:0},{transform:'translate(-50%,-45%) scale(1)',opacity:1}],{duration:reduce.matches?10:450,fill:'both'});
    panelOpen('receipt','Baule '+(i+1)+' aperto','Hai trovato la lettera '+state.code[i]+'. Come nel Fulmine, l’amico riceve una carta comune del luogo; qui è Acqua.');
    panel.append(node('p','rai-footnote','Ricompensa simulata. Nessuna carta viene accreditata.'));

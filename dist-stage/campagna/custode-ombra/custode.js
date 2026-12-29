@@ -83,8 +83,8 @@ function open({onClose}={}){
   panelOpen('help','Aiuto di un amico','Nella prova puoi simulare l’aiuto di un amico: non viene inviato alcun invito.');
   panel.append(btn('Simula un amico · metti una moneta',async()=>{
     if(panelMode!=='help'||s.count>=5)return;
-    const before=s.count++;persist(s);window.__eclissiR84RegionalPhysical?.fire(d,'ombra',thresholds.includes(s.count)?'coin-chest':'coin',.48);
-    const i=thresholds.indexOf(s.count);
+    const before=s.count++;persist(s);window.__eclissiR84RegionalPhysical?.fire(d,'ombra','coin',.48);
+    const i=thresholds.indexOf(s.count);if(i>=0&&!window.EclissiRewardFx?.chestOpen('ombra-letter-'+i))window.__eclissiR84RegionalPhysical?.fire(d,'ombra','chest-lid',.54);
     if(i>=0){chestAnimating=true;panelClose();message('Il baule si apre…');
      try{const m=await visuals;if(!d.isConnected)return;const b=chests[i];b.querySelector('.oc-letter').textContent='';visual.render(b.querySelector('canvas'),0);await m.playChest(b.querySelector('canvas'),reduce.matches);if(!d.isConnected)return;b.querySelector('.oc-letter').textContent=s.code[i];}finally{chestAnimating=false;}update();
     }

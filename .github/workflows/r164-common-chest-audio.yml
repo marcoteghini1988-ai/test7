@@ -1,0 +1,39 @@
+name: R164 common lock reward and letter opening audio
+on:
+  push:
+    branches: [qa/r164-common-chest-audio]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        city: [acqua,ombra,metallo,fulmine-letter,luce-letter,acqua-letter,ombra-letter,metallo-letter]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=528fce2b1926bc031874f9f993ca6f19f04b3817
+          mkdir -p candidate
+          for f in campagna/conchiglia/conchiglia.js campagna/suggelli-ombra/scene.js campagna/caveau-metallo/scene.js fulmine/decisioni/scene.js campagna/scelte-luce/scene.js campagna/custode-ombra/custode.js campagna/cantiere-metallo/cantiere.js campagna/rimessa-acqua/rimessa.mjs; do
+            mkdir -p "candidate/$(dirname "$f")"
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/dist-stage/$f" -o "candidate/$f"
+          done
+          MODE=${{ matrix.city }}
+          if [[ "$MODE" == *-letter ]]; then
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r164-ghiaccio-chests/qa-audio-letters.mjs" -o qa.mjs
+            R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} TEST_CITY="${MODE%-letter}" node qa.mjs candidate evidence
+          else
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r164-ghiaccio-chests/qa-audio-locks.mjs" -o qa.mjs
+            R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} R134_CITIES="$MODE" node qa.mjs candidate evidence
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r164-audio-${{ matrix.city }}-${{ matrix.width }}
+          path: evidence
