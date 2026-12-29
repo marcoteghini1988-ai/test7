@@ -1,0 +1,110 @@
+{
+  "reader": {
+    "guard": {
+      "frames": 43,
+      "componentsMax": 1,
+      "crop": [
+        113,
+        50,
+        271,
+        480
+      ]
+    },
+    "route": {
+      "frames": 80,
+      "componentsMax": 1,
+      "crop": [
+        73,
+        50,
+        300,
+        480
+      ]
+    },
+    "activity": {
+      "frames": 121,
+      "componentsMax": 1,
+      "crop": [
+        111,
+        50,
+        274,
+        480
+      ]
+    }
+  },
+  "tech": {
+    "guard": {
+      "frames": 43,
+      "componentsMax": 1,
+      "crop": [
+        123,
+        43,
+        264,
+        480
+      ]
+    },
+    "route": {
+      "frames": 85,
+      "componentsMax": 1,
+      "crop": [
+        75,
+        43,
+        274,
+        480
+      ]
+    },
+    "activity": {
+      "frames": 121,
+      "componentsMax": 1,
+      "crop": [
+        71,
+        43,
+        269,
+        480
+      ]
+    }
+  },
+  "window": {
+    "guard": {
+      "frames": 43,
+      "componentsMax": 1,
+      "crop": [
+        112,
+        48,
+        273,
+        480
+      ]
+    },
+    "route": {
+      "frames": 90,
+      "componentsMax": 1,
+      "crop": [
+        67,
+        47,
+        282,
+        480
+      ]
+    },
+    "activity": {
+      "frames": 97,
+      "componentsMax": 1,
+      "crop": [
+        116,
+        47,
+        272,
+        480
+      ]
+    }
+  },
+  "roof": {
+    "activity": {
+      "frames": 97,
+      "componentsMax": 1,
+      "crop": [
+        125,
+        41,
+        261,
+        480
+      ]
+    }
+  }
+}
