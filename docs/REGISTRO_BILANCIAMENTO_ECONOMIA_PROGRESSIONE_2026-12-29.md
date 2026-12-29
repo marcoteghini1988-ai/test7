@@ -104,3 +104,5 @@ Il livello 2 abilita il primo supporto; il livello 3 abilita il secondo. Tempi d
 | 4 | PvP Elite | Dopo Ghiaccio | 50.000 |
 
 Proposta del 29 dicembre: alternare le modalità Arena ai nuovi supporti; i costi e i tempi sono da definire con l’autore. Il codice attuale contiene requisiti provvisori di livello giocatore 5, 10 e 18; non sono ora i requisiti definitivi. Nessun parametro applicato.
+
+**Decisione confermata dall’autore:** tutti gli sblocchi Arena dipendono dalla campagna (boss sconfitti), non dal livello del giocatore. Il PvP normale del livello 1 è reale, disponibile dall'inizio e rappresenta una fonte di crediti normali. Integrazione multiplayer subordinata al futuro server; ricompense e costi da bilanciare. Le tre assegnazioni di boss ai livelli successivi nella tabella restano proposte finché confermate singolarmente.
