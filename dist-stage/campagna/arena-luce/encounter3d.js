@@ -62368,11 +62368,18 @@ async function makeEncounter(canvas,base,signal,localEncounter){
     if(disposed||signal.aborted){tex.dispose();return null;}
     tex.colorSpace=SRGBColorSpace;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
     const aspect=tex.image.width/tex.image.height,W=height*aspect,root=new Group();
+    const ombraIdle=/boss-6-standing-idle-r161\.webp$/.test(localEncounter.bossArt);
+    // Tavren's authored relaxed stance stays grounded. Only the upper body
+    // shifts gently over planted feet, with no global resizing or vertical bounce.
+    const geometry=new PlaneGeometry(W,height,1,ombraIdle?32:1);
+    const idlePositions=ombraIdle?geometry.attributes.position:null;
+    const idleRest=idlePositions?Float32Array.from(idlePositions.array):null;
+    const idle=ombraIdle?(t)=>{const a=.016*Math.sin(t*1.12)+.004*Math.sin(t*2.15+.6);for(let n=0;n<idlePositions.count;n++){const q=(idleRest[n*3+1]/height+.5),u=Math.max(0,Math.min(1,(q-.40)/.56));idlePositions.setX(n,idleRest[n*3]+height*a*u*u*(3-2*u));}idlePositions.needsUpdate=true;canvas.dataset.r161BossIdle='active';canvas.dataset.r161BossIdlePhase=a.toFixed(5);}:null;
     root.position.set(x,0,z);
-    const figure=new Mesh(new PlaneGeometry(W,height),new MeshBasicMaterial({map:tex,transparent:true,alphaTest:.02,depthWrite:false,toneMapped:false,side:DoubleSide}));
+    const figure=new Mesh(geometry,new MeshBasicMaterial({map:tex,transparent:true,alphaTest:.02,depthWrite:false,toneMapped:false,side:DoubleSide}));
     figure.position.y=height*.5;figure.castShadow=true;figure.frustumCulled=false;root.add(figure);
     scene.add(root);canvas.dataset.r147BossArt='authored-vamor';
-    return {root,mixer:null,hover:false,angle:0,y:0,isMother:false,signedFront:0,radius:W*.5,halfHeight:height};
+    return {root,mixer:null,hover:false,angle:0,y:0,isMother:false,signedFront:0,radius:W*.5,halfHeight:height,idle};
    }
    const gltf=await (localEncounter?.bossArt?r147Load(()=>loader.loadAsync(source(base,file)),signal):loader.loadAsync(source(base,file)));
    if(disposed||signal.aborted){disposeAsset(gltf.scene);return null;}
@@ -62455,6 +62462,7 @@ async function makeEncounter(canvas,base,signal,localEncounter){
   const dt=last?Math.min(.05,(timestamp-last)*.001):0;last=timestamp;time+=dt;
   for(const entry of mixers){
    entry.mixer?.update(dt);
+   entry.idle?.(time);
    if(entry.hover){
     entry.root.position.y=entry.y+.003*Math.sin(time*1.35);
     entry.root.rotation.y=entry.angle;
