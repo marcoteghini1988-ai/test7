@@ -1,0 +1,26 @@
+[
+  {
+    "path": "dist-stage/fulmine/torre/scene.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "91fb2fc98c999cde74f836fa034f5a6beab70849"
+  },
+  {
+    "path": "dist-stage/fulmine/torre/r198-roof-activity.webp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fa3af61f6ad71ce1e52edc3ead22f21463eadc3f"
+  },
+  {
+    "path": "dist-stage/fulmine/torre/r198-roof-activity-poster.webp",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ab3959218aadfaa6743de50beb751b790f26b5fd"
+  },
+  {
+    "path": "dist-stage/asset-map.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e1ef9e6e65aa0da421460f7a63deaa3ce557fa7e"
+  }
+]
