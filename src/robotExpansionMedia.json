@@ -1,0 +1,1799 @@
+{
+  "scope": "Local private expansion fixture; existing approved assets only; no new robot front/rear directional views; outside-board origin retained; no publication",
+  "signatures": {
+    "acqua-01": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-confirmed-refrigerant-compression",
+      "sourceSignature": "acqua-01",
+      "flight": {
+        "file": "ff78107430f64c82f0859668.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "575c272564a0f11e4903bdd0.webp",
+      "audio": {
+        "fire": "003d797bc76f887810dfaa88.mp3",
+        "impact": "60fcef9ca9c17f8413e36c3b.mp3"
+      }
+    },
+    "acqua-02": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-confirmed-refrigerant-gemellata",
+      "sourceSignature": "acqua-02",
+      "flight": {
+        "file": "f9d92b6386a9924b805bf37e.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "575c272564a0f11e4903bdd0.webp",
+      "audio": {
+        "fire": "b18413f52d023056780ad9e5.mp3",
+        "impact": "20f7fc69c98b441bf2a91651.mp3"
+      },
+      "alternateFlight": "649df3480d8b205e2d24304f.webp"
+    },
+    "acqua-03": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-refrigerant-idrocannone-doppia-mandata",
+      "sourceSignature": "acqua-03",
+      "flight": {
+        "file": "b1ead27c05853ae4d9504b5f.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "575c272564a0f11e4903bdd0.webp",
+      "audio": {
+        "fire": "f38b6c9cb7b326c9b87a7784.mp3",
+        "impact": "347b6ee84ff751ecb6b88b7e.mp3"
+      }
+    },
+    "acqua-04": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-refrigerant-torretta-crioguidata",
+      "sourceSignature": "acqua-04",
+      "flight": {
+        "file": "ab4a43a11138097697924edf.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "575c272564a0f11e4903bdd0.webp",
+      "audio": {
+        "fire": "a3e515478dd9791a3e0ff97a.mp3",
+        "impact": "80a55092cc19229b3f2e59c1.mp3"
+      }
+    },
+    "acqua-05": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-refrigerant-bassa-marea",
+      "sourceSignature": "acqua-05",
+      "flight": {
+        "file": "0962313dd2e1890481715190.webp",
+        "mode": "low-tide",
+        "width": [
+          75,
+          140
+        ]
+      },
+      "contact": "575c272564a0f11e4903bdd0.webp",
+      "audio": {
+        "fire": "f47714051ca9d9f55112b948.mp3",
+        "impact": "35e898aa3bebeeb7fc43fe16.mp3"
+      }
+    },
+    "acqua-07": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-refrigerant-diffusore-marea",
+      "sourceSignature": "acqua-07",
+      "flight": {
+        "file": "b932ba719e16a314b5c9f3fd.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "575c272564a0f11e4903bdd0.webp",
+      "audio": {
+        "fire": "5dc97ce1892292a307b42732.mp3",
+        "impact": "c06f29986e9ea8cd77527ef7.mp3"
+      }
+    },
+    "acqua-08": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-refrigerant-ariete-fosse",
+      "sourceSignature": "acqua-08",
+      "flight": {
+        "file": "1c37373b26f33e41b8b8d092.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "575c272564a0f11e4903bdd0.webp",
+      "audio": {
+        "fire": "9c7cf89ffe2e1dc2479e60ba.mp3",
+        "impact": "843a3e055c9ca27364b6908a.mp3"
+      }
+    },
+    "acqua-09": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261126-refrigerant-marea-laterale",
+      "sourceSignature": "acqua-09",
+      "flight": {
+        "file": "9d7a32ec39dd28c912349226.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "575c272564a0f11e4903bdd0.webp",
+      "audio": {
+        "fire": "5ad9392a47b781f840c3e2c6.mp3",
+        "impact": "55695c5b658203e459ca581e.mp3"
+      }
+    },
+    "acqua-10": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261126-refrigerant-pressione-isobarica",
+      "sourceSignature": "acqua-10",
+      "flight": {
+        "file": "5da38e13fb1c4c56b0778d93.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "575c272564a0f11e4903bdd0.webp",
+      "audio": {
+        "fire": "ba7f44042774b3950822c40b.mp3",
+        "impact": "fa4d48192488901c61bcecc4.mp3"
+      }
+    },
+    "fulmine-arc": {
+      "source": "fulmine-vfx",
+      "sourceSignature": "fulmine-arc",
+      "flight": {
+        "file": "arc.webp",
+        "mode": "electric-arc",
+        "width": [
+          60,
+          100
+        ],
+        "nativeRad": -1.5707963267948966,
+        "stretch": true
+      },
+      "contact": "impact1.webp",
+      "block": "impact2.webp",
+      "audio": {
+        "fire": "arc-fire.mp3",
+        "impact": "arc-impact.mp3",
+        "block": "arc-block.mp3"
+      }
+    },
+    "fulmine-beam": {
+      "source": "fulmine-vfx",
+      "sourceSignature": "fulmine-beam",
+      "flight": {
+        "file": "beam.webp",
+        "mode": "electric-beam",
+        "width": [
+          60,
+          100
+        ],
+        "nativeRad": -1.5707963267948966,
+        "stretch": true
+      },
+      "contact": "impact1.webp",
+      "block": "impact2.webp",
+      "audio": {
+        "fire": "beam-fire.mp3",
+        "impact": "beam-impact.mp3",
+        "block": "beam-block.mp3"
+      }
+    },
+    "fulmine-bolt": {
+      "source": "fulmine-vfx",
+      "sourceSignature": "fulmine-bolt",
+      "flight": {
+        "file": "bolt.webp",
+        "mode": "electric-bolt",
+        "width": [
+          60,
+          100
+        ],
+        "nativeRad": -1.5707963267948966,
+        "stretch": true
+      },
+      "contact": "impact1.webp",
+      "block": "impact2.webp",
+      "audio": {
+        "fire": "bolt-fire.mp3",
+        "impact": "bolt-impact.mp3",
+        "block": "bolt-block.mp3"
+      }
+    },
+    "fulmine-branch": {
+      "source": "fulmine-vfx",
+      "sourceSignature": "fulmine-branch",
+      "flight": {
+        "file": "branch.webp",
+        "mode": "electric-branch",
+        "width": [
+          60,
+          100
+        ],
+        "nativeRad": -1.5707963267948966,
+        "stretch": true
+      },
+      "contact": "impact1.webp",
+      "block": "impact2.webp",
+      "audio": {
+        "fire": "branch-fire.mp3",
+        "impact": "branch-impact.mp3",
+        "block": "branch-block.mp3"
+      }
+    },
+    "fulmine-dart": {
+      "source": "fulmine-vfx",
+      "sourceSignature": "fulmine-dart",
+      "flight": {
+        "file": "dart.webp",
+        "mode": "electric-dart",
+        "width": [
+          60,
+          100
+        ],
+        "nativeRad": -1.5707963267948966,
+        "stretch": false
+      },
+      "contact": "impact1.webp",
+      "block": "impact2.webp",
+      "audio": {
+        "fire": "darts-fire.mp3",
+        "impact": "darts-impact.mp3",
+        "block": "darts-block.mp3"
+      }
+    },
+    "fulmine-orb": {
+      "source": "fulmine-vfx",
+      "sourceSignature": "fulmine-orb",
+      "flight": {
+        "file": "orb.webp",
+        "mode": "electric-orb",
+        "width": [
+          60,
+          100
+        ],
+        "nativeRad": null,
+        "stretch": false
+      },
+      "contact": "impact3.webp",
+      "block": "impact2.webp",
+      "audio": {
+        "fire": "orb-fire.mp3",
+        "impact": "orb-impact.mp3",
+        "block": "orb-block.mp3"
+      }
+    },
+    "fulmine-ring": {
+      "source": "fulmine-vfx",
+      "sourceSignature": "fulmine-ring",
+      "flight": {
+        "file": "ring.webp",
+        "mode": "electric-ring",
+        "width": [
+          60,
+          100
+        ],
+        "nativeRad": null,
+        "stretch": false
+      },
+      "contact": "impact1.webp",
+      "block": "impact2.webp",
+      "audio": {
+        "fire": "ring-fire.mp3",
+        "impact": "ring-impact.mp3",
+        "block": "ring-block.mp3"
+      }
+    },
+    "fulmine-storm": {
+      "source": "fulmine-vfx",
+      "sourceSignature": "fulmine-storm",
+      "flight": {
+        "file": "storm.webp",
+        "mode": "electric-storm",
+        "width": [
+          60,
+          100
+        ],
+        "nativeRad": null,
+        "stretch": false
+      },
+      "contact": "impact1.webp",
+      "block": "impact2.webp",
+      "audio": {
+        "fire": "storm-fire.mp3",
+        "impact": "storm-impact.mp3",
+        "block": "storm-block.mp3"
+      }
+    },
+    "fulmine-vortex": {
+      "source": "fulmine-vfx",
+      "sourceSignature": "fulmine-vortex",
+      "flight": {
+        "file": "vortex.webp",
+        "mode": "electric-vortex",
+        "width": [
+          60,
+          100
+        ],
+        "nativeRad": null,
+        "stretch": false
+      },
+      "contact": "impact3.webp",
+      "block": "impact2.webp",
+      "audio": {
+        "fire": "vortex-fire.mp3",
+        "impact": "vortex-impact.mp3",
+        "block": "vortex-block.mp3"
+      }
+    },
+    "fulmine-whip": {
+      "source": "fulmine-vfx",
+      "sourceSignature": "fulmine-whip",
+      "flight": {
+        "file": "whip.webp",
+        "mode": "electric-whip",
+        "width": [
+          60,
+          100
+        ],
+        "nativeRad": -1.5707963267948966,
+        "stretch": true
+      },
+      "contact": "impact1.webp",
+      "block": "impact2.webp",
+      "audio": {
+        "fire": "whip-fire.mp3",
+        "impact": "whip-impact.mp3",
+        "block": "whip-block.mp3"
+      }
+    },
+    "fuoco-01": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-confirmed-plasma-nucleo",
+      "sourceSignature": "fuoco-01",
+      "flight": {
+        "file": "e2129e01fd13326ec56a1c90.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "4e2ee947c39bdac429837216.webp",
+      "audio": {
+        "fire": "af4b7c8c658f0c17ce68ac59.mp3",
+        "impact": "30909c2de5eb7bb54811b307.mp3"
+      }
+    },
+    "fuoco-02": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-plasma-mortaio-magmatico",
+      "sourceSignature": "fuoco-02",
+      "flight": {
+        "file": "bceac63ec3bed6d758f39803.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "4e2ee947c39bdac429837216.webp",
+      "audio": {
+        "fire": "ab466c8111eac82969eb0b66.mp3",
+        "impact": "1e2bea263b262cac36950e84.mp3"
+      }
+    },
+    "fuoco-03": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-plasma-inceneritore-rotante",
+      "sourceSignature": "fuoco-03",
+      "flight": {
+        "file": "0daad51cfc9f3a66153c9568.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "4e2ee947c39bdac429837216.webp",
+      "audio": {
+        "fire": "e339eb92b01b3bad2a38812f.mp3",
+        "impact": "88ecf152cbfa1de23e870df7.mp3"
+      }
+    },
+    "fuoco-05": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-plasma-accoppiatore-termofagico",
+      "sourceSignature": "fuoco-05",
+      "flight": {
+        "file": "d0975475751b239b18d47244.webp",
+        "mode": "thermal-impulse",
+        "width": [
+          60,
+          100
+        ]
+      },
+      "contact": "4e2ee947c39bdac429837216.webp",
+      "audio": {
+        "fire": "13b6899e6adf34230c30e417.mp3",
+        "impact": "c56c0e44e0f23a811fbf35b8.mp3"
+      }
+    },
+    "fuoco-06": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-plasma-obice-crogiolo",
+      "sourceSignature": "fuoco-06",
+      "flight": {
+        "file": "ba53cce84ad5d207193bc3ba.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "4e2ee947c39bdac429837216.webp",
+      "audio": {
+        "fire": "c5c067b5e9e8b122704c27a2.mp3",
+        "impact": "90d143ddad6cc86e0771816e.mp3"
+      }
+    },
+    "fuoco-07": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-plasma-batteria-tre-ugelli",
+      "sourceSignature": "fuoco-07",
+      "flight": {
+        "file": "337852e33f96844fa922fe98.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "4e2ee947c39bdac429837216.webp",
+      "audio": {
+        "fire": "7ecd4d689f08f21afdb764e7.mp3",
+        "impact": "bac6500cdf2796417a7c2507.mp3"
+      }
+    },
+    "fuoco-08": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-plasma-lanciafiamme-ventaglio",
+      "sourceSignature": "fuoco-08",
+      "flight": {
+        "file": "9e3506e54129a19e8a98871d.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "4e2ee947c39bdac429837216.webp",
+      "audio": {
+        "fire": "22c2c1e4170a348d76eef461.mp3",
+        "impact": "654fdf0f5c16a8438ab58d7a.mp3"
+      }
+    },
+    "fuoco-09": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-plasma-torretta-piroclastica",
+      "sourceSignature": "fuoco-09",
+      "flight": {
+        "file": "f4e4d543d5eb1e18b5e8c629.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "4e2ee947c39bdac429837216.webp",
+      "audio": {
+        "fire": "2883586ba1ff112beea962bf.mp3",
+        "impact": "54e3f7c789072316a12ff8f1.mp3"
+      }
+    },
+    "fuoco-10": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-plasma-condensatore-pirobalistico",
+      "sourceSignature": "fuoco-10",
+      "flight": {
+        "file": "5db18bfe726d1cc9ad8e7748.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "4e2ee947c39bdac429837216.webp",
+      "audio": {
+        "fire": "3e630619b9b007e85f185ea0.mp3",
+        "impact": "505ad68c4429627f6cc5f9a6.mp3"
+      }
+    },
+    "fuoco-11": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-memory-plasma",
+      "sourceSignature": "fuoco-11",
+      "flight": {
+        "file": "2485db5daa926c0303802144.webp",
+        "mode": "native-raster-reviewed",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "4e2ee947c39bdac429837216.webp",
+      "audio": {
+        "fire": "fc9c577c836264cd573d0a23.mp3",
+        "impact": "3fc55fc87bd10ea9d1455ac2.mp3"
+      }
+    },
+    "ghiaccio-03": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-confirmed-cryogenic-pistoni",
+      "sourceSignature": "ghiaccio-03",
+      "flight": {
+        "file": "226d65790708d1659885b1a5.webp",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect",
+        "angle": 0.0,
+        "mode": "piston-wave"
+      },
+      "contact": "924ca6b533b249a91f9114d7.webp",
+      "audio": {
+        "fire": "2606e6746dd0a58ddd4dad44.mp3",
+        "impact": "c579ce5bcb337b7efb7c63fe.mp3",
+        "block": "435f04107c61a1c5e9a53a2e.mp3"
+      }
+    },
+    "ghiaccio-04": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-confirmed-cryogenic-obice-polare",
+      "sourceSignature": "ghiaccio-04",
+      "flight": {
+        "file": "924ca6b533b249a91f9114d7.webp",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect",
+        "angle": 0.0,
+        "mode": "polar-fracture"
+      },
+      "contact": "924ca6b533b249a91f9114d7.webp",
+      "audio": {
+        "fire": "854ba9f1c8acff7b331f6b5c.mp3",
+        "impact": "6d6b0a65bf11cd1809a826b2.mp3",
+        "block": "8b4d7ae7b0dd3ae3914ada4b.mp3"
+      }
+    },
+    "ghiaccio-05": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-confirmed-cryogenic-scarica-brina",
+      "sourceSignature": "ghiaccio-05",
+      "flight": {
+        "file": "8dfe6db1b6e8d550b7024891.webp",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect",
+        "angle": 0.0,
+        "mode": "rime-burst"
+      },
+      "contact": "924ca6b533b249a91f9114d7.webp",
+      "audio": {
+        "fire": "9583e19fdf64f4592b36531b.mp3",
+        "impact": "ffa56522e614562afaeda807.mp3",
+        "block": "4471cc954e8fb4a63d2dd75c.mp3"
+      }
+    },
+    "ghiaccio-06": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-cryogenic-ago-inverno-nero",
+      "sourceSignature": "ghiaccio-06",
+      "flight": {
+        "file": "ad40a58f1dbe1f80022df9c0.webp",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect",
+        "angle": 0.0,
+        "mode": "ice-needle"
+      },
+      "contact": "924ca6b533b249a91f9114d7.webp",
+      "audio": {
+        "fire": "2a8fea206b86b42a07fd0553.mp3",
+        "impact": "f6343d7ca01fa96daddc4665.mp3",
+        "block": "423208959c4ef12933451b74.mp3"
+      }
+    },
+    "ghiaccio-07": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-cryogenic-cannone-condensazione",
+      "sourceSignature": "ghiaccio-07",
+      "flight": {
+        "file": "5713b6ddbeccb3170bd43169.webp",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect",
+        "angle": 0.0,
+        "mode": "glacial-globe"
+      },
+      "contact": "924ca6b533b249a91f9114d7.webp",
+      "audio": {
+        "fire": "cd7281e91d8f67361371b9f7.mp3",
+        "impact": "8f569b1df4afeeb63aeab1ab.mp3",
+        "block": "c3be40d26e64169c55e6e5e5.mp3"
+      }
+    },
+    "ghiaccio-08": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-cryogenic-batteria-dardi-polari",
+      "sourceSignature": "ghiaccio-08",
+      "flight": {
+        "file": "b44d0172ff8316543dd82a31.webp",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect",
+        "angle": 0.0,
+        "mode": "single-dart"
+      },
+      "contact": "924ca6b533b249a91f9114d7.webp",
+      "audio": {
+        "fire": "4f45b2c1b35fbf05c3c630c2.mp3",
+        "impact": "effe1842dd9556aa110d7391.mp3",
+        "block": "577772551dc2fd08c00024ff.mp3"
+      }
+    },
+    "ghiaccio-09": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-cryogenic-acceleratore-boreale",
+      "sourceSignature": "ghiaccio-09",
+      "flight": {
+        "file": "765c1a67945beddca9ef8f76.webp",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect",
+        "angle": 0.0,
+        "mode": "boreal-convergence"
+      },
+      "contact": "924ca6b533b249a91f9114d7.webp",
+      "audio": {
+        "fire": "1e9e8c5c4fcb90d228bf871d.mp3",
+        "impact": "9e70fe8b539d0f0d69adc76c.mp3",
+        "block": "43a2dfbce633277c286a6735.mp3"
+      }
+    },
+    "ghiaccio-10": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-cryogenic-compressore-impulso",
+      "sourceSignature": "ghiaccio-10",
+      "flight": {
+        "file": "14e3eb7b197829b2f6e103eb.webp",
+        "width": [
+          100,
+          145
+        ],
+        "height": "native aspect",
+        "angle": 0.0,
+        "mode": "cryo-compression"
+      },
+      "contact": "924ca6b533b249a91f9114d7.webp",
+      "audio": {
+        "fire": "02b90998521630c6b68a24c1.mp3",
+        "impact": "fcfc8926074ccbf2e77872f2.mp3",
+        "block": "473498009f9af9704704f20e.mp3"
+      }
+    },
+    "gravita-01": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-gravity-01",
+      "sourceSignature": "gravita-01",
+      "flight": {
+        "file": "7568f97b053126228e6204e8.webp",
+        "width": [
+          88,
+          158
+        ],
+        "height": [
+          99,
+          155
+        ],
+        "angle": 0,
+        "mode": "folded-mass-hammer"
+      },
+      "contact": "8a686cc57940b51ec0c698d8.webp",
+      "audio": {
+        "fire": "a752d4aaeef5d98b1c542e5d.mp3",
+        "impact": "9eb7de1be6fb226c898d6975.mp3"
+      }
+    },
+    "gravita-02": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-gravity-02",
+      "sourceSignature": "gravita-02",
+      "flight": {
+        "file": "096ff96482e8d4720321d8df.webp",
+        "width": [
+          108,
+          148
+        ],
+        "height": [
+          104,
+          149
+        ],
+        "angle": 0,
+        "mode": "twin-orbit-fusion"
+      },
+      "contact": "096ff96482e8d4720321d8df.webp",
+      "audio": {
+        "fire": "746131d479077b1ebc2be09f.mp3",
+        "impact": "496098100b3ffe44c58e5f86.mp3"
+      }
+    },
+    "gravita-03": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-gravity-03",
+      "sourceSignature": "gravita-03",
+      "flight": {
+        "file": "5eacdce22df86f906775a87c.webp",
+        "width": [
+          153,
+          238
+        ],
+        "height": [
+          123,
+          163
+        ],
+        "angle": 0,
+        "mode": "distortion-catenary"
+      },
+      "contact": "5eacdce22df86f906775a87c.webp",
+      "audio": {
+        "fire": "b20066e5fad9ec99e81aa8d3.mp3",
+        "impact": "4879083d95bd7a3e38f5a7d3.mp3"
+      }
+    },
+    "gravita-04": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-gravity-04",
+      "sourceSignature": "gravita-04",
+      "flight": {
+        "file": "ddacf8ec7eef46bfa18734c2.webp",
+        "width": [
+          95,
+          63
+        ],
+        "height": [
+          162,
+          180
+        ],
+        "angle": 0,
+        "mode": "axial-compression"
+      },
+      "contact": "ddacf8ec7eef46bfa18734c2.webp",
+      "audio": {
+        "fire": "7841cf9ab090f58463cd2ec5.mp3",
+        "impact": "b805b25123780be431605e27.mp3"
+      }
+    },
+    "gravita-05": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261126-gravity-massa-inerziale",
+      "sourceSignature": "gravita-05",
+      "flight": {
+        "file": "201212989a691acacf4c45d8.webp",
+        "mode": "inertial-clamp",
+        "width": [
+          65,
+          100
+        ]
+      },
+      "contact": "8a686cc57940b51ec0c698d8.webp",
+      "audio": {
+        "fire": "fc8a9f9236d3cd8e5750287d.mp3",
+        "impact": "5e77da4646ffc3018697adab.mp3"
+      }
+    },
+    "gravita-06": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261126-gravity-implosore-singolarita",
+      "sourceSignature": "gravita-06",
+      "flight": {
+        "file": "6655e8ab1ce069255d25735a.webp",
+        "mode": "well-release",
+        "width": [
+          70,
+          110
+        ]
+      },
+      "contact": "8a686cc57940b51ec0c698d8.webp",
+      "audio": {
+        "impact": "0fd9591390f96b72f0488a21.mp3",
+        "fire": "f4fef35b0819ba1b4d37872a.mp3"
+      }
+    },
+    "luce-01": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-radiant-01",
+      "sourceSignature": "luce-01",
+      "flight": {
+        "file": "07ed553614d9f2feb0dd2c4d.webp",
+        "nativeRad": 1.5707963267948966,
+        "head": [
+          0.5,
+          0.92
+        ],
+        "mode": "light",
+        "width": [
+          100,
+          160
+        ],
+        "height": "native aspect",
+        "axis": {
+          "nativeRad": 1.5707963267948966,
+          "head": [
+            0.5,
+            0.92
+          ]
+        }
+      },
+      "contact": "8c9c8948576c9e78f73688da.webp",
+      "audio": {
+        "fire": "7203bc97a38288746c6e6a21.mp3",
+        "impact": "80cda24b99abf76f495a9d44.mp3"
+      }
+    },
+    "luce-02": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-radiant-02",
+      "sourceSignature": "luce-02",
+      "flight": {
+        "file": "1a331181fdbd41c28c36e8a0.webp",
+        "nativeRad": 1.5707963267948966,
+        "head": [
+          0.5,
+          0.97
+        ],
+        "mode": "light",
+        "width": [
+          100,
+          160
+        ],
+        "height": "native aspect",
+        "axis": {
+          "nativeRad": 1.5707963267948966,
+          "head": [
+            0.5,
+            0.97
+          ]
+        }
+      },
+      "contact": "8c9c8948576c9e78f73688da.webp",
+      "audio": {
+        "fire": "d6e167a503dc8e0ad856a2f2.mp3",
+        "impact": "23ce835a449d506cc85ebfca.mp3"
+      }
+    },
+    "luce-03": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-radiant-03",
+      "sourceSignature": "luce-03",
+      "flight": {
+        "file": "e929618a29d821097185f85b.webp",
+        "nativeRad": 1.5707963267948966,
+        "head": [
+          0.5,
+          0.96
+        ],
+        "mode": "light",
+        "width": [
+          100,
+          160
+        ],
+        "height": "native aspect",
+        "axis": {
+          "nativeRad": 1.5707963267948966,
+          "head": [
+            0.5,
+            0.96
+          ]
+        }
+      },
+      "contact": "8c9c8948576c9e78f73688da.webp",
+      "audio": {
+        "fire": "150d5daaa2f7ec71fef5f2fc.mp3",
+        "impact": "4798d41dce2ed90e8cff9b16.mp3"
+      }
+    },
+    "luce-04": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-radiant-04",
+      "sourceSignature": "luce-04",
+      "flight": {
+        "file": "5d20d71e53029b41894eac90.webp",
+        "mode": "light",
+        "width": [
+          100,
+          160
+        ],
+        "height": "native aspect",
+        "axis": {}
+      },
+      "contact": "8c9c8948576c9e78f73688da.webp",
+      "audio": {
+        "fire": "c67d121ea43a5c04edf64ac0.mp3",
+        "impact": "8edbffec7016bae2656caa5b.mp3"
+      }
+    },
+    "luce-05": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261126-radiant-concentrazione-solare",
+      "sourceSignature": "luce-05",
+      "flight": {
+        "file": "0a1778dc5f4e3faf60c6d266.webp",
+        "nativeRad": -1.5707963267948966,
+        "head": [
+          0.5,
+          0.035
+        ],
+        "mode": "light",
+        "width": [
+          100,
+          160
+        ],
+        "height": "native aspect",
+        "axis": {
+          "nativeRad": -1.5707963267948966,
+          "head": [
+            0.5,
+            0.035
+          ]
+        }
+      },
+      "contact": "8c9c8948576c9e78f73688da.webp",
+      "audio": {
+        "fire": "4e5b210aaea5f2351f246c15.mp3",
+        "impact": "b730e9110429f17063501d76.mp3"
+      }
+    },
+    "luce-06": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261126-radiant-fotoni-riflessi",
+      "sourceSignature": "luce-06",
+      "flight": {
+        "file": "f1666dea3b7c4432165ab803.webp",
+        "nativeRad": 0.8901179185171081,
+        "head": [
+          0.92,
+          0.94
+        ],
+        "mode": "light",
+        "width": [
+          100,
+          160
+        ],
+        "height": "native aspect",
+        "axis": {
+          "nativeRad": 0.8901179185171081,
+          "head": [
+            0.92,
+            0.94
+          ]
+        }
+      },
+      "contact": "8c9c8948576c9e78f73688da.webp",
+      "audio": {
+        "fire": "48bdf51d1b7a05cdbd5ba39b.mp3",
+        "impact": "55e7328cca463c3383de8249.mp3"
+      }
+    },
+    "luce-09": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "light-prism-deflector",
+      "sourceSignature": "luce-09",
+      "flight": {
+        "file": "5de407f46d57c3bdb09a2036.webp",
+        "nativeRad": 0.6632251157578453,
+        "head": [
+          0.94,
+          0.88
+        ],
+        "mode": "light",
+        "width": [
+          100,
+          160
+        ],
+        "height": "native aspect",
+        "axis": {
+          "nativeRad": 0.6632251157578453,
+          "head": [
+            0.94,
+            0.88
+          ]
+        }
+      },
+      "contact": "8c9c8948576c9e78f73688da.webp",
+      "audio": {
+        "fire": "b2bcce6461b63c62a9fc3566.mp3",
+        "impact": "6bdd2636d1eeb822cd65a5b5.mp3"
+      }
+    },
+    "luce-10": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "light-photon-weave",
+      "sourceSignature": "luce-10",
+      "flight": {
+        "file": "8e3c32cb2d6444e2e2ff192e.webp",
+        "mode": "light",
+        "width": [
+          100,
+          160
+        ],
+        "height": "native aspect",
+        "axis": {}
+      },
+      "contact": "8c9c8948576c9e78f73688da.webp",
+      "audio": {
+        "fire": "1a25c8724243642566a11139.mp3",
+        "impact": "f07c98a9af7d353559e80349.mp3"
+      }
+    },
+    "metallo-01": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-confirmed-metallic-maglio",
+      "sourceSignature": "metallo-01",
+      "flight": {
+        "file": "f3c0d02740b276bfb791e40b.webp",
+        "mode": "gravity-hammers",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "2272856cf4a5bad3b4407767.webp",
+      "audio": {
+        "fire": "e258ca64b8bf3a4476cc025c.mp3",
+        "impact": "0bac57e3fd8f1d12e8b518b1.mp3"
+      }
+    },
+    "metallo-02": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-confirmed-metallic-slitta",
+      "sourceSignature": "metallo-02",
+      "flight": {
+        "file": "469a9aa426622fe54a9dd67b.webp",
+        "mode": "steel-sphere",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "0ae5df9acc2dbfebd7666994.webp",
+      "audio": {
+        "fire": "1cbd2a67cb22082315b627ec.mp3",
+        "impact": "92a56cb7701cee6491399311.mp3"
+      }
+    },
+    "metallo-03": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-metallic-artiglieria-schegge",
+      "sourceSignature": "metallo-03",
+      "flight": {
+        "file": "436f2af4ea6d48eb6644b131.webp",
+        "mode": "individual-shard",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "30763f442689e357631e58dd.webp",
+      "audio": {
+        "fire": "bb7455137d5e620fd8a1a0fd.mp3",
+        "impact": "6d8dd37e35a01161f315d8e4.mp3"
+      }
+    },
+    "metallo-04": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-metallic-recuperatore-termobalistico",
+      "sourceSignature": "metallo-04",
+      "flight": {
+        "file": "4703676cc6fe1f92af64848b.webp",
+        "mode": "arced-thermal-grenade",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "2272856cf4a5bad3b4407767.webp",
+      "audio": {
+        "fire": "126cee54111d9d16dc04c34a.mp3",
+        "impact": "770ae0c6da894839f16dc854.mp3"
+      }
+    },
+    "metallo-05": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-metallic-rivetti-magnetici",
+      "sourceSignature": "metallo-05",
+      "flight": {
+        "file": "ca55c16772a7fd2a0458994e.webp",
+        "mode": "corrected-rivet",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "30763f442689e357631e58dd.webp",
+      "audio": {
+        "fire": "238f6a57f564fded47d256e0.mp3",
+        "impact": "0c1f1cb59ac6300c43abeea5.mp3"
+      }
+    },
+    "metallo-06": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-metallic-obice-pioggia-schegge",
+      "sourceSignature": "metallo-06",
+      "flight": {
+        "file": "5ae1cd04928fcb1b67b7f0d2.webp",
+        "mode": "native-shell-split",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "30763f442689e357631e58dd.webp",
+      "audio": {
+        "fire": "799c10802f2bd32134621d16.mp3",
+        "impact": "ff9b1a6820911881d11e5a87.mp3"
+      }
+    },
+    "metallo-07": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-metallic-ganasce-magnetiche",
+      "sourceSignature": "metallo-07",
+      "flight": {
+        "file": "229b11d5e72fb43fc3811da2.webp",
+        "mode": "jaw-latch-pull-tear",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "2272856cf4a5bad3b4407767.webp",
+      "audio": {
+        "fire": "0a31082610e8e98235282528.mp3",
+        "impact": "7234acc71bcb8fb78cfe84b2.mp3"
+      }
+    },
+    "metallo-09": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-metallic-frantumatore-induzione",
+      "sourceSignature": "metallo-09",
+      "flight": {
+        "file": "8caa73e071b4175eabae0f70.webp",
+        "mode": "induction-blades",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "30763f442689e357631e58dd.webp",
+      "audio": {
+        "fire": "9de29e6aed077c823c4b3c1b.mp3",
+        "impact": "c4fe019a33db4c11fcda8a6e.mp3"
+      }
+    },
+    "metallo-10": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-metallic-perforatore-cascata",
+      "sourceSignature": "metallo-10",
+      "flight": {
+        "file": "a6df80b6f067d1e17cc979fa.webp",
+        "mode": "native-drill-transfer",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "30763f442689e357631e58dd.webp",
+      "audio": {
+        "fire": "7b5ac86b190e2f9266a8c738.mp3",
+        "impact": "fd15a6e10895c8f483f3e250.mp3"
+      }
+    },
+    "metallo-11": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-designed-metallic-impatto-comandante",
+      "sourceSignature": "metallo-11",
+      "flight": {
+        "file": "bf66a9e189a278ccaf70e279.webp",
+        "mode": "tungsten-impactor",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "2272856cf4a5bad3b4407767.webp",
+      "audio": {
+        "fire": "b634a843b8414cb9aa56dc02.mp3",
+        "impact": "6e8bf8f9df37c910c84fc1c6.mp3"
+      }
+    },
+    "ombra-01": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-void-01",
+      "sourceSignature": "ombra-01",
+      "flight": {
+        "file": "995d31b81542fd368afa48a5.webp",
+        "mode": "antilight",
+        "width": [
+          100,
+          160
+        ],
+        "height": "native aspect",
+        "axis": {}
+      },
+      "contact": "2655abafa4dca3e52b2a24a6.webp",
+      "audio": {
+        "fire": "924e977a2df2de3ad6bf9508.mp3",
+        "impact": "1a79943d709956eb8ba3ae0f.mp3"
+      }
+    },
+    "ombra-02": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-void-02",
+      "sourceSignature": "ombra-02",
+      "flight": {
+        "file": "520a2cf6313fe2d68ce04347.webp",
+        "mode": "shadow-batch",
+        "width": [
+          100,
+          160
+        ],
+        "height": "native aspect",
+        "axis": {}
+      },
+      "contact": "2655abafa4dca3e52b2a24a6.webp",
+      "audio": {
+        "fire": "745445a481c26d1af6ed26f2.mp3",
+        "impact": "db82f1cdd913bfd9f5d249a0.mp3"
+      }
+    },
+    "ombra-03": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-void-03",
+      "sourceSignature": "ombra-03",
+      "flight": {
+        "file": "02c1c097e8f5f958c35a0084.webp",
+        "mode": "shadow-batch",
+        "width": [
+          100,
+          160
+        ],
+        "height": "native aspect",
+        "axis": {}
+      },
+      "contact": "2655abafa4dca3e52b2a24a6.webp",
+      "audio": {
+        "fire": "9d61e97f315a4cdfad74ef17.mp3",
+        "impact": "d386647802d8d7c3f581d239.mp3"
+      }
+    },
+    "ombra-04": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-void-04",
+      "sourceSignature": "ombra-04",
+      "flight": {
+        "file": "2150951e72c242eba7207d89.webp",
+        "mode": "shadow-batch",
+        "width": [
+          100,
+          160
+        ],
+        "height": "native aspect",
+        "axis": {}
+      },
+      "contact": "2655abafa4dca3e52b2a24a6.webp",
+      "audio": {
+        "fire": "216700c76cdfa65091cd0b30.mp3",
+        "impact": "a6b05080b82d2582d70ad6a7.mp3"
+      }
+    },
+    "ombra-06": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261126-void-inversione-vitale",
+      "sourceSignature": "ombra-06",
+      "flight": {
+        "file": "f5d0fabb5d6c53c5e7363f4d.webp",
+        "mode": "shadow-batch",
+        "width": [
+          100,
+          160
+        ],
+        "height": "native aspect",
+        "axis": {}
+      },
+      "contact": "2655abafa4dca3e52b2a24a6.webp",
+      "audio": {
+        "fire": "8f63f79d115cce290af81abc.mp3",
+        "impact": "7080c7a17afc8221c9fdefe5.mp3"
+      }
+    },
+    "ombra-07": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261126-void-drone-parassita",
+      "sourceSignature": "ombra-07",
+      "flight": {
+        "file": "f5d0fabb5d6c53c5e7363f4d.webp",
+        "mode": "demo-shadow-flight",
+        "width": [
+          65,
+          105
+        ]
+      },
+      "contact": "2655abafa4dca3e52b2a24a6.webp",
+      "audio": {
+        "fire": "cb562a5d10f2e9cb4da8adde.mp3",
+        "impact": "fa9828bd041c52f6a58f5f40.mp3"
+      },
+      "demoFallback": "The approved native effect lacks an independent outgoing projectile. In this private fixture reuse the approved same-element shadow impulse artwork (signature 06) for travel only; retain exact signature audio and contact. Not a new direction-specific illustration or finished unique artwork."
+    },
+    "ombra-08": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261126-void-estrattore-materia-oscura",
+      "sourceSignature": "ombra-08",
+      "flight": {
+        "file": "f5d0fabb5d6c53c5e7363f4d.webp",
+        "mode": "demo-shadow-flight",
+        "width": [
+          65,
+          105
+        ]
+      },
+      "contact": "2655abafa4dca3e52b2a24a6.webp",
+      "audio": {
+        "fire": "921974c5068838566c329cf0.mp3",
+        "impact": "880de07d7f0c3013aa2146b2.mp3"
+      },
+      "demoFallback": "The approved native effect lacks an independent outgoing projectile. In this private fixture reuse the approved same-element shadow impulse artwork (signature 06) for travel only; retain exact signature audio and contact. Not a new direction-specific illustration or finished unique artwork."
+    },
+    "terra-01": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-mineral-01",
+      "sourceSignature": "terra-01",
+      "flight": {
+        "file": "119c8be522791ca2f1cfc313.webp",
+        "mode": "flint-cluster",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "185c015819a374b0bf69e33a.webp",
+      "audio": {
+        "fire": "0761f0b76794069f928e93ba.mp3",
+        "impact": "32bf8d36775b7718e1000c88.mp3"
+      }
+    },
+    "terra-02": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-mineral-02",
+      "sourceSignature": "terra-02",
+      "flight": {
+        "file": "dcf45dd65d9fc6a4ac440223.webp",
+        "mode": "magnetite-mass",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "ee504f93e6cc2bb18a69ddb9.webp",
+      "audio": {
+        "fire": "b27238f71bf4b9faf78e9b94.mp3",
+        "impact": "88c3c8de33d5064c62ae1807.mp3"
+      }
+    },
+    "terra-03": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-mineral-03",
+      "sourceSignature": "terra-03",
+      "flight": {
+        "file": "d0694e550d48998ac2993c7a.webp",
+        "mode": "shell-open",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "ee504f93e6cc2bb18a69ddb9.webp",
+      "audio": {
+        "fire": "3672475045af428c88160013.mp3",
+        "impact": "02fe1725ef237e4eab3f2024.mp3"
+      }
+    },
+    "terra-04": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-transferred-mineral-sirio",
+      "sourceSignature": "terra-04",
+      "flight": {
+        "file": "3bfc91b16f20c4c353bf2aa3.webp",
+        "mode": "sirio-crystal",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "72bcf26d98d14fe82f08dd66.webp",
+      "audio": {
+        "fire": "0df1dd9e4fbd9b24b5a53957.mp3",
+        "impact": "e04856779d50422671eacc18.mp3"
+      }
+    },
+    "terra-05": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261126-mineral-sismico-tettonico",
+      "sourceSignature": "terra-05",
+      "flight": {
+        "file": "2aa7a0e7f32b0c4e10315747.webp",
+        "mode": "seismic-fissure",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "ee504f93e6cc2bb18a69ddb9.webp",
+      "audio": {
+        "fire": "7ed90342af92e673f3e90d36.mp3",
+        "impact": "17c8e813b10722857b2bd5ac.mp3"
+      }
+    },
+    "terra-06": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261126-mineral-tempeste-silicee",
+      "sourceSignature": "terra-06",
+      "flight": {
+        "file": "3ec43a92e066fcf58c7537e0.webp",
+        "mode": "silica-field",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "185c015819a374b0bf69e33a.webp",
+      "audio": {
+        "fire": "af52f62151ba87d43c7f3ff8.mp3",
+        "impact": "9d4416cedce9ca8097ced74e.mp3"
+      }
+    },
+    "terra-07": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261126-mineral-macigni-tettonici",
+      "sourceSignature": "terra-07",
+      "flight": {
+        "file": "52a1ee2c88ef92f37366c5ca.webp",
+        "mode": "boulder-return",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "ee504f93e6cc2bb18a69ddb9.webp",
+      "audio": {
+        "fire": "a2a168c2587758aca0aa2186.mp3",
+        "impact": "f149c9f01aa6f1423e3af93f.mp3"
+      }
+    },
+    "terra-08": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261126-mineral-collettore-frammenti",
+      "sourceSignature": "terra-08",
+      "flight": {
+        "file": "b7275d822e9458449740dace.webp",
+        "mode": "fragment-vortex",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "185c015819a374b0bf69e33a.webp",
+      "audio": {
+        "fire": "5a24323674c4d101eee16915.mp3",
+        "impact": "02e3c8306ec2f2a05a1184da.mp3"
+      }
+    },
+    "terra-09": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261202-mineral-stratal-clamp",
+      "sourceSignature": "terra-09",
+      "flight": {
+        "file": "008a7d8d613ad90e91a3cb47.webp",
+        "mode": "strata-clamp",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "ee504f93e6cc2bb18a69ddb9.webp",
+      "audio": {
+        "fire": "e8709247ef5f8da5f5528e84.mp3",
+        "impact": "b49ae2935a1f57860514e48a.mp3"
+      }
+    },
+    "terra-10": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261202-mineral-quartz-fault-loom",
+      "sourceSignature": "terra-10",
+      "flight": {
+        "file": "f2c7c70cdbbe4353d70bc87e.webp",
+        "mode": "quartz-growth",
+        "width": [
+          105,
+          145
+        ],
+        "height": "native aspect"
+      },
+      "contact": "72bcf26d98d14fe82f08dd66.webp",
+      "audio": {
+        "fire": "f5100f7c993962e7a8340dd5.mp3",
+        "impact": "0c93de0f20f2bbaf7d467e6d.mp3"
+      }
+    },
+    "vento-01": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-aerial-01",
+      "sourceSignature": "vento-01",
+      "flight": {
+        "file": "bfcb6f68ae8ef49d6181946e.webp",
+        "width": [
+          100,
+          190
+        ],
+        "height": [
+          90,
+          155
+        ],
+        "angle": 0.0,
+        "mode": "pressure-blade"
+      },
+      "contact": "340efc76a482496806255e05.webp",
+      "audio": {
+        "fire": "bace9f71a0f685c6ec848b2a.mp3",
+        "impact": "d516351b36fc8dccf8f4a038.mp3"
+      }
+    },
+    "vento-02": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-aerial-02",
+      "sourceSignature": "vento-02",
+      "flight": {
+        "file": "368c142b35288f4248b82715.webp",
+        "width": [
+          125,
+          170
+        ],
+        "height": [
+          150,
+          175
+        ],
+        "angle": 0.0,
+        "mode": "twin-vortex"
+      },
+      "contact": "5f5ab173361613ea315802be.webp",
+      "audio": {
+        "fire": "5cf12cd73bd5bf7846454b7d.mp3",
+        "impact": "71eeb2e3b5adad3c893a23b3.mp3"
+      }
+    },
+    "vento-03": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-base-aerial-03",
+      "sourceSignature": "vento-03",
+      "flight": {
+        "file": "8f05401d646b59c308131311.webp",
+        "width": [
+          170,
+          265
+        ],
+        "height": [
+          68,
+          94
+        ],
+        "angle": -0.7853975,
+        "mode": "bora-spike"
+      },
+      "contact": "340efc76a482496806255e05.webp",
+      "audio": {
+        "fire": "f1305e22e9e607f4c62f75e0.mp3",
+        "impact": "e03850236439313e6db54b54.mp3"
+      }
+    },
+    "vento-04": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-transferred-aerial-cicloreattore",
+      "sourceSignature": "vento-04",
+      "flight": {
+        "file": "a2c63f5f2380eebb682d0b7b.webp",
+        "width": [
+          260,
+          300
+        ],
+        "height": [
+          105,
+          140
+        ],
+        "angle": 0.0,
+        "mode": "triple-squall"
+      },
+      "contact": "779ece614a55e6e1492e2341.webp",
+      "audio": {
+        "fire": "f7577cdce676085ba3fc1420.mp3",
+        "impact": "054555b562c40b880cda3e31.mp3"
+      }
+    },
+    "vento-05": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261126-aerial-vortici-ciclonici",
+      "sourceSignature": "vento-05",
+      "flight": {
+        "file": "4ef092f01b0008284ebb9f1b.webp",
+        "width": [
+          125,
+          295
+        ],
+        "height": [
+          140,
+          310
+        ],
+        "angle": 0.0,
+        "mode": "discard-cyclone"
+      },
+      "contact": "5f5ab173361613ea315802be.webp",
+      "audio": {
+        "fire": "c086f7d717557d6ca1cff7de.mp3",
+        "impact": "58065852ba8097b31e4e39a8.mp3"
+      }
+    },
+    "vento-06": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261126-aerial-spinta-eolica",
+      "sourceSignature": "vento-06",
+      "flight": {
+        "file": "4419737085ec1cbb5fc686e9.webp",
+        "width": [
+          190,
+          320
+        ],
+        "height": [
+          70,
+          135
+        ],
+        "angle": 3.14159,
+        "mode": "crosswind-thrust"
+      },
+      "contact": "779ece614a55e6e1492e2341.webp",
+      "audio": {
+        "fire": "0ea4a548d02fdee5d0b02bbc.mp3",
+        "impact": "850f08ca2bc9006dd2ac3b4a.mp3"
+      }
+    },
+    "vento-09": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261201-aerial-harmonic-pressure-harp",
+      "sourceSignature": "vento-09",
+      "flight": {
+        "file": "d534f3d24dc4a1862f8839f4.webp",
+        "width": [
+          185,
+          245
+        ],
+        "height": [
+          140,
+          190
+        ],
+        "angle": 0.0,
+        "mode": "harmonic-wave"
+      },
+      "contact": "779ece614a55e6e1492e2341.webp",
+      "audio": {
+        "fire": "cd3e2df185b2c7ebf944ed3c.mp3",
+        "impact": "89219b1449be617d1669d659.mp3"
+      }
+    },
+    "vento-10": {
+      "source": "robot-nine-r1",
+      "sourceFamilyId": "weapon-design-20261201-aerial-venturi-wake-shear",
+      "sourceSignature": "vento-10",
+      "flight": {
+        "file": "f4c49ac666852642f20ce8af.webp",
+        "width": [
+          190,
+          262
+        ],
+        "height": [
+          88,
+          115
+        ],
+        "angle": 0.0,
+        "mode": "venturi-collapse"
+      },
+      "contact": "5f5ab173361613ea315802be.webp",
+      "audio": {
+        "fire": "d12af56fa27b9fe3a7cafba5.mp3",
+        "impact": "fb3594997cdbab57acca249e.mp3"
+      }
+    }
+  }
+}

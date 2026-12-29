@@ -4,6 +4,7 @@
 // Trifase I/II/III sono tre carte in SEQUENZA di combattimento, ognuna con
 // una sua evoluzione di rarita': i due concetti sono intenzionalmente distinti.
 import {NEXT_BALANCED_WEAPON_CARDS,NEXT_BALANCED_BY_ID,NEXT_BALANCED_FAMILIES} from './nextBalancedWeapons.js';
+import {EXPANSION_WEAPON_BY_ID,EXPANSION_WEAPON_FAMILIES} from './robotExpansionCatalog.js';
 import {LIGHT_WEAPONS,LIGHT_WEAPONS_BY_ID,LIGHT_WEAPON_FAMILIES} from './lightWeaponCards.js';
 import {EARTH_WEAPONS,EARTH_WEAPONS_BY_ID,EARTH_WEAPON_FAMILIES} from './earthWeaponCards.js';
 import {WIND_SPECIAL_WEAPONS,WIND_SPECIAL_BY_ID,WIND_SPECIAL_EVOLUTIONS} from './windSpecialWeapons.js';
@@ -93,11 +94,12 @@ export const WEAPON_EVOLUTION_FAMILIES=Object.freeze(Object.fromEntries(
  ])])
 ));
 export const weaponFamily=id=>{
+ const expansion=EXPANSION_WEAPON_BY_ID[id];if(expansion)return EXPANSION_WEAPON_FAMILIES[expansion.weaponFamilyId];
  const c=CURRENT_WEAPON_BY_ID[id];return c?(WEAPON_EVOLUTION_FAMILIES[c.weaponFamilyId||c.id]||NEXT_BALANCED_FAMILIES[c.weaponFamilyId||c.id]||WIND_SPECIAL_EVOLUTIONS[c.weaponFamilyId||c.id]||EARTH_WEAPON_FAMILIES[c.weaponFamilyId||c.id]||LIGHT_WEAPON_FAMILIES[c.weaponFamilyId||c.id]):null;
 };
 export const weaponAtRarity=(id,rarita)=>weaponFamily(id)?.find(c=>c.rarita===rarita)||null;
 export const weaponNextEvolution=id=>{
- const f=weaponFamily(id),c=CURRENT_WEAPON_BY_ID[id];if(!f||!c)return null;
+ const f=weaponFamily(id),c=EXPANSION_WEAPON_BY_ID[id]||CURRENT_WEAPON_BY_ID[id];if(!f||!c)return null;
  const next=SHIP_RARITIES[SHIP_RARITIES.indexOf(c.rarita)+1];
  return next?f.find(w=>w.rarita===next)||null:null;
 };

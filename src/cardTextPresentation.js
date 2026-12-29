@@ -1,4 +1,6 @@
+import {legacyRobotEnergyCost} from './fleetNext/robotLegacyEnergy.js';
 import {namedElemental} from './namedElementalVfx.js';
+import {hasExpansionFront} from './robotExpansionFronts.js';
 import {fulmineAttack} from './fulmineAttacks.js';
 import {replacementFields} from './replacementFaces.js';
 import {restyled111Fields} from './restyled111Fronts.js';
@@ -50,7 +52,7 @@ const lanceCard=id=>{const v=commandLanceVariant(id),p=WEAPON_NEAR_FINAL_BY_ID[i
 const format=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??''));
 export function localizedCardText(definition,locale=getCardTextLocale()){
  if(!definition)return null;
- if(fulmineAttack(definition.id)||namedElemental(definition.id)){const f=namedFullBleedFields(definition.id,locale);if(f)return f;}
+ if(legacyRobotEnergyCost(definition.id)||fulmineAttack(definition.id)||namedElemental(definition.id)){const f=namedFullBleedFields(definition.id,locale);if(f)return f;}
  const illustrated=replacementFields(definition.id,locale)??restyled111Fields(definition.id,locale)??fullBleedFields(definition.id,locale);
  if(illustrated&&!(definition.counterMode&&hasCounter40Front(definition.id)))return illustrated;
  if(characters[definition.id]){
@@ -151,7 +153,7 @@ export const cardTextRemainingEnergy=(charges,locale=getCardTextLocale())=>{
  return charges===1?d.energyRemainingOne:format(d.energyRemaining,{charges});
 };
 export function cardTextFields(id,locale=getCardTextLocale()){
- if(hasLegendaryFront(id)||hasEnergy40Front(id)||hasCounter40Front(id)||!hasCardTextLayer(id))return null;
+ if(hasExpansionFront(id)||hasLegendaryFront(id)||hasEnergy40Front(id)||hasCounter40Front(id)||!hasCardTextLayer(id))return null;
  const engraving=robotAttackWords[id]?.[normalizeCardTextLocale(locale)]?.printed;
  if(engraving)return engraving.map(([text,x,y,size])=>({text,x,y,size}));
  if(antilightVariant(id))return antilightTextFields(id,normalizeCardTextLocale(locale));

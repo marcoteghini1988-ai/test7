@@ -1,0 +1,646 @@
+{
+  "weapon-confirmed-refrigerant-gemellata": {
+    "elementId": "refrigerant",
+    "amount": 1,
+    "name": "Batteria Idrobalistica Gemellata",
+    "rarity": "Rara",
+    "familyId": "weapon-confirmed-refrigerant-gemellata"
+  },
+  "weapon-designed-plasma-inceneritore-rotante": {
+    "elementId": "plasma",
+    "amount": 1,
+    "name": "Turbina Svarquendica",
+    "rarity": "Epica",
+    "familyId": "weapon-designed-plasma-inceneritore-rotante"
+  },
+  "weapon-designed-ionic-giudizio-temporale": {
+    "elementId": "ionic",
+    "amount": 2,
+    "name": "Cannone Quervaldissio",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-designed-ionic-giudizio-temporale"
+  },
+  "weapon-transferred-aerial-cicloreattore": {
+    "elementId": "aerial",
+    "amount": 1,
+    "name": "Cannone Cicloreattore di Bora",
+    "rarity": "Epica",
+    "familyId": "weapon-transferred-aerial-cicloreattore"
+  },
+  "weapon-base-ionic-01-rarity-e": {
+    "elementId": "ionic",
+    "amount": 1,
+    "name": "Cannone a Pettine Ionico di Vega",
+    "rarity": "Epica",
+    "familyId": "weapon-base-ionic-01"
+  },
+  "weapon-base-ionic-01-rarity-l": {
+    "elementId": "ionic",
+    "amount": 1,
+    "name": "Cannone a Pettine Ionico di Vega",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-ionic-01"
+  },
+  "weapon-base-ionic-02-rarity-e": {
+    "elementId": "ionic",
+    "amount": 1,
+    "name": "Lanciadardi a Spirale di Tesla",
+    "rarity": "Epica",
+    "familyId": "weapon-base-ionic-02"
+  },
+  "weapon-base-ionic-02-rarity-l": {
+    "elementId": "ionic",
+    "amount": 1,
+    "name": "Lanciadardi a Spirale di Tesla",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-ionic-02"
+  },
+  "weapon-base-ionic-03-rarity-r": {
+    "elementId": "ionic",
+    "amount": 1,
+    "name": "Sferzatore Ionico di Rame Lunare",
+    "rarity": "Rara",
+    "familyId": "weapon-base-ionic-03"
+  },
+  "weapon-base-ionic-03-rarity-e": {
+    "elementId": "ionic",
+    "amount": 1,
+    "name": "Sferzatore Ionico di Rame Lunare",
+    "rarity": "Epica",
+    "familyId": "weapon-base-ionic-03"
+  },
+  "weapon-base-ionic-03-rarity-l": {
+    "elementId": "ionic",
+    "amount": 1,
+    "name": "Sferzatore Ionico di Rame Lunare",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-ionic-03"
+  },
+  "weapon-base-ionic-04-rarity-e": {
+    "elementId": "ionic",
+    "amount": 1,
+    "name": "Cannone del Lampo Bianco",
+    "rarity": "Epica",
+    "familyId": "weapon-base-ionic-04"
+  },
+  "weapon-base-ionic-04-rarity-l": {
+    "elementId": "ionic",
+    "amount": 1,
+    "name": "Cannone del Lampo Bianco",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-ionic-04"
+  },
+  "weapon-base-mineral-02-rarity-e": {
+    "elementId": "mineral",
+    "amount": 1,
+    "name": "Battipalo di Magnetite",
+    "rarity": "Epica",
+    "familyId": "weapon-base-mineral-02"
+  },
+  "weapon-base-mineral-02-rarity-l": {
+    "elementId": "mineral",
+    "amount": 1,
+    "name": "Battipalo di Magnetite",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-mineral-02"
+  },
+  "weapon-base-aerial-02-rarity-e": {
+    "elementId": "aerial",
+    "amount": 1,
+    "name": "Cannone Vorticatore a Doppia Turbina",
+    "rarity": "Epica",
+    "familyId": "weapon-base-aerial-02"
+  },
+  "weapon-base-aerial-02-rarity-l": {
+    "elementId": "aerial",
+    "amount": 1,
+    "name": "Cannone Vorticatore a Doppia Turbina",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-aerial-02"
+  },
+  "weapon-base-radiant-01-rarity-l": {
+    "elementId": "radiant",
+    "amount": 1,
+    "name": "Raggio Tracciante di Eliotropio",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-radiant-01"
+  },
+  "weapon-base-radiant-02-rarity-r": {
+    "elementId": "radiant",
+    "amount": 1,
+    "name": "Batteria a Ventaglio di Fotoni Curvi",
+    "rarity": "Rara",
+    "familyId": "weapon-base-radiant-02"
+  },
+  "weapon-base-radiant-02-rarity-e": {
+    "elementId": "radiant",
+    "amount": 1,
+    "name": "Batteria a Ventaglio di Fotoni Curvi",
+    "rarity": "Epica",
+    "familyId": "weapon-base-radiant-02"
+  },
+  "weapon-base-radiant-02-rarity-l": {
+    "elementId": "radiant",
+    "amount": 1,
+    "name": "Batteria a Ventaglio di Fotoni Curvi",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-radiant-02"
+  },
+  "weapon-base-radiant-03-rarity-e": {
+    "elementId": "radiant",
+    "amount": 1,
+    "name": "Cannone Incisore dell'Alba",
+    "rarity": "Epica",
+    "familyId": "weapon-base-radiant-03"
+  },
+  "weapon-base-radiant-03-rarity-l": {
+    "elementId": "radiant",
+    "amount": 1,
+    "name": "Cannone Incisore dell'Alba",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-radiant-03"
+  },
+  "weapon-base-radiant-04-rarity-e": {
+    "elementId": "radiant",
+    "amount": 1,
+    "name": "Cannone ad Anello del Sole Spezzato",
+    "rarity": "Epica",
+    "familyId": "weapon-base-radiant-04"
+  },
+  "weapon-base-radiant-04-rarity-l": {
+    "elementId": "radiant",
+    "amount": 1,
+    "name": "Cannone ad Anello del Sole Spezzato",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-radiant-04"
+  },
+  "weapon-base-void-02-rarity-e": {
+    "elementId": "void",
+    "amount": 1,
+    "name": "Cannone di Cenere Nera",
+    "rarity": "Epica",
+    "familyId": "weapon-base-void-02"
+  },
+  "weapon-base-void-02-rarity-l": {
+    "elementId": "void",
+    "amount": 1,
+    "name": "Cannone di Cenere Nera",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-void-02"
+  },
+  "weapon-base-void-03-rarity-r": {
+    "elementId": "void",
+    "amount": 1,
+    "name": "Lama d’Eclisse Franta",
+    "rarity": "Rara",
+    "familyId": "weapon-base-void-03"
+  },
+  "weapon-base-void-03-rarity-e": {
+    "elementId": "void",
+    "amount": 1,
+    "name": "Lama d’Eclisse Franta",
+    "rarity": "Epica",
+    "familyId": "weapon-base-void-03"
+  },
+  "weapon-base-void-03-rarity-l": {
+    "elementId": "void",
+    "amount": 1,
+    "name": "Lama d’Eclisse Franta",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-void-03"
+  },
+  "weapon-base-void-04-rarity-e": {
+    "elementId": "void",
+    "amount": 1,
+    "name": "Fucile del Crepuscolo Profondo",
+    "rarity": "Epica",
+    "familyId": "weapon-base-void-04"
+  },
+  "weapon-base-void-04-rarity-l": {
+    "elementId": "void",
+    "amount": 1,
+    "name": "Fucile del Crepuscolo Profondo",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-void-04"
+  },
+  "weapon-base-gravity-02-rarity-e": {
+    "elementId": "gravity",
+    "amount": 1,
+    "name": "Cannone Fusore a Orbite Gemelle",
+    "rarity": "Epica",
+    "familyId": "weapon-base-gravity-02"
+  },
+  "weapon-base-gravity-02-rarity-l": {
+    "elementId": "gravity",
+    "amount": 1,
+    "name": "Cannone Fusore a Orbite Gemelle",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-gravity-02"
+  },
+  "weapon-base-gravity-03-rarity-r": {
+    "elementId": "gravity",
+    "amount": 1,
+    "name": "Emettitore a Catenaria di Distorsione",
+    "rarity": "Rara",
+    "familyId": "weapon-base-gravity-03"
+  },
+  "weapon-base-gravity-03-rarity-e": {
+    "elementId": "gravity",
+    "amount": 1,
+    "name": "Emettitore a Catenaria di Distorsione",
+    "rarity": "Epica",
+    "familyId": "weapon-base-gravity-03"
+  },
+  "weapon-base-gravity-03-rarity-l": {
+    "elementId": "gravity",
+    "amount": 1,
+    "name": "Emettitore a Catenaria di Distorsione",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-gravity-03"
+  },
+  "weapon-base-gravity-04-rarity-e": {
+    "elementId": "gravity",
+    "amount": 1,
+    "name": "Obice a Compressione Assiale",
+    "rarity": "Epica",
+    "familyId": "weapon-base-gravity-04"
+  },
+  "weapon-base-gravity-04-rarity-l": {
+    "elementId": "gravity",
+    "amount": 1,
+    "name": "Obice a Compressione Assiale",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-base-gravity-04"
+  },
+  "weapon-confirmed-metallic-maglio-rarity-e": {
+    "elementId": "metallic",
+    "amount": 1,
+    "name": "Maglio Ferrogravitazionale",
+    "rarity": "Epica",
+    "familyId": "weapon-confirmed-metallic-maglio"
+  },
+  "weapon-confirmed-metallic-maglio-rarity-l": {
+    "elementId": "metallic",
+    "amount": 1,
+    "name": "Maglio Ferrogravitazionale",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-confirmed-metallic-maglio"
+  },
+  "weapon-confirmed-metallic-slitta-rarity-e": {
+    "elementId": "metallic",
+    "amount": 1,
+    "name": "Cannone a Slitta d'Acciaio",
+    "rarity": "Epica",
+    "familyId": "weapon-confirmed-metallic-slitta"
+  },
+  "weapon-confirmed-metallic-slitta-rarity-l": {
+    "elementId": "metallic",
+    "amount": 1,
+    "name": "Cannone a Slitta d'Acciaio",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-confirmed-metallic-slitta"
+  },
+  "weapon-confirmed-refrigerant-compression-rarity-e": {
+    "elementId": "refrigerant",
+    "amount": 1,
+    "name": "Cannone a Compressione Abissale",
+    "rarity": "Epica",
+    "familyId": "weapon-confirmed-refrigerant-compression"
+  },
+  "weapon-confirmed-refrigerant-compression-rarity-l": {
+    "elementId": "refrigerant",
+    "amount": 1,
+    "name": "Cannone a Compressione Abissale",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-confirmed-refrigerant-compression"
+  },
+  "weapon-confirmed-refrigerant-gemellata-rarity-e": {
+    "elementId": "refrigerant",
+    "amount": 1,
+    "name": "Batteria Idrobalistica Gemellata",
+    "rarity": "Epica",
+    "familyId": "weapon-confirmed-refrigerant-gemellata"
+  },
+  "weapon-confirmed-refrigerant-gemellata-rarity-l": {
+    "elementId": "refrigerant",
+    "amount": 1,
+    "name": "Batteria Idrobalistica Gemellata",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-confirmed-refrigerant-gemellata"
+  },
+  "weapon-confirmed-cryogenic-pistoni-rarity-r": {
+    "elementId": "cryogenic",
+    "amount": 1,
+    "name": "Torretta a Pistoni Glaciali",
+    "rarity": "Rara",
+    "familyId": "weapon-confirmed-cryogenic-pistoni"
+  },
+  "weapon-confirmed-cryogenic-pistoni-rarity-e": {
+    "elementId": "cryogenic",
+    "amount": 1,
+    "name": "Torretta a Pistoni Glaciali",
+    "rarity": "Epica",
+    "familyId": "weapon-confirmed-cryogenic-pistoni"
+  },
+  "weapon-confirmed-cryogenic-pistoni-rarity-l": {
+    "elementId": "cryogenic",
+    "amount": 1,
+    "name": "Torretta a Pistoni Glaciali",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-confirmed-cryogenic-pistoni"
+  },
+  "weapon-confirmed-cryogenic-obice-polare-rarity-e": {
+    "elementId": "cryogenic",
+    "amount": 1,
+    "name": "Obice a Frantumazione Polare",
+    "rarity": "Epica",
+    "familyId": "weapon-confirmed-cryogenic-obice-polare"
+  },
+  "weapon-confirmed-cryogenic-obice-polare-rarity-l": {
+    "elementId": "cryogenic",
+    "amount": 1,
+    "name": "Obice a Frantumazione Polare",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-confirmed-cryogenic-obice-polare"
+  },
+  "weapon-designed-plasma-inceneritore-rotante-rarity-l": {
+    "elementId": "plasma",
+    "amount": 1,
+    "name": "Turbina Svarquendica",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-designed-plasma-inceneritore-rotante"
+  },
+  "weapon-designed-plasma-batteria-tre-ugelli-rarity-e": {
+    "elementId": "plasma",
+    "amount": 1,
+    "name": "Batteria Termica a Tre Ugelli",
+    "rarity": "Epica",
+    "familyId": "weapon-designed-plasma-batteria-tre-ugelli"
+  },
+  "weapon-designed-plasma-batteria-tre-ugelli-rarity-l": {
+    "elementId": "plasma",
+    "amount": 1,
+    "name": "Batteria Termica a Tre Ugelli",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-designed-plasma-batteria-tre-ugelli"
+  },
+  "weapon-designed-plasma-lanciafiamme-ventaglio-rarity-l": {
+    "elementId": "plasma",
+    "amount": 1,
+    "name": "Lanciafiamme a Ventaglio",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-designed-plasma-lanciafiamme-ventaglio"
+  },
+  "weapon-designed-cryogenic-ago-inverno-nero-rarity-r": {
+    "elementId": "cryogenic",
+    "amount": 1,
+    "name": "Perforatore dell’Inverno Nero",
+    "rarity": "Rara",
+    "familyId": "weapon-designed-cryogenic-ago-inverno-nero"
+  },
+  "weapon-designed-cryogenic-ago-inverno-nero-rarity-e": {
+    "elementId": "cryogenic",
+    "amount": 1,
+    "name": "Perforatore dell’Inverno Nero",
+    "rarity": "Epica",
+    "familyId": "weapon-designed-cryogenic-ago-inverno-nero"
+  },
+  "weapon-designed-cryogenic-ago-inverno-nero-rarity-l": {
+    "elementId": "cryogenic",
+    "amount": 1,
+    "name": "Perforatore dell’Inverno Nero",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-designed-cryogenic-ago-inverno-nero"
+  },
+  "weapon-designed-cryogenic-cannone-condensazione-rarity-e": {
+    "elementId": "cryogenic",
+    "amount": 1,
+    "name": "Cannone a Condensazione Glaciale",
+    "rarity": "Epica",
+    "familyId": "weapon-designed-cryogenic-cannone-condensazione"
+  },
+  "weapon-designed-cryogenic-cannone-condensazione-rarity-l": {
+    "elementId": "cryogenic",
+    "amount": 1,
+    "name": "Cannone a Condensazione Glaciale",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-designed-cryogenic-cannone-condensazione"
+  },
+  "weapon-designed-cryogenic-batteria-dardi-polari-rarity-r": {
+    "elementId": "cryogenic",
+    "amount": 1,
+    "name": "Batteria di Dardi Polari",
+    "rarity": "Rara",
+    "familyId": "weapon-designed-cryogenic-batteria-dardi-polari"
+  },
+  "weapon-designed-cryogenic-batteria-dardi-polari-rarity-e": {
+    "elementId": "cryogenic",
+    "amount": 1,
+    "name": "Batteria di Dardi Polari",
+    "rarity": "Epica",
+    "familyId": "weapon-designed-cryogenic-batteria-dardi-polari"
+  },
+  "weapon-designed-cryogenic-batteria-dardi-polari-rarity-l": {
+    "elementId": "cryogenic",
+    "amount": 1,
+    "name": "Batteria di Dardi Polari",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-designed-cryogenic-batteria-dardi-polari"
+  },
+  "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-e": {
+    "elementId": "refrigerant",
+    "amount": 1,
+    "name": "Idrocannone a Doppia Mandata",
+    "rarity": "Epica",
+    "familyId": "weapon-designed-refrigerant-idrocannone-doppia-mandata"
+  },
+  "weapon-designed-refrigerant-idrocannone-doppia-mandata-rarity-l": {
+    "elementId": "refrigerant",
+    "amount": 1,
+    "name": "Idrocannone a Doppia Mandata",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-designed-refrigerant-idrocannone-doppia-mandata"
+  },
+  "weapon-designed-metallic-artiglieria-schegge-rarity-e": {
+    "elementId": "metallic",
+    "amount": 1,
+    "name": "Artiglieria delle Schegge Erranti",
+    "rarity": "Epica",
+    "familyId": "weapon-designed-metallic-artiglieria-schegge"
+  },
+  "weapon-designed-metallic-artiglieria-schegge-rarity-l": {
+    "elementId": "metallic",
+    "amount": 1,
+    "name": "Artiglieria delle Schegge Erranti",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-designed-metallic-artiglieria-schegge"
+  },
+  "weapon-designed-metallic-rivetti-magnetici-rarity-e": {
+    "elementId": "metallic",
+    "amount": 1,
+    "name": "Batteria di Rivetti Magnetici",
+    "rarity": "Epica",
+    "familyId": "weapon-designed-metallic-rivetti-magnetici"
+  },
+  "weapon-designed-metallic-rivetti-magnetici-rarity-l": {
+    "elementId": "metallic",
+    "amount": 1,
+    "name": "Batteria di Rivetti Magnetici",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-designed-metallic-rivetti-magnetici"
+  },
+  "weapon-designed-metallic-obice-pioggia-schegge-rarity-r": {
+    "elementId": "metallic",
+    "amount": 1,
+    "name": "Obice a Pioggia di Schegge",
+    "rarity": "Rara",
+    "familyId": "weapon-designed-metallic-obice-pioggia-schegge"
+  },
+  "weapon-designed-metallic-obice-pioggia-schegge-rarity-e": {
+    "elementId": "metallic",
+    "amount": 1,
+    "name": "Obice a Pioggia di Schegge",
+    "rarity": "Epica",
+    "familyId": "weapon-designed-metallic-obice-pioggia-schegge"
+  },
+  "weapon-designed-metallic-obice-pioggia-schegge-rarity-l": {
+    "elementId": "metallic",
+    "amount": 1,
+    "name": "Obice a Pioggia di Schegge",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-designed-metallic-obice-pioggia-schegge"
+  },
+  "weapon-transferred-mineral-sirio-rarity-l": {
+    "elementId": "mineral",
+    "amount": 1,
+    "name": "Sputacristalli di Sirio",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-transferred-mineral-sirio"
+  },
+  "weapon-transferred-aerial-cicloreattore-rarity-l": {
+    "elementId": "aerial",
+    "amount": 1,
+    "name": "Cannone Cicloreattore di Bora",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-transferred-aerial-cicloreattore"
+  },
+  "weapon-design-20261126-refrigerant-marea-laterale-rarity-e": {
+    "elementId": "refrigerant",
+    "amount": 1,
+    "name": "Condotto di Marea Laterale",
+    "rarity": "Epica",
+    "familyId": "weapon-design-20261126-refrigerant-marea-laterale"
+  },
+  "weapon-design-20261126-refrigerant-marea-laterale-rarity-l": {
+    "elementId": "refrigerant",
+    "amount": 1,
+    "name": "Condotto di Marea Laterale",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-design-20261126-refrigerant-marea-laterale"
+  },
+  "weapon-design-20261126-refrigerant-pressione-isobarica-rarity-e": {
+    "elementId": "refrigerant",
+    "amount": 1,
+    "name": "Disgregatore di Pressione Isobarica",
+    "rarity": "Epica",
+    "familyId": "weapon-design-20261126-refrigerant-pressione-isobarica"
+  },
+  "weapon-design-20261126-refrigerant-pressione-isobarica-rarity-l": {
+    "elementId": "refrigerant",
+    "amount": 1,
+    "name": "Disgregatore di Pressione Isobarica",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-design-20261126-refrigerant-pressione-isobarica"
+  },
+  "weapon-design-20261126-radiant-fotoni-riflessi-rarity-e": {
+    "elementId": "radiant",
+    "amount": 1,
+    "name": "Emettitore di Fotoni Riflessi",
+    "rarity": "Epica",
+    "familyId": "weapon-design-20261126-radiant-fotoni-riflessi"
+  },
+  "weapon-design-20261126-radiant-fotoni-riflessi-rarity-l": {
+    "elementId": "radiant",
+    "amount": 1,
+    "name": "Emettitore di Fotoni Riflessi",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-design-20261126-radiant-fotoni-riflessi"
+  },
+  "weapon-design-20261126-void-eclissi-quantistica-rarity-e": {
+    "elementId": "void",
+    "amount": 1,
+    "name": "Lanciatore a Eclissi Quantistica",
+    "rarity": "Epica",
+    "familyId": "weapon-design-20261126-void-eclissi-quantistica"
+  },
+  "weapon-design-20261126-void-eclissi-quantistica-rarity-l": {
+    "elementId": "void",
+    "amount": 1,
+    "name": "Lanciatore a Eclissi Quantistica",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-design-20261126-void-eclissi-quantistica"
+  },
+  "weapon-design-20261126-void-inversione-vitale-rarity-l": {
+    "elementId": "void",
+    "amount": 1,
+    "name": "Disgregatore a Inversione Vitale",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-design-20261126-void-inversione-vitale"
+  },
+  "weapon-design-20261126-gravity-massa-inerziale-rarity-l": {
+    "elementId": "gravity",
+    "amount": 1,
+    "name": "Generatore di Massa Inerziale",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-design-20261126-gravity-massa-inerziale"
+  },
+  "weapon-design-20261201-aerial-venturi-wake-shear-rarity-e": {
+    "elementId": "aerial",
+    "amount": 1,
+    "name": "Taglio di Scia Venturi",
+    "rarity": "Epica",
+    "familyId": "weapon-design-20261201-aerial-venturi-wake-shear"
+  },
+  "weapon-design-20261201-aerial-venturi-wake-shear-rarity-l": {
+    "elementId": "aerial",
+    "amount": 1,
+    "name": "Taglio di Scia Venturi",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-design-20261201-aerial-venturi-wake-shear"
+  },
+  "weapon-design-20261202-mineral-stratal-clamp-rarity-e": {
+    "elementId": "mineral",
+    "amount": 1,
+    "name": "Morsa degli Strati",
+    "rarity": "Epica",
+    "familyId": "weapon-design-20261202-mineral-stratal-clamp"
+  },
+  "weapon-design-20261202-mineral-stratal-clamp-rarity-l": {
+    "elementId": "mineral",
+    "amount": 1,
+    "name": "Morsa degli Strati",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-design-20261202-mineral-stratal-clamp"
+  },
+  "weapon-design-20261202-mineral-quartz-fault-loom-rarity-e": {
+    "elementId": "mineral",
+    "amount": 1,
+    "name": "Trama delle Faglie di Quarzo",
+    "rarity": "Epica",
+    "familyId": "weapon-design-20261202-mineral-quartz-fault-loom"
+  },
+  "weapon-design-20261202-mineral-quartz-fault-loom-rarity-l": {
+    "elementId": "mineral",
+    "amount": 1,
+    "name": "Trama delle Faglie di Quarzo",
+    "rarity": "Leggendaria",
+    "familyId": "weapon-design-20261202-mineral-quartz-fault-loom"
+  },
+  "light-photon-weave-rarity-l": {
+    "elementId": "radiant",
+    "amount": 1,
+    "name": "Lancia a Trama Fotonica",
+    "rarity": "Leggendaria",
+    "familyId": "light-photon-weave"
+  }
+}

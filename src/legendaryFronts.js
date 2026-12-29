@@ -1,3 +1,4 @@
+import {reviewedRobotCostText} from './fleetNext/robotLegacyEnergy.js';
 import {namedElementalFields} from './namedElementalVfx.js';
 import {namedFulmineFields} from './fulmineAttacks.js';
 import {hasReplacementFace,replacementArt,replacementFields} from './replacementFaces.js';
@@ -286,4 +287,4 @@ function baseFullBleedFields(id,language){
  return id.startsWith('ET-')?terrain(id,locale):previousFields(id,language);
 }
 
-export function fullBleedFields(id,language){return namedElementalFields(id,namedFulmineFields(id,baseFullBleedFields(id,language)));}
+export function fullBleedFields(id,language){return reviewedRobotCostText(id,namedElementalFields(id,namedFulmineFields(id,baseFullBleedFields(id,language))),normalizeCardTextLocale(language??getCardTextLocale()));}

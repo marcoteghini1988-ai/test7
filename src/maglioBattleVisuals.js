@@ -1,3 +1,4 @@
+import {expansionProfile,expansionCard,expansionSignature} from './robotExpansionVfx.js';
 import {lightDescriptor} from './lightBattleSequence.js';
 import {lightContactMs} from './lightTimings.js';
 import {triphaseProfile,triphaseContributions} from './triphaseSpec.js';
@@ -59,6 +60,7 @@ const MAGLIO_FINISH=Object.freeze([
  {core:'#fff5ff',glow:'#b38aff',secondary:'#7fdfff'}
 ]);
 export function weaponEffectProfile(id,shot){
+ if(expansionCard(id))return expansionProfile(id,shot);
  const definition=WEAPON_NEAR_FINAL_BY_ID[id];
  if(!definition)return null;
  const tier=RARITY_TIER[definition.rarita]??0;
@@ -158,6 +160,24 @@ function weaponEventPresentation(events=[]){
     targetKind:hit.targetKind,targetId:hit.targetId,nominalDamage:hit.nominalDamage,
     actualDamage:hit.actualDamage,defenseBlocked:!!hit.defenseBlocked,allyShipId:hit.allyShipId,
     delayMs:groupStart,fires:hit.actualDamage>0&&!!hit.targetKind&&!!hit.targetId});
+  }else if(event.kind==='weapon-designed-shot'&&event.pattern==='robot-expansion-v1'&&expansionCard(event.cardId)){
+   // Flatten ONLY engine-emitted actual projectiles. Simultaneous action groups share a clock;
+   // sequential contacts get a real distinct time. Zero damage keeps contact, not recoil.
+   const emitted=(event.impacts||[]).filter(hit=>hit.projectileEmitted===true&&hit.targetKind&&hit.targetId);
+   if(!emitted.length)continue;
+   const profile=weaponEffectProfile(event.cardId,event);if(!profile)continue;
+   const start=nextAction(),times=new Map();let groupOrder=0;
+   for(const [impactIndex,hit] of emitted.entries()){
+    const simultaneous=hit.timing==='simultaneous'&&!!hit.groupId;
+    const key=simultaneous?hit.groupId+':'+hit.actionIndex:'packet:'+impactIndex;
+    if(!times.has(key))times.set(key,groupOrder++);
+    const visualGroupId=event.who+':'+eventIndex+':'+key;
+    const areaMotif=new Set(['electric-ring','electric-storm','electric-vortex','low-tide','silica-field','fragment-vortex','seismic-fissure','harmonic-wave','crosswind-thrust','triple-squall','discard-cyclone','piston-wave','polar-fracture','rime-burst','well-release']);
+    const sharedSweep=simultaneous&&areaMotif.has(expansionSignature(event)?.flight.mode)&&emitted.filter(q=>q.groupId===hit.groupId&&q.actionIndex===hit.actionIndex).length>1;
+    shots.push({...event,...hit,impactIndex,visualGroupId,sharedSweep,sweepLead:!shots.some(s=>s.visualGroupId===visualGroupId),
+     delayMs:start+times.get(key)*MAGLIO_SHOT_GAP_MS,fires:!hit.defenseBlocked,defenseBlocked:!!hit.defenseBlocked,
+     expansion:true,projectileHits:undefined});
+   }
   }else if(metalRobotKind(event.cardId)&&['weapon-designed-shot','weapon-provisional-shot'].includes(event.kind)){
    const start=nextAction()+weaponEffectProfile(event.cardId).chargeMs;
    for(const [impactIndex,hit] of (event.impacts||[]).entries()){
@@ -299,7 +319,7 @@ export function maglioPresentationBerths(unit,chosenCards,ply,shots=[],resolvedU
   if(!weaponEffectProfile(shot.cardId)?.approved)continue;
   const machine=resolvedUnit?.machines?.find(m=>m.id===shot.machineId);
   berths[shot.machineSlot]={...(machine||berths[shot.machineSlot]),
-   id:shot.machineId,sourceCardId:shot.cardId,name:WEAPON_NEAR_FINAL_BY_ID[shot.cardId].name,
+   id:shot.machineId,sourceCardId:shot.cardId,name:WEAPON_NEAR_FINAL_BY_ID[shot.cardId]?.name||expansionCard(shot.cardId)?.name,
    pending:false,maglioShot:shot};
  }
  return berths;

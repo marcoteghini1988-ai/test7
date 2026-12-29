@@ -12,13 +12,15 @@ import {STARTER_CARD_IDS,validateOfficialDeck,APPROVED_TRAILFORGE_STARTER_DECKS}
 import {prebuiltVirtualPrice,packVirtualPrice,shopPackVirtualPrice,normalizeApprovedShopPackPurchases} from './progressionBalance.js';
 const canonical=[...new Map([...NEXT_COMMON_AVAILABLE,...characterList].map(c=>[c.id,card(c.id)||c])).values()]
  .filter(c=>canSelectNewGeneric(c.id)&&c.playable!==false&&!c.archiveOnly&&cardCopyLimit(c.id)>0);
-export const OFFICIAL_CARD_CATALOG=Object.freeze(canonical.sort((a,b)=>a.id.localeCompare(b.id)));
+const legacyCatalog=Object.freeze(canonical.filter(c=>!c.expansion).sort((a,b)=>a.id.localeCompare(b.id)));
+// Append expansions; never shift legacy album numbers or progression assignments.
+export const OFFICIAL_CARD_CATALOG=Object.freeze([...legacyCatalog,...canonical.filter(c=>c.expansion).sort((a,b)=>a.id.localeCompare(b.id))]);
 export const OFFICIAL_CARD_BY_ID=Object.freeze(Object.fromEntries(OFFICIAL_CARD_CATALOG.map(c=>[c.id,c])));
 export function categoryOf(c){const raw=c?.kind==='character'?'Personaggio':c?.category||c?.categoria||'Altro';return ['Difesa','Trappola'].includes(raw)?'Counter':raw;}
 const starterSet=new Set(STARTER_CARD_IDS);
 const allocated=new Set(OFFICIAL_CARD_CATALOG.filter(c=>c.pool==='boss'||c.acquisition==='boss_victory').map(c=>c.id));
 const choose=(rarity,category,n=1)=>{
- const found=OFFICIAL_CARD_CATALOG.filter(c=>c.rarita===rarity&&categoryOf(c)===category&&!allocated.has(c.id)&&!starterSet.has(c.id));
+ const found=legacyCatalog.filter(c=>c.rarita===rarity&&categoryOf(c)===category&&!allocated.has(c.id)&&!starterSet.has(c.id));
  if(found.length<n)throw Error('Acquisition pool insufficient: '+rarity+' '+category);
  const selected=found.slice(0,n).map(c=>c.id);selected.forEach(id=>allocated.add(id));return selected;
 };
@@ -62,7 +64,7 @@ export const PACK_POOL_BY_RARITY=Object.freeze(Object.fromEntries(SHIP_RARITIES.
 ])));
 export const PREBUILT_DECKS=Object.freeze(Object.fromEntries(SHIP_RARITIES.map((rarity,i)=>{
  const ids=[...PREBUILT_EXCLUSIVE_IDS[rarity]],counts=Object.fromEntries(ids.map(id=>[id,1]));
- const selected=PACK_POOL_BY_RARITY[rarity].map(id=>OFFICIAL_CARD_BY_ID[id]);
+ const selected=PACK_POOL_BY_RARITY[rarity].map(id=>OFFICIAL_CARD_BY_ID[id]).filter(c=>!c.expansion);
  const add=(category,goal,predicate=()=>true,matchGoal=false)=>{
   const pool=selected.filter(c=>categoryOf(c)===category&&predicate(c));let tries=0;
   while(ids.filter(id=>categoryOf(OFFICIAL_CARD_BY_ID[id])===category&&(!matchGoal||predicate(OFFICIAL_CARD_BY_ID[id]))).length<goal&&tries<pool.length*6&&ids.length<40){
@@ -139,7 +141,7 @@ const roleWeight=(c,category,style)=>{
 };
 function makeApprovedReferenceDeck({id,element,style,rarityCap,order,group=null,guardian=null,shopPlan=null,territoryMarket=false}){
  const plan=shopPlan||archetypes[style],max=rarityRank(rarityCap),counts={},cards=[];
- const ordinary=OFFICIAL_CARD_CATALOG.filter(c=>c.pool!=='boss'&&c.acquisition!=='boss_victory'&&isApprovedPremadeEligible(c.id)&&rarityRank(c.rarita)>=0);
+ const ordinary=legacyCatalog.filter(c=>c.pool!=='boss'&&c.acquisition!=='boss_victory'&&isApprovedPremadeEligible(c.id)&&rarityRank(c.rarita)>=0);
  const pool=ordinary.filter(c=>rarityRank(c.rarita)<=max);
  const score=(c,category)=> (c.elementId===element?100:territoryMarket&&(!c.elementId||c.elementId==='neutral')?70:0)+roleWeight(c,category,style)+rarityRank(c.rarita)*2+
   (category==='Terreno'&&c.variant===plan.terrain?36:0);

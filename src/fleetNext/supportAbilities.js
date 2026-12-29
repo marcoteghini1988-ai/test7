@@ -1,3 +1,4 @@
+import {applyExpansionWeakening} from './robotExpansionEngine.js';
 import {supportFactor} from './launchCharacters.js';
 import {recordCharacterSupportBoost} from '../overhaul/characterPresentationEvents.js';
 import {waterHidden} from './counterElementalEffects.js';
@@ -271,7 +272,18 @@ export function advanceIndependentSupportTime(battle,nowMs,hooks={}){
    for(const target of victims){
     if(target.hp>0&&!target.destroyed&&!waterHidden(activeSide,target,b.ply)){
      const before=target.hp,base=supportPoisonPerSecond(target,activeSide.ships[0]),baseline=roundTenth(Math.max(0,before-base));
-     target.hp=roundTenth(Math.max(0,before-supportFactor(opponent)*base));
+     let raw=supportFactor(opponent)*base;
+     if(b.robotExpansionReview){
+      const reduced=applyExpansionWeakening(e,raw,b.ply,{autonomous:true});raw=reduced.amount;
+      if(reduced.reduced)events.push(note(b,b.turn==='A'?'B':'A','robot-expansion-weaken-consume','Danno autonomo indebolito',{cardId:reduced.cardId,targetId:e.id,actualReduced:reduced.reduced}));
+      const shield=target.robotExpansionShield;
+      if(shield?.untilPly>b.ply&&shield.amount>0&&raw>0){
+       const absorbed=Math.min(shield.amount,raw);shield.amount-=absorbed;raw-=absorbed;if(shield.amount<=0)delete target.robotExpansionShield;
+       events.push(note(b,b.turn==='A'?'B':'A','robot-expansion-shield-absorb','Scudo Robot Attack',{cardId:shield.cardId,targetId:target.id,actualAbsorbed:absorbed}));
+      }
+     }
+     target.hp=roundTenth(Math.max(0,before-raw));
+     if(b.robotExpansionReview&&target.hp<before)activeSide.weaponObservedHpLoss=(activeSide.weaponObservedHpLoss||0)+before-target.hp;
      recordCharacterSupportBoost(b,b.turn==='A'?'B':'A',events,baseline,target.hp,{targetId:target.id,targetWho:b.turn});
      if(target!==activeSide.ships[0]&&target.hp===0){
       target.destroyed=true;target.linked=false;

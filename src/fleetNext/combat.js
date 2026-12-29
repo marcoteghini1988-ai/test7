@@ -1,3 +1,5 @@
+import {reviewedLegacyPlacement} from './robotLegacyEnergy.js';
+import {isExpansionSpec,expansionRecipe,expansionPlacementReason,initExpansionMachine,resolveExpansionWeapons,expansionReady,applyExpansionWeakening} from './robotExpansionEngine.js';
 import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
 import {EVENT_HORIZON,isEventHorizon} from './officialMotherIds.js';
 import {ROBOT_COMBO_BY_ID,robotComboPairFor,planRobotComboVolley} from './robotComboCards.js';
@@ -461,10 +463,10 @@ export function createFleetNextBattle({
  seed=1988,nowMs=0,bossName=null,ruleset='legacy',
  supportRosterA=null,supportRosterB=null,raritaA=null,raritaB=null,
  preparedFusionsA=[],preparedFusionsB=[],fusionUnlockedA=[],fusionUnlockedB=[],
- newGeneratorCombat=false,strategicNoDeterioration=false,scoutingPlayer=null,robotAttackOverhaul=false,robotIndependentHits=false
+ newGeneratorCombat=false,strategicNoDeterioration=false,scoutingPlayer=null,robotAttackOverhaul=false,robotIndependentHits=false,robotExpansionReview=false,robotEnergyReview=false
 }={}){
  const terrain=bossId?bossTerrain(bossId):mode==='pvp'?neutralTerrain():campaignTerrain(sectorNumber,planetId);
- const b={version:4,ruleset,robotAttackOverhaul:!!robotAttackOverhaul,robotIndependentHits:!!(robotIndependentHits&&robotAttackOverhaul&&ruleset===HP_SYNC_RULESET),newGeneratorCombat:!!(newGeneratorCombat&&ruleset===HP_SYNC_RULESET),
+ const b={version:4,...(robotExpansionReview===true?{robotExpansionReview:true}:{}),...(robotEnergyReview===true?{robotEnergyReview:true}:{}),ruleset,robotAttackOverhaul:!!robotAttackOverhaul,robotIndependentHits:!!(robotIndependentHits&&robotAttackOverhaul&&ruleset===HP_SYNC_RULESET),newGeneratorCombat:!!(newGeneratorCombat&&ruleset===HP_SYNC_RULESET),
   strategicNoDeterioration:!!(strategicNoDeterioration&&newGeneratorCombat&&ruleset===HP_SYNC_RULESET),
   phase:'playing',winner:null,round:1,ply:0,turn:'A',scoutingPlayer,
   deadlineMs:nowMs+FLEET_TURN_SECONDS*1000,turnStartedAtMs:nowMs,
@@ -602,8 +604,9 @@ function availableWeaponSlots(side,ply=0){
  return [0,1].filter(slot=>!weaponSlotLocked(side,slot,ply)&&
   !(side.machines||[]).some(m=>unitAlive(m)&&m.slot===slot));
 }
-export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainCode,selectedCardIds=[],immediateRobotReaction=false}={}){
+export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainCode,selectedCardIds=[],immediateRobotReaction=false,skipPlacementEnergyCheck=false}={}){
  if(!def||!side)return 'Carta non disponibile';
+ if(isExpansionSpec(def.effectSpec)&&(battle?.robotExpansionReview!==true||side.ruleset!==HP_SYNC_RULESET))return 'Carta Robot Attack in collaudo privato';
  if(chaosBlocks(side,def.id))return 'Blocco del Caos';
  if(def.archiveOnly)return def.archiveReason||'Vecchia esclusiva archiviata: non utilizzabile in battaglia';
  if(def.comboMode==='symbiosis'&&immediateRobotReaction)return 'La carta simbiotica richiede una coppia completa';
@@ -742,6 +745,12 @@ export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainC
   const ply=battle?.ply??0,pattern=s.weaponProfile?.pattern;
   const newWeaponReason=nextWeaponUnavailableReason(def,side,battle,selectedCardIds,card,{immediateRobotReaction});
   if(newWeaponReason)return newWeaponReason;
+  const payment=reviewedLegacyPlacement(def,battle)||(isExpansionSpec(def.effectSpec)&&expansionRecipe(def)?.placementEnergy>0?{elementId:def.effectSpec.elementId,amount:expansionRecipe(def).placementEnergy}:null);
+  if(payment&&!skipPlacementEnergyCheck){
+   const who=battle?.sides?.A===side?'A':battle?.sides?.B===side?'B':null;
+   if(side.counterEnergyLocked||who&&energyLocked(battle,who))return 'Energia bloccata dalla Counter avversaria';
+   if(chargedElementalEnergy(side,payment.elementId)<payment.amount)return (payment.amount===1?'Serve ':'Servono ')+payment.amount+' '+(payment.amount===1?'carica':'cariche')+' Energia '+FLEET_ELEMENTS[payment.elementId].name;
+  }
   if(pattern==='command-lance'&&!(side.commander?.untilPly>ply&&
     operational(side.ships[0],characterSystem(side)))&&
     !selectedCardIds.some(id=>isCharacterCard(card(id))))
@@ -809,6 +818,19 @@ export function validateFleetTurn(b,who,order){
   !remainingHand.some(id=>remainingHand.filter(x=>x===id).length>=2&&weaponNextEvolution(id)))
   return 'Per evolvere servono due Armi identiche che restino nella mano';
  if(chosen.some(c=>cardRole(c.id)==='terrain')&&side.sequentialPlayed?.some(id=>cardRole(id)==='terrain'))return 'Massimo una Carta Terreno per turno';
+ if(chosen.some(c=>isExpansionSpec(c.effectSpec)||reviewedLegacyPlacement(c,b))){
+  const preview=clone(side);
+  for(const c of chosen){
+   if(c.effectSpec?.type==='energy')chargeElementalEnergy(preview,c.effectSpec.elementId,c.id);
+   else if(isExpansionSpec(c.effectSpec)){
+    const why=expansionPlacementReason(c,b,who,order,expansionHooks(),{costSide:preview});if(why)return why;
+    if(expansionRecipe(c).placementEnergy>0&&!spendElementalEnergy(preview,c.effectSpec.elementId,expansionRecipe(c).placementEnergy))return 'Energia insufficiente per Robot Attack';
+   }else{
+    const cost=reviewedLegacyPlacement(c,b);
+    if(cost&&(energyLocked(b,who)||!spendElementalEnergy(preview,cost.elementId,cost.amount)))return 'Energia insufficiente per Robot Attack: '+(c.nome||c.name);
+   }
+  }
+ }
  const selectedEnergy=chosen.filter(c=>c.effectSpec?.type==='energy');
  if(energyLocked(b,who)&&(selectedEnergy.length||order?.activateElemental))return 'Energia bloccata dalla Counter avversaria';
  if(selectedEnergy.length){
@@ -1004,7 +1026,7 @@ export function validateFleetTurn(b,who,order){
   return 'Adattamento richiede un’altra esclusiva non giocata nello stesso turno';
  for(const c of chosen){
   const reason=effectUnavailableReason(c,side,b,{ownPartId:order?.ownPartId,terrainCode,
-   selectedCardIds:chosen.map(c=>c.id)});
+   selectedCardIds:chosen.map(c=>c.id),skipPlacementEnergyCheck:true});
   if(reason)return (c.nome||c.name)+': '+reason;
  }
  // Le Scariche multiple calcolano il 20% in successione sugli HP aggiornati.
@@ -1188,6 +1210,7 @@ function expireSide(side,ply,battle=null,events=null,who=null){
   const owner=battle?.sides?.[e.owner];
   if(owner)owner.discard.push(e.id);
  }
+ if(battle?.robotExpansionReview)for(const u of [side.ships[0],...side.escorts]){if(u.robotExpansionShield?.untilPly<=ply)delete u.robotExpansionShield;if(u.robotExpansionWeakening?.untilPly!=null&&u.robotExpansionWeakening.untilPly<=ply)delete u.robotExpansionWeakening;}
  const expiredWeapons=expireTemporaryWeapons(side,ply);
  if(events&&battle&&who)for(const m of expiredWeapons)
   if(m.weaponProfile?.pattern==='growing-thunder-core')events.push(emit(battle,who,
@@ -3464,7 +3487,7 @@ function applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order}={}){
    const sequence=s.damageMode==='sequence';
    const legacyDuration=sequence&&s.sequenceStage===2&&!previous?1:
     (TEMP_WEAPON_DURATION[def.id]||s.durationTurns||1);
-   const duration=b.robotAttackOverhaul?robotDurationTurns(def,legacyDuration):legacyDuration;
+   const duration=isExpansionSpec(s)?s.durationTurns:b.robotAttackOverhaul?robotDurationTurns(def,legacyDuration):legacyDuration;
    const machine={id:saved?.id||'machine:'+who+':'+token,slot,
     name:modern?'Robot Attack · '+(def.nome||def.name):def.nome||def.name,
     sourceCardId:def.id,source:token,hp:saved?.hp??s.hp,
@@ -3485,6 +3508,7 @@ function applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order}={}){
     disabledUntilPly:saved?.disabledUntilPly||0,jammedUntilPly:saved?.jammedUntilPly||0};
    const pending=side.counterRemainderHandDurations?.[def.id];
    if(Number.isInteger(pending)&&pending>0){extendRobotAttackTurns(machine,pending,b.ply);delete side.counterRemainderHandDurations[def.id];}
+   initExpansionMachine(machine,b,who,order||{},expansionHooks());
    side.machines.push(machine);
    if(comboBlocked&&potentialPrevious)recordComboSuppression(b,ctx,events,emit,machine,potentialPrevious,'sequence-upgrade');
     rememberLastWeapon(side,machine,b.ply);
@@ -4022,6 +4046,20 @@ function applyCardCore(b,who,id,ctx,events,order){
      counterBypass:spec.type==='lince'&&spec.action==='exposed-passage'});
   side.defenseSlots=side.defenses.map(d=>d.id);
  }
+ if(isExpansionSpec(spec)){
+  const why=expansionPlacementReason(def,b,who,order,expansionHooks());
+  const cost=expansionRecipe(def).placementEnergy,contributions=[];
+  if(why||cost>0&&!spendElementalEnergy(side,spec.elementId,cost,{contributions})){
+   side.hand.push(id);events.push(emit(b,who,'card-returned',why||'Energia insufficiente',{cardId:id}));return false;
+  }
+  if(cost>0)events.push(emit(b,who,'robot-expansion-cost','Energia Robot Attack: '+cost,{cardId:id,amount:cost,energyContributions:contributions}));
+ }
+ const reviewedCost=reviewedLegacyPlacement(def,b);
+ if(reviewedCost){
+  const contributions=[],before=chargedElementalEnergy(side,reviewedCost.elementId);
+  if(!availableWeaponSlots(side,b.ply).length||energyLocked(b,who)||!spendElementalEnergy(side,reviewedCost.elementId,reviewedCost.amount,{contributions})){if(!ctx.counterCopy)side.hand.push(id);events.push(emit(b,who,'card-returned','Energia o slot Robot Attack non disponibile',{cardId:id}));return false;}
+  events.push(emit(b,who,'robot-placement-energy','Energia Robot Attack: '+reviewedCost.amount,{cardId:id,amount:reviewedCost.amount,elementId:reviewedCost.elementId,energySpent:before-chargedElementalEnergy(side,reviewedCost.elementId),energyContributions:contributions}));
+ }
  const preMachines=spec.type==='deployMachine'?new Set((side.machines||[]).map(m=>m.id)):null;
  applyEffect(b,who,def,spec,ctx,events,{source,ownPartId,order});
  if(preMachines&&!ctx.counterCopy){
@@ -4379,10 +4417,20 @@ function tickElementalComboBurns(b,events){
   return burn.remaining>0;
  });
 }
+function expansionHooks(){return {availableFleetTargets,protectingFleetUnits,selectedEnemyTarget,unitEnabled,unitSilenced,weaponSlotLocked,startNebulaVolley,arsenalBonus,linceHit,spendElementalEnergy,chargedElementalEnergy,matchingPhysicalEnergyCharges,card,emit,energyLocked,
+ terrainElement:b=>TERRAIN_CATALOG[b.terrain?.id]?.elementId??b.terrain?.elementId,
+ activeCharacter:(side,ply)=>!side.counterCharacterSuppressed&&!!side.commander?.id&&side.commander.untilPly>ply&&operational(side.ships[0],characterSystem(side)),
+ healUnit:(b,side,unit,amount)=>{if(b.terrain?.id==='T08'&&!terrainImmunity(side,b.ply))return 0;const actual=Math.min(amount,unit.maxHp-unit.hp);unit.hp+=actual;if(actual>0)arkMarkRepair(b,side,unit===side.ships[0]?'mother':'escort',actual);return actual;}
+};}
 function resolveDesignedWeaponShots(b,ctx,events,order){
+ const expansion=ctx.onlyComboPair?null:resolveExpansionWeapons(b,ctx,events,order,expansionHooks());
+ const legacy=resolveLegacyDesignedWeaponShots(b,ctx,events,order);
+ return expansion?mergeFalcoShots(expansion,legacy):legacy;
+}
+function resolveLegacyDesignedWeaponShots(b,ctx,events,order){
  const side=b.sides[ctx.who],enemy=b.sides[other(ctx.who)];
  const ready=(side.machines||[]).filter(m=>(!ctx.onlyWeaponMachineId||m.id===ctx.onlyWeaponMachineId)&&m.immediateShotPly!==b.ply&&(!ctx.onlyImmediateMachine||m.id===ctx.onlyImmediateMachine)&&(!ctx.onlyVirtualWeapons||m.strategyVirtual)&&(!ctx.onlyComboPair||m.weaponProfile?.comboPairId===ctx.onlyComboPair)&&m.damageMode==='designed-shot'&&
-  !m.weaponProfile?.provisional&&!m.weaponProfile?.nextBalanced&&unitEnabled(m,b.ply)&&
+  !m.weaponProfile?.expansion&&!m.weaponProfile?.provisional&&!m.weaponProfile?.nextBalanced&&unitEnabled(m,b.ply)&&
   !unitSilenced(m,b.ply)&&!weaponSlotLocked(side,m.slot,b.ply)&&
   (b.robotAttackOverhaul?robotRepeatReady(m,b.ply,(m.deployedPly===b.ply||m.weaponProfile?.pattern==='repeat'&&m.deployedPly===b.ply-2||m.weaponProfile?.pattern==='magma-mortar'&&weaponFiresOnOwnTurn(m.deployedPly,b.ply,3))):(m.deployedPly===b.ply||m.weaponProfile?.pattern==='repeat'&&m.deployedPly===b.ply-2||m.weaponProfile?.pattern==='magma-mortar'&&weaponFiresOnOwnTurn(m.deployedPly,b.ply,3))));
  if(!ready.length)return null;
@@ -4926,6 +4974,8 @@ function damageFleetUnit(side,kind,unit,amount,ply,overflow=null,feedback=null){
  if(kind==='escort'&&waterHidden(side,unit,ply))return 0;
  const shieldTarget=kind==='part'?side.ships[0]:unit,shield=shieldTarget.robotComboShield;
  if(shield?.untilPly>ply&&shield.amount>0&&amount>0){const absorbed=Math.min(amount,shield.amount);shield.amount-=absorbed;amount-=absorbed;}
+ const expansionShield=shieldTarget.robotExpansionShield;
+ if(expansionShield?.untilPly>ply&&expansionShield.amount>0&&amount>0){const absorbed=Math.min(amount,expansionShield.amount);amount-=absorbed;expansionShield.amount-=absorbed;if(expansionShield.amount<=0)delete shieldTarget.robotExpansionShield;if(feedback&&absorbed)feedback.events.push(emit(feedback.b,feedback.who,'robot-expansion-shield-absorb','Scudo Robot Attack: '+absorbed+' HP',{actualAbsorbed:absorbed,targetId:shieldTarget.id,cardId:expansionShield.cardId}));}
  const ownPeak=feedback&&!Object.hasOwn(feedback,'peakContact')?
   beginPeakContact(feedback.b,other(feedback.who),kind,unit):null;
  const contact=feedback?.peakContact||ownPeak;
@@ -5946,7 +5996,8 @@ function resolveSalvo(b,ctx,events,order){
   Math.max(0,Number(ctx.generatorShotDamage??ctx.independentWeaponPowerShot)):
   Math.max(1,(emergency?1:mother.attackPower??1+mother.weaponRating)-(enemy.defensePower||0));
  const rawPower=Math.max(0,basePower+ctx.power+terrain.value-jam-guardPower);
- const power=modernShot||ctx.elementalShot?rawPower:supportNormalBoost(side,rawPower,b.ply);
+ let power=modernShot||ctx.elementalShot?rawPower:supportNormalBoost(side,rawPower,b.ply);
+ if(!ctx.independentWeaponShot){const reduced=applyExpansionWeakening(mother,power,b.ply);power=reduced.amount;if(reduced.reduced)events.push(emit(b,ctx.who,'robot-expansion-weaken-consume','Attacco indebolito: '+reduced.reduced+' HP',{cardId:reduced.cardId,targetId:mother.id,actualReduced:reduced.reduced}));}
  if(!modernShot&&!ctx.elementalShot)recordCoordinationBoost(b,ctx.who,events,side,rawPower,power,supportNormalBoost);
  if(power===0){events.push(emit(b,ctx.who,'block','Potenza zero: l’attacco fallisce'));return {damage:0,partId:order.partId,played:visiblePlayed(ctx.cards),power};}
  if(emergency)events.push(emit(b,ctx.who,'emergency-shot','Tiro di emergenza: l’Arsenale è distrutto'));
@@ -6062,6 +6113,7 @@ function finishTurn(b,ctx,events){
     const j=peakJournals.get(b),contact=j?.supportContact;
     if(contact){delete j.supportContact;finishPeakContact(b,contact,localEvents);}
     const enemy=b.sides[other(ctx.who)];
+    if(b.robotExpansionReview&&actual>0)enemy.weaponObservedHpLoss=(enemy.weaponObservedHpLoss||0)+actual;
     tryImmediateRobot(b,ctx.who,{kind:target===enemy.ships[0]?'part':'escort',id:target.id,damage:actual},localEvents,ctx.nowMs);
    },
    onDeath:(bb,owner,attacker,unit,localEvents)=>reviveRemainderSupport(bb,owner,attacker,unit,localEvents,{settle:false})
@@ -6187,6 +6239,7 @@ function completeFleetTurn(b,ctx,events){
  if(tactical&&commitRemainderTrap(b,tactical,events))b.sides[tactical.owner].counterRemainderTacticalPly=tactical.nextOwnPly;
  if(side.counterRemainderTacticalPly===b.ply)delete side.counterRemainderTacticalPly;
  delete side.counterCharacterCancelledPly;
+ if(b.robotExpansionReview){side.expansionPreviousPlayedCount=ctx.cards.length+(ctx.immediateCharacterPlayed?1:0);side.expansionPreviousPlayedPly=b.ply;side.expansionHpLossAtOwnEnd=side.weaponObservedHpLoss||0;}
  side.lastPlayed=visiblePlayed(ctx.cards);b.ply++;b.round=1+Math.floor(b.ply/2);b.turn=other(ctx.who);
  for(const key of ['A','B'])restoreStrategyStates(b,key,{events,emit});
  b.terrain=activeTerrain(b.terrain,b.ply);
@@ -6217,13 +6270,15 @@ function completeFleetTurn(b,ctx,events){
 // Direct Support impacts are already calibrated outside the Mother/Robot
 // attack pipeline. Counter defenses can still intercept them, without adding
 // elemental modifiers or triggering the Mother-only burn/Robot-only freeze.
-function counterDirectSupportImpact(b,who,support,target,raw,events){
+function counterDirectSupportImpact(b,who,support,target,raw,events,autonomous=true){
+ const reduced=applyExpansionWeakening(support,raw,b.ply,{autonomous});raw=reduced.amount;if(reduced.reduced)events.push(emit(b,who,'robot-expansion-weaken-consume','Attacco indebolito: '+reduced.reduced+' HP',{cardId:reduced.cardId,targetId:support.id,actualReduced:reduced.reduced}));
  const defender=b.sides[other(who)],kind=target===defender.ships[0]?'part':'escort';
  const ctx={who,attackElement:support.element||b.sides[who].ships[0].element,
   counterAttackCardId:support.catalogSupportId};
  let amount=counterWallImpact(b,ctx,events,emit,discardDefense,defender,kind,target,raw);
  amount=counterPreventImpact(b,ctx,events,emit,defender,kind,target,amount);
  amount=applyRemainderContact(b,ctx,events,defender,kind,target,amount);
+ const expShield=target.robotExpansionShield;if(expShield?.untilPly>b.ply&&expShield.amount>0&&amount>0){const absorbed=Math.min(amount,expShield.amount);amount-=absorbed;expShield.amount-=absorbed;if(expShield.amount<=0)delete target.robotExpansionShield;events.push(emit(b,who,'robot-expansion-shield-absorb','Scudo Robot Attack: '+absorbed+' HP',{actualAbsorbed:absorbed,targetId:target.id,cardId:expShield.cardId}));}
  const contact=beginPeakContact(b,who,kind,target,ctx),journal=peakJournals.get(b);
  const actual=kind==='part'?limitedPeakMotherLoss(target,amount,b.ply,contact):peakLoss(contact,target.id,Math.min(target.hp,amount));
  counterAfterImpact(b,ctx,events,emit,advanceTimedComponents,defender,actual);
@@ -6248,8 +6303,9 @@ export function sacrificeIndependentFleetSupport(battle,who,supportId,nowMs=Date
  e.supportObservedHp=0;
  e.supportDeathResolved=!phoenixCopies(e)&&!e.supportSkillIds?.includes('death-storm');
  const mother=enemy.ships[0],rawDamage=Math.max(1,Math.ceil(mother.maxHp*.25));
- const damage=counterDirectSupportImpact(b,who,e,mother,rawDamage,events);
+ const damage=counterDirectSupportImpact(b,who,e,mother,rawDamage,events,false);
  mother.hp=Math.max(0,mother.hp-damage);
+ if(b.robotExpansionReview&&damage>0)enemy.weaponObservedHpLoss=(enemy.weaponObservedHpLoss||0)+damage;
  events.push(emit(b,who,'support-sacrifice',
   e.name+' si sacrifica: −'+damage+' HP alla madre avversaria',
   {supportId:e.catalogSupportId,slot:e.slot,target:'mother',damage}));
@@ -6454,7 +6510,7 @@ function resolveFleetNextTurnOnce(battle,who,order={},nowMs=0,peakJournal=null){
   const legacyRepeat=m.damageMode==='repeat-shot'&&m.deployedPly===b.ply-2||
    m.weaponProfile?.pattern==='repeat'&&m.deployedPly===b.ply-2||
    m.weaponProfile?.pattern==='magma-mortar'&&weaponFiresOnOwnTurn(m.deployedPly,b.ply,3);
-  if(!(b.robotAttackOverhaul?robotRepeatReady(m,b.ply,legacyRepeat):legacyRepeat))continue;
+  if(!(m.weaponProfile?.expansion?expansionReady(m,b.ply):b.robotAttackOverhaul?robotRepeatReady(m,b.ply,legacyRepeat):legacyRepeat))continue;
   const plan=coveredRobotPlan(b,{actor:who,cardId:m.sourceCardId,unitId:m.id,slot:m.slot,newlyPlayed:false,persistentReactivation:true},remainderTrapCanTrigger);
   if(plan&&commitRemainderTrap(b,plan,events)){side.machines=side.machines.filter(x=>x.id!==m.id);if(!m.cardDiscarded)side.discard.push(m.sourceCardId);}
  }
@@ -6561,7 +6617,7 @@ const immediateProvisionalPatterns=new Set(['incinerator','binary-overload','the
 const immediateAreaPatterns=new Set(['sweep','spread','energy-fan','ice-needle','wind-cycloreactor']);
 const immediateAreaSlugs=new Set(['sismico-tettonico','tempeste-silicee','vortici-ciclonici','spinta-eolica','boato-cosmico']);
 function immediateRobotSpec(spec){
- return spec?.type==='deployMachine'&&(['base-shot','polarity-shot','double-shot','repeat-shot','sweep-shot','energy-burst-shot','discard-attacks','sequence'].includes(spec.damageMode)||
+ return spec?.type==='deployMachine'&&(isExpansionSpec(spec)||['base-shot','polarity-shot','double-shot','repeat-shot','sweep-shot','energy-burst-shot','discard-attacks','sequence'].includes(spec.damageMode)||
   spec.weaponProfile?.nextBalanced&&immediateBalancedSlugs.has(spec.weaponProfile.slug)||
   spec.damageMode==='designed-shot'&&(spec.weaponProfile?.provisional?immediateProvisionalPatterns.has(spec.weaponProfile.pattern):
    !spec.weaponProfile?.nextBalanced&&immediateLegacyPatterns.has(spec.weaponProfile?.pattern)));
@@ -6614,7 +6670,11 @@ function playImmediateFleetCardOnce(battle,who,index,order={},nowMs=0,peakJourna
    else if(slots.length>1&&!slots.includes(selected.weaponFreezeSlot))return fail('Scelta necessaria: slot da congelare',timed.battle,timed.events);
   }
   const targets=availableFleetTargets(enemy,b.ply).filter(t=>!t.blocked&&t.hp>0);
-  if(['polarity-shot','sweep-shot'].includes(spec.damageMode)||immediateAreaSlugs.has(spec.weaponProfile?.slug)||immediateAreaPatterns.has(spec.weaponProfile?.pattern)||['eclissi-quantistica','implosore-singolarita','proiettore-olografico'].includes(spec.weaponProfile?.slug)){
+  if(isExpansionSpec(spec)&&!targets.some(t=>t.kind===selected.targetKind&&t.id===selected.targetId)){if(selected.targetKind||selected.targetId)return fail('Scegli un bersaglio avversario legale',timed.battle,timed.events);
+   const recipe=expansionRecipe(def),manual=recipe.placementTarget?.pick==='selected'||recipe.stages[0]?.actions.some(a=>a.op==='damage'&&a.target?.pick==='selected');
+   if(manual&&targets.filter(t=>t.kind==='part'||t.kind==='escort').length>1)return fail('Scegli un bersaglio avversario',timed.battle,timed.events);
+   const first=targets.find(t=>t.kind==='escort'||t.kind==='part');if(!first)return fail('Nessun bersaglio disponibile',timed.battle,timed.events);Object.assign(selected,{targetKind:first.kind,targetId:first.id});}
+  else if(['polarity-shot','sweep-shot'].includes(spec.damageMode)||immediateAreaSlugs.has(spec.weaponProfile?.slug)||immediateAreaPatterns.has(spec.weaponProfile?.pattern)||['eclissi-quantistica','implosore-singolarita','proiettore-olografico'].includes(spec.weaponProfile?.slug)){
    // Area/polarity attacks already determine their own targets.
    const fallback=targets[0];if(!fallback)return fail('Nessun bersaglio disponibile',timed.battle,timed.events);
    Object.assign(selected,{targetKind:fallback.kind,targetId:fallback.id});
@@ -6720,7 +6780,7 @@ function playImmediateFleetCardOnce(battle,who,index,order={},nowMs=0,peakJourna
     independentWeaponPowerShot:ctx.independentWeaponPower,independentWeaponShot:true,elementalShot:true},events,selected));
   }
   restoreHolographicReplica(b,ctx);
-  machine.immediateShotPly=b.ply;
+  if(machine.expansionPendingPly!==b.ply)machine.immediateShotPly=b.ply;
   side.sequentialFreshIonicSpent=ctx.provisionalFreshEnergySpent||0;
   side.sequentialDamage=(side.sequentialDamage||0)+(shot.damage||0)+(shot.escortDamage||0)+(shot.machineDamage||0)+(shot.moduleDamage||0);
   events.push(...settleIndependentSupportDamage(b,who));

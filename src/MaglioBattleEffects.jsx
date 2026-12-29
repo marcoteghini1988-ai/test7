@@ -1,3 +1,4 @@
+import {expansionSignature,expansionSound} from './robotExpansionVfx.js';
 import {reviewedJawActive,jawHapticPhase,jawPhasePlan} from './terraMetalPresentation.js';
 import {reviewedNine,reviewedNineDamage,reviewedNineAudio,preloadReviewedNine} from './robotNineMedia.js';
 import {reviewedFulmineShot,reviewedFulmineDamage} from './fulmineReviewedPolicy.js';
@@ -129,7 +130,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
  // durante i ricalcoli delle coordinate del ResizeObserver.
  useEffect(()=>{
   const timers=[],collisionKeys=new Set();let requested=false;
-  const authored=shots.filter(s=>reviewedFulmineShot(s));for(const id of new Set(authored.map(s=>s.cardId)))preloadFulmineAudio(id);const elemental=shots.filter(s=>(namedElemental(s)||reviewedNine(s))&&weaponEffectProfile(s.cardId,s)?.elementId!=='mineral');for(const id of new Set(elemental.map(s=>s.cardId)))preloadElementalAudio(id);
+  const authored=shots.filter(s=>reviewedFulmineShot(s));for(const id of new Set(authored.map(s=>s.cardId)))preloadFulmineAudio(id);const elemental=shots.filter(s=>expansionSignature(s)||(namedElemental(s)||reviewedNine(s))&&weaponEffectProfile(s.cardId,s)?.elementId!=='mineral');for(const id of new Set(elemental.map(s=>s.cardId)))preloadElementalAudio(id);
   const lance=shots.some(s=>commandLanceVariant(s.cardId)),storm=shots.some(s=>stormCapacitorVariant(s.cardId)),batch=shots.some(s=>batchWeaponVariant(s.cardId)),fire=events.some(e=>antilightVariant(e.cardId)||iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||windWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId));
   const visibility=()=>{if(document.visibilityState!=='visible'){cancelFulmineAudio();cancelElementalAudio();cancelCommandLanceSounds();cancelStormCapacitorSounds();cancelBatchWeaponSounds();cancelFireOverloadSounds();cancelThermalFireSounds();cancelFanFragmentSounds();cancelCoreTargetingSounds();cancelWaterWeaponSounds();cancelIceWeaponSounds();cancelWindWeaponSounds();cancelAntilightSounds();cancelWeaponHaptics();}};
   if(lance||storm||batch||fire||authored.length||elemental.length)document.addEventListener('visibilitychange',visibility);
@@ -143,7 +144,8 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
    if(phase==='impact'&&target&&reviewedFulmineDamage(shot))requestRobotFieldImpact(root,shot,'fulmine',weaponContactPoint(boardHullPoint(target,root.getBoundingClientRect()),shot),{phase:startedAt,target,pace,age:0});
    const pan=target&&['impact','block'].includes(phase)?(boardHullPoint(target,root.getBoundingClientRect()).x-225)/225:
     origin?(origin.x-225)/225:0;
-   if(reviewedFulmineShot(shot))playFulmineAudio(shot.cardId,phase==='impact'&&!reviewedFulmineDamage(shot)?'block':phase,pan,phase==='impact'?.57:pace>1?.30:undefined,shot);
+   if(shot.expansion){if(expansionSound(shot.cardId,phase,shot))playElementalCue(shot.cardId,phase,pan,phase==='impact'?.55:.35,shot);;}
+   else if(reviewedFulmineShot(shot))playFulmineAudio(shot.cardId,phase==='impact'&&!reviewedFulmineDamage(shot)?'block':phase,pan,phase==='impact'?.57:pace>1?.30:undefined,shot);
    else if(fulmineVfx(shot))playFulmineAudio(shot.cardId,phase,pan,pace>1?.30:undefined);
    else if(nine&&!reviewedJawActive(shot)&&reviewedNineAudio(shot.cardId,phase,shot))playElementalCue(shot.cardId,phase,pan,phase==='impact'?.59:pace>1?.30:undefined,shot);
    else if(reviewedJawActive(shot)){
@@ -166,6 +168,10 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
    if(!shot.fires&&!shot.defenseBlocked&&!shot.coreChargeLost&&!shot.energySpent)continue;
    const profile=weaponEffectProfile(shot.cardId,shot);
    if(!profile)continue;
+   if(shot.expansion){
+    const start=shotStart+(shot.delayMs||0);if(!shot.sharedSweep||shot.sweepLead)cue(profile,'fire',start,shot);
+    cue(profile,shot.defenseBlocked?'block':shot.actualDamage>0?'impact':'contact',start+profile.flightMs,shot);continue;
+   }
    if(reviewedFulmineShot(shot)){
     const start=shotStart+(shot.delayMs||0);
     if(profile.chargeMs>0&&(!shot.sharedSweep||shot.sweepLead)&&(!shot.coreChargeLost||shot.energySpent>0))cue(profile,'charge',Math.max(0,start-profile.chargeMs),shot);
@@ -301,10 +307,10 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
     if(profile.approved)return <g key={nonce+'-shot-'+index}
      className="maglio-shot magnetic-shot" data-shooter={shot.who}
      data-target-kind={shot.targetKind} data-target-id={shot.targetId}
-     data-actual-damage={shot.actualDamage} data-projectiles={profile.kind==='alloy-collision'?0:1}
+     data-actual-damage={shot.actualDamage} data-expansion-signature={shot.expansion?profile.signatureId:undefined} data-expansion-media-fallback={shot.expansion?String(profile.fixtureMediaFallback):undefined} data-projectiles={profile.kind==='alloy-collision'?0:1}
      data-origin-edge={from.edge} data-flight-ms={profile.flightMs/pace}
-     data-impact-at-ms={(start+profile.flightMs)/pace} data-projection="perspective-3d"
-     data-visible-end={shot.who==='A'?'rear':'front'} data-weapon-kind={profile.kind}
+     data-impact-at-ms={(start+profile.flightMs)/pace} data-projection={shot.expansion?'approved-raster-fixture':'perspective-3d'}
+     data-visible-end={shot.expansion?'no-directional-figure':shot.who==='A'?'rear':'front'} data-weapon-kind={profile.kind}
      data-rarity={profile.rarity} data-sequence={profile.sequence}
      data-triphase-chained={shot.triphaseChained ?? undefined} data-triphase-slot={shot.triphaseFeeds?.length?shot.machineSlot:undefined}
      data-cascade-index={shot.cascadeIndex||0} data-source-target-id={shot.sourceTargetId||''}

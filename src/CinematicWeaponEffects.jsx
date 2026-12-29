@@ -1,3 +1,4 @@
+import {expansionHullPose} from './robotExpansionVfx.js';
 import {reviewedNine,reviewedNineDamage} from './robotNineMedia.js';
 import {reviewedNineHullPose} from './robotNineField.js';
 import {reviewedFulmineShot} from './fulmineReviewedPolicy.js';
@@ -50,7 +51,7 @@ export default function CinematicWeaponEffects({paths,events=[],originalSides,sh
  useEffect(()=>{
   const element=host.current,root=element?.closest('.f3d-approved-layout');if(!root)return;
   const camera=createProjectileCamera();
-  const entries=paths.filter(p=>p.profile.approved&&p.profile.kind!=='alloy-collision'&&p.profile.elementId!=='mineral')
+  const entries=paths.filter(p=>p.profile.approved&&p.profile.kind!=='alloy-collision'&&(p.profile.elementId!=='mineral'||p.shot.expansion))
    .map(p=>prepareCinematicEntry(p,camera)).filter(Boolean);
   const recoils=events.filter(event=>event.kind==='next-weapon-recoil'&&
    event.cardId?.includes('aerial-boato-cosmico')&&event.loss?.some(item=>item.damage>0));
@@ -69,6 +70,7 @@ export default function CinematicWeaponEffects({paths,events=[],originalSides,sh
    motion:target.getAttribute('data-weapon-motion'),light:target.getAttribute('data-weapon-light'),
    hull:target.querySelector('.f3d-escort-visual')||target.querySelector('.f3d-craft-hover')||target,opacity:(target.querySelector('.f3d-escort-visual')||target.querySelector('.f3d-craft-hover')||target).style.opacity}));
   for(const entry of entries){entry.target=combatTargetElement(root,entry.shot);
+   if(entry.shot.expansion&&entry.shot.sharedSweep)entry.expansionGroupTargets=entries.filter(e=>e.shot.visualGroupId===entry.shot.visualGroupId&&e.start===entry.start).map(e=>e.to);
    if(namedElemental(entry.shot)&&entry.shot.sharedSweep)entry.authoredTargets=entries.filter(e=>e.shot.visualGroupId===entry.shot.visualGroupId&&e.start===entry.start).map(e=>e.to);
    if(entry.profile.kind===IMPACTOR&&entry.profile.boost){
     const mother=root.querySelector('[data-fleet-side="'+entry.shot.who+'"] .official-mother');
@@ -127,14 +129,14 @@ export default function CinematicWeaponEffects({paths,events=[],originalSides,sh
     for(const ship of ships){
      if(ship.target.dataset.collisionMotion)continue;
      const hit=entry.target===ship.target&&shot.fires&&!shot.defenseBlocked;
-     const pose=hit?(reviewedFulmineShot(shot)?fulmineHullPose(entry,hitAge,{reduced,grounded:ship.target.dataset.machineMobility==='grounded'}):reviewedNine(shot)?reviewedNineHullPose(p,shot,hitAge,{reduced,grounded:ship.target.dataset.machineMobility==='grounded',previous:weaponImpactHullFrame(p,shot,hitAge,{reduced})}):namedElemental(shot)?elementImpactPose(shot,hitAge,p.impactMs,{reduced,grounded:ship.target.dataset.machineMobility==='grounded',previous:weaponImpactHullFrame(p,shot,hitAge,{reduced})}):weaponImpactHullFrame(p,shot,hitAge,{reduced})):{x:0,y:0,roll:0,pitch:0,lift:0,light:0,thrust:0};
+     const pose=hit?(shot.expansion?expansionHullPose(shot,hitAge,p.impactMs,{reduced,grounded:ship.target.dataset.machineMobility==='grounded'}):reviewedFulmineShot(shot)?fulmineHullPose(entry,hitAge,{reduced,grounded:ship.target.dataset.machineMobility==='grounded'}):reviewedNine(shot)?reviewedNineHullPose(p,shot,hitAge,{reduced,grounded:ship.target.dataset.machineMobility==='grounded',previous:weaponImpactHullFrame(p,shot,hitAge,{reduced})}):namedElemental(shot)?elementImpactPose(shot,hitAge,p.impactMs,{reduced,grounded:ship.target.dataset.machineMobility==='grounded',previous:weaponImpactHullFrame(p,shot,hitAge,{reduced})}):weaponImpactHullFrame(p,shot,hitAge,{reduced})):{x:0,y:0,roll:0,pitch:0,lift:0,light:0,thrust:0};
      // Passing light has no recoil: nearby undamaged hulls simply reflect it.
      if(p.kind!==ANTILIGHT_KIND&&!reduced&&elapsed>=0&&hitAge<0&&!shot.defenseBlocked){
       const distance=Math.hypot(ship.point.x-moving.x,ship.point.y-moving.y);
       pose.light=Math.max(pose.light,.32*(1-clamp01(distance/90))**2);
      }
      if(pose.light<.004&&!pose.thrust&&!pose.x&&!pose.y)continue;
-     const current=reactions.get(ship.target),motion=hit&&hitAge>=0;
+     const current=reactions.get(ship.target),motion=hit&&hitAge>=0&&(!shot.expansion||shot.actualDamage>0);
      if(!current)reactions.set(ship.target,{...pose,color:p.glow||'#90d6ff',kind:p.kind,motion});
      else{
       // Reflections from the next round must not cancel an active recoil.
@@ -170,7 +172,7 @@ export default function CinematicWeaponEffects({paths,events=[],originalSides,sh
     if(destroyed.length){
      const death=Math.max(...destroyed.map(e=>e.start+e.profile.flightMs)),ms=age-death;
      if(ms>=0){const pose=reactions.get(ship.target)||{x:0,y:0,lift:0};
-      if(!destroyed.some(e=>isWindWeaponKind(e.profile.kind)))kineticImpact(air,{x:ship.point.x+pose.x,y:ship.point.y+pose.y+pose.lift},ms,{power:1.5,destroy:true});
+      if(!destroyed.some(e=>e.shot.expansion||isWindWeaponKind(e.profile.kind)))kineticImpact(air,{x:ship.point.x+pose.x,y:ship.point.y+pose.y+pose.lift},ms,{power:1.5,destroy:true});
       ship.hull.style.opacity=String(1-clamp01(ms/320));
      }
     }

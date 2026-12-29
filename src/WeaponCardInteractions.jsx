@@ -75,14 +75,14 @@ export default function WeaponCardInteractions({events,paths,startedAt,originalS
   }
   const defendedShots=new Set();
   for(const event of events){
-   const sourceId=event.sourceWeaponCardId||event.cardId,profile=weaponEffectProfile(sourceId);
+   const sourceId=event.sourceWeaponCardId||event.cardId,placement=['robot-placement-energy','robot-expansion-cost'].includes(event.kind),profile=weaponEffectProfile(sourceId)||(placement?{kind:'placement-energy',chargeMs:0,approved:false}:null);
    const paidTier=card(sourceId)?.effectSpec?.weaponProfile?.energyCostPerTier>0;
-   if(!profile||!profile.approved&&!paidTier)continue;
+   if(!profile||!placement&&!profile.approved&&!paidTier)continue;
    const matching=paths.filter(p=>p.shot.cardId===sourceId&&p.shot.who===event.who);
-   const first=matching[0];if(!first)continue;
+   const first=matching[0];if(!first&&!placement)continue;
    if(event.energyContributions?.length){
     const transfer=event.kind==='weapon-cascade',leg=transfer?matching.find(p=>p.shot.cascadeIndex===event.cascadeIndex):first;
-    if(!leg)continue;const at=transfer?leg.start:Math.max(0,first.start-(profile.chargeMs||0)+(profile.kind===STORM_CAPACITOR_KIND?STORM_TIMING.energyAt:profile.kind===BATCH_KINDS.mortar?-300:0));
+    if(!leg&&!placement)continue;const at=placement?Math.max(0,(first?.start||0)-(profile.chargeMs||0)):transfer?leg.start:Math.max(0,first.start-(profile.chargeMs||0)+(profile.kind===STORM_CAPACITOR_KIND?STORM_TIMING.energyAt:profile.kind===BATCH_KINDS.mortar?-300:0));
     const slot=slots.find(s=>s.dataset.fleetCardSlot===event.who+'-5');
     const participating=event.energyContributions.map(c=>c.pileIndex).join(','),cards=event.energyContributions.map(c=>c.cardId).join(',');
     const shown=[];

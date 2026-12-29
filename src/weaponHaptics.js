@@ -28,6 +28,7 @@ import {isFireOverloadKind,FIRE_OVERLOAD_KINDS} from './fireOverloadSpec.js';
 import {fireOverloadCue} from './fireOverloadAudio.js';
 export const HAPTICS_KEY='eclissi_haptics_enabled';
 export function weaponHapticPattern(kind,phase,tier=2,coreStage=1,comboBonus=false,boost=0){
+ if(kind==='robot-expansion-v1')return phase==='impact'?[16+3*tier]:phase==='block'?[8]:phase==='fire'?[6]:[];
  if(isMetalRobotKind(kind))return metalRobotHaptic(kind,phase,tier,boost);
  if(kind==='gravity-attack')return phase==='impact'?[14+4*tier]:[];
  if(kind?.startsWith('shadow-'))return shadowHaptic(kind.slice(7),phase,tier);

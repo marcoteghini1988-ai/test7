@@ -1,3 +1,4 @@
+import {EXPANSION_WEAPON_CARDS,EXPANSION_WEAPON_BY_ID} from './robotExpansionCatalog.js';
 import {approvedVillageView} from '../overhaul/villageProgression.js';
 import {ROBOT_COMBO_CARDS,ROBOT_COMBO_BY_ID} from './robotComboCards.js';
 import {GUARDIAN_COMBO_BY_ID} from '../overhaul/guardianComboCards.js';
@@ -32,11 +33,11 @@ export const NEXT_NEW_WEAPON_CARDS=Object.freeze([...APPROVED_BASE_WEAPONS,
  ...CONFIRMED_WEAPON_CARDS,...MULTI_WEAPON_CARDS,...DESIGNED_WEAPON_CARDS,
  ...CONFIRMED_TRANSFER_WEAPONS]);
 // Le Combo sono un catalogo aggiuntivo; nessuna evoluzione o acquisto automatico.
-export const NEXT_WEAPON_COLLECTION_CARDS=CURRENT_WEAPON_CARDS;
+export const NEXT_WEAPON_COLLECTION_CARDS=Object.freeze([...CURRENT_WEAPON_CARDS,...EXPANSION_WEAPON_CARDS]);
 export const NEXT_ROBOT_COMBO_COLLECTION_CARDS=ROBOT_COMBO_CARDS;
 // L'array storico resta di 69 carte per compatibilita' con i salvataggi.
 // Il registro acquistabile comprende 73 originali e 162 evoluzioni.
-export const NEXT_NEW_WEAPON_BY_ID=CURRENT_WEAPON_BY_ID;
+export const NEXT_NEW_WEAPON_BY_ID=Object.freeze({...CURRENT_WEAPON_BY_ID,...EXPANSION_WEAPON_BY_ID});
 export const MAX_WEAPON_INVENTORY_COPIES=12; // distinti dal limite di copie nel mazzo
 if(NEXT_NEW_WEAPON_CARDS.length!==69||WEAPON_BASE_CARDS.length!==73||
  EVOLVED_WEAPON_CARDS.length!==162||Object.keys(ALL_WEAPON_BY_ID).length!==235)
@@ -118,7 +119,7 @@ export function buyNextCommonCard(inventory,id){
  const cost=NEXT_CARD_COSTS[def.rarita];
  if(!Number.isInteger(cost))return {ok:false,reason:'Prezzo non valido'};
  const owned=Math.max(0,Math.floor(inventory?.owned?.[id]||0));
- if(owned>=(CURRENT_WEAPON_BY_ID[id]?MAX_WEAPON_INVENTORY_COPIES:cardCopyLimit(id)))
+ if(owned>=(NEXT_NEW_WEAPON_BY_ID[id]?MAX_WEAPON_INVENTORY_COPIES:cardCopyLimit(id)))
   return {ok:false,reason:'Limite massimo di copie già possedute'};
  if((inventory?.credits||0)<cost)return {ok:false,reason:'Crediti insufficienti'};
  const next={...inventory,owned:{...inventory.owned,[id]:owned+1},
@@ -144,7 +145,7 @@ export function evolveNextEnergyWithDuplicates(inventory,id){
   ENERGY_CARD_BY_ID[energyIdForRarity(energy.elementId,next)]);
 }
 export function evolveNextWeaponWithDuplicates(inventory,id){
- const source=CURRENT_WEAPON_BY_ID[id];
+ const source=NEXT_NEW_WEAPON_BY_ID[id];
  if(!source)return {ok:false,reason:'Carta Robot Attack inesistente'};
  return evolveCardByRarityWithDuplicates(inventory,source,next=>{
   const destination=weaponNextEvolution(source.id);
@@ -166,7 +167,7 @@ export function evolveNextCounterWithDuplicates(inventory,id){
 }
 export const NEXT_COMMON_AVAILABLE=Object.freeze([...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,
  ...ENERGY_CARDS,
- ...CURRENT_WEAPON_CARDS,...SIPHON_ATTACKS,...ELEMENTAL_TERRAIN_CARDS,...ALL_COUNTER_CARDS]);
+ ...NEXT_WEAPON_COLLECTION_CARDS,...SIPHON_ATTACKS,...ELEMENTAL_TERRAIN_CARDS,...ALL_COUNTER_CARDS]);
 
 // Exact, user-approved 80 identities excluded from every new premade deck.
 // Acquisition channel assignment is deliberately pending (do not grant them).

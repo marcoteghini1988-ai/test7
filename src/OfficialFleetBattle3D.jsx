@@ -1,3 +1,4 @@
+import RobotExpansionChoices,{hasExpansionDecision,activeExpansionOptional} from './RobotExpansionChoices.jsx';
 import {isIncarnateHeavy} from './overhaul/motherHeavyVfx.js';
 import {createRobotPresentationClock} from './fleetNext/robotPresentationClock.js';
 import {FullBleedLocale,FullBleedFace} from './FullBleedCard.jsx';
@@ -214,7 +215,7 @@ function startSession({mode,sectorNumber,bossPlanetId,bossSectorLevel,approvedEn
    mode,bossName:encounter?.kind==='boss'?encounter.name:boss?.name||null,bossId:encounter?.kind==='boss'?encounter.planetId:boss?.planetId??null,planetId:encounter?.planetId??bossPlanetId,
    sectorNumber:battleSector,seed:battleSeed,
    nowMs:Date.now(),ruleset:HP_SYNC_RULESET,newGeneratorCombat:true,
-   strategicNoDeterioration:true
+   strategicNoDeterioration:true,robotExpansionReview:true,robotEnergyReview:true
   }),escalationContext:escalation?{seriesId:escalation.seriesId,matchId:escalation.matchId,enemyMotherId:motherEnemy,motherId:owned.shipId}:null,approvedEncounterId:approved?.id||null,approvedMotherInstance:approved?{instanceId:owned.instanceId,shipId:owned.shipId,rarity:playerRarity}:null,error:''};
  }catch(e){return {battle:null,error:e?.message||'Battaglia non disponibile'};}
 }
@@ -712,6 +713,8 @@ export default function OfficialFleetBattle3D({
  const [counterSupportId,setCounterSupportId]=useState('');
  const [chosenCards,setChosenCards]=useState([]);
  const pendingImmediateOrder=useRef({});
+ const [expansionChoice,setExpansionChoice]=useState({});
+ const [expansionEnergy,setExpansionEnergy]=useState({});
  const [strategyChoices,setStrategyChoices]=useState({});
  const [character,setCharacter]=useState({});
  const [hydraPending,setHydraPending]=useState(false);
@@ -851,7 +854,8 @@ export default function OfficialFleetBattle3D({
    phases.push({events:[...reaction.events,reaction.confirmed],selected:reaction.confirmed.triggerCardId?[{id:reaction.confirmed.triggerCardId,grade:1}]:[],wasSelected:0});
   }
   setMessage('');
-  if(result.battle.ply!==battle.ply)setShowBattleCommands(false);
+  if(result.battle.ply!==battle.ply){setShowBattleCommands(false);setExpansionEnergy({});}
+  setExpansionChoice({});
   setSelectedTarget(null);
   const revealed=split.ordinary.find(event=>event.kind==='trap-reveal'||isCounter40Reveal(event));
   if(revealed)setTrapReveal({...revealed,nonce:stamp});
@@ -996,6 +1000,7 @@ export default function OfficialFleetBattle3D({
  function chooseCard(index){
   if(card(battle?.sides?.A?.hand[index])?.effectSpec?.type==='guardianCombo')primeGuardianComboAudio();
   pendingImmediateOrder.current={};
+  setExpansionChoice({});
   if(resolutionInProgress.current)return;
   const type=battle.sides.A.hand[index];
   if(chosenCards.includes(index)){
@@ -1022,6 +1027,9 @@ export default function OfficialFleetBattle3D({
    if(result.ok){showResult(result,[index]);return;}
    if(!/Scelta necessaria/.test(result.reason)){setMessage(result.reason);return;}
    setChosenCards([index]);setMessage(result.reason);return;
+  }
+  if(battle.robotExpansionReview&&hasExpansionDecision(type)&&chosenCards.length===0){
+   setChosenCards([index]);setMessage('Completa le opzioni del Robot Attack');return;
   }
   if(isImmediateFleetCard(type)&&chosenCards.length===0){
    const result=playImmediateFleetCard(battle,'A',index,{},Date.now());
@@ -1083,6 +1091,7 @@ export default function OfficialFleetBattle3D({
    {partId,hydraSlot,character,pass:battle.newGeneratorCombat?false:
      (!!(elementalPrepared&&ability?.kind==='effect')||(endTurn&&chosenCards.length===0)),
     awaitingTargetSelection:!!(fromTimeout&&awaitingTargetSelection),
+    ...(battle.robotExpansionReview?{expansionEnergy}:{}),
     activateElemental:elementalPrepared,elementalElement:element,
     elementalTargetId:attackTarget?.kind==='escort'?attackTarget.id:undefined,
     targetKind:attackTarget?.kind||'part',targetId:attackTarget?.id||partId,
@@ -1203,6 +1212,7 @@ export default function OfficialFleetBattle3D({
  }
  function chooseImmediateTarget(target){
   setSelectedTarget(target);
+  if(battle.robotExpansionReview&&chosenCards.length===1&&hasExpansionDecision(battle.sides.A.hand[chosenCards[0]])){pendingImmediateOrder.current={...pendingImmediateOrder.current,targetKind:target.kind,targetId:target.id};return;}
   if(chosenCards.length===2&&chosenCards.every(i=>ROBOT_COMBO_BY_ID[battle.sides.A.hand[i]]?.comboMode==='symbiosis')||chosenCards.length===1&&card(battle.sides.A.hand[chosenCards[0]])?.effectSpec?.type==='deployMachine')
    commitPendingImmediate({targetKind:target.kind,targetId:target.id});
  }
@@ -1626,9 +1636,10 @@ export default function OfficialFleetBattle3D({
    </div>
    {!resolving&&((showBattleCommands&&(player.commander||selectedType||forkActive||linceExtra||falcoActive||mantaActive||sharkActive||nebulaActive||stormActive||royalActive||obsidianActive||arkActive))||
     pendingCrew||chosenTypes.some(id=>card(id)?.effectSpec?.weaponProfile?.pattern==='weapon-slot-freeze')||chosenTypes.includes('counter-d08-e')||chosenTypes.some(id=>strategyChoicePrompts(battle,'A',card(id),chosenCards).length>0)||
-    (myTurn&&(eclipseChosen||eclipseNeedsGuess)))&&!ended&&<div className="live-card-inspector" role="group" aria-label="Opzioni avanzate delle carte">
+    (myTurn&&(eclipseChosen||eclipseNeedsGuess||battle.robotExpansionReview&&(chosenTypes.some(hasExpansionDecision)||activeExpansionOptional(battle).length>0))))&&!ended&&<div className="live-card-inspector" role="group" aria-label="Opzioni avanzate delle carte">
      {myTurn&&eclipseChosen&&<label>Eclissi Quantistica — turno segreto di riapparizione <select aria-label="Turno segreto di riapparizione" value={eclipseDelay} disabled={resolving} onChange={e=>{setEclipseDelay(e.target.value);if(e.target.value)commitPendingImmediate({nextEclipseTurn:Number(e.target.value)});}}><option value="">Scegli turno</option>{[1,2,3].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
      {myTurn&&eclipseNeedsGuess&&<label>Proiettile nemico nascosto — indovina il turno <select aria-label="Previsione turno avversario" value={eclipseGuess} disabled={resolving} onChange={e=>setEclipseGuess(e.target.value)}><option value="">Scegli previsione</option>{[1,2,3].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
+    {battle.robotExpansionReview&&myTurn&&(chosenTypes.some(hasExpansionDecision)||activeExpansionOptional(battle).length>0)&&<RobotExpansionChoices battle={battle} cardId={chosenTypes.find(hasExpansionDecision)} selected={expansionChoice} change={setExpansionChoice} activeEnergy={expansionEnergy} changeEnergy={(id,value)=>setExpansionEnergy(old=>({...old,[id]:value}))} commit={choice=>{const id=chosenTypes.find(hasExpansionDecision);if(id)commitPendingImmediate({...(actualTarget?{targetKind:actualTarget.kind,targetId:actualTarget.id}:{}),expansionChoices:{[id]:choice},expansionEnergy:{[id]:!!choice.optionalEnergy}});}}/>}
     {myTurn&&<CharacterChoices battle={battle} indices={chosenCards} choice={character} set={next=>{setCharacter(next);if(chosenCards.some(i=>characters[battle.sides.A.hand[i]]))commitPendingImmediate({character:next});}} play={playNow}/>}
     <div className="f3d-selected-effects">{chosenTypes.map((type,i)=><p key={type+'-'+i}>
      <b>{card(type)?.nome||card(type)?.name||type}</b>

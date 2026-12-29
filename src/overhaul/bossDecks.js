@@ -77,7 +77,7 @@ function rotateRanked(pool,scorer,seed=0){
 }
 export function buildBossDeck(planetId,override={}){
  const ctx=characteristics(planetId,override),maxTier=rarityIndex(ctx.rarity),seed=override.seed||0;
- const valid=OFFICIAL_CARD_CATALOG.filter(c=>c.pool!=='boss'&&categoryOf(c)!=='Personaggio'&&rarityIndex(c.rarita)<=maxTier);
+ const valid=OFFICIAL_CARD_CATALOG.filter(c=>!c.expansion&&c.pool!=='boss'&&categoryOf(c)!=='Personaggio'&&rarityIndex(c.rarita)<=maxTier);
  const counts={},ids=[];
  const add=(id)=>{const c=OFFICIAL_CARD_BY_ID[id];if(!c||(counts[id]||0)>=cardCopyLimit(id)||ids.length>=40)return false;ids.push(id);counts[id]=(counts[id]||0)+1;return true;};
  const catCount=category=>ids.filter(id=>categoryOf(OFFICIAL_CARD_BY_ID[id])===category).length;

@@ -1,0 +1,18 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import crypto from 'node:crypto';
+import {EXPANSION_WEAPON_CARDS,EXPANSION_WEAPON_BY_ID,EXPANSION_WEAPON_FAMILIES,EXPANSION_EDITION_BY_ID} from './fleetNext/robotExpansionCatalog.js';
+import {card,cardFacePath,cardDisplayFacePath,cardPreviewFacePath,cardCopyLimit} from './fleetNext/rules.js';
+import {weaponFamily,weaponNextEvolution,weaponAtRarity,CURRENT_WEAPON_CARDS} from './fleetNext/weaponRarityEvolutions.js';
+import {canSelectNewGeneric} from './fleetNext/nextDeckLoadout.js';
+import {fullBleedArt,fullBleedFields} from './legendaryFronts.js';import {hasCardTextLayer,localizedCardText,cardTextBasePath} from './cardTextPresentation.js';
+import {cardFrontLayout} from './cardFrontLayout.js';
+import {robotDurationTurns} from './overhaul/robotBalance.js';
+const rarities=['Comune','Rara','Epica','Leggendaria'];
+test('554 explicit editions: exact approved art in reader, hand, slot and reveal; two locales',()=>{
+ let maxLines=0;for(const c of EXPANSION_WEAPON_CARDS){const r=EXPANSION_EDITION_BY_ID[c.id];assert.equal(card(c.id),c);assert.ok(c.expansionRecipe);assert.equal(c.fixtureOnly,false);assert.ok(canSelectNewGeneric(c.id));
+ const paths=[cardFacePath(c.id),cardDisplayFacePath(c.id),cardPreviewFacePath(c.id),cardTextBasePath(c.id),fullBleedArt(c.id)];assert.equal(new Set(paths).size,1,c.id);const path=paths[0];assert.ok(path?.endsWith(c.id+'.webp'));const local=(process.env.ECLISSI_ROBOT_ART_DIR||'public/assets/fleet-weapon-fronts/robot-attack/expansion-v1')+'/'+c.id+'.webp';assert.match(r.artSha256,/^[a-f0-9]{64}$/);if(process.env.ECLISSI_ROBOT_ART_DIR||fs.existsSync(local))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(local)).digest('hex'),r.artSha256,c.id);
+ assert.ok(hasCardTextLayer(c.id));for(const locale of ['it','en']){const f=fullBleedFields(c.id,locale),t=localizedCardText(c,locale);assert.ok(f&&t);assert.equal(f.locale,locale,c.id);const source=locale==='it'?r.italian:r.english;assert.deepEqual(f.lines,source.lines,c.id);assert.equal(f.primary,source.primary,c.id);assert.equal(f.cost,source.cost,c.id);assert.equal(f.duration,source.duration,c.id);assert.equal(f.tier,rarities.indexOf(c.rarita));assert.ok(f.fixed);assert.ok(f.lines.length<=5,c.id+' '+locale+' line overflow');maxLines=Math.max(maxLines,f.lines.length);const slots=cardFrontLayout(f);assert.equal(slots.filter(s=>['effect','exception','extra','bonus','remain'].includes(s.slot)).length,f.lines.length,c.id);assert.equal(cardFrontLayout(f,true).find(s=>s.slot==='primary').value,source.primary);}
+ assert.equal(cardCopyLimit(c.id),[5,4,3,2][rarities.indexOf(c.rarita)]);assert.equal(robotDurationTurns(c.id,c.effectSpec.durationTurns),r.durationTurns);
+ }assert.equal(EXPANSION_WEAPON_CARDS.length,554);assert.equal(CURRENT_WEAPON_CARDS.length,310);assert.equal(maxLines,5);
+});
+test('209 families and exact contiguous rarity edges; no unplanned editions',()=>{let edges=0,terminal=0,exclusive=0;for(const [id,f] of Object.entries(EXPANSION_WEAPON_FAMILIES)){assert.equal(f[0].id,id);if(f.length===1){assert.equal(f[0].rarita,'Leggendaria');exclusive++;}for(let i=0;i<f.length;i++){let c=f[i];assert.equal(weaponFamily(c.id),f);assert.equal(weaponAtRarity(c.id,c.rarita),c);if(i+1<f.length){assert.equal(rarities.indexOf(f[i+1].rarita),rarities.indexOf(c.rarita)+1);assert.equal(weaponNextEvolution(c.id),f[i+1]);edges++;}else{assert.equal(weaponNextEvolution(c.id),null);terminal++;}if(i)assert.equal(c.evolutionOf,f[i-1].id);}}
+ assert.deepEqual([edges,terminal,exclusive],[345,209,47]);});
