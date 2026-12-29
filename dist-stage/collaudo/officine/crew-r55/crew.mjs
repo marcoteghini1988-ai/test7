@@ -75,10 +75,10 @@ const cache=new Map(), staff=new Map();
 let luceMeta;
 async function luceAtlas(side){
  luceMeta??=fetch(new URL('./r147-luce/frames.json',import.meta.url),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Luce motion manifest');return r.json()});
- const meta=await luceMeta;const part=meta.frames[side];if(!part||part.frames.length!==245||meta.resolution[0]!==288||meta.resolution[1]!==384)throw Error('Luce motion frames');
+ const meta=await luceMeta;const part=meta.frames[side];if(!part||part.frames.length!==245||!([[288,384],[504,672]].some(([w,h])=>meta.resolution[0]===w&&meta.resolution[1]===h)))throw Error('Luce motion frames');
  const warm=await window.__eclissiR147LuceWorkshopWarm;let img=warm?.[side];if(!img){img=new Image();img.src=new URL('./r147-luce/'+part.file,import.meta.url).href;await img.decode();}
  if(img.naturalWidth!==part.size[0]||img.naturalHeight!==part.size[1])throw Error('Luce motion atlas');
- return {img,factor:2,art:'r147',refined:true,frames:part.frames,resolution:meta.resolution};
+ return {img,factor:meta.resolution[0]/DATA.width,art:'r147',refined:true,frames:part.frames,resolution:meta.resolution};
 }
 // R160: native 448×600 whole-body renders, marine workwear and measured room perspective.
 let acquaMeta;
@@ -98,10 +98,10 @@ async function r158WorkshopAtlas(city,side){
  const registry=await r158WorkshopManifest;if(!registry?.cities?.includes(city))return null;
  const folder=new URL('./r158-native/'+city+'/',import.meta.url);
  const meta=await fetch(new URL('frames.json',folder),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Registro tecnico HD');return r.json()});
- const part=meta.frames?.[side];if(!part||part.frames.length!==245||meta.resolution[0]!==336||meta.resolution[1]!==448)throw Error('Cel tecnico HD non valido');
+ const part=meta.frames?.[side];if(!part||part.frames.length!==245||!([[336,448],[504,672]].some(([w,h])=>meta.resolution[0]===w&&meta.resolution[1]===h)))throw Error('Cel tecnico HD non valido');
  let img;for(let attempt=0;attempt<3;attempt++){img=new Image();img.src=new URL(part.file,folder).href;try{await img.decode();break}catch(error){if(attempt===2)throw error;await new Promise(r=>setTimeout(r,200*(attempt+1)));}}
  if(img.naturalWidth!==part.size[0]||img.naturalHeight!==part.size[1])throw Error('Atlante tecnico HD non valido');
- return {img,factor:336/DATA.width,art:'r158',refined:true,frames:part.frames,resolution:meta.resolution};
+ return {img,factor:meta.resolution[0]/DATA.width,art:'r158',refined:true,frames:part.frames,resolution:meta.resolution};
 }
 const workFrames=DATA.clips.work.length, workMS=workFrames*1000/DATA.fps;
 const metres=(name)=>DATA.clips[name].at(-1).dx;
