@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tools/r196-fragment-rewards.mjs . qa-r196-fragment
+      - run: node tools/r196-fragment-rewards.mjs dist-stage qa-r196-fragment
       - uses: actions/upload-artifact@v4
         if: always()
         with:

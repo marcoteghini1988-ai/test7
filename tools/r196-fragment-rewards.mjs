@@ -194,7 +194,8 @@ try{
  await safeTap(chests+'[data-kind="prisms"],'+chests+'[data-chest="island-0"]',60000);await wait(()=>code(`!!d.querySelector('${host} .f1-resources[data-r80-delivery=earned]')`),'actual prisms receipt',60000);await capture('02-prisms');
  rec.prismArrival=await rewardDone('inventory',1);await wait(async()=> (await actual()).chests[0].claimed==='true','empty prism chest');assert.equal((await actual()).chests[0].disabled,true);await capture('03-empty-prism');
  await safeTap(chests+'[data-kind="pack"],'+chests+'[data-chest="island-1"]',60000);await safeTap(pack,60000);
- await safeTap(host+' .seal-pull',60000);await safeTap(host+' .tray-pull',60000);
+ async function pull(sel,dx,dy){const p=await wait(()=>touchRect(sel),sel,60000);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:p.x,y:p.y,id:1}]});for(let i=1;i<=16;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:p.x+dx*i/16,y:p.y+dy*i/16,id:1}]});await sleep(25);}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
+ await pull(host+' .seal-pull',100,0);await pull(host+' .tray-pull',0,130);
  await wait(async()=> (await actual()).cards.length===5,'actual five official cards',60000);const got=await actual();assert.equal(new Set(got.cards.map(c=>c.id)).size,5);assert.deepEqual(got.cards.map(c=>c.rarity),['Comune','Comune','Rara','Rara','Epica']);
  for(let i=0;i<5;i++){const sel=host+' .f1-card[data-girata="false"]';await safeTap(sel,60000);await sleep(220);}
  await capture('04-cards');rec.cardArrival=await rewardDone('assetto',5);await wait(async()=> (await actual()).chests.every(e=>e.claimed==='true'&&e.disabled),'both empty chests',15000);
