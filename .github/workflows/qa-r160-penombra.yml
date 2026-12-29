@@ -1,0 +1,39 @@
+name: QA R160 Penumbra native contact
+on:
+  push:
+    branches: [qa/r160-penombra-contact]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r160-penombra
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Materialize isolated runtime overlay
+        run: |
+          mkdir -p overlay/campagna/centrali
+          curl -fsSL --retry 4 https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/9e5f837aa05c01c74403246b117753bb2ace93be/dist-stage/asset-map.json -o overlay/asset-map.json
+          curl -fsSL --retry 4 https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/9e5f837aa05c01c74403246b117753bb2ace93be/dist-stage/campagna/centrali/r134-crew.mjs -o overlay/campagna/centrali/r134-crew.mjs
+          python scripts/staging/r160-penombra/install.py overlay/campagna/centrali/r134-crew.mjs
+          sha256sum overlay/campagna/centrali/r134-crew.mjs
+      - name: Real game through Home and both Penumbra rooms
+        env:
+          QA_BASE: 9e5f837aa05c01c74403246b117753bb2ace93be
+          R158_CITY: ombra
+          R158_WIDTH: ${{ matrix.width }}
+        run: node scripts/staging/r160-penombra/qa-all-centrals.mjs overlay evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r160-penombra-${{ matrix.width }}
+          path: evidence
