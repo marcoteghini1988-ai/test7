@@ -1,7 +1,7 @@
-name: R158 Fuoco central native HD verification
+name: R158 Terra central native HD verification
 on:
   push:
-    branches: [qa/r158-fuoco-central-native]
+    branches: [qa/r158-terra-central-native]
 permissions:
   contents: read
 jobs:
@@ -19,28 +19,28 @@ jobs:
           HEAD: ${{ github.sha }}
         run: |
           r=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
-          mkdir -p dist-stage/campagna/centrali candidate/campagna/centrali/r158-native/fuoco/art
+          mkdir -p dist-stage/campagna/centrali candidate/campagna/centrali/r158-native/terra/art
           mkdir -p dist-stage/campagna/centrali/r158-native
           for p in asset-map.json campagna/centrali/r134-crew.mjs campagna/centrali/r158-native/manifest.json; do curl --retry 4 -fsSL "$r/$BASE/dist-stage/$p" -o "dist-stage/$p"; done
           for role in crediti energia; do
-            curl --retry 4 -fsSL "$r/$HEAD/qa-r158-central/assets/motion-$role.json" -o "candidate/campagna/centrali/r158-native/fuoco/motion-$role.json"
-            for i in {0..10}; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158-central/assets/art/fuoco-$role-$i.webp" -o "candidate/campagna/centrali/r158-native/fuoco/art/fuoco-$role-$i.webp"; done
+            curl --retry 4 -fsSL "$r/$HEAD/qa-r158-central/assets/motion-$role.json" -o "candidate/campagna/centrali/r158-native/terra/motion-$role.json"
+            for i in {0..10}; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158-central/assets/art/terra-$role-$i.webp" -o "candidate/campagna/centrali/r158-native/terra/art/terra-$role-$i.webp"; done
           done
           for p in install-central.py qa-all-centrals.mjs; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158-central/$p" -o "$p"; done
           python install-central.py dist-stage candidate
           node --check dist-stage/campagna/centrali/r134-crew.mjs
           node --check qa-all-centrals.mjs
-          sha256sum dist-stage/campagna/centrali/r134-crew.mjs dist-stage/campagna/centrali/r158-native/fuoco/art/* > manifest.txt
+          sha256sum dist-stage/campagna/centrali/r134-crew.mjs dist-stage/campagna/centrali/r158-native/terra/art/* > manifest.txt
       - name: Native actual city entry, both central rooms, contact and improvement
         env:
-          R158_CITY: fuoco
+          R158_CITY: terra
           R158_WIDTH: ${{ matrix.width }}
           QA_BASE: 85eed5ffe21c5f5e9d24a2b3dd0273ad1f1000a9
         run: node qa-all-centrals.mjs dist-stage native-out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r158-fuoco-central-${{ matrix.width }}
+          name: r158-terra-central-${{ matrix.width }}
           path: |
             native-out/
             manifest.txt
