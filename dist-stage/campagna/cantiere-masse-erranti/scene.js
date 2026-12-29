@@ -63,7 +63,7 @@ function open({onClose}={}){
  const cue=mk('div','gvcs-cue');cue.setAttribute('role','status');
  const panel=mk('section','gvcs-panel');panel.hidden=true;panel.setAttribute('aria-label','Interazione');d.append(view,header,footer,cue,panel);document.body.append(d);
  let rewards;const activeRewards=()=>mode==='lower'&&!d.dataset.boarding&&!panelMode;
- import(new URL('../../r156-fragment-rewards.mjs',base)).then(({mountFragmentRewards})=>{if(!d.isConnected)return;rewards=mountFragmentRewards({city:'gravita',dialog:d,host:lowerScene,positions:[[29,83,27],[64,84,27]],active:activeRewards});rewards.refresh();}).catch(error=>console.error('R156 gravita',error));
+ const r176RewardReady=import(new URL('../../r156-fragment-rewards.mjs',base)).then(({mountFragmentRewards})=>{if(!d.isConnected)return;rewards=mountFragmentRewards({city:'gravita',dialog:d,host:lowerScene,positions:[[29,83,27],[64,84,27]],active:activeRewards,retainDuringTravel:()=>mode==='moving'||!!d.dataset.boarding});rewards.refresh();return rewards.whenReady();}).catch(error=>{console.error('R156 gravita',error);return false;});
  let hudResize;try{const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;if(hdr&&frame){const resize=()=>d.style.setProperty('--gvcs-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');hudResize=new ResizeObserver(resize);hudResize.observe(hdr);hudResize.observe(frame);resize()}}catch{}
  function play(name,v=.35,loop=false){try{if(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden)return;activeAudio?.pause();activeAudio=new Audio(new URL('../../../fulmine/frammento/'+name+'.ogg',base));activeAudio.volume=v;activeAudio.loop=loop;void activeAudio.play().catch(()=>{})}catch{}}
  function message(t){cue.textContent=t}
@@ -120,7 +120,7 @@ function open({onClose}={}){
 
  async function travel(target){
   if(rewards?.busy()||chestAnimating||panelMode||!s.unlocked||gateOpening||mode==='moving'||target===mode||d.dataset.boarding)return;
-  d.dataset.boarding='true';
+  d.dataset.boarding='true';update();if(!await r176RewardReady||!d.isConnected){delete d.dataset.boarding;if(d.isConnected){update();message('I forzieri non sono ancora pronti. Riprova.');}return;}
   const from=mode,outbound=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
   const ramp=(t,a,b)=>smooth((t-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
   const source=from==='upper'?upperScene:lowerScene,destination=outbound?lowerScene:upperScene;

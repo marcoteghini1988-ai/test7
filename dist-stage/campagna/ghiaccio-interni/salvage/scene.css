@@ -109,3 +109,6 @@ dialog.castello-scene button.castello-btn,dialog.ghiaccio-turbine .iturb-action,
 .ghiaccio-turbine .iturb-r164-art{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .ghiaccio-turbine .iturb-chest::before{content:"";position:absolute;z-index:-1;left:4%;right:4%;height:10%;bottom:-1%;border-radius:50%;background:radial-gradient(ellipse,#0b0b0dd4 0%,#11172266 45%,transparent 73%);filter:blur(1px);pointer-events:none}
 .ghiaccio-turbine .iturb-letter{top:54%;pointer-events:none}
+
+/* Hold the actual departure platform behind the hidden first camera frame. */
+.ghiaccio-turbine[data-mode=moving][data-r176-from=lower] .iturb-lower-scene{opacity:1}.ghiaccio-turbine[data-mode=moving][data-r176-from=lower] .iturb-upper-scene{opacity:0}

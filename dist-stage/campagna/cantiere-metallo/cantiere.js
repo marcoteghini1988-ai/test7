@@ -45,7 +45,7 @@ function MetalloTrackR3(shaftView,shaft,lower,upper){
  const c=Object.assign(document.createElement('canvas'),{className:'mc-track-render'});c.hidden=true;c.setAttribute('aria-hidden','true');shaftView.insertBefore(c,shaftView.lastElementChild);
  const gl=c.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
  const fallback=Object.assign(document.createElement('canvas'),{className:'mc-track-render'});fallback.hidden=true;fallback.setAttribute('aria-hidden','true');shaftView.insertBefore(fallback,shaftView.lastElementChild);
- const ctx=fallback.getContext('2d',{alpha:false});let fallbackPortal=null;
+ const ctx=fallback.getContext('2d',{alpha:false});let fallbackPortal=null,upperRoomCanvas=null;
  function paint2D(distance,forward,now){
   if(!ctx||!images.every(i=>i.complete&&i.naturalWidth)||!lower.naturalWidth||!upper.naturalWidth||!door.naturalWidth)return false;
   fallback.hidden=false;c.hidden=true;if(now-last<25)return true;last=now;
@@ -61,10 +61,10 @@ function MetalloTrackR3(shaftView,shaft,lower,upper){
   const [floor,left,right,ceiling]=images;
   ctx.fillStyle='#1c130b';ctx.fillRect(0,0,w,h);
   const a=f*half/end,top=cy-f*(ceil-eye)/end,bt=cy+f*eye/end;
-  const endArt=fallbackPortal[forward?0:1],t=Math.max(0,Math.min(1,(distance-.94)/.06)),gap=.22*t*t*(3-2*t);
+  const endArt=fallbackPortal[forward?0:1],t=Math.max(0,Math.min(1,(distance-.94)/.06)),gap=.22*t*t*(3-2*t);if(!forward&&gap>0)fallback.dataset.r176Portal='authored-room';
   if(forward||gap===0)ctx.drawImage(endArt,cx-a,top,2*a,bt-top);
   else{const panel=(.5-gap)*2*a,srcw=(.5-gap)*1024;
-   ctx.fillStyle='#100c08';ctx.fillRect(cx-a,top,2*a,bt-top);
+   ctx.drawImage(upperRoomCanvas||roomPortal(upper),cx-a,top,2*a,bt-top);
    ctx.drawImage(endArt,gap*1024,0,srcw,1024,cx-a,top,panel,bt-top);
    ctx.drawImage(endArt,512,0,srcw,1024,cx+2*a*gap,top,panel,bt-top);
   }
@@ -92,7 +92,7 @@ function MetalloTrackR3(shaftView,shaft,lower,upper){
  precision highp float;
  uniform vec2 size;
  uniform float position, direction, opening;
- uniform sampler2D floorArt,leftArt,rightArt,ceilingArt,portal;
+ uniform sampler2D floorArt,leftArt,rightArt,ceilingArt,portal,upperRoom;
  void main(){
   vec2 pixel=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y);
   float f=min(size.x*.89,size.y*.45);
@@ -116,7 +116,7 @@ function MetalloTrackR3(shaftView,shaft,lower,upper){
    float u=p.x/(halfWidth*2.)+.5;
    if(direction<0. && opening>0.){
     float gap=.22*opening;
-    if(abs(u-.5)<gap) col=vec3(.045,.033,.025);
+    if(abs(u-.5)<gap) col=texture2D(upperRoom,vec2(u,vertical)).rgb;
     else col=texture2D(portal,vec2(u+(u<.5?gap:-gap),vertical)).rgb;
    } else col=texture2D(portal,vec2(u,vertical)).rgb;
   }
@@ -130,6 +130,10 @@ function MetalloTrackR3(shaftView,shaft,lower,upper){
  function shader(type,source){const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
  function tex(image,unit,repeat){gl.activeTexture(gl.TEXTURE0+unit);const t=gl.createTexture();textures.push(t);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.generateMipmap(gl.TEXTURE_2D);return t}
  function portal(image){const b=document.createElement('canvas');b.width=b.height=1024;const g=b.getContext('2d');g.imageSmoothingQuality='high';const w=image.naturalWidth,h=image.naturalHeight;if(image===lower){g.drawImage(image,w*.12,h*.12,w*.76,h*.435,0,0,1024,1024)}else{g.fillStyle='#25211d';g.fillRect(0,0,1024,1024);g.drawImage(door,0,0,512,1024);g.save();g.translate(1024,0);g.scale(-1,1);g.drawImage(door,0,0,512,1024);g.restore()}return b}
+ // Behind the moving metal panels is the actual registered destination, not a
+ // black fill. Keep its original aspect in the square portal texture.
+ function roomPortal(image){const b=document.createElement('canvas');b.width=b.height=1024;const g=b.getContext('2d');g.imageSmoothingQuality='high';const w=image.naturalWidth||image.width,h=image.naturalHeight||image.height,side=Math.min(w*.92,h*.62),x=(w-side)/2,y=Math.max(0,Math.min(h-side,h*.28));g.drawImage(image,x,y,side,side,0,0,1024,1024);return b;}
+ function setUpperRoom(image){upperRoomCanvas=roomPortal(image||upper);shaftView.dataset.r176RoomPose=image?.dataset?.r176Pose||'room';if(ready&&!failed&&textures[6]){try{gl.activeTexture(gl.TEXTURE0+6);gl.bindTexture(gl.TEXTURE_2D,textures[6]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,upperRoomCanvas);gl.generateMipmap(gl.TEXTURE_2D);}catch{}}}
  function prep(){
   if(ready||failed||dead)return ready;
   if(!images.every(i=>i.complete&&i.naturalWidth)||!lower.naturalWidth||!upper.naturalWidth||!door.naturalWidth)return false;
@@ -138,8 +142,8 @@ function MetalloTrackR3(shaftView,shaft,lower,upper){
    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
    gl.useProgram(program);gl.deleteShader(a);gl.deleteShader(b);
    vertex=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vertex);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const attr=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
-   ['size','position','direction','opening','floorArt','leftArt','rightArt','ceilingArt','portal'].forEach(n=>uniforms[n]=gl.getUniformLocation(program,n));images.forEach((i,j)=>tex(i,j,true));
-   tex(portal(lower),4,false);tex(portal(upper),5,false);
+   ['size','position','direction','opening','floorArt','leftArt','rightArt','ceilingArt','portal','upperRoom'].forEach(n=>uniforms[n]=gl.getUniformLocation(program,n));images.forEach((i,j)=>tex(i,j,true));
+   tex(portal(lower),4,false);tex(portal(upper),5,false);tex(upperRoomCanvas||roomPortal(upper),6,false);gl.uniform1i(uniforms.upperRoom,6);
    ['floorArt','leftArt','rightArt','ceilingArt'].forEach((n,j)=>gl.uniform1i(uniforms[n],j));ready=true;
   }catch(e){failed=true;console.warn('Cantiere HD non disponibile',e)}
   return ready
@@ -150,10 +154,10 @@ function MetalloTrackR3(shaftView,shaft,lower,upper){
   const bounds=shaftView.getBoundingClientRect(),D=Math.min(1.7,window.devicePixelRatio||1,1440/Math.max(bounds.width,bounds.height));
   const w=Math.max(2,Math.round(bounds.width*D)),h=Math.max(2,Math.round(bounds.height*D));
   if(c.width!==w||c.height!==h){c.width=w;c.height=h}gl.viewport(0,0,w,h);
-  gl.uniform2f(uniforms.size,w,h);gl.uniform1f(uniforms.position,forward?1.8+distance*23.9:26.2-distance*23.9);gl.uniform1f(uniforms.direction,forward?1:-1);const t=Math.max(0,Math.min(1,(distance-.94)/.06));gl.uniform1f(uniforms.opening,t*t*(3-2*t));gl.uniform1i(uniforms.portal,forward?4:5);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true
+  gl.uniform2f(uniforms.size,w,h);gl.uniform1f(uniforms.position,forward?1.8+distance*23.9:26.2-distance*23.9);gl.uniform1f(uniforms.direction,forward?1:-1);const t=Math.max(0,Math.min(1,(distance-.94)/.06));gl.uniform1f(uniforms.opening,t*t*(3-2*t));if(!forward&&t>0)c.dataset.r176Portal='authored-room';gl.uniform1i(uniforms.portal,forward?4:5);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true
  }
  c.addEventListener('webglcontextlost',event=>{event.preventDefault();failed=true;ready=false;c.hidden=true});
- return{paint,reset(){c.hidden=true;fallback.hidden=true;last=-Infinity},destroy(){dead=true;if(gl){textures.forEach(t=>gl.deleteTexture(t));if(vertex)gl.deleteBuffer(vertex);if(program)gl.deleteProgram(program)}c.remove();fallback.remove()}}
+ return{paint,setUpperRoom,reset(){c.hidden=true;fallback.hidden=true;last=-Infinity},destroy(){dead=true;if(gl){textures.forEach(t=>gl.deleteTexture(t));if(vertex)gl.deleteBuffer(vertex);if(program)gl.deleteProgram(program)}c.remove();fallback.remove()}}
 }
 
 function open({onClose}={}){
@@ -174,11 +178,11 @@ function open({onClose}={}){
  const cue=mk('div','mc-cue');cue.setAttribute('role','status');
  const panel=mk('section','mc-panel');panel.hidden=true;panel.setAttribute('aria-label','Interazione');d.append(view,header,footer,cue,panel);document.body.append(d);
  // R156 — cache rewards only at destination, independent of the three letters.
- void import(new URL('../../r156-fragment-rewards.mjs',base).href).then(m=>{
+ const r176RewardReady=import(new URL('../../r156-fragment-rewards.mjs',base).href).then(m=>{
    if(!d.isConnected)return;
-   fragmentRewards=m.mountFragmentRewards({city:'metallo',dialog:d,host:lowerScene,positions:[[33,75,18],[67,75,18]],active:()=>mode==='lower'&&s.unlocked&&!panelMode&&!d.dataset.boarding});
-   fragmentRewards.refresh();
- }).catch(e=>console.warn('R156 metallo reward scene not ready',e));
+   fragmentRewards=m.mountFragmentRewards({city:'metallo',dialog:d,host:lowerScene,positions:[[33,75,18],[67,75,18]],active:()=>mode==='lower'&&s.unlocked&&!panelMode&&!d.dataset.boarding,retainDuringTravel:()=>mode==='moving'||!!d.dataset.boarding});
+   fragmentRewards.refresh();return fragmentRewards.whenReady();
+ }).catch(e=>{console.warn('R156 metallo reward scene not ready',e);return false;});
  let hudResize;try{const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;if(hdr&&frame){const resize=()=>d.style.setProperty('--mc-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');hudResize=new ResizeObserver(resize);hudResize.observe(hdr);hudResize.observe(frame);resize()}}catch{}
  function play(name,v=.35,loop=false){try{if(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden)return;activeAudio?.pause();activeAudio=new Audio(new URL('../../../fulmine/frammento/'+name+'.ogg',base));activeAudio.volume=v;activeAudio.loop=loop;void activeAudio.play().catch(()=>{})}catch{}}
  function message(t){cue.textContent=t}
@@ -186,9 +190,9 @@ function open({onClose}={}){
  function panelClose(){panelMode='';panel.hidden=true;panel.replaceChildren();update()}
  function dismiss(label='Chiudi'){panel.append(btn(label,panelClose,'mc-action mc-quiet'))}
  function update(){
-  d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);let upstairs=mode==='upper',can=!panelMode&&mode!=='moving';
+  d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);let upstairs=mode==='upper',can=!panelMode&&!d.dataset.boarding&&mode!=='moving';
   upperScene.inert=!upstairs;lowerScene.inert=mode!=='lower';upperScene.setAttribute('aria-hidden',String(!upstairs));lowerScene.setAttribute('aria-hidden',String(mode!=='lower'));
-  exit.hidden=!upstairs;exit.disabled=!upstairs;footer.hidden=!upstairs||s.count>=5||!!panelMode;count.textContent=s.count+' / 5 amici';
+  exit.hidden=!upstairs;exit.disabled=!upstairs||!!d.dataset.boarding;footer.hidden=!upstairs||s.count>=5||!!panelMode;count.textContent=s.count+' / 5 amici';
   lock.hidden=!upstairs||s.unlocked;lock.disabled=!can;
   chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);window.EclissiRigidChests.attach(b,'metallo',b.querySelector('.mc-closed').src,b.querySelector('.mc-open').src,yes,b.querySelector('.mc-letter'));b.querySelector('.mc-letter').textContent=yes?s.code[i]:'';b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
   lift.hidden=mode==='moving';lift.disabled=!can||!s.unlocked;
@@ -215,9 +219,11 @@ function open({onClose}={}){
   panel.style.visibility='hidden';panelOpen('lock','Lucchetto a combinazione','Scorri le rotelle.');
   void import(new URL('../campagna/r163-combination-lock.mjs',document.baseURI).href).then(m=>{if(panelMode!=='lock'||!panel.isConnected){panel.style.removeProperty('visibility');return}m.mountCombination({panel,root:d,letters:thresholds.map((t,i)=>s.count>=t?s.code[i]:null),code:s.code,ready:()=>s.count===5,active:()=>panelMode==='lock',onCancel:panelClose,onSuccess:()=>{s.unlocked=true;persist(s);panelClose();lock.hidden=false;d.dataset.release='true';timer=setTimeout(()=>{delete d.dataset.release;update()},reduce.matches?20:800);}})}).catch(e=>{panel.style.removeProperty('visibility');panelClose();console.warn(e)});
  }
- function travel(target){
-  if(fragmentRewards?.busy()||panelMode||!s.unlocked||mode==='moving'||target===mode)return;
+ async function travel(target){
+  if(fragmentRewards?.busy()||panelMode||!s.unlocked||mode==='moving'||target===mode||d.dataset.boarding)return;
+  d.dataset.boarding='true';update();if(!await r176RewardReady||!d.isConnected){delete d.dataset.boarding;if(d.isConnected){update();message('I forzieri non sono ancora pronti. Riprova.');}return;}
   const from=mode,down=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+  if(!down){const saved=chests.map(b=>b.hidden);try{const m=await import(new URL('../../r156-fragment-rewards.mjs',base).href);await upper.decode();chests.forEach(b=>b.hidden=false);track.setUpperRoom(m.captureRegisteredLanding(upper,upperScene,'.mc-chest canvas,.mc-letter'));}catch{try{track.setUpperRoom(upper)}catch{}}finally{chests.forEach((b,i)=>b.hidden=saved[i]);}}
   d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;
   message(down?'Viaggio verso il deposito nascosto':'Ritorno verso il Cantiere del Rottame');
   const start=performance.now(),duration=reduce.matches?100:8200;
@@ -242,12 +248,12 @@ function open({onClose}={}){
    if(t<1){rideFrame=requestAnimationFrame(tick);return;}
    window.__eclissiR82Local.stop(d,"hoist");activeAudio?.pause();window.__eclissiR82Local.play(d,"brake",.4);shaftView.hidden=true;shaftView.style.opacity='';track.reset();
    for(const el of [upper,lower,upperScene,lowerScene]){el.style.opacity='';el.style.transform='';}
-   delete d.dataset.rideProgress;mode=target;update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
+   delete d.dataset.rideProgress;delete d.dataset.boarding;mode=target;update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
   }
   play('incastro',.17);tick(start);
  }
- function takeGem(){if(mode!=='lower'||panelMode||fragmentRewards?.busy()||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Metallo','Il frammento apre la serratura speciale del Caveau delle Leghe.');panel.append(art('gemma-speciale','mc-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
- function close(){if(mode!=='upper'||panelMode)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();fragmentRewards?.dispose();track.destroy();d.remove();opened=false;onClose?.()}
+ function takeGem(){if(d.dataset.boarding||mode!=='lower'||panelMode||fragmentRewards?.busy()||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Metallo','Il frammento apre la serratura speciale del Caveau delle Leghe.');panel.append(art('gemma-speciale','mc-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
+ function close(){if(mode!=='upper'||panelMode||d.dataset.boarding)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();fragmentRewards?.dispose();track.destroy();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(panelMode)panelClose();else close()});d.showModal();update();exit.focus({preventScroll:true});return true;
 }
 window.MetalloCantiere=Object.freeze({open,get opened(){return opened}});
