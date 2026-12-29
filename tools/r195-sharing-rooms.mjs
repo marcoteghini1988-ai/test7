@@ -67,12 +67,13 @@ try{
   await shot(city+'-closed');
   const openedSelector=i=>selector+'[data-chest="'+i+'"]';
   // Acqua data attribute names differ, select first three visible chest buttons.
-  const touch=async i=>{let chosen=await point(openedSelector(i));if(!chosen){const sel=await ev(`(()=>{const e=Array.from(document.querySelectorAll(${JSON.stringify(selector)})).filter(e=>!e.hidden)[${i}];if(!e)return null;const r=e.getBoundingClientRect();for(let x=r.x+8;x<r.right-5;x+=9)for(let y=r.y+8;y<r.bottom-5;y+=9)if(e.contains(document.elementFromPoint(x,y)))return{x,y};return null})()`);chosen=sel;}assert.ok(chosen,'native chest touch point '+city+'/'+i);await tap(chosen);};
+  const touch=async i=>{const attempt=async()=>{for(const title of ['Continua','Entra in città']){const dlg=await named(title);if(dlg){await tap(dlg);await sleep(250);}}let chosen=await point(openedSelector(i));if(!chosen){const sel=await ev(`(()=>{const e=Array.from(document.querySelectorAll(${JSON.stringify(selector)})).filter(e=>!e.hidden)[${i}];if(!e||e.disabled)return null;const r=e.getBoundingClientRect();for(let x=r.x+8;x<r.right-5;x+=9)for(let y=r.y+8;y<r.bottom-5;y+=9)if(e.contains(document.elementFromPoint(x,y)))return{x,y};return null})()`);chosen=sel;}return chosen;};const chosen=await wait(attempt,'native chest touch point '+city+'/'+i,30000);await tap(chosen);};
   for(let i=0;i<3;i++){
    await touch(i);
+   for(let retry=0;retry<3&&!await ev(`window.EclissiShareKeys.claimed('letter:${city}:${i+1}')`);retry++){await sleep(750);if(!await ev(`window.EclissiShareKeys.claimed('letter:${city}:${i+1}')`))await touch(i);}
    await wait(()=>ev(`window.EclissiShareKeys.claimed('letter:${city}:${i+1}')`),'actual wallet spent');
    await wait(()=>ev(`JSON.parse(localStorage.getItem(${JSON.stringify(key)})||'{}').count===${counts[i]}`),'persisted letter');
-   await sleep(2200);await shot(city+'-open-'+i);
+   await sleep(3500);await shot(city+'-open-'+i);
   }
   assert.equal((await ev('window.EclissiShareKeys.snapshot()')).spent-before.spent,30);
   assert.equal(await ev("Array.from(document.querySelectorAll('dialog[open] button')).some(b=>/simula|azzera|ripristina prova|amico/i.test(b.textContent))"),false);
