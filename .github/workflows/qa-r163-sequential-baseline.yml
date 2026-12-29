@@ -1,0 +1,29 @@
+name: R163 sequential landmark baseline
+on:
+  push:
+    branches: [qa/r163-sequential-baseline]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        group: [terra-acqua,ombra-luce]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          mkdir -p candidate
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r163-landmark-motion/sequential.mjs" -o qa.mjs
+          node --check qa.mjs
+          R134_SHA=0347272d0bd1f6fd1f2d5641f7e759527ae5cc58 R134_WIDTH=${{ matrix.width }} R134_CITIES="$(echo '${{ matrix.group }}' | tr '-' ',')" R163_MODE=baseline node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r163-sequential-${{ matrix.group }}-${{ matrix.width }}
+          path: evidence
