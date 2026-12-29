@@ -19,6 +19,7 @@ jobs:
             dist-stage/campagna/centrali/r134-crew.mjs
             dist-stage/campagna/centrali/r161-central-detail/acqua/
             dist-stage/campagna/centrali/r161-central-detail/luce/
+            dist-stage/campagna/centrali/r161-central-special16/
             qa/r161-central-special16/
           sparse-checkout-cone-mode: false
       - run: python -m pip install pillow numpy
@@ -26,7 +27,7 @@ jobs:
       - name: Commit only QA candidate exact repacked art
         id: commit
         run: |
-          git add dist-stage/asset-map.json dist-stage/campagna/centrali/r161-central-special16/
+          git add --sparse dist-stage/asset-map.json dist-stage/campagna/centrali/r161-central-special16/
           git -c user.email='41898282+github-actions[bot]@users.noreply.github.com' -c user.name='github-actions[bot]' commit -m 'R161 QA-only special16 packed exact RGBA'
           git push origin HEAD:refs/heads/qa/r161-central-special16
           echo "candidate=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
