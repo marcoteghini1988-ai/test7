@@ -195,13 +195,12 @@ try{
  assert.equal(await code("[...d.querySelectorAll('#personaggi .persona')].filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).length"),0,'preboss not rendered');
  assert.equal(await code("[...d.querySelectorAll('.fd-stage')].some(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0)"),false,'test button removed');
  await capture('04-fulmine-no-debug');
- // Actual sharing chests; fixture only fixes the random letter order.
- await code("w.localStorage.setItem('eclissi.collaudo.fulmine.decisioni.lettere.v1','ABC');true");
+ // Actual sharing chests; canonical F U L lettering, no fixture.
  await cityBuilding(city,'recupero');await wait(()=>code("!!d.querySelector('.fd-room[open]')"),'decision room',30000);await dismiss();
  for(let i=0;i<3;i++){await safeTap('.fd-chest[data-chest="'+i+'"]',30000);await wait(()=>code(`JSON.parse(w.localStorage.getItem('eclissi.collaudo.fulmine.decisioni.amici.v1')||'{}').count===${i+1}`),'key-paid chest '+i,12000);await sleep(3000);assert.equal(await ev('EclissiShareKeys.snapshot().spent'),10*(i+1));}
  assert.equal(await code("d.querySelector('.fd-count').textContent"),'3 / 3 lettere');await capture('05-share-keys-30');
  await safeTap('.fd-hatch');await wait(()=>touchRect('.r163-wheel[data-index="1"]'),'native padlock wheels',15000);
- for(const [i,n] of [[1,1],[2,2]])for(let j=0;j<n;j++){const sel='.r163-wheel[data-index="'+i+'"]';const p=await wait(()=>touchRect(sel),sel);const h=await code(`Math.max(15,d.querySelector('${sel}').clientHeight*.45)+4`);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:p.x,y:p.y,id:1}]});for(let k=1;k<=6;k++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:p.x,y:p.y-h*k/6,id:1}]});await sleep(30)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(170)}
+ for(const [i,n,sign] of [[0,5,1],[1,6,-1],[2,11,1]])for(let j=0;j<n;j++){const sel='.r163-wheel[data-index="'+i+'"]';const p=await wait(()=>touchRect(sel),sel);const h=await code(`Math.max(15,d.querySelector('${sel}').clientHeight*.45)+4`);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:p.x,y:p.y,id:1}]});for(let k=1;k<=6;k++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:p.x,y:p.y-sign*h*k/6,id:1}]});await sleep(30)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(170)}
  await wait(()=>code("d.querySelector('.fd-hatch').getAttribute('aria-label')==='Scendi dalla botola'"),'actual combination solved',20000);
  await safeTap('.fd-hatch',30000);await wait(()=>code("d.querySelector('.fd-room')?.dataset.cellar==='open'"),'actual cellar arrival',120000);
  await safeTap('.fd-cellar-gem-r7',60000);await wait(async()=> (await actual()).special==='trovato','persisted special fragment',15000);await capture('06-fragment-collected');
