@@ -1,0 +1,54 @@
+name: R164 actual HOME UI cosmetic audit retry exact bundle
+on:
+  push:
+    branches: [qa/r164-home-ui-v4-native]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        section: [hangar,crypt]
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /qa/r164-home-ui-v4-native/
+            /dist-stage/index.html
+            /dist-stage/__collaudo-storage.js
+            /dist-stage/r164-unified-ui.js
+            /dist-stage/r164-unified-ui.css
+            /dist-stage/assets/index-4C3M3Nce.js
+            /dist-stage/assets/index-NOLCrPSa.css
+            /dist-stage/assets/robot-nine-stage.js
+            /dist-stage/assets/fulmine-r3-stage.js
+            /dist-stage/assets/TerritoryMarketScreen-CLztMDaC.js
+            /dist-stage/assets/TerritoryMarketScreen-BCWEFvGx.css
+            /dist-stage/assets/ApprovedCryptPanel-DM8JgXOX.js
+            /dist-stage/assets/CryptLab-BWQ46auk.js
+            /dist-stage/assets/CryptLab-CxMgg0PN.css
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Materialize exact immutable root boot bundles (no UI change)
+        run: |
+          set -eu
+          for p in index.html __collaudo-storage.js r164-unified-ui.js r164-unified-ui.css assets/index-4C3M3Nce.js assets/index-NOLCrPSa.css assets/robot-nine-stage.js assets/fulmine-r3-stage.js assets/TerritoryMarketScreen-CLztMDaC.js assets/TerritoryMarketScreen-BCWEFvGx.css assets/ApprovedCryptPanel-DM8JgXOX.js assets/CryptLab-BWQ46auk.js assets/CryptLab-CxMgg0PN.css; do
+            if test -f "dist-stage/$p"; then mkdir -p "overlay/$(dirname "$p")"; cp "dist-stage/$p" "overlay/$p"; fi
+          done
+      - name: Actual Chrome mobile Home UI read-only interactions and canceled quotes
+        env:
+          R134_SHA: de43f53a1f1b7b43b2057e4d3dd781f9d9eeab94
+          R134_WIDTH: ${{ matrix.width }}
+          TEST_SECTION: ${{ matrix.section }}
+        run: node qa/r164-home-ui-v4-native/qa-native.mjs overlay evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r164-home-ui-v4-${{ matrix.section }}-${{ matrix.width }}
+          path: evidence
