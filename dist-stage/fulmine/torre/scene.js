@@ -163,9 +163,9 @@ const rooms=[
   lines:'La scala è stata ricostruita dopo il blackout, ma la vetta è ancora protetta. Se vuoi salire, dimostrami di essere pronto.',after:'Hai superato la prova. Ti lascio passare: ora posso tornare alle cronache della torre.'},
  {art:'piano-primo-r71',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'r140-tech-portrait',figure:'custode-2',
   lines:'Questo quadro alimenta la vetta. Non posso lasciare che uno sconosciuto salga senza aver dimostrato di sapersi difendere.',after:'Ben combattuto. Prosegui pure; devo controllare il condotto prima che si interrompa la corrente.'},
- {art:'piano-secondo-r71',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'r140-window-portrait',figure:'custode-3',
+ {art:'r187-floor-2',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'r140-window-portrait',figure:'custode-3',
   lines:'Sorveglio il segnale dalla finestra e proteggo l’ultima scala. Prima di salire mi devi affrontare.',after:'La via è libera. Torno al segnale: l’addetta all’osservatorio ti aspetta in cima.'},
- {art:'vetta-r73',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'r140-roof-portrait',lines:'Benvenuto alla vetta. Guarda nel binocolo: da qui si distingue il retro della Cripta. Hai superato i tre custodi, quindi puoi aprire il forziere.',after:'Hai raccolto ciò che la torre custodiva. Conservalo con cura. Se vuoi, il binocolo resta a tua disposizione.'},
+ {art:'r187-floor-3',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'r140-roof-portrait',lines:'Benvenuto alla vetta. Guarda nel binocolo: da qui si distingue il retro della Cripta. Hai superato i tre custodi, quindi puoi aprire il forziere.',after:'Hai raccolto ciò che la torre custodiva. Conservalo con cura. Se vuoi, il binocolo resta a tua disposizione.'},
 ];
 // Hit areas follow the stairs painted in each 2:3 backdrop, also when the scene crops.
 const stairZones=[
@@ -177,6 +177,55 @@ const stairZones=[
 const src=name=>new URL(name+'.webp',base).href;
 const poses=['reader','tech','window','roof'].map((role,i)=>{const pose='r140-'+role+'-'+(i===3?'activity':'guard')+'-poster';return [pose,pose]});
 const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.map(x=>x.portrait),...poses.flat(),'baule-vetta-r71','r73-clue','r73-chest-base','r73-chest-lid-closed','r73-chest-lid-open','r73-chest-cavity'].map(name=>{const img=new Image();img.decoding='async';img.src=src(name);return img;});
+// R187: the two high windows look onto Voltèra's live weather. The original
+// 1024×1536 plate is registered to hand-traced sky and glass mattes, preserving
+// each mullion, compass spoke, railing and all interior fixtures. A clean
+// storm backdrop is preloaded as a fail-safe; no baked sun or lightning.
+const R187Weather=(()=>{
+ const W=1024,H=680,S=.75,rate=40;
+ const names=['r187-cielo','r187-2-sky','r187-2-glass','r187-3-sky','r187-3-glass'];
+ const assets=Object.fromEntries(names.map(name=>{const im=new Image();im.decoding='async';im.src=src(name);return[name,im]}));
+ const ready=Promise.all(Object.values(assets).map(im=>im.decode())).then(()=>true).catch(()=>false);
+ const rand=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const rainRand=rand(0x1870a),drops=Array.from({length:190},()=>[rainRand(),rainRand(),rainRand(),rainRand()]);
+ const canvas=()=>{const c=document.createElement('canvas');c.width=W*S;c.height=H*S;return c};
+ const context=c=>{const g=c.getContext('2d');g.setTransform(S,0,0,S,0,0);return g};
+ const clear=g=>{g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,W,H)};
+ const mask=(g,im)=>{g.globalCompositeOperation='destination-in';g.drawImage(im,0,0,W,H,0,0,W,H);g.globalCompositeOperation='source-over'};
+ function route(a,b,depth,spread,r,pts=[]){if(!depth){pts.push(a);return pts}const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.max(1,Math.hypot(dx,dy)),u=.43+.14*r(),j=(r()-.5)*spread;
+  const mid=[a[0]+dx*u+dy/d*j,a[1]+dy*u-dx/d*j];route(a,mid,depth-1,spread*.56,r,pts);route(mid,b,depth-1,spread*.56,r,pts);return pts;}
+ function build(i,n){const r=rand(0x187f00+n*2777+i*19),anchor=(i===2?[295,430,567,156]:[510,744,215,580])[(n-1)%4],y=i===2?327:178;
+  const a=[anchor+(r()-.5)*25,y-16],b=[anchor+(r()-.5)*95,i===2?506:386],trunk=route(a,b,6,56,r);trunk.push(b);
+  const forks=[];for(let j=1;j<=4;j++){const v=trunk[10+j*10],side=j%2?1:-1,end=[v[0]+side*(19+r()*40),v[1]+18+r()*53];const p=route(v,end,4,27,r);p.push(end);forks.push(p)}return {trunk,forks};}
+ const stroke=(g,p)=>{g.beginPath();g.moveTo(...p[0]);for(let i=1;i<p.length;i++)g.lineTo(...p[i]);g.stroke()};
+ function paintBolt(g,strike,age){if(!strike||age<0||age>1.17)return 0;const energy=age<.08?age/.08:Math.exp(-(age-.08)*3.9)*(.84+.16*Math.cos(age*36)**2);
+  g.save();g.globalCompositeOperation='screen';const fog=g.createRadialGradient(strike.trunk[0][0],strike.trunk[0][1]+50,0,strike.trunk[0][0],strike.trunk[0][1]+50,180);
+  fog.addColorStop(0,`rgba(116,188,255,${energy*.28})`);fog.addColorStop(1,'rgba(116,188,255,0)');g.fillStyle=fog;g.fillRect(0,0,W,H);
+  g.lineJoin='round';g.lineCap='round';g.strokeStyle=`rgba(89,159,255,${energy*.42})`;g.lineWidth=7;stroke(g,strike.trunk);g.lineWidth=3.5;for(const p of strike.forks)stroke(g,p);
+  g.strokeStyle=`rgba(219,244,255,${energy*.96})`;g.lineWidth=2;stroke(g,strike.trunk);g.strokeStyle=`rgba(174,217,255,${energy*.73})`;g.lineWidth=.9;for(const p of strike.forks)stroke(g,p);g.restore();return energy;}
+ function paintRain(g,t,light){g.save();g.lineCap='round';for(const [x,y,z,fade] of drops){const px=((x*1180+(-30-18*z)*t)%1180+1180)%1180-78,py=((y*840+(168+124*z)*t)%840+840)%840-80;
+  const len=8+z*13;g.strokeStyle=`rgba(196,221,238,${(.08+.08*fade)*(1+.65*light)})`;g.lineWidth=.6+z*.55;g.beginPath();g.moveTo(px,py);g.lineTo(px-len*.29,py+len);g.stroke()}g.restore()}
+ function mount(panels,app){
+  const layers=new Map([2,3].map(i=>{const c=canvas();c.className='tf-r187-weather';c.setAttribute('aria-hidden','true');c.dataset.weatherFloor=''+i;panels[i].insertBefore(c,panels[i].children[1]);return[i,{c,g:context(c),count:0,phase:'',next:0,flash:-10,strike:null,frames:0}]}));
+  const scratch=canvas(),sg=context(scratch);let raf=0,active=-1,t0=0,last=0,dead=false,loaded=false;
+  const dry=()=>{const p=app.dataset.r86Weather;if(p)return p==='stabile';const s=window.VolteraEconomia?.snapshot?.();return s?.arenaTrialPhase?s.boss===true:(app.dataset.boss==='true'||app.dataset.dialoghi==='dopo')};
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function display(at){if(dead||active<2||document.hidden||!loaded)return;const i=active,l=layers.get(i),{c,g}=l;if(at-last<rate){raf=requestAnimationFrame(display);return}last=at;
+   const t=(at-t0)/1000,phase=dry()?'stabile':'instabile';if(l.phase!==phase){l.phase=phase;l.next=t+(phase==='stabile'?2.4:1.8);l.flash=-10;l.strike=null}
+   if(t>=l.next){l.count++;l.strike=build(i,l.count);l.flash=t;l.next=t+(phase==='stabile'?[9.2,12.4,8.6,11.3]:[6.1,8.2,5.4,7.6])[(l.count-1)%4]}
+   const movement=reduced.matches?0:Math.sin(t*.15)*95;clear(g);clear(sg);sg.drawImage(assets['r187-cielo'],-170+movement,(i===3?65:205)+Math.sin(t*.09)*9,1330,880);
+   const flash=paintBolt(sg,l.strike,t-l.flash);mask(sg,assets[`r187-${i}-sky`]);g.drawImage(scratch,0,0,W,H);
+   if(phase==='instabile'&&!reduced.matches){clear(sg);paintRain(sg,t,flash);mask(sg,assets[`r187-${i}-glass`]);g.drawImage(scratch,0,0,W,H)}
+   c.dataset.weatherPhase=phase;c.dataset.raining=String(phase==='instabile'&&!reduced.matches);c.dataset.cloudX=movement.toFixed(2);c.dataset.strikes=String(l.count);c.dataset.flash=flash.toFixed(3);c.dataset.frames=String(++l.frames);c.dataset.ready='true';raf=requestAnimationFrame(display);
+  }
+  function stop(){cancelAnimationFrame(raf);raf=0;active=-1}
+  function show(i){if(dead)return;if(active===i&&raf)return;stop();if(i<2||document.hidden)return;active=i;t0=performance.now();last=0;const l=layers.get(i);l.phase='';l.flash=-10;l.strike=null;if(loaded)raf=requestAnimationFrame(display)}
+  ready.then(ok=>{if(dead||!ok)return;loaded=true;if(active>=2&&!document.hidden)raf=requestAnimationFrame(display)});
+  return{show,stop,close(){dead=true;stop();clear(sg);for(const l of layers.values())clear(l.g)}};
+ }
+ return Object.freeze({mount});
+})();
+
 let session=null;
 const create=(name,cls,value)=>{
  const n=document.createElement(name);n.className=cls||'';if(value)n.textContent=value;return n;
@@ -254,6 +303,7 @@ function open({onClose}={}){
   plate.append(panel);
   return panel;
  });
+ const weather=R187Weather.mount(floors,app);
  // Physical rooftop chest: a separate story collectible (not a lock-house key).
  const chest=button('tf-baule-vetta','Apri il forziere dei protettori');
  chest.append(art('baule-vetta-r71',''));
@@ -567,7 +617,7 @@ function open({onClose}={}){
    victoryTimer=setTimeout(()=>beginWalk(i),760);
  }
  let phaseAt=performance.now();
- function syncGuard(){if(document.hidden)stopActivity();else if(!ended&&!inOptic&&!walking)resumeActivity();}
+ function syncGuard(){if(document.hidden)stopActivity();else if(!ended&&!inOptic&&!walking)resumeActivity();if(ended||inOptic||document.hidden)weather.stop();else weather.show(floor);}
  document.addEventListener('visibilitychange',syncGuard);reduced.addEventListener?.('change',syncGuard);
 
  const touches=new Map();
@@ -603,7 +653,7 @@ function open({onClose}={}){
  }
  function close(){
   if(ended)return;
-  ended=true;cancelAnimationFrame(walkRAF);cancelAnimationFrame(chestRAF);clearTimeout(victoryTimer);clearTimeout(roofDoneTimer);stopActivity();touches.clear();syncGuard();document.removeEventListener('visibilitychange',syncGuard);reduced.removeEventListener('change',syncGuard);
+  ended=true;weather.close();cancelAnimationFrame(walkRAF);cancelAnimationFrame(chestRAF);clearTimeout(victoryTimer);clearTimeout(roofDoneTimer);stopActivity();touches.clear();syncGuard();document.removeEventListener('visibilitychange',syncGuard);reduced.removeEventListener('change',syncGuard);
   libera();el.close();el.remove();
   if(session===el)session=null;
   delete app.dataset.torreInterno;

@@ -243,3 +243,6 @@
 .tf-room .tf-floor[data-piano="2"][data-trial-custode="done"] .tf-presenza {--feet-x:42%;--feet-y:51.8%;--person-h:22cqh;}
 .tf-room .tf-floor[data-piano="3"] .tf-presenza {--feet-x:32%;--feet-y:49.5%;--person-h:24cqh;}
 
+
+/* R187: dynamic exterior weather stays behind actors and stair hit zones, registered to the 2:3 plate. */
+.tf-r187-weather{position:absolute;inset:0 auto auto 0;width:100%;height:44.2708333%;pointer-events:none;user-select:none;z-index:1}

@@ -215,7 +215,8 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
   ledger()?.claimed?.(spec.id)===true;
  const needs=spec=>spec.index===2?fourthGate():spec.index===1&&!centralOnline?.()?'Restaura la Centrale per avere i depositi delle risorse.':
   !ownFragment(spec.index)?'Serve un frammento di Fulmine comune. Si ottiene a tre stelle dai tre sfidanti che lo custodiscono.':null;
- const fourthGate=()=>!centralOnline?.()?'Prima restaura la Centrale elettrica di Fulmine.':!hasFragment()?'Recupera il quarto frammento dalla botola della Stanza delle decisioni.':null;
+ // The special pack only needs its own fragment; central restoration gates the reserve room.
+ const fourthGate=()=>!hasFragment()?'Recupera il quarto frammento dalla botola della Stanza delle decisioni.':null;
  if(session?.isConnected)return false;
  // The stable indices/IDs still address their original economy, reward and art.
  // Layout is independent: reserves are the far-right room. Its index is present
@@ -384,7 +385,10 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
   });
   function drop(e,cancel){
    if(!held||held.id!==e.pointerId)return;const moved=held.moved;held=null;world.dataset.drag='false';delete world.dataset.vicino;
-   if(!moved)return;blockClickUntil=performance.now()+360;const p=moveAt(e);
+   // Chromium may suppress click after touch pointer capture. A true short
+   // release selects the fragment directly; suppress the matching synthetic click.
+   if(!moved){if(!cancel){blockClickUntil=performance.now()+360;choose(!armed);if(armed&&document.activeElement===piece)seat.focus({preventScroll:true});}return;}
+   blockClickUntil=performance.now()+360;const p=moveAt(e);
    if(!cancel&&matching(p)){seatPiece();return;}
    position(piece,g.piece);choose(false);
   }
