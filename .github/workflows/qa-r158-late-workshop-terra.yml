@@ -1,0 +1,34 @@
+name: R158 terra native workshop motion and contact
+on:
+  push:
+    branches: [qa-r158-late-workshop-terra]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r158-late-workshops/qa-native.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native gameplay actual touch route, two benches each, owned catalog
+        env:
+          R158_CITY: terra
+          R158_WIDTH: ${{ matrix.width }}
+          R158_PIN: ${{ github.sha }}
+        run: node scripts/staging/r158-late-workshops/qa-native.mjs dist-stage native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r158-terra-workshop-${{ matrix.width }}
+          path: native-out/
