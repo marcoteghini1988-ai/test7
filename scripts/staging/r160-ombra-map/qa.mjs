@@ -167,12 +167,13 @@ try{
  const city='ombra', ids=['workshop','production','shop','locks','arena','salvage','landmark'];
  const nativeMap=()=>cityCode(city,`(()=>{const a=d.querySelector('#app'),b=d.querySelector('#sfondo'),amb=d.querySelector('#sfondo-largo'),stage=d.querySelector('#stage'),R=e=>e?.getBoundingClientRect().toJSON();const buildings=[...d.querySelectorAll('button[data-edificio]')].map(e=>({id:e.dataset.edificio,stato:e.dataset.stato,depth:e.dataset.volume,rect:R(e),images:[...e.querySelectorAll('.volume img')].map(i=>({width:i.naturalWidth,height:i.naturalHeight,complete:i.complete,src:i.currentSrc,z:i.style.getPropertyValue('--quota')})),fallback:{src:e.querySelector('.edificio-foto')?.currentSrc,opacity:w.getComputedStyle(e.querySelector('.edificio-foto')).opacity}}));return{city:a?.dataset.citta,scene:a?.dataset.scena,wide:a?.dataset.pianoLargo,stage:R(stage),background:b?.currentSrc,backgroundSize:[b?.naturalWidth,b?.naturalHeight],ambient:amb?.currentSrc,ambientSize:[amb?.naturalWidth,amb?.naturalHeight],people:d.querySelectorAll('#personaggi button.persona').length,buildings};})()`);
  const baseline=process.env.R160_BASELINE==='1';
+ async function thumb(label){const p=await send('Page.captureScreenshot',{format:'jpeg',quality:55,clip:{x:0,y:0,width,height,scale:.7}});writeFileSync(join(out,label+'.jpg'),Buffer.from(p.data,'base64'));console.log('QA_THUMB '+label+' '+p.data);}
  const current=async()=>await wait(async()=>{const v=await nativeMap();return v?.city===city&&v.scene==='citta'&&v.backgroundSize[0]&&v.ambientSize[0]&&v.buildings.length===7&&v.people===9&&v.buildings.every(e=>e.rect.width>0&&e.depth&&e.images.length>=6&&e.images.every(i=>i.complete&&i.width>0))?v:null},'whole Ombra native map and volumes',120000);
  async function select(id){const sel='button[data-edificio="'+id+'"]';const r=await wait(()=>touchRect(sel),id+' accessible physical tap',20000);await tap(r);await wait(()=>cityCode(city,'d.querySelector('+JSON.stringify(sel)+')?.getAttribute("aria-pressed")==="true"'),id+' correctly selected',10000);const enter=await wait(()=>touchRect('button.enter'),id+' entry action',10000);return {sel,point:r,enter};}
  async function unselect(sel){if(await cityCode(city,'d.querySelector('+JSON.stringify(sel)+')?.getAttribute("aria-pressed")==="false"'))return;await tap(await wait(()=>touchRect(sel),sel+' close selection',10000));await wait(()=>cityCode(city,'d.querySelector('+JSON.stringify(sel)+')?.getAttribute("aria-pressed")==="false"'),sel+' close',10000);}
  try{
  await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:2,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
- rec.city=city;await boot();await mapToCity(city);rec.map=await current();await capture('ombra-'+width+'-ruin');console.log('R160 OMBRA initial',JSON.stringify(rec.map));
+ rec.city=city;await boot();await mapToCity(city);rec.map=await current();await capture('ombra-'+width+'-ruin');await thumb('ruin-'+width);console.log('R160 OMBRA initial',JSON.stringify(rec.map));
  assert.deepEqual(rec.map.buildings.map(b=>b.id).sort(),[...ids].sort());assert.equal(rec.map.backgroundSize[0],1024);assert.equal(rec.map.backgroundSize[1],1536);
  if(!baseline){for(const b of rec.map.buildings){assert.equal(b.images.length,6);assert.ok(b.images.every(i=>i.src.includes('/ombra-scale-r1/r160/')));assert.equal(b.fallback.opacity,'0');}}
  rec.taps=[];for(const id of ids){const s=await select(id);await capture('ombra-'+width+'-selected-'+id);rec.taps.push({id,point:s.point,enter:s.enter});await unselect(s.sel)}
@@ -181,13 +182,13 @@ try{
  if(!baseline){await cityCode(city,`(()=>{w.localStorage.setItem('eclissi.collaudo.arena-fase.v2:ombra','rovina');w.location.reload();return true})()`);await sleep(2500);await dismissGreeting();await current();
   rec.restorations=[];
   for(const id of ids){const s=await select(id);const before=(await current()).buildings.find(b=>b.id===id);if(before.stato==='restaurato'){rec.restorations.push({id,already:true});await unselect(s.sel);continue;}
-   const restore=await wait(async()=>await touchRect('button.restore,button.rebuild')||await byText('^(Ricostruisci|Restaura)$'),id+' restoration control',10000);
+   const restore=await wait(async()=>await touchRect('button.up,button.restore,button.rebuild')||await byText('^(Ricostruisci|Restaura|Migliora|Rebuild|Restore|Upgrade)$'),id+' restoration control',10000);
    await tap(restore);await sleep(400);
-   for(let i=0;i<5;i++){if(await cityCode(city,'d.querySelector('+JSON.stringify(s.sel)+')?.dataset.stato==="restaurato"'))break;const ok=await byText('^Conferma$|^Conferma.*|^Usa .*Prismi');if(ok)await tap(ok);await sleep(350);}
+   for(let i=0;i<5;i++){if(await cityCode(city,'d.querySelector('+JSON.stringify(s.sel)+')?.dataset.stato==="restaurato"'))break;const ok=await byText('^Conferma$|^Conferma.*|^Usa .*Prismi|^Confirm.*|^Use .*Prisms');if(ok)await tap(ok);await sleep(350);}
    await wait(()=>cityCode(city,'d.querySelector('+JSON.stringify(s.sel)+')?.dataset.stato==="restaurato"&&d.querySelector('+JSON.stringify(s.sel)+')?.dataset.volume!=="ruin"'),id+' real restoration and layered assets',20000);
    rec.restorations.push({id,after:(await current()).buildings.find(b=>b.id===id)});await unselect(s.sel);
   }
-  rec.restored=await current();assert.ok(rec.restored.buildings.every(b=>b.stato==='restaurato'&&b.depth!=='ruin'));await capture('ombra-'+width+'-all-restored');console.log('R160 OMBRA restored',JSON.stringify(rec.restored));
+  rec.restored=await current();assert.ok(rec.restored.buildings.every(b=>b.stato==='restaurato'&&b.depth!=='ruin'));await capture('ombra-'+width+'-all-restored');await thumb('restored-'+width);console.log('R160 OMBRA restored',JSON.stringify(rec.restored));
  }
  rec.result='PASS';assert.equal(errors.length,0,JSON.stringify(errors));rec.proxyFailures=proxyFailures;
  }catch(e){rec.failure=String(e);console.error(String(e),JSON.stringify(await details()),'CHROME_STDERR',output.slice(-2200));await capture(width+'-failure').catch(()=>{});throw e}
