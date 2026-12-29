@@ -779,7 +779,7 @@ function panel(app,plate,refresh){
   const cap=level==null?1:CampagnaEconomia.maxLevel;
   const current=level==null?Number(restored):level;
   const atMax=luceBuilding?depositAllAtMax:current>=cap;
-  const next=JSON.stringify([lang,id,current,depositAllAtMax,buttons.map(({kind,cost,disabled})=>[kind,cost,!!disabled])]);
+  const next=JSON.stringify([lang,id,current,depositAllAtMax,buttons.map(({kind,cost,disabled,caption})=>[kind,cost,!!disabled,caption])]);
   if(signature!==next){
    host.actionVersion=(host.actionVersion||0)+1;
    Jade.notice(root);
@@ -822,11 +822,12 @@ function panel(app,plate,refresh){
   controls={entry,upgrade,entryNote:entryNote||status||words.noInterior,
    upgradeNote:atMax?words.reached:upgrade?.disabled?t.low:t.boss};
   close.onclick=exit;
-  enter.hidden=luceBuilding&&!entry;up.hidden=luceBuilding&&!upgrade&&!depositAllAtMax;up.disabled=luceBuilding&&depositAllAtMax;
+  enter.hidden=!entry;up.hidden=luceBuilding&&!upgrade&&!depositAllAtMax;up.disabled=luceBuilding&&depositAllAtMax;
   for(const control of [enter,up])control.style.setProperty('display',control.hidden?'none':'',control.hidden?'important':'');
   if(busy)bar.setAttribute('aria-busy','true');else bar.removeAttribute('aria-busy');
   const right=atMax?words.max:(upgrade?.caption||t.upgrade);
-  enter.querySelector('b').textContent=t.enter;
+  enter.querySelector('b').textContent=entry?.caption||t.enter;
+  enter.setAttribute('aria-label',entry?.caption||t.enter);
   up.querySelector('i').textContent=right;
   up.setAttribute('aria-label',right+(upgrade?.cost==null?'':' · '+upgrade.cost+' '+t.credits));
   cancelAnimationFrame(frame);
