@@ -1,0 +1,31 @@
+name: R184 Terra final physical mine pedestal
+on:
+  push:
+    branches: [qa/r184-terra-pedestal]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=4d4c0c4b636589d373032962acbb1a4c25db8d42
+          mkdir -p candidate/campagna/terra-interiors/art
+          for f in campagna/terra-interiors/other.js campagna/terra-interiors/other.css campagna/terra-interiors/art/r184-gallery3-clear.webp campagna/terra-interiors/art/r184-gallery-recess.webp campagna/terra-interiors/art/r184-plinth.webp; do
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/dist-stage/$f" -o "candidate/$f"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r184-terra-pedestal/qa.mjs" -o qa.mjs
+          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} R134_CITIES=terra node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r184-terra-${{ matrix.width }}
+          path: evidence

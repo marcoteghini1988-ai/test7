@@ -33,7 +33,7 @@ const button=(txt,fn,cls='jade-key tr-btn',label=txt)=>{const a=mk('button',cls,
 const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const exitIcon='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-11 9 11-11 12 11M13 4H3m4-3L3 4l4 4"/></svg>';
-const warm=[];if(new URLSearchParams(location.search).get('c')==='terra')for(const name of ['gallery1','gallery2','gallery3','gallery1-open','gallery2-open','custode-1','custode-2','custode-3','gemma-terra','r163-salvageTop','salvageTop-open','salvageBottom','shaft','gabbia','baule','baule-aperto','frammento-speciale']){let i=art(name);i.fetchPriority=['gallery1','r163-salvageTop','salvageTop-open'].includes(name)?'high':'low';warm.push(i);void i.decode().catch(()=>{});}
+const warm=[];if(new URLSearchParams(location.search).get('c')==='terra')for(const name of ['gallery1','gallery2','gallery3','r184-gallery3-clear','r184-gallery-recess','r184-plinth','gallery1-open','gallery2-open','custode-1','custode-2','custode-3','gemma-terra','r163-salvageTop','salvageTop-open','salvageBottom','shaft','gabbia','baule','baule-aperto','frammento-speciale']){let i=art(name);i.fetchPriority=['gallery1','r163-salvageTop','salvageTop-open'].includes(name)?'high':'low';warm.push(i);void i.decode().catch(()=>{});}
 let openRoom=false;function shell(id,title,onClose){
  if(openRoom)return null;openRoom=true;
  const d=mk('dialog','terra-room');d.id=id;d.setAttribute('aria-label',title);
@@ -98,16 +98,49 @@ function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,pre
 }
 function landmark({onClose}={}){
  const ui=shell('gallerie-vena-nera','Gallerie della vena nera',onClose);if(!ui)return false;
- const {d,frame,status,panel,show,hide,timeout,fx}=ui,K='eclissi.collaudo.terra.galleria.v1';
+ const {d,frame,status,panel,show,hide,lock,timeout,fx}=ui,K='eclissi.collaudo.terra.galleria.v1';
  const actorDimensions=[[390,870],[342,868],[357,868]];
- let cleared=Math.max(0,Math.min(3,Number(read(K,0))||0)),room=Math.min(cleared,2),busy=false;
- const pair=r170Pair({city:'terra',gemTitle:'Gemma Terra',clueTitle:'Indizio 9 · Gravità',media:base,dialog:d,status,visible:()=>true,ready:()=>room===2&&cleared===3&&!busy&&panel.hidden,fx:()=>fx('gem'),review:true});
- function render(){d.dataset.room=String(room+1);d.dataset.cleared=String(cleared);frame.replaceChildren(art('gallery'+(room+1)+(cleared>room&&room<2?'-open':''),'tr-bg'));let g=guards[room];
+ let cleared=Math.max(0,Math.min(3,Number(read(K,0))||0)),room=Math.min(cleared,2),busy=false,finalScene=null,finalMoving=false;
+ const pair=r170Pair({city:'terra',gemTitle:'Gemma Terra',clueTitle:'Indizio 9 · Gravità',media:base,dialog:d,status,visible:()=>room===2&&(cleared===3||finalMoving),ready:()=>room===2&&cleared===3&&!busy&&panel.hidden,fx:()=>fx('gem'),review:true});
+ // R184: the original vault door rolls aside within its actual circular rim;
+ // the original plinth is a separate fixed-proportion piece and carries the
+ // real reward buttons while moving along the authored rails.
+ function buildFinal(bg){
+  const recess=mk('div','tr-final-recess'),aperture=art('r184-gallery-recess','tr-final-aperture'),shutter=mk('div','tr-final-shutter'),leaf=mk('div','tr-final-door-leaf'),carriage=mk('div','tr-final-carriage'),plinth=art('r184-plinth','tr-final-plinth');
+  const x=.257,y=.352,w=.486,h=.273375;
+  const place=(el)=>Object.assign(el.style,{left:100*x+'%',top:100*y+'%',width:100*w+'%',height:100*h+'%'});
+  place(recess);place(shutter);leaf.style.backgroundImage='url("'+bg.src+'")';leaf.style.backgroundSize=100/w+'% '+100/h+'%';leaf.style.backgroundPosition=100*x/(1-w)+'% '+100*y/(1-h)+'%';
+  recess.append(aperture);shutter.append(leaf);carriage.append(plinth,pair.group);frame.append(recess,carriage,shutter);
+  frame.dataset.r184Stage=cleared===3?'open':'locked';pair.group.hidden=cleared!==3;
+  finalScene={bg,recess,aperture,shutter,leaf,carriage,plinth};
+  if(cleared===3)pair.refresh();
+ }
+ function render(){d.dataset.room=String(room+1);d.dataset.cleared=String(cleared);status.hidden=false;delete frame.dataset.r184Stage;finalScene=null;
+  const bg=art(room===2?'r184-gallery3-clear':'gallery'+(room+1)+(cleared>room&&room<2?'-open':''),'tr-bg');frame.replaceChildren(bg);let g=guards[room];if(room===2)buildFinal(bg);
   if(cleared<=room){const actor=button('',()=>story(g),'tr-actor','Parla con '+g.n);const resident=art(reduced.matches?'custode-'+(room+1):'r163-custode-'+(room+1)+'-motion','tr-figure-hd'),[w,h]=actorDimensions[room];resident.dataset.r158NativeHd=w+'x'+h;resident.loading='eager';actor.style.setProperty('--r158-aspect',w+'/'+h);actor.append(resident);frame.append(actor);status.textContent='Tocca il custode.';}
   else if(room<2){const next=button('',()=>{room++;render()},'tr-passage','Entra nella galleria successiva');frame.append(next);status.textContent='Il passaggio è libero. Tocca il varco.';}
-  else {frame.append(pair.group);pair.refresh();}
+  else {pair.refresh();}
  }
- function story(g){if(busy)return;show(g.n,g.r);const portrait=mk('div','tr-portrait-hd');portrait.append(art('custode-'+(room+1),'tr-portrait-native'));panel.append(portrait,mk('p','',g.line),button('Sfida',()=>{hide();busy=true;d.dataset.motion='apertura';window.__eclissiR82Local.play(d,"rock",reduced.matches?.12:1.6);if(room<2){const open=art('gallery'+(room+1)+'-open','tr-bg tr-opened');frame.append(open);}status.textContent='Il custode libera il passaggio…';timeout(()=>{cleared=Math.max(cleared,room+1);save(K,cleared);delete d.dataset.motion;busy=false;render();if(cleared===3){pair.reveal();pair.focus();}},1450)},'jade-key tr-btn','Sfida senza duello nella prova'),button('Chiudi',hide));}
+ async function openFinal(){
+  if(!finalScene||busy||room!==2||cleared>=3)return;
+  busy=true;lock(true);status.textContent='Il custode libera il passaggio…';
+  // Decode the exact empty room, real door recess, original pedestal and
+  // both physical reward icons before uncovering anything.
+  try{await Promise.all([finalScene.bg,finalScene.aperture,finalScene.plinth,...pair.group.querySelectorAll('img')].map(img=>img.decode()));}
+  catch{busy=false;lock(false);status.textContent='Il passaggio non è pronto. Riprova.';return;}
+  if(!d.isConnected)return;
+  frame.querySelector('.tr-actor')?.remove();finalMoving=true;pair.refresh();status.hidden=false;status.textContent='La porta si apre…';
+  frame.dataset.r184Stage='opening';window.__eclissiR82Local.play(d,'rock',reduced.matches?.12:1.8,.66);
+  timeout(()=>{
+   frame.dataset.r184Stage='advance';status.textContent='L’altare avanza lungo le rotaie…';window.__eclissiR82Local.play(d,'trolley',reduced.matches?.12:2.55,.57);
+   timeout(()=>{
+    cleared=3;save(K,cleared);d.dataset.cleared='3';frame.dataset.r184Stage='open';finalMoving=false;busy=false;lock(false);
+    if(!reduced.matches)window.__eclissiR82Local.play(d,'brake',.40,.43);
+    pair.refresh();window.EclissiRewardFx?.play('reveal');pair.focus();
+   },2450);
+  },1800);
+ }
+ function story(g){if(busy)return;show(g.n,g.r);const portrait=mk('div','tr-portrait-hd');portrait.append(art('custode-'+(room+1),'tr-portrait-native'));panel.append(portrait,mk('p','',g.line),button('Sfida',()=>{hide();if(room===2){void openFinal();return;}busy=true;d.dataset.motion='apertura';window.__eclissiR82Local.play(d,"rock",reduced.matches?.12:1.6);const open=art('gallery'+(room+1)+'-open','tr-bg tr-opened');frame.append(open);status.textContent='Il custode libera il passaggio…';timeout(()=>{cleared=Math.max(cleared,room+1);save(K,cleared);delete d.dataset.motion;busy=false;render();},1450)},'jade-key tr-btn','Sfida senza duello nella prova'),button('Chiudi',hide));}
  render();return true;
 }
 let r163SalvageOpening=false;
@@ -191,3 +224,4 @@ function salvage({onClose}={}){
 window.TerraLandmark=Object.freeze({open:landmark});window.TerraSalvage=Object.freeze({open:salvage});})();
 
 /* R80 reward hook */
+
