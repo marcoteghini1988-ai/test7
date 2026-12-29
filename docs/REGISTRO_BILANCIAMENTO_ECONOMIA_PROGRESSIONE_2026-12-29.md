@@ -93,3 +93,14 @@ Ogni baule delle sale della condivisione richiede 10 chiavi. Le chiavi sono una 
 | 3 | Sconfitta del boss Ombra (4°) | 40.000 | 32.000 (80%) |
 
 Il livello 2 abilita il primo supporto; il livello 3 abilita il secondo. Tempi di costruzione e costi d’acquisto dei supporti da definire. Decisioni registrate soltanto: non applicare al gioco fino all’autorizzazione di integrazione.
+
+## 10. Arena Home — proposta in discussione, non applicare
+
+| Livello | Modalità sbloccate | Momento proposto | Capienza |
+| --- | --- | --- | ---: |
+| 1 | PvP normale | Inizio | 20.000 |
+| 2 | Sfide a puntata | Dopo Fulmine | 25.000 |
+| 3 | PvP Arene + Sfida del Giorno | Dopo Acqua | 35.000 |
+| 4 | PvP Elite | Dopo Ghiaccio | 50.000 |
+
+Proposta del 29 dicembre: alternare le modalità Arena ai nuovi supporti; i costi e i tempi sono da definire con l’autore. Il codice attuale contiene requisiti provvisori di livello giocatore 5, 10 e 18; non sono ora i requisiti definitivi. Nessun parametro applicato.
