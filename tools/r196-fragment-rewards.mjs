@@ -185,7 +185,12 @@ try{
  }
  try{
  await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
- await boot();await mapToCity(city);
+ await boot();
+ if(water){
+  // The regional city is legitimately locked until previous bosses. QA fixture is isolated to Chromium profile.
+  await ev("(()=>{localStorage.setItem('eclissi_max_planet','12');localStorage.setItem('eclissi_unlocked_levels',JSON.stringify(Object.fromEntries(Array.from({length:12},(_,i)=>[i+1,11]))));return true;})()");await boot();
+ }
+ await mapToCity(city);
  // Only prerequisite letters/code are seeded in disposable QA. Actual map, traversal, official receipt wallet, touch and flight remain genuine.
  if(water)await code("(()=>{w.localStorage.setItem('eclissi.collaudo.acqua.rimessa.v1',JSON.stringify({code:'WYX',count:3,unlocked:true,islandChests:[false,false]}));return true;})()");
  else await code("(()=>{w.localStorage.setItem('eclissi.collaudo.fulmine.decisioni.amici.v1',JSON.stringify({count:3,unlocked:true}));return true;})()");
