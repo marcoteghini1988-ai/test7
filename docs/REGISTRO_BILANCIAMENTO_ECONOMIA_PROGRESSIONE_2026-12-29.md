@@ -79,8 +79,17 @@ Riferimenti tecnici: src/shipCampaignRewards.js, src/fleetNext/supportShop.js, s
 | Dopo la sconfitta del boss Luce (2°) | Primo supporto | 30.000 |
 | Dopo la sconfitta del boss Ombra (4°) | Secondo supporto | 40.000 |
 
-Calcolo secondo la capienza confermata: 20.000 iniziali + 5.000 per ogni boss effettivamente sconfitto. Da definire: costo e modalità di acquisizione del supporto, eventuale miglioramento Hangar necessario, durata e costo dei miglioramenti, distribuzione progressiva di supporti avversari. I precedenti sblocchi a settore 20/60 sono da confrontare e sostituire solo quando l’autore autorizzerà i nuovi parametri. Nessuna modifica alle statistiche di battaglia.
+Calcolo secondo la capienza confermata: 20.000 iniziali + 5.000 per ogni boss effettivamente sconfitto. Da definire: costo e modalità di acquisizione del supporto, durata dei miglioramenti Hangar (costi confermati nella sezione 9), distribuzione progressiva di supporti avversari. I precedenti sblocchi a settore 20/60 sono da confrontare e sostituire solo quando l’autore autorizzerà i nuovi parametri. Nessuna modifica alle statistiche di battaglia.
 
 ## 8. Chiavi della condivisione — criterio confermato, 29 dicembre
 
 Ogni baule delle sale della condivisione richiede 10 chiavi. Le chiavi sono una risorsa dell’inventario. Al lancio saranno guadagnate condividendo il link promozionale del gioco; quantità e verifica server da definire. Nel collaudo la disponibilità è illimitata, senza simulare condivisioni reali, ma vengono registrate le aperture una sola volta.
+
+## 9. Hangar — sblocchi e costi confermati dall’autore, 29 dicembre
+
+| Livello | Condizione | Capienza disponibile | Costo in crediti normali |
+| --- | --- | ---: | ---: |
+| 2 | Sconfitta del boss Luce (2°) | 30.000 | 24.000 (80%) |
+| 3 | Sconfitta del boss Ombra (4°) | 40.000 | 32.000 (80%) |
+
+Il livello 2 abilita il primo supporto; il livello 3 abilita il secondo. Tempi di costruzione e costi d’acquisto dei supporti da definire. Decisioni registrate soltanto: non applicare al gioco fino all’autorizzazione di integrazione.
