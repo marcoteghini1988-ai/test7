@@ -9,7 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         width: [393,720]
-        group: [gravita]
+        group: [acqua]
     timeout-minutes: 14
     steps:
       - uses: actions/setup-node@v4
@@ -27,7 +27,7 @@ jobs:
           curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r160-rewards/patch.py" -o patch.py
           curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r160-rewards/qa.mjs" -o qa.mjs
           python patch.py candidate
-          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} R134_CITIES="$(echo '${{ matrix.group }}' | tr '-' ',')" node qa.mjs candidate evidence
+          R160_PACK_REPLAY=1 R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} R134_CITIES="$(echo '${{ matrix.group }}' | tr '-' ',')" node qa.mjs candidate evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
