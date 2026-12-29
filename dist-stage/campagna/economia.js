@@ -657,7 +657,15 @@ function createVoltera(options={}){
     if(root.parent&&root.parent!==root)root.parent.CampagnaEconomia?.register(label,status);
    }catch{/* La città funziona comunque quando aperta da sola. */}
   }
-  return Object.freeze({status,plantDeposits,lucePlant:isLuce?plantDeposits:undefined,crypt:cryptCurrencyLedger({read,write,balance:s=>s.credits,energy:s=>s.energy}),credit,spendCredits,activate,quoteUpgrade,upgrade,purchase,consume,market,workshop});
+  const auxiliaryBuildings=Object.freeze({
+   isRestored(id){return ['landmark','locks','salvage'].includes(id)&&read().auxiliaryRestorations?.[id]===true;},
+   restore(id){
+    if(!['landmark','locks','salvage'].includes(id))return false;
+    const s=read(),prior=s.auxiliaryRestorations||{};
+    return prior[id]===true||write({...s,auxiliaryRestorations:{...prior,[id]:true}});
+   }
+  });
+  return Object.freeze({status,auxiliaryBuildings,plantDeposits,lucePlant:isLuce?plantDeposits:undefined,crypt:cryptCurrencyLedger({read,write,balance:s=>s.credits,energy:s=>s.energy}),credit,spendCredits,activate,quoteUpgrade,upgrade,purchase,consume,market,workshop});
  }
  const api=Object.freeze({create,register,snapshots,clearSession,maxLevel:centralPlantRules.capacities.length});
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CampagnaEconomia=api;

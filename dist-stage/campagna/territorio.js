@@ -402,6 +402,9 @@
      if(demo.restoreCost)eco.credit(demo.restoreCost);
      failure('invalid');return false;
    }
+   if(finalCityMap()&&['landmark','locks','salvage'].includes(it.id)&&!eco.auxiliaryBuildings?.restore(it.id)){
+     failure('invalid');return false;
+   }
    restored.add(it.id);updateMarkers();refreshEconomy();window.EclissiImprovementVeil?.play(buildings.get(it.id)?.node,'restauro-'+it.id);
    say(CityJade.name(slug,it.id,it.name)+' · '+words.done);
    return true;
@@ -508,13 +511,15 @@
        q('#titolo-azioni').focus({preventScroll:true});
      },{disabled:done,control:'vittoria'}));
    }else{
-     const it=buildings.get(chosen.id).item, done=restored.has(it.id), arena=it.role==='arena', open=!arena||wins.size===9||officinaStage?.staged||stageInspection();
+     const it=buildings.get(chosen.id).item, done=restored.has(it.id), arena=it.role==='arena', strict=finalCityMap();
+     const bossRoute=arena&&strict&&!wonBoss&&ponte?.active&&ponte.available('boss');
+     const open=strict?done||bossRoute:!arena||wins.size===9||officinaStage?.staged||stageInspection();
      const central=it.role==='production', resource=central?eco.status():null;
      const centraleADueDepositi=central&&!!eco.plantDeposits;
      const luceCentral=central&&(slug==='luce'||centraleADueDepositi),scelte=slug==='luce'&&it.id==='salvage';
      text(caption,scelte?(done?'Restaurato · Sala delle Scelte':'Sala delle Scelte · in rovina'):luceCentral?'Centrale · '+(luceRebuilding?'ricostruzione in corso':done?'ricostruita':'in rovina'):central?'Centrale · '+(resource.level?'livello '+resource.level+' di 3':'in rovina'):done?'Restaurato · '+E.roles[it.role]:E.roles[it.role]+(repairable(it)?' · in rovina':''));
      text(title,CityJade.name(slug,it.id,it.name));
-     const stato=arena&&!open?'Arena chiusa: servono nove vittorie distinte ('+wins.size+'/9).':
+     const stato=strict&&!done?(bossRoute?'Il boss è presente. Sconfiggilo per ricostruire l’Arena.':arena&&!wonBoss?'Il boss non è ancora disponibile.':'Ricostruisci l’edificio prima di entrare.'):arena&&!open?'Arena chiusa: servono nove vittorie distinte ('+wins.size+'/9).':
                  !done&&!wonBoss&&!officinaStage?.staged&&repairable(it)?(ponte?.active?'Restauro dopo la vittoria contro il boss.':'Restauro dopo il boss dimostrativo.'):'';
      text(desc,central?('Produce Crediti ed Energia '+cfg.element+'. '+(luceRebuilding?'Ricostruzione in corso.':done?'Entra per consultare scorte e produzione oraria e migliorare separatamente i due depositi.':'Ricostruisci la Centrale per attivare i due depositi.'+(stato?' '+stato:''))):(stato||it.description||'Edificio del villaggio.'));
      if(central&&!luceCentral){
@@ -522,7 +527,10 @@
        actions.append(progressioneCentrale(resource.level),box);
      }
      const buttons=[];
-     if(open&&(!luceCentral||done||stageInspection()))buttons.push({kind:stageInspection()?'enter':luceCentral||arena||scelte||(['ghiaccio','vento','fuoco','terra','gravita'].includes(slug)&&['landmark','locks','salvage'].includes(it.id)&&arenaStage())||(slug==='gravita'&&['landmark','locks','salvage'].includes(it.id)&&arenaStage())||(slug==='fuoco'&&['landmark','locks','salvage'].includes(it.id)&&arenaStage())||(slug==='ombra'&&it.id==='salvage'&&arenaStage())||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)||(['luce','acqua','ombra','metallo','ghiaccio'].includes(slug)&&it.id==='locks'&&arenaStage())?'enter':'inspect',fire:()=>inspect(it)});
+     if(strict){
+       if(bossRoute)buttons.push({kind:'enter',caption:'Sfida il boss',fire:()=>inspect(it,true)});
+       else if(done)buttons.push({kind:'enter',fire:()=>inspect(it)});
+     }else if(open&&(!luceCentral||done||stageInspection()))buttons.push({kind:stageInspection()?'enter':luceCentral||arena||scelte||(['ghiaccio','vento','fuoco','terra','gravita'].includes(slug)&&['landmark','locks','salvage'].includes(it.id)&&arenaStage())||(slug==='gravita'&&['landmark','locks','salvage'].includes(it.id)&&arenaStage())||(slug==='fuoco'&&['landmark','locks','salvage'].includes(it.id)&&arenaStage())||(slug==='ombra'&&it.id==='salvage'&&arenaStage())||(it.role==='shop'&&(done||officinaStage?.staged))||(it.role==='workshop'&&officinaStage?.staged)||(['luce','acqua','ombra','metallo','ghiaccio'].includes(slug)&&it.id==='locks'&&arenaStage())?'enter':'inspect',fire:()=>inspect(it)});
      if(!done&&(!luceCentral||!luceRebuilding)&&(wonBoss||officinaStage?.staged)&&repairable(it)&&(!arena||!arenaStage()||wonBoss)){
        buttons.push({kind:central?'rebuild':'restore',caption:arena?CityJade.t.restore:luceCentral?CityJade.t.rebuild:undefined,cost:arena&&arenaStage()?null:demo.restoreCost,fire:()=>{
          const valid=()=>app.dataset.scena==='citta'&&!plate.hidden&&chosen?.type==='building'&&chosen.id===it.id&&
@@ -552,7 +560,7 @@
       level:it.role==='shop'?eco.market.level?.():central&&!luceCentral?resource.level:null,centralStyle:centraleADueDepositi,busy:luceCentral&&luceRebuilding,
       depositAllAtMax:luceCentral&&done&&Object.values(eco.plantDeposits?.snapshot()?.deposits??{})
         .filter(d=>d.level>=4&&d.nextCost===null&&!d.remaining).length===2,buttons,exit:()=>unchoose(true),
-      description:central?(CityJade.lang==='en'?'Produces '+cfg.element+' Credits and Energy. '+(done?'Enter to view stocks, hourly output and each deposit upgrade.':'Rebuild first; production stays off until restoration.'):'Produce Crediti ed Energia '+cfg.element+'. '+(done?'Entra per vedere scorte, produzione oraria e potenziamenti dei due depositi.':'Ricostruisci prima: la produzione resta inattiva fino al restauro.')):undefined,summary:done?words.done:words.ruin,status:!open?words.locked+' ('+wins.size+'/9)':!done&&!wonBoss&&!officinaStage?.staged?words.boss:''});
+      description:central?(CityJade.lang==='en'?'Produces '+cfg.element+' Credits and Energy. '+(done?'Enter to view stocks, hourly output and each deposit upgrade.':'Rebuild first; production stays off until restoration.'):'Produce Crediti ed Energia '+cfg.element+'. '+(done?'Entra per vedere scorte, produzione oraria e potenziamenti dei due depositi.':'Ricostruisci prima: la produzione resta inattiva fino al restauro.')):undefined,summary:done?words.done:words.ruin,status:strict?stato:!open?words.locked+' ('+wins.size+'/9)':!done&&!wonBoss&&!officinaStage?.staged?words.boss:''});
    }
    if(chosen.type==='guard')actions.append(button('Chiudi',()=>unchoose(true),{alt:true,control:'chiudi'}));
    updateMarkers();updateLayout();
@@ -596,7 +604,12 @@
    if(!mod?.open({eco,onClose:()=>{sceneToMap();choose('building',it.id,true,false);},onUpdate:()=>{refreshEconomy();updateMarkers();}}))return false;
    room=it;app.dataset.scena='ispezione';app.dataset.interno=it.id;jade.hide();stage.hidden=true;plate.hidden=true;return true;
  }
- function inspect(it){
+ function inspect(it,bossRoute=false){
+   if(finalCityMap()&&!restored.has(it.id)){
+     if(!(bossRoute===true&&it.role==='arena'&&!wonBoss&&ponte?.active&&ponte.available('boss'))){
+       say('Ricostruisci l’edificio prima di entrare.');return;
+     }
+   }
    if(slug==='vento'&&window.VentoLandmark?.open){
      const v=it.id==='landmark'?window.VentoLandmark:it.id==='locks'?window.VentoLocks:it.id==='salvage'?window.VentoSalvage:null;
      if(v?.open({eco,onClose:()=>{sceneToMap();choose('building',it.id,true,false);},onUpdate:()=>{refreshEconomy();updateMarkers();}})){
@@ -923,7 +936,7 @@
      if(!globalThis.CampagnaEconomia?.create)throw Error('Motore economico mancante');
      eco=CampagnaEconomia.create(cfg.element,{persist:!!ponte?.active});creditLocalCampaign();
      for(const it of cfg.landmarks){
-       if((it.role==='production'&&eco.status().level)||(it.role==='shop'&&eco.market.isRestored())||(officinaStage?.staged&&it.role==='workshop'&&eco.workshop.isRestored())||(arenaStage()&&it.role==='arena'&&eco.market.isStageArenaRestored?.()))restored.add(it.id);
+       if((it.role==='production'&&eco.status().level)||(it.role==='shop'&&eco.market.isRestored())||(officinaStage?.staged&&it.role==='workshop'&&eco.workshop.isRestored())||(arenaStage()&&it.role==='arena'&&eco.market.isStageArenaRestored?.())||(finalCityMap()&&eco.auxiliaryBuildings?.isRestored(it.id)))restored.add(it.id);
      }
      syncArenaPhase();
      await imageReady(backdrop,cfg.background);
