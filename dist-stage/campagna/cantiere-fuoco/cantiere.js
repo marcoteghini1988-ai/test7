@@ -58,7 +58,7 @@ function open({onClose}={}){
  const cue=mk('div','fc-cue');cue.setAttribute('role','status');
  const panel=mk('section','fc-panel');panel.hidden=true;panel.setAttribute('aria-label','Interazione');d.append(view,header,footer,cue,panel);document.body.append(d);
  let rewards;const activeRewards=()=>mode==='lower'&&!d.dataset.boarding&&!panelMode;
- import(new URL('../../r156-fragment-rewards.mjs',base)).then(({mountFragmentRewards})=>{if(!d.isConnected)return;rewards=mountFragmentRewards({city:'fuoco',dialog:d,host:lowerScene,positions:[[34,60,25],[68,60,25]],active:activeRewards});rewards.refresh();}).catch(error=>console.error('R156 fuoco',error));
+ const r176RewardReady=import(new URL('../../r156-fragment-rewards.mjs',base)).then(({mountFragmentRewards})=>{if(!d.isConnected)return;rewards=mountFragmentRewards({city:'fuoco',dialog:d,host:lowerScene,positions:[[34,60,25],[68,60,25]],active:activeRewards,retainDuringTravel:()=>mode==='moving'||!!d.dataset.boarding});rewards.refresh();return rewards.whenReady();}).catch(error=>{console.error('R156 fuoco',error);return false;});
  let hudResize;try{const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;if(hdr&&frame){const resize=()=>d.style.setProperty('--fc-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');hudResize=new ResizeObserver(resize);hudResize.observe(hdr);hudResize.observe(frame);resize()}}catch{}
  function play(name,v=.35,loop=false){try{if(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden)return;activeAudio?.pause();activeAudio=new Audio(new URL('../../../fulmine/frammento/'+name+'.ogg',base));activeAudio.volume=v;activeAudio.loop=loop;void activeAudio.play().catch(()=>{})}catch{}}
  function message(t){cue.textContent=t}
@@ -66,9 +66,9 @@ function open({onClose}={}){
  function panelClose(){panelMode='';panel.hidden=true;panel.replaceChildren();update()}
  function dismiss(label='Chiudi'){panel.append(btn(label,panelClose,'fc-action fc-quiet'))}
  function update(){
-  d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);rewards?.refresh();let upstairs=mode==='upper',can=!panelMode&&mode!=='moving';
+  d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);rewards?.refresh();let upstairs=mode==='upper',can=!panelMode&&!d.dataset.boarding&&mode!=='moving';
   upperScene.inert=!upstairs;lowerScene.inert=mode!=='lower';upperScene.setAttribute('aria-hidden',String(!upstairs));lowerScene.setAttribute('aria-hidden',String(mode!=='lower'));
-  exit.hidden=!upstairs;exit.disabled=!upstairs;footer.hidden=!upstairs||s.count>=5||!!panelMode;count.textContent=s.count+' / 5 amici';
+  exit.hidden=!upstairs;exit.disabled=!upstairs||!!d.dataset.boarding;footer.hidden=!upstairs||s.count>=5||!!panelMode;count.textContent=s.count+' / 5 amici';
   lock.hidden=!upstairs||s.unlocked;lock.disabled=!can;
   chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);window.EclissiRigidChests.attach(b,'fuoco',b.querySelector('.fc-closed').src,b.querySelector('.fc-open').src,yes,b.querySelector('.fc-letter'));b.querySelector('.fc-letter').textContent=yes?s.code[i]:'';b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
   lift.hidden=mode==='moving';lift.disabled=!can||!s.unlocked;
@@ -97,7 +97,7 @@ function open({onClose}={}){
 
  async function travel(target){
   if(rewards?.busy()||panelMode||!s.unlocked||mode==='moving'||target===mode||d.dataset.boarding)return;
-  d.dataset.boarding='true';
+  d.dataset.boarding='true';update();if(!await r176RewardReady||!d.isConnected){delete d.dataset.boarding;if(d.isConnected){update();message('I forzieri non sono ancora pronti. Riprova.');}return;}
   const from=mode,down=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
   const ramp=(t,a,b)=>smooth((t-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
   const source=from==='upper'?upperScene:lowerScene,destination=down?lowerScene:upperScene;
@@ -197,7 +197,7 @@ function open({onClose}={}){
   }
   play('incastro',.17);rideFrame=requestAnimationFrame(tick);
  }
- function takeGem(){if(rewards?.busy()||mode!=='lower'||panelMode||isClaimed())return;play('incastro');panelOpen('gem','Frammento speciale Fuoco','Il frammento apre la serratura speciale della Camera dei dischi di rame.');panel.append(art('gemma-speciale','fc-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);panel.append(btn('Raccogli',()=>{if(isClaimed())return;localStorage.setItem(GEM,'trovato');window.EclissiRewardFx?.landmark(panel,'img');panelClose()}));dismiss('Chiudi');}
+ function takeGem(){if(d.dataset.boarding||rewards?.busy()||mode!=='lower'||panelMode||isClaimed())return;play('incastro');panelOpen('gem','Frammento speciale Fuoco','Il frammento apre la serratura speciale della Camera dei dischi di rame.');panel.append(art('gemma-speciale','fc-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);panel.append(btn('Raccogli',()=>{if(isClaimed())return;localStorage.setItem(GEM,'trovato');window.EclissiRewardFx?.landmark(panel,'img');panelClose()}));dismiss('Chiudi');}
  function close(){if(mode!=='upper'||panelMode||d.dataset.boarding)return;rewards?.dispose();clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(rewards?.busy())return;if(panelMode)panelClose();else close()});d.showModal();update();return true;
 }

@@ -1,0 +1,33 @@
+name: R176 physical salvage props and Terra shaft coverage
+on:
+  push:
+    branches: [qa/r176-salvage-props]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [ombra,metallo,ghiaccio,fuoco,terra,gravita]
+        width: [393,720]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=b65dea822e05216421d715094564debb5853036b
+          mkdir -p candidate
+          for f in campagna/r156-fragment-rewards.mjs campagna/custode-ombra/custode.js campagna/cantiere-metallo/cantiere.js campagna/cantiere-fuoco/cantiere.js campagna/cantiere-masse-erranti/scene.js campagna/ghiaccio-interni/salvage/scene.js campagna/ghiaccio-interni/salvage/scene.css campagna/terra-interiors/other.js; do
+            mkdir -p "candidate/$(dirname "$f")"
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/dist-stage/$f" -o "candidate/$f"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r176-salvage-props/qa.mjs" -o qa.mjs
+          R134_SHA="$PIN" TEST_CITY=${{ matrix.city }} R134_WIDTH=${{ matrix.width }} R172_REWARDS=1 node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r176-${{ matrix.city }}-${{ matrix.width }}
+          path: evidence

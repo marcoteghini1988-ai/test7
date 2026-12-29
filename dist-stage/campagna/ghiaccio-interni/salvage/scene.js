@@ -73,7 +73,7 @@ const EclissiLiftR8=(()=>{
  async function ride({host,world,from,to,cabin,shaft,mesh,down,valid=()=>host.isConnected,onFinish,duration=8950}){
   await Promise.all([from,to,cabin,shaft,mesh].map(im=>im.decode()));if(!valid())return false;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){onFinish?.();return true;}
-  const canvas=document.createElement('canvas'),layer=document.createElement('div');layer.className='r8-ice-cab-journey';layer.setAttribute('aria-hidden','true');layer.append(canvas);world.append(layer);
+  const canvas=document.createElement('canvas'),layer=document.createElement('div');layer.className='r8-ice-cab-journey';layer.setAttribute('aria-hidden','true');layer.style.visibility='hidden';canvas.dataset.r176From=from.dataset.r176Pose||'';canvas.dataset.r176To=to.dataset.r176Pose||'';layer.append(canvas);world.append(layer);
   Object.assign(layer.style,{position:'absolute',inset:'0',pointerEvents:'auto',zIndex:'19',overflow:'hidden'});Object.assign(canvas.style,{width:'100%',height:'100%',display:'block'});
   const ctx=canvas.getContext('2d',{alpha:false});if(!ctx){layer.remove();if(valid())onFinish?.();return false;}
   let start=null, r84FinalGate=false;return new Promise(resolve=>{
@@ -91,7 +91,7 @@ const EclissiLiftR8=(()=>{
      const q=p.exit;landing(ctx,W,H,{img:to,cabin,fromKey:down?'lower':'upper',open:1-smooth((q-.75)/.25),zoom:1-q});
      if(t<.90){ctx.globalAlpha=1-smooth((t-.85)/.05);cabinShot(ctx,W,H,{cabin,mesh,shaft,landingImage:to,open:1,progress:1,down,atLanding:true,jitter:0});ctx.globalAlpha=1;}
     }
-    if(host.dataset.liftPhase!==p.phase){const S=window.__eclissiR82Local;if(p.phase==='open')S.play(host,'gate',duration*.15/1000,.56);else if(p.phase==='board')S.play(host,'stairs',duration*.19/1000,.30);else if(p.phase==='close')S.play(host,'gate',duration*.13/1000,.50);else if(p.phase==='ride')S.play(host,'elevator',duration*.30/1000,.55);else if(p.phase==='arrival'){S.stop(host,'elevator');S.play(host,'brake',.40,.45);S.play(host,'gate',duration*.08/1000,.45)}else if(p.phase==='exit')S.play(host,'stairs',duration*.15/1000,.30)}if(!r84FinalGate&&p.exit>.75){r84FinalGate=true;window.__eclissiR82Local.play(host,'gate',.33,.36)}host.dataset.liftPhase=p.phase;host.dataset.rideProgress=String(Math.round(p.ride*100));if(t<1)requestAnimationFrame(draw);else complete(true);
+    if(host.dataset.liftPhase!==p.phase){const S=window.__eclissiR82Local;if(p.phase==='open')S.play(host,'gate',duration*.15/1000,.56);else if(p.phase==='board')S.play(host,'stairs',duration*.19/1000,.30);else if(p.phase==='close')S.play(host,'gate',duration*.13/1000,.50);else if(p.phase==='ride')S.play(host,'elevator',duration*.30/1000,.55);else if(p.phase==='arrival'){S.stop(host,'elevator');S.play(host,'brake',.40,.45);S.play(host,'gate',duration*.08/1000,.45)}else if(p.phase==='exit')S.play(host,'stairs',duration*.15/1000,.30)}if(!r84FinalGate&&p.exit>.75){r84FinalGate=true;window.__eclissiR82Local.play(host,'gate',.33,.36)}host.dataset.liftPhase=p.phase;host.dataset.rideProgress=String(Math.round(p.ride*100));layer.style.visibility='visible';if(t<1)requestAnimationFrame(draw);else complete(true);
    }
    requestAnimationFrame(draw);
   });
@@ -136,11 +136,11 @@ function open({onClose}={}){
  const cue=mk('div','iturb-cue');cue.setAttribute('role','status');
  const panel=mk('section','iturb-panel');panel.hidden=true;panel.setAttribute('aria-label','Interazione');d.append(view,header,footer,cue,panel);document.body.append(d);
  // R156 — cache rewards only at destination, independent of the three letters.
- void import(new URL('../../../r156-fragment-rewards.mjs',base).href).then(m=>{
+ const r176RewardReady=import(new URL('../../../r156-fragment-rewards.mjs',base).href).then(m=>{
    if(!d.isConnected)return;
-   fragmentRewards=m.mountFragmentRewards({city:'ghiaccio',dialog:d,host:lowerScene,positions:[[26,77,19],[74,77,19]],active:()=>mode==='lower'&&s.unlocked&&!panelMode&&!d.dataset.boarding});
-   fragmentRewards.refresh();
- }).catch(e=>console.warn('R156 ghiaccio reward scene not ready',e));
+   fragmentRewards=m.mountFragmentRewards({city:'ghiaccio',dialog:d,host:lowerScene,positions:[[26,77,19],[74,77,19]],active:()=>mode==='lower'&&s.unlocked&&!panelMode&&!d.dataset.boarding,retainDuringTravel:()=>mode==='moving'||!!d.dataset.boarding});
+   fragmentRewards.refresh();return fragmentRewards.whenReady();
+ }).catch(e=>{console.warn('R156 ghiaccio reward scene not ready',e);return false;});
  let hudResize;try{const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;if(hdr&&frame){const resize=()=>d.style.setProperty('--iturb-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');hudResize=new ResizeObserver(resize);hudResize.observe(hdr);hudResize.observe(frame);resize()}}catch{}
  function play(name,v=.35,loop=false){try{if(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden)return;activeAudio?.pause();activeAudio=new Audio(new URL('../../../../fulmine/frammento/'+name+'.ogg',base));activeAudio.volume=v;activeAudio.loop=loop;void activeAudio.play().catch(()=>{})}catch{}}
  function message(t){cue.textContent=t}
@@ -148,9 +148,9 @@ function open({onClose}={}){
  function panelClose(){panelMode='';panel.hidden=true;panel.replaceChildren();update()}
  function dismiss(label='Chiudi'){panel.append(btn(label,panelClose,'iturb-action iturb-quiet'))}
  function update(){
-  d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);let upstairs=mode==='upper',can=!panelMode&&!chestAnimating&&mode!=='moving';
+  d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);let upstairs=mode==='upper',can=!panelMode&&!chestAnimating&&!d.dataset.boarding&&mode!=='moving';
   upperScene.inert=!upstairs;lowerScene.inert=mode!=='lower';upperScene.setAttribute('aria-hidden',String(!upstairs));lowerScene.setAttribute('aria-hidden',String(mode!=='lower'));
-  exit.hidden=!upstairs;exit.disabled=!upstairs||chestAnimating;footer.hidden=!upstairs||s.count>=5||!!panelMode||chestAnimating;count.textContent=s.count+' / 5 amici';
+  exit.hidden=!upstairs;exit.disabled=!upstairs||chestAnimating||!!d.dataset.boarding;footer.hidden=!upstairs||s.count>=5||!!panelMode||chestAnimating;count.textContent=s.count+' / 5 amici';
   lock.hidden=!upstairs||s.unlocked;lock.disabled=!can;
   chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);if(!chestAnimating){r164Art.m.paintFragmentChest(b.querySelector('canvas'),r164Art.a,yes?1:0);b.querySelector('.iturb-letter').textContent=yes?s.code[i]:'';}b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
   lift.hidden=mode==='moving';lift.disabled=!can||!s.unlocked;
@@ -185,16 +185,23 @@ function open({onClose}={}){
 
  async function travel(target){
   if(fragmentRewards?.busy()||panelMode||chestAnimating||!s.unlocked||mode==='moving'||target===mode||d.dataset.boarding)return;
-  const down=target==='lower',from=down?upper:lower,to=down?lower:upper;
-  d.dataset.boarding='true';fragmentRewards?.refresh();const cabin=art('ghiaccio-cabin-r8'),mesh=art('ghiaccio-gate-r8');
-  try{await Promise.all([from,to,cabin,mesh,shaft].map(im=>im.decode()));}catch{delete d.dataset.boarding;message('Non riesco ad aprire la cabina. Riprova.');return;}
+  const down=target==='lower';let from=down?upper:lower,to=down?lower:upper;
+  d.dataset.boarding='true';update();fragmentRewards?.refresh();const cabin=art('ghiaccio-cabin-r8'),mesh=art('ghiaccio-gate-r8');
+  try{await Promise.all([from,to,cabin,mesh,shaft].map(im=>im.decode()));if(!await r176RewardReady)throw Error('Forzieri non pronti');
+   const m=await import(new URL('../../../r156-fragment-rewards.mjs',base).href),saved=chests.map(b=>b.hidden),gemHidden=gem.hidden;
+   if(!isClaimed())await gem.querySelector('img').decode();
+   try{chests.forEach(b=>b.hidden=false);gem.hidden=isClaimed();fragmentRewards.refresh();
+    const a=m.captureRegisteredLanding(upper,upperScene,'.iturb-chest canvas,.iturb-letter',true),b=m.captureRegisteredLanding(lower,lowerScene,'.r156-fragment-chest canvas,.r156-fragment-pack img,.iturb-gem img',true);
+    const pair=await Promise.all([m.registeredLandingImage(a),m.registeredLandingImage(b)]);from=down?pair[0]:pair[1];to=down?pair[1]:pair[0];
+   }finally{chests.forEach((b,i)=>b.hidden=saved[i]);gem.hidden=gemHidden;}
+  }catch{delete d.dataset.boarding;update();fragmentRewards?.refresh();message('Non riesco ad aprire la cabina. Riprova.');return;}
   if(!d.isConnected){delete d.dataset.boarding;return;}
-  mode='moving';update();message(down?'':'');
+  d.dataset.r176From=down?'upper':'lower';mode='moving';update();message(down?'':'');
   try{await EclissiLiftR8.ride({host:d,world,from,to,cabin,shaft,mesh,down,valid:()=>d.isConnected,onFinish:()=>{
-   delete d.dataset.boarding;window.__eclissiR82Local.stop(d,'elevator');mode=target;update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
-  }});}catch{delete d.dataset.boarding;mode=down?'upper':'lower';update();}
+   delete d.dataset.boarding;delete d.dataset.r176From;window.__eclissiR82Local.stop(d,'elevator');mode=target;update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
+  }});}catch{delete d.dataset.boarding;delete d.dataset.r176From;mode=down?'upper':'lower';update();}
  }
- function takeGem(){if(mode!=='lower'||panelMode||fragmentRewards?.busy()||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Ghiaccio','Il frammento apre la serratura speciale della Cassaforte del Permafrost.');panel.append(art('gemma-speciale','iturb-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
+ function takeGem(){if(d.dataset.boarding||mode!=='lower'||panelMode||fragmentRewards?.busy()||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Ghiaccio','Il frammento apre la serratura speciale della Cassaforte del Permafrost.');panel.append(art('gemma-speciale','iturb-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
  function close(){if(mode!=='upper'||panelMode||chestAnimating||d.dataset.boarding)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();fragmentRewards?.dispose();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(panelMode)panelClose();else close()});d.showModal();update();return true;
 }
