@@ -1,0 +1,35 @@
+name: R160 native lock rewards
+on:
+  push:
+    branches: [qa/r160-lock-reward-transfer]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        group: [acqua-ombra,metallo-ghiaccio,vento-fuoco,terra-gravita]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=89ee5fd23225e57dc13299d364709a28ef19213c
+          mkdir -p candidate
+          for f in r80-rewards/reward-fx.js campagna/conchiglia/{conchiglia,preziosi}.js campagna/caveau-metallo/scene.js campagna/ghiaccio-interni/locks/scene.js campagna/vento-interni/locks.js campagna/dischi-rame/scene.js campagna/terra-interiors/locks.js campagna/cassaforte-gravita/scene.js assets/index-4C3M3Nce.js; do
+            mkdir -p "candidate/$(dirname "$f")"
+            curl -fsSL --retry 7 --retry-all-errors "$URL/$PIN/dist-stage/$f" -o "candidate/$f"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r160-rewards/patch.py" -o patch.py
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r160-rewards/qa.mjs" -o qa.mjs
+          python patch.py candidate
+          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} R134_CITIES="$(echo '${{ matrix.group }}' | tr '-' ',')" node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r160-rewards-${{ matrix.group }}-${{ matrix.width }}
+          path: evidence
