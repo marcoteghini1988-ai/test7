@@ -97,3 +97,48 @@ dialog.castello-scene button.castello-btn,dialog.fuoco-cantiere .fc-action,dialo
    chest placed directly in front of the centre. */
 .fuoco-cantiere .fc-lock{left:64.5%;top:54.3%;width:6%;height:6%}
 
+
+/* R183: rigid authored native chest views, independent physical hatch, a
+   continuous stair path and fire ambience confined to the actual room. */
+.fuoco-cantiere .fc-chest[data-chest]{height:auto;top:auto;bottom:26.8%;width:min(23%,12.5vh);aspect-ratio:var(--chest-ratio,1);min-height:0;transform:translateX(-50%);overflow:visible}
+.fuoco-cantiere .fc-r183-chest{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 3px 4px #160c08aa)}
+.fuoco-cantiere .fc-letter{top:48%;color:#ffe8a6;pointer-events:none}
+.fuoco-cantiere .fc-hatch{position:absolute;left:39.6667%;top:59.96875%;width:20.2778%;height:12%;object-fit:fill;transform-origin:50% 0;transform:perspective(46vh) rotateX(80deg);z-index:2;pointer-events:none;backface-visibility:visible}
+.fuoco-cantiere .fc-lock{left:47%;top:58.75%;width:6%;height:4.5%;min-height:0;min-width:0;z-index:5}
+.fuoco-cantiere .fc-lift{left:36.3333%;top:59.8125%;width:27.8889%;height:4%}
+.fuoco-cantiere[data-mode=lower] .fc-lift{left:32%;top:83%;width:36%;height:12%}
+.fuoco-cantiere .fc-gem{left:43.5%;top:37.1%;width:13%;height:7%}
+.fuoco-cantiere[data-mode=moving] .fc-ride-space{background:#21150e;z-index:6}
+.fuoco-cantiere[data-mode=moving] .fc-ride-space .fc-shaft{inset:0;width:100%;height:100%;object-fit:fill;transform-origin:50% 51%}
+.fc-r183-atmosphere{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fc-r183-atmosphere i{position:absolute;left:calc(10% + var(--i)*12%);width:2px;height:2px;background:#ffe0a2;box-shadow:0 0 4px 1px #ff8b38;border-radius:50%;opacity:0;animation:fc-r183-spark calc(6s + var(--i)*.47s) linear infinite;animation-delay:calc(-1.7s * var(--i))}
+@keyframes fc-r183-spark{0%,100%{opacity:0;transform:translate3d(0,0,0)}19%{opacity:.55}68%{opacity:.28;transform:translate3d(16px,-55px,0)}85%{opacity:0;transform:translate3d(28px,-83px,0)}}
+
+.fc-r183-return-label{display:none}
+.fuoco-cantiere[data-mode=lower] .fc-r183-return-label{display:block;position:absolute;inset:auto 0 0;padding:10px 12px;white-space:nowrap;border:1px solid #d5b571;border-radius:22px;background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b);color:#fff5da;font:700 .88rem/1.1 system-ui;box-shadow:0 .2rem .32rem #0008}
+
+.fuoco-cantiere .fc-aperture{position:absolute;left:36.3333%;top:59.8125%;width:27.8889%;height:3.0625%;object-fit:fill;pointer-events:none;z-index:2;visibility:hidden}
+.fuoco-cantiere .fc-hatch{z-index:3;visibility:hidden}
+
+/* At wider Fold ratios, preserve the same world-sized object (not a wider
+   chest than the support), and anchor the lock to the handle above the lid. */
+.fuoco-cantiere .fc-lock .r163-scene-lock{height:100%;width:100%;filter:drop-shadow(0 1px 2px #10070399)}
+
+.fuoco-cantiere .fc-lock::before{content:'';position:absolute;inset:-8px;pointer-events:auto}
+
+.fc-r183-atmosphere::before{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.24;animation:fc-r183-heat 4.7s ease-in-out infinite alternate}
+.fc-upper-scene .fc-r183-atmosphere::before{background:radial-gradient(ellipse 4% 12% at 8% 38%,#ff7b2566,transparent 90%),radial-gradient(ellipse 8% 7% at 9% 55%,#e6852466,transparent 95%)}
+.fc-lower-scene .fc-r183-atmosphere::before{background:radial-gradient(ellipse 13% 14% at 2% 46%,#ff74276b,transparent 90%),radial-gradient(ellipse 13% 14% at 98% 46%,#ff74276b,transparent 90%)}
+@keyframes fc-r183-heat{0%{opacity:.17}35%{opacity:.35}62%{opacity:.24}100%{opacity:.42}}
+
+.fc-r183-shaft-stage{position:absolute;inset:0;transform-origin:50% 51%;will-change:transform}
+.fc-r183-shaft-props{position:absolute;inset:0;z-index:2;pointer-events:none}
+ .fc-r183-shaft-chest{position:absolute;width:7.55%;height:auto;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 4px #160c08aa)}
+.fc-r183-shaft-gem{position:absolute;left:47.35%;top:46.4%;width:5.3%;height:2.9%;object-fit:contain;filter:drop-shadow(0 0 4px #ff9e59)}
+
+.fuoco-cantiere .fc-chest[data-chest]{z-index:6}
+@media(min-aspect-ratio:3/4){.fuoco-cantiere .fc-chest[data-chest="1"]{width:min(23%,10.5vh)}}
+
+.fc-r183-stair-support{position:absolute;width:9.5%;height:3.8%;top:51.7%;object-fit:fill;transform:translateX(-50%);z-index:2;pointer-events:none}
+.fc-r183-stair-support.fc-r183-left{left:35.5%}.fc-r183-stair-support.fc-r183-right{left:64.7%}
+.fc-r183-shaft-props{z-index:3}

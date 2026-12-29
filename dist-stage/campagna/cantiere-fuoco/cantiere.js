@@ -43,14 +43,14 @@ const isClaimed=()=>['trovato','usato'].includes(gemState());
 function open({onClose}={}){
  if(opened||window.__eclissiStageStorage!==true)return false;
  opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null;
- const d=mk('dialog','fuoco-cantiere');d.setAttribute('aria-label','Cantiere degli Archi Bruciati');const view=mk('div','fc-view'),world=mk('div','fc-world'),upper=art('sala','fc-bg fc-upper'),lower=art('segreta','fc-bg fc-lower'),shaft=art('pozzo-viaggio','fc-shaft'),platform=art('piattaforma-viaggio','fc-cabina'),shaftView=mk('div','fc-ride-space'),fog=mk('div','fc-ride-fog');
+ const d=mk('dialog','fuoco-cantiere');d.setAttribute('aria-label','Cantiere degli Archi Bruciati');const view=mk('div','fc-view'),world=mk('div','fc-world'),upper=art('r183-sala-closed','fc-bg fc-upper'),lower=art('r183-segreta-floor','fc-bg fc-lower'),shaft=art('segreta','fc-shaft'),platform=art('r183-hatch','fc-hatch'),aperture=art('r183-hatch-aperture','fc-aperture'),shaftView=mk('div','fc-ride-space'),fog=mk('div','fc-ride-fog');
  // A real vertical camera path in a full-height shaft, independent cabin in the foreground.
- shaftView.append(shaft,fog,platform);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','fc-landing fc-upper-scene'),lowerScene=mk('div','fc-landing fc-lower-scene');upperScene.append(upper);lowerScene.append(lower);world.append(upperScene,lowerScene,shaftView);
+ const shaftStage=mk('div','fc-r183-shaft-stage'),shaftProps=mk('div','fc-r183-shaft-props');const stairSupportL=art('r183-stair-support-left','fc-r183-stair-support fc-r183-left'),stairSupportR=art('r183-stair-support-right','fc-r183-stair-support fc-r183-right');shaftStage.append(shaft,stairSupportL,stairSupportR,shaftProps);shaftView.append(shaftStage);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','fc-landing fc-upper-scene'),lowerScene=mk('div','fc-landing fc-lower-scene');upperScene.append(upper,aperture,platform);lowerScene.append(lower);for(const host of [upperScene,lowerScene]){const e=mk('div','fc-r183-atmosphere');e.setAttribute('aria-hidden','true');for(let i=0;i<7;i++){const spark=mk('i');spark.style.setProperty('--i',i);spark.style.top=(66-(i%3)*6)+'%';e.append(spark)}host.append(e)}world.append(upperScene,lowerScene,shaftView);
  for(const a of [shaft,platform]){a.fetchPriority='high';a.loading='eager';}
  const lockArt=()=>{let el=mk('span','fc-lock-art');const pic=mk('img','r163-scene-lock');pic.src=new URL('../campagna/r163-lock-art/closed.webp',document.baseURI).href;pic.alt='';pic.draggable=false;pic.style.setProperty('object-fit','contain','important');el.append(pic);return el};
- const lock=btn('',showLock,'fc-object fc-lock','Esamina il lucchetto del montacarichi');lock.append(lockArt());
- const chests=thresholds.map((t,i)=>{const b=btn('',()=>showChest(i),'fc-object fc-chest','Baule degli amici '+(i+1));b.dataset.chest=i;b.append(art('baule-chiuso','fc-closed'),art('baule-aperto','fc-open'),mk('strong','fc-letter'));return b});
- const lift=btn('',()=>travel(mode==='lower'?'upper':'lower'),'fc-object fc-lift','Scendi con il montacarichi');
+ const lock=btn('',showLock,'fc-object fc-lock','Esamina il lucchetto della botola');lock.append(lockArt());
+ const chests=thresholds.map((t,i)=>{const b=btn('',()=>showChest(i),'fc-object fc-chest','Baule degli amici '+(i+1));b.dataset.chest=i;const c=mk('canvas','fc-r183-chest');c.setAttribute('aria-hidden','true');b.append(c,mk('strong','fc-letter'));return b}); let atlas,renderChest,animateChest,letterMotion=Promise.resolve();const chestState=[false,false,false]; const nativeChestReady=import(new URL('../../r156-fragment-rewards.mjs',base)).then(async m=>{atlas=await m.fragmentChestAtlas('fuoco');renderChest=m.paintFragmentChest;animateChest=m.animateFragmentChest;chests.forEach((b,i)=>{b.style.setProperty('--chest-ratio',atlas.W+'/'+atlas.H);renderChest(b.firstChild,atlas,s.count>=thresholds[i]?1:0);chestState[i]=s.count>=thresholds[i];if(chestState[i])b.querySelector('.fc-letter').textContent=s.code[i];});update();return true;}).catch(e=>{console.error('R183 fire chest',e);return false;});
+ const lift=btn('',()=>travel(mode==='lower'?'upper':'lower'),'fc-object fc-lift','Scendi dalla botola');const returnLabel=mk('span','fc-r183-return-label','Torna sopra');lift.append(returnLabel);
  const gem=btn('',takeGem,'fc-object fc-gem','Raccogli il frammento speciale Fuoco');gem.append(art('gemma-speciale'));
  upperScene.append(lock,...chests);lowerScene.append(gem);world.append(lift);view.append(world);
  const header=mk('header','fc-header'),exit=btn('',close,'cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 11 6 19v10h7v-7h7v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';header.append(exit,mk('h2','','Cantiere degli Archi Bruciati'));
@@ -58,7 +58,7 @@ function open({onClose}={}){
  const cue=mk('div','fc-cue');cue.setAttribute('role','status');
  const panel=mk('section','fc-panel');panel.hidden=true;panel.setAttribute('aria-label','Interazione');d.append(view,header,footer,cue,panel);document.body.append(d);
  let rewards;const activeRewards=()=>mode==='lower'&&!d.dataset.boarding&&!panelMode;
- const r176RewardReady=import(new URL('../../r156-fragment-rewards.mjs',base)).then(({mountFragmentRewards})=>{if(!d.isConnected)return;rewards=mountFragmentRewards({city:'fuoco',dialog:d,host:lowerScene,positions:[[34,60,25],[68,60,25]],active:activeRewards,retainDuringTravel:()=>mode==='moving'||!!d.dataset.boarding});rewards.refresh();return rewards.whenReady();}).catch(error=>{console.error('R156 fuoco',error);return false;});
+ const r176RewardReady=import(new URL('../../r156-fragment-rewards.mjs',base)).then(({mountFragmentRewards})=>{if(!d.isConnected)return;rewards=mountFragmentRewards({city:'fuoco',dialog:d,host:lowerScene,positions:[[14.4,51.25,18.5],[86,51.25,18.5]],active:activeRewards,retainDuringTravel:()=>mode==='moving'||!!d.dataset.boarding});rewards.refresh();return rewards.whenReady();}).catch(error=>{console.error('R156 fuoco',error);return false;});
  let hudResize;try{const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;if(hdr&&frame){const resize=()=>d.style.setProperty('--fc-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');hudResize=new ResizeObserver(resize);hudResize.observe(hdr);hudResize.observe(frame);resize()}}catch{}
  function play(name,v=.35,loop=false){try{if(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden)return;activeAudio?.pause();activeAudio=new Audio(new URL('../../../fulmine/frammento/'+name+'.ogg',base));activeAudio.volume=v;activeAudio.loop=loop;void activeAudio.play().catch(()=>{})}catch{}}
  function message(t){cue.textContent=t}
@@ -66,31 +66,30 @@ function open({onClose}={}){
  function panelClose(){panelMode='';panel.hidden=true;panel.replaceChildren();update()}
  function dismiss(label='Chiudi'){panel.append(btn(label,panelClose,'fc-action fc-quiet'))}
  function update(){
-  d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);rewards?.refresh();let upstairs=mode==='upper',can=!panelMode&&!d.dataset.boarding&&mode!=='moving';
+  d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);rewards?.refresh();let upstairs=mode==='upper',can=!panelMode&&!d.dataset.boarding&&!d.dataset.letterOpening&&mode!=='moving';
   upperScene.inert=!upstairs;lowerScene.inert=mode!=='lower';upperScene.setAttribute('aria-hidden',String(!upstairs));lowerScene.setAttribute('aria-hidden',String(mode!=='lower'));
-  exit.hidden=!upstairs;exit.disabled=!upstairs||!!d.dataset.boarding;footer.hidden=!upstairs||s.count>=5||!!panelMode;count.textContent=s.count+' / 5 amici';
+  exit.hidden=!upstairs;exit.disabled=!upstairs||!!d.dataset.boarding||!!d.dataset.letterOpening;footer.hidden=!upstairs||!atlas||s.count>=5||!!panelMode||!!d.dataset.letterOpening;count.textContent=s.count+' / 5 amici';
   lock.hidden=!upstairs||s.unlocked;lock.disabled=!can;
-  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);window.EclissiRigidChests.attach(b,'fuoco',b.querySelector('.fc-closed').src,b.querySelector('.fc-open').src,yes,b.querySelector('.fc-letter'));b.querySelector('.fc-letter').textContent=yes?s.code[i]:'';b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
-  lift.hidden=mode==='moving';lift.disabled=!can||!s.unlocked;
-  lift.setAttribute('aria-label',upstairs?'Scendi con il montacarichi':'Risali con il montacarichi');
+  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!atlas||(!upstairs&&mode!=='moving');b.disabled=!can||!atlas;b.dataset.aperto=String(yes);if(atlas&&yes&&!chestState[i]){chestState[i]=true;const label=b.querySelector('.fc-letter');label.textContent='';letterMotion=animateChest(b.firstChild,atlas,()=>d.isConnected).then(ok=>{if(ok&&b.isConnected)label.textContent=s.code[i]});}else if(atlas&&yes&&b.firstChild.dataset.frame==='35')b.querySelector('.fc-letter').textContent=s.code[i];b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
+  lift.hidden=mode==='moving';lift.disabled=!can||!s.unlocked;platform.style.visibility=mode==='moving'?'visible':'hidden';aperture.style.visibility=mode==='moving'?'visible':'hidden';
+  lift.setAttribute('aria-label',upstairs?'Scendi dalla botola':'Risali le scale');
   gem.hidden=(mode!=='lower'&&mode!=='moving')||isClaimed();gem.disabled=!can;
-  if(panelMode)message('');else if(mode==='upper')message(s.unlocked?'Il montacarichi è libero. Tocca la piattaforma.':'Le lettere dei tre bauli aprono il lucchetto.');else if(mode==='lower')message(isClaimed()?'Apri i forzieri oppure risali con il montacarichi.':'Raccogli il frammento e apri i due forzieri.');
+  if(panelMode)message('');else if(mode==='upper')message(s.unlocked?'La botola è libera. Tocca per scendere.':'Le lettere dei tre bauli aprono il lucchetto.');else if(mode==='lower')message(isClaimed()?'Apri i forzieri oppure risali le scale.':'Raccogli il frammento e apri i due forzieri.');
  }
  function showHelp(){
-  if(mode!=='upper'||panelMode||s.count>=5)return;
+  if(mode!=='upper'||panelMode||d.dataset.letterOpening||s.count>=5)return;
   panelOpen('help','Aiuto di un amico','Nella prova puoi simulare l’aiuto di un amico: non viene inviato alcun invito.');
   panel.append(btn('Simula un amico · metti una moneta',()=>{
     if(panelMode!=='help'||s.count>=5)return;
     const before=s.count++;persist(s);play('incastro');
     const i=thresholds.indexOf(s.count);if(i>=0)window.EclissiRewardFx?.chestOpen('fuoco');
-    panelOpen('receipt',i>=0?'Baule '+(i+1)+' aperto':'Moneta depositata',i>=0?'Hai trovato la lettera '+s.code[i]+'.':'Hai ricevuto l’aiuto di un amico.');
-    panel.append(mk('p','','Come negli altri villaggi, l’amico riceve una carta comune del luogo (qui Fuoco). Ricompensa simulata nella prova.'));
-    dismiss('Torna alla sala');
+    const receipt=()=>{if(!d.isConnected)return;delete d.dataset.letterOpening;panelOpen('receipt',i>=0?'Baule '+(i+1)+' aperto':'Moneta depositata',i>=0?'Hai trovato la lettera '+s.code[i]+'.':'Hai ricevuto l’aiuto di un amico.');panel.append(mk('p','','Come negli altri villaggi, l’amico riceve una carta comune del luogo (qui Fuoco). Ricompensa simulata nella prova.'));dismiss('Torna alla sala')};
+    if(i>=0&&atlas){d.dataset.letterOpening='true';panelClose();void letterMotion.then(receipt);}else receipt();
   }));dismiss('Annulla');
  }
  function showChest(i){if(panelMode||mode!=='upper')return;if(s.count<thresholds[i]){panelOpen('chest','Baule '+(i+1),(thresholds[i]===1?'Serve 1 amico':'Servono '+thresholds[i]+' amici')+' per aprire questo baule.');panel.append(btn('Simula un amico',()=>{panelClose();showHelp()}));dismiss();return}panelOpen('chest','Baule '+(i+1),'Lettera '+s.code[i]+' · ruota numero '+(i+1)+' del lucchetto.');dismiss()}
  function showLock(){
-  if(panelMode||mode!=='upper'||s.unlocked)return;
+  if(panelMode||mode!=='upper'||s.unlocked||!atlas)return;
   panel.style.visibility='hidden';panelOpen('lock','Lucchetto a combinazione','Scorri le rotelle.');
   void import(new URL('../campagna/r163-combination-lock.mjs',document.baseURI).href).then(m=>{if(panelMode!=='lock'||!panel.isConnected){panel.style.removeProperty('visibility');return}m.mountCombination({panel,root:d,letters:thresholds.map((t,i)=>s.count>=t?s.code[i]:null),code:s.code,ready:()=>s.count===5,active:()=>panelMode==='lock',onCancel:panelClose,onSuccess:()=>{s.unlocked=true;persist(s);panelClose();lock.hidden=false;d.dataset.release='true';timer=setTimeout(()=>{delete d.dataset.release;update()},reduce.matches?20:800);}})}).catch(e=>{panel.style.removeProperty('visibility');panelClose();console.warn(e)});
  }
@@ -98,107 +97,34 @@ function open({onClose}={}){
  async function travel(target){
   if(rewards?.busy()||panelMode||!s.unlocked||mode==='moving'||target===mode||d.dataset.boarding)return;
   d.dataset.boarding='true';update();if(!await r176RewardReady||!d.isConnected){delete d.dataset.boarding;if(d.isConnected){update();message('I forzieri non sono ancora pronti. Riprova.');}return;}
-  const from=mode,down=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
-  const ramp=(t,a,b)=>smooth((t-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
-  const source=from==='upper'?upperScene:lowerScene,destination=down?lowerScene:upperScene;
-  const activeRig=shaft;
-  // Decode before committing. A slow texture must not skip the first frames.
-  await Promise.allSettled([activeRig.decode(),platform.decode(),upper.decode(),lower.decode()]);
+  const down=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},ramp=(t,a,b)=>smooth((t-a)/(b-a));
+  await Promise.allSettled([shaft.decode(),stairSupportL.decode(),stairSupportR.decode(),platform.decode(),aperture.decode(),upper.decode(),lower.decode(),nativeChestReady]);
   if(!d.isConnected){delete d.dataset.boarding;return}
-  const style=getComputedStyle(world),w=world.clientWidth,h=world.clientHeight;
-  const travelType='hatch';
-  const gate={x:50,y:48};
-  if(travelType==='ice'){gate.x=down?54:51;gate.y=down?48:46;}
-  if(travelType==='wind'){gate.y=down?46:82;}
-  if(travelType==='hatch'){gate.y=down?46:56;}
-  if(travelType==='gravity'){gate.x=down?72:31;gate.y=down?60:63;}
-  // Actual authored entrance panel, separated from its matching background.
-  const overlays=[];
-  function doorPiece(poly,styleName){
-   const el=(from==='upper'?upper:lower).cloneNode();
-   el.className='ride-r3-panel '+styleName;el.style.clipPath=poly;source.append(el);overlays.push(el);return el;
-  }
-  let aperture=null;
-  if(travelType==='ice'){
-   const x=down?38:36,y=down?47:36,right=down?72:69,bottom=down?56.5:51;
-   const mid=(x+right)/2;
-   aperture=mk('div','ride-r3-aperture');
-   Object.assign(aperture.style,{left:x+'%',top:y+'%',width:(right-x)+'%',height:(bottom-y)+'%'});
-   source.append(aperture);overlays.push(aperture);
-   doorPiece('polygon('+x+'% '+y+'%,'+mid+'% '+y+'%,'+mid+'% '+bottom+'%,'+x+'% '+bottom+'%)','ride-r3-gate-left');
-   doorPiece('polygon('+mid+'% '+y+'%,'+right+'% '+y+'%,'+right+'% '+bottom+'%,'+mid+'% '+bottom+'%)','ride-r3-gate-right');
-   overlays[1].style.transformOrigin=x+'% '+((y+bottom)/2)+'%'; overlays[2].style.transformOrigin=right+'% '+((y+bottom)/2)+'%';
-  } else if(travelType==='hatch'&&down){
-   aperture=mk('div','ride-r3-aperture');
-   Object.assign(aperture.style,{left:'33.5%',top:'43.5%',width:'33%',height:'3.8%',clipPath:'polygon(11% 0,89% 0,100% 100%,0 100%)'});
-   source.append(aperture);overlays.push(aperture);
-   const hatch=doorPiece('polygon(37% 43.5%,63% 43.5%,67% 47.3%,33.5% 47.3%)','ride-r3-hatch');
-   hatch.style.transformOrigin='50% 43.5%';
-  }
-  d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;
-  message(down?'Discesa nella gola':'Risalita al Cantiere degli Archi Bruciati');
-  const duration=reduce.matches?250:travelType==='wind'?9400:7600;
-  let start=null,motor=false;
-  const originalStyles=[upper.style.cssText,lower.style.cssText,upperScene.style.cssText,lowerScene.style.cssText];
-  upper.style.opacity=lower.style.opacity='1';
-  source.style.transformOrigin=gate.x+'% '+gate.y+'%';destination.style.transformOrigin='50% 51%';
-  // Set scene identity at the start; never fade all three layers to transparency.
-  source.style.opacity='1';destination.style.opacity='0';source.style.zIndex='2';destination.style.zIndex='1';
-  shaftView.style.opacity='0';shaftView.style.background='#16191f';
-  activeRig.style.opacity='1';
-  // Rails move relative to the cabin. Cache dimensions once per trip to avoid synchronous layouts.
-  const isWind=travelType==='wind',isIce=travelType==='ice';
-  activeRig.style.height=isWind||isIce?'100%':'220%';
-  activeRig.style.objectFit=isWind||isIce?'cover':'fill';
-  activeRig.style.transformOrigin=isWind?'50% 31%':isIce?'50% 90%':'50% 0%';
-  platform.style.transformOrigin='50% 100%';
+  shaftProps.replaceChildren();const sourceChests=[...lowerScene.querySelectorAll('.r156-fragment-chest canvas')];sourceChests.forEach((c,i)=>{const copy=mk('canvas','fc-r183-shaft-chest');copy.width=c.width;copy.height=c.height;copy.dataset.frame=c.dataset.frame||'0';copy.getContext('2d').drawImage(c,0,0);copy.style.left=(i===0?35.5:64.7)+'%';copy.style.top='52.55%';shaftProps.append(copy)});const livePack=lowerScene.querySelector('.r156-fragment-pack');if(livePack&&!livePack.hidden){const clone=livePack.cloneNode(true);clone.disabled=true;clone.classList.add('fc-r183-shaft-pack');clone.style.setProperty('--x','64.7%');clone.style.setProperty('--y','50.6%');clone.style.setProperty('--w','4.5%');shaftProps.append(clone)}if(!isClaimed()){const g=art('gemma-speciale','fc-r183-shaft-gem');shaftProps.append(g)}d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;message(down?'Scendi nella gola':'Risali al Cantiere degli Archi Bruciati');
+  const duration=reduce.matches?250:6800;let start=null,foley=false;
+  const originalStyles=[upper.style.cssText,lower.style.cssText,upperScene.style.cssText,lowerScene.style.cssText,platform.style.cssText];
+  upper.style.opacity=lower.style.opacity='1';upperScene.style.opacity='1';lowerScene.style.opacity='1';shaftView.style.opacity='0';upperScene.style.transformOrigin='50% 61.5%';lowerScene.style.transformOrigin='50% 50%';
   function tick(now){
-   if(!d.isConnected)return;
-   if(start===null)start=now;
-   const t=clamp((now-start)/duration);
-   const open=ramp(t,.0,.12),board=ramp(t,.10,.26),depart=ramp(t,.18,.28),arrive=ramp(t,.73,.85),unboard=ramp(t,.84,1);
-   const course=clamp((t-.25)/.54),distance=course*course*(3-2*course);
-   const speed=6*course*(1-course);
-   // Boarding approaches the visible doorway, rather than zooming a random centre.
-   source.style.transform='scale('+lerp(1,2.25,board)+')';
-   if(aperture){aperture.style.opacity='1';
-    if(travelType==='ice'){overlays[1].style.transform='perspective(700px) rotateY('+(-87*open)+'deg)';overlays[2].style.transform='perspective(700px) rotateY('+(87*open)+'deg)';}
-    else if(overlays[1])overlays[1].style.transform='perspective(600px) rotateX('+(-84*open)+'deg)';
-   }
-   if(t>=.70){source.style.opacity='0';source.style.zIndex='1';destination.style.zIndex='2';destination.style.opacity='1';}
-   const incoming=lerp(1.70,1,unboard);
-   destination.style.transform='scale('+incoming+')';
-   shaftView.style.opacity=String(t<.70?depart:1-arrive);
-   const pos=down?distance:1-distance;
-   if(isWind){
-    // Both directions use their own authored route. Approach the cable anchor while
-    // the separate cabin stays on the same suspended path.
-    const magnify=1+2.7*distance;
-    activeRig.style.transform='translate3d(0,'+(-1.6*distance)+'%,0) scale('+magnify+')';
-    platform.style.transform='translate3d('+(Math.sin(course*Math.PI*2)*.7*speed)+'%,0,0) rotate('+(Math.sin(course*Math.PI*2)*.35*speed)+'deg)';
-   }else if(isIce){
-    // The icy shaft picture is in perspective: moving toward its convergence
-    // point is coherent; stretching it vertically would warp the ropes.
-    activeRig.style.transform='scale('+(1+1.6*pos)+')';
-    platform.style.transform='translate3d(0,'+(down?1.5:-1.5)*(board-unboard)+'%,0)';
-   }else{
-    activeRig.style.transform='translate3d(0,'+(-h*1.2*pos)+'px,0)';
-    platform.style.transform='translate3d(0,'+(travelType==='gravity'?1.5*Math.sin(Math.PI*course):0)+'%,0)';
-   }
-   fog.style.opacity=String(travelType==='gravity'?0.04+speed*.04:.025+speed*.025);
-   d.dataset.rideProgress=String(Math.round(distance*100));
-   if(!motor&&t>.18&&!reduce.matches){motor=true;window.__eclissiR82Local.play(d,"copper",Math.round(duration*.82/100)/10,.5);}
-   if(motor&&activeAudio)activeAudio.volume=(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden?0:.18)*(.3+.65*Math.min(1,speed));
+   if(!d.isConnected)return;if(start===null)start=now;const t=clamp((now-start)/duration),p=down?t:1-t;
+   const hinge=ramp(p,0,.16),approach=ramp(p,.15,.37),stairs=ramp(p,.34,.76),land=ramp(p,.73,.97);
+   platform.style.transform='perspective(46vh) rotateX('+(80+95*hinge)+'deg)';platform.style.visibility=hinge>.018&&p<.43?'visible':'hidden';aperture.style.visibility=hinge>.018&&p<.43?'visible':'hidden';
+   upperScene.style.transform='scale('+(1+1.6*approach)+')';
+   upperScene.style.opacity=String(1-ramp(p,.30,.42));upperScene.style.zIndex=p<.41?'2':'1';
+   shaftView.style.opacity=String(ramp(p,.30,.42)*(1-ramp(p,.73,.88)));
+   shaftStage.style.transform='scale('+(1+1.45*stairs)+') translateY('+(-1.5*stairs)+'%)';
+   lowerScene.style.opacity=String(ramp(p,.73,.88));lowerScene.style.zIndex='2';lowerScene.style.transform='scale('+(1.12-.12*land)+')';
+   d.dataset.rideProgress=String(Math.round(t*100));d.dataset.hatchAngle=String(Math.round(95*hinge));
+   if(!foley&&t>.16&&!reduce.matches){foley=true;window.__eclissiR82Local.play(d,'stairs',5.1,.45);}
    if(t<1){rideFrame=requestAnimationFrame(tick);return}
-   window.__eclissiR82Local.stop(d,"copper");activeAudio?.pause();window.__eclissiR82Local.play(d,"brake",.4);shaftView.hidden=true;shaftView.style.opacity='';
-   [upper,lower,upperScene,lowerScene].forEach((el,i)=>el.style.cssText=originalStyles[i]);
-   overlays.forEach(el=>el.remove());
-   delete d.dataset.rideProgress;delete d.dataset.boarding;mode=target;if(mode==='upper')rewards?.reset();update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
+   window.__eclissiR82Local.stop(d,'stairs');activeAudio?.pause();shaftView.hidden=true;shaftView.style.opacity='';shaftProps.replaceChildren();shaftStage.style.transform='';
+   [upper,lower,upperScene,lowerScene,platform].forEach((el,i)=>el.style.cssText=originalStyles[i]);delete d.dataset.rideProgress;delete d.dataset.boarding;delete d.dataset.hatchAngle;mode=target;
+   if(mode==='upper')rewards?.reset();update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
   }
   play('incastro',.17);rideFrame=requestAnimationFrame(tick);
  }
- function takeGem(){if(d.dataset.boarding||rewards?.busy()||mode!=='lower'||panelMode||isClaimed())return;play('incastro');panelOpen('gem','Frammento speciale Fuoco','Il frammento apre la serratura speciale della Camera dei dischi di rame.');panel.append(art('gemma-speciale','fc-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);panel.append(btn('Raccogli',()=>{if(isClaimed())return;localStorage.setItem(GEM,'trovato');window.EclissiRewardFx?.landmark(panel,'img');panelClose()}));dismiss('Chiudi');}
- function close(){if(mode!=='upper'||panelMode||d.dataset.boarding)return;rewards?.dispose();clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}
+
+ function takeGem(){if(d.dataset.boarding||rewards?.busy()||mode!=='lower'||panelMode||isClaimed())return;play('incastro');localStorage.setItem(GEM,'trovato');window.EclissiRewardFx?.landmark(gem,'img');update();}
+ function close(){if(mode!=='upper'||panelMode||d.dataset.boarding||d.dataset.letterOpening)return;rewards?.dispose();clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(rewards?.busy())return;if(panelMode)panelClose();else close()});d.showModal();update();return true;
 }
 window.FuocoCantiere=Object.freeze({open,get opened(){return opened}});
