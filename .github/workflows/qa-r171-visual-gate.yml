@@ -1,0 +1,35 @@
+name: R171 native visual commit gate verification
+on:
+  push:
+    branches: [qa/r171-visual-gate]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        city: [home,fulmine,luce,acqua,ombra,metallo,ghiaccio,vento,fuoco,terra,gravita]
+    timeout-minutes: 18
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=6847faf50cae29f1a4555fc8fb87b84e2249d77b
+          SHA=${{ github.sha }}
+          mkdir -p candidate/campagna/loggia candidate/campagna/terminale-metallo candidate/fulmine
+          for f in index.html campagna/territorio.html fulmine/index.html r171-visual-gate.js campagna/loggia/loggia.js campagna/terminale-metallo/terminal.js; do
+            curl -fsSL --retry 7 --retry-all-errors "$URL/$SHA/dist-stage/$f" -o "candidate/$f"
+          done
+          node --check candidate/r171-visual-gate.js
+          curl -fsSL --retry 7 --retry-all-errors "$URL/$SHA/scripts/staging/r171-visual-audit/qa-gate.mjs" -o qa.mjs
+          node --check qa.mjs
+          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} R171_CITY=${{ matrix.city }} R171_MODE=candidate node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r171-gate-${{ matrix.city }}-${{ matrix.width }}
+          path: evidence
