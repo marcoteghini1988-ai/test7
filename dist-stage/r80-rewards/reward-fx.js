@@ -167,12 +167,22 @@ function svgCopy(source,doc){
  }
  clone.removeAttribute('class');clone.removeAttribute('style');clone.setAttribute('width','100%');clone.setAttribute('height','100%');return clone;
 }
+function nativeFaceCopy(source,doc){
+ const clone=doc.importNode(source,true),ids={};
+ for(const n of [clone,...clone.querySelectorAll('[id]')])if(n.id){const old=n.id;ids[old]='rw197-'+(++serial)+'-'+old;n.id=ids[old];}
+ for(const n of [clone,...clone.querySelectorAll('*')])for(const a of Array.from(n.attributes)){
+  let v=a.value;for(const [old,id] of Object.entries(ids))v=v.replaceAll('url(#'+old+')','url(#'+id+')').replaceAll('#'+old,'#'+id);
+  if(v!==a.value)n.setAttribute(a.name,v);
+ }
+ return clone;
+}
 function art(source,kind,geometry=source){
  if(!source?.isConnected||!geometry?.isConnected||geometry.hidden||getComputedStyle(geometry).display==='none'||getComputedStyle(geometry).visibility==='hidden')return null;
  const r=geometry.getBoundingClientRect();if(r.width<2||r.height<2)return null;
  const dest=target(kind);if(!dest)return null;
  let item;
- if(source.tagName.toLowerCase()==='img'){
+ if(source.matches('.full-bleed-face')){item=nativeFaceCopy(source,dest.doc);}
+ else if(source.tagName.toLowerCase()==='img'){
   const url=source.currentSrc||source.src;if(!url)return null;item=dest.doc.createElement('img');item.src=url;item.alt='';
  }else if(source.tagName.toLowerCase()==='svg'){item=svgCopy(source,dest.doc);}
  else{
@@ -193,9 +203,9 @@ function gather(root){
  for(const card of root.querySelectorAll('.turn-card,.f1-card,.deal>button')){
   if(card.querySelector('.cc-native-reserved'))continue;
   let source;
-  if(card.matches('.turn-card'))source=card.dataset.up==='true'?card.querySelector('.stall-face img')||card.querySelector('img'):card.querySelector('.case-back');
-  else if(card.matches('.f1-card')){const face=card.querySelector(card.dataset.girata==='true'?'.f1-card-front':'.f1-card-back');source=face?.matches('img,svg,.case-back')?face:face?.querySelector('img,svg,.case-back');}
-  else source=card.querySelector('.stall-face img')||card.querySelector('img');
+  if(card.matches('.turn-card'))source=card.dataset.up==='true'?card.querySelector('.full-bleed-face')||card.querySelector('.stall-face img')||card.querySelector('img'):card.querySelector('.case-back');
+  else if(card.matches('.f1-card')){const face=card.querySelector(card.dataset.girata==='true'?'.f1-card-front':'.f1-card-back');source=face?.querySelector('.full-bleed-face')||(face?.matches('img,svg,.case-back,.full-bleed-face')?face:face?.querySelector('img,svg,.case-back'));}
+  else source=card.querySelector('.full-bleed-face')||card.querySelector('.stall-face img')||card.querySelector('img');
   const a=art(source,'assetto')||art(source,'assetto',card);if(a)out.push(a);
  }
  for(const item of root.querySelectorAll('.f1-loot .f1-item')){

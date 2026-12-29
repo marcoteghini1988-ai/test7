@@ -410,6 +410,15 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
    retry.addEventListener('click',()=>{retry.remove();void fn();});
    plate.append(retry);if(active===spec.index)retry.focus({preventScroll:true});
   }
+  function officialFront(id,path,klass){
+   const bridge=window.frameElement?.r197RewardFace;
+   if(!bridge&&window.parent===window)return img(path,klass); // isolated direct-source preview only
+   const host=create('div',klass);host.dataset.r197CardId=id;
+   if(klass==='f1-card-front')Object.assign(host.style,{position:'absolute',inset:'0',width:'100%',height:'100%',display:'block',transition:'transform 330ms cubic-bezier(.21,.82,.22,1), opacity 150ms ease',backfaceVisibility:'hidden',pointerEvents:'none',filter:'drop-shadow(0 3px 4px #000b)'});
+   else Object.assign(host.style,{width:'min(76vw, 390px, 42dvh)',aspectRatio:'2/3',display:'block',maxHeight:'64dvh',filter:'drop-shadow(0 6px 14px #000b)'});
+   if(!bridge?.mountFace(host,id)){host.dataset.r197NativeUnavailable='true';host.textContent='Grafica ufficiale non disponibile.';}
+   return host;
+  }
   let inspect=null;
   function hideInspect(){
    if(!inspect)return false;
@@ -417,10 +426,10 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
    if(active===spec.index&&source.isConnected)source.focus({preventScroll:true});
    return true;
   }
-  function showInspect({name,rarity,path},button){
+  function showInspect({id,name,rarity,path},button){
    hideInspect();
    const panel=label(create('section','f1-inspect'),'Esamina · '+name);
-   const full=img(path,'f1-inspect-card');full.alt=name+' · '+rarity;
+   const full=officialFront(id,path,'f1-inspect-card');full.setAttribute('aria-label',name+' · '+rarity);
    const done=makeButton('jade-key f1-done','Fatto');done.textContent='Fatto';
    const close=e=>{if(e.type==='click'&&(e.currentTarget===done||e.target===panel))hideInspect();};
    panel.addEventListener('click',close);done.addEventListener('click',close);
@@ -482,7 +491,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
    for(const [i,{id,name,rarity,path}] of r.received.cards.entries()){
     const card=makeButton('f1-card',single?'Esamina · '+name+' · '+rarity:'Volta carta '+(i+1));card.dataset.rarity=rarity;card.dataset.girata=String(single);
     card.style.setProperty('--stamp',i);
-    const front=img(path,'f1-card-front');
+    const front=officialFront(id,path,'f1-card-front');card.dataset.r197CardId=id;
     const back=img(publicArt('deck-backs/neutral_starter.png'),'f1-card-back');
     const words=create('span','f1-card-caption');words.textContent=name+' · '+rarity;words.hidden=!single;
     front.addEventListener('error',()=>{card.dataset.errore='true';words.hidden=false;},{once:true});
