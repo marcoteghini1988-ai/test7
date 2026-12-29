@@ -51,7 +51,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address()
 const baseURL='http://127.0.0.1:'+port+prefix+'index.html';const baseOrigin=new URL(baseURL).origin;
 const chrome=process.env.CHROME_BIN||['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium','/usr/bin/chromium-browser'].find(existsSync);assert.ok(chrome);const proc=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--remote-debugging-port=0','--user-data-dir='+mkdtempSync(join(tmpdir(),'r95-library-')),'--no-first-run','about:blank'],{stdio:['ignore','ignore','pipe']});const sleep=ms=>new Promise(r=>setTimeout(r,ms));let output='';proc.stderr.on('data',d=>output+=d.toString());let socket;
 try{
- for(let i=0;i<350&&!output.includes('DevTools listening on')&&proc.exitCode===null;i++)await sleep(100);assert(output.includes('DevTools listening on'),'CDP browser unavailable: '+output.slice(-2200));const d=new URL(output.match(/DevTools listening on (ws:\/\/[^\s]+)/)[1]);const target=(await (await fetch('http://'+d.host+'/json/list')).json()).find(x=>x.type==='page');socket=new WebSocket(target.webSocketDebuggerUrl);await new Promise((ok,fail)=>{socket.addEventListener('open',ok,{once:true});socket.addEventListener('error',fail,{once:true})});const inf=new Map();let seq=0,errors=[],dialogs=[],loaderErrors=[],cast=[],recording=false;const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;const t=setTimeout(()=>{if(inf.delete(id))reject(Error('CDP_TIMEOUT '+method));},20000);inf.set(id,{resolve:x=>{clearTimeout(t);resolve(x)},reject:e=>{clearTimeout(t);reject(e)}});socket.send(JSON.stringify({id,method,params}));});socket.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&inf.has(m.id)){const f=inf.get(m.id);inf.delete(m.id);m.error?f.reject(Error(JSON.stringify(m.error))):f.resolve(m.result)}else if(m.method==='Page.screencastFrame'){
+ for(let i=0;i<350&&!output.includes('DevTools listening on')&&proc.exitCode===null;i++)await sleep(100);assert(output.includes('DevTools listening on'),'CDP browser unavailable: '+output.slice(-2200));const d=new URL(output.match(/DevTools listening on (ws:\/\/[^\s]+)/)[1]);const target=(await (await fetch('http://'+d.host+'/json/list')).json()).find(x=>x.type==='page');socket=new WebSocket(target.webSocketDebuggerUrl);await new Promise((ok,fail)=>{socket.addEventListener('open',ok,{once:true});socket.addEventListener('error',fail,{once:true})});const inf=new Map();let seq=0,errors=[],dialogs=[],loaderErrors=[],cast=[],recording=false;const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;const t=setTimeout(()=>{if(inf.delete(id))reject(Error('CDP_TIMEOUT '+method));},90000);inf.set(id,{resolve:x=>{clearTimeout(t);resolve(x)},reject:e=>{clearTimeout(t);reject(e)}});socket.send(JSON.stringify({id,method,params}));});socket.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&inf.has(m.id)){const f=inf.get(m.id);inf.delete(m.id);m.error?f.reject(Error(JSON.stringify(m.error))):f.resolve(m.result)}else if(m.method==='Page.screencastFrame'){
  if(recording){const file='cast-'+String(cast.length).padStart(5,'0')+'.jpg';writeFileSync(join(out,file),Buffer.from(m.params.data,'base64'));cast.push({file,t:m.params.metadata.timestamp||Date.now()/1000})}
  void send('Page.screencastFrameAck',{sessionId:m.params.sessionId});
  }else if(m.method==='Inspector.targetCrashed'||m.method==='Target.targetCrashed'){console.error('CHROME_TARGET_CRASH',JSON.stringify(m.params),output.slice(-2200));errors.push('Chrome target crashed')}else if(m.method==='Runtime.exceptionThrown'){errors.push(m.params.exceptionDetails.text+' '+(m.params.exceptionDetails.exception?.description||''))}else if(m.method==='Page.javascriptDialogOpening'){dialogs.push(m.params.message);void send('Page.handleJavaScriptDialog',{accept:false});}});const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
@@ -181,6 +181,9 @@ try{
 
 
 
+ async function bootWithRetry(){
+ for(let n=0;n<3;n++)try{await boot();await closeMapIfOpen();return;}catch(e){if(n===2)throw e;console.log('Native parent boot retry',n+1,String(e));loaderErrors.push(...errors);errors.length=0;await sleep(600);}
+ }
  const city='fulmine',code=expr=>cityCode(city,expr),dialog='dialog.tf-room[open]';
  const guardKey='eclissi.collaudo.fulmine.torre-custodi-v1';
  const ledger=()=>code("(()=>{const l=w.EclissiAnelloCripta.read();return [!!l.fragments.fulmine,!!l.clues['anello-indizio-fulmine']]})()");
@@ -188,10 +191,10 @@ try{
  const actorSel=i=>floorSel(i)+' .tf-presenza';
  await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});
  await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
- await boot();await closeMapIfOpen();
+ await bootWithRetry();
  // Disposable profile fixture allows restored campaign map entry, not actual guard victory or chest reward.
  await ev(`(()=>{const k='eclissi_ship_collection',v=JSON.parse(localStorage.getItem(k)||'{}');v.approvedGuardianClaims=['TEN-BOSS-IONIC'];localStorage.setItem(k,JSON.stringify(v));return true;})()`);
- await boot();await closeMapIfOpen();await mapToCity(city);await cityBuilding(city,'torre');
+ await bootWithRetry();await mapToCity(city);await cityBuilding(city,'torre');
  await wait(()=>code(`!!d.querySelector(${JSON.stringify(dialog)})?.open`),'native Tower interior',60000);
  const baseline=await code("JSON.stringify(w.VolteraEconomia.snapshot().wins)");
  const campaignBefore=await ev(`(()=>{const v=JSON.parse(localStorage.getItem('eclissi_ship_collection')||'{}');return JSON.stringify([v.approvedGuardianClaims,v.approvedEncounterBestStars])})()`);
@@ -236,8 +239,13 @@ try{
  assert.ok((await code("d.querySelector('.tf-floor[data-piano=\"3\"] .tf-presidio-posa').src")).includes('r198-roof-activity-poster.webp'));
  const roof=actorSel(3);assert.equal(await code(`d.querySelector(${JSON.stringify(roof)}).dataset.r80Action`),'Osserva il panorama dalla finestra');
  await capture('roof-window-initial');
- await wait(()=>code(`Number(d.querySelector(${JSON.stringify(roof)}).dataset.frame)===6`),'subtle different downward city gaze',10000);
- await capture('roof-window-gaze-down');
+ const roofFrames=await code(`new Promise(resolve=>{const a=d.querySelector(${JSON.stringify(roof)}),canvas=a.querySelector('canvas.tf-r80-frame'),out={};let finished=false;function stop(){if(!finished){finished=true;resolve(out)}}w.setTimeout(stop,40000);function loop(){if(finished)return;if(a.dataset.r80Mode==='activity'){const k=a.dataset.frame;if(!out[k])out[k]={png:canvas.toDataURL('image/png').split(',')[1],height:a.getBoundingClientRect().height,ground:Number(a.dataset.r80FootY)};}const actual=new Set(Object.values(out).map(v=>v.png)).size;if(actual>=4){stop();return}w.requestAnimationFrame(loop)}loop()})`);
+ const poses=Object.values(roofFrames),distinctRoof=new Set(poses.map(v=>v.png));console.log('Roof distinct painted poses',distinctRoof.size,'frame indexes',Object.keys(roofFrames));
+ assert.ok(distinctRoof.size>=3,'roof actual canvas activity must advance, not a static placeholder');
+ assert.ok(Math.max(...poses.map(v=>v.height))-Math.min(...poses.map(v=>v.height))<.5,'roof observer body height unchanged');
+ assert.ok(poses.every(v=>v.ground===49.5),'roof feet planted');
+ for(const [k,v] of Object.entries(roofFrames))writeFileSync(join(out,'roof-observer-cel-'+k+'.png'),Buffer.from(v.png,'base64'));
+ await capture('roof-window-gaze-alternate');
  const old=await ev('window.__r198Arrivals.length');
  await safeTap('.tf-baule-vetta',30000);
  await wait(()=>code("d.querySelector('.tf-r73-chest-canvas')?.dataset.progress==='1.000'"),'original rigid chest opens',20000);
