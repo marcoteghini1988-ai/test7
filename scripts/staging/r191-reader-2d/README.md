@@ -1,0 +1,5 @@
+# R191 — test-only 2D custodian, ground floor, Fulmine Observatory
+
+The player's rejection of the 3D approach prompted a small 2D trial only. Three original illustrated sprite sheets were generated using the image generation tool: a nine-cel page turn, nine-cel approach/transition, and nine-cel leftward walk. The selected full cels are cropped and uniformly placed into transparent atlases by pack.py; there is no skeletal animation, optical-flow interpolation, or mesh deformation. The renderer shows a single complete illustration at a time; the book, hand and page are painted together. The short walking route moves the character aside after a simulated win; the original floor layout, dialogues, stair gate, and other three roles are unchanged.
+
+Source sheet names: reading.png, transition.png, walk.png. WebP atlases and posters are in dist-stage/fulmine/torre. The source sheets are archived with this change. Frame timing deliberately pauses for reading before and after the page turn. The QA tests are native touch simulations, not physical handset testing. User visual approval remains pending.
