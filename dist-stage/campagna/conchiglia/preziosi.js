@@ -13,7 +13,7 @@ const ordinary=[
 ];
 const trailing=card('weapon-conchiglia-idrante-l','Idrante','Leggendaria','idrante-face');
 window.ConchigliaPremi=Object.freeze({async open(i,eco){
- if(i===0)return {ok:true,cards:[ordinary[3]],note:'Anteprima: carta da definire. Nessun accredito.'};
+ if(i===0){const r=await window.frameElement?.r160SingleReward?.claim();if(!r?.ok)return r||{ok:false,reason:'portafoglio'};return {ok:true,cards:[ordinary[3]],already:r.already===true,note:r.already?'Carta già riscattata.':'Carta ricevuta.'};}
  if(i===1){
   const result=await window.frameElement?.conchigliaWallet?.claimPack();
   if(!result?.ok)return {ok:false,reason:result?.reason||'portafoglio'};
