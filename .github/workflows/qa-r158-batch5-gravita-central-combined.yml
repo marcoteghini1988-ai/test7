@@ -1,0 +1,32 @@
+name: R158 Batch5 exact final Gravita central smoke
+on:
+  push:
+    branches: [qa/r158-batch5-gravita-central-combined]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Fetch QA and exact staged asset map only
+        env:
+          HEAD: ${{ github.sha }}
+          QA_BASE: 6b6a15b049aa0bbcf281c7ec7ff8f50fd102ecd5
+        run: |
+          r=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          mkdir -p dist-stage
+          curl --retry 5 -fsSL "$r/$HEAD/qa-r158-central/qa-all-centrals.mjs" -o qa-all-centrals.mjs
+          curl --retry 5 -fsSL "$r/$QA_BASE/dist-stage/asset-map.json" -o dist-stage/asset-map.json
+          python -m json.tool dist-stage/asset-map.json >/dev/null
+      - name: Native actual touch entry and both Gravita central chambers
+        env:
+          R158_CITY: gravita
+          R158_WIDTH: 393
+          QA_BASE: 6b6a15b049aa0bbcf281c7ec7ff8f50fd102ecd5
+        run: node qa-all-centrals.mjs dist-stage native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r158-batch5-gravita-central-393
+          path: native-out/
