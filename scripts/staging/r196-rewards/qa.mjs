@@ -201,9 +201,9 @@ try{
  if(mode==='pack')await code("w.localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');true");
  await cityBuilding(city,'serrature');await wait(()=>code("!!d.querySelector('.f1-room[open]')"),'locks open',60000);await dismiss();
  await safeTap(mode==='pack'?'.f1-nav-des':'.f1-nav-sin');await wait(()=>code("d.querySelector('.f1-room[open]')?.dataset.stanza==="+JSON.stringify(id)),'correct room',15000);await dismiss();
- await safeTap(sel+' .f1-frammento');await wait(()=>code("d.querySelector("+JSON.stringify(sel)+")?.dataset.inMano==='true'"),'native selects fragment');await sleep(450);
+ await sleep(900);for(let n=0;n<3&&!await code("d.querySelector("+JSON.stringify(sel)+")?.dataset.inMano==='true'");n++){await safeTap(sel+' .f1-frammento');await sleep(700);}await wait(()=>code("d.querySelector("+JSON.stringify(sel)+")?.dataset.inMano==='true'"),'native selects fragment');await sleep(450);
  await safeTap(sel+' .f1-alloggio');await wait(()=>code("d.querySelector("+JSON.stringify(sel)+")?.dataset.fase==='pronto'"),'physical chest raised',30000);
- const before=await receipt();await safeTap(sel+' .f1-baule');
+ const before=await receipt();await sleep(800);for(let n=0;n<4&&await code("d.querySelector("+JSON.stringify(sel)+")?.dataset.fase==='pronto'");n++){await safeTap(sel+' .f1-baule');await sleep(1000);}
  if(mode==='pack'){
   await safeTap(sel+' .f1-pack-action',20000);
   async function pull(selector,dx,dy){const p=await wait(()=>touchRect(selector),selector,30000);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:p.x,y:p.y,id:1}]});for(let i=1;i<=16;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:p.x+dx*i/16,y:p.y+dy*i/16,id:1}]});await sleep(28)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
