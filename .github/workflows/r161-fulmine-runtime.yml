@@ -28,6 +28,13 @@ jobs:
           github-token: ${{ github.token }}
           path: /tmp/fulmine-native-artifacts
           merge-multiple: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r161-fulmine-*
+          run-id: 52488987655
+          github-token: ${{ github.token }}
+          path: /tmp/fulmine-native-artifacts
+          merge-multiple: false
       - run: python -m pip install pillow numpy
       - run: python qa/r161-fulmine-runtime/repack-fulmine16.py /tmp/fulmine-native-artifacts dist-stage/fulmine/residenti/arte/cf161
       - name: Commit only QA candidate exact repacked art
