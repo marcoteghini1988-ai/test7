@@ -94,7 +94,10 @@ function open({onClose,eco,onUpdate}={}){
  // Older preview receipts were limited to six approved cards and a placeholder. Replace them when opened again; they never granted inventory.
 
  if(!['trovato','usato'].includes(localStorage.getItem(Key))||receipts[1]?.preview||/anteprima|preview|nessun accredito/i.test(receipts[1]?.note||'')||receipts[1]?.cards?.some(c=>!c.id||c.reserved))delete receipts[1];
+ const settled=i=>receipts[i]?.ok===true&&!receipts[i].preview&&!/anteprima|preview|nessun accredito/i.test(String(receipts[i].note||''))&&!receipts[i].cards?.some(c=>!c.id||c.reserved);
  const remember=(i,r)=>{receipts[i]=r;localStorage.setItem(RK,JSON.stringify(receipts));};
+ for(let i=0;i<4;i++){if(settled(i))st[i]=3;}
+
  const chestArtPromise=r182Chest();const d=n('dialog','cc-scena fd-scena');d.id='camera-dischi-rame';d.setAttribute('aria-label','Camera dei Dischi di Rame');
  const world=n('div','cc-world'),rail=n('div','cc-rail'),hdr=n('header','cc-top'),exit=b('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML=icon;world.append(rail);
  const subtitle=n('small','cc-sala'),status=n('p','cc-status');status.setAttribute('role','status');hdr.append(exit,n('h2','','Camera dei Dischi di Rame'),subtitle);
@@ -108,11 +111,11 @@ function open({onClose,eco,onUpdate}={}){
  };
  function refresh(){
   window.__eclissiR134Guides?.enter(d,'fuoco',index,steps[index]?.el.querySelector('.fd-frame'));d.dataset.room=String(index+1);subtitle.textContent=rooms[index];rail.style.setProperty('--shift',(-100*index)+'%');for(const [i,s] of steps.entries()){
-  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0||(i===1&&!specialAvailable());s.seat.disabled=busy||st[i]>=1||(i===1&&!specialAvailable());s.seat.hidden=st[i]>=2;s.cart.hidden=st[i]===0;s.cart.disabled=busy||st[i]<2; if(s.chestVisual&&s.el.dataset.motion!=='open')s.chestVisual.m.paintFragmentChest(s.canvas,s.chestVisual.a,st[i]>=3?1:0);s.foil.hidden=i!==1||st[i]<3;s.foil.disabled=busy;
-  s.seat.setAttribute('aria-label',st[i]===1?'Meccanismo in movimento':'Inserisci il frammento');s.cart.setAttribute('aria-label',st[i]>=3?'Rivedi ricompensa':'Apri il baule');
+  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0||(i===1&&!specialAvailable());s.seat.disabled=busy||st[i]>=1||(i===1&&!specialAvailable());s.seat.hidden=st[i]>=2;s.cart.hidden=st[i]===0;s.cart.disabled=busy||st[i]<2||settled(i); if(s.chestVisual&&s.el.dataset.motion!=='open')s.chestVisual.m.paintFragmentChest(s.canvas,s.chestVisual.a,st[i]>=3?1:0);s.foil.hidden=i!==1||st[i]<3||settled(i);s.foil.disabled=busy||settled(i);
+  s.seat.setAttribute('aria-label',st[i]===1?'Meccanismo in movimento':'Inserisci il frammento');s.cart.setAttribute('aria-label',settled(i)?'Baule vuoto':st[i]>=3?'Completa la consegna':'Apri il baule');s.el.dataset.r196Settled=String(settled(i));
   }
   [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;});
-  say(busy?'Meccanismo in movimento.':st[index]===0?(index===1?(!specialAvailable()?'Recupera il frammento speciale in Cantiere degli Archi Bruciati.':'Trascina il frammento speciale fuoco nel disco di rame.'):'Trascina un frammento fuoco nel disco di rame.') :st[index]===1?'Il frammento è inserito. Il meccanismo si avvia.':st[index]===2?'Tocca il baule per aprirlo.':index===1?'Tocca il pacchetto per aprirlo.':'Tocca il baule per rivedere il premio.');
+  say(settled(index)?'Baule vuoto. Premio ricevuto.':busy?'Meccanismo in movimento.':st[index]===0?(index===1?(!specialAvailable()?'Recupera il frammento speciale in Cantiere degli Archi Bruciati.':'Trascina il frammento speciale fuoco nel disco di rame.'):'Trascina un frammento fuoco nel disco di rame.') :st[index]===1?'Il frammento è inserito. Il meccanismo si avvia.':st[index]===2?'Tocca il baule per aprirlo.':index===1?'Tocca il pacchetto per aprirlo.':'Tocca il baule per completare la consegna.');
   // R3: avvio automatico dopo innesto (anche per un salvataggio precedente).
   if(!dead&&!busy&&st[index]===1&&(index!==3||central()))turn(index);
  }
@@ -151,6 +154,11 @@ function open({onClose,eco,onUpdate}={}){
    removePack();overlay.hidden=true;overlay.replaceChildren();const host=n('section','f1-room cc-native-pack');host.setAttribute('open','');d.append(host);packHost=host;return host;
  }
  function nativeDone(cls,txt,fn){const ctl=b('jade-key '+cls,txt,txt);ctl.onclick=fn;return ctl;}
+ function finishButton(display){
+   const done=nativeDone('f1-done','Fatto',()=>{window.EclissiRewardFx?.finishReceipt?.(display,hide)??hide();});
+   done.dataset.r80Manual='true';return done;
+ }
+
  function nativeResources(result,at){
    const host=nativeHost();mode='receipt';host.dataset.presentation='receipt';
    const display=label(create('section','f1-resources'), 'Premi del baule');
@@ -175,7 +183,7 @@ function open({onClose,eco,onUpdate}={}){
     value.textContent='+'+n;caption.textContent=name;li.append(figure,value,caption);stack.append(li);
    }
    const note=create('p','f1-receipt-note');note.textContent=result.already?'Già riscattati':'Premi ricevuti';
-   const footer=create('div','f1-prize-footer');footer.append(nativeDone('f1-replay','Rivedi premi',()=>nativeResources({...result,already:true},at)),nativeDone('f1-done','Fatto',hide));
+   const footer=create('div','f1-prize-footer');footer.append(finishButton(display));
    display.append(stack,note);if(result.note&&(result.credit<result.nominalCredits||result.energy<result.nominalEnergy))display.append(create('p','cc-native-note',result.note));display.append(footer);host.append(display);footer.lastChild.focus({preventScroll:true});
  }
  function currentFace(cls,id,path){
@@ -211,11 +219,11 @@ function open({onClose,eco,onUpdate}={}){
      });
      grid.append(card);
    }
-   const footer=create('div','f1-prize-footer');footer.append(nativeDone('f1-replay','Rivedi premi',()=>{removePack();mode='';if(single)nativeCards({...result,already:true},at);else openPack();}),nativeDone('f1-done','Fatto',hide));
+   const footer=create('div','f1-prize-footer');footer.append(finishButton(display));
    display.append(caption,grid,guide,create('p','cc-native-note',result.note||''),footer);host.append(display);if(single){const one=grid.querySelector('button');setTimeout(()=>{if(one?.isConnected){one.disabled=false;one.focus({preventScroll:true});}},reduced.matches?30:580);}else grid.querySelector('button')?.focus({preventScroll:true});
  }
  function openPack(){
-   if(mode||busy||st[1]<2)return;if(!receipts[1]){say('La ricompensa esclusiva è in preparazione. Il baule resta disponibile.');return;}mode='pack';const host=nativeHost();host.dataset.presentation='unbox';
+   if(mode||busy||st[1]<2||settled(1))return;if(!receipts[1]){say('La ricompensa esclusiva è in preparazione. Il baule resta disponibile.');return;}mode='pack';const host=nativeHost();host.dataset.presentation='unbox';
    const box=label(create('section','f1-unbox unboxing'),'Apertura pacchetto Fuoco');box.dataset.stage='sealed';
    box.style.setProperty('--back','url("'+publicArt('deck-backs/neutral_starter.png')+'")');
    const pack=create('div','slipcase'),skin=im('foil',packet()),tray=create('div','inner-tray'),hint=create('footer');
@@ -251,9 +259,9 @@ function open({onClose,eco,onUpdate}={}){
     const seal=control(true,()=>{tamper.remove();box.dataset.stage='tray';if(!window.EclissiRewardFx)sound('incastra');
       const pull=control(false,()=>{pack.dataset.away='true';pull.disabled=true;hint.textContent='Preparazione delle sette carte…';cancel.disabled=true;
        setTimeout(async()=>{if(dead||packHost!==host)return;
-        d.dataset.r160Settling='true';let r;try{r=receipts[1]?{...receipts[1],already:true}:await reward(1);}catch{r={ok:false};}finally{delete d.dataset.r160Settling;}if(dead||packHost!==host)return;
+        d.dataset.r160Settling='true';let r;try{r=await reward(1);}catch{r={ok:false};}finally{delete d.dataset.r160Settling;}if(dead||packHost!==host)return;
         if(!r?.ok){cancel.disabled=false;hint.textContent=r?.reason==='legendary_pending'?'La ricompensa esclusiva è in preparazione. Il baule resta disponibile.':'Le carte non sono disponibili; chiudi e riprova.';return;}
-        remember(1,r);st[1]=3;save();refresh();nativeCards(r);
+        remember(1,r);st[1]=3;save();refresh();if(r.already){hide();return;}nativeCards(r);
        },reduced.matches?30:450);
       });
       tray.append(pull);pull.focus({preventScroll:true});
@@ -261,10 +269,10 @@ function open({onClose,eco,onUpdate}={}){
     tamper.append(seal);pack.append(tamper);seal.focus({preventScroll:true});
  }
 
- async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;const current=steps[i];refresh();current.el.dataset.motion='open';if(!window.EclissiRewardFx?.chestOpen('fuoco'))sound('apre');
+ async function claim(i){if(busy||mode||i!==index||st[i]<2||settled(i))return;if(i===1&&st[i]>=3){openPack();return}busy=true;const current=steps[i];refresh();current.el.dataset.motion='open';if(!window.EclissiRewardFx?.chestOpen('fuoco'))sound('apre');
  try{const a=current.chestVisual||await chestArtPromise;current.chestVisual=a;const ok=await a.m.animateFragmentChest(current.canvas,a.a,()=>!dead&&index===i);if(!ok||dead)return;}
  catch{if(!dead){delete current.el.dataset.motion;busy=false;refresh();say('Baule non disponibile. Riprova.');}return;}
- if(dead)return;st[i]=3;save();refresh();delete steps[i].el.dataset.motion;if(i===1){busy=false;refresh();const el=steps[i].el;el.dataset.motion='pack';window.EclissiRewardFx?.play('reveal');say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}busy=false;if(!r?.ok){st[i]=2;save();refresh();say('Premio non disponibile. Riprova.');return}refresh();remember(i,r);onUpdate?.();receipt(r,i);}
+ if(dead)return;st[i]=3;save();refresh();delete steps[i].el.dataset.motion;if(i===1){busy=false;refresh();const el=steps[i].el;el.dataset.motion='pack';window.EclissiRewardFx?.play('reveal');say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}busy=false;if(!r?.ok){st[i]=2;save();refresh();say('Premio non disponibile. Riprova.');return}remember(i,r);refresh();onUpdate?.();if(!r.already)receipt(r,i);}
  for(let i=0;i<4;i++){const el=n('div','cc-pane fd-pane'),frame=n('div','fd-frame'),photo=im('fd-photo',art('sala-'+(i+1))),door=im('fd-door',art('disco')),track=n('div','fd-door-track'),seat=b('fd-seat','Inserisci il frammento'),key=b('fd-key','Frammento '+(i===1?'speciale':'comune')),cart=b('fd-cart','Apri il baule'),foil=b('fd-foil','Apri il pacchetto');
   seat.append(n('span','fd-socket '+(i===1?'special':'common')),im('fd-installed-gem',art(i===1?'frammento-speciale':'frammento-comune')));key.append(im('fd-gem',art(i===1?'frammento-speciale':'frammento-comune')));
  // R112: native drag retains the same capture/release. Match the physical

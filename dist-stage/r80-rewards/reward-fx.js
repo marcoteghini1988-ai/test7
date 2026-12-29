@@ -139,15 +139,17 @@ observer.observe(document.documentElement,{subtree:true,childList:true,attribute
 // Travel over the actual city iFrame into the actual HUD. The assets are cloned
 // from the live receipt nodes, not approximated/reconstructed. No fallback target
 // exists: stand-alone previews without a HUD cannot pretend to collect a reward.
-const targetSelectors={assetto:'.collaudo2040-zaino,#filo-dotazione',inventory:'.kit53-inventory-trigger,#filo-inventario'};
+const targetSelectors={assetto:['button.collaudo2040-zaino','button[aria-label="Assetto"],button[aria-label="Loadout"]','#filo-dotazione'],inventory:['button.kit53-inventory-trigger','button[aria-label="Inventario"],button[aria-label="Inventory"]','#filo-inventario']};
 function target(kind){
  let w=window,dx=0,dy=0,sx=1,sy=1;
  for(let i=0;i<5;i++){
   try{
    const doc=w.document;
-   for(const node of doc.querySelectorAll(targetSelectors[kind]||targetSelectors.inventory)){
-    const r=node.getBoundingClientRect();
-    if(r.width>0&&r.height>0&&!node.closest('[hidden],[aria-hidden=true],[inert]')&&w.getComputedStyle(node).visibility!=='hidden'&&w.getComputedStyle(node).display!=='none')return {doc,node,rect:r,dx,dy,sx,sy};
+   for(const selector of targetSelectors[kind]||targetSelectors.inventory)for(const node of doc.querySelectorAll(selector)){
+    const r=node.getBoundingClientRect(),css=w.getComputedStyle(node);
+    // The true interactive HUD controls are preferred to the SVG glyphs.
+    // The decorative SVG may itself be aria-hidden, but its drawn bounds are valid.
+    if(r.width>0&&r.height>0&&r.bottom>0&&r.right>0&&r.top<w.innerHeight&&r.left<w.innerWidth&&!node.closest('[hidden],[inert]')&&css.visibility!=='hidden'&&css.display!=='none'&&(!node.matches('button')||!node.closest('[aria-hidden=true]')))return {doc,node,rect:r,dx,dy,sx,sy};
    }
    if(w===w.parent||!w.frameElement)break;
    const f=w.frameElement,r=f.getBoundingClientRect(),fx=r.width/f.offsetWidth||1,fy=r.height/f.offsetHeight||1;dx=r.left+(f.clientLeft+dx)*fx;dy=r.top+(f.clientTop+dy)*fy;sx*=fx;sy*=fy;w=w.parent;
@@ -165,9 +167,9 @@ function svgCopy(source,doc){
  }
  clone.removeAttribute('class');clone.removeAttribute('style');clone.setAttribute('width','100%');clone.setAttribute('height','100%');return clone;
 }
-function art(source,kind){
- if(!source?.isConnected||source.hidden||getComputedStyle(source).display==='none'||getComputedStyle(source).visibility==='hidden')return null;
- const r=source.getBoundingClientRect();if(r.width<2||r.height<2)return null;
+function art(source,kind,geometry=source){
+ if(!source?.isConnected||!geometry?.isConnected||geometry.hidden||getComputedStyle(geometry).display==='none'||getComputedStyle(geometry).visibility==='hidden')return null;
+ const r=geometry.getBoundingClientRect();if(r.width<2||r.height<2)return null;
  const dest=target(kind);if(!dest)return null;
  let item;
  if(source.tagName.toLowerCase()==='img'){
@@ -194,7 +196,7 @@ function gather(root){
   if(card.matches('.turn-card'))source=card.dataset.up==='true'?card.querySelector('.stall-face img')||card.querySelector('img'):card.querySelector('.case-back');
   else if(card.matches('.f1-card')){const face=card.querySelector(card.dataset.girata==='true'?'.f1-card-front':'.f1-card-back');source=face?.matches('img,svg,.case-back')?face:face?.querySelector('img,svg,.case-back');}
   else source=card.querySelector('.stall-face img')||card.querySelector('img');
-  const a=art(source,'assetto');if(a)out.push(a);
+  const a=art(source,'assetto')||art(source,'assetto',card);if(a)out.push(a);
  }
  for(const item of root.querySelectorAll('.f1-loot .f1-item')){
   const kind=item.dataset.kind==='repair'?'assetto':'inventory',icon=item.querySelector('.f1-loot-art');
@@ -233,19 +235,30 @@ function fly(items,meta={}){
  // One landing cue per actual destination, correlated to its last arrival.
  for(const [kind,{dest,end}] of perKind)dest.doc.defaultView.setTimeout(()=>{if(dest.node.isConnected){const fx=dest.doc.defaultView.EclissiRewardFx||window.EclissiRewardFx;fx?.play('arrival',{kind})}},end);
 }
-const pendingDone=new WeakSet();
+const pendingDone=new WeakSet(),finishedReceipts=new WeakSet();
+function isEarned(root){return !['replay','preview','already','claimed'].includes(root?.dataset?.r80Delivery);}
+function receiptClosed(root){return !root.isConnected||root.hidden||root.closest('[hidden]')||getComputedStyle(root).display==='none';}
+function completeFlight(root,items){
+ if(finishedReceipts.has(root)||!isEarned(root))return;
+ finishedReceipts.add(root);if(items.length)fly(items);
+}
+function finishReceipt(root,close){
+ if(!root||typeof close!=='function')return false;
+ if(finishedReceipts.has(root))return true;
+ const items=isEarned(root)?gather(root):[];
+ // Clone real receipt visuals before the native close removes them.
+ close();
+ if(receiptClosed(root)){if(isEarned(root))completeFlight(root,items);else finishedReceipts.add(root);}
+ else {const until=performance.now()+1500;const check=()=>{if(receiptClosed(root)){if(isEarned(root))completeFlight(root,items);else finishedReceipts.add(root);}else if(performance.now()<until)setTimeout(check,40);};setTimeout(check,30);}
+ return true;
+}
 document.addEventListener('click',e=>{
  const button=e.target.closest?.('.finish-case,.f1-prize-footer .f1-done,.unseal footer button:not(.retry)');
- if(!button||button.disabled||pendingDone.has(button))return;
- const root=button.closest('.unboxing,.f1-sample,.f1-resources,.unseal');if(!root)return;
- const delivery=root.dataset.r80Delivery||'earned';
- if(delivery==='replay'||delivery==='preview')return; // never simulate storing unearned or already-collected rewards.
+ if(!button||button.disabled||button.dataset.r80Manual==='true'||button.dataset.r196DirectDelivery==='true'||pendingDone.has(button))return;
+ const root=button.closest('.unboxing,.f1-sample,.f1-resources,.unseal');if(!root||!isEarned(root)||finishedReceipts.has(root))return;
  const items=gather(root);if(!items.length)return;
  pendingDone.add(button);
- // Let existing native handler decide if receipt can finish (e.g. active flip
- // guard). Only the visually closed receipt can emit a flight.
- const committed=()=>!root.isConnected||root.hidden||root.closest('[hidden]')||getComputedStyle(root).display==='none';
- const until=performance.now()+1200;const check=()=>{if(committed())fly(items,{preview:delivery==='preview'});else if(performance.now()<until)setTimeout(check,40);else pendingDone.delete(button)};setTimeout(check,30);
+ const until=performance.now()+1500;const check=()=>{if(receiptClosed(root))completeFlight(root,items);else if(performance.now()<until)setTimeout(check,40);else pendingDone.delete(button)};setTimeout(check,30);
 },{capture:true,passive:true});
 
 const r114Revealed=new WeakSet();
@@ -278,5 +291,6 @@ function sharingPreview(panel,city,i,done){
  done.addEventListener('click',()=>{const item=art(icon,i===1?'assetto':'inventory');if(item)fly([item],{preview:true});},{capture:true,once:true});
 }
 
-window.EclissiRewardFx=Object.freeze({play,landmark,revealLandmark,pickup,towerFlight,towerArrival,towerReveal,gather,fly,sharingPreview,chestOpen(kind){play('chest-open',{kind,once:'common-chest:'+String(kind||'')});return true}});
+window.EclissiRewardFx=Object.freeze({play,landmark,revealLandmark,pickup,towerFlight,towerArrival,towerReveal,gather,fly,finishReceipt,sharingPreview,chestOpen(kind){play('chest-open',{kind,once:'common-chest:'+String(kind||'')});return true}});
 })();
+
