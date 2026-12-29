@@ -110,3 +110,7 @@ Proposta del 29 dicembre: alternare le modalità Arena ai nuovi supporti; i temp
 **Criterio Elite confermato dall’autore:** disponibile soltanto quando il giocatore ha appreso tutte le meccaniche. Proposta aggiornata: dopo Fuoco (8°), subordinata all'introduzione effettiva di supporti, rarità e fusioni nella campagna. Non fissare lo sblocco a un livello XP; il costo è il 50% della capienza al momento dello sblocco, come confermato alle 22:49.
 
 **Costi Arena confermati:** 50% della capienza dei crediti al relativo traguardo della campagna (12.500, 17.500, 30.000). Non è il 50% del saldo effettivamente posseduto. Tempi da definire, nessuna modifica al gioco fino all’autorizzazione di integrazione.
+
+## 11. Avvio della campagna — ricostruzione Hangar confermata
+
+Al primo avvio, Hangar distrutto. Il giocatore deve ricostruirlo con 500 crediti normali e 10 secondi di lavoro; alla conclusione ottiene la prima macchina madre. Tutorial del tecnico per il primo utilizzo. Da definire: saldo iniziale (deve consentire la ricostruzione) e mazzo iniziale ufficiale, senza anticipare tutte le carte. Registrato il 29 dicembre alle 22:53, non ancora da implementare.
