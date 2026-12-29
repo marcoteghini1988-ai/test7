@@ -1,0 +1,27 @@
+name: R163 Belvedere custodian native rigid head rig render
+on:
+  push:
+    branches: [qa/r163-belvedere-rig-render]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            qa/r163-belvedere-rig-render
+            dist-stage/campagna/ghiaccio-interni/landmark/arte
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --retries 6 pillow numpy
+      - name: Render 1024px native independent head joints and authored eyelid cels
+        run: python qa/r163-belvedere-rig-render/rig.py dist-stage/campagna/ghiaccio-interni/landmark/arte qa/r163-belvedere-rig-render/authored-closed-eyelids.png evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r163-belvedere-rig-review
+          path: evidence
