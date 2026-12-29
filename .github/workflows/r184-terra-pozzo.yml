@@ -1,4 +1,4 @@
-name: R184 Terra authentic cage and letter room
+name: R184 Terra mine and physical central cage combined
 on:
   push:
     branches: [qa/r184-terra-pozzo]
@@ -8,6 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        room: [pozzo,pedestal]
         width: [393,720]
     timeout-minutes: 16
     steps:
@@ -19,14 +20,17 @@ jobs:
           URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
           PIN=4d4c0c4b636589d373032962acbb1a4c25db8d42
           mkdir -p candidate/campagna/terra-interiors/art
-          for f in campagna/terra-interiors/other.js campagna/terra-interiors/other.css campagna/terra-interiors/art/r184-upper-open.webp campagna/terra-interiors/art/r184-lower-cage.webp; do
+          for f in campagna/terra-interiors/other.js campagna/terra-interiors/other.css; do
             curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/dist-stage/$f" -o "candidate/$f"
           done
-          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r184-terra-pozzo/qa.mjs" -o qa.mjs
+          for f in r184-upper-open r184-lower-cage r184-upper-cage-open r184-upper-grille-left r184-upper-grille-right r184-lower-cage-open r184-lower-grille-left r184-lower-grille-right r184-gallery3-clear r184-gallery-recess r184-plinth; do
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/dist-stage/campagna/terra-interiors/art/$f.webp" -o "candidate/campagna/terra-interiors/art/$f.webp"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r184-terra-${{ matrix.room }}/qa.mjs" -o qa.mjs
           node --check candidate/campagna/terra-interiors/other.js
-          R134_SHA="$PIN" TEST_CITY=terra R134_WIDTH=${{ matrix.width }} node qa.mjs candidate evidence
+          R134_SHA="$PIN" TEST_CITY=terra R134_WIDTH=${{ matrix.width }} R134_CITIES=terra node qa.mjs candidate evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r184-pozzo-${{ matrix.width }}
+          name: r184-merged-${{ matrix.room }}-${{ matrix.width }}
           path: evidence

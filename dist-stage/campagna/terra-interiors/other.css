@@ -84,6 +84,29 @@
 
 .terra-room#gallerie-vena-nera .r170-fragment{left:43%;top:59.2%;width:10.8%;height:8%}.terra-room#gallerie-vena-nera .r170-clue{left:56.5%;top:59.3%;width:9.1%;height:5.7%}
 
+
+/* R184, only Gallerie della Vena Nera final. Original arch remains the fixed
+ * architecture; independent authored recess and extracted exact bronze plinth.
+ * The genuine loot icons travel as one rigid assembly, not via a second popup. */
+#gallerie-vena-nera .tr-final-recess,#gallerie-vena-nera .tr-final-shutter{position:absolute;overflow:hidden;border-radius:50%;pointer-events:none;visibility:hidden}
+#gallerie-vena-nera .tr-final-recess{z-index:1;background:#46301d}
+#gallerie-vena-nera .tr-final-aperture{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+#gallerie-vena-nera .tr-final-shutter{z-index:5}
+#gallerie-vena-nera .tr-final-door-leaf{position:absolute;inset:0;background-repeat:no-repeat;transform:none;transform-origin:50% 50%}
+#gallerie-vena-nera .tr-final-carriage{position:absolute;inset:0;pointer-events:none;visibility:hidden;z-index:3;transform-origin:50% 69.41%;transform:translateY(-10.6%) scale(.44);isolation:isolate}
+#gallerie-vena-nera .tr-final-plinth{position:absolute;left:30.818%;top:56.22%;width:38.26%;height:14.95%;object-fit:fill;pointer-events:none}
+#gallerie-vena-nera .tr-final-carriage .r170-landmark-pair{z-index:2}
+#gallerie-vena-nera .tr-final-carriage .r170-landmark-reward:disabled{opacity:1!important;pointer-events:none}
+#gallerie-vena-nera .tr-final-carriage .r170-landmark-item{transform:none}
+#gallerie-vena-nera .tr-frame:is([data-r184-stage=opening],[data-r184-stage=advance],[data-r184-stage=open]) :is(.tr-final-recess,.tr-final-shutter,.tr-final-carriage){visibility:visible}
+#gallerie-vena-nera .tr-frame[data-r184-stage=opening] .tr-final-door-leaf{animation:tr-final-roll-aside 1800ms cubic-bezier(.36,.03,.35,1) both}
+#gallerie-vena-nera .tr-frame:is([data-r184-stage=advance],[data-r184-stage=open]) .tr-final-door-leaf{transform:translateX(131%) rotate(35deg)}
+@keyframes tr-final-roll-aside{0%{transform:none}32%{transform:rotate(28deg)}100%{transform:translateX(131%) rotate(35deg)}}
+#gallerie-vena-nera .tr-frame[data-r184-stage=advance] .tr-final-carriage{animation:tr-final-rail-advance 2450ms cubic-bezier(.35,.15,.3,1) both}
+#gallerie-vena-nera .tr-frame[data-r184-stage=open] .tr-final-carriage{transform:none}
+@keyframes tr-final-rail-advance{from{transform:translateY(-10.6%) scale(.44)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){#gallerie-vena-nera .tr-frame[data-r184-stage=opening] .tr-final-door-leaf{animation:none;transform:translateX(131%) rotate(35deg)}#gallerie-vena-nera .tr-frame[data-r184-stage=advance] .tr-final-carriage{animation:none;transform:none}}
+
 /* R184 Pozzo dei recuperi: fixed natural camera and one physical central cage.
  * On a narrow display crop lateral margins rather than squeezing stonework,
  * characters, ropes, or the authored chest sprites. Other Terra rooms untouched. */
@@ -97,5 +120,10 @@
 #pozzo-recuperi .tr-cage-entry.tr-returnlift{left:44.8%;top:59%;width:24%;height:13%}
 #pozzo-recuperi button.tr-cage-entry:focus-visible{outline:2px solid #d5b571!important;outline-offset:3px}
 #pozzo-recuperi .tr-ride-r3{background:#261b14}
-#pozzo-recuperi .tr-shaft-r3{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 0;clip-path:inset(0 0 30% 0)}
+#pozzo-recuperi .tr-shaft-r3{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 0;clip-path:inset(0 0 41% 0)}
 #pozzo-recuperi .tr-rail-r3{object-fit:contain;clip-path:polygon(evenodd,0 60%,8% 62%,13% 68%,13% 71%,87% 71%,87% 68%,92% 62%,100% 60%,100% 100%,0 100%,0 60%,22% 75.4%,28% 75.4%,28% 94%,22% 94%,22% 75.4%,0 60%,33% 75.4%,38.2% 75.4%,38.2% 94%,33% 94%,33% 75.4%,0 60%,43.5% 75.4%,48% 75.4%,48% 94%,43.5% 94%,43.5% 75.4%,0 60%,53% 75.4%,57.5% 75.4%,57.5% 94%,53% 94%,53% 75.4%,0 60%,62% 75.4%,66.6% 75.4%,66.6% 94%,62% 94%,62% 75.4%,0 60%,72.2% 75.4%,78% 75.4%,78% 94%,72.2% 94%,72.2% 75.4%,0 60%)}
+
+#pozzo-recuperi .tr-r184-door-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;isolation:isolate;will-change:transform}
+#pozzo-recuperi .tr-r184-door-layer>img,#pozzo-recuperi .tr-r184-door-track{position:absolute;display:block;pointer-events:none}
+#pozzo-recuperi .tr-r184-door-track{overflow:hidden}
+#pozzo-recuperi .tr-r184-door-track>img{display:block;position:absolute;top:0;height:100%;object-fit:fill;will-change:transform}
