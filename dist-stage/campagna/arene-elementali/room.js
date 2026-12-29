@@ -86,7 +86,7 @@ function open(o){
 
  function loadOrbit(){
   if(orbitLoading||signal.aborted)return;orbitLoading=true;
-  import(new URL('inside-field-r3.mjs',base).href).then(m=>m.regionOrbit(canvas,sky,base,o.slug,pct=>{if(phase()==='aperta')hitbox(door,pct);})).then(paint=>{if(signal.aborted){paint.dispose?.();return;}orbit=paint;el.dataset.arenaInside='true';resize();refresh();}).catch(()=>{if(!signal.aborted){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
+  import(new URL('inside-field-r3.mjs',base).href).then(m=>m.regionOrbit(canvas,sky,base,o.slug,pct=>{if(phase()==='aperta')hitbox(door,pct);})).then(paint=>{if(signal.aborted){paint.dispose?.();return;}orbit=paint;el.dataset.arenaInside='true';refresh();resize();}).catch(()=>{if(!signal.aborted){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
  }
 
  function refresh(){

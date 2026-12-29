@@ -165,7 +165,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   if(load)return load;
   load=arenaReady().then(({nativeOrbit})=>nativeOrbit(canvas,base)).then(draw=>{
    if(ended){draw.dispose?.();return;}
-   paint=draw;resize();refresh();
+   paint=draw;refresh();resize();
   }).catch(()=>{if(!ended){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
   return load;
  }
