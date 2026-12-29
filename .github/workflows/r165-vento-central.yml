@@ -1,7 +1,7 @@
 name: R165 Vento physical built pressure deposit native HD QA
 on:
   push:
-    branches: [qa/r165-vento-central]
+    branches: [qa/r165-vento-central-v2]
 permissions:
   contents: read
 jobs:
@@ -29,12 +29,12 @@ jobs:
           node-version: 22
       - name: Native actual Vento closer pressure rack, built L1/L2 and unaffected energy
         env:
-          QA_BASE: 6847faf50cae29f1a4555fc8fb87b84e2249d77b
+          QA_BASE: 80bcbf792104d3478f67418299f3ccfa50496a36
           R158_CITY: vento
           R158_WIDTH: ${{ matrix.width }}
         run: node qa/r165-vento-central/qa.mjs dist-stage evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r165-vento-central-${{ matrix.width }}
+          name: r165-vento-central-v2-${{ matrix.width }}
           path: evidence
