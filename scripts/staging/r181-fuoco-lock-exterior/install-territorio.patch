@@ -1,0 +1,10 @@
+--- a/dist-stage/campagna/territorio.js
++++ b/dist-stage/campagna/territorio.js
+@@ -65,6 +65,7 @@
+      if(slug==='ombra'&&u.pathname.includes('/ombra/art/ombra-scale-r1/'))return u.href;
+      const file=u.pathname.slice(city.length), id=city.split('/').at(-2);
+      if(id==='fuoco'&&slug==='fuoco'&&/^art\/workshop-termica(?:-[a-z]+)?\.webp$/.test(file))return u.href;
++     if(id==='fuoco'&&slug==='fuoco'&&file.startsWith('art/dischi-rame-r181/'))return u.href;
+      if(id==='luce'&&slug==='luce'&&/^art\/officina-lenti-(?:ruin|restored)(?:-(?:tetto|corpo))?\.webp$/.test(file))return u.href;
+      if(id==='luce'&&slug==='luce'&&/^art\/forgia-luce-(?:shop|locks|salvage)-(?:ruin|restored)(?:-(?:tetto|corpo))?\.webp$/.test(file))return u.href;
+      if(id==='acqua'&&slug===id&&file.startsWith('art/strati/'))return u.href;

@@ -1,0 +1,135 @@
+{
+  "id": "locks",
+  "name": "Camera dei Dischi di Rame",
+  "description": "Quattro sale voltate, unite da un passaggio, custodiscono i dischi di rame della città.",
+  "x": 82.94643,
+  "y": 76.76471,
+  "w": 22.85714,
+  "h": 10.46218,
+  "art": "art/dischi-rame-r181/ruin-composito.webp",
+  "restoredArt": "art/dischi-rame-r181/restored-composito.webp",
+  "volume": {
+    "w": 1024,
+    "h": 996,
+    "states": {
+      "1": [
+        {
+          "src": "art/dischi-rame-r181/contatto.webp",
+          "x": 0,
+          "y": 848,
+          "w": 1024,
+          "h": 148,
+          "z": 0,
+          "ground": true
+        },
+        {
+          "src": "art/dischi-rame-r181/restored-muratura.webp",
+          "x": 12,
+          "y": 124,
+          "w": 1000,
+          "h": 858,
+          "z": -0.67
+        },
+        {
+          "src": "art/dischi-rame-r181/restored-retro-sinistra.webp",
+          "x": 89,
+          "y": 92,
+          "w": 446,
+          "h": 304,
+          "z": -0.45
+        },
+        {
+          "src": "art/dischi-rame-r181/restored-retro-destra.webp",
+          "x": 508,
+          "y": 162,
+          "w": 415,
+          "h": 287,
+          "z": -0.3
+        },
+        {
+          "src": "art/dischi-rame-r181/restored-fronte-sinistra.webp",
+          "x": 13,
+          "y": 360,
+          "w": 452,
+          "h": 335,
+          "z": 0.1
+        },
+        {
+          "src": "art/dischi-rame-r181/restored-fronte-destra.webp",
+          "x": 576,
+          "y": 379,
+          "w": 436,
+          "h": 296,
+          "z": 0.3
+        },
+        {
+          "src": "art/dischi-rame-r181/restored-ingresso.webp",
+          "x": 307,
+          "y": 470,
+          "w": 516,
+          "h": 514,
+          "z": 0.73
+        }
+      ],
+      "ruin": [
+        {
+          "src": "art/dischi-rame-r181/contatto.webp",
+          "x": 0,
+          "y": 848,
+          "w": 1024,
+          "h": 148,
+          "z": 0,
+          "ground": true
+        },
+        {
+          "src": "art/dischi-rame-r181/ruin-muratura.webp",
+          "x": 12,
+          "y": 89,
+          "w": 1000,
+          "h": 895,
+          "z": -0.67
+        },
+        {
+          "src": "art/dischi-rame-r181/ruin-retro-sinistra.webp",
+          "x": 86,
+          "y": 88,
+          "w": 449,
+          "h": 308,
+          "z": -0.45
+        },
+        {
+          "src": "art/dischi-rame-r181/ruin-retro-destra.webp",
+          "x": 508,
+          "y": 159,
+          "w": 419,
+          "h": 290,
+          "z": -0.3
+        },
+        {
+          "src": "art/dischi-rame-r181/ruin-fronte-sinistra.webp",
+          "x": 12,
+          "y": 360,
+          "w": 453,
+          "h": 335,
+          "z": 0.1
+        },
+        {
+          "src": "art/dischi-rame-r181/ruin-fronte-destra.webp",
+          "x": 576,
+          "y": 379,
+          "w": 435,
+          "h": 296,
+          "z": 0.3
+        },
+        {
+          "src": "art/dischi-rame-r181/ruin-ingresso.webp",
+          "x": 307,
+          "y": 470,
+          "w": 516,
+          "h": 514,
+          "z": 0.73
+        }
+      ]
+    }
+  }
+}
