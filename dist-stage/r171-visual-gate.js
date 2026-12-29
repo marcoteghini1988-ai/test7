@@ -42,7 +42,7 @@ const sceneAssets={
  metallo:{landmark:[...range('terminale-metallo/arte/','sala-',3),'terminale-metallo/arte/r162-hall-clean-2.webp','terminale-metallo/arte/hall-clean-3.webp'],locks:range('caveau-metallo/art/','sala-',4)},
  ghiaccio:{landmark:range('ghiaccio-interni/landmark/arte/','sala-',3),locks:range('ghiaccio-interni/locks/art/','permafrost-room-',4)},
  vento:{landmark:['vento-interni/arte/belvedere.webp'],locks:range('vento-interni/arte/','sala-',4)},
- fuoco:{landmark:['braciere/arte/sala.webp','braciere/arte/segreta.webp'],locks:range('dischi-rame/art/','sala-',4)},
+ fuoco:{landmark:['braciere/arte/r172-hall.webp','braciere/arte/r172-flame.webp',...Array.from({length:3},(_,i)=>'braciere/arte/r172-custode-'+(i+1)+'-idle.webp')],locks:range('dischi-rame/art/','sala-',4)},
  ombra:{landmark:['castello/arte/sala.webp','castello/arte/segreta.webp'],locks:['suggelli-ombra/art/sala.webp']},
  terra:{landmark:[...range('terra-interiors/art/','gallery',3),'terra-interiors/art/gallery1-open.webp','terra-interiors/art/gallery2-open.webp',...Array.from({length:3},(_,i)=>'terra-interiors/art/r163-custode-'+(i+1)+'-motion.webp')],locks:range('terra-interiors/art/','locks',4)},
  gravita:{landmark:['pendolo-due-cieli/arte/sala-r10.webp'],locks:range('cassaforte-gravita/art/','sala-',4)}

@@ -1,0 +1,38 @@
+name: R172 Braciere native final stage24
+on:
+  push:
+    branches: ['qa/r172-braciere-final']
+jobs:
+  native:
+    name: Braciere ${{ matrix.width }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          pin="${{ github.sha }}"
+          base="https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$pin"
+          curl -fsSL --retry 5 "$base/scripts/staging/r172-braciere/qa.mjs" -o qa.mjs
+          node --check qa.mjs
+          for p in r171-visual-gate.js campagna/braciere/braciere.js campagna/braciere/braciere.css campagna/braciere/arte/r172-hall.webp campagna/braciere/arte/r172-brazier-open.webp campagna/braciere/arte/r172-brazier-recess.webp campagna/braciere/arte/r172-brazier-door-left.webp campagna/braciere/arte/r172-brazier-door-right.webp campagna/braciere/arte/r172-custode-1-idle.webp campagna/braciere/arte/r172-custode-1-profile.webp campagna/braciere/arte/r172-custode-1-front.webp campagna/braciere/arte/r172-custode-2-idle.webp campagna/braciere/arte/r172-custode-2-profile.webp campagna/braciere/arte/r172-custode-2-front.webp campagna/braciere/arte/r172-custode-3-idle.webp campagna/braciere/arte/r172-custode-3-profile.webp campagna/braciere/arte/r172-custode-3-front.webp campagna/braciere/arte/r172-flame.webp; do
+            mkdir -p "candidate/$(dirname "$p")"
+            curl -fsSL --retry 5 "$base/dist-stage/$p" -o "candidate/$p"
+          done
+      - env:
+          R134_SHA: 65fb1f74a3e7bbefae8f31fb5a1cf039c517cbfe
+          R134_WIDTH: ${{ matrix.width }}
+          R134_CITIES: fuoco
+        run: node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r172-braciere-final-${{ matrix.width }}
+          path: evidence
+          if-no-files-found: warn
