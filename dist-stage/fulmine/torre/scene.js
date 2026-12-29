@@ -181,9 +181,11 @@ const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.map(x=>x.portrait)
 // 1024×1536 plate is registered to hand-traced sky and glass mattes, preserving
 // each mullion, compass spoke, railing and all interior fixtures. A clean
 // storm backdrop is preloaded as a fail-safe; no baked sun or lightning.
+// R188: the roof has a matched full-pane wet/dry panorama; broad cloud haze
+// feathers into the distant valley rather than terminating at the mountain line.
 const R187Weather=(()=>{
  const W=1024,H=680,S=.75,rate=40;
- const names=['r187-cielo','r187-2-sky','r187-2-glass','r187-3-sky','r187-3-glass'];
+ const names=['r187-cielo','r187-2-sky','r187-2-glass','r187-3-sky','r187-3-glass','r188-vetta-storm-wet','r187-floor-3'];
  const assets=Object.fromEntries(names.map(name=>{const im=new Image();im.decoding='async';im.src=src(name);return[name,im]}));
  const ready=Promise.all(Object.values(assets).map(im=>im.decode())).then(()=>true).catch(()=>false);
  const rand=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
@@ -211,10 +213,10 @@ const R187Weather=(()=>{
   const dry=()=>{const p=app.dataset.r86Weather;if(p)return p==='stabile';const s=window.VolteraEconomia?.snapshot?.();return s?.arenaTrialPhase?s.boss===true:(app.dataset.boss==='true'||app.dataset.dialoghi==='dopo')};
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   function display(at){if(dead||active<2||document.hidden||!loaded)return;const i=active,l=layers.get(i),{c,g}=l;if(at-last<rate){raf=requestAnimationFrame(display);return}last=at;
-   const t=(at-t0)/1000,phase=dry()?'stabile':'instabile';if(l.phase!==phase){l.phase=phase;l.next=t+(phase==='stabile'?2.4:1.8);l.flash=-10;l.strike=null}
+   const t=(at-t0)/1000,phase=dry()?'stabile':'instabile';if(l.phase!==phase){l.phase=phase;l.next=t+(phase==='stabile'?2.4:1.8);l.flash=-10;l.strike=null;if(i===3){const plate=panels[i].querySelector('img.tf-backdrop');if(plate)plate.src=assets[phase==='instabile'?'r188-vetta-storm-wet':'r187-floor-3'].src}}
    if(t>=l.next){l.count++;l.strike=build(i,l.count);l.flash=t;l.next=t+(phase==='stabile'?[9.2,12.4,8.6,11.3]:[6.1,8.2,5.4,7.6])[(l.count-1)%4]}
    const movement=reduced.matches?0:Math.sin(t*.15)*95;clear(g);clear(sg);sg.drawImage(assets['r187-cielo'],-170+movement,(i===3?65:205)+Math.sin(t*.09)*9,1330,880);
-   const flash=paintBolt(sg,l.strike,t-l.flash);mask(sg,assets[`r187-${i}-sky`]);g.drawImage(scratch,0,0,W,H);
+   let flash=0;if(i===2){flash=paintBolt(sg,l.strike,t-l.flash);mask(sg,assets[`r187-${i}-sky`]);g.drawImage(scratch,0,0,W,H)}else{mask(sg,assets['r187-3-sky']);g.drawImage(scratch,0,0,W,H);clear(sg);flash=paintBolt(sg,l.strike,t-l.flash);mask(sg,assets['r187-3-glass']);g.drawImage(scratch,0,0,W,H)}
    if(phase==='instabile'&&!reduced.matches){clear(sg);paintRain(sg,t,flash);mask(sg,assets[`r187-${i}-glass`]);g.drawImage(scratch,0,0,W,H)}
    c.dataset.weatherPhase=phase;c.dataset.raining=String(phase==='instabile'&&!reduced.matches);c.dataset.cloudX=movement.toFixed(2);c.dataset.strikes=String(l.count);c.dataset.flash=flash.toFixed(3);c.dataset.frames=String(++l.frames);c.dataset.ready='true';raf=requestAnimationFrame(display);
   }
