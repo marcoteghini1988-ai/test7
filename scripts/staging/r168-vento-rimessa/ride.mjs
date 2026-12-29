@@ -49,7 +49,7 @@
    const q=clamp(t),f=smooth(q),z=1+(1/P-1)*f;
    // Start on exactly the original station image. The portal is fixed in world
    // space and its projection grows because the camera advances towards it.
-   const cy=V+Q/2,px=(W-W*z)*.5-.16*W*Math.sin(Math.PI*q)*Math.sin(Math.PI*q),py=-H*cy*(z-1)+(H*.5-H*cy)*f;
+   const cy=V+Q/2,px=(W-W*z)*.5-.16*W*Math.sin(Math.PI*q)*Math.sin(Math.PI*q),py=-H*cy*(z-1)+(H*.5-H*cy)*f+.31*H*smooth((q-.33)/.67);
    ctx.drawImage(from.r168Background||from,px,py,W*z,H*z);
    const settle=smooth((q-.76)/.24),x=(px+U*W*z)*(1-settle),y=(py+V*H*z)*(1-settle),w=P*W*z*(1-settle)+W*settle,h=Q*H*z*(1-settle)+H*settle;
    ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.translate(x,y);ctx.scale(w/W,h/H);landscape(W,H,0);ctx.restore();
@@ -57,12 +57,12 @@
    // together with that portal. The final projected doorway meets the view
    // boundaries exactly, without cross-fading a second cabin into existence.
    interior(x,y,w,h,smooth(q/.22)*(1-smooth((q-.68)/.32)));
-   if(from.r168Foreground){const near=1+(z-1)*1.95,fx=(W-W*near)*.5-.22*W*Math.sin(Math.PI*q)**2,fy=(H-H*near)*.35;ctx.drawImage(from.r168Foreground,fx,fy,W*near,H*near);}
+   if(from.r168Foreground){ctx.drawImage(from.r168Foreground,px,py,W*z,H*z);}
   }
   let last=null,elapsed=0,phase='',passed=false;
   return new Promise(resolve=>{
-   function complete(ok){window.__eclissiR82Local.stop(host,'cable');view.remove();if(ok&&valid())onFinish?.();resolve(ok);}
-   function tick(now){
+   function complete(ok){delete host.dataset.rideProgress;delete host.dataset.ridePhase;window.__eclissiR82Local.stop(host,'cable');view.remove();if(ok&&valid())onFinish?.();resolve(ok);}
+   function tick(now){try{
     if(!valid()){complete(false);return;}
     if(last!==null)elapsed+=Math.min(80,Math.max(0,now-last));last=now;
     const t=clamp(elapsed/duration),[W,H]=view.size();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#182a2e';ctx.fillRect(0,0,W,H);
@@ -74,7 +74,7 @@
     if(p!==phase){phase=p;if(p==='board')S.play(host,'stairs',duration*.23/1000,.32);else if(p==='ride')S.play(host,'cable',duration*.69/1000,.56);else if(p==='dock'){S.play(host,'brake',.85,.44)}else{S.stop(host,'cable');S.play(host,'stairs',duration*.08/1000,.28)}}
     if(!passed&&t>.45&&t<.70){passed=true;S.play(host,'chain',.30,.26)}
     view.layer.style.visibility='visible';host.dataset.rideProgress=String(Math.round(t*100));if(t<1)requestAnimationFrame(tick);else{delete host.dataset.rideProgress;delete host.dataset.ridePhase;complete(true);}
-   }
+   }catch(e){console.warn('R168 camera frame',e);complete(false);}}
    requestAnimationFrame(tick);
   });
  }

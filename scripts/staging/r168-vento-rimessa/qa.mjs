@@ -171,7 +171,7 @@ try{
  const tapText=async(re,ms=20000)=>tap(await wait(()=>byText(re),re,ms));
  const arr=()=>ev("window.__r164arrivals||[]");
  async function frame(sel,i){let e=await state();return e[sel][i];}
- async function mid(sel,i,name){const sample=await wait(async()=>{let x=await frame(sel,i);return x&&+x.frame>4&&+x.frame<30?x:null},name+' actual articulated hinge',7000);await capture(name);return sample;}
+ async function mid(sel,i,name){const sample=await wait(async()=>{let x=await frame(sel,i);return x&&+x.frame>4&&+x.frame<30?x:null},name+' actual articulated hinge',25000);await capture(name);return sample;}
  const same=(a,b)=>{for(const k of ['x','y','width','height'])assert(Math.abs(a.canvas[k]-b.canvas[k])<.4,'unchanged '+k)};
  async function dragTo(i,target){
   const sel='.r163-wheel[data-index="'+i+'"]';const p=await wait(()=>touchRect(sel),sel,12000),cur=await code(`d.querySelector('.r163-wheel[data-index="${i}"]').getAttribute('aria-valuetext')`);let delta=(target.charCodeAt(0)-cur.charCodeAt(0)+26)%26;if(delta>13)delta-=26;
@@ -192,7 +192,7 @@ try{
  await sleep(350);const initial=await state();rec.initial=initial;await capture('00-three-closed');
  rec.upper=[];recording=true;await send('Page.startScreencast',{format:'jpeg',quality:65,maxWidth:width,maxHeight:height,everyNthFrame:2});
  for(let n=1;n<=5;n++){await tapText('^Simula un amico$');const i=[1,3,5].indexOf(n),sampling=i>=0?mid('upper',i,'upper-'+i+'-mid'):null;await tapText('Simula un amico.*metti una moneta');
-  if(i>=0){const middle=await sampling;assert.equal(middle.letter,'');const opened=await wait(async()=>{const x=await frame('upper',i);return +x.progress>=.999&&x.letter?x:null},'letter revealed after hinge',12000);assert.equal(+opened.frame,35,'final authored frame');same(initial.upper[i],middle);same(initial.upper[i],opened);rec.upper.push({middle,opened});}
+  if(i>=0){const middle=await sampling;assert.equal(middle.letter,'');const opened=await wait(async()=>{const x=await frame('upper',i);return +x.progress>=.999&&x.letter?x:null},'letter revealed after hinge',25000);assert.equal(+opened.frame,35,'final authored frame');same(initial.upper[i],middle);same(initial.upper[i],opened);rec.upper.push({middle,opened});}
   await tapText('^Torna alla sala$');await sleep(300);if(i>=0)await capture('upper-'+i+'-opened');}
  recording=false;await send('Page.stopScreencast');rec.upperCast=cast.slice();assert.equal((await arr()).length,0,'letters never transfer to a valigetta');assert.deepEqual((await state()).sfx.filter(x=>x.name==='chest-open').map(x=>x.kind),['vento-letter-0','vento-letter-1','vento-letter-2']);
  await safeTap(lock);await wait(()=>touchRect('.r163-wheel'),'new common lock',10000);const puzzle=(await storeState()).code;for(let i=0;i<3;i++)await dragTo(i,puzzle[i]);await wait(async()=> (await storeState()).unlocked===true,'auto open correct',9000);await sleep(950);

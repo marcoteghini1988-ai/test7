@@ -1,0 +1,32 @@
+name: R168 Vento real cabin POV and rigid chests native
+on:
+  push:
+    branches: [qa/r168-vento-rimessa-v6]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=6847faf50cae29f1a4555fc8fb87b84e2249d77b
+          mkdir -p candidate
+          for f in campagna/vento-interni/salvage.js campagna/vento-interni/salvage.css campagna/vento-interni/arte/r168-cabin-interior.webp campagna/vento-interni/arte/r168-approach-refuge.webp campagna/vento-interni/arte/r168-approach-rimessa.webp asset-map.json; do
+            mkdir -p "candidate/$(dirname "$f")"
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/dist-stage/$f" -o "candidate/$f"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r168-vento-rimessa/qa.mjs" -o qa.mjs
+          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r168-vento-${{ matrix.width }}
+          path: evidence

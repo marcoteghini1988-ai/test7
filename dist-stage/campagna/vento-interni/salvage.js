@@ -238,7 +238,7 @@ const EclissiTravelR7=(()=>{
    const q=clamp(t),f=smooth(q),z=1+(1/P-1)*f;
    // Start on exactly the original station image. The portal is fixed in world
    // space and its projection grows because the camera advances towards it.
-   const cy=V+Q/2,px=(W-W*z)*.5-.16*W*Math.sin(Math.PI*q)*Math.sin(Math.PI*q),py=-H*cy*(z-1)+(H*.5-H*cy)*f;
+   const cy=V+Q/2,px=(W-W*z)*.5-.16*W*Math.sin(Math.PI*q)*Math.sin(Math.PI*q),py=-H*cy*(z-1)+(H*.5-H*cy)*f+.31*H*smooth((q-.33)/.67);
    ctx.drawImage(from.r168Background||from,px,py,W*z,H*z);
    const settle=smooth((q-.76)/.24),x=(px+U*W*z)*(1-settle),y=(py+V*H*z)*(1-settle),w=P*W*z*(1-settle)+W*settle,h=Q*H*z*(1-settle)+H*settle;
    ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.translate(x,y);ctx.scale(w/W,h/H);landscape(W,H,0);ctx.restore();
@@ -246,12 +246,12 @@ const EclissiTravelR7=(()=>{
    // together with that portal. The final projected doorway meets the view
    // boundaries exactly, without cross-fading a second cabin into existence.
    interior(x,y,w,h,smooth(q/.22)*(1-smooth((q-.68)/.32)));
-   if(from.r168Foreground){const near=1+(z-1)*1.95,fx=(W-W*near)*.5-.22*W*Math.sin(Math.PI*q)**2,fy=(H-H*near)*.35;ctx.drawImage(from.r168Foreground,fx,fy,W*near,H*near);}
+   if(from.r168Foreground){ctx.drawImage(from.r168Foreground,px,py,W*z,H*z);}
   }
   let last=null,elapsed=0,phase='',passed=false;
   return new Promise(resolve=>{
-   function complete(ok){window.__eclissiR82Local.stop(host,'cable');view.remove();if(ok&&valid())onFinish?.();resolve(ok);}
-   function tick(now){
+   function complete(ok){delete host.dataset.rideProgress;delete host.dataset.ridePhase;window.__eclissiR82Local.stop(host,'cable');view.remove();if(ok&&valid())onFinish?.();resolve(ok);}
+   function tick(now){try{
     if(!valid()){complete(false);return;}
     if(last!==null)elapsed+=Math.min(80,Math.max(0,now-last));last=now;
     const t=clamp(elapsed/duration),[W,H]=view.size();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#182a2e';ctx.fillRect(0,0,W,H);
@@ -263,7 +263,7 @@ const EclissiTravelR7=(()=>{
     if(p!==phase){phase=p;if(p==='board')S.play(host,'stairs',duration*.23/1000,.32);else if(p==='ride')S.play(host,'cable',duration*.69/1000,.56);else if(p==='dock'){S.play(host,'brake',.85,.44)}else{S.stop(host,'cable');S.play(host,'stairs',duration*.08/1000,.28)}}
     if(!passed&&t>.45&&t<.70){passed=true;S.play(host,'chain',.30,.26)}
     view.layer.style.visibility='visible';host.dataset.rideProgress=String(Math.round(t*100));if(t<1)requestAnimationFrame(tick);else{delete host.dataset.rideProgress;delete host.dataset.ridePhase;complete(true);}
-   }
+   }catch(e){console.warn('R168 camera frame',e);complete(false);}}
    requestAnimationFrame(tick);
   });
  }
@@ -355,6 +355,7 @@ function open({onClose,onUpdate}={}){
  // physical station as the player walks past them and reappear on return.
  function stationSnapshot(img,side){
   const rect=d.getBoundingClientRect(),c=document.createElement('canvas'),factor=Math.min(1.7,1200/Math.max(1,rect.width),1700/Math.max(1,rect.height));c.width=Math.max(1,Math.round(rect.width*factor));c.height=Math.max(1,Math.round(rect.height*factor));const W=c.width,H=c.height,baseCtx=c.getContext('2d'),foreground=document.createElement('canvas');foreground.width=W;foreground.height=H;const g=foreground.getContext('2d');baseCtx.drawImage(img,0,0,W,H);
+  if(side==='upper'&&s.unlocked){const x=W*.34,y=H*.35,w=W*.32,h=H*.24,iw=shaft.naturalWidth,ih=shaft.naturalHeight,sc=Math.max(w/iw,h/ih);baseCtx.save();baseCtx.beginPath();baseCtx.rect(x,y,w,h);baseCtx.clip();baseCtx.drawImage(shaft,x+(w-iw*sc)*.5,y+(h-ih*sc)*.40,iw*sc,ih*sc);baseCtx.drawImage(platform,x,y,w,h);baseCtx.restore();}
   function overlay(canvas,x,y,width,letter=''){if(!canvas?.width||!canvas?.height)return;const w=W*width,h=w*canvas.height/canvas.width,dx=W*x-w/2,dy=H*y-h;g.save();g.shadowColor='#16110b77';g.shadowBlur=W*.006;g.shadowOffsetY=W*.005;g.drawImage(canvas,dx,dy,w,h);g.restore();if(letter){g.font='850 '+Math.max(14,W*.035)+'px Georgia';g.textAlign='center';g.fillStyle='#fff2c7';g.shadowColor='#24130b';g.shadowBlur=2;g.fillText(letter,W*x,dy+h*.69);g.shadowBlur=0;}}
   if(side==='upper'){for(const [i,b] of chests.entries())overlay(b.querySelector('.wr-r168-art'),[.183,.5,.817][i],.647,.185,s.count>=thresholds[i]?s.code[i]:'');}
   else{if(!isClaimed()){const a=gem.querySelector('img');if(a?.naturalWidth){const sw=W*.14,sh=H*.11,scale=Math.min(sw/a.naturalWidth,sh/a.naturalHeight),w=a.naturalWidth*scale,h=a.naturalHeight*scale;g.drawImage(a,W*.5-w/2,H*.53-h,w,h);}}const rewards=[...lowerScene.querySelectorAll('.r156-fragment-chest')];for(const [i,b] of rewards.entries())overlay(b.querySelector('canvas'),[.29,.71][i],.73,.18);}
@@ -373,10 +374,10 @@ function open({onClose,onUpdate}={}){
   if(!d.isConnected){delete d.dataset.boarding;return}
   d.dataset.direction=down?'down':'up';mode='moving';update();
   message(down?'Viaggio in funivia verso il rifugio nascosto':'Ritorno verso la Rimessa delle Pale');
-  await EclissiTravelR7.cable({host:d,from:stationSnapshot(entrance,from),to:stationSnapshot(arrival,target),route,tower,cabin:platform,approach,outbound:down,valid:()=>d.isConnected,onFinish:()=>{
+  try{const arrived=await EclissiTravelR7.cable({host:d,from:stationSnapshot(entrance,from),to:stationSnapshot(arrival,target),route,tower,cabin:platform,approach,outbound:down,valid:()=>d.isConnected,onFinish:()=>{
    delete d.dataset.boarding;window.__eclissiR82Local.stop(d,'cable');mode=target;update();
    (down&&!gem.hidden?gem:lift).focus({preventScroll:true});
-  }});
+  }});if(!arrived&&d.isConnected){delete d.dataset.boarding;mode=from;update();message('Il viaggio non è riuscito. Riprova.');}}catch(e){if(d.isConnected){delete d.dataset.boarding;delete d.dataset.ridePhase;delete d.dataset.rideProgress;mode=from;update();message('Il viaggio non è riuscito. Riprova.');}console.warn('R168 cable route',e);}
  }
  function takeGem(){if(mode!=='lower'||panelMode||fragmentRewards?.busy()||isClaimed())return;localStorage.setItem(GEM,'trovato');onUpdate?.();play('incastro');panelOpen('gem','Frammento speciale Vento','Il frammento apre la serratura speciale della Camera della Rosa dei Venti.');panel.append(art('frammento-speciale','wr-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
  function close(){if(mode!=='upper'||panelMode||chestAnimating||d.dataset.boarding)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();fragmentRewards?.dispose();d.remove();opened=false;onClose?.()}
