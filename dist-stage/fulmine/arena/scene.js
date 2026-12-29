@@ -115,7 +115,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  ].map(([key,title])=>{const btn=button('jade-key',title,title);btn.onclick=()=>{mock=key==='reale'?null:key;notice='';showInfo(false);};return btn;});
  phases.append(phaseLabel,...phaseButtons);
  info.append(create('h3','','Sfide di Fulmine'),
-  create('p','','Puoi sfidare Soreno dopo gli incontri richiesti. Non c’è un ordine obbligatorio.'),
+  create('p','',current().externalEncountersPaused?'Sfida Soreno nell’Arena per recuperare la macchina madre.':'Puoi sfidare Soreno dopo gli incontri richiesti. Non c’è un ordine obbligatorio.'),
   create('p','','Dopo la vittoria, esci e ricostruisci l’Arena in città. Solo allora puoi percorrere la galleria sotto gli spalti e scegliere uno dei tre ingressi.'),
   create('p','','Facile: valori standard, 15 Crediti Fulmine. Media: +5% danni e HP di Madre e Supporti avversari, 30 Crediti Fulmine. Difficile: +10%, 45 Crediti Fulmine. Le simulazioni non assegnano premi.'),
   phases,rulesClose);
@@ -172,7 +172,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  function eligible(p,s){
   if(mock)return false;
   if(mock||s.crossCity!==true)return false;
-  if(p.id==='boss')return s.bossDefeated!==true&&s.bossAvailable===true&&s.won===9;
+  if(p.id==='boss')return s.bossDefeated!==true&&s.bossAvailable===true&&(s.externalEncountersPaused===true||s.won===9);
   return s.bossDefeated===true&&s.restored===true&&s.available?.includes(p.id);
  }
  function trialEligible(p,s){
@@ -223,7 +223,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   const actionLabel=rotating?'Gioca':canTry?(p.id==='boss'?'Prova il boss':'Prova la sfida'):p.action;
   action.textContent=actionLabel;action.setAttribute('aria-label',actionLabel);action.disabled=!can&&!canTry;
   phases.hidden=true;
-  status.textContent=notice||(paint&&s.dialogueTour&&f!=='rovina'?'Collaudo dei dialoghi · Nessun duello.':!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?'Scorri nella galleria per cambiare ingresso.':can?'9/9 vittorie · Sfida del boss disponibile.':canTry?won+'/9 vittorie · Prova senza premi né progressi.':won+'/9 vittorie · Sconfiggi gli sfidanti di Fulmine.');
+  status.textContent=notice||(paint&&s.dialogueTour&&f!=='rovina'?'Collaudo dei dialoghi · Nessun duello.':!paint?'Caricamento dell’Arena…':f==='rovina'?'Il boss è stato sconfitto. Gli ingressi non sono ancora agibili.':mock?'Prova delle fasi · Nessun premio o progresso.':rotating?'Scorri nella galleria per cambiare ingresso.':can?(s.externalEncountersPaused?'Sfida del boss disponibile.':'9/9 vittorie · Sfida del boss disponibile.'):canTry?won+'/9 vittorie · Prova senza premi né progressi.':s.externalEncountersPaused?'Sfida non disponibile.':won+'/9 vittorie · Sconfiggi gli sfidanti di Fulmine.');
   if(intro){
    modelStatus.hidden=talking||(!figuresError&&!!figures);
    modelStatus.hidden=talking||!notice||!info.hidden;modelStatus.textContent=notice;
@@ -296,7 +296,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  document.body.append(el);el.showModal();stopHUD=arenaHUD();app.dataset.arenaInterno='aperto';
  app.dispatchEvent(new Event('fulmine:presenza'));app.addEventListener('fulmine:arena-progress',refresh);
  refresh();resize();viewport.focus({preventScroll:true});
- window.ArenaCollaudo?.mount(el,{get:()=>phaseControl?.get()??mock,set:value=>{if(phaseControl){phaseControl.set(value);mock=null;}else mock=value;line=-1;notice='';drag=null;showInfo(false);resize();}});
+ if(!current().externalEncountersPaused)window.ArenaCollaudo?.mount(el,{get:()=>phaseControl?.get()??mock,set:value=>{if(phaseControl){phaseControl.set(value);mock=null;}else mock=value;line=-1;notice='';drag=null;showInfo(false);resize();}});
  return true;
 }
 window.FulmineArena=Object.freeze({open});

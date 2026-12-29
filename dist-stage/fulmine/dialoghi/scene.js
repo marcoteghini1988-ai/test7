@@ -1,6 +1,8 @@
 (()=>{
 'use strict';
 if(window.__eclissiStageStorage!==true)return;
+// Temporary Fulmine final-playtest profile. Keep the roster and its campaign data intact.
+const definitiveExterior=true;
 const base=new URL('./art/',document.currentScript.src);
 const key='eclissi.collaudo.fulmine.dialoghi.v1';
 const fresh=()=>Object.create(null);
@@ -54,6 +56,7 @@ function speak({name,text,title='Voltèra',i,actions=[],close='Chiudi',onClose,r
 const vt=()=>window.VolteraEconomia;
 const fmt=n=>new Intl.NumberFormat('it-IT').format(n);
 function talk(i){
+ if(definitiveExterior)return;
  const p=cast[i];if(!p)return;
  speak({name:roster[i][0],text:after||vt()?.snapshot()?.boss?p.after:(p.door||p.ask),title:'',i,
   actions:[{label:'Sfida',run:()=>matchPreview(i)}]});
@@ -161,6 +164,7 @@ function rush(id,quote,onConfirm){
  confirmPrisms(label,'Completa subito il restauro.',{prisms:quote.cost},onConfirm);
 }
 function deny(id){
+ if(definitiveExterior)return false;
  if(window.__eclissiStageStorage===true&&(id==='arena'||window.parent!==window&&window.CampagnaPonte?.active===true&&Object.hasOwn(lines,id)))return false;
  const p=lines[id],state=vt()?.snapshot();
  if(!p||after||state?.boss||state?.wins?.[p.i+1]?.stars>0||state?.restored?.includes(id))return false;
@@ -195,7 +199,7 @@ function phase(next){
  if(kicker)kicker.textContent=next?'DOPO LA TEMPESTA':'VERSO L’ARENA';
  if(legend)legend.textContent=next?'Sono tornati alla vita di tutti i giorni. Apri un ritratto per leggere il dialogo di rivincita.':'Apri un ritratto per parlare con uno sfidante. In questa prova non partono duelli.';
  if(changed)navigate(null);
- if(changed&&next)speak({name:guide,title:'Dopo Soreno',text:end,close:'Torna in città'});
+ if(changed&&next&&!definitiveExterior)speak({name:guide,title:'Dopo Soreno',text:end,close:'Torna in città'});
 }
 function dotazioni(){
  const r=vt()?.snapshot(), pools=window.CampagnaEconomia?.snapshots?.({official:true})||[];
@@ -213,6 +217,7 @@ function dotazioni(){
  speak({name:'Dotazioni',title:'Risorse',text:'',tool:true,rows});
 }
 function settings(){
+ if(definitiveExterior)return;
  speak({name:'Voltèra',title:'',text:'',tool:true,actions:[
   {label:'Dotazioni',run:dotazioni},
   {label:'Incontri',run:()=>city.querySelector('#registro-sfidanti')?.showModal(),secondary:true},
@@ -227,10 +232,25 @@ function settings(){
   {label:'Rivedi introduzioni',secondary:true,run:()=>{window.VolteraResidents?.reset();seen=fresh();try{localStorage.removeItem(key);}catch{}if(!after)arrival();}},
  ]});
 }
-function arrival(){if(window.__eclissiStageStorage===true&&window.parent!==window&&window.CampagnaPonte?.active===true)return;if(!seen.arrivo&&!after)speak({name:guide,title:'Arrivo a Voltèra',text:start,close:'Entra in città',onClose:()=>remember('arrivo')});}
+function arrival(){if(definitiveExterior)return;if(window.__eclissiStageStorage===true&&window.parent!==window&&window.CampagnaPonte?.active===true)return;if(!seen.arrivo&&!after)speak({name:guide,title:'Arrivo a Voltèra',text:start,close:'Entra in città',onClose:()=>remember('arrivo')});}
 function mount({app,people,select}){
  city=app;roster=people;navigate=select;
  city.dataset.dialoghi='prima';
+ if(definitiveExterior){
+  city.dataset.fulmineDefinitiveExterior='true';
+  const style=node('style','');style.id='fulmine-definitive-exterior';
+  style.textContent='#app[data-fulmine-definitive-exterior="true"] :is(#personaggi,#apri-sfidanti,#suggerimento,#azzera,#registro-sfidanti,.fd-stage){display:none!important;pointer-events:none!important}';
+  document.head.append(style);
+  for(const id of ['#personaggi','#apri-sfidanti','#suggerimento','#azzera','#registro-sfidanti']){
+   const target=city.querySelector(id);if(!target)continue;
+   target.inert=true;target.setAttribute('aria-hidden','true');
+   if(target instanceof HTMLButtonElement){target.disabled=true;target.onclick=null;}
+  }
+  city.querySelector('#registro-sfidanti')?.addEventListener('cancel',e=>e.preventDefault());
+  bar=node('div','fd-stage'); // detached: no settings switch is built or mounted.
+  if(vt()?.snapshot()?.boss){after=true;phase(true);}
+  return;
+ }
  bar=node('div','fd-stage');
  const switcher=action('',settings);switcher.innerHTML="<svg aria-hidden=\"true\" viewBox=\"-17 -15 34 30\"><g stroke-linecap=\"round\">\n <path d=\"M-13 9h26M-11-9h22\" stroke=\"#8f693e\" stroke-width=\"1\" /><path d=\"M-11-11h22M-12 11h24\" stroke=\"#eaca92\" stroke-width=\".68\" />\n <path d=\"M-8-8V8M0-8V8M8-8V8\" stroke=\"#392c22\" stroke-width=\"2.5\" />\n <path d=\"M-8-8V8M0-8V8M8-8V8\" stroke=\"#eaca92\" stroke-width=\".85\" />\n <path d=\"m-11-4 3-2 3 2v3l-3 2-3-2zm8 7 3-2 3 2v3l-3 2-3-2zm8-8 3-2 3 2v3l-3 2-3-2z\" fill=\"#eaca92\" stroke=\"#ffe0a3\" stroke-width=\".45\" />\n <path d=\"M-9-3h2m6 8h2m6-9h2\" stroke=\"#583f2a\" stroke-width=\".75\" />\n <path d=\"m-15 0 2-2 2 2-2 2zm26 0 2-2 2 2-2 2z\" fill=\"#74b9aa\" stroke=\"#d0bb89\" stroke-width=\".45\" />\n</g></svg>";
  switcher.setAttribute('aria-haspopup','dialog');switcher.setAttribute('aria-label','Opzioni di prova');
@@ -238,5 +258,5 @@ function mount({app,people,select}){
  if(vt()?.snapshot()?.boss){after=true;phase(true);}
  requestAnimationFrame(arrival);
 }
-window.FulmineDialoghi=Object.freeze({mount,deny,talk,enter,art,rush,confirmPrisms,previewPayment:stagePaymentSteps.open,after:()=>after});
+window.FulmineDialoghi=Object.freeze({mount,deny,talk,enter,art,rush,confirmPrisms,previewPayment:stagePaymentSteps.open,exteriorPaused:definitiveExterior,after:()=>after});
 })();

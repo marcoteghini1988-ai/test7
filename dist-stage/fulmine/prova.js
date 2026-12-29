@@ -49,7 +49,7 @@ const B={
 };
 let stato=R.create(),sel=null,scene='citta',openFrom=null,detail=null;
 const dialoghi=window.FulmineDialoghi,vol=window.VolteraEconomia;
-const ponte=window.CampagnaPonte;const stageInspection=()=>window.__eclissiStageStorage===true&&window.parent!==window&&ponte?.active===true;let sessionBossReward=false;
+const ponte=window.CampagnaPonte;const exteriorPaused=()=>dialoghi?.exteriorPaused===true;const stageInspection=()=>window.__eclissiStageStorage===true&&window.parent!==window&&ponte?.active===true;let sessionBossReward=false;
 function economiaFulmine(){
  const balance={get:()=>stato.crediti,set:v=>{stato.crediti=v}};
  const e=CampagnaEconomia.create('Fulmine',{balance,persist:!!ponte?.active});
@@ -231,9 +231,9 @@ function entraArenaFulmine(){
  if(dialoghi){
   // La fase narrativa non accede al ponte delle battaglie, né scrive vittorie o premi.
   return window.FulmineArena.open({
-   phaseControl:{get:()=>vol.snapshot()?.arenaTrialPhase||null,set:value=>{vol.setArenaPhase(value);redrawVoltera();}},
-   progress:()=>{const real=stageArenaOpen(),s=vol.snapshot();return {crossCity:ponte?.active===true,tryout:false,dialogueTour:false,won:window.__eclissiProgressionTrial?stato.wins.size:9,bossDefeated:window.__eclissiProgressionTrial?stato.boss===true:s?.arenaTrialPhase?s.boss===true:dialoghi.after()||s?.boss===true,restored:stato.riparati.has('arena'),bossAvailable:ponte?.available('boss')===true,tryBoss:false,available:real?[9,3,1]:[],elementArena:real};},
-   challenge:startStageArena,onSorenoDuel:()=>parent.postMessage({type:'campagna2040:duello-soreno'},location.origin),
+   phaseControl:exteriorPaused()?undefined:{get:()=>vol.snapshot()?.arenaTrialPhase||null,set:value=>{vol.setArenaPhase(value);redrawVoltera();}},
+   progress:()=>{const real=stageArenaOpen(),s=vol.snapshot();return {externalEncountersPaused:exteriorPaused(),crossCity:ponte?.active===true,tryout:false,dialogueTour:false,won:exteriorPaused()?stato.wins.size:window.__eclissiProgressionTrial?stato.wins.size:9,bossDefeated:exteriorPaused()?s?.boss===true:window.__eclissiProgressionTrial?stato.boss===true:s?.arenaTrialPhase?s.boss===true:dialoghi.after()||s?.boss===true,restored:stato.riparati.has('arena'),bossAvailable:ponte?.available('boss')===true,tryBoss:false,available:real?[9,3,1]:[],elementArena:real};},
+   challenge:opponent=>{if(exteriorPaused()&&opponent==='boss')ponte?.challenge('boss');else startStageArena(opponent);},onSorenoDuel:exteriorPaused()?undefined:()=>parent.postMessage({type:'campagna2040:duello-soreno'},location.origin),
    onClose:()=>{scegli('arena');jade.focus();}
   });
  }
@@ -358,7 +358,7 @@ window.addEventListener('resize',allineaAzioni,{passive:true});
 document.addEventListener('fullscreenchange',allineaAzioni);
 if(typeof ResizeObserver==='function')new ResizeObserver(allineaAzioni).observe(menu);
 function aggiornaEdifici(){for(const [id,im] of buildingEls){const shopLevel=id==='shop'&&stateOf(id)==='ok'?Math.max(1,Math.min(4,Number(eco.market.level?.()??1))):0;if(id==='shop')im.parentElement.dataset.r141ShopLevel=String(shopLevel);const url=shopLevel?new URL('../campagna/shop-livelli-r141/fulmine-shop-ok.webp',location.href).href:art(id+'-'+stateOf(id)+'.webp');if(im.getAttribute('src')!==url){masks.delete(id);im.setAttribute('src',url);}im.dataset.inRilievo=String(sel===id&&scene==='citta');im.dataset.stato=stateOf(id);im.parentElement.dataset.inRilievo=im.dataset.inRilievo;globalThis.FulmineVolumi?.sync(id,im,stateOf(id),id==='centrale'?eco.status().level:id==='shop'?shopLevel:0);const corredo=restauri.get(id);if(!corredo)continue;const {circuito,dettaglio}=corredo;circuito.toggleAttribute('hidden',stateOf(id)!=='ok');circuito.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.inRilievo=im.dataset.inRilievo;dettaglio.dataset.stato=stateOf(id);}}
-const reasonsVoltera={normal:'Crediti normali insufficienti.',energy:'Energia Fulmine insufficiente.',slots:'Sono già attivi due restauri.',boss:'Prima supera Soreno nella simulazione.',already:'Restauro già avviato o completato.',prisms:'Prismi insufficienti.',quote:'Il preventivo è cambiato. Aprilo di nuovo.',storage:'Salvataggio non disponibile.'};
+const reasonsVoltera={normal:'Crediti normali insufficienti.',energy:'Energia Fulmine insufficiente.',slots:'Sono già attivi due restauri.',boss:'Prima sconfiggi Soreno nell’Arena.',already:'Restauro già avviato o completato.',prisms:'Prismi insufficienti.',quote:'Il preventivo è cambiato. Aprilo di nuovo.',storage:'Salvataggio non disponibile.'};
  const timerVoltera=ms=>{const sec=Math.max(0,Math.ceil(ms/1000));const h=Math.floor(sec/3600),m=Math.floor(sec/60)%60,s=sec%60;return (h?h+' h ':'')+m+' min '+String(s).padStart(2,'0')+' s';};
  function rushVoltera(id){
   const q=vol.quote(id);if(!q.ok){jade.notice(reasonsVoltera[q.reason]||'Restauro già concluso.');return;}
@@ -448,7 +448,7 @@ const reasonsVoltera={normal:'Crediti normali insufficienti.',energy:'Energia Fu
  }
  q('#categoria').textContent=cat;q('#titolo').textContent=tit;const descrizione=q('#descrizione');descrizione.textContent=descr;
  if(onBuilding){
-  const central=sel==='centrale',done=stato.riparati.has(sel),locked=sel==='arena'&&!R.arenaAperta(stato)&&!officinaStage?.staged;
+  const central=sel==='centrale',done=stato.riparati.has(sel),locked=sel==='arena'&&!(exteriorPaused()?ponte?.available('boss')||stato.boss:R.arenaAperta(stato))&&!officinaStage?.staged;
   const buttons=[];
   if(stageInspection()||done||sel==='arena'||sel==='torre'){
    buttons.push({kind:'enter',fire:()=>apriInternoDialoghi(sel)});
@@ -457,7 +457,7 @@ const reasonsVoltera={normal:'Crediti normali insufficienti.',energy:'Energia Fu
   const job=w?.pending[id], spec=vol.builds[id];
   const missingPris=spec&&w?.unlimitedPrisms?vol.prismCost({normal:Math.max(0,spec.normal-w.normal),energy:Math.max(0,spec.energy-w.energy)}):0;
   const info=!w?'Salvataggio non disponibile':job?'Restauro in corso · '+timerVoltera(job.due-w.now):done?'Restaurato':
-    id==='arena'&&!w.boss?'Prima supera Soreno nella simulazione.':spec.normal+' crediti normali'+(spec.energy?' + '+spec.energy+' Energia Fulmine':'')+' · '+spec.minutes+' min · '+Object.keys(w.pending).length+'/2 cantieri'+(missingPris?' · Mancante: '+missingPris+' Prismi di prova':'');
+    id==='arena'&&!w.boss?'Prima sconfiggi Soreno nell’Arena.':spec.normal+' crediti normali'+(spec.energy?' + '+spec.energy+' Energia Fulmine':'')+' · '+spec.minutes+' min · '+Object.keys(w.pending).length+'/2 cantieri'+(missingPris?' · Mancante: '+missingPris+' Prismi di prova':'');
   if(job)buttons.push({kind:'upgrade',caption:'Completa prima',fire:()=>rushVoltera(id)});
   else if(w&&!done)buttons.push({kind:central?'rebuild':'restore',caption:central?'Ricostruisci':'Restaura',fire:()=>{
    const apply=(yes)=>vol.start(id,yes);
@@ -500,7 +500,9 @@ setInterval(()=>{aggiornaEconomia();const s=vol.snapshot();if(scene==='citta'&&s
 if(ponte?.active){
  q('#azzera').hidden=true;
  ponte.subscribe(snapshot=>{
+  if(exteriorPaused()&&snapshot.bossDefeated===true)vol.confirmBossDefeated?.();
   redrawVoltera();
+  app.dispatchEvent(new Event('fulmine:arena-progress'));
  });
 }
 })();

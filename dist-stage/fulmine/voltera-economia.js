@@ -3,6 +3,7 @@
  if(root.__eclissiStageStorage!==true)return;
  const api=factory({storage:root.localStorage,change:value=>root.dispatchEvent(new CustomEvent('voltera:economia',{detail:value}))});
  root.VolteraEconomia=api;
+ api.initializeCommonFragments();
  const parent=root.parent,issued=new Set();
  function sendCards(){
   if(parent===root)return;
@@ -18,7 +19,7 @@
   if(ok)api.finishCard(requestId,{cardId,name});
  });
  root.addEventListener('DOMContentLoaded',sendCards,{once:true});
-})(typeof window==='undefined'?globalThis:window,function({storage,clock=()=>Date.now(),change=()=>{}}){
+})(typeof window==='undefined'?globalThis:window,function({storage,clock=()=>Date.now(),change=()=>{},starterCommon=true}){
  const key='eclissi.collaudo.voltera.v1', min=60000;
  const builds=Object.freeze(Object.fromEntries(Object.entries({centrale:[80,0,30],shop:[70,15,45],hangar:[110,25,60],serrature:[60,10,45],recupero:[70,10,5],torre:[100,20,60],arena:[210,40,90]}).map(([k,[normal,energy,minutes]])=>[k,Object.freeze({normal,energy,minutes})])));
  const aliases={decisioni:'recupero',officina:'hangar'};
@@ -37,10 +38,11 @@
    return {locks:{},normal:0,normalCapacity:20000,energy:0,prisms:0,offset:0,restored:[],restoredAt:{},fragments:[],pending:{},wins:{},cardPending:{},cardReceipts:{},transactions:{},boss:false};
   }catch{return null;}
  }
- const currentArenaPhase=s=>['prima','rovina','aperta'].includes(s.arenaTrialPhase)?s.arenaTrialPhase:null;
- const effectiveBoss=s=>currentArenaPhase(s)?currentArenaPhase(s)!=='prima':s.boss===true;
+ const currentArenaPhase=s=>!starterCommon&&['prima','rovina','aperta'].includes(s.arenaTrialPhase)?s.arenaTrialPhase:null;
+ const effectiveBoss=s=>starterCommon?s.confirmedBossDefeated===true:currentArenaPhase(s)?currentArenaPhase(s)!=='prima':s.boss===true;
  const effectiveArena=s=>currentArenaPhase(s)?currentArenaPhase(s)==='aperta':s.restored.includes('arena');
- function setArenaPhase(value){if(value!==null&&!['prima','rovina','aperta'].includes(value))return fail('invalid');return transact(s=>{if(value===null)delete s.arenaTrialPhase;else s.arenaTrialPhase=value;return ok();},false);}
+ function setArenaPhase(value){if(starterCommon&&value!==null)return fail('definitive');if(value!==null&&!['prima','rovina','aperta'].includes(value))return fail('invalid');return transact(s=>{if(value===null)delete s.arenaTrialPhase;else s.arenaTrialPhase=value;return ok();},false);}
+ function confirmBossDefeated(){return transact(s=>{if(s.confirmedBossDefeated===true)return ok({already:true});s.confirmedBossDefeated=true;s.boss=true;return ok({boss:true});},false);}
  function now(s){return clock()+s.offset;}
  function settle(s){let updated=false;const at=now(s);for(const [id,job] of Object.entries(s.pending)){
   if(!Object.hasOwn(builds,id)||!job||!int(job.due)){delete s.pending[id];updated=true;continue;}
@@ -96,7 +98,7 @@
    const reward={normal:before===0?90:0};
    s.normal=Math.min(s.normalCapacity,s.normal+reward.normal);s.wins[who]={stars};
    if(stars===3){
-    if(who<=3){s.fragments.push(who);reward.fragment=who;}
+    if(who<=3){if(!s.fragments.includes(who))s.fragments.push(who);reward.fragment=who;}
     else if(who<=6){if(!add(s,'prisms',5))return fail('invalid');reward.prisms=5;}
     else{reward.card=s.cardPending[who]='voltera-card-v1:'+who;}
    }
@@ -109,6 +111,23 @@
   delete s.cardPending[id];s.cardReceipts[id]={cardId:record.cardId,name:String(record.name||record.cardId)};return ok();
  },false);}
  const lockIds=['sinistra','centro','destra','quarta'];
+ // Temporary campaign entitlement while exterior opponents are removed. Store the
+ // actual fragments (without wins), so the inventory adapter sees the same wallet.
+ // Keep provenance for the later return of the opponents; never replenish locks.
+ function initializeCommonFragments(){return transact(s=>{
+  if(starterCommon){
+   const introduced=Array.isArray(s.starterCommonFragments)?[...s.starterCommonFragments]:[];
+   let changed=false;
+   for(const id of [1,2,3])if(!s.fragments.includes(id)){s.fragments.push(id);changed=true;if(!introduced.includes(id))introduced.push(id);}
+   if(!changed)return ok({already:true});
+   s.starterCommonFragments=introduced;
+  }else if(Array.isArray(s.starterCommonFragments)){
+   s.fragments=s.fragments.filter(id=>!s.starterCommonFragments.includes(id)||Number(s.wins[id]?.stars)>=3);
+   delete s.starterCommonFragments;
+  }else return ok({already:true});
+  return ok({remaining:availableFragments(s)});
+ },false);}
+
  const availableFragments=s=>{
   const earned=new Set(s.fragments.filter(id=>[1,2,3].includes(id))).size;
   const used=lockIds.slice(0,3).filter(id=>s.locks[id]==='comune').length;
@@ -127,7 +146,7 @@
    s.locks[id]=kind;return ok({remaining:availableFragments(s)});
   },false);
  }
- return Object.freeze({key,builds,snapshot,setArenaPhase,prismCost,commonFragments,lockOpen,openLock,now(){const s=read();return s?now(s):clock();},start,quote,finish,simulate,finishCard,
+ return Object.freeze({key,builds,snapshot,setArenaPhase,confirmBossDefeated,prismCost,initializeCommonFragments,commonFragments,lockOpen,openLock,now(){const s=read();return s?now(s):clock();},start,quote,finish,simulate,finishCard,
   advance(minutes){return transact(s=>{if(!int(minutes)||!int(s.offset+minutes*min))return fail('invalid');s.offset+=minutes*min;settle(s);return ok();},false);},
   spendPrisms(n,id){
    if(!int(n)||id!==undefined&&(typeof id!=='string'||!id||id.length>180))return fail('invalid');
@@ -143,3 +162,4 @@
   setCentralSync(fn){sync=fn;}
  });
 });
+
