@@ -1,0 +1,35 @@
+name: R158 Batch4 combined workshop native smoke
+on:
+  push:
+    branches: [qa/r158-batch4-workshop-combined]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        city: [ghiaccio,vento]
+    steps:
+      - name: Fetch QA only; use exact fully combined stage
+        env:
+          HEAD: ${{ github.sha }}
+        run: |
+          r=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          mkdir -p dist-stage
+          for p in qa-ghiaccio-contact.mjs qa-all-workshops.mjs; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158/$p" -o "$p"; done
+      - name: Native actual touch entry and combined motion
+        env:
+          R158_CITY: ${{ matrix.city }}
+          R158_WIDTH: ${{ matrix.width }}
+          R158_PIN: 85eed5ffe21c5f5e9d24a2b3dd0273ad1f1000a9
+        run: |
+          if [ "$R158_CITY" = ghiaccio ]; then node qa-ghiaccio-contact.mjs dist-stage native-out; else node qa-all-workshops.mjs dist-stage native-out; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r158-batch4-workshop-${{ matrix.city }}-${{ matrix.width }}
+          path: native-out/
