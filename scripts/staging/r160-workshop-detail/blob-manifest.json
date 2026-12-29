@@ -117,5 +117,22 @@
     "support-p4.webp": "f70b966a60305b0bb4debb51ebe8ff90a5fd6d71",
     "support-p5.webp": "4ebf26ea6d0e9e3c0e53d986a0b22b35c4a409af",
     "support.webp": "65b156d93acb9f87dc5ebe865396a65d13bf236f"
+  },
+  "luce": {
+    "frames.json": "e652b7a07a3cc0ea4dd72e2cae2b3a77d4dd54d4",
+    "mother-p1.webp": "e17355f8a22fb01e3d66b9a7f3d40934db6cfb83",
+    "mother-p2.webp": "e38d2a3098e4fdd7aa09eecaa3ba5c9507dcf2f9",
+    "mother-p3.webp": "1b56f8498764d08967b12440d75c830cc070b557",
+    "mother-p4.webp": "9917adef366f05b78e02dca0a23233f99efb346f",
+    "mother-p5.webp": "80ff9b3888c89365b9fd8ca097a50f730001eb50",
+    "mother.webp": "54372869705cca6b4639f11a15e62d79c45cc1a7",
+    "portrait-mother.webp": "4442e13ff5db2ae4188c5f9ef9f32aea732ae035",
+    "portrait-support.webp": "d073f641808f57829dc7cd6f504cdf0cd14a4960",
+    "support-p1.webp": "3bf381c7531b67cc9073f979209aa5520a47c4de",
+    "support-p2.webp": "d51bdd95ce7f6d7c4861f79684000d2663f52d35",
+    "support-p3.webp": "48517d021d188a4b5e7d889a2d8baca010b943ff",
+    "support-p4.webp": "878722e77965cabb32e9e9b58129e3b716369146",
+    "support-p5.webp": "8889299a803757ddff076a93c0d428ebfbf5ff80",
+    "support.webp": "90a7184b05c15b9fa787eae0095d46cb4b281b03"
   }
 }

@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-29",
   "physicalPhone": false,
-  "nativeDpr2Passed": 14,
+  "nativeDpr2Passed": 16,
   "cities": {
     "ombra": {
       "candidate": "ae5ac0810f410e16d54563941265aa61489f0c9d",
@@ -668,6 +668,107 @@
                 3
               ],
               "decodedPeak": 69148672,
+              "hiddenDecodedPeak": 0,
+              "pageErrors": []
+            }
+          ]
+        }
+      ]
+    },
+    "luce": {
+      "candidate": "501b61636fb2fccfc2b65531c7448423cc3d7a67",
+      "run": 52478028569,
+      "status": "PASS",
+      "reviewed": true,
+      "prewarm": {
+        "invoked": true,
+        "decodedLegacy": false,
+        "compressedPending": 0
+      },
+      "devices": [
+        {
+          "width": 393,
+          "height": 852,
+          "dpr": 2,
+          "artifactId": 18125683229,
+          "status": "PASS",
+          "guideAndCatalog": true,
+          "actors": [
+            {
+              "side": "support",
+              "sampledFrames": 89,
+              "phases": [
+                "banco",
+                "giro",
+                "passaggio"
+              ],
+              "contacts": 2,
+              "pageWaitMotionRange": [
+                0,
+                0
+              ],
+              "decodedPeak": 66387968,
+              "hiddenDecodedPeak": 0,
+              "pageErrors": []
+            },
+            {
+              "side": "mother",
+              "sampledFrames": 90,
+              "phases": [
+                "banco",
+                "giro",
+                "passaggio"
+              ],
+              "contacts": 2,
+              "pageWaitMotionRange": [
+                4,
+                4
+              ],
+              "decodedPeak": 70557696,
+              "hiddenDecodedPeak": 0,
+              "pageErrors": []
+            }
+          ]
+        },
+        {
+          "width": 720,
+          "height": 920,
+          "dpr": 2,
+          "artifactId": 18125638458,
+          "status": "PASS",
+          "guideAndCatalog": true,
+          "actors": [
+            {
+              "side": "support",
+              "sampledFrames": 62,
+              "phases": [
+                "banco",
+                "giro",
+                "passaggio"
+              ],
+              "contacts": 2,
+              "pageWaitMotionRange": [
+                0,
+                0
+              ],
+              "decodedPeak": 61136896,
+              "hiddenDecodedPeak": 0,
+              "pageErrors": []
+            },
+            {
+              "side": "mother",
+              "sampledFrames": 105,
+              "phases": [
+                "banco",
+                "giro",
+                "passaggio"
+              ],
+              "contacts": 2,
+              "pageWaitMotionRange": [
+                3,
+                3
+              ],
+              "decodedPeak": 63299584,
               "hiddenDecodedPeak": 0,
               "pageErrors": []
             }
