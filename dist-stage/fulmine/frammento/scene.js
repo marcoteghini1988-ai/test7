@@ -385,7 +385,10 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
   });
   function drop(e,cancel){
    if(!held||held.id!==e.pointerId)return;const moved=held.moved;held=null;world.dataset.drag='false';delete world.dataset.vicino;
-   if(!moved)return;blockClickUntil=performance.now()+360;const p=moveAt(e);
+   // Chromium may suppress click after touch pointer capture. A true short
+   // release selects the fragment directly; suppress the matching synthetic click.
+   if(!moved){if(!cancel){blockClickUntil=performance.now()+360;choose(!armed);if(armed&&document.activeElement===piece)seat.focus({preventScroll:true});}return;}
+   blockClickUntil=performance.now()+360;const p=moveAt(e);
    if(!cancel&&matching(p)){seatPiece();return;}
    position(piece,g.piece);choose(false);
   }
