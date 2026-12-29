@@ -350,3 +350,7 @@
 }
 .cv-scena .cv-frame .cv-eye-left::after{left:128%}
 .cv-scena .cv-frame .cv-eye-right::after{right:128%}
+
+/* The load remains opaque while input is latched during the physical lift.
+   Disabled controls elsewhere retain their normal disabled styling. */
+.cv-scena .cv-frame .cv-lift-rider button.cv-cart:disabled{opacity:1!important;filter:none!important}

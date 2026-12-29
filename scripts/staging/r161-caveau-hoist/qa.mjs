@@ -268,7 +268,7 @@ async function hoistGeometry(city,n){
  const sel='dialog[open] .cc-pane:not([inert])';
  await wait(()=>cityCode(city,"!!d.querySelector('"+sel+" .cv-seat')"),'mechanism room '+n,30000);
  const geometry=()=>cityCode(city,`(()=>{const e=d.querySelector('${sel}'),frame=e?.querySelector('.cv-frame'),get=k=>e?.querySelector(k);
- if(!frame)return null;const box=a=>{const r=a.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height,b:r.bottom,c:r.x+r.width/2,z:+w.getComputedStyle(a).zIndex||0}};
+ if(!frame)return null;const box=a=>{const r=a.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height,b:r.bottom,c:r.x+r.width/2,z:+w.getComputedStyle(a).zIndex||0,o:+w.getComputedStyle(a).opacity}};
  const f0=box(frame),l=box(get('.cv-hoist-left')),r=box(get('.cv-hoist-right')),lf=box(get('.cv-hook-left')),rf=box(get('.cv-hook-right')),le=box(get('.cv-eye-left')),re=box(get('.cv-eye-right')),h=box(get('.cv-shaft-front')),npc=get('.r134-custode'),cart=box(get('.cv-cart'));
  return{phase:e.dataset.phase,motion:e.dataset.motion||'',f0,l,r,lf,rf,le,re,h,cart,npc:npc?box(npc):null,rise:+w.getComputedStyle(frame).getPropertyValue('--cv-hoist-rise'),well:box(get('.cv-lift-well')),frameTime:w.performance.now()};
  })()`);
@@ -288,6 +288,7 @@ async function hoistGeometry(city,n){
  assert.equal(g.phase,'2');
  const rises=samples.filter(x=>x.motion==='arrive');
  for(const z of rises.concat([g])){
+  assert.equal(z.cart.o,1,'solid opaque load during the entire ascent');
   assert.ok(z.l.b<=z.f0.y+z.f0.h*.754+2,'left rope never extends below opening '+JSON.stringify(z));assert.ok(z.r.b<=z.f0.y+z.f0.h*.754+2,'right rope never extends below opening');
   if(z.npc)assert.ok(z.l.z<z.npc.z&&z.r.z<z.npc.z,'rope behind custodian');
   // Once hook emerges from shaft, the cable meets its upper eye at the same x and y.
