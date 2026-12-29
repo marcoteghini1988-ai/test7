@@ -2,9 +2,9 @@
    native motion captures as Voltèra; localized original appearance, no
    skeletal cutouts or frame stretching. Economy remains native. */
 const base=new URL('./r134-crew/',import.meta.url);
-const luceHDBase=new URL('../r161-central-detail/luce/',base);
+const luceHDBase=new URL('../r158-luce-hd/',base);
 const luceHD=await (new URL(location.href).searchParams.get('c')==='luce'?Promise.all(['mira','ennio'].map(rig=>fetch(new URL('motion-'+rig+'.json',luceHDBase)).then(r=>{if(!r.ok)throw Error('Registro Luce HD');return r.json()}))).then(([mira,ennio])=>({mira,ennio})).catch(()=>null):Promise.resolve(null));
-const acquaBase=new URL('../r161-central-detail/acqua/',base);
+const acquaBase=new URL('../r157-acqua-crew/',base);
 const acquaHD=await (/(?:[?&](?:c|city|slug)=acqua(?:&|$))|acqua/i.test(location.search+location.pathname)?Promise.all(['mira','ennio'].map(rig=>fetch(new URL('motion-'+rig+'.json',acquaBase)).then(r=>{if(!r.ok)throw Error('Registro Acqua HD');return r.json()}))).then(([mira,ennio])=>({mira,ennio})).catch(()=>null):Promise.resolve(null));
 const meta=await fetch(new URL('motion.json',base)).then(r=>{if(!r.ok)throw Error('Registro movimenti della centrale');return r.json()});
 // R151: Mira complete, fixed-scale native rotational rig only.
