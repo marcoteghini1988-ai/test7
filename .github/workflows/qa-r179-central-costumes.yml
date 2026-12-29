@@ -1,0 +1,98 @@
+name: R179 Ombra Metallo Ghiaccio native technicians
+on:
+  push:
+    branches: [qa/r179-central-costumes]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  render:
+    if: github.event.head_commit.message != 'R179 QA-only costume pages'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        actor: [central-ombra-crediti,central-ombra-energia,central-metallo-crediti,central-metallo-energia,central-ghiaccio-crediti,central-ghiaccio-energia]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r179-central-costumes
+      - run: |
+          curl --retry 7 --retry-all-errors -fsSL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          python -m pip install pillow numpy scipy
+      - run: bash scripts/staging/r179-central-costumes/render-r179.sh "${{ matrix.actor }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r179-native-${{ matrix.actor }}
+          path: |
+            scripts/staging/r179-central-costumes/candidate/
+            scripts/staging/r179-central-costumes/*-review.jpg
+            scripts/staging/r179-central-costumes/frames-*/portrait-native.png
+            scripts/staging/r179-central-costumes/render.log
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      candidate: ${{ steps.commit.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/campagna/centrali/r161-central-detail/ombra
+            dist-stage/campagna/centrali/r161-central-detail/metallo
+            dist-stage/campagna/centrali/r161-central-detail/ghiaccio
+            scripts/staging/r179-central-costumes/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r179-native-central-*
+          path: rendered
+      - run: |
+          python -m pip install pillow numpy
+          python scripts/staging/r179-central-costumes/install-r179.py rendered dist-stage
+      - name: Commit only QA asset pages
+        id: commit
+        run: |
+          git add dist-stage/campagna/centrali/r161-central-detail/{ombra,metallo,ghiaccio}/art
+          git -c user.email='41898282+github-actions[bot]@users.noreply.github.com' -c user.name='github-actions[bot]' commit -m 'R179 QA-only costume pages'
+          git push origin HEAD:refs/heads/qa/r179-central-costumes
+          echo "candidate=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git ls-tree -r HEAD dist-stage/campagna/centrali/r161-central-detail/{ombra,metallo,ghiaccio}/art >stage-costume-blobs.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r179-native-costume-blob-map
+          path: stage-costume-blobs.txt
+  native:
+    needs: assemble
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        city: [ombra,metallo,ghiaccio]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.assemble.outputs.candidate }}
+          sparse-checkout: scripts/staging/r179-central-costumes
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Actual native model contact and room QA incl ice staircase
+        env:
+          QA_BASE: ${{ needs.assemble.outputs.candidate }}
+          R172_WIDTH: ${{ matrix.width }}
+          R172_CITY: ${{ matrix.city }}
+        run: node scripts/staging/r179-central-costumes/qa-native-room.mjs /tmp/empty-stage qa-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r179-costume-actual-${{ matrix.city }}-${{ matrix.width }}
+          path: qa-output/
