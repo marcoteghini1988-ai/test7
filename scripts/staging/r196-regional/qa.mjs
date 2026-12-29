@@ -70,10 +70,13 @@ try{
   await wait(()=>cityEv(`jade.querySelector('.enter').hidden`),c+' arena won but not restored');
   await cityEv(`(jade.querySelector('.up').click(),true)`);
   await wait(()=>cityEv(`D.querySelector('[data-edificio=arena]').dataset.stato==='restaurato'&&!jade.querySelector('.enter').hidden`),c+' arena now restored');
-  await ev(`document.querySelector('iframe').contentWindow.location.reload();true`);
-  await wait(ready,c+' city reloaded',55000);
+  await ev(`document.querySelector('iframe').contentWindow.__r196ReloadProbe=true;document.querySelector('iframe').contentWindow.location.reload();true`);
+  await wait(()=>cityEv(`!W.__r196ReloadProbe&&D.querySelector('#app')?.dataset.citta===${JSON.stringify(c)}&&D.querySelectorAll('.edificio').length>=5&&D.querySelector('#stato')?.hidden`),c+' city reloaded',55000);
   for(const id of ids){await select(id);await wait(()=>cityEv(`D.querySelector('[data-edificio=${id}]').dataset.stato==='restaurato'&&!jade.querySelector('.enter').hidden`),c+' '+id+' durable restored entry');}
-  await select('locks');await shot(c+'-restored');records.push({city:c,buildings:ids});console.log('PASS',c,ids.join(','));
+  await select('locks');await shot(c+'-restored');
+  await cityEv(`(jade.querySelector('.enter').click(),true)`);
+  await wait(()=>cityEv(`D.querySelector('#app')?.dataset.interno==='locks'||[...D.querySelectorAll('dialog[open]')].some(x=>!x.id?.startsWith('costo-'))`),c+' actual locks interior opened',45000);
+  records.push({city:c,buildings:ids});console.log('PASS',c,ids.join(','));
  }
  writeFileSync(join(qa,'summary.json'),JSON.stringify(records,null,2));
  assert.equal(exceptions.length,0,JSON.stringify(exceptions));

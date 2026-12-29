@@ -1,7 +1,7 @@
-name: R196 regional building reconstruction locks
+name: R196 regional building reconstruction locks v2
 on:
   push:
-    branches: [qa/r196-regional]
+    branches: [qa/r196-regional-v2]
 permissions:
   contents: read
 jobs:
