@@ -67,7 +67,7 @@ function bake(scene,{Box3,Vector3},mother,file,solo,rotation=0){
 export async function makeEncounterCPU(canvas,base,signal,{loader,Box3,Vector3,disposeAsset,installMotherDrag,airborne=false,bossArt,loadRetry},files){
  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)throw Error('Canvas 2D personaggi non disponibile');
  let disposed=false,layout=null,visible=true,w=0,h=0,ratio=1,sprites=[],scenes=[],lastTarget=null,motherTarget=null,angle=0,queued=0,settle=0,hdSession=null,hdPending=null,hdDrawing=false;
- const ombraIdle=/boss-(?:6-standing-idle-r161|11-standing-human-idle-r163)\.webp$/.test(bossArt||''),reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;let idleFrame=0,idleTime=0,idleLast=0;
+ const ombraIdle=/boss-(?:6-standing-idle-r161|11-standing-human-idle-r163|14-standing-idle-r165|nadir-standing-idle-r165)\.webp$/.test(bossArt||''),reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;let idleFrame=0,idleTime=0,idleLast=0;
  function idleTick(now){idleFrame=0;if(!visible||disposed||!ombraIdle||reduced())return;if(idleLast)idleTime+=Math.min(.10,(now-idleLast)*.001);idleLast=now;draw();idleFrame=requestAnimationFrame(idleTick);}
  function setIdle(on){cancelAnimationFrame(idleFrame);idleFrame=0;idleLast=0;if(on&&ombraIdle&&!reduced()&&!disposed)idleFrame=requestAnimationFrame(idleTick);}
  const regionalHd=isRegionalHdMother(files[1]),rasterApi={Box3,Vector3};
