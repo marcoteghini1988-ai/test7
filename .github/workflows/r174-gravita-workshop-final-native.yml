@@ -1,0 +1,42 @@
+name: R174 Gravity workshop native HD QA
+on:
+  push:
+    branches: [qa/r174-gravita-workshop-final-native]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            qa/r174-gravita-workshop-final-native
+            dist-stage/collaudo/officine/crew-r55/r158-native/gravita
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch candidate from immutable branch
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p overlay/collaudo/officine/crew-r55/r158-native/gravita
+          cp dist-stage/collaudo/officine/crew-r55/crew.mjs overlay/collaudo/officine/crew-r55/
+          for p in frames.json portrait-mother.webp portrait-support.webp mother.webp support.webp mother-p{1..9}.webp support-p{1..9}.webp; do cp "dist-stage/collaudo/officine/crew-r55/r158-native/gravita/$p" "overlay/collaudo/officine/crew-r55/r158-native/gravita/$p"; done
+      - name: Actual native Chrome mobile Home-city-workshop route
+        env:
+          R158_CITY: gravita
+          R158_WIDTH: ${{ matrix.width }}
+          R158_PIN: 949d27870e73807d0f558a9c0238e684300af7f8
+          R174_HD: 1
+        run: node qa/r174-gravita-workshop-final-native/qa.mjs overlay evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r174-gravita-final-native-${{ matrix.width }}
+          path: evidence

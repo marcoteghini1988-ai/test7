@@ -158,9 +158,9 @@ async function r158WorkshopAtlas(city,side){
  const registry=await r158WorkshopManifest;if(!registry?.cities?.includes(city))return null;
  const folder=new URL('./r158-native/'+city+'/',import.meta.url);
  const meta=await fetch(new URL('frames.json',folder),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Registro tecnico HD');return r.json()});
- const part=meta.frames?.[side];const ventoMother=city==='vento'&&side==='mother';const res=ventoMother&&part?.resolution?part.resolution:meta.resolution;
- if(!part||part.frames.length!==245||!([[336,448],[504,672],...(ventoMother?[[672,896]]:[])].some(([w,h])=>res[0]===w&&res[1]===h)))throw Error('Cel tecnico HD non valido');
- if(part.pages){const pager=await nativePager(folder,part,ventoMother&&res[0]===672?10:6);return {pager,factor:res[0]/DATA.width,art:'r158',refined:true,frames:part.frames,resolution:res};}
+ const part=meta.frames?.[side];const refinedHD=city==='gravita'||(city==='vento'&&side==='mother');const res=refinedHD&&part?.resolution?part.resolution:meta.resolution;
+ if(!part||part.frames.length!==245||!([[336,448],[504,672],...(refinedHD?[[672,896]]:[])].some(([w,h])=>res[0]===w&&res[1]===h)))throw Error('Cel tecnico HD non valido');
+ if(part.pages){const pager=await nativePager(folder,part,refinedHD&&res[0]===672?10:6);return {pager,factor:res[0]/DATA.width,art:'r158',refined:true,frames:part.frames,resolution:res};}
  let img;for(let attempt=0;attempt<3;attempt++){img=new Image();img.src=new URL(part.file,folder).href;try{await img.decode();break}catch(error){if(attempt===2)throw error;await new Promise(r=>setTimeout(r,200*(attempt+1)));}}
  if(img.naturalWidth!==part.size[0]||img.naturalHeight!==part.size[1])throw Error('Atlante tecnico HD non valido');
  return {img,factor:meta.resolution[0]/DATA.width,art:'r158',refined:true,frames:part.frames,resolution:meta.resolution};
