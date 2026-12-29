@@ -6,7 +6,12 @@ const dir=resolve(process.argv[2]||'dist-staging'),out=resolve(process.argv[3]||
 const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.mjs':'text/javascript','.glb':'model/gltf-binary','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg'};
 const pin=process.env.R158_PIN||'b8948149a47b3cab617addc7a9423bc659bcaeb6';
 const root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/'+pin+'/dist-stage/';
-const map=await (await fetch(root+'asset-map.json')).json();
+let map;
+for(let attempt=0;attempt<6;attempt++){
+ try{const response=await fetch(root+'asset-map.json',{signal:AbortSignal.timeout(30000)});
+ if(!response.ok)throw Error('map HTTP '+response.status); map=await response.json();break;}
+ catch(error){if(attempt===5)throw error;await new Promise(r=>setTimeout(r,350*(attempt+1)));}
+}
 const observed=new Set(),patched=new Set();
 const server=createServer(async(req,res)=>{try{
  const u=new URL(req.url,'http://127.0.0.1');if(!u.pathname.startsWith(prefix)){res.writeHead(404).end();return}

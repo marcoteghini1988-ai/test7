@@ -1,0 +1,29 @@
+name: R158 Batch4 Ghiaccio Fold network retry
+on:
+  push:
+    branches: [qa/r158-batch4-ghiaccio-fold-retry]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Fetch QA only; use exact fully combined stage
+        env:
+          HEAD: ${{ github.sha }}
+        run: |
+          r=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          mkdir -p dist-stage
+          curl --retry 4 -fsSL "$r/$HEAD/qa-r158/qa-ghiaccio-contact.mjs" -o qa-ghiaccio-contact.mjs
+      - name: Native actual touch entry and combined motion
+        env:
+          R158_CITY: ghiaccio
+          R158_WIDTH: 720
+          R158_PIN: 85eed5ffe21c5f5e9d24a2b3dd0273ad1f1000a9
+        run: node qa-ghiaccio-contact.mjs dist-stage native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r158-batch4-ghiaccio-fold-retry
+          path: native-out/
