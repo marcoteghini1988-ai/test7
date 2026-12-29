@@ -60,14 +60,17 @@ function open({onClose}={}){
  const d=node('dialog','castello-scene');d.id='castello-della-soglia';d.setAttribute('aria-label',title);
  const world=node('div','castello-world'),canvas=node('div','castello-canvas'), base=img('castello-fondo','sala'), secret=img('castello-fondo castello-segreta','segreta');
  const gate=node('div','castello-porta');gate.append(node('div','castello-porta-interno'),node('div','castello-anta sinistra'),node('div','castello-anta destra'));
- const shadows=[],actors=[];
+ const statues=[],actors=[];
  guardians.forEach((g,i)=>{
-  const s=btn('castello-ombra','Tocca l’ombra '+(i+1));s.dataset.i=i;s.append(img('castello-silhouette','custode-'+(i+1)));shadows.push(s);
-  const a=btn('castello-custode','Parla con '+g.name);a.dataset.i=i;a.append(img('castello-figura','custode-'+(i+1)));actors.push(a);
+  // The statue is already part of the painted architecture; its hit area draws nothing.
+  const s=btn('castello-statua','Esamina la statua '+(i+1));s.dataset.i=i;statues.push(s);
+  // One continuous character silhouette, materialising only after emerging from the stone.
+  const a=btn('castello-custode','Parla con '+g.name);a.dataset.i=i;
+  a.append(img('castello-silhouette','custode-'+(i+1)),img('castello-figura','custode-'+(i+1)));actors.push(a);
  });
  const entry=btn('castello-varco','Entra nella sala segreta');
  const altar=btn('castello-altare','Esamina gemma e indizio');
- canvas.append(base,gate,...shadows,...actors,entry,secret,altar);world.append(canvas);
+ canvas.append(base,gate,...statues,...actors,entry,secret,altar);world.append(canvas);
  const top=node('header','castello-top'),heading=node('h2','',title);
  const exit=btn('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');
  exit.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';top.append(exit,heading);
@@ -92,8 +95,8 @@ function open({onClose}={}){
   d.dataset.fase=phase;d.dataset.vinti=String(won.size);d.dataset.incontro=busy?'movimento':dialogue?'dialogo':'libero';
   base.hidden=phase==='secret';secret.hidden=phase!=='secret';gate.hidden=phase==='secret'||won.size!==3;
   gate.classList.toggle('aperta',won.size===3&&!busy);
-  shadows.forEach((s,i)=>{s.hidden=phase!=='hall'||won.has(i);s.disabled=busy||dialogue||held;s.classList.toggle('distacco',active===i&&(busy||dialogue));s.classList.toggle('vinta',won.has(i));});
-  actors.forEach((a,i)=>{a.hidden=phase!=='hall'||won.has(i)||active!==i;a.classList.toggle('comparsa',busy&&active===i);a.disabled=busy||dialogue;const pic=a.firstElementChild,next=url('custode-'+(i+1));if(pic.src!==next)pic.src=next;});
+  statues.forEach((s,i)=>{s.hidden=phase!=='hall'||won.has(i)||active===i;s.disabled=busy||dialogue||held;});
+  actors.forEach((a,i)=>{a.hidden=phase!=='hall'||won.has(i)||active!==i;a.disabled=busy||dialogue;}); 
   entry.hidden=phase!=='hall'||won.size!==3||busy;
   altar.hidden=phase!=='secret'||held;
   dialogueBox.hidden=!dialogue;prize.hidden=!held;
@@ -104,10 +107,14 @@ function open({onClose}={}){
   if(closed||busy||dialogue||won.has(i)||phase!=='hall')return;
   active=i;dialogue=true;const g=guardians[i];speaker.textContent=g.name;role.textContent=g.role;line.textContent=g.line;portrait.src=url('ritratto-'+(i+1));render();challenge.focus({preventScroll:true});
  }
- shadows.forEach((s,i)=>s.onclick=()=>{if(busy||dialogue||won.has(i)||phase!=='hall')return;active=i;busy=true;window.__eclissiR82Local.play(d,"shadow",reduce.matches?.12:.76);render();wait=setTimeout(()=>{if(closed)return;busy=false;talk(i);},reduce.matches?55:950);});
+ statues.forEach((s,i)=>s.onclick=()=>{if(busy||dialogue||won.has(i)||phase!=='hall')return;
+  active=i;busy=true;const actor=actors[i];actor.classList.remove('svanisce','comparsa');
+  actor.classList.add('comparsa');window.__eclissiR82Local.play(d,"shadow",reduce.matches?.12:1.75);render();
+  wait=setTimeout(()=>{if(closed)return;busy=false;actor.classList.remove('comparsa');talk(i);},reduce.matches?55:1750);
+ });
  actors.forEach((a,i)=>a.onclick=()=>talk(i));
  dismiss.onclick=()=>{dialogue=false;active=-1;render();};
- challenge.onclick=()=>{if(!dialogue||active<0||won.has(active))return;const i=active;dialogue=false;busy=true;window.__eclissiR82Local.play(d,"shadow",reduce.matches?.12:.65);shadows[i].classList.add('svanisce');actors[i].classList.add('svanisce');render();
+ challenge.onclick=()=>{if(!dialogue||active<0||won.has(active))return;const i=active;dialogue=false;busy=true;window.__eclissiR82Local.play(d,"shadow",reduce.matches?.12:.65);actors[i].classList.remove('comparsa');actors[i].classList.add('svanisce');render();
   wait=setTimeout(()=>{if(closed)return;won.add(i);persist(won);active=-1;busy=won.size===3;render();
     if(won.size===3){window.__eclissiR82Local.play(d,"gate",reduce.matches?.12:1.8);requestAnimationFrame(()=>{if(closed)return;gate.classList.add('apertura');wait=setTimeout(()=>{if(closed)return;busy=false;render();entry.focus({preventScroll:true});},reduce.matches?60:1800);});}
   },reduce.matches?65:740);

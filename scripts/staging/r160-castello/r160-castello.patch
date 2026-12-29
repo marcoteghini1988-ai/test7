@@ -1,0 +1,105 @@
+--- a/dist-stage/campagna/castello/castello.js
++++ b/dist-stage/campagna/castello/castello.js
+@@ -60,14 +60,17 @@
+  const d=node('dialog','castello-scene');d.id='castello-della-soglia';d.setAttribute('aria-label',title);
+  const world=node('div','castello-world'),canvas=node('div','castello-canvas'), base=img('castello-fondo','sala'), secret=img('castello-fondo castello-segreta','segreta');
+  const gate=node('div','castello-porta');gate.append(node('div','castello-porta-interno'),node('div','castello-anta sinistra'),node('div','castello-anta destra'));
+- const shadows=[],actors=[];
++ const statues=[],actors=[];
+  guardians.forEach((g,i)=>{
+-  const s=btn('castello-ombra','Tocca l’ombra '+(i+1));s.dataset.i=i;s.append(img('castello-silhouette','custode-'+(i+1)));shadows.push(s);
+-  const a=btn('castello-custode','Parla con '+g.name);a.dataset.i=i;a.append(img('castello-figura','custode-'+(i+1)));actors.push(a);
++  // The statue is already part of the painted architecture; its hit area draws nothing.
++  const s=btn('castello-statua','Esamina la statua '+(i+1));s.dataset.i=i;statues.push(s);
++  // One continuous character silhouette, materialising only after emerging from the stone.
++  const a=btn('castello-custode','Parla con '+g.name);a.dataset.i=i;
++  a.append(img('castello-silhouette','custode-'+(i+1)),img('castello-figura','custode-'+(i+1)));actors.push(a);
+  });
+  const entry=btn('castello-varco','Entra nella sala segreta');
+  const altar=btn('castello-altare','Esamina gemma e indizio');
+- canvas.append(base,gate,...shadows,...actors,entry,secret,altar);world.append(canvas);
++ canvas.append(base,gate,...statues,...actors,entry,secret,altar);world.append(canvas);
+  const top=node('header','castello-top'),heading=node('h2','',title);
+  const exit=btn('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');
+  exit.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';top.append(exit,heading);
+@@ -92,8 +95,8 @@
+   d.dataset.fase=phase;d.dataset.vinti=String(won.size);d.dataset.incontro=busy?'movimento':dialogue?'dialogo':'libero';
+   base.hidden=phase==='secret';secret.hidden=phase!=='secret';gate.hidden=phase==='secret'||won.size!==3;
+   gate.classList.toggle('aperta',won.size===3&&!busy);
+-  shadows.forEach((s,i)=>{s.hidden=phase!=='hall'||won.has(i);s.disabled=busy||dialogue||held;s.classList.toggle('distacco',active===i&&(busy||dialogue));s.classList.toggle('vinta',won.has(i));});
+-  actors.forEach((a,i)=>{a.hidden=phase!=='hall'||won.has(i)||active!==i;a.classList.toggle('comparsa',busy&&active===i);a.disabled=busy||dialogue;const pic=a.firstElementChild,next=url('custode-'+(i+1));if(pic.src!==next)pic.src=next;});
++  statues.forEach((s,i)=>{s.hidden=phase!=='hall'||won.has(i)||active===i;s.disabled=busy||dialogue||held;});
++  actors.forEach((a,i)=>{a.hidden=phase!=='hall'||won.has(i)||active!==i;a.disabled=busy||dialogue;}); 
+   entry.hidden=phase!=='hall'||won.size!==3||busy;
+   altar.hidden=phase!=='secret'||held;
+   dialogueBox.hidden=!dialogue;prize.hidden=!held;
+@@ -104,10 +107,14 @@
+   if(closed||busy||dialogue||won.has(i)||phase!=='hall')return;
+   active=i;dialogue=true;const g=guardians[i];speaker.textContent=g.name;role.textContent=g.role;line.textContent=g.line;portrait.src=url('ritratto-'+(i+1));render();challenge.focus({preventScroll:true});
+  }
+- shadows.forEach((s,i)=>s.onclick=()=>{if(busy||dialogue||won.has(i)||phase!=='hall')return;active=i;busy=true;window.__eclissiR82Local.play(d,"shadow",reduce.matches?.12:.76);render();wait=setTimeout(()=>{if(closed)return;busy=false;talk(i);},reduce.matches?55:950);});
++ statues.forEach((s,i)=>s.onclick=()=>{if(busy||dialogue||won.has(i)||phase!=='hall')return;
++  active=i;busy=true;const actor=actors[i];actor.classList.remove('svanisce','comparsa');
++  actor.classList.add('comparsa');window.__eclissiR82Local.play(d,"shadow",reduce.matches?.12:1.75);render();
++  wait=setTimeout(()=>{if(closed)return;busy=false;actor.classList.remove('comparsa');talk(i);},reduce.matches?55:1750);
++ });
+  actors.forEach((a,i)=>a.onclick=()=>talk(i));
+  dismiss.onclick=()=>{dialogue=false;active=-1;render();};
+- challenge.onclick=()=>{if(!dialogue||active<0||won.has(active))return;const i=active;dialogue=false;busy=true;window.__eclissiR82Local.play(d,"shadow",reduce.matches?.12:.65);shadows[i].classList.add('svanisce');actors[i].classList.add('svanisce');render();
++ challenge.onclick=()=>{if(!dialogue||active<0||won.has(active))return;const i=active;dialogue=false;busy=true;window.__eclissiR82Local.play(d,"shadow",reduce.matches?.12:.65);actors[i].classList.remove('comparsa');actors[i].classList.add('svanisce');render();
+   wait=setTimeout(()=>{if(closed)return;won.add(i);persist(won);active=-1;busy=won.size===3;render();
+     if(won.size===3){window.__eclissiR82Local.play(d,"gate",reduce.matches?.12:1.8);requestAnimationFrame(()=>{if(closed)return;gate.classList.add('apertura');wait=setTimeout(()=>{if(closed)return;busy=false;render();entry.focus({preventScroll:true});},reduce.matches?60:1800);});}
+   },reduce.matches?65:740);
+--- a/dist-stage/campagna/castello/castello.css
++++ b/dist-stage/campagna/castello/castello.css
+@@ -9,22 +9,35 @@
+ .castello-top h2{margin:0 49px;text-align:center;color:#fff5e0;font:700 clamp(1.09rem,4vw,1.8rem)/1.08 Georgia;text-shadow:0 2px 6px #000,0 1px 3px #000}
+ :root body .castello-top button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){top:0!important;left:0!important;pointer-events:auto!important}
+ .castello-world button{position:absolute;appearance:none;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0;cursor:pointer}
+-.castello-ombra{z-index:2;transform-origin:50% 100%;transition:transform .95s ease,opacity .75s ease;filter:drop-shadow(0 0 1px #000);mix-blend-mode:multiply}
+-.castello-ombra .castello-silhouette{width:100%;height:100%;object-fit:fill;filter:brightness(.04) blur(.45px);opacity:.84;animation:castello-shadow 4.5s ease-in-out infinite alternate}
+-.castello-ombra[data-i="0"]{left:4%;top:37%;width:12%;height:25%;transform:skewY(-7deg) rotate(4deg)}
+-.castello-ombra[data-i="1"]{left:20%;top:41%;width:9%;height:22%;transform:skewY(-8deg) rotate(5deg)}
+-.castello-ombra[data-i="2"]{left:85%;top:36%;width:12%;height:25%;transform:skewY(7deg) rotate(-5deg)}
+-.castello-ombra.distacco[data-i="0"]{transform:translate(78%,14%) scale(1.65);opacity:0}.castello-ombra.distacco[data-i="1"]{transform:translate(75%,17%) scale(1.77);opacity:0}.castello-ombra.distacco[data-i="2"]{transform:translate(-110%,13%) scale(1.65);opacity:0}
+-@keyframes castello-shadow{0%,100%{opacity:.66}50%{opacity:.88}}
+-.castello-custode{z-index:3;transform-origin:center bottom;filter:drop-shadow(0 6px 6px #000a)}
+-.castello-custode[data-i="0"]{left:11%;top:52%;height:32%;width:25%}
+-.castello-custode[data-i="1"]{left:28%;top:51%;height:29%;width:24%}
+-.castello-custode[data-i="2"]{left:67%;top:52%;height:32%;width:25%}
+-.castello-figura{width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+-.castello-custode.comparsa{animation:castello-reveal .95s ease both}
+-@keyframes castello-reveal{from{opacity:0;transform:translateY(-10%) scale(.66);filter:brightness(.05) blur(4px)}to{opacity:1;transform:translateY(0) scale(1)}}
++/* Only the three physically painted statues are visible until a player touches one.
++   A single, proportion-preserving sprite travels from the corresponding niche to the floor;
++   the opaque, moving silhouette becomes the approved full-resolution guardian in place. */
++.castello-statua{z-index:2;touch-action:manipulation;outline:0!important;-webkit-tap-highlight-color:transparent}
++.castello-statua[data-i="0"]{left:2%;top:40%;width:14%;height:22%}
++.castello-statua[data-i="1"]{left:18%;top:43%;width:12%;height:19%}
++.castello-statua[data-i="2"]{left:85%;top:40%;width:14%;height:22%}
++.castello-statua:focus-visible{outline:2px solid #d5b571!important;outline-offset:2px;border-radius:4px!important}
++.castello-custode{z-index:3;left:var(--end-x);top:var(--end-y);height:var(--end-h);width:30%;transform:translate(-50%,-100%);transform-origin:center bottom;isolation:isolate;outline:0!important;-webkit-tap-highlight-color:transparent}
++.castello-custode[data-i="0"]{--niche-x:9%;--niche-y:59.5%;--niche-h:17%;--end-x:22%;--end-y:83%;--end-h:28%}
++.castello-custode[data-i="1"]{--niche-x:23.4%;--niche-y:59.5%;--niche-h:13.6%;--end-x:39%;--end-y:80%;--end-h:25%}
++.castello-custode[data-i="2"]{--niche-x:91.3%;--niche-y:59.6%;--niche-h:17%;--end-x:79%;--end-y:83%;--end-h:28%}
++.castello-custode::before{content:"";position:absolute;z-index:-1;left:27%;bottom:0;width:46%;height:5%;border-radius:50%;background:#0504098c;filter:blur(3px);pointer-events:none}
++.castello-custode .castello-silhouette,.castello-figura{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
++.castello-custode .castello-silhouette{opacity:0;filter:brightness(.035) saturate(.1) drop-shadow(0 0 2px #15111a);z-index:0}
++.castello-figura{z-index:1;filter:drop-shadow(0 3px 4px #0007)}
++.castello-custode.comparsa{animation:castello-emerge 1.75s cubic-bezier(.36,.03,.35,1) both}
++.castello-custode.comparsa .castello-silhouette{animation:castello-shade 1.75s linear both}
++.castello-custode.comparsa .castello-figura{animation:castello-materialise 1.75s linear both}
++.castello-custode.comparsa::before{animation:castello-contact 1.75s linear both}
++@keyframes castello-emerge{
++ 0%,12%{left:var(--niche-x);top:var(--niche-y);height:var(--niche-h)}
++ 100%{left:var(--end-x);top:var(--end-y);height:var(--end-h)}
++}
++@keyframes castello-shade{0%{opacity:0}13%,46%{opacity:.94}75%{opacity:.72}100%{opacity:0}}
++@keyframes castello-materialise{0%,43%{opacity:0;filter:brightness(.1) saturate(.05) blur(1.3px)}72%{opacity:.58;filter:brightness(.67) saturate(.55) blur(.2px)}100%{opacity:1;filter:drop-shadow(0 3px 4px #0007)}}
++@keyframes castello-contact{0%,30%{opacity:0}100%{opacity:1}}
+ .castello-custode.svanisce{animation:castello-vanish .74s ease both!important}
+-@keyframes castello-vanish{to{opacity:0;filter:brightness(.08) blur(2px);transform:translateY(-3%) scale(.84)}}
++@keyframes castello-vanish{to{opacity:0;filter:brightness(.08) blur(2px);transform:translate(-50%,-100%)}}
+ .castello-porta{position:absolute;z-index:1;left:35.5%;top:40.6%;width:32%;height:23.3%;overflow:hidden}
+ .castello-porta-interno{position:absolute;inset:0;background:#17141c url('./arte/segreta.webp') center 53%/100% auto no-repeat;filter:brightness(.76)}
+ .castello-anta{position:absolute;top:0;height:100%;background-size:100% 100%;background-repeat:no-repeat;transition:transform 1.65s cubic-bezier(.68,.03,.35,1)}
