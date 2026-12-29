@@ -1,0 +1,38 @@
+name: R160 corrected hair cards and original thermal uniforms
+on:
+  push:
+    branches: [qa/r160-workshop-detail-material-fix]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        actor:
+          - workshop-fulmine-mother
+          - workshop-metallo-support
+          - workshop-fuoco-mother
+          - workshop-ghiaccio-mother
+          - workshop-ghiaccio-support
+          - workshop-vento-support
+          - workshop-terra-support
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/r160-workshop-detail-material-fix
+      - run: |
+          curl --retry 4 -fsSL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          python -m pip install pillow numpy
+      - run: bash qa/r160-workshop-detail-material-fix/render-ci.sh "${{ matrix.actor }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r160-${{ matrix.actor }}
+          path: |
+            qa/r160-workshop-detail-material-fix/artifacts/
+            qa/r160-workshop-detail-material-fix/render.log
+          if-no-files-found: warn
