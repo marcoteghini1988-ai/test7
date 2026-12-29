@@ -822,7 +822,7 @@ function panel(app,plate,refresh){
   controls={entry,upgrade,entryNote:entryNote||status||words.noInterior,
    upgradeNote:atMax?words.reached:upgrade?.disabled?t.low:t.boss};
   close.onclick=exit;
-  enter.hidden=!entry;up.hidden=luceBuilding&&!upgrade&&!depositAllAtMax;up.disabled=luceBuilding&&depositAllAtMax;
+  enter.hidden=!entry;up.hidden=(luceBuilding&&!upgrade&&!depositAllAtMax)||(entry?.caption==='Sfida il boss'&&!upgrade);up.disabled=luceBuilding&&depositAllAtMax;
   for(const control of [enter,up])control.style.setProperty('display',control.hidden?'none':'',control.hidden?'important':'');
   if(busy)bar.setAttribute('aria-busy','true');else bar.removeAttribute('aria-busy');
   const right=atMax?words.max:(upgrade?.caption||t.upgrade);
