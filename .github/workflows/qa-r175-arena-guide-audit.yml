@@ -1,0 +1,32 @@
+name: QA R175 all elemental arena guide artwork
+on:
+  push:
+    branches: [qa/r175-arena-guide-audit]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [fulmine, luce, acqua, ombra, metallo, ghiaccio, vento, fuoco, terra, gravita]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r175-guide-audit
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Chrome mobile QA
+        env:
+          R134_SHA: 949d27870e73807d0f558a9c0238e684300af7f8
+          R134_WIDTH: 393
+          R158_CITY: ${{ matrix.city }}
+          R158_DPR: 2
+        run: node scripts/staging/r175-guide-audit/qa.mjs /tmp/empty-stage qa-output
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r175-guide-${{ matrix.city }}-393
+          path: qa-output/
