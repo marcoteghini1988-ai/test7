@@ -63,7 +63,7 @@ try{
  const click=async(sel,label)=>tap(await wait(()=>center(sel).then(x=>x||point(sel)),label||sel,12000));
  const dismissGuide=async()=>{const sel='.r134-speech:not([hidden]) .vt-resident-next';await sleep(250);const pos=await point(sel);if(pos){await tap(pos);await sleep(300);}};
  const visible=sel=>ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});return !!e&&!e.hidden&&!e.disabled&&e.getClientRects().length>0})()`);
- for(const [city,[dlg,common,special,key,seat,exit,marker,lock]] of Object.entries(specs)){
+ for(const [city,[dlg,common,special,key,seat,exit,marker,lock]] of Object.entries(specs).filter(([city],i)=>i%3===Number(process.env.R195_GROUP??i%3))){
   try{
    console.log('CITY',city,width);
    await send('Page.navigate',{url:'http://127.0.0.1:'+port+prefix+'campagna/territorio.html?c='+city});
@@ -71,7 +71,7 @@ try{
    await wait(()=>ev(`document.querySelector('#app')?.dataset.citta===${JSON.stringify(city)}&&document.querySelector('#stato')?.hidden&&!!document.querySelector('[data-edificio=locks]')`),'native city '+city,45000);
    async function open(){
     await wait(map,'map');
-    await tap(await wait(()=>point('[data-edificio="locks"]'),'native lock building'));await wait(()=>ev("document.querySelector('[data-edificio=locks]').getAttribute('aria-pressed')==='true'"),'native building selected');
+    if(!await ev("document.querySelector('[data-edificio=locks]').getAttribute('aria-pressed')==='true'"))await tap(await wait(()=>point('[data-edificio="locks"]'),'native lock building'));await wait(()=>ev("document.querySelector('[data-edificio=locks]').getAttribute('aria-pressed')==='true'"),'native building selected');
     await tap(await wait(enter,'native Enter or Inspect',30000));await wait(()=>ev(`!!document.querySelector(${JSON.stringify(dlg+'[open]')})`),'four locks dialog');
     await sleep(600);await dismissGuide();
    }
@@ -109,5 +109,5 @@ try{
   }catch(error){result.push({city,error:String(error)});console.log('FAIL',city,String(error));try{await shot(city+'-failure')}catch{};}
  }
  writeFileSync(join(qa,'result.json'),JSON.stringify({width,result,exceptions},null,2));console.log(JSON.stringify(result));
- assert.equal(result.filter(x=>x.common).length,9);
+ assert.equal(result.filter(x=>x.common).length,result.length);assert.equal(result.length,3);
 }finally{socket?.close();proc.kill();server.close();}
