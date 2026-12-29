@@ -101,8 +101,10 @@ Il livello 2 abilita il primo supporto; il livello 3 abilita il secondo. Tempi d
 | 1 | PvP normale | Inizio | 20.000 |
 | 2 | Sfide a puntata | Dopo Fulmine | 25.000 |
 | 3 | PvP Arene + Sfida del Giorno | Dopo Acqua | 35.000 |
-| 4 | PvP Elite | Dopo Ghiaccio | 50.000 |
+| 4 | PvP Elite | Dopo Fuoco (8°), se tutte le meccaniche sono già state introdotte | 60.000 |
 
 Proposta del 29 dicembre: alternare le modalità Arena ai nuovi supporti; i costi e i tempi sono da definire con l’autore. Il codice attuale contiene requisiti provvisori di livello giocatore 5, 10 e 18; non sono ora i requisiti definitivi. Nessun parametro applicato.
 
 **Decisione confermata dall’autore:** tutti gli sblocchi Arena dipendono dalla campagna (boss sconfitti), non dal livello del giocatore. Il PvP normale del livello 1 è reale, disponibile dall'inizio e rappresenta una fonte di crediti normali. Integrazione multiplayer subordinata al futuro server; ricompense e costi da bilanciare. Le tre assegnazioni di boss ai livelli successivi nella tabella restano proposte finché confermate singolarmente.
+
+**Criterio Elite confermato dall’autore:** disponibile soltanto quando il giocatore ha appreso tutte le meccaniche. Proposta aggiornata: dopo Fuoco (8°), subordinata all'introduzione effettiva di supporti, rarità e fusioni nella campagna. Non fissare lo sblocco a un livello XP; il boss esatto e i costi attendono conferma.
