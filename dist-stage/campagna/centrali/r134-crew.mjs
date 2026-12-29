@@ -131,6 +131,19 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
  const worker=document.createElement('div');worker.className='r134-central-worker';
  const canvas=document.createElement('canvas');canvas.width=tw;canvas.height=th;worker.style.aspectRatio=tw+'/'+th;canvas.setAttribute('aria-hidden','true');worker.append(canvas);layer.append(shadow,worker);register.append(layer);
  const ctx=canvas.getContext('2d',{alpha:true});ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ // Render the HD source into an absolutely stable backing sized for the actual
+ // on-screen DPR. 480x576 source art is preserved; 65px scene actor no longer
+ // redraws a 276k-pixel offscreen tile per frame.
+ let backingH=detailAtlas?0:th;
+ function fitBacking(loc){
+  if(!detailAtlas)return false;
+  const cssH=loc.h*register.clientHeight;
+  const target=Math.min(th,Math.max(96,Math.ceil(cssH*Math.min(3,devicePixelRatio||1)*1.18/12)*12));
+  if(target===backingH)return false;
+  backingH=target;canvas.height=target;canvas.width=Math.round(target*tw/th);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  layer.dataset.r161Backing=canvas.width+'x'+canvas.height;return true;
+ }
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const local=slug+'-'+id;
  // R143 Luce-only whole-body native material frames, no transferred neutral limb textures.
@@ -332,7 +345,8 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
  function paint(name,i,loc,task){
   const r=frameRef(name,i);if(!r?.entry.ready)return false;
   const im=r.entry.img,k=r.localIndex;
-  if(name!==lastClip||i!==lastFrame){
+  const backingChanged=fitBacking(loc);
+  if(backingChanged||name!==lastClip||i!==lastFrame){
    let dx=0,dy=0;
    // Match original feet at the two endpoint poses. No limb or body
    // scaling: every cel is translated together, at native pixel size.
@@ -342,8 +356,8 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
     const f=clamp(i/cut,0,1),t=f*f*(3-2*f);
     dx=Math.round(delta[0]*t);dy=Math.round(delta[1]*t);
    }
-   ctx.clearRect(0,0,tw,th);
-   ctx.drawImage(im,(k%atlas.columns)*tw,Math.floor(k/atlas.columns)*th,tw,th,dx,dy,tw,th);
+   ctx.clearRect(0,0,canvas.width,canvas.height);
+   ctx.drawImage(im,(k%atlas.columns)*tw,Math.floor(k/atlas.columns)*th,tw,th,dx,dy,canvas.width,canvas.height);
    lastClip=name;lastFrame=i;
   }
   for(const node of [worker,shadow]){
@@ -439,3 +453,4 @@ export function mountRegionalCrews(dialog,panes,slug){
  const dispose=()=>{disposed=true;for(const fn of clean)fn();pageCache.clear();delete dialog.dataset.r134Crews;};
  dialog.addEventListener('close',dispose,{once:true});return {dispose};
 }
+

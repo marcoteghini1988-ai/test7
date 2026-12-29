@@ -1,0 +1,55 @@
+name: R161 central detail native pixel footprint versus original baseline
+on:
+  push:
+    branches: [qa/r161-central-detail-adaptive]
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [ombra,metallo]
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/asset-map.json
+            dist-stage/campagna/centrali/r134-crew.mjs
+            dist-stage/campagna/centrali/r161-central-detail/${{ matrix.city }}
+            dist-stage/campagna/centrali/r161-central-detail/manifest.json
+            qa/r161-central-detail-adaptive/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Before and after same runner actual rooms
+        env:
+          QA_BASE: 80bcbf792104d3478f67418299f3ccfa50496a36
+          R158_CITY: ${{ matrix.city }}
+          R158_WIDTH: ${{ matrix.width }}
+        run: |
+          mkdir -p baseline/campagna/centrali
+          cp dist-stage/asset-map.json baseline/
+          cp qa/r161-central-detail-adaptive/runtime-base.mjs baseline/campagna/centrali/r134-crew.mjs
+          node qa/r161-central-detail-adaptive/qa-baseline-generic.mjs baseline evidence/baseline
+          node qa/r161-central-detail-adaptive/qa-adaptive-generic.mjs dist-stage evidence/adaptive
+          python - <<'PY'
+          import json
+          b=json.load(open('evidence/baseline/report.json'));c=json.load(open('evidence/adaptive/report.json'))
+          assert b['result']==c['result']=='PASS'
+          data=[]
+          for x,y in zip(b['checks'],c['checks']):
+           assert x['side']==y['side']
+           bp,cp=x['pace'],y['pace']; ratio=cp['raf']/bp['raf']
+           data.append({'role':x['side'],'baseline':bp,'candidate':cp,'rafRatio':ratio})
+           assert cp['wait']/cp['raf']<.2 and cp['frames']/cp['raf']>=.55 and ratio>=.72,(x['side'],bp,cp)
+          json.dump(data,open('evidence/cadence.json','w'),indent=2);print(data)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r161-adaptive-${{ matrix.city }}-${{ matrix.width }}
+          path: evidence
