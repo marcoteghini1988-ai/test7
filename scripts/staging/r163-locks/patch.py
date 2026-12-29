@@ -57,7 +57,20 @@ def acqua(s):
  return s[:st]+new+s[en:]
 edit('campagna/rimessa-acqua/rimessa.mjs',acqua)
 def terra(s):
- a="(s.open?'salvageTop-open':'salvageTop')";b="(s.open?'salvageTop-open':'r163-salvageTop')";assert s.count(a)==1;s=s.replace(a,b)
+ # Predecode the new authored locked view before entering the room.
+ s=s.replace("'gemma-terra','salvageTop','salvageTop-open'","'gemma-terra','r163-salvageTop','salvageTop-open'").replace("['gallery1','salvageTop'].includes(name)","['gallery1','r163-salvageTop','salvageTop-open'].includes(name)")
+ a="function salvage({onClose}={}){\n const ui=shell('pozzo-recuperi','Pozzo dei recuperi',onClose);if(!ui)return false;"
+ b="""let r163SalvageOpening=false;
+function salvage({onClose}={}){
+ if(openRoom||r163SalvageOpening)return false;
+ const saved=read('eclissi.collaudo.terra.pozzo.v1',null),name=saved?.count===5&&saved?.open?'salvageTop-open':'r163-salvageTop';
+ const pre=warm.find(x=>x.src.endsWith('/'+name+'.webp'));
+ if(pre&&(!pre.complete||!pre.naturalWidth)){
+  r163SalvageOpening=true;pre.decode().then(()=>{r163SalvageOpening=false;if(!document.hidden&&window.frameElement?.isConnected!==false)salvage({onClose})}).catch(error=>{r163SalvageOpening=false;console.warn('Terra: fondale non disponibile',error);onClose?.()});return true;
+ }
+ const ui=shell('pozzo-recuperi','Pozzo dei recuperi',onClose);if(!ui)return false;"""
+ assert s.count(a)==1;s=s.replace(a,b)
+ a="frame.replaceChildren(art(floor==='upper'?(s.open?'salvageTop-open':'salvageTop'):'salvageBottom','tr-bg'));";b="""const bgName=floor==='upper'?(s.open?'salvageTop-open':'r163-salvageTop'):'salvageBottom',bg=warm.find(x=>x.src.endsWith('/'+bgName+'.webp')&&x.complete&&x.naturalWidth)||art(bgName);bg.className='tr-bg';frame.replaceChildren(bg);""";assert s.count(a)==1;s=s.replace(a,b)
  a="frame.append(gate);";b=f"""if(!s.open){{const pic=mk('img','r163-scene-lock');pic.src={closed};pic.alt='';pic.draggable=false;pic.style.cssText='position:absolute;width:37%;height:85%;max-width:none;object-fit:contain;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%)';gate.append(pic)}}frame.append(gate);""";assert s.count(a)==1;s=s.replace(a,b)
  st=s.index(" function combination(){");en=s.index("\n }",st)+3
  new=f""" function combination(){{

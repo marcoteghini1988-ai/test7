@@ -26,6 +26,7 @@ const css=`
 .r163-dismiss{display:inline-flex!important;justify-content:center;align-items:center;min-height:44px!important;padding:6px 17px!important;color:#fff5da!important;background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b)!important;border:1px solid #d5b571!important;border-radius:22px!important;box-shadow:0 .2rem .32rem #0008!important;font:650 .9rem/1.1 system-ui!important;pointer-events:auto!important;cursor:pointer!important;}
 .r163-lock-view[data-phase=opening] .r163-dismiss,.r163-lock-view[data-phase=opening] .r163-wheel{pointer-events:none!important}
 .r163-inspecting-lock .r163-scene-lock{visibility:hidden!important}
+.r163-inspecting-lock > :is(.fd-footer,.lsc-footer,.fd-status,.lsc-status,.tr-status){visibility:hidden!important;pointer-events:none!important}
 .r163-lock-view:not([data-phase=closed]) :is(.r163-lock-title,.r163-lock-clues,.r163-lock-guide,.r163-dismiss){visibility:hidden!important;pointer-events:none!important}
 .r163-lock-view:not([data-phase=closed]) .r163-wheel{pointer-events:none!important}
 @media(max-height:600px){.r163-assembly{width:min(56vw,200px,36vh)}.r163-lock-view{gap:4px}}

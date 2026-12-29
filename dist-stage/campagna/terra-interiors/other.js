@@ -33,7 +33,7 @@ const button=(txt,fn,cls='jade-key tr-btn',label=txt)=>{const a=mk('button',cls,
 const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const exitIcon='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-11 9 11-11 12 11M13 4H3m4-3L3 4l4 4"/></svg>';
-const warm=[];if(new URLSearchParams(location.search).get('c')==='terra')for(const name of ['gallery1','gallery2','gallery3','gallery1-open','gallery2-open','custode-1','custode-2','custode-3','gemma-terra','salvageTop','salvageTop-open','salvageBottom','shaft','gabbia','baule','baule-aperto','frammento-speciale']){let i=art(name);i.fetchPriority=['gallery1','salvageTop'].includes(name)?'high':'low';warm.push(i);void i.decode().catch(()=>{});}
+const warm=[];if(new URLSearchParams(location.search).get('c')==='terra')for(const name of ['gallery1','gallery2','gallery3','gallery1-open','gallery2-open','custode-1','custode-2','custode-3','gemma-terra','r163-salvageTop','salvageTop-open','salvageBottom','shaft','gabbia','baule','baule-aperto','frammento-speciale']){let i=art(name);i.fetchPriority=['gallery1','r163-salvageTop','salvageTop-open'].includes(name)?'high':'low';warm.push(i);void i.decode().catch(()=>{});}
 let openRoom=false;function shell(id,title,onClose){
  if(openRoom)return null;openRoom=true;
  const d=mk('dialog','terra-room');d.id=id;d.setAttribute('aria-label',title);
@@ -69,13 +69,20 @@ function landmark({onClose}={}){
  function showGem(){show('Gemma Terra','Indizio 9 · 🪐 Gravità');panel.append(art('gemma-terra','tr-receipt'),window.EclissiAnelloCripta?.clueImage('terra','tr-receipt')||art('gemma-terra','tr-receipt'),button('Raccogli',()=>{const r=window.EclissiAnelloCripta?.collect?.('terra');if(!r){status.textContent='Ricompensa non disponibile. Riprova.';hide();return;}if(r.first&&!window.EclissiRewardFx?.landmark(panel,'img'))fx('gem');hide();render()}),button('Chiudi',hide));window.EclissiRewardFx?.revealLandmark(panel); }
  render();return true;
 }
+let r163SalvageOpening=false;
 function salvage({onClose}={}){
+ if(openRoom||r163SalvageOpening)return false;
+ const saved=read('eclissi.collaudo.terra.pozzo.v1',null),name=saved?.count===5&&saved?.open?'salvageTop-open':'r163-salvageTop';
+ const pre=warm.find(x=>x.src.endsWith('/'+name+'.webp'));
+ if(pre&&(!pre.complete||!pre.naturalWidth)){
+  r163SalvageOpening=true;pre.decode().then(()=>{r163SalvageOpening=false;if(!document.hidden&&window.frameElement?.isConnected!==false)salvage({onClose})}).catch(error=>{r163SalvageOpening=false;console.warn('Terra: fondale non disponibile',error);onClose?.()});return true;
+ }
  const ui=shell('pozzo-recuperi','Pozzo dei recuperi',onClose);if(!ui)return false;
  const {d,frame,panel,show,hide,lock,timeout,fx,status}=ui,K='eclissi.collaudo.terra.pozzo.v1';
  let s=read(K,null),floor='upper',moving=false,rewards=null,mountGeneration=0;const rewardsActive=()=>floor==='lower'&&!moving&&panel.hidden;
  if(!s||!/^[A-Z]{3}$/.test(s.code)||new Set(s.code).size!==3){let pool=[...alphabet],code='';const vals=crypto.getRandomValues(new Uint32Array(3));for(const v of vals)code+=pool.splice(v%pool.length,1)[0];s={code,count:0,open:false};save(K,s)}
  s.count=Math.max(0,Math.min(5,Number(s.count)||0));s.open=!!s.open&&s.count===5;
- function render(){const generation=++mountGeneration;const previous=Array.from(frame.querySelectorAll('.tr-chest')).map(e=>Number(e.querySelector('canvas')?.dataset.progress??(e.dataset.aperto==='true'?1:0)));d.dataset.floor=floor;if(floor==='upper')rewards?.reset();rewards?.refresh();frame.replaceChildren(art(floor==='upper'?(s.open?'salvageTop-open':'r163-salvageTop'):'salvageBottom','tr-bg'));lock(floor!=='upper'||moving);
+ function render(){const generation=++mountGeneration;const previous=Array.from(frame.querySelectorAll('.tr-chest')).map(e=>Number(e.querySelector('canvas')?.dataset.progress??(e.dataset.aperto==='true'?1:0)));d.dataset.floor=floor;if(floor==='upper')rewards?.reset();rewards?.refresh();const bgName=floor==='upper'?(s.open?'salvageTop-open':'r163-salvageTop'):'salvageBottom',bg=warm.find(x=>x.src.endsWith('/'+bgName+'.webp')&&x.complete&&x.naturalWidth)||art(bgName);bg.className='tr-bg';frame.replaceChildren(bg);lock(floor!=='upper'||moving);
   if(floor==='upper'){for(const [i,n] of max.entries()){const chest=button('',()=>chestInfo(i),'tr-chest','Baule degli amici '+(i+1));chest.dataset.chest=i;chest.dataset.aperto=String(s.count>=n);const closed=art('baule'),opened=art('baule-aperto');opened.hidden=s.count<n;closed.hidden=s.count>=n;chest.append(closed,opened);if(s.count>=n)chest.append(mk('strong','tr-letter',s.code[i]));frame.append(chest);window.EclissiRigidChests.attach(chest,'terra',closed.src,opened.src,s.count>=n,chest.querySelector('.tr-letter'),previous[i]);}
    const help=button('Simula un amico',helpPanel,'jade-key tr-btn tr-help');help.hidden=s.count>=5;frame.append(help);
    const gate=button('',()=>s.open?ride('lower'):combination(),'tr-salvagegate',s.open?'Entra nel montacarichi':'Esamina il lucchetto del pozzo');if(!s.open){const pic=mk('img','r163-scene-lock');pic.src=new URL('../campagna/r163-lock-art/closed.webp',document.baseURI).href;pic.alt='';pic.draggable=false;pic.style.cssText='position:absolute;width:37%;height:85%;max-width:none;object-fit:contain;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%)';gate.append(pic)}frame.append(gate);
