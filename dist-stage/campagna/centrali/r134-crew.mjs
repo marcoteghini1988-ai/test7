@@ -2,9 +2,9 @@
    native motion captures as Voltèra; localized original appearance, no
    skeletal cutouts or frame stretching. Economy remains native. */
 const base=new URL('./r134-crew/',import.meta.url);
-const luceHDBase=new URL('../r161-central-detail/luce/',base);
+const luceHDBase=new URL('../r161-central-special16/luce/',base);
 const luceHD=await (new URL(location.href).searchParams.get('c')==='luce'?Promise.all(['mira','ennio'].map(rig=>fetch(new URL('motion-'+rig+'.json',luceHDBase)).then(r=>{if(!r.ok)throw Error('Registro Luce HD');return r.json()}))).then(([mira,ennio])=>({mira,ennio})).catch(()=>null):Promise.resolve(null));
-const acquaBase=new URL('../r161-central-detail/acqua/',base);
+const acquaBase=new URL('../r161-central-special16/acqua/',base);
 const acquaHD=await (/(?:[?&](?:c|city|slug)=acqua(?:&|$))|acqua/i.test(location.search+location.pathname)?Promise.all(['mira','ennio'].map(rig=>fetch(new URL('motion-'+rig+'.json',acquaBase)).then(r=>{if(!r.ok)throw Error('Registro Acqua HD');return r.json()}))).then(([mira,ennio])=>({mira,ennio})).catch(()=>null):Promise.resolve(null));
 const meta=await fetch(new URL('motion.json',base)).then(r=>{if(!r.ok)throw Error('Registro movimenti della centrale');return r.json()});
 // R151: Mira complete, fixed-scale native rotational rig only.
@@ -78,11 +78,34 @@ function makePage(url){
  entry.done=img.decode().then(()=>{entry.ready=true;return true},error=>{entry.failed=true;entry.reason=String(error);return false});
  return entry;
 }
+// The 16-frame HD special sheets are decoded serially to prevent stalled
+// simultaneous HTMLImageElement.decode() tasks on a wide mobile viewport.
+// Each result is half the original decoded page size; source RGBA remains
+// identical to the true 480×576 native renderer.
+let safeDecodeQueue=Promise.resolve();
+function makeSafePage(url){
+ const entry={img:null,ready:false,failed:false,used:performance.now(),queued:performance.now()};
+ const work=async()=>{
+  entry.started=performance.now();let timer,expired=false,bitmap=null;
+  try{
+   const controller=new AbortController();
+   const job=(async()=>{
+    const r=await fetch(url.href,{signal:controller.signal,cache:'force-cache'});if(!r.ok)throw Error('HTTP '+r.status);
+    const data=await r.blob();const im=await createImageBitmap(data);
+    if(expired){im.close();throw Error('late decoded page');}return im;
+   })();
+   bitmap=await Promise.race([job,new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;controller.abort();reject(Error('decode timeout'))},12000)})]);
+   entry.img=bitmap;entry.ready=true;return true;
+  }catch(e){entry.failed=true;entry.reason=String(e);return false;}
+  finally{clearTimeout(timer);entry.completed=performance.now();}
+ };
+ entry.done=safeDecodeQueue.then(work,work);safeDecodeQueue=entry.done.catch(()=>false);return entry;
+}
 export async function prepareLuceCrews(){
  const art=new URL('../r143-luce/art/',base);
  const entries=['crediti','energia'].map(id=>{
   const key='luce-'+id+'-0';let e=luceWarmPages.get(key);
-  if(!e||e.failed){e=makePage(new URL(key+'.webp',luceHD?.[id==='energia'?'mira':'ennio']?new URL('art/',luceHDBase):id==='energia'?new URL('../r151-mira/art/',base):art));luceWarmPages.set(key,e);}
+  if(!e||e.failed){e=(luceHD?.[id==='energia'?'mira':'ennio']?.atlas?.pageFrames===16?makeSafePage:makePage)(new URL(key+'.webp',luceHD?.[id==='energia'?'mira':'ennio']?new URL('art/',luceHDBase):id==='energia'?new URL('../r151-mira/art/',base):art));luceWarmPages.set(key,e);}
   return e;
  });
  return (await Promise.all(entries.map(e=>e.done))).every(Boolean);
@@ -122,9 +145,9 @@ function profile(slug,id,pane){
 }
 function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=null){
  const rig=RIG[slug]?.[id==='crediti'?0:1],mira2=slug==='luce'&&id==='energia',waterHD=slug==='acqua'&&!!acquaHD?.[rig],luceNativeHD=slug==='luce'&&!!luceHD?.[rig],ennioHD=luceNativeHD&&id==='crediti',regionalHD=!!regionalMotion,nativeWhole=mira2||waterHD||luceNativeHD||regionalHD,motion=regionalHD?{...meta.rigs[rig],clips:meta.rigs.mira.clips,...regionalMotion}:luceNativeHD?{...meta.rigs[rig],...luceHD[rig]}:waterHD?{...meta.rigs[rig],clips:meta.rigs.mira.clips,...acquaHD[rig]}:mira2?{...meta.rigs[rig],...r151Motion}:meta.rigs[rig];
- const detailAtlas=motion?.atlas?.tile?.[0]===480&&motion.atlas.tile[1]===576&&motion.atlas.columns===8&&motion.atlas.rows===4&&motion.atlas.pageFrames===32?motion.atlas:null;
+ const detailAtlas=motion?.atlas?.tile?.[0]===480&&motion.atlas.tile[1]===576&&motion.atlas.rows===4&&((motion.atlas.columns===8&&motion.atlas.pageFrames===32)||(motion.atlas.columns===4&&motion.atlas.pageFrames===16))?motion.atlas:null;
  const iceRoute=slug==='ghiaccio'&&id==='crediti'&&!!detailAtlas;
- const specialDetail=!!detailAtlas&&(waterHD||luceNativeHD);
+ const specialDetail=detailAtlas?.pageFrames===16&&(waterHD||luceNativeHD);
  // Native additional 128 stair cels occupy pages 22–25; original 682
  // role cels and contact metadata remain intact. No other chamber changes.
  if(iceRoute){motion.clips={...motion.clips,...Object.fromEntries(['left-up','up-right','right-down','down-left'].map((key,i)=>['ice-'+key,{offset:704+i*16,count:16,duration:.72}])), 'ice-stairs-up':{offset:768,count:32,duration:1.55},'ice-stairs-down':{offset:800,count:32,duration:1.55}};}
@@ -169,7 +192,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
   }
   if(!e){
    e=slug==='luce'&&n===0?luceWarmPages.get(key):null;
-   if(!e||e.failed)e=makePage(new URL('art/'+key+'.webp',artBase));
+   if(!e||e.failed)e=(specialDetail?makeSafePage:makePage)(new URL('art/'+key+'.webp',artBase));
    pageCache.set(key,e);
    e.done.then(ok=>{if(!ok)layer.dataset.r134AssetError=key;else if(layer.dataset.r134AssetError===key){delete layer.dataset.r134AssetError;delete layer.dataset.r161PageError;}if(!ok&&specialDetail)layer.dataset.r161PageError=e.reason||'decode';});
   }
@@ -181,9 +204,9 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
   while(pageCache.size>4){
    const pinned=specialDetail?new Set([...dialog.querySelectorAll('.r134-crew-layer[data-r161-page]')].map(x=>x.dataset.r161Page)):null;
    const old=[...pageCache.entries()].filter(([k,v])=>k!==key&&(!pinned||!pinned.has(k))&&(v.ready||v.failed)).sort((a,b)=>a[1].used-b[1].used)[0];
-   if(!old)break;pageCache.delete(old[0]);if(detailAtlas&&!specialDetail&&!luceWarmPages.has(old[0]))old[1].img.src='';
+   if(!old)break;pageCache.delete(old[0]);if(specialDetail&&!luceWarmPages.has(old[0]))old[1].img?.close?.();else if(detailAtlas&&!specialDetail&&!luceWarmPages.has(old[0]))old[1].img.src='';
   }
-  if(specialDetail)layer.dataset.r161Pager=JSON.stringify([...pageCache].map(([k,v])=>[k,v.ready?'ready':v.failed?'failed':'loading']));
+  if(specialDetail)layer.dataset.r161Pager=JSON.stringify([...pageCache].map(([k,v])=>[k,v.ready?'ready':v.failed?'failed':v.started?'decoding':'queued',Math.round(performance.now()-(v.started||v.queued||v.used))]));
   return e;
  }
  function frameRef(name,i){
@@ -540,7 +563,7 @@ export function mountRegionalCrews(dialog,panes,slug){
  dialog.dataset.r134Crews='true';const pageCache=new Map(),clean=[];let disposed=false;
  const mount=hd=>{if(disposed||!dialog.isConnected)return;for(const p of panes){const id=p.dataset.view;if(id==='crediti'||id==='energia')createCrew(dialog,p,slug,id,pageCache,clean,hd?.[id]||null);}};
  if(['ombra','metallo','ghiaccio','vento','fuoco','terra','gravita'].includes(slug))void loadR158Crew(slug).then(mount);else mount(null);
- const dispose=()=>{disposed=true;for(const fn of clean)fn();pageCache.clear();delete dialog.dataset.r134Crews;};
+ const dispose=()=>{disposed=true;for(const fn of clean)fn();for(const [k,e]of pageCache)if(!luceWarmPages.has(k))e.img?.close?.();pageCache.clear();delete dialog.dataset.r134Crews;};
  dialog.addEventListener('close',dispose,{once:true});return {dispose};
 }
 
