@@ -1,0 +1,96 @@
+name: R175 Fulmine native electrical uniforms exact motion
+on:
+  push:
+    branches: [qa/r175-fulmine-costumes]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  render:
+    if: github.event.head_commit.message != 'R175 QA-only native costume artwork'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        actor: [mira,ennio]
+        group: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r175-fulmine-costumes
+      - run: |
+          curl --retry 5 --retry-all-errors --retry-delay 4 -fsSL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          python -m pip install pillow numpy scipy
+      - run: bash scripts/staging/r175-fulmine-costumes/render-fulmine-ci.sh "${{ matrix.actor }}" "${{ matrix.group }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r175-native-${{ matrix.actor }}-${{ matrix.group }}
+          path: |
+            scripts/staging/r175-fulmine-costumes/candidate/
+            scripts/staging/r175-fulmine-costumes/fulmine-group-*.json
+            scripts/staging/r175-fulmine-costumes/fulmine-group-*-review.jpg
+            scripts/staging/r175-fulmine-costumes/render.log
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      candidate: ${{ steps.commit.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/fulmine/residenti/arte/cf161
+            scripts/staging/r175-fulmine-costumes
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r175-native-*
+          path: rendered
+      - run: |
+          python -m pip install pillow numpy
+          python scripts/staging/r175-fulmine-costumes/repack-fulmine16.py rendered /tmp/new-native
+          python scripts/staging/r175-fulmine-costumes/install-r175-costumes.py /tmp/new-native dist-stage/fulmine/residenti/arte/cf161
+      - name: Commit only QA asset pages
+        id: commit
+        run: |
+          git add dist-stage/fulmine/residenti/arte/cf161
+          git -c user.email='41898282+github-actions[bot]@users.noreply.github.com' -c user.name='github-actions[bot]' commit -m 'R175 QA-only native costume artwork'
+          git push origin HEAD:refs/heads/qa/r175-fulmine-costumes
+          echo "candidate=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git ls-tree -r HEAD dist-stage/fulmine/residenti/arte/cf161 >stage-costume-blobs.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r175-native-costume-blob-map
+          path: stage-costume-blobs.txt
+  native:
+    needs: assemble
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.assemble.outputs.candidate }}
+          sparse-checkout: scripts/staging/r175-fulmine-costumes
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Actual native model contact and room QA
+        env:
+          QA_BASE: ${{ needs.assemble.outputs.candidate }}
+          R161_WIDTH: ${{ matrix.width }}
+        run: node scripts/staging/r175-fulmine-costumes/qa-native-fulmine.mjs /tmp/empty-stage qa-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r175-costume-actual-${{ matrix.width }}
+          path: qa-output/
