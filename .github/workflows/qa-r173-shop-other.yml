@@ -1,0 +1,37 @@
+name: R173 regional shop transition audit (other five)
+on:
+  push:
+    branches: [qa/r173-shop-other]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          PIN=949d27870e73807d0f558a9c0238e684300af7f8
+          REPO='https://raw.githubusercontent.com/marcoteghini1988-ai/test7'
+          QA="$REPO/${{ github.sha }}/scripts/staging/r173-shop-peer"
+          mkdir -p candidate
+          curl -fsSL --retry 7 --retry-all-errors "$QA/qa-direct.mjs" -o qa.mjs
+          curl -fsSL --retry 7 --retry-all-errors "$QA/qa-other-fixture.html" -o candidate/qa-shop-fixture.html
+          curl -fsSL --retry 7 --retry-all-errors "$QA/index-overlay.html" -o candidate/index.html
+          curl -fsSL --retry 7 --retry-all-errors "$QA/r171-visual-gate.js" -o candidate/r171-visual-gate.js
+          curl -fsSL --retry 7 --retry-all-errors "$REPO/$PIN/dist-stage/asset-map.json" -o map.json
+          R134_SHA="$PIN" QA_MAP=map.json R134_WIDTH=${{ matrix.width }} R171_CITIES='fulmine,luce,fuoco,terra,gravita' R171_MODE=candidate node qa.mjs candidate evidence
+          python - <<'PY'
+          import json
+          r=json.load(open('evidence/report.json')); print('R173_RESULT',json.dumps({'result':r['result'],'buildings':[{'city':b['city'],'allFour':b.get('allFour'),'upgrade':b.get('upgrade',{}),'stops':[m.get('settled',{}).get('stop') for m in b.get('moves',[])],'error':b.get('error')} for b in r['buildings']]})); assert r['result']=='PASS' and all(b.get('allFour') for b in r['buildings'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r173-shop-other-${{ matrix.width }}
+          path: evidence
