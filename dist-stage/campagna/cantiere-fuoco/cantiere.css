@@ -106,8 +106,8 @@ dialog.castello-scene button.castello-btn,dialog.fuoco-cantiere .fc-action,dialo
 .fuoco-cantiere .fc-hatch{position:absolute;left:39.6667%;top:59.96875%;width:20.2778%;height:12%;object-fit:fill;transform-origin:50% 0;transform:perspective(46vh) rotateX(80deg);z-index:2;pointer-events:none;backface-visibility:visible}
 .fuoco-cantiere .fc-lock{left:47%;top:58.75%;width:6%;height:4.5%;min-height:0;min-width:0;z-index:5}
 .fuoco-cantiere .fc-lift{left:36.3333%;top:59.8125%;width:27.8889%;height:4%}
-.fuoco-cantiere[data-mode=lower] .fc-lift{left:37%;top:83%;width:26%;height:12%}
-.fuoco-cantiere .fc-gem{left:43.5%;top:36.4%;width:13%;height:7%}
+.fuoco-cantiere[data-mode=lower] .fc-lift{left:32%;top:83%;width:36%;height:12%}
+.fuoco-cantiere .fc-gem{left:43.5%;top:37.1%;width:13%;height:7%}
 .fuoco-cantiere[data-mode=moving] .fc-ride-space{background:#21150e;z-index:6}
 .fuoco-cantiere[data-mode=moving] .fc-ride-space .fc-shaft{inset:0;width:100%;height:100%;object-fit:fill;transform-origin:50% 51%}
 .fc-r183-atmosphere{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
@@ -115,7 +115,7 @@ dialog.castello-scene button.castello-btn,dialog.fuoco-cantiere .fc-action,dialo
 @keyframes fc-r183-spark{0%,100%{opacity:0;transform:translate3d(0,0,0)}19%{opacity:.55}68%{opacity:.28;transform:translate3d(16px,-55px,0)}85%{opacity:0;transform:translate3d(28px,-83px,0)}}
 
 .fc-r183-return-label{display:none}
-.fuoco-cantiere[data-mode=lower] .fc-r183-return-label{display:block;position:absolute;inset:auto 0 0;padding:10px 12px;border:1px solid #d5b571;border-radius:22px;background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b);color:#fff5da;font:700 .88rem/1.1 system-ui;box-shadow:0 .2rem .32rem #0008}
+.fuoco-cantiere[data-mode=lower] .fc-r183-return-label{display:block;position:absolute;inset:auto 0 0;padding:10px 12px;white-space:nowrap;border:1px solid #d5b571;border-radius:22px;background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b);color:#fff5da;font:700 .88rem/1.1 system-ui;box-shadow:0 .2rem .32rem #0008}
 
 .fuoco-cantiere .fc-aperture{position:absolute;left:36.3333%;top:59.8125%;width:27.8889%;height:3.0625%;object-fit:fill;pointer-events:none;z-index:2;visibility:hidden}
 .fuoco-cantiere .fc-hatch{z-index:3;visibility:hidden}
@@ -125,3 +125,8 @@ dialog.castello-scene button.castello-btn,dialog.fuoco-cantiere .fc-action,dialo
 .fuoco-cantiere .fc-lock .r163-scene-lock{height:100%;width:100%;filter:drop-shadow(0 1px 2px #10070399)}
 
 .fuoco-cantiere .fc-lock::before{content:'';position:absolute;inset:-8px;pointer-events:auto}
+
+.fc-r183-atmosphere::before{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.24;animation:fc-r183-heat 4.7s ease-in-out infinite alternate}
+.fc-upper-scene .fc-r183-atmosphere::before{background:radial-gradient(ellipse 4% 12% at 8% 38%,#ff7b2566,transparent 90%),radial-gradient(ellipse 8% 7% at 9% 55%,#e6852466,transparent 95%)}
+.fc-lower-scene .fc-r183-atmosphere::before{background:radial-gradient(ellipse 13% 14% at 2% 46%,#ff74276b,transparent 90%),radial-gradient(ellipse 13% 14% at 98% 46%,#ff74276b,transparent 90%)}
+@keyframes fc-r183-heat{0%{opacity:.17}35%{opacity:.35}62%{opacity:.24}100%{opacity:.42}}
