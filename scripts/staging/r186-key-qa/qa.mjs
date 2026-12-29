@@ -176,7 +176,7 @@ try{
  assert.equal((await actual()).central,false);assert.equal((await actual()).special,null);
  // Reuse solved letters as a fixture; actual travel & item pickup via native touch.
  await code(`(()=>{w.sessionStorage.setItem('eclissi.collaudo.fulmine.decisioni.amici.v1',JSON.stringify({count:3,unlocked:true}));return true;})()`);
- await cityBuilding(city,'recupero');await safeTap('.fd-hatch',60000);
+ await cityBuilding(city,'recupero');await wait(()=>code("!!d.querySelector('.fd-room [data-fd70-speech]')"),'decision room guide mounted',30000);const guide=await touchRect('.fd-room [data-fd70-speech] .vt-resident-speech:not([hidden]) button');if(guide)await tap(guide);await sleep(650);await safeTap('.fd-hatch',60000);
  await wait(()=>code("d.querySelector('.fd-room')?.dataset.cellar==='open'"),'actual cellar arrival',120000);
  await safeTap('.fd-cellar-gem-r7',60000);await wait(async()=> (await actual()).special==='trovato','persisted special fragment',15000);await capture('01-fragment-collected');
  await safeTap('.fd-cellar-stairs-r7',60000);await safeTap('.r39-exit',120000);await wait(()=>code("!d.querySelector('.fd-room[open]')"),'return to city',45000);
