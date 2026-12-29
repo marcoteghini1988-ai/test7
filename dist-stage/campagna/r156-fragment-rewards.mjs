@@ -56,6 +56,7 @@ function mount(config){const {city,dialog}=config;
  layer.hidden=true;layer.setAttribute('aria-label','Forzieri del frammento speciale');
  const isActive=()=>{try{return !dead&&dialog?.isConnected&&dialog.open!==false&&cfg.host?.isConnected&&!!cfg.active?.()&&visible(cfg.host);}catch{return false;}};
  const busy=()=>working||receiving||!!overlay;
+ const claimed=i=>{try{return window.frameElement?.fragmentWallet?.isClaimed?.(i===0?'prisms':'pack')===true}catch{return false}};
  for(let i=0;i<2;i++){
   const chest=btn('r156-fragment-chest','',()=>open(i),i===0?'Apri il forziere dei Prismi':'Apri il forziere del pacchetto '+TITLES[city]);chest.dataset.kind=i===0?'prisms':'pack';chest.dataset.open='false';
   const c=n('canvas','r156-chest-art');c.setAttribute('aria-hidden','true');chest.append(c);layer.append(chest);chests.push(chest);canvases.push(c);
@@ -79,8 +80,8 @@ function mount(config){const {city,dialog}=config;
   const show=(current||retained)&&ready;layer.hidden=!show;
   if(current&&ready)layer.dataset.r156FragmentRewards=city;else delete layer.dataset.r156FragmentRewards;
   if(retained&&ready)layer.dataset.r176Retained='true';else delete layer.dataset.r176Retained;
-  chests.forEach((b,i)=>{b.dataset.open=String(opened[i]);b.disabled=!current||!ready||busy();});
-  pack.hidden=!show||!packReady||!!overlay||working||receiving;pack.disabled=!current||pack.hidden;position();
+  chests.forEach((b,i)=>{const taken=claimed(i);if(taken&&!opened[i]){opened[i]=true;if(decoded[i])paint(canvases[i],decoded[i],1);}b.dataset.open=String(opened[i]);b.dataset.claimed=String(taken);b.disabled=!current||!ready||busy()||taken;});
+  pack.hidden=!show||!packReady||!!overlay||working||receiving||claimed(1);pack.disabled=!current||pack.hidden;position();
  }
  const sizeObserver=new ResizeObserver(()=>position());
  function rebind(next){cfg=next;next.host.append(layer);sizeObserver.disconnect();sizeObserver.observe(next.host);position();refresh();}
@@ -104,7 +105,7 @@ function mount(config){const {city,dialog}=config;
   }
   display.append(n('p','f1-sample-caption',result.already?'Carte già ricevute · nessun nuovo accredito':'Carte '+TITLES[city]+' ricevute'),grid,guide,foot);o.append(display);grid.querySelector('button')?.focus({preventScroll:true});
  }
- function openPack(){if(!isActive()||!packReady||busy()||!opened[1])return;lastSource=chests[1];const o=makeOverlay('unbox'),box=label(n('section','f1-unbox unboxing'),'Apertura pacchetto '+TITLES[city]);box.dataset.stage='sealed';box.style.setProperty('--back','url("'+pub('deck-backs/neutral_starter.png')+'")');const shell=n('div','slipcase'),skin=packArt(city),tray=n('div','inner-tray'),hint=n('footer'),cancel=btn('jade-key r156-pack-cancel','Chiudi',closeOverlay);skin.classList.add('foil');tray.append(n('span','case-back'));shell.append(tray,skin);box.append(shell,hint);o.append(box,cancel);
+ function openPack(){if(!isActive()||!packReady||busy()||!opened[1]||claimed(1))return;lastSource=chests[1];const o=makeOverlay('unbox'),box=label(n('section','f1-unbox unboxing'),'Apertura pacchetto '+TITLES[city]);box.dataset.stage='sealed';box.style.setProperty('--back','url("'+pub('deck-backs/neutral_starter.png')+'")');const shell=n('div','slipcase'),skin=packArt(city),tray=n('div','inner-tray'),hint=n('footer'),cancel=btn('jade-key r156-pack-cancel','Chiudi',closeOverlay);skin.classList.add('foil');tray.append(n('span','case-back'));shell.append(tray,skin);box.append(shell,hint);o.append(box,cancel);
   function control(seal,finish){const description=seal?'Tira il sigillo a destra':'Tira il vassoio verso il basso';hint.textContent=description+' · 5 carte '+TITLES[city];const ctl=btn(seal?'seal-pull':'tray-pull','',null,description),mark=n('span',seal?'sticker':'');mark.setAttribute('aria-hidden','true');if(seal)mark.append(n('i'));else mark.textContent='↓';ctl.append(mark);let drag=null,finished=false,noClickUntil=0;
    const complete=()=>{if(finished||receiving)return;finished=true;finish();};
    ctl.addEventListener('pointerdown',e=>{e.stopPropagation();if(!e.isPrimary||e.button!==0||drag||finished)return;ctl.setPointerCapture(e.pointerId);shell.dataset.grab='true';drag={id:e.pointerId,x:e.clientX,y:e.clientY,p:0,travel:seal?Math.min(83,Math.max(52,ctl.parentElement.offsetWidth*1.40)):Math.min(112,Math.max(64,shell.getBoundingClientRect().height*.48))};});
@@ -118,7 +119,7 @@ function mount(config){const {city,dialog}=config;
   },motion.matches?30:450);});tray.append(pull);pull.focus({preventScroll:true});});tamper.append(seal);shell.append(tamper);seal.focus({preventScroll:true});
  }
  async function hinge(i){const c=canvases[i],a=decoded[i];if(opened[i]){paint(c,a,1);return true;}const ticket=++token;window.EclissiRewardFx?.chestOpen('fragment-'+city+'-'+i);return new Promise(resolve=>{let elapsed=0,last=null;function tick(now){if(dead||ticket!==token||!isActive()){resolve(false);return;}if(last!==null)elapsed+=Math.min(34,Math.max(0,now-last));last=now;let t=motion.matches?1:Math.min(1,elapsed/1080);paint(c,a,t*t*(3-2*t));if(t<1)raf=requestAnimationFrame(tick);else {opened[i]=true;resolve(true);}}raf=requestAnimationFrame(tick);});}
- async function open(i){if(!isActive()||busy()||!ready)return;lastSource=chests[i];working=true;packReady=false;refresh();const ok=await hinge(i);if(!ok||dead){working=false;refresh();return;}
+ async function open(i){if(!isActive()||busy()||!ready||claimed(i))return;lastSource=chests[i];working=true;packReady=false;refresh();const ok=await hinge(i);if(!ok||dead){working=false;refresh();return;}
   if(i===1){working=false;packReady=true;refresh();pack.firstElementChild.animate([{transform:'translateY(60%) scale(.55)',opacity:0},{transform:'translateY(0) scale(1)',opacity:1}],{duration:motion.matches?30:550,fill:'none'});window.EclissiRewardFx?.play('reveal');pack.focus({preventScroll:true});return;}
   receiving=true;const r=await claim('prisms');receiving=false;working=false;if(dead||!isActive()){refresh();return;}if(!r?.ok||r.prisms!==10){notice('Premio non disponibile. Chiudi e riprova.');return;}showPrisms(r);
  }

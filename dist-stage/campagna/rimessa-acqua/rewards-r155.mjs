@@ -9,14 +9,14 @@ const b=(cls,txt,fn,aria=txt)=>{const e=n('button',cls,txt);e.type='button';e.se
 const label=(e,v)=>{e.setAttribute('aria-label',v);return e};
 const done=(txt,fn)=>b('jade-key f1-done',txt,fn);
 export function packArtwork(){const e=n('span','rai-pack-art');e.setAttribute('aria-hidden','true');e.append(image('rai-pack-body',art('acqua-body.webp')),image('rai-pack-plaque',art('special-plaque.webp')));return e;}
-export function createIslandPrizes(dialog,{claim,closed,replay}){
+export function createIslandPrizes(dialog,{claim,closed}){
  let host=null,inspect=null,receiving=false,release=[];
  const live=h=>host===h&&h?.isConnected;
  function cleanInspect(){if(!inspect)return;const {el,source,dispose}=inspect;try{dispose?.()}catch{}el.remove();inspect=null;source?.focus({preventScroll:true});}
  function remove(){cleanInspect();for(const f of release.splice(0)){try{f?.()}catch{}}host?.remove();host=null;}
  function close(){if(receiving)return false;remove();closed?.();return true;}
  function makeHost(mode){remove();host=n('section','f1-room rai-reward-host');host.setAttribute('open','');host.dataset.presentation=mode;dialog.append(host);return host;}
- function delivery(result){return result.already?(replay?.()?'preview':'replay'):'earned';}
+ function delivery(result){return result.already?'replay':'earned';}
  function nativeFace(container,id,path,track=true){
   const wallet=window.frameElement?.rimessaWallet;if(!wallet?.canFace?.(id)||!wallet.mountFace)return null;
   try{const mounted=wallet.mountFace(container,id,path);const free=typeof mounted==='function'?mounted:typeof mounted?.unmount==='function'?()=>mounted.unmount():null;if(free&&track)release.push(free);return free}catch{return null}
@@ -56,7 +56,7 @@ export function createIslandPrizes(dialog,{claim,closed,replay}){
   }
   const tamper=n('div','tamper');const seal=control(true,()=>{tamper.remove();box.dataset.stage='tray';const pull=control(false,()=>{pack.dataset.away='true';pull.disabled=true;cancel.disabled=true;hint.textContent='Preparazione delle cinque carte…';receiving=true;setTimeout(async()=>{
    let result;try{result=await claim('pack')}catch{result=null}receiving=false;if(!live(h))return;
-   if(!result?.ok||result.cards?.length!==5){cancel.disabled=false;hint.textContent='Le carte non sono disponibili. Chiudi e riprova.';return;}showCards(result);
+   if(!result?.ok||result.cards?.length!==5||new Set(result.cards.map(c=>c.id)).size!==5||result.cards.map(c=>c.rarity).join(',')!=='Comune,Comune,Rara,Rara,Epica'){cancel.disabled=false;hint.textContent='Le carte non sono disponibili. Chiudi e riprova.';return;}showCards(result);
   },reduced.matches?30:450)});tray.append(pull);pull.focus({preventScroll:true})});tamper.append(seal);pack.append(tamper);seal.focus({preventScroll:true});
  }
  return Object.freeze({showPrisms,openPack,close,isOpen:()=>!!host,dispose:remove});

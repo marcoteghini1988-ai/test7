@@ -1,0 +1,45 @@
+name: R195 sharing keys native QA
+on:
+  push:
+    branches: ['qa/r195-sharing-rooms']
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+        cities: ['fulmine,luce,acqua,ombra,metallo','ghiaccio,vento,fuoco,terra,gravita']
+    env:
+      R190_SHA: d113b84d9bb8b8d1296980af2a35547d587779ad
+      R190_WIDTH: ${{ matrix.width }}
+      QA_CITIES: ${{ matrix.cities }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/__collaudo-storage.js
+            dist-stage/campagna/share-key.webp
+            dist-stage/campagna/cantiere-fuoco/cantiere.js
+            dist-stage/campagna/cantiere-masse-erranti/scene.js
+            dist-stage/campagna/cantiere-metallo/cantiere.js
+            dist-stage/campagna/custode-ombra/custode.js
+            dist-stage/campagna/ghiaccio-interni/salvage/scene.js
+            dist-stage/campagna/r156-fragment-rewards.mjs
+            dist-stage/campagna/rimessa-acqua/rewards-r155.mjs
+            dist-stage/campagna/rimessa-acqua/rimessa.mjs
+            dist-stage/campagna/scelte-luce/scene.js
+            dist-stage/campagna/terra-interiors/other.js
+            dist-stage/campagna/vento-interni/salvage.js
+            dist-stage/fulmine/decisioni/scene.js
+            tools/r195-sharing-rooms.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/r195-sharing-rooms.mjs . qa-r195-sharing
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r195-sharing-${{ matrix.width }}-${{ strategy.job-index }}
+          path: qa-r195-sharing
