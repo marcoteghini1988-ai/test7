@@ -1,0 +1,34 @@
+{
+  "reader": {
+    "meshComponents": [
+      43512,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "vertices": 43592,
+    "routeFrames": 100,
+    "maxLegBoneLengthError": 6.748485570362561e-08,
+    "ankleTargetsOverPoint005BodyHeights": 0,
+    "maxAdjacentPlantedAnkleScreenDriftPerRoomHeight": 0.0007304208673906684,
+    "maxScreenDriftPixels852": 0.6223185790168495
+  },
+  "tech": {
+    "meshComponents": [
+      39764
+    ],
+    "vertices": 39764,
+    "routeFrames": 116,
+    "maxLegBoneLengthError": 1.1532793434132493e-07,
+    "ankleTargetsOverPoint005BodyHeights": 0,
+    "maxAdjacentPlantedAnkleScreenDriftPerRoomHeight": 0.00043590647240709723,
+    "maxScreenDriftPixels852": 0.37139231449084686
+  }
+}
