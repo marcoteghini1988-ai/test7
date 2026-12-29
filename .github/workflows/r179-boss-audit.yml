@@ -1,0 +1,28 @@
+name: R179 independent actual boss visual audit stage24
+on:
+  push:
+    branches: [qa/r179-boss-audit]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [fulmine,luce,acqua,ombra,metallo,ghiaccio,vento,gravita,terra]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=65fb1f74a3e7bbefae8f31fb5a1cf039c517cbfe
+          mkdir -p candidate
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r179-boss-audit/qa.mjs" -o qa.mjs
+          R134_SHA="$PIN" R134_WIDTH=393 R158_CITY=${{ matrix.city }} node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r179-boss-${{ matrix.city }}-393
+          path: evidence
