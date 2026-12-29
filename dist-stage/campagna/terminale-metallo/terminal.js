@@ -286,7 +286,7 @@ function open({onClose}={}){
  gemButton.append(gem);clueButton.append(clue);treasure.append(gemButton,clueButton);scene.append(treasure);
  
  const caption=node('p','term-caption');caption.setAttribute('role','status');
- const retry=btn('term-btn term-replay','Ripeti la prova senza cambiare progressi o ricompense','Ripeti prova');retry.title='Ripeti la sequenza senza modificare i progressi salvati';d.append(world,top,caption,retry,speechBox);document.body.append(d);
+ const retry=btn('term-btn term-replay','Ripeti la prova senza cambiare progressi o ricompense','Ripeti prova');retry.title='Ripeti la sequenza senza modificare i progressi salvati';d.append(world,top,caption,speechBox);document.body.append(d);
  const fx=effects();let observer=null;
  try{
   const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;
@@ -304,7 +304,7 @@ function open({onClose}={}){
   const baseSrc=url('sala-'+(index+1));if(base.src!==baseSrc)base.src=baseSrc;
   const personSrc=url(reduce.matches?'custode-'+(index+1):'r162-custode-'+(index+1)+'-motion');if(person.src!==personSrc)person.src=personSrc;
   gate.hidden=index!==0;crane.hidden=index===0;block.hidden=index!==1||done;
-  container.hidden=index!==2;container.disabled=busy||!done||openedChest;
+  container.hidden=index!==2;container.disabled=busy||!done||openedChest;container.setAttribute('aria-label',openedChest?(both?'Contenitore vuoto':'Contenitore aperto'):'Apri il contenitore');
   cargo.src=url(openedChest?'r162-contenitore-vuoto':'contenitore-chiuso');
   actor.hidden=false;actor.disabled=true;actor.setAttribute('aria-label','Parla con '+g.name);
   path.hidden=busy||!done||index===2;path.setAttribute('aria-label','Entra nella sala '+(index+2));

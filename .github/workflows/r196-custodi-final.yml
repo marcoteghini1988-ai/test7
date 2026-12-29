@@ -1,0 +1,40 @@
+name: R196 landmark real-HUD reward QA
+on:
+  push:
+    branches: ['qa/r196-custodi-final']
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+        group: [a, b]
+    env:
+      R134_SHA: fae4db9bcadb79e5a3bdc3662634feacf2b3c036
+      R134_WIDTH: ${{ matrix.width }}
+      R196_GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/r196-custodi-final.mjs
+            dist-stage/fulmine/torre/scene.js
+            dist-stage/campagna/loggia/loggia.js
+            dist-stage/campagna/castello/castello.js
+            dist-stage/campagna/specchi/casa.js
+            dist-stage/campagna/pendolo-due-cieli/scene.js
+            dist-stage/campagna/terminale-metallo/terminal.js
+            dist-stage/campagna/braciere/braciere.js
+            dist-stage/campagna/terra-interiors/other.js
+            dist-stage/campagna/vento-interni/landmark.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/r196-custodi-final.mjs dist-stage qa-r196
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r196-landmark-${{ matrix.width }}-${{ matrix.group }}
+          path: qa-r196
