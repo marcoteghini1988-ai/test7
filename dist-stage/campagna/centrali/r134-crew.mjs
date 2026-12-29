@@ -58,11 +58,14 @@ const P={
   crediti:{x:[.189,.401,.611,.82],floor:.686,control:.599,role:'regolatori della pressione'},
   energia:{x:[.188,.405,.620,.828],floor:.621,control:.546,rail:[[.065,.925,.578,.584],[.065,.925,.596,.602],[.065,.925,.613,.621]],role:'telai esterni delle turbine'}},
  fuoco:{
-  crediti:{x:[.209,.405,.603,.798],floor:.735,control:.643,role:'valvole dei crogioli'},
-  energia:{x:[.190,.401,.610,.820],floor:.672,control:.596,rail:[[.065,.925,.626,.632],[.065,.925,.645,.650],[.065,.925,.663,.670]],role:'condotti termici sul camminamento'}},
+  // R172: physical new refractory brick furnace controls and flat lava hall.
+  crediti:{x:[.201,.406,.608,.808],floor:.735,control:.643,role:'volanti dei quattro crogioli in basalto'},
+  energia:{x:[.190,.403,.615,.825],floor:.677,control:.608,rail:[],foreground:'fuoco-r172-energia-foreground.webp',role:'flange dei regolatori termici sulla passerella'}},
  terra:{
-  crediti:{x:[.188,.401,.606,.817],floor:.686,control:.608,rail:[[.073,.920,.644,.649],[.073,.920,.663,.668],[.073,.920,.679,.685]],role:'telai delle vene minerali'},
-  energia:{x:[.175,.396,.615,.834],floor:.731,control:.637,role:'valvole geotermiche'}},
+  // R172: mineral chambers carved into rock; touch actual upper valve flange,
+  // stand on the real deck; separate true brass rail alpha (not room strips).
+  crediti:{x:[.190,.403,.610,.821],floor:.688,control:.615,rail:[],foreground:'terra-r172-crediti-foreground.webp',role:'flange delle valvole dei depositi minerali'},
+  energia:{x:[.164,.387,.612,.834],floor:.731,control:.637,role:'condotti geotermici verticali sotto i cristalli'}},
  gravita:{
   crediti:{x:[.211,.405,.605,.800],floor:.662,control:.589,rail:[],foreground:'gravita-real-brass-rail',role:'regolatori dei contrappesi'},
   energia:{x:[.162,.385,.611,.836],floor:.700,control:.628,rail:[[.065,.93,.645,.652],[.065,.93,.666,.672],[.065,.93,.692,.699]],role:'camere di massa sospesa'}},
@@ -267,7 +270,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
   let px=tx-(tip[0]/160-.5)*cow;
   const left=(v.left-r.left)/W+.037,right=(v.right-r.left)/W-.037;
   px=clamp(px,Math.max(.045,left),Math.min(.955,right));
-  return {x:px,y:foot,h,tx,ty,slot,kind,role:pr.role,zone:waterHD&&id==='energia'?'passerella posteriore rialzata':pr.rail?'passerella':'pavimento'};
+  return {x:px,y:foot,h,tx,ty,slot,kind,role:pr.role,zone:waterHD&&id==='energia'?'passerella posteriore rialzata':(pr.rail?.length||pr.foreground)?'passerella':'pavimento'};
  }
  // R147 Luce aisle: start on the painted dry paving to the side of
  // the modules, rather than materialising on top of the selected machine.
@@ -344,6 +347,10 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
    };
    if(roomImg.complete&&roomImg.naturalWidth)draw();else roomImg.addEventListener('load',draw,{once:true});return;
   }
+  if(pr?.foreground?.endsWith('-r172-energia-foreground.webp')||pr?.foreground?.endsWith('-r172-crediti-foreground.webp')){
+   const im=new Image();im.src=new URL('../arte/'+pr.foreground,base).href;im.alt='';im.draggable=false;im.className='r134-rail-strip';im.dataset.r172NativeRail='true';
+   const style=getComputedStyle(roomImg);im.style.setProperty('object-fit',style.objectFit||'fill','important');im.style.setProperty('object-position',style.objectPosition||'center','important');layer.append(im);return;
+  }
   for(const [x0,x1,y0,y1] of strips){
    const im=new Image();im.src=src;im.alt='';im.draggable=false;im.className='r134-rail-strip';
    im.style.clipPath='inset('+y0*100+'% '+(1-x1)*100+'% '+(1-y1)*100+'% '+x0*100+'%)';layer.append(im);
@@ -377,7 +384,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
   // The Ombra worker inspects only powered deposits and never idles in
   // the empty area at the opposite end of the hall. Upgrades continue to
   // override this route and use the native tool action on the next cell.
-  const ombraSteps=(slug==='ombra'||(slug==='vento'&&id==='crediti'))?Array.from({length:lv},(_,j)=>geo((slot+j)%lv)).filter(Boolean).flatMap(site=>[move(site),action(level()>0?'work':'idle',site,level()>0?undefined:2200),action('idle',site,700)]):null;
+  const ombraSteps=(slug==='ombra'||slug==='fuoco'||slug==='terra'||(slug==='vento'&&id==='crediti'))?Array.from({length:lv},(_,j)=>geo((slot+j)%lv)).filter(Boolean).flatMap(site=>[move(site),action(level()>0?'work':'idle',site,level()>0?undefined:2200),action('idle',site,700)]):null;
   const steps=ombraSteps|| (waterHD?(id==='energia'?[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),action('idle',target,1000)]:[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),...(lv>1?[move(destination),action('work',destination)]:[]),action('idle',lv>1?destination:target,700)]):[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),move(visit),action(lv>1?'work':'idle',visit,lv>1?undefined:1200),move(target),action('idle',target,400)]);
   if((slug==='luce'||waterHD)&&entryPending){
    layer.dataset.r147Entry='aisle';
