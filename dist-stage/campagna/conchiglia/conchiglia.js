@@ -225,7 +225,7 @@ function open({onClose,eco,reward,onUpdate}={}){
  const boat=ownsWaterKey(),roomCount=4;let index=0,st=read(),busy=false,dead=false,steps=[],timer=0,swipe=null,drag=null,mode='',watches=null, voyage=null,frameId=0,receipts=readReceipts();
  function readReceipts(){try{const a=JSON.parse(localStorage.getItem(RECEIPT_KEY)||'[]');if(!Array.isArray(a))return [];if(a[1]?.cards?.some(c=>c.reserved||!c.id))delete a[1];if(a[0]?.preview||/anteprima|preview/i.test(a[0]?.note||''))delete a[0];return a;}catch{return [];}}
  function remember(i,result){receipts[i]=result;try{localStorage.setItem(RECEIPT_KEY,JSON.stringify(receipts));}catch{}}
- if(boat){st[1]=boatProgress();if(st[1]>0)write(st,true);}
+ st[1]=boat?boatProgress():0;if(boat&&st[1]>0)write(st,true);
  const d=n('dialog','cc-scena');d.id='camera-della-conchiglia';d.setAttribute('aria-label','Camera della Conchiglia');
  const world=n('div','cc-world'),rail=n('div','cc-rail');world.append(rail);
  const hdr=n('header','cc-top'),exit=b('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML=icon;
@@ -255,7 +255,7 @@ function open({onClose,eco,reward,onUpdate}={}){
   subtitle.textContent=rooms[index][0];rail.style.setProperty('--shift',(-100*index)+'%');
   for(const [i,s] of steps.entries()){
    const phase=st[i];s.el.inert=i!==index;s.el.dataset.phase=String(phase);
-   s.key.hidden=phase!==0;s.seat.disabled=phase!==0;
+   s.key.hidden=phase!==0||(i===1&&!boat);s.seat.disabled=phase!==0||(i===1&&!boat);
    s.shore.hidden=phase<1;s.shore.disabled=busy||phase===0||(i===1&&phase>=2);
    s.shore.setAttribute('aria-label',phase>=2?'Rivedi ricompensa':'Apri il baule');
    s.foil.hidden=i!==1||phase<2||(busy&&s.el.dataset.motion!=='premio');s.foil.disabled=i!==1||phase<2||busy;
@@ -263,19 +263,19 @@ function open({onClose,eco,reward,onUpdate}={}){
    s.glint.hidden=phase===0||phase!==1||reduced.matches;
    if(phase>0&&(!voyage||voyage.i!==i))suit(s,floatAt(performance.now(),i));
   }
-  [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;const blocked=i===3&&!eco?.status()?.level;a.classList.toggle('cc-step-closed',blocked);if(i===3)a.setAttribute('aria-label',blocked?'Chiusa Profonda · ricostruisci la Centrale':'Vai a Chiusa Profonda');});
+  [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;const blocked=i===3&&!eco?.plantDeposits?.snapshot()?.active;a.classList.toggle('cc-step-closed',blocked);if(i===3)a.setAttribute('aria-label',blocked?'Chiusa Profonda · ricostruisci la Centrale':'Vai a Chiusa Profonda');});
   const s=st[index];
-  hint.textContent=index===1?(s?'Frammento speciale inserito':boat?'Frammento speciale dell’approdo':'Frammento speciale di prova'):('Frammenti comuni · '+st.filter((x,i)=>i!==1&&x===0).length);
-  say(s===0?(index===1&&boat?'Trascina il frammento dell’approdo nell’incavo nella roccia.':'Trascina il frammento di prova nell’incavo nella roccia.'):s===1?'Il fiume ha portato il baule alla passerella. Toccalo per aprirlo.':s===2&&index===1?'Tocca il pacchetto uscito dal baule per aprirlo.':s===3?'Tocca il premio per rivederlo.':'');
+  hint.textContent=index===1?(s?'Frammento speciale inserito':boat?'Frammento speciale dell’approdo':'Frammento speciale da recuperare'):('Frammenti comuni · '+st.filter((x,i)=>i!==1&&x===0).length);
+  say(s===0?(index===1?(boat?'Trascina il frammento dell’approdo nell’incavo nella roccia.':'Recupera il frammento speciale alla Rimessa delle Imbarcazioni.'):'Trascina il frammento nell’incavo nella roccia.'):s===1?'Il fiume ha portato il baule alla passerella. Toccalo per aprirlo.':s===2&&index===1?'Tocca il pacchetto uscito dal baule per aprirlo.':s===3?'Tocca il premio per rivederlo.':'');
  }
  function go(i){
   if(dead||busy||mode==='pack'||packInspect||i<0||i>3||i===index)return;
   if(mode==='receipt')hide();
-  if(i===3&&!eco?.status()?.level){say('Ricostruisci la Centrale per accedere.');return;}
+  if(i===3&&!eco?.plantDeposits?.snapshot()?.active){say('Ricostruisci la Centrale per accedere.');return;}
   index=i;refresh();
  }
  const pick=(which)=>{
-  if(dead||which!==index||busy||st[which]||which===3&&!eco?.status()?.level)return;
+  if(dead||which!==index||busy||st[which]||which===1&&!boat||which===3&&!eco?.plantDeposits?.snapshot()?.active)return;
   st[which]=1;busy=true;write(st,boat);window.__eclissiR84RegionalPhysical?.fire(d,'acqua','fragment-seat',.50);
   voyage={i:which,start:performance.now()};
   const place=steps[which];place.el.dataset.motion='sale';suit(place,phaseAt(0,which));
@@ -289,14 +289,14 @@ function open({onClose,eco,reward,onUpdate}={}){
   },reduced.matches?50:545);
  };
  function bindKey(key,seat,i){
+  let armed=false;
   const done=(e,isCancel)=>{if(!drag||drag.id!==e.pointerId)return;const moved=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6;const s=seat.getBoundingClientRect();const hit=!isCancel&&e.clientX>=s.left-14&&e.clientX<=s.right+14&&e.clientY>=s.top-14&&e.clientY<=s.bottom+14;
-   drag=null;key.removeAttribute('data-preso');key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)pick(i);else if(!isCancel&&moved)say('Il frammento non combacia: portalo al centro dell’incavo.');};
+   drag=null;key.removeAttribute('data-preso');key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)pick(i);else if(!isCancel&&!moved){armed=true;key.setAttribute('aria-pressed','true');}else if(!isCancel&&moved)say('Il frammento non combacia: portalo al centro dell’incavo.');};
   key.addEventListener('pointerdown',e=>{if(e.button!==0||drag||i!==index||st[i])return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId);key.dataset.preso='';});
   key.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px');});
   key.addEventListener('pointerup',e=>done(e,false));
   key.addEventListener('pointercancel',e=>done(e,true));key.addEventListener('lostpointercapture',e=>done(e,true));
-  let armed=false;
-  key.addEventListener('click',e=>{if(st[i]||busy)return;armed=!armed;key.setAttribute('aria-pressed',String(armed));say(armed?'Frammento selezionato. Tocca l’incavo nella roccia.':'Trascina il frammento nell’incavo nella roccia.');});
+  key.addEventListener('click',e=>{if(st[i]||busy)return;armed=true;key.setAttribute('aria-pressed',String(armed));say(armed?'Frammento selezionato. Tocca l’incavo nella roccia.':'Trascina il frammento nell’incavo nella roccia.');});
   seat.addEventListener('click',()=>{if(armed){armed=false;key.setAttribute('aria-pressed','false');pick(i);}});
  }
  const hide=()=>{if(d.dataset.r160Settling)return;removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
@@ -464,7 +464,7 @@ function open({onClose,eco,reward,onUpdate}={}){
   el.dataset.premio=i===0?'carta':i===1?'pacchetto':'risorse';el.dataset.contenitore='baule';
   glint.append(im('',shorePics[0]));
   const railCopies=['sopra','pilastro','sotto'].map(p=>im('cc-front-rail cc-rail-'+p,art('sala-'+num)));
-  const key=b('cc-key','Frammento '+kind+' di prova'),seat=b('cc-seat','Incavo per frammento '+kind);
+  const key=b('cc-key','Frammento '+kind),seat=b('cc-seat','Incavo per frammento '+kind);
   key.append(shard(kind,false));seat.append(shard(kind,true));
   const shut=b('cc-shore','Apri il baule');
   const body=(cls,name)=>{const a=n('span','cc-treasure '+cls);a.append(im('cc-dry',name),im('cc-wet',name));return a;};

@@ -1,0 +1,44 @@
+name: R195 regional locks native QA
+on:
+  push:
+    branches: ['qa/r195-campaign-locks']
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch candidate sources
+        shell: bash
+        run: |
+          set -eu
+          base=https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
+          mkdir -p "$(dirname 'dist-stage/campagna/terra-interiors/locks.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/terra-interiors/locks.js" -o 'dist-stage/campagna/terra-interiors/locks.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/suggelli-ombra/scene.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/suggelli-ombra/scene.js" -o 'dist-stage/campagna/suggelli-ombra/scene.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/vento-interni/locks.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/vento-interni/locks.js" -o 'dist-stage/campagna/vento-interni/locks.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/cassaforte-gravita/scene.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/cassaforte-gravita/scene.js" -o 'dist-stage/campagna/cassaforte-gravita/scene.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/dischi-rame/scene.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/dischi-rame/scene.js" -o 'dist-stage/campagna/dischi-rame/scene.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/territorio.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/territorio.js" -o 'dist-stage/campagna/territorio.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/ghiaccio-interni/locks/scene.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/ghiaccio-interni/locks/scene.js" -o 'dist-stage/campagna/ghiaccio-interni/locks/scene.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/conchiglia/conchiglia.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/conchiglia/conchiglia.js" -o 'dist-stage/campagna/conchiglia/conchiglia.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/conchiglia/preziosi.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/conchiglia/preziosi.js" -o 'dist-stage/campagna/conchiglia/preziosi.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/prismi/scene.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/prismi/scene.js" -o 'dist-stage/campagna/prismi/scene.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/caveau-metallo/scene.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/caveau-metallo/scene.js" -o 'dist-stage/campagna/caveau-metallo/scene.js'
+          mkdir -p "$(dirname 'scripts/staging/r195-campaign-locks-qa.mjs')"; curl --retry 5 --retry-all-errors -fsSL "$base/scripts/staging/r195-campaign-locks-qa.mjs" -o 'scripts/staging/r195-campaign-locks-qa.mjs'
+      - name: Run actual regional doors
+        env:
+          R190_SHA: ${{ github.sha }}
+          R190_WIDTH: ${{ matrix.width }}
+        run: node scripts/staging/r195-campaign-locks-qa.mjs . qa-locks
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r195-locks-${{ matrix.width }}
+          path: qa-locks
+          if-no-files-found: warn

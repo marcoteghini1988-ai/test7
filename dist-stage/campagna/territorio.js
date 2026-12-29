@@ -573,7 +573,7 @@
  function readLucePrismi(){try{return JSON.parse(localStorage.getItem(lucePrismiLocks)||'{}')||{};}catch{return {};}}
  const isLuceCentralOnline=()=>eco?.lucePlant?.snapshot()?.active===true;
  const lucePrismiWallet=Object.freeze({
-  commonFragments(){const used=Object.values(readLucePrismi()).filter(v=>v==='comune').length;return Math.max(0,[1,2,3].filter(id=>earnedLuceStars[id]>=3).length-used);},
+  commonFragments(){const used=Object.values(readLucePrismi()).filter(v=>v==='comune').length;return Math.max(0,3-used);},
   lockOpen(id){return Object.hasOwn(readLucePrismi(),id);},
   openLock(id,kind){
    if(!['sinistra','centro','destra','quarta'].includes(id)||kind!==(id==='quarta'?'speciale':'comune'))return {ok:false};
@@ -670,8 +670,8 @@
      jade.hide();stage.hidden=true;plate.hidden=true;return;
    }
    if(slug==='luce'&&arenaStage()&&it.id==='locks'&&window.LuceQuattroPrismi){
-     const openPrismi=(preview=false,startIndex=0)=>{
-       const opts={wallet:lucePrismiWallet,eco,centralOnline:isLuceCentralOnline,preview,startIndex,switchPreview:openPrismi,
+     const openPrismi=()=>{
+       const opts={wallet:lucePrismiWallet,eco,centralOnline:isLuceCentralOnline,
           onUpdate:()=>{refreshEconomy();updateMarkers();},
           onClose:()=>{sceneToMap();choose('building',it.id,true,false);}};
        if(!window.LuceQuattroPrismi.open(opts))return false;
