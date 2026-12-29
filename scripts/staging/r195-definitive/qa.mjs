@@ -228,6 +228,11 @@ try{
  assert.equal((await receipt()).claimedRewards.length,after.claimedRewards.length);await capture('10-claimed-no-replay');
  await safeTap('.f1-return');await wait(()=>code("!d.querySelector('.f1-room[open]')"),'exit locks');
  }
+
+ // QA-only fixture: equip a complete official 40-card deck before real boss battle, never set victories or unlocks.
+ const battleFixture=["weapon-base-ionic-01","weapon-base-ionic-02","weapon-base-ionic-03","weapon-base-ionic-04","weapon-base-ionic-01-rarity-r","weapon-base-ionic-02-rarity-r","weapon-base-ionic-03-rarity-r","weapon-base-ionic-01-rarity-e","weapon-base-ionic-02-rarity-e","weapon-base-ionic-03-rarity-e","weapon-base-ionic-04-rarity-e","weapon-base-ionic-04","energy-ionic","energy-ionic","energy-ionic","energy-ionic","energy-plasma","energy-plasma","energy-refrigerant","energy-refrigerant","strategy-01","strategy-01","strategy-02","strategy-02","strategy-06","strategy-06","strategy-07","strategy-07","strategy-09","strategy-09","counter-d01-c","counter-d01-c","counter-d06-c","counter-d06-c","counter-d14-c","counter-d14-c","counter-d17-c","counter-d17-c","counter-d23-c","counter-d23-c"];
+ assert.equal(battleFixture.length,40);
+ await ev('(()=>{const key="eclissi_fleet_collection_v2",v=JSON.parse(localStorage.getItem(key)||"{}"),deck='+JSON.stringify(battleFixture)+';v.schema=4;v.owned=v.owned||{};for(const id of new Set(deck))v.owned[id]=Math.max(v.owned[id]||0,deck.filter(x=>x===id).length);v.village=v.village||{};v.village.savedDecks=[deck,null,null];v.village.activeDeckSlot=0;localStorage.setItem(key,JSON.stringify(v));return true})()');
  // Actual boss is reachable without an invented preboss win.
  await cityBuilding(city,'arena');await wait(()=>code("!!d.querySelector('.fa-room[open],.fa-stage[open],dialog[open] .fa-commands')"),'actual arena',30000);
  assert.equal((await actual()).wins,0);assert.equal((await actual()).boss,false);
