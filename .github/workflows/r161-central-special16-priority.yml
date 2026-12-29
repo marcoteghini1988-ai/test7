@@ -28,7 +28,7 @@ jobs:
           node-version: 22
       - name: Native HD water/light work and both deposit upgrades
         env:
-          QA_BASE: 84b74923d3d10e3b14e74d2a8b196b0e65625f14
+          QA_BASE: 80bcbf792104d3478f67418299f3ccfa50496a36
           R158_CITY: ${{ matrix.city }}
           R158_WIDTH: ${{ matrix.width }}
           R157_WIDTH: ${{ matrix.width }}
