@@ -216,3 +216,22 @@
 
 /* R112 puzzle geometry */
 .gv-scena .gv-key{top:clamp(65%,81%,calc(100% - 118px));}
+
+/* R174 Gravità landing deck. A physical illustrated pedestal sits on the existing stone floor.
+   One unscaled body and fixed bottom datum from first pixel to fully landed/hinged open. */
+.gv-frame .gv-r174-dais{position:absolute;left:50%;top:80.4%;width:61%;height:auto;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 5px 4px #0009);z-index:0;}
+.gv-frame .gv-r174-field{position:absolute;left:50%;top:75%;width:42%;height:44%;transform:translate(-50%,-100%);opacity:0;pointer-events:none;z-index:1;background:linear-gradient(to top,#9f75e94d,transparent 90%);mask-image:linear-gradient(to right,transparent,#000 22%,#000 78%,transparent);}
+.gv-pane[data-motion=arrive] .gv-r174-field{animation:gv-r174-field 2.4s ease both;}
+@keyframes gv-r174-field{0%{opacity:0}18%,60%{opacity:.63}100%{opacity:0}}
+.gv-frame .r4-delivery{clip-path:none;z-index:3;}
+.gv-pane .gv-frame button.gv-cart{top:var(--r4-lip);left:50%;width:44%;aspect-ratio:422/429;height:auto;transform:translate(-50%,-100%);transform-origin:50% 100%;clip-path:none!important;filter:none;}
+.gv-pane[data-motion=arrive] .gv-frame button.gv-cart{animation:gv-r174-descend 2.4s cubic-bezier(.30,.09,.16,1) both;}
+@keyframes gv-r174-descend{0%{top:-1%;transform:translate(-50%,-100%)}100%{top:var(--r4-lip);transform:translate(-50%,-100%)}}
+.gv-pane .gv-frame .gv-cart::before{display:none!important;}
+.gv-pane .gv-frame .gv-cart img:is(.gv-cart-img,.gv-cart-open){height:100%;width:100%;bottom:0;object-fit:contain;object-position:center bottom;filter:none;}
+.gv-pane[data-motion=open] .gv-frame .gv-cart-open{animation:none!important;opacity:0;}
+.gv-pane[data-motion=open] .gv-frame .gv-cart-img{animation:none!important;opacity:1;}
+.gv-pane .gv-frame .gv-cart .gv-r174-chest{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:center bottom;pointer-events:none;opacity:0;filter:drop-shadow(0 2px 2px #0005);}
+.gv-pane .gv-frame .gv-cart[data-r174-ready=true] .gv-r174-chest{opacity:1;}
+.gv-pane .gv-frame .gv-cart[data-r174-ready=true] img:is(.gv-cart-img,.gv-cart-open){visibility:hidden!important;}
+@media(prefers-reduced-motion:reduce){.gv-pane[data-motion=arrive] .gv-frame button.gv-cart,.gv-pane[data-motion=arrive] .gv-r174-field{animation:none!important}}
