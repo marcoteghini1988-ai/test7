@@ -1,0 +1,80 @@
+{
+  "terra-3": {
+    "sourceSha256": "1665c59dca98e072e98654062ef0be3f8c4b83721dbd61c85a4a71e114cb95d4",
+    "assetSha256": "179030d237955ef5cbb9501ac8367748fca20552fd868f65d51206b37f345058",
+    "size": [
+      421,
+      1024
+    ],
+    "frames": 41,
+    "periodMs": 5696,
+    "belowHeadDelta": 0,
+    "maxHeadMeanAbsDiff": 12.918,
+    "bytes": 1931558
+  },
+  "terra-2": {
+    "sourceSha256": "7b71b19539c4be9c5007956590831efe5b7074c1d1086352cf150f04861d862f",
+    "assetSha256": "e3ab1ef78c589f43ffa3ea04b390154363a1b4f53d231cbfce71bf73ef2562ae",
+    "size": [
+      403,
+      1024
+    ],
+    "frames": 41,
+    "periodMs": 5236,
+    "belowHeadDelta": 0,
+    "maxHeadMeanAbsDiff": 9.363,
+    "bytes": 2328302
+  },
+  "terra-1": {
+    "sourceSha256": "7ba4a78ba79b988249a7cde9542223a6b268e25b40644eb7363f85fd2fa97feb",
+    "assetSha256": "6908586778cfa696e48da0edac91422df0b1b8977b5ba0711b49ea6cd9f6e4e1",
+    "size": [
+      459,
+      1024
+    ],
+    "frames": 41,
+    "periodMs": 4776,
+    "belowHeadDelta": 0,
+    "maxHeadMeanAbsDiff": 13.015,
+    "bytes": 2879118
+  },
+  "gravita-3": {
+    "sourceSha256": "edfadfd74f71f307677f3a7fd4865a7bc267568869316ba5ca55ed8391ee98af",
+    "assetSha256": "dd1d74d669b47f4c4b5188202b37eaa59b5b174fb4ece24e8de3954a0d56c02f",
+    "size": [
+      455,
+      1024
+    ],
+    "frames": 41,
+    "periodMs": 5696,
+    "belowHeadDelta": 0,
+    "maxHeadMeanAbsDiff": 7.982,
+    "bytes": 1487750
+  },
+  "gravita-1": {
+    "sourceSha256": "7507d9c2020fbd3855ab6d3ba16b187ce0ba17f71b8af28f054877e406072f1f",
+    "assetSha256": "0fb7488575e503ac5fd7a1f574e24b579a6c71e8fd9919ab5572f4d13eb151dc",
+    "size": [
+      441,
+      1024
+    ],
+    "frames": 41,
+    "periodMs": 4776,
+    "belowHeadDelta": 0,
+    "maxHeadMeanAbsDiff": 8.104,
+    "bytes": 1825144
+  },
+  "gravita-2": {
+    "sourceSha256": "1490f46b46ad104bb8d053dd314e2f2500bcb9fbeb3084ba107672e49960b946",
+    "assetSha256": "8ff9956d817d4fb587a63ef2f0567593c85ef073400a603ddfec24cc4d3d63d1",
+    "size": [
+      426,
+      1024
+    ],
+    "frames": 41,
+    "periodMs": 5236,
+    "belowHeadDelta": 0,
+    "maxHeadMeanAbsDiff": 7.217,
+    "bytes": 1927942
+  }
+}
