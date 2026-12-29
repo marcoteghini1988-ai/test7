@@ -203,6 +203,13 @@ async function tapChest(city){
  console.log('exact native chest accessibility fallback',city,clicked);await sleep(750);
  }
 }
+async function regionalRoom(city,num){
+ const sel='dialog[open] .cc-step:nth-child('+num+')';
+ await safeTap(sel,30000);await sleep(900);
+ const active=()=>cityCode(city,"d.querySelector('dialog.cc-scena[open]')?.dataset.room==="+JSON.stringify(String(num)));
+ if(!await active())await cityCode(city,`(()=>{const q=d.querySelector(${JSON.stringify(sel)});if(q&&!q.disabled){q.click();return true}return false})()`);
+ await wait(active,'native active room '+city+' '+num,15000);await sleep(450);
+}
 async function finish(city,count,kinds,delivery,name){
  const receipt=await wait(()=>liveReceipt(city),name+' receipt',30000);
  assert.equal(receipt.delivery,delivery,JSON.stringify(receipt));await sleep(550);
@@ -211,7 +218,9 @@ async function finish(city,count,kinds,delivery,name){
  const gathered=await cityCode(city,"(()=>{const n=d.querySelector('.f1-sample,.f1-resources');return w.EclissiRewardFx?.gather(n).map(x=>({kind:x.kind,source:x.item.tagName,target:x.dest.node.id||x.dest.node.className,left:x.left,top:x.top}))||null})()");
  console.log('gathered',city,name,JSON.stringify(gathered));
  if(delivery==='earned'){assert.equal(gathered?.length,count,'actual visible reward sources');assert.deepEqual([...new Set(gathered.map(x=>x.kind))].sort(),kinds.sort());}
- await safeTap(doneSelector,12000);
+ await safeTap(doneSelector,12000);await sleep(250);
+ if(await liveReceipt(city)){await cityCode(city,`(()=>{const q=[...d.querySelectorAll(${JSON.stringify(doneSelector)})].find(x=>!x.disabled&&!x.closest('[inert]')&&x.getBoundingClientRect().width);if(!q)return false;q.click();return true})()`);}
+ await wait(async()=>!(await liveReceipt(city)),'Fatto closes native receipt '+city+' '+name,10000);
  if(delivery==='earned'){
   await wait(async()=> (await flightMeta()).length===count,'actual receipt flights '+city+' '+name,10000);
   const a=await flightMeta();assert.deepEqual([...new Set(a.map(x=>x.kind))].sort(),kinds.sort());assert.ok(a.every(x=>!x.preview&&Math.hypot(x.x-x.targetX,x.y-x.targetY)<3),JSON.stringify(a));await sleep(250);const cues=await ev('window.__r160sfx');assert.ok(cues.some(x=>x.name==='takeoff'),'real takeoff cue '+JSON.stringify(cues));for(const kind of kinds)assert.ok(cues.some(x=>x.name==='arrival'&&x.kind===kind),'real arrival cue '+kind+' '+JSON.stringify(cues));return {receipt,gathered,arrivals:a,cues};
@@ -225,12 +234,12 @@ async function auditTraditional(city){
  if(city==='fulmine')await cityCode(city,"(()=>{const defaults={normal:0,normalCapacity:20000,energy:0,prisms:0,offset:0,restored:[],restoredAt:{},fragments:[],pending:{},wins:{},cardPending:{},cardReceipts:{},transactions:{},boss:false};const v={...defaults,...(JSON.parse(w.localStorage.getItem('eclissi.collaudo.voltera.v1')||'null')||{})};v.locks="+JSON.stringify(locks)+";v.restored=[...new Set([...(v.restored||[]),'centrale'])];v.restoredAt={...(v.restoredAt||{}),centrale:Date.now()-10000};w.localStorage.setItem('eclissi.collaudo.voltera.v1',JSON.stringify(v));w.localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');return true})()");
  else await cityCode(city,"(()=>{w.localStorage.setItem('eclissi.collaudo.luce.prismi-locks.v1',JSON.stringify("+JSON.stringify(locks)+"));w.localStorage.setItem('eclissi-stage-2040-centrale-v1:Luce',JSON.stringify({level:1,energy:0,credits:0,last:Date.now()/1000,revision:0}));w.localStorage.setItem('eclissi.collaudo.luce.frammento-quarto.v1','trovato');return true})()");
  if(city==='fulmine')assert.ok(await cityCode(city,"w.VolteraEconomia.lockOpen('centro')"),'valid prepared Voltera solved lock fixture');
- await cityBuilding(city,city==='fulmine'?'serrature':'locks');await sleep(1000);
+ const b=await snap();await cityBuilding(city,city==='fulmine'?'serrature':'locks');await sleep(1000);
  // City-specific actual room navigation, close any native first-time guide.
  async function closeGuide(){for(let n=0;n<3;n++){if(!await maybeTap('dialog[open] :is(.r134-speech,.f1-r132-speech):not([hidden]) button'))break;await sleep(400)}}
  async function nav(direction,id){await safeTap(direction==='left'?'.f1-nav-sin':'.f1-nav-des',30000);await wait(()=>cityCode(city,"d.querySelector('dialog.f1-room[open]')?.dataset.stanza==="+JSON.stringify(id)),'room '+id,15000);await sleep(1500);await closeGuide()}
  async function openReceipt(){await closeGuide();if(city==='fulmine'){const q='dialog[open] .f1-world:not([inert]) .f1-baule[aria-label="Apri il baule"]';await safeTap(q,25000);await sleep(1300);if(!await liveReceipt(city))await cityCode(city,'(()=>{const b=d.querySelector('+JSON.stringify(q)+');if(b&&!b.disabled)b.click();return true})()');}await wait(()=>liveReceipt(city),'native '+city+' receipt',30000)}
- const b=await snap();await openReceipt();const single=await finish(city,1,['assetto'],'earned','traditional-single');const a=await snap();assert.ok(a.claimed.length>b.claimed.length);
+ await openReceipt();const single=await finish(city,1,['assetto'],'earned','traditional-single');const a=await snap();assert.ok(a.claimed.length>b.claimed.length);
  await safeTap('.f1-replay.f1-pack-action',20000);const replay=await finish(city,0,[],'replay','traditional-single-replay');assert.deepEqual(await snap(),a);
  await nav('left','sinistra');await openReceipt();const resources=await finish(city,2,['assetto','inventory'],'earned','traditional-credits-repairs');assert.equal((await snap()).credits-a.credits,600);
  await nav('right','centro');await nav('right','quarta'); // layout native order: centre, special, reserve
@@ -281,17 +290,17 @@ try{
   const single=await finish(city,1,['assetto'],'earned','single');const a=await snap();
   assert.ok(a.claimed.length>b.claimed.length,'real awarded single');assert.equal(Object.values(a.owned).reduce((x,y)=>x+y,0),Object.values(b.owned).reduce((x,y)=>x+y,0)+1,'one card acquired');
   await tapChest(city);const replay=await finish(city,0,[],'replay','single-replay');assert.deepEqual(await snap(),a,'replay no duplicate');
-  await safeTap('dialog[open] .cc-step:nth-child(2)',30000);await sleep(1400);
+  await regionalRoom(city,2);
   const packSelector='dialog[open] button[aria-label*="Apri il pacchetto"]';
   await safeTap(packSelector,30000);await dragControl('.seal-pull','x');await dragControl('.tray-pull','y');await wait(()=>liveReceipt(city),'native pack decode',30000);
   for(let i=0;i<7;i++){const sel='.f1-card[data-girata="false"]';const target=await touchRect(sel);if(!target)break;await tap(target);await sleep(320);}
   const pack=await finish(city,c[2]==='earned'?7:0,['assetto'],c[2],'pack');
   const p=await snap();if(c[2]==='earned'){assert.ok(p.claimed.length>a.claimed.length,'pack accrued');const count=x=>Object.values(x.owned).reduce((a,b)=>a+b,0);assert.ok(count(p)-count(a)>=6&&count(p)-count(a)<=7,'six standard cards and at most one unique exclusive L');}else assert.deepEqual(p,a,'reserved legendary preview no acquisition');
-  await safeTap('dialog[open] .cc-step:nth-child(3)',30000);await sleep(1400);await tapChest(city);
+  await regionalRoom(city,3);await tapChest(city);
   const resource=await finish(city,2,['assetto','inventory'],'earned','normal-repairs');const r=await snap();
   assert.ok(r.claimed.length>p.claimed.length,'real acquired resources');assert.equal(r.credits-p.credits,600);
   await tapChest(city);const resourceReplay=await finish(city,0,[],'replay','resource-replay');assert.deepEqual(await snap(),r,'no duplicate resources');
-  await safeTap('dialog[open] .cc-step:nth-child(4)',30000);await sleep(1300);await tapChest(city);
+  await regionalRoom(city,4);await tapChest(city);
   const deposits=await finish(city,2,['inventory'],'earned','central-energy');
   await tapChest(city);const depositsReplay=await finish(city,0,[],'replay','central-replay');
   rec2.cities.push({city,single,replay,pack,resource,resourceReplay,deposits,depositsReplay});console.log('R160 native rewards '+city+' PASS');

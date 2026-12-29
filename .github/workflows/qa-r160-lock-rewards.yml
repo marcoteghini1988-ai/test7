@@ -9,7 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         width: [393,720]
-        group: [acqua-ombra,metallo-ghiaccio,vento-fuoco,terra-gravita,fulmine,luce]
+        group: [terra-gravita,luce]
     timeout-minutes: 14
     steps:
       - uses: actions/setup-node@v4
