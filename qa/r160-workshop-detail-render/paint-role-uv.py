@@ -1,0 +1,52 @@
+"""Role-specific refinements, no mesh or frame warping. Detail actual UV islands."""
+import sys,json
+from pathlib import Path
+from PIL import Image,ImageFilter,ImageDraw
+import numpy as np
+D=Path(__file__).parent;R=D/'rocket';role=sys.argv[1]
+P=json.loads((D/'profiles.json').read_text())[role]
+M=json.loads((D/'rocket-source-manifest.json').read_text())['files']
+models={P['model'],P.get('headModel')}
+def sat(a):return np.clip(a,0,1)
+accent=np.clip(np.array(P['accent'])*.68+.12,0,1)
+for name,e in M.items():
+ if not name.endswith('_color.tga') or not any('/'+m+'/' in e['path'] for m in models if m):continue
+ if 'head' not in name and 'body' not in name and 'tools' not in name:continue
+ source=R/name
+ if not source.exists():continue
+ orig=Image.open(source).convert('RGB');a=np.array(orig,dtype=np.float32)/255.;h,w=a.shape[:2];y,x=np.mgrid[0:h,0:w];x=x/w;y=y/h;rr,gg,bb=a.transpose(2,0,1);l=a@np.array([.2126,.7152,.0722]);stem=name[:-10]
+ if 'head' in name:
+  b=np.array(orig.filter(ImageFilter.GaussianBlur(2.2)),dtype=np.float32)/255
+  out=sat(a+(a-b)*.65)
+ elif 'body' in name:
+  # Recover textile seam microcontrast while preserving existing color masks in original shader.
+  b=np.array(orig.filter(ImageFilter.GaussianBlur(4.0)),dtype=np.float32)/255
+  out=sat(a+(a-b)*.18)
+  thread=1+0.026*np.sin(x*w*np.pi*.7)*np.cos(y*h*np.pi*.67)
+  cloth=sat((bb-rr-.018)/.12)
+  if P.get('mask')=='fire':cloth=sat((.38-l)/.24)
+  out=out*(1+(thread-1)[:,:,None]*cloth[:,:,None])
+  # Original boot color UV central lower section, not skin.
+  if stem in ['m101_body','m102_body','m105_body','f101_body']:
+   bootzone=(x>.30)&(x<.70)&(y>.80)
+   leather=sat((rr-bb-.045)/.15)*bootzone
+   lum=np.maximum(.015,l)*.48
+   boot=np.stack([lum*.92,lum*.88,lum*1.04],2)
+   out=out*(1-leather[:,:,None])+boot*leather[:,:,None]
+ elif 'tools' in name:
+  b=np.array(orig.filter(ImageFilter.GaussianBlur(2.0)),dtype=np.float32)/255
+  out=sat(a+(a-b)*.22)
+ else:continue
+ result=Image.fromarray(np.uint8(sat(out)*255),'RGB')
+ if stem=='m138_body':
+  # Remove legacy firefighter label and foreign employer insignia from inherited UV.
+  # Retain reflective straps and cloth padding; clone adjacent fabric region at identical scale.
+  for x0,y0,x1,y1 in [(0.447,.263,.566,.296)]:
+   box=(int(x0*w),int(y0*h),int(x1*w),int(y1*h));patch=result.crop((box[0],box[1]-int(.05*h),box[2],box[3]-int(.05*h)));result.paste(patch,box)
+ if stem in ['f101_body','m105_body','m102_body','m101_body','m138_body']:
+  coords={'f101_body':(.435,.625),'m105_body':(.427,.547),'m102_body':(.427,.547),'m101_body':(.414,.542),'m138_body':(.418,.556)}
+  cx,cy=coords[stem];cx=int(cx*w);cy=int(cy*h);bw=int(.03*w);bh=int(.032*h)
+  d=ImageDraw.Draw(result,'RGBA');bg=(28,29,33,255);edge=tuple(np.uint8(accent*255))+(255,)
+  d.rounded_rectangle((cx-bw//2,cy-bh//2,cx+bw//2,cy+bh//2),radius=max(2,bw//10),fill=bg,outline=edge,width=max(2,w//512))
+  s=int(.008*w);d.polygon([(cx,cy-s),(cx+s,cy),(cx,cy+s),(cx-s,cy)],fill=edge);d.polygon([(cx,cy-s//2),(cx+s//2,cy),(cx,cy+s//2),(cx-s//2,cy)],fill=bg)
+ result.save(R/(role+'-'+stem+'_detail.png'))
