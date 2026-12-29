@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Fetch exact base stage and native candidate
         env:
-          BASE: d8e37a84dbc7c8a937967ad472e0d0971cb3e99f
+          BASE: 97b8ad87595a2c80a537120417c1c76a5dfcda37
           HEAD: ${{ github.sha }}
         run: |
           r=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
@@ -23,9 +23,8 @@ jobs:
           mkdir -p dist-stage/collaudo/officine/crew-r55/r158-native
           for p in asset-map.json collaudo/officine/index.html collaudo/officine/crew-r55/crew.{mjs,css} collaudo/officine/crew-r55/r158-native/manifest.json; do curl --retry 4 -fsSL "$r/$BASE/dist-stage/$p" -o "dist-stage/$p"; done
           for p in frames.json mother.webp support.webp portrait-mother.webp portrait-support.webp; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158/frames/$p" -o "candidate/collaudo/officine/crew-r55/r158-native/ghiaccio/$p"; done
-          for p in install-workshop.py install-metallo-contact.py install-ghiaccio-contact.py qa-ghiaccio-contact.mjs; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158/$p" -o "$p"; done
+          for p in install-workshop.py install-ghiaccio-contact.py qa-ghiaccio-contact.mjs; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158/$p" -o "$p"; done
           python install-workshop.py dist-stage candidate
-          python install-metallo-contact.py dist-stage
           python install-ghiaccio-contact.py dist-stage
           node --check dist-stage/collaudo/officine/crew-r55/crew.mjs
           node --check qa-ghiaccio-contact.mjs
@@ -34,7 +33,7 @@ jobs:
         env:
           R158_CITY: ghiaccio
           R158_WIDTH: ${{ matrix.width }}
-          R158_PIN: d8e37a84dbc7c8a937967ad472e0d0971cb3e99f
+          R158_PIN: 97b8ad87595a2c80a537120417c1c76a5dfcda37
         run: node qa-ghiaccio-contact.mjs dist-stage native-out
       - uses: actions/upload-artifact@v4
         if: always()
