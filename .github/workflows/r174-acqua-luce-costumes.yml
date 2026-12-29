@@ -1,0 +1,94 @@
+name: R174 native Acqua Luce sci-fi technician costumes
+on:
+  push:
+    branches: [qa/r174-acqua-luce-costumes]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  render:
+    if: github.event.head_commit.message != 'R174 QA-only native costume artwork'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        city: [acqua,luce]
+        actor: [mira,ennio]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r174-acqua-luce-costumes
+      - run: |
+          curl --retry 5 --retry-all-errors --retry-delay 4 -fsSL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          python -m pip install pillow numpy scipy
+      - run: bash scripts/staging/r174-acqua-luce-costumes/render-special-ci.sh "${{ matrix.city }}" "${{ matrix.actor }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r174-native-${{ matrix.city }}-${{ matrix.actor }}
+          path: |
+            scripts/staging/r174-acqua-luce-costumes/candidate/
+            scripts/staging/r174-acqua-luce-costumes/render.log
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      candidate: ${{ steps.commit.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/campagna/centrali/r161-central-special16/acqua
+            dist-stage/campagna/centrali/r161-central-special16/luce
+            scripts/staging/r174-acqua-luce-costumes
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r174-native-*
+          path: rendered
+      - run: python scripts/staging/r174-acqua-luce-costumes/install-r174-costumes.py rendered dist-stage
+      - name: Commit only QA asset pages
+        id: commit
+        run: |
+          git add dist-stage/campagna/centrali/r161-central-special16/acqua dist-stage/campagna/centrali/r161-central-special16/luce
+          git -c user.email='41898282+github-actions[bot]@users.noreply.github.com' -c user.name='github-actions[bot]' commit -m 'R174 QA-only native costume artwork'
+          git push origin HEAD:refs/heads/qa/r174-acqua-luce-costumes
+          echo "candidate=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git ls-tree -r HEAD dist-stage/campagna/centrali/r161-central-special16/acqua dist-stage/campagna/centrali/r161-central-special16/luce >stage-costume-blobs.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r174-native-costume-blob-map
+          path: stage-costume-blobs.txt
+  native:
+    needs: assemble
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        city: [acqua,luce]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.assemble.outputs.candidate }}
+          sparse-checkout: scripts/staging/r174-acqua-luce-costumes
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Actual native model contact and room QA
+        env:
+          QA_BASE: ${{ needs.assemble.outputs.candidate }}
+          R157_WIDTH: ${{ matrix.width }}
+          R158_WIDTH: ${{ matrix.width }}
+        run: node scripts/staging/r174-acqua-luce-costumes/qa-${{ matrix.city }}.mjs /tmp/empty-stage qa-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r174-costume-actual-${{ matrix.city }}-${{ matrix.width }}
+          path: qa-output/

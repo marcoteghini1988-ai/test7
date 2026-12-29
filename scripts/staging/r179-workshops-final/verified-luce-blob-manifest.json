@@ -1,0 +1,29 @@
+{
+  "city": "luce",
+  "runtime": "5d82ded9328464dda59a5e79c3801fd71c89d120",
+  "assets": {
+    "frames.json": "c2f32d5c1eed6d45c726d0bf1950a2c1dc53edcc",
+    "mother-p1.webp": "1564cbb5361526829e07f66593ae7a07edb2f4fd",
+    "mother-p2.webp": "314367cbf945b137b31d4222169d4576e67d9f91",
+    "mother-p3.webp": "ddcb134cfad13cc35bf7aa8e489834d53ac5378f",
+    "mother-p4.webp": "c50ed5a9c6f020367a609ca6ecb639e94afbd389",
+    "mother-p5.webp": "54031727b232f18da6ab9f036e3220141d60577f",
+    "mother-p6.webp": "4b2439cc0b11f0515e31a681756f792d6e98686f",
+    "mother-p7.webp": "189ac68d897769cbbe5e11b7e10fd38e8166cc4e",
+    "mother-p8.webp": "6bb6ae776e07060b0717dcdf44c8b8dcbed1ab07",
+    "mother-p9.webp": "a8e1b006864adb7507086dfbac68bbb2304b457e",
+    "mother.webp": "5ef9802f5cd98e4e3f034baa9bc709390853a362",
+    "portrait-mother.webp": "44913380f52ea2be16380bcc4d928ee347de6c72",
+    "portrait-support.webp": "810c0e3615be5dc56f931027142c12df0d591a2a",
+    "support-p1.webp": "b6b5b44a07dc3e83a92835f9540d823d46aa95e3",
+    "support-p2.webp": "4ff25ffb20b8facb43f697839fdb69a6310d8d6e",
+    "support-p3.webp": "a14a7db7837f415628dc864052d753a3c4fd26bb",
+    "support-p4.webp": "ae687f53823596e658a213a384f417d310d3ca12",
+    "support-p5.webp": "a87823f6c20d36a89c4148b319ed7f838e6e4cd1",
+    "support-p6.webp": "14ba870c8093434bebd772ad0041ee59b632adc0",
+    "support-p7.webp": "22775a50af20d087529c7ebf5e2542f7b2af3b31",
+    "support-p8.webp": "f9a444a82754c5f51d4f62335b93a829b7e2df94",
+    "support-p9.webp": "8b71a02dc524d685e3e90ce71ca76357a74d5d5a",
+    "support.webp": "2dab1677c8bcf5b21f61e351c188e64cfe046ab0"
+  }
+}

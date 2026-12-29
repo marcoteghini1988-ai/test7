@@ -1,0 +1,29 @@
+{
+  "city": "ghiaccio",
+  "runtime": "5d82ded9328464dda59a5e79c3801fd71c89d120",
+  "assets": {
+    "frames.json": "f1dbe58d797bcbc4ed6b144c944c5041f39c429e",
+    "mother-p1.webp": "55dafd33ee953212716b0e8bcb58dc2135648c1b",
+    "mother-p2.webp": "d5bc2b357a7d3392d9b5c18aad55d13ed806cae0",
+    "mother-p3.webp": "1ac66ab657ac0f6b829f11ec03cb0d84157484f5",
+    "mother-p4.webp": "5da5aa08f32705987ef88aef749180fbfc215ac2",
+    "mother-p5.webp": "412a60dfa6e07abad0bab6fded46dedb83b157fa",
+    "mother-p6.webp": "6d48339de1c3d25b8941cbb4bd9828fcf102dc13",
+    "mother-p7.webp": "4af423480020feaef9db1464fcbd13658d0b1f4b",
+    "mother-p8.webp": "58c237cc81889545a9385d302d86e89d16e117e0",
+    "mother-p9.webp": "841f0a68cf1cc1b6b5519db2a94ee341634592ce",
+    "mother.webp": "e81587143249ecb2f258d5f6f751ec8580fd0383",
+    "portrait-mother.webp": "ea04f3c324b2621836780814191d6c3d12f30cf0",
+    "portrait-support.webp": "aff0e62f2f84671600a9139eddfebacb84831949",
+    "support-p1.webp": "1a20c2798deb6bc4449774104f67a2bb92bf8712",
+    "support-p2.webp": "6a83c9dc2e5fbcdf93aa1877ea9df22c3135a24e",
+    "support-p3.webp": "2c3853d0c5d7f011a12ce9e1a4b7a075b10833ab",
+    "support-p4.webp": "7b04f7b9859e2252e311882841ffbfbcdce4aac6",
+    "support-p5.webp": "60082dd2128a8fa95ca86445035ca28279d3b319",
+    "support-p6.webp": "1169e8b2a8a5d6beba33ca0b1745f015eec6c174",
+    "support-p7.webp": "919b9d681e734fa31d579a0c191ce80e9d907150",
+    "support-p8.webp": "f206fbd7c9b7acba3a7056eb1b3a843e643bca14",
+    "support-p9.webp": "db5957aba90fbc5db7672915b795827d827dbdde",
+    "support.webp": "8ca3c35403163ab3ca7eda3fa1db6d527f6139d9"
+  }
+}
