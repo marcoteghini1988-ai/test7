@@ -1,0 +1,32 @@
+name: R175 final Terra and Fuoco salvage native audit
+on:
+  push:
+    branches: [qa/r175-final-salvage-audit]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [terra,fuoco]
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=949d27870e73807d0f558a9c0238e684300af7f8
+          mkdir -p candidate
+          for f in index.html campagna/territorio.html fulmine/index.html r171-visual-gate.js; do
+            mkdir -p "candidate/$(dirname "$f")"
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r175-final-salvage-audit/local/$f" -o "candidate/$f"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r175-final-salvage-audit/qa.mjs" -o qa.mjs
+          R134_SHA="$PIN" TEST_CITY=${{ matrix.city }} R134_WIDTH=393 R172_REWARDS=1 node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r175-${{ matrix.city }}-393
+          path: evidence
