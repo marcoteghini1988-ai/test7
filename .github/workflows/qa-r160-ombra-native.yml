@@ -1,0 +1,32 @@
+name: R160 Ombra map native QA
+on:
+  push:
+    branches: [qa/r160-ombra-map-native]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        baseline: [0,1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r160-ombra-map
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Chrome through original game entry path
+        env:
+          R134_WIDTH: ${{ matrix.width }}
+          R160_BASELINE: ${{ matrix.baseline }}
+          R134_SHA: ${{ matrix.baseline == 1 && 'e96a31bd294cb3878d82b7fd2e4e3da43ae94455' || 'cd3c4c0f36d4410e40d611e0ebe85ee39d976550' }}
+        run: node scripts/staging/r160-ombra-map/qa.mjs /tmp/empty-qa-dir qa-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r160-ombra-${{ matrix.width }}-baseline-${{ matrix.baseline }}
+          path: qa-output/
