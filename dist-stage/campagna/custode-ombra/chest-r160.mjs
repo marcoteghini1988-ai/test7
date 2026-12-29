@@ -10,8 +10,8 @@ export function getChest(){return pending??=Promise.all([0,1].map(i=>{const img=
   canvas.dataset.frame=String(f);canvas.dataset.progress=p.toFixed(3);
  }};
 }).catch(e=>{pending=null;throw e;});}
-export async function playChest(canvas,reduce=false){const a=await getChest(),start=performance.now();
+export async function playChest(canvas,reduce=false){const a=await getChest();let elapsed=0,last=null;
  return new Promise(resolve=>{function tick(now){if(!canvas.isConnected){resolve(false);return}
-  let t=reduce?1:Math.min(1,(now-start)/1050);a.render(canvas,t*t*(3-2*t));
+  if(last!==null)elapsed+=Math.min(34,Math.max(0,now-last));last=now;let t=reduce?1:Math.min(1,elapsed/1080);a.render(canvas,t*t*(3-2*t));
   if(t<1)requestAnimationFrame(tick);else resolve(true);
  }requestAnimationFrame(tick);});}

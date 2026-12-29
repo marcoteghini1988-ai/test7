@@ -5,10 +5,15 @@ bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=Fals
 def mat(name,c,rough=.45,metal=.4,grain=0):
  m=bpy.data.materials.new(name);m.diffuse_color=(*c,1);m.use_nodes=True;n=m.node_tree.nodes;p=n.get('Principled BSDF');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Roughness'].default_value=rough;p.inputs['Metallic'].default_value=metal
  if grain:
+  coord=n.new('ShaderNodeTexCoord');mapping=n.new('ShaderNodeVectorMath');mapping.operation='MULTIPLY';mapping.inputs[1].default_value=(.85,3.8,8.5) if ('wood' in name or 'lacquer' in name) else (1.3,1.3,1.3)
+  m.node_tree.links.new(coord.outputs['Object'],mapping.inputs[0]); pat=n.new('ShaderNodeTexNoise');pat.inputs['Scale'].default_value=12;pat.inputs['Detail'].default_value=5;m.node_tree.links.new(mapping.outputs[0],pat.inputs['Vector'])
+  ramp=n.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].position=.16;ramp.color_ramp.elements[0].color=(*[x*.29 for x in c],1);ramp.color_ramp.elements[1].position=.83;ramp.color_ramp.elements[1].color=(*[x*1.08 for x in c],1);m.node_tree.links.new(pat.outputs['Fac'],ramp.inputs[0]);m.node_tree.links.new(ramp.outputs['Color'],p.inputs['Base Color'])
+  rm=n.new('ShaderNodeMapRange');rm.inputs['To Min'].default_value=min(.8,rough+.07);rm.inputs['To Max'].default_value=min(.94,rough+.28);m.node_tree.links.new(pat.outputs['Fac'],rm.inputs['Value']);m.node_tree.links.new(rm.outputs['Result'],p.inputs['Roughness'])
+ if grain:
   tex=n.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=55;tex.inputs['Detail'].default_value=4
   b=n.new('ShaderNodeBump');b.inputs['Strength'].default_value=.12;b.inputs['Distance'].default_value=.040;m.node_tree.links.new(tex.outputs['Fac'],b.inputs['Height']);m.node_tree.links.new(b.outputs['Normal'],p.inputs['Normal'])
  return m
-bronze=mat('Antique bronze',(.23,.115,.045),.39,.76,1);edge=mat('Burnished brass',(.43,.25,.085),.32,.68,1);dark=mat('Obsidian wood',(.043,.027,.049),.66,.25,1);purple=mat('Ombra lacquered chest',(.071,.030,.092),.51,.35,1);inner=mat('Black velvet lining',(.025,.013,.028),.85,.02,1);rivet=mat('Dark brass',(.12,.059,.022),.42,.85)
+bronze=mat('Antique bronze',(.24,.128,.057),.49,.72,1);edge=mat('Burnished brass',(.37,.22,.076),.47,.72,1);dark=mat('Obsidian wood',(.043,.027,.049),.66,.25,1);purple=mat('Ombra lacquered chest',(.063,.033,.077),.64,.21,1);inner=mat('Black velvet lining',(.025,.013,.028),.85,.02,1);rivet=mat('Dark brass',(.12,.059,.022),.42,.85)
 gem=mat('Amber seal',(.85,.29,.035),.22,.55)
 def cube(name,loc,dimensions,material,bevel=.025,parent=None):
  bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.name=name;o.dimensions=dimensions;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
@@ -61,7 +66,7 @@ for x in [-1.22,1.22]:
   verts.append((x,y,z))
 for i in range(N):faces.append((i,i+1,N+2+i,N+1+i))
 faces+=[tuple(range(N+1)),tuple(range(2*N+1,N,-1))]
-mesh=bpy.data.meshes.new('Domed canopy');mesh.from_pydata(verts,[],faces);mesh.update();o=bpy.data.objects.new('Lid canopy',mesh);bpy.context.collection.objects.link(o);o.parent=pivot;o.data.materials.append(purple);sol=o.modifiers.new('Physical thickness','SOLIDIFY');sol.thickness=.055;bev=o.modifiers.new('Soft cast edges','BEVEL');bev.width=.025;bev.segments=3
+mesh=bpy.data.meshes.new('Domed canopy');mesh.from_pydata(verts,[],faces);mesh.update();o=bpy.data.objects.new('Lid canopy',mesh);bpy.context.collection.objects.link(o);o.parent=pivot;o.data.materials.append(purple);o.data.materials.append(dark);sol=o.modifiers.new('Physical thickness','SOLIDIFY');sol.thickness=.055;sol.material_offset=1;sol.material_offset_rim=1;bev=o.modifiers.new('Soft cast edges','BEVEL');bev.width=.025;bev.segments=3
 for y in [0,-D]:cube('Lid rim',(0,y,.045),(2.47,.10,.13),bronze,.026,pivot)
 for x in [-1.16,-.72,0,.72,1.16]:
  pts=[(x,-D*i/N,.12+.34*sin(pi*i/N)) for i in range(N+1)]
@@ -80,7 +85,7 @@ area('Front softbox',(1,-5,2.4),180,(1,.84,.68),4)
 bpy.ops.object.camera_add(location=(1.15,-8.5,4.4));cam=bpy.context.object;cam.rotation_euler=(Vector((0,0,1.22))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=3.62
 sc=bpy.context.scene;sc.camera=cam;sc.render.engine='CYCLES';sc.cycles.samples=40;sc.cycles.use_denoising=False;sc.render.resolution_x=360;sc.render.resolution_y=360;sc.render.resolution_percentage=100;sc.render.film_transparent=True;sc.render.image_settings.file_format='PNG';sc.world.color=(.18,.18,.18)
 sc.view_settings.view_transform='AgX';sc.render.threads_mode='FIXED';sc.render.threads=6
-os.makedirs('renders',exist_ok=True)
+os.makedirs('renders-v2',exist_ok=True)
 for f in ([0,17,35] if '--preview' in sys.argv else range(36)):
  pivot.rotation_euler.x=-math.radians(104*f/35)
- sc.render.filepath=f'//renders/{f:02d}.png';bpy.ops.render.render(write_still=True)
+ sc.render.filepath=f'//renders-v2/{f:02d}.png';bpy.ops.render.render(write_still=True)

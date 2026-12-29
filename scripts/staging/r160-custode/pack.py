@@ -1,7 +1,7 @@
 from PIL import Image,ImageDraw,ImageFilter
 from pathlib import Path
 import numpy as np
-frames=[Image.open(f'renders/{i:02}.png').convert('RGBA') for i in range(36)]
+frames=[Image.open(f'renders-v2/{i:02}.png').convert('RGBA') for i in range(36)]
 bounds=[f.getbbox() for f in frames];crop=(min(b[0] for b in bounds)-2,min(b[1] for b in bounds)-2,max(b[2] for b in bounds)+2,max(b[3] for b in bounds)+2)
 F=[im.crop(crop) for im in frames];W,H=F[0].size
 dest=Path('candidate/campagna/custode-ombra/arte');dest.mkdir(parents=True,exist_ok=True)
