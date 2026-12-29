@@ -35,6 +35,16 @@ const guardians=[
  {name:'Oris',role:'Custode dei Due Cieli',line:'Tre custodi proteggono la verticale. Supera la mia ultima prova e ti mostrerò il reperto, qui tra le due città.'}
 ];
 const url=n=>new URL('arte/'+n+'.webp',media).href;
+
+/* R175 original-character turntable cels: true separately authored 2.5D views,
+   no flip, squash, interpolation, or mesh warping. Each cel uses constant floor
+   datum. All original props and costumes follow the physical turn. */
+const r175Specs=[{cols:3,count:6},{cols:4,count:8},{cols:3,count:6}],r175Cell=[480,720];
+const r175Atlases=r175Specs.map((spec,i)=>{const a=new Image();a.src=url('r175-turn-'+(i+1));return a;});
+const r175Decoded=Promise.all(r175Atlases.map(a=>a.decode())).then(()=>true).catch(()=>false);
+function r175Pose(a,i,k){const spec=r175Specs[i],im=r175Atlases[i],cv=a.querySelector('canvas'),[w,h]=r175Cell;if(!im?.naturalWidth||!cv)return false;k=Math.max(0,Math.min(spec.count-1,k));const g=cv.getContext('2d');g.clearRect(0,0,w,h);g.imageSmoothingQuality='high';g.drawImage(im,(k%spec.cols)*w,Math.floor(k/spec.cols)*h,w,h,0,0,w,h);cv.dataset.r175Pose=String(k);a.dataset.r175Ready='true';return true;}
+function r175Turn(a,i,front,alive){const n=r175Specs[i].count-1,cv=a.querySelector('canvas'),from=Number(cv.dataset.r175Pose??n),to=front?0:n;if(from===to||reduce.matches){r175Pose(a,i,to);return Promise.resolve(true);}a.dataset.r175Turning='true';return new Promise(resolve=>{let start,current=from;function step(now){if(!alive()||!a.isConnected){resolve(false);return;}start??=now;const p=Math.min(1,(now-start)/(i===1?660:500)),e=.5-.5*Math.cos(p*Math.PI),target=Math.round(from+(to-from)*e);const next=current+Math.max(-1,Math.min(1,target-current));if(next!==current){r175Pose(a,i,next);current=next;}if(current!==to)requestAnimationFrame(step);else{delete a.dataset.r175Turning;resolve(true);}}requestAnimationFrame(step);});}
+
 const node=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt)a.textContent=txt;return a;};
 const btn=(cls,label,txt)=>{const a=node('button',cls,txt);a.type='button';a.setAttribute('aria-label',label);return a;};
 const img=(cls,name)=>Object.assign(node('img',cls),{src:url(name),alt:'',decoding:'async',draggable:false});
@@ -104,11 +114,10 @@ function open({onClose}={}){
  const rods=[node('span','pendolo-rod pendolo-rod-left'),node('span','pendolo-rod pendolo-rod-right')];
  const capsule=node('div','pendolo-capsule');capsule.setAttribute('aria-label','Contrappeso del Pendolo');
  const capTop=node('span','pendolo-shell pendolo-shell-upper'),capBottom=node('span','pendolo-shell pendolo-shell-lower');
- const status=node('p','r170-landmark-status');status.setAttribute('role','status');
+ const status=node('p','r170-landmark-status pendolo-r175-sr');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  capsule.append(capTop,capBottom);
- const actorDimensions=[[366,850],[354,850],[378,850]];
  const actors=guardians.map((g,i)=>{
-  const a=btn('pendolo-custode','Sfida '+g.name);a.dataset.i=i;const [w,h]=actorDimensions[i],figure=img('pendolo-figura',reduce.matches?'custode-'+(i+1):'r163-custode-'+(i+1)+'-motion');figure.dataset.r158NativeHd=w+'x'+h;figure.loading='eager';a.style.setProperty('--r158-aspect',w+'/'+h);a.append(figure);return a;
+  const a=btn('pendolo-custode','Sfida '+g.name);a.dataset.i=i;const figure=node('canvas','pendolo-figura');figure.width=r175Cell[0];figure.height=r175Cell[1];figure.dataset.r158NativeHd=r175Cell.join('x');figure.setAttribute('aria-hidden','true');a.style.setProperty('--r158-aspect',r175Cell.join('/'));a.append(figure);return a;
  });
  canvas.append(base,...rods,capsule,...actors);world.append(canvas);
  const top=node('header','pendolo-top'),heading=node('h2','',title);
@@ -136,22 +145,23 @@ function open({onClose}={}){
    a.hidden=false;a.disabled=busy||dialogue||held||won.has(i)||i!==won.size;
    a.dataset.vinto=String(won.has(i));a.dataset.current=String(i===won.size);
    a.setAttribute('aria-label',won.has(i)?guardians[i].name+', prova superata':'Sfida '+guardians[i].name);
-   const pic=a.firstElementChild,next=url(reduce.matches?'custode-'+(i+1):'r163-custode-'+(i+1)+'-motion');if(pic.src!==next)pic.src=next;
+   a.disabled ||= a.dataset.r175Ready!=='true';
   });
   // The artefact remains in the physical capsule through all phases; the shells occlude it until opened.
   replayBtn.hidden=won.size===0||busy||dialogue||held;
   dialogueBox.hidden=!dialogue;pair.refresh();
  }
- function talk(i){
-  if(closed||busy||dialogue||held||won.has(i)||i!==won.size)return;
-  active=i;dialogue=true;const g=guardians[i];speaker.textContent=g.name;role.textContent=g.role;line.textContent=g.line;portrait.src=url('ritratto-'+(i+1));render();challenge.focus({preventScroll:true});
+ async function talk(i){
+  if(closed||busy||dialogue||held||won.has(i)||i!==won.size||actors[i].dataset.r175Ready!=='true')return;
+  active=i;busy=true;render();if(!await r175Turn(actors[i],i,true,()=>!closed)||closed)return;
+  busy=false;dialogue=true;const g=guardians[i];speaker.textContent=g.name;role.textContent=g.role;line.textContent=g.line;portrait.src=url('ritratto-'+(i+1));render();challenge.focus({preventScroll:true});
  }
  actors.forEach((a,i)=>a.onclick=()=>talk(i));
- dismiss.onclick=()=>{dialogue=false;active=-1;render();};
- challenge.onclick=()=>{
-  if(!dialogue||active!==won.size||won.has(active))return;
-  const i=active;dialogue=false;active=-1;won.add(i);if(!replay)persist(won);
-  if(won.size<3){render();actors[won.size].focus({preventScroll:true});return;}
+ dismiss.onclick=async()=>{if(!dialogue||busy||active<0)return;const i=active;dialogue=false;busy=true;render();await r175Turn(actors[i],i,false,()=>!closed);if(closed)return;active=-1;busy=false;render();actors[i].focus({preventScroll:true});};
+ challenge.onclick=async()=>{
+  if(!dialogue||busy||active!==won.size||won.has(active))return;
+  const i=active;dialogue=false;busy=true;render();await r175Turn(actors[i],i,false,()=>!closed);if(closed)return;active=-1;won.add(i);if(!replay)persist(won);
+  if(won.size<3){busy=false;render();actors[won.size].focus({preventScroll:true});return;}
   // A continuous real movement: twin rods extend, the capsule docks at the dais, then its bronze cup opens.
   busy=true;phase='descending';window.__eclissiR82Local.play(d,"pendulum",reduce.matches?.12:1.96);render();
   wait=setTimeout(()=>{if(closed)return;phase='opening';window.__eclissiR82Local.play(d,'brake',.35,.43);window.__eclissiR82Local.play(d,'gate',reduce.matches?.12:1.56,.45);render();wait=setTimeout(()=>{if(closed)return;phase='open';busy=false;render();pair.reveal();pair.focus();},reduce.matches?65:1560);},reduce.matches?65:1960);
@@ -163,7 +173,9 @@ function open({onClose}={}){
  };
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);hudObserver?.disconnect();fx.end();d.close();d.remove();onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(dialogue)dismiss.click();else close();});
- d.showModal();render();exit.focus({preventScroll:true});return true;
+ d.showModal();render();exit.focus({preventScroll:true});
+ r175Decoded.then(ok=>{if(closed)return;if(!ok){status.textContent='Immagini dei custodi non disponibili. Riprova.';status.classList.remove('pendolo-r175-sr');status.hidden=false;return;}actors.forEach((a,i)=>r175Pose(a,i,r175Specs[i].count-1));d.dataset.r175Ready='true';render();});
+ return true;
 }
 window.GravitaLandmark=Object.freeze({open});
 })();
