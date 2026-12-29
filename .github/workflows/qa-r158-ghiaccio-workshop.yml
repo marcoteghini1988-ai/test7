@@ -1,0 +1,43 @@
+name: R158 Ghiaccio workshop native HD verification
+on:
+  push:
+    branches: [qa/r158-ghiaccio-workshop-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - name: Fetch exact base stage and native candidate
+        env:
+          BASE: d8e37a84dbc7c8a937967ad472e0d0971cb3e99f
+          HEAD: ${{ github.sha }}
+        run: |
+          r=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          mkdir -p dist-stage/collaudo/officine/crew-r55 candidate/collaudo/officine/crew-r55/r158-native/ghiaccio
+          mkdir -p dist-stage/collaudo/officine/crew-r55/r158-native
+          for p in asset-map.json collaudo/officine/index.html collaudo/officine/crew-r55/crew.{mjs,css} collaudo/officine/crew-r55/r158-native/manifest.json; do curl --retry 4 -fsSL "$r/$BASE/dist-stage/$p" -o "dist-stage/$p"; done
+          for p in frames.json mother.webp support.webp portrait-mother.webp portrait-support.webp; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158/frames/$p" -o "candidate/collaudo/officine/crew-r55/r158-native/ghiaccio/$p"; done
+          for p in install-workshop.py qa-all-workshops.mjs; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158/$p" -o "$p"; done
+          python install-workshop.py dist-stage candidate
+          node --check dist-stage/collaudo/officine/crew-r55/crew.mjs
+          node --check qa-all-workshops.mjs
+          sha256sum dist-stage/collaudo/officine/crew-r55/crew.{mjs,css} dist-stage/collaudo/officine/crew-r55/r158-native/ghiaccio/* > manifest.txt
+      - name: Native actual touch entry and workshop motion
+        env:
+          R158_CITY: ghiaccio
+          R158_WIDTH: ${{ matrix.width }}
+          R158_PIN: d8e37a84dbc7c8a937967ad472e0d0971cb3e99f
+        run: node qa-all-workshops.mjs dist-stage native-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r158-ghiaccio-workshop-${{ matrix.width }}
+          path: |
+            native-out/
+            manifest.txt
