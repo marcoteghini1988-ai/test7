@@ -47,7 +47,7 @@ function open({onClose}={}){
  // A real vertical camera path in a full-height shaft, independent cabin in the foreground.
  shaftView.append(shaft,fog,platform);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','fc-landing fc-upper-scene'),lowerScene=mk('div','fc-landing fc-lower-scene');upperScene.append(upper);lowerScene.append(lower);world.append(upperScene,lowerScene,shaftView);
  for(const a of [shaft,platform]){a.fetchPriority='high';a.loading='eager';}
- const lockArt=()=>{let el=mk('span','fc-lock-art');el.append(art('lucchetto-arco','fc-shackle'),art('lucchetto-corpo','fc-lockbody'));return el};
+ const lockArt=()=>{let el=mk('span','fc-lock-art');const pic=mk('img','r163-scene-lock');pic.src=new URL('../campagna/r163-lock-art/closed.webp',document.baseURI).href;pic.alt='';pic.draggable=false;pic.style.setProperty('object-fit','contain','important');el.append(pic);return el};
  const lock=btn('',showLock,'fc-object fc-lock','Esamina il lucchetto del montacarichi');lock.append(lockArt());
  const chests=thresholds.map((t,i)=>{const b=btn('',()=>showChest(i),'fc-object fc-chest','Baule degli amici '+(i+1));b.dataset.chest=i;b.append(art('baule-chiuso','fc-closed'),art('baule-aperto','fc-open'),mk('strong','fc-letter'));return b});
  const lift=btn('',()=>travel(mode==='lower'?'upper':'lower'),'fc-object fc-lift','Scendi con il montacarichi');
@@ -91,21 +91,8 @@ function open({onClose}={}){
  function showChest(i){if(panelMode||mode!=='upper')return;if(s.count<thresholds[i]){panelOpen('chest','Baule '+(i+1),(thresholds[i]===1?'Serve 1 amico':'Servono '+thresholds[i]+' amici')+' per aprire questo baule.');panel.append(btn('Simula un amico',()=>{panelClose();showHelp()}));dismiss();return}panelOpen('chest','Baule '+(i+1),'Lettera '+s.code[i]+' · ruota numero '+(i+1)+' del lucchetto.');dismiss()}
  function showLock(){
   if(panelMode||mode!=='upper'||s.unlocked)return;
-  panelOpen('lock','Lucchetto del montacarichi','Gira le tre ruote con il dito e inserisci le lettere trovate nei bauli.');
-  const letters=mk('p','fc-recovered','Lettere trovate: '+thresholds.map((n,i)=>s.count>=n?s.code[i]:'•').join('   '));
-  const face=mk('div','fc-face'),bank=mk('div','fc-bank'),error=mk('p','fc-error'),values=[0,0,0];error.setAttribute('role','alert');face.append(lockArt(),bank);
-  for(let i=0;i<3;i++){
-   const col=mk('div','fc-col'),wheel=mk('div','fc-wheel'),strip=mk('div','fc-strip'),prev=mk('span'),mid=mk('strong'),next=mk('span');strip.append(prev,mid,next);wheel.append(strip);wheel.tabIndex=0;wheel.setAttribute('role','spinbutton');wheel.setAttribute('aria-label','Lettera '+(i+1));wheel.setAttribute('aria-valuemin','1');wheel.setAttribute('aria-valuemax','26');
-   const paint=()=>{let n=values[i];prev.textContent=ABC[wrap(n-1)];mid.textContent=ABC[n];next.textContent=ABC[wrap(n+1)];wheel.setAttribute('aria-valuenow',n+1);wheel.setAttribute('aria-valuetext',ABC[n])};
-   const rotate=n=>{if(!n)return;window.__eclissiR82Local.play(d,'lock',.12,.28);values[i]=wrap(values[i]+n);error.textContent='';paint();if(!reduce.matches){strip.getAnimations().forEach(x=>x.cancel());strip.animate([{transform:'translateY('+Math.sign(n)*33+'%)'},{transform:'translateY(0)'}],{duration:160,easing:'ease-out'})}};
-   let drag;wheel.onpointerdown=e=>{if(e.isPrimary&&e.button===0){drag={id:e.pointerId,y:e.clientY};wheel.setPointerCapture(e.pointerId)}};wheel.onpointermove=e=>{if(drag?.id!==e.pointerId)return;let n=Math.trunc((drag.y-e.clientY)/18);if(n){drag.y-=n*18;rotate(n)}};wheel.onpointerup=wheel.onpointercancel=wheel.onlostpointercapture=()=>drag=null;
-   wheel.onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();rotate(e.key==='ArrowDown'?1:-1)}else if(/^[a-z]$/i.test(e.key)){e.preventDefault();rotate(ABC.indexOf(e.key.toUpperCase())-values[i])}};
-   col.append(btn('▴',()=>rotate(-1),'fc-step','Lettera precedente '+(i+1)),wheel,btn('▾',()=>rotate(1),'fc-step','Lettera successiva '+(i+1)));bank.append(col);paint();
-  }
-  panel.append(letters,face,error,btn('Apri il lucchetto',()=>{
-   if(s.count<5){error.textContent='Trova prima le lettere nei tre bauli.';return}if(values.map(n=>ABC[n]).join('')!==s.code){error.textContent='Combinazione sbagliata.';return}
-   s.unlocked=true;persist(s);window.__eclissiR82Local.play(d,"chain",.8);panelClose();lock.hidden=false;d.dataset.release='true';timer=setTimeout(()=>{delete d.dataset.release;update()},reduce.matches?20:800);
-  }));dismiss();
+  panel.style.visibility='hidden';panelOpen('lock','Lucchetto a combinazione','Scorri le rotelle.');
+  void import(new URL('../campagna/r163-combination-lock.mjs',document.baseURI).href).then(m=>{if(panelMode!=='lock'||!panel.isConnected){panel.style.removeProperty('visibility');return}m.mountCombination({panel,root:d,letters:thresholds.map((t,i)=>s.count>=t?s.code[i]:null),code:s.code,ready:()=>s.count===5,active:()=>panelMode==='lock',onCancel:panelClose,onSuccess:()=>{s.unlocked=true;persist(s);panelClose();lock.hidden=false;d.dataset.release='true';timer=setTimeout(()=>{delete d.dataset.release;update()},reduce.matches?20:800);}})}).catch(e=>{panel.style.removeProperty('visibility');panelClose();console.warn(e)});
  }
 
  async function travel(target){
