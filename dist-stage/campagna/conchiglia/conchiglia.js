@@ -427,7 +427,7 @@ function open({onClose,eco,reward,onUpdate}={}){
  function arrive(i){
   if(i!==index||busy||!st[i]||mode)return;
   if(st[i]>=2){if(i===1)openPack();else if(receipts[i])receipt({...receipts[i],already:true},i);else if(st[i]===3)void revisit(i);else void claim(i);return;}
-  window.__eclissiR84RegionalPhysical?.fire(d,'acqua','chest-lid',.54);st[i]=2;write(st,boat);
+  if(!window.EclissiRewardFx?.chestOpen('acqua'))window.__eclissiR84RegionalPhysical?.fire(d,'acqua','chest-lid',.54);st[i]=2;write(st,boat);
   busy=true;refresh();
   steps[i].el.dataset.motion='apertura';say('Il baule si apre.');
   timer=setTimeout(()=>{if(dead)return;
