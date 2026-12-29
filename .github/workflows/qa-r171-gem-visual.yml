@@ -1,0 +1,35 @@
+name: R171 canonical Loggia Terminale gems native
+on:
+  push:
+    branches: [qa/r171-gem-visual]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        city: [acqua,metallo]
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=a2d4f416d819b5325fb605b0ebe88581eb3d230d
+          SHA=${{ github.sha }}
+          mkdir -p candidate/campagna/loggia candidate/campagna/terminale-metallo candidate/fulmine
+          for f in index.html campagna/territorio.html fulmine/index.html r171-visual-gate.js campagna/loggia/loggia.js campagna/terminale-metallo/terminal.js; do
+            curl -fsSL --retry 7 --retry-all-errors "$URL/$SHA/dist-stage/$f" -o "candidate/$f"
+          done
+          node --check candidate/r171-visual-gate.js
+          curl -fsSL --retry 7 --retry-all-errors "$URL/$SHA/scripts/staging/r171-visual-audit/gems.mjs" -o qa.mjs
+          node --check qa.mjs
+          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} R134_CITIES=${{ matrix.city }} node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r171-gems-${{ matrix.city }}-${{ matrix.width }}
+          path: evidence
