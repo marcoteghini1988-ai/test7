@@ -22,7 +22,9 @@ css=(R/'base/campagna/vento-interni/salvage.css').read_text()+'''\n/* R168: uppe
 .wr-r168-parked{position:absolute;left:34%;top:35%;width:32%;height:24%;z-index:1;overflow:hidden;pointer-events:none;visibility:hidden}
 .vento-rimessa[data-unlocked=true] .wr-r168-parked{visibility:visible}
 .wr-r168-parked img{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;object-fit:fill}
-.wr-r168-parked .wr-r168-parked-view{object-fit:cover;object-position:50% 40%}\n'''
+.wr-r168-parked .wr-r168-parked-view{object-fit:cover;object-position:50% 40%}
+/* Keep the actual departure station present until the first canvas frame. */
+.vento-rimessa[data-mode=moving][data-direction=up] .wr-lower-scene{opacity:1}.vento-rimessa[data-mode=moving][data-direction=up] .wr-upper-scene{opacity:0}\n'''
 # New camera route injected separately from authored atlas and existing shared reward logic.
 original=s.index(' async function cable(');end=s.index(' return Object.freeze({stairs,cable,',original)
 s=s[:original]+(R/'ride.mjs').read_text()+s[end:]

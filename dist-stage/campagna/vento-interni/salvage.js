@@ -194,7 +194,7 @@ const EclissiTravelR7=(()=>{
  async function cable({host,from,to,route,tower,cabin,outbound,valid=()=>host.isConnected,onFinish,duration=10400}){
   if(reduced()){if(valid())onFinish?.();return true;}
   await ready([from,to,route,tower,cabin]);if(!valid())return false;
-  const view=sheet(host),ctx=view.ctx;if(!ctx){view.remove();if(valid())onFinish?.();return false;}
+  const view=sheet(host),ctx=view.ctx;if(!ctx){view.remove();if(valid())onFinish?.();return false;}view.layer.style.visibility='hidden';
   const I=cabin.naturalWidth||cabin.width,J=cabin.naturalHeight||cabin.height;
   const towerW=tower.naturalWidth||tower.width,towerH=tower.naturalHeight||tower.height;
   const silhouette=[[.398,.355],[.425,.355],[.425,.351],[.571,.351],[.572,.355],[.61,.355],[.615,.376],[.596,.397],[.568,.405],[.548,.43],[.545,.64],[.55,.74],[.563,.81],[.587,.89],[.49,.94],[.397,.88],[.431,.80],[.449,.74],[.458,.64],[.46,.43],[.435,.405],[.404,.4],[.382,.382]];
@@ -265,7 +265,7 @@ const EclissiTravelR7=(()=>{
     const S=window.__eclissiR82Local, p=t<.23?'board':t<.76?'ride':t<.92?'dock':'exit';host.dataset.ridePhase=p;
     if(p!==phase){phase=p;if(p==='board')S.play(host,'stairs',duration*.23/1000,.32);else if(p==='ride')S.play(host,'cable',duration*.69/1000,.56);else if(p==='dock'){S.play(host,'brake',.85,.44)}else{S.stop(host,'cable');S.play(host,'stairs',duration*.08/1000,.28)}}
     if(!passed&&t>.49&&t<.76){passed=true;S.play(host,'chain',.30,.26)}
-    host.dataset.rideProgress=String(Math.round(t*100));if(t<1)requestAnimationFrame(tick);else{delete host.dataset.rideProgress;delete host.dataset.ridePhase;complete(true);}
+    view.layer.style.visibility='visible';host.dataset.rideProgress=String(Math.round(t*100));if(t<1)requestAnimationFrame(tick);else{delete host.dataset.rideProgress;delete host.dataset.ridePhase;complete(true);}
    }
    requestAnimationFrame(tick);
   });
