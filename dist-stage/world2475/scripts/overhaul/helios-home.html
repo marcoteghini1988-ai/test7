@@ -72,6 +72,12 @@ if (new URLSearchParams(location.search).get('embedded') === '1' && window.paren
    window.parent.postMessage({type:'eclissi:open-building',building:'events'},location.origin);
    return;
   }
+  // R171: native Arena is rendered by the parent. Never start the obsolete 3D opening.
+  if(pending==='arena'){
+   event.stopImmediatePropagation();pending=null;
+   window.parent.postMessage({type:'eclissi:open-building',building:'arena'},location.origin);
+   return;
+  }
   // The embedded Hangar has its own workshop. Never render the old 3D room.
   if(pending==='shop'){
    event.stopImmediatePropagation();pending=null;

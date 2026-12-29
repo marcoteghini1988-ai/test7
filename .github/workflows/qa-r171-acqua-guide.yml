@@ -1,0 +1,35 @@
+name: R171 Acqua guide preload
+on:
+  push:
+    branches: ['qa/r171-acqua-guide']
+jobs:
+  inner:
+    name: Inner acqua 393
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -e
+          pin="${{ github.sha }}"
+          base="https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$pin"
+          curl -fsSL --retry 5 "$base/scripts/staging/r171-visual-audit/acqua-guide.mjs" -o qa.mjs
+          node --check qa.mjs
+          for p in index.html campagna/territorio.html fulmine/index.html r171-visual-gate.js world2475/scripts/overhaul/helios-home.html campagna/loggia/loggia.js; do
+            mkdir -p "candidate/$(dirname "$p")"
+            curl -fsSL --retry 5 "$base/dist-stage/$p" -o "candidate/$p"
+          done
+      - env:
+          R134_SHA: 949d27870e73807d0f558a9c0238e684300af7f8
+          R134_WIDTH: 393
+          R171_CITY: acqua
+          R171_AREA: locks
+        run: node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r171-acqua-guide-393
+          path: evidence
+          if-no-files-found: warn
