@@ -1,0 +1,45 @@
+name: R160 native arena first-frame flash
+on:
+  push:
+    branches: [qa/r160-arena-first-frame]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 393, city: acqua, dpr: 2}
+          - {width: 393, city: ombra, dpr: 2}
+          - {width: 393, city: metallo, dpr: 2}
+          - {width: 393, city: ghiaccio, dpr: 2}
+          - {width: 393, city: vento, dpr: 2}
+          - {width: 393, city: fuoco, dpr: 2}
+          - {width: 393, city: terra, dpr: 2}
+          - {width: 393, city: gravita, dpr: 2}
+          - {width: 393, city: fulmine, dpr: 2}
+          - {width: 393, city: luce, dpr: 2}
+          - {width: 720, city: acqua, dpr: 1}
+          - {width: 720, city: fulmine, dpr: 1}
+          - {width: 720, city: luce, dpr: 1}
+    steps:
+      - name: Fetch QA harness
+        run: |
+          mkdir -p candidate
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/scripts/staging/r160-arena-first-frame/qa.mjs" -o qa.mjs
+          node --check qa.mjs
+      - name: Native city and delayed arena rendering
+        env:
+          R134_WIDTH: ${{ matrix.width }}
+          R158_CITY: ${{ matrix.city }}
+          R158_DPR: ${{ matrix.dpr }}
+          R134_SHA: ${{ github.sha }}
+        run: node qa.mjs candidate out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r160-arena-${{ matrix.city }}-${{ matrix.width }}-dpr${{ matrix.dpr }}
+          path: out/
