@@ -1,0 +1,182 @@
+{
+  "workshop-fuoco-support": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "central-metallo-energia": {
+    "nativeCels": 682,
+    "target": 682,
+    "complete": true,
+    "recordedTips": true
+  },
+  "workshop-terra-mother": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "workshop-ghiaccio-mother": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "central-fuoco-crediti": {
+    "nativeCels": 682,
+    "target": 682,
+    "complete": true,
+    "recordedTips": true
+  },
+  "central-gravita-energia": {
+    "nativeCels": 682,
+    "target": 682,
+    "complete": true,
+    "recordedTips": true
+  },
+  "workshop-gravita-support": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "workshop-gravita-mother": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "central-vento-energia": {
+    "nativeCels": 682,
+    "target": 682,
+    "complete": true,
+    "recordedTips": true
+  },
+  "central-fuoco-energia": {
+    "nativeCels": 682,
+    "target": 682,
+    "complete": true,
+    "recordedTips": true
+  },
+  "workshop-fulmine-mother": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "central-gravita-crediti": {
+    "nativeCels": 682,
+    "target": 682,
+    "complete": true,
+    "recordedTips": true
+  },
+  "workshop-fuoco-mother": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "workshop-vento-support": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "workshop-fulmine-support": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "workshop-ombra-support": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "workshop-ombra-mother": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "workshop-terra-support": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "central-ombra-crediti": {
+    "nativeCels": 682,
+    "target": 682,
+    "complete": true,
+    "recordedTips": true
+  },
+  "central-ghiaccio-crediti": {
+    "nativeCels": 682,
+    "target": 682,
+    "complete": true,
+    "recordedTips": true
+  },
+  "central-metallo-crediti": {
+    "nativeCels": 682,
+    "target": 682,
+    "complete": true,
+    "recordedTips": true
+  },
+  "central-ghiaccio-energia": {
+    "nativeCels": 682,
+    "target": 682,
+    "complete": true,
+    "recordedTips": true
+  },
+  "central-terra-crediti": {
+    "nativeCels": 682,
+    "target": 682,
+    "complete": true,
+    "recordedTips": true
+  },
+  "workshop-ghiaccio-support": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "central-ombra-energia": {
+    "nativeCels": 682,
+    "target": 682,
+    "complete": true,
+    "recordedTips": true
+  },
+  "workshop-metallo-mother": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "workshop-metallo-support": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "workshop-vento-mother": {
+    "nativeCels": 245,
+    "target": 245,
+    "complete": true,
+    "recordedTips": null
+  },
+  "central-terra-energia": {
+    "nativeCels": 682,
+    "target": 682,
+    "complete": true,
+    "recordedTips": true
+  },
+  "central-vento-crediti": {
+    "nativeCels": 682,
+    "target": 682,
+    "complete": true,
+    "recordedTips": true
+  }
+}
