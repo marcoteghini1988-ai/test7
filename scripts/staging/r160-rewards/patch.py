@@ -60,6 +60,37 @@ for path,w in regional.items():
   """+t[end:]
         return t
     update(Path(path),region)
+# Raised chest may be tapped again during an asynchronous wallet transaction.
+# Keep the busy latch through the receipt transaction, not just lid animation;
+# otherwise a second tap can replace the earned receipt with a replay before Fatto.
+def latch(t):
+    start=t.index("async function claim(i)")
+    end=t.index("\n",start)
+    claim=t[start:end]
+    assert "st[i]=3;save();busy=false;refresh();" in claim
+    claim=claim.replace("st[i]=3;save();busy=false;refresh();","st[i]=3;save();refresh();")
+    claim=claim.replace("if(i===1){const el=steps[i].el;","if(i===1){busy=false;refresh();const el=steps[i].el;")
+    assert "busy=false;refresh();const el" in claim
+    claim=claim.replace("if(!r?.ok){st[i]=2;","busy=false;if(!r?.ok){st[i]=2;")
+    claim=claim.replace("remember(i,r);onUpdate?.();receipt(r,i);","refresh();remember(i,r);onUpdate?.();receipt(r,i);")
+    assert "busy=false;if(!r?.ok)" in claim
+    return t[:start]+claim+t[end:]
+for path in list(regional)+['campagna/suggelli-ombra/scene.js']:
+    update(Path(path),latch)
+# Do not dismiss a native receipt while a wallet transaction is in flight.
+# A pending pack is still cancellable before the transaction begins; thereafter
+# wait the few milliseconds for the receipt so its Fatto can deliver the flight.
+def settle_guard(t):
+    t=swap(t,"let r;try{r=receipts[1]?{...receipts[1],already:true}:await reward(1);}catch{r={ok:false};}if(dead||packHost!==host)return;",
+      "d.dataset.r160Settling='true';let r;try{r=receipts[1]?{...receipts[1],already:true}:await reward(1);}catch{r={ok:false};}finally{delete d.dataset.r160Settling;}if(dead||packHost!==host)return;")
+    t=swap(t,"const hide=()=>{removePack();","const hide=()=>{if(d.dataset.r160Settling)return;removePack();")
+    t=swap(t,"function close(){if(dead)return;","function close(){if(dead||busy||d.dataset.r160Settling)return;")
+    # Conchiglia legacy preview recovery is a wallet operation too.
+    if "mode='receipt';const close=show('Ricompensa del baule');" in t:
+        t=swap(t,"if(i===0)d.dataset.r160Claim='single';let r;try{r=await reward(i);}finally{delete d.dataset.r160Claim;}","d.dataset.r160Settling='true';if(i===0)d.dataset.r160Claim='single';let r;try{r=await reward(i);}finally{delete d.dataset.r160Claim;delete d.dataset.r160Settling;}")
+    return t
+for path in list(regional)+['campagna/suggelli-ombra/scene.js','campagna/conchiglia/conchiglia.js']:
+    update(Path(path),settle_guard)
 # Bundle source can be patched on top of any other candidate using the same stable anchors.
 def main(t):
     insertion="""

@@ -180,7 +180,7 @@ const cfg={
 const wallet=()=>ev("JSON.parse(localStorage.getItem('eclissi_fleet_collection_v2')||'null')");
 const snap=async()=>{const v=await wallet();return {owned:v?.owned||{},claimed:v?.claimedRewards||[],credits:v?.credits,repair:v?.village?.repairs}};
 const flightMeta=()=>ev("window.__r160arrivals||[]");
-const reset=()=>ev("window.__r160arrivals=[];if(!window.__r160listener){window.addEventListener('eclissi:r80-reward-arrival',e=>window.__r160arrivals.push(e.detail));window.__r160listener=true};true");
+const reset=()=>ev(`(()=>{window.__r160arrivals=[];window.__r160sfx=[];localStorage.setItem('eclissi_volume_sfx','1');if(!window.__r160listener){window.addEventListener('eclissi:r80-reward-arrival',e=>window.__r160arrivals.push(e.detail));window.__r160listener=true;}for(const w of [window,...[...document.querySelectorAll('iframe:not([hidden])')].map(f=>f.contentWindow)]){w.localStorage.setItem('eclissi_volume_sfx','1');if(!w.__r160SfxListener){w.addEventListener('eclissi:r80-reward-sfx',e=>window.__r160sfx.push(e.detail));w.__r160SfxListener=true;}}return true})()`);
 const liveReceipt=city=>cityCode(city,"(()=>{const e=[...d.querySelectorAll('.f1-sample,.f1-resources')].find(x=>!x.closest('[inert]'));if(!e)return null;return {delivery:e.dataset.r80Delivery,cards:e.querySelectorAll('.f1-card').length,items:[...e.querySelectorAll('.f1-item')].map(x=>x.dataset.kind),text:e.innerText.slice(0,200)}})()");
 const doneSelector='.f1-prize-footer .f1-done';
 const chestSelector='dialog[open] [aria-label="Apri il baule"],dialog[open] [aria-label="Rivedi ricompensa"]';
@@ -214,7 +214,7 @@ async function finish(city,count,kinds,delivery,name){
  await safeTap(doneSelector,12000);
  if(delivery==='earned'){
   await wait(async()=> (await flightMeta()).length===count,'actual receipt flights '+city+' '+name,10000);
-  const a=await flightMeta();assert.deepEqual([...new Set(a.map(x=>x.kind))].sort(),kinds.sort());assert.ok(a.every(x=>!x.preview&&Math.hypot(x.x-x.targetX,x.y-x.targetY)<3),JSON.stringify(a));return {receipt,gathered,arrivals:a};
+  const a=await flightMeta();assert.deepEqual([...new Set(a.map(x=>x.kind))].sort(),kinds.sort());assert.ok(a.every(x=>!x.preview&&Math.hypot(x.x-x.targetX,x.y-x.targetY)<3),JSON.stringify(a));await sleep(250);const cues=await ev('window.__r160sfx');assert.ok(cues.some(x=>x.name==='takeoff'),'real takeoff cue '+JSON.stringify(cues));for(const kind of kinds)assert.ok(cues.some(x=>x.name==='arrival'&&x.kind===kind),'real arrival cue '+kind+' '+JSON.stringify(cues));return {receipt,gathered,arrivals:a,cues};
  }
  await sleep(1450);assert.equal((await flightMeta()).length,0,'no duplicate or unearned flight');return {receipt,gathered,arrivals:[]};
 }
@@ -265,7 +265,19 @@ try{
   await cityCode(city,"w.localStorage.setItem('eclissi-stage-2040-centrale-v1:'+"+JSON.stringify(city[0].toUpperCase()+city.slice(1))+",JSON.stringify({level:1,energy:0,credits:0,last:Date.now()/1000,revision:0})),true");
   await cityBuilding(city,'locks');
   await sleep(900);
-  let b=await snap();await tapChest(city);
+  let b=await snap();
+  // Hold the real inter-tab wallet transaction lock only long enough to make
+  // a repeat touch land during the asynchronous claim. No wallet mutation.
+  await ev(`(()=>{window.__r160held=false;navigator.locks.request('eclissi_fleet_collection_v2',()=>new Promise(resolve=>{window.__r160release=resolve;window.__r160held=true}));return true})()`);
+  await wait(()=>ev('window.__r160held===true'),'wallet lock fixture');
+  try{
+    const point=await wait(()=>touchRect(chestSelector),'first real chest touch',30000);await tap(point);await sleep(1100);
+    // Deliberate second native touch on same position whilst first claim is still waiting.
+    await tap(point);await sleep(350);
+    const isPending=await cityCode(city,`(()=>{const q=[...d.querySelectorAll(${JSON.stringify(chestSelector)})].find(x=>!x.closest('[inert]')&&x.getBoundingClientRect().width);return !!q?.disabled})()`);
+    assert.equal(isPending,true,'chest stays disabled throughout pending wallet transaction');
+  }finally{await ev('window.__r160release?.(),true')}
+  await wait(()=>liveReceipt(city),'earned receipt after releasing wallet',30000);
   const single=await finish(city,1,['assetto'],'earned','single');const a=await snap();
   assert.ok(a.claimed.length>b.claimed.length,'real awarded single');assert.equal(Object.values(a.owned).reduce((x,y)=>x+y,0),Object.values(b.owned).reduce((x,y)=>x+y,0)+1,'one card acquired');
   await tapChest(city);const replay=await finish(city,0,[],'replay','single-replay');assert.deepEqual(await snap(),a,'replay no duplicate');
@@ -274,7 +286,7 @@ try{
   await safeTap(packSelector,30000);await dragControl('.seal-pull','x');await dragControl('.tray-pull','y');await wait(()=>liveReceipt(city),'native pack decode',30000);
   for(let i=0;i<7;i++){const sel='.f1-card[data-girata="false"]';const target=await touchRect(sel);if(!target)break;await tap(target);await sleep(320);}
   const pack=await finish(city,c[2]==='earned'?7:0,['assetto'],c[2],'pack');
-  const p=await snap();if(c[2]==='earned')assert.ok(p.claimed.length>a.claimed.length,'pack accrued');else assert.deepEqual(p,a,'reserved legendary preview no acquisition');
+  const p=await snap();if(c[2]==='earned'){assert.ok(p.claimed.length>a.claimed.length,'pack accrued');const count=x=>Object.values(x.owned).reduce((a,b)=>a+b,0);assert.ok(count(p)-count(a)>=6&&count(p)-count(a)<=7,'six standard cards and at most one unique exclusive L');}else assert.deepEqual(p,a,'reserved legendary preview no acquisition');
   await safeTap('dialog[open] .cc-step:nth-child(3)',30000);await sleep(1400);await tapChest(city);
   const resource=await finish(city,2,['assetto','inventory'],'earned','normal-repairs');const r=await snap();
   assert.ok(r.claimed.length>p.claimed.length,'real acquired resources');assert.equal(r.credits-p.credits,600);

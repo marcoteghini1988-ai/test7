@@ -9,7 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         width: [393,720]
-        group: [fulmine-luce]
+        group: [acqua-ombra,metallo-ghiaccio,vento-fuoco,terra-gravita,fulmine,luce]
     timeout-minutes: 14
     steps:
       - uses: actions/setup-node@v4
@@ -20,7 +20,7 @@ jobs:
           URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
           PIN=89ee5fd23225e57dc13299d364709a28ef19213c
           mkdir -p candidate
-          for f in r80-rewards/reward-fx.js campagna/conchiglia/{conchiglia,preziosi}.js campagna/caveau-metallo/scene.js campagna/ghiaccio-interni/locks/scene.js campagna/vento-interni/locks.js campagna/dischi-rame/scene.js campagna/terra-interiors/locks.js campagna/cassaforte-gravita/scene.js assets/index-4C3M3Nce.js; do
+          for f in r80-rewards/reward-fx.js campagna/conchiglia/{conchiglia,preziosi}.js campagna/suggelli-ombra/scene.js campagna/caveau-metallo/scene.js campagna/ghiaccio-interni/locks/scene.js campagna/vento-interni/locks.js campagna/dischi-rame/scene.js campagna/terra-interiors/locks.js campagna/cassaforte-gravita/scene.js assets/index-4C3M3Nce.js; do
             mkdir -p "candidate/$(dirname "$f")"
             curl -fsSL --retry 7 --retry-all-errors "$URL/$PIN/dist-stage/$f" -o "candidate/$f"
           done
