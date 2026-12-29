@@ -1,0 +1,20 @@
+{
+  "city": "vento",
+  "runtime": "5d82ded9328464dda59a5e79c3801fd71c89d120",
+  "qaCandidate": "2a281420bc95ae2113bd852740b032b0a486e315",
+  "qaRun": 52509525339,
+  "assets": {
+    "frames.json": "6fa9fa3f6817f82eae190628fc98631605782646",
+    "mother-p1.webp": "b9b519feb570bf95abbf867722e675ea9543ed38",
+    "mother-p2.webp": "e5b89fbd3b10883fdd7beaa12b020eb3e8574dd6",
+    "mother-p3.webp": "79b34fb00f96c002e37451e4aadcad00ae7f78f1",
+    "mother-p4.webp": "dee749259c8cfe6d3db64cfb3442f3526e2ae090",
+    "mother-p5.webp": "d6b41d20239bea74aa809156fe63ee8a05ba84b0",
+    "mother-p6.webp": "2a5388b413fbcdc98e27af94a5b981a82ef87e7d",
+    "mother-p7.webp": "c513825a474014043f76d3538d5a3c6e20e10dd8",
+    "mother-p8.webp": "a144feeffb07b0b6cd804db5a7f74918f59db6ff",
+    "mother-p9.webp": "12053f510107b894bc3fb085c4ecec31d457ce1d",
+    "mother.webp": "3dd221e6f3e2ea446b1ba83063f3609e0669e5ed",
+    "portrait-mother.webp": "405f59155a513234b6e3e67d50ee488c998d4fd2"
+  }
+}

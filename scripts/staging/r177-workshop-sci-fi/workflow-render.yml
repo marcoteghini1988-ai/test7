@@ -1,0 +1,31 @@
+name: R177 Eclissi Stellare element-specific native sci-fi workwear
+on:
+  push:
+    branches: [qa/r177-workshop-sci-fi-render]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        role: [workshop-fulmine-support,workshop-acqua-mother,workshop-ombra-mother,workshop-vento-mother,workshop-terra-mother,workshop-gravita-support,workshop-ghiaccio-mother,workshop-ghiaccio-support,workshop-luce-support]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/r177-workshop-sci-fi-render
+      - run: |
+          curl --retry 4 -fsSL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          python -m pip install pillow numpy
+      - run: bash qa/r177-workshop-sci-fi-render/render-ci.sh "${{ matrix.role }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r177-${{ matrix.role }}
+          path: |
+            qa/r177-workshop-sci-fi-render/final/
+            qa/r177-workshop-sci-fi-render/render.log
+          if-no-files-found: warn

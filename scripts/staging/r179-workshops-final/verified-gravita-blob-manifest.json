@@ -1,0 +1,29 @@
+{
+  "city": "gravita",
+  "runtime": "5d82ded9328464dda59a5e79c3801fd71c89d120",
+  "assets": {
+    "frames.json": "27693ce37bb1f3b40c1c059b7126820f82ccda03",
+    "mother-p1.webp": "44886e4b23456197cda079ea633b25b6e726b7db",
+    "mother-p2.webp": "912bd9320d9010de0e3ae1d540582ceb60d319f7",
+    "mother-p3.webp": "440c9a5e56d03d4b50423c3351d1df19b204978d",
+    "mother-p4.webp": "eb6048af5d82af7eaa439c3b11eeb2f891f2544e",
+    "mother-p5.webp": "4333e5cfe30d4bd26df3fb31d2783a60b7702473",
+    "mother-p6.webp": "bf7b804ec3a585eeab8385b2cd6c2dd87b57110f",
+    "mother-p7.webp": "2665a1e40357a3d4a2b174cca937430644b69441",
+    "mother-p8.webp": "f0ad47468e1d4c9f93f85185268c2dcad25db9c2",
+    "mother-p9.webp": "5eca0b3951356d03b3d76e8c1730fca59aeb96a4",
+    "mother.webp": "9e77f6f6538dfd323f7defcd509ab78dd5d35ec0",
+    "portrait-mother.webp": "d4be409b21216970198c9493038404ee21a8579d",
+    "portrait-support.webp": "945517e0b05310d2838db611b287b25492929872",
+    "support-p1.webp": "12986ca02496c02ae434e2124d4164b8aa7c26f9",
+    "support-p2.webp": "ebc741c14592237c73cad46e8c2b3247a0172a67",
+    "support-p3.webp": "c9d965fcb89a31113325aebcc060130d5e2d9eec",
+    "support-p4.webp": "c4942e21e0890998945db38bd115afd19b8c9192",
+    "support-p5.webp": "ac07dddc7b3763818ad85f9f4ee6023ace940754",
+    "support-p6.webp": "d348c661a5c396a227e6be98c8bf9b02318911ab",
+    "support-p7.webp": "fad7db2a26e6735c80318a0e6168b2075b264ea2",
+    "support-p8.webp": "59ae6fb245bdd3a6e2d0a85c1684810a04d32f4f",
+    "support-p9.webp": "84845fe386a7594cbde660ff10d55ed9a925304a",
+    "support.webp": "02344eb77d3be92e339638f0392389cb5b40c31f"
+  }
+}

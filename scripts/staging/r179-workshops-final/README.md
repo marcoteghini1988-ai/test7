@@ -1,0 +1,13 @@
+# R179 final native coherent workplace characters
+User requested actual HD faces, clothing/materials consistent with Eclissi Stellare 2040; no modern first responders or municipal/high-visibility uniform. Audit all 20 regional workshop roles against approved Shop character standard. Four coherent industrial/original actors preserved exact, 16 roles get source-native 672px faces/body and role-specific original UV/physical relief/no runtime stretching. Original 245 weighted poses each, no changed room geometry, feet/hand contact, identity, machine catalogs or game mechanics. Inputs R176/R177/R178 archives. R179 merges only exact final role outputs and validates every native page SHA256, alpha boundaries, same pose count and ledger for untouched actors. 10 phase pages per updated role; hidden bay no decoded pages, bounded memory and no in-motion page waits. QA actual Home -> city -> workshop -> both bays -> machine catalog using Chrome Android393×852/Fold720×920 DPR2; not physical phone. Each city is released only after visual montage inspection and both jobs PASS.
+
+| City | Final exact manifest | Native QA | Sampled poses Android/Fold | Evidence artifact IDs |
+|---|---|---|---|---|
+| Fuoco | d925fadf8dca3f66cd5c92d6a29b838ed1f6eaf9 | 52509911290 2/2 PASS | 97/97,110/116 | 18139602353,18140557668 |
+| Vento | 8b088803fad61760612182962a3b8e3b297fbf13 | 52509525339 2/2 PASS | 96/94,115/120 | 18141002175,18139964615 |
+| Gravità | 1a037a51a6b5f5a5a78fcf1109324df2649f21f8 | 52512270970 2/2 PASS | 81/85,99/98 | 18140433010,18139604966 |
+| Acqua | cd00d6b9a11e57188a457e8b201d392578f913fc | 52512595772 2/2 PASS | 80/80,84/85 | 18139764724,18141820418 |
+| Terra | 08a668a75b155397ef30a672982ca933106c7165 | 52512595772 2/2 PASS | 88/92,112/115 | 18140942676,18141706053 |
+| Fulmine | bf80e445f1dcaa839d9e93b155dcef7742977b25 | 52512715730 2/2 PASS (actual native image hitpoints) | 97/101,84/87 | 18142035534,18142315280 |
+
+R176 initial guarded Fuoco+Vento crew e4d8b...; R179 guarded first 4 cities exact0b4512b5fd850a5586dae8120ffe8d91cea77bbd; combined above six only exact df04a858c8eb938aea82cd30fea793fba39a3813. All other cities retain previous loader behavior. R179 QA candidate broader backward-compatible loader has same exact code path for tested cities. `guarded-runtime.py` reproduces approved subsets from R176 and global final template. For each new city: ensure all its roles complete, actual visual+native pass, then add only guarded city/side semantic allowance and exact asset-map keys for p6..9 on each updated role. Acqua 672×900 preserves ratio and special r155-acqua path; Luce special r147-luce path. No asset-map runtime data changes outside registered approved subset.
