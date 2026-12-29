@@ -1,0 +1,33 @@
+name: R179 faithful Acqua Metallo bosses and Ombra portrait
+on:
+  push:
+    branches: [qa/r179-boss-refit-native]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [acqua,metallo,ombra]
+        width: [393,720]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=2ef4cc867aced01d10e5dde8a24967dd52adb61c
+          mkdir -p candidate
+          for f in campagna/arene-elementali/profili.js campagna/arene-elementali/acqua-profili.js campagna/arena-luce/encounter3d.js campagna/arene-elementali/encounter-cpu-r3.mjs campagna/arene-elementali/bosses-r153/boss-3-standing-idle-r179.webp campagna/arene-elementali/bosses-r153/boss-3-portrait-hd-r179.webp campagna/arene-elementali/bosses-r153/boss-7-standing-idle-r179.webp campagna/arene-elementali/bosses-r153/boss-7-portrait-hd-r179.webp campagna/arene-elementali/bosses-r153/boss-6-portrait-hd-r179.webp; do
+            mkdir -p "candidate/$(dirname "$f")"
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/dist-stage/$f" -o "candidate/$f"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r179-boss-audit/qa-refit.mjs" -o qa.mjs
+          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} R158_CITY=${{ matrix.city }} node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r179-refit-${{ matrix.city }}-${{ matrix.width }}
+          path: evidence
