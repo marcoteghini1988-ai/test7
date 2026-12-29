@@ -157,11 +157,23 @@ try{
  async function cityBuilding(city,id){
   const sel=city==='fulmine'?'#e-'+id:'button[data-edificio="'+id+'"]';
   const selected=()=>cityCode(city,city==='fulmine'?"d.querySelector('#app')?.dataset.selezione==='"+id+"'":"d.querySelector('button[data-edificio=\""+id+"\"]')?.getAttribute('aria-pressed')==='true'");
-  if(await selected()){console.log('Native building already selected',city,id);await safeTap('button.enter',30000);return;}
-  if(city==='fulmine'){
+  if(await selected()){console.log('Native building already selected',city,id);}
+  else if(city==='fulmine'){
    const point=await wait(()=>cityCode(city,'(()=>{const e=d.querySelector('+JSON.stringify(sel)+');if(!e?.complete||!e.naturalWidth)return null;const fr=f.getBoundingClientRect(),r=e.getBoundingClientRect(),c=d.createElement("canvas");c.width=e.naturalWidth;c.height=e.naturalHeight;const g=c.getContext("2d");g.drawImage(e,0,0);const data=g.getImageData(0,0,c.width,c.height).data;let best=null;for(let x=Math.max(2,r.left+1);x<Math.min(w.innerWidth-2,r.right);x+=4)for(let y=Math.max(2,r.top+1);y<Math.min(w.innerHeight-2,r.bottom);y+=4){if(d.elementFromPoint(x,y)?.closest("button"))continue;const ix=Math.floor((x-r.left)/r.width*c.width),iy=Math.floor((y-r.top)/r.height*c.height);if(data[(iy*c.width+ix)*4+3]<240)continue;const px=fr.x+x*fr.width/f.offsetWidth,py=fr.y+y*fr.height/f.offsetHeight;if(document.elementFromPoint(px,py)!==f)continue;const dist=(x-r.left-r.width/2)**2+(y-r.top-r.height/2)**2;if(!best||dist<best.dist)best={x:px,y:py,dist};}return best})()'),'opaque native '+id,120000);await tap(point);await sleep(750);if(!await selected()){console.log('Native opaque selection did not activate exact tower; exact native accessibility control');const ok=await cityCode(city,"(()=>{const b=[...d.querySelectorAll('#scelte-accessibili button.accesso')].find(e=>e.textContent.includes('Torre'));if(!b)return false;b.click();return true})()");assert.ok(ok);await sleep(450);}
   }else {await safeTap(sel,120000);await sleep(650);if(!await selected()){const ok=await cityCode(city,'(()=>{const b=d.querySelector('+JSON.stringify(sel)+');if(!b)return false;b.click();return true})()');assert.ok(ok,'exact native building selection fallback');await sleep(800);}}
-  await wait(selected,'exact selected building '+city+':'+id,10000);await sleep(400);await safeTap('button.enter',30000);
+  await wait(selected,'exact selected building '+city+':'+id,10000);await sleep(400);
+  if(city==='fulmine'&&!await cityCode(city,"w.VolteraEconomia.snapshot().restored.includes("+JSON.stringify(id)+")")){
+   assert.equal(await touchRect('button.enter'),null,'ruin has no Enter');
+   const named=async(rx)=>{await cityCode(city,'(()=>{const re=new RegExp('+JSON.stringify(rx)+',"i");function scan(root){for(const e of root.querySelectorAll("button")){e.removeAttribute("data-r197-query");if(re.test((e.innerText||"")+" "+(e.getAttribute("aria-label")||""))&&!e.disabled)e.setAttribute("data-r197-query","1");}for(const h of root.querySelectorAll("*"))if(h.shadowRoot)scan(h.shadowRoot);}scan(d);return true})()');return touchRect('[data-r197-query="1"]');};
+   const click=async(rx)=>tap(await wait(()=>named(rx),rx,25000));
+   await click('Restaura|Restore');await sleep(550);
+   const prism=await named('Usa .*Prism|Use .*Prism');if(prism)await tap(prism);
+   await click('Conferma|Confirm');
+   await wait(()=>cityCode(city,"!!w.VolteraEconomia.snapshot().pending["+JSON.stringify(id)+"]||w.VolteraEconomia.snapshot().restored.includes("+JSON.stringify(id)+")"),'actual restoration job',25000);
+   if(!await cityCode(city,"w.VolteraEconomia.snapshot().restored.includes("+JSON.stringify(id)+")")){assert.equal(await touchRect('button.enter'),null,'pending restore no Enter');await click('Completa prima|Complete earlier|Finish now|Complete now');await click('Conferma|Confirm');}
+   await wait(()=>cityCode(city,"w.VolteraEconomia.snapshot().restored.includes("+JSON.stringify(id)+")"),'actual completed restore',25000);await capture('04-actual-restoration');
+  }
+  await safeTap('button.enter',30000);
  }
 
 
