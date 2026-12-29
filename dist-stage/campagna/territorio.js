@@ -62,6 +62,7 @@
    if(u.origin!==location.origin||!['https:','http:'].includes(u.protocol))return '';
    const city=new URL('.',base).pathname;
    if(artRoot&&u.pathname.startsWith(city)&&!u.search&&!u.hash){
+     if(slug==='terra'&&u.pathname.includes('/terra/art/r180-earth/'))return u.href;
      if(slug==='ombra'&&u.pathname.includes('/ombra/art/ombra-scale-r1/'))return u.href;
      const file=u.pathname.slice(city.length), id=city.split('/').at(-2);
      if(id==='fuoco'&&slug==='fuoco'&&/^art\/workshop-termica(?:-[a-z]+)?\.webp$/.test(file))return u.href;
@@ -123,7 +124,7 @@
  q('#apri-home').addEventListener('click',exit);
  function updateAmbient(){
    if(!cfg)return;
-   const useWide=(slug==='vento'?matchMedia('(min-aspect-ratio: 2/3)').matches:['luce','ghiaccio','ombra'].includes(slug)?luceWide.matches:wide.matches)&&!!cfg.wideBackground, url=useWide?cfg.wideBackground:cfg.background;
+   const useWide=((slug==='vento'||(slug==='terra'&&cfg?.exteriorRevision==='R180-earth-native-v1'))?matchMedia('(min-aspect-ratio: 2/3)').matches:['luce','ghiaccio','ombra'].includes(slug)?luceWide.matches:wide.matches)&&!!cfg.wideBackground, url=useWide?cfg.wideBackground:cfg.background;
    if(ambient.dataset.url!==url){
      ambient.dataset.url=url;
      ambient.onerror=()=>{if(ambient.getAttribute('src')!==cfg.background){ambient.onerror=null;ambient.dataset.url=cfg.background;setArt(ambient,cfg.background);app.dataset.pianoLargo='false';}};
@@ -131,7 +132,7 @@
    }
    app.dataset.pianoLargo=String(useWide&&ambient.getAttribute('src')===cfg.wideBackground);
  }
- wide.addEventListener('change',updateAmbient);matchMedia('(min-aspect-ratio: 2/3)').addEventListener('change',()=>{if(slug==='vento')updateAmbient()});luceWide.addEventListener('change',()=>{if(['luce','ghiaccio','ombra'].includes(slug))updateAmbient();});
+ wide.addEventListener('change',updateAmbient);matchMedia('(min-aspect-ratio: 2/3)').addEventListener('change',()=>{if(slug==='vento'||(slug==='terra'&&cfg?.exteriorRevision==='R180-earth-native-v1'))updateAmbient()});luceWide.addEventListener('change',()=>{if(['luce','ghiaccio','ombra'].includes(slug))updateAmbient();});
  function updateLayout(){
    cancelAnimationFrame(layoutRaf);
    layoutRaf=requestAnimationFrame(()=>{
@@ -162,7 +163,7 @@
      const size=n=>Number.isInteger(n)&&n>0&&n<=8192;
      if(!v||!size(v.w)||!size(v.h)||!v.states)return null;
      const states={};
-     for(const key of ['ruin','1','2','3']){
+     for(const key of (slug==='terra'?['ruin','1','2','3','4']:['ruin','1','2','3'])){
        const parts=v.states[key];
        if(!Array.isArray(parts)||parts.length<2||parts.length>16)continue;
        const clean=parts.map(p=>{
@@ -179,7 +180,8 @@
  }
  const R141_SHOP_MOUNTS={"acqua":{"h":276,"parts":[{"h":115,"level":2,"src":"acqua-l2.webp","w":208,"x":86,"y":-37,"z":0.48},{"h":178,"level":3,"src":"acqua-l3.webp","w":213,"x":48,"y":84,"z":0.92},{"h":136,"level":4,"src":"acqua-l4.webp","w":102,"x":379,"y":-60,"z":0.57}],"w":552},"fuoco":{"h":251,"parts":[{"h":94,"level":2,"src":"fuoco-l2.webp","w":121,"x":222,"y":132,"z":0.48},{"h":118,"level":3,"src":"fuoco-l3.webp","w":125,"x":76,"y":112,"z":0.92},{"h":96,"level":4,"src":"fuoco-l4.webp","w":76,"x":240,"y":47,"z":0.57}],"w":347},"ghiaccio":{"h":498,"parts":[{"h":156,"level":2,"src":"ghiaccio-l2.webp","w":174,"x":111,"y":68,"z":0.48},{"h":166,"level":3,"src":"ghiaccio-l3.webp","w":157,"x":126,"y":308,"z":0.92},{"h":112,"level":4,"src":"ghiaccio-l4.webp","w":72,"x":376,"y":-21,"z":0.57}],"w":544},"gravita":{"h":258,"parts":[{"h":129,"level":2,"src":"gravita-l2.webp","w":180,"x":70,"y":-40,"z":0.48},{"h":138,"level":3,"src":"gravita-l3.webp","w":147,"x":270,"y":108,"z":0.92},{"h":119,"level":4,"src":"gravita-l4.webp","w":110,"x":339,"y":-34,"z":0.57}],"w":486},"luce":{"h":313,"parts":[{"h":74,"level":2,"src":"luce-l2.webp","w":185,"x":74,"y":-12,"z":0.48},{"h":153,"level":3,"src":"luce-l3.webp","w":142,"x":107,"y":154,"z":0.92},{"h":121,"level":4,"src":"luce-l4.webp","w":95,"x":310,"y":-41,"z":0.57}],"w":440},"metallo":{"h":253,"parts":[{"h":101,"level":2,"src":"metallo-l2.webp","w":154,"x":24,"y":-34,"z":0.48},{"h":107,"level":3,"src":"metallo-l3.webp","w":114,"x":114,"y":140,"z":0.92},{"h":86,"level":4,"src":"metallo-l4.webp","w":83,"x":226,"y":-25,"z":0.57}],"w":341},"ombra":{"h":880,"parts":[{"h":192,"level":2,"src":"ombra-l2.webp","w":192,"x":670,"y":530,"z":0.48},{"h":336,"level":3,"src":"ombra-r160-l3.webp","w":295,"x":246,"y":489,"z":0.92},{"h":182,"level":4,"src":"ombra-l4.webp","w":124,"x":572,"y":35,"z":0.57}],"w":900},"terra":{"h":351,"parts":[{"h":115,"level":2,"src":"terra-l2.webp","w":196,"x":71,"y":-16,"z":0.48},{"h":145,"level":3,"src":"terra-l3.webp","w":146,"x":251,"y":172,"z":0.92},{"h":105,"level":4,"src":"terra-l4.webp","w":105,"x":296,"y":-11,"z":0.57}],"w":452},"vento":{"h":348,"parts":[{"h":100,"level":2,"src":"vento-l2.webp","w":161,"x":152,"y":32,"z":0.48},{"h":136,"level":3,"src":"vento-l3.webp","w":147,"x":48,"y":194,"z":0.92},{"h":116,"level":4,"src":"vento-l4.webp","w":80,"x":296,"y":-28,"z":0.57}],"w":435}};
  function shopParts(record,key){
-   const city=R141_SHOP_MOUNTS[slug];if(record.item.role!=='shop'||!city||Number(key)<2)return [];
+   const city=R141_SHOP_MOUNTS[slug];if(record.item.role!=='shop'||!city||Number(key)<2||
+     (slug==='terra'&&cfg?.exteriorRevision==='R180-earth-native-v1'))return [];
    return city.parts.filter(p=>p.level<=Number(key)).map(p=>({...p,src:new URL('./shop-livelli-r141/'+p.src,location.href).href}));
  }
  function drawVolume(record,key){
@@ -921,7 +923,7 @@
      }
      syncArenaPhase();
      await imageReady(backdrop,cfg.background);
-     if(slug==='terra'&&window.__eclissiStageStorage===true){
+     if(slug==='terra'&&window.__eclissiStageStorage===true&&cfg.exteriorRevision!=='R180-earth-native-v1'){
        // Authored transparent rocky buttress directly below the existing timber
        // terrace. Original slate/copper rock, bridge, stairway and all volumes stay fixed.
        const support=document.createElement('img');support.id='terra-foundation-r112';support.alt='';support.draggable=false;support.setAttribute('aria-hidden','true');
@@ -968,3 +970,4 @@
  });
  boot();
 })();
+
