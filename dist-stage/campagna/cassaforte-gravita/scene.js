@@ -27,6 +27,26 @@ new MutationObserver(sweep).observe(document.documentElement,{subtree:true,child
 (()=>{'use strict';
 if(window.__eclissiStageStorage!==true)return;
 const base=new URL('./',document.currentScript.src),art=p=>new URL('art/'+p+'.webp',base).href;
+
+/* R174: rigid original painted chest, 36 pre-rendered physical hinge poses.
+   The same 422x429 canvas and lower edge stay fixed throughout delivery/opening.
+   Both banks are shared per room script; source chest/rewards remain untouched. */
+const r174Banks=[0,1].map(i=>{const im=new Image();im.src=new URL('../r134-chests/atlas/gravita-'+i+'.webp',base).href;return im});
+const r174Ready=Promise.all(r174Banks.map(im=>im.decode())).then(()=>true).catch(()=>false);
+function r174Draw(cart,i){
+ const cv=cart.querySelector('.gv-r174-chest');if(!cv)return false;
+ const k=i%18,im=r174Banks[Math.floor(i/18)];if(!im?.naturalWidth)return false;
+ const g=cv.getContext('2d');g.clearRect(0,0,422,429);g.imageSmoothingQuality='high';
+ g.drawImage(im,(k%6)*266,Math.floor(k/6)*270,266,270,0,0,422,429);
+ cv.dataset.frame=String(i);cart.dataset.r174Ready='true';return true;
+}
+async function r174Open(cart,reduced,alive){
+ if(!await r174Ready||!alive())return false;
+ if(reduced){r174Draw(cart,35);return true;}
+ return new Promise(resolve=>{let start,current=0;function step(now){if(!alive()||!cart.isConnected){resolve(false);return}start??=now;const p=Math.min(1,(now-start)/1100),target=Math.min(35,Math.floor(p*36)),next=Math.min(35,target,current+2);if(next!==current||now===start){r174Draw(cart,next);current=next;}if(current<35)requestAnimationFrame(step);else resolve(true);}requestAnimationFrame(step);});
+}
+function r174Sync(cart,opened){const stamp=String(opened);if(cart.dataset.r174Sync===stamp)return;cart.dataset.r174Sync=stamp;r174Ready.then(ok=>{if(ok&&cart.isConnected&&cart.dataset.r174Sync===stamp&&!cart.closest('[data-motion="open"]'))r174Draw(cart,opened?35:0);});}
+
 const K='eclissi.collaudo.gravita.cassaforte.v1', Key='eclissi.collaudo.gravita.frammento-quarto.v1',RK=K+'.ricevute',
 rooms=['Sala della Carta','Sala del Volantino Segreto','Sala del Carico','Sala della Riserva'];
 const read=()=>{try{return JSON.parse(localStorage.getItem(K))||[0,0,0,0]}catch{return [0,0,0,0]}};
@@ -110,7 +130,7 @@ function r4Mechanism(el,frame,photo,track,seat,cart,i){
    // A real existing gravity core from the room's authored art lowers a
    // chest from outside the upper frame. The field weakens near floor contact.
    const core=document.createElement('img');core.className='r4-gravity-core';core.src=art('sfera');core.alt='';core.draggable=false;layer.append(core);
-   let field=node('r4-field');cart.prepend(field);place(74);
+   const dais=document.createElement('img');dais.className='gv-r174-dais';dais.src=art('r174-pedana');dais.alt='';dais.draggable=false;const field=node('gv-r174-field');layer.append(dais,field);place(78.8);
  }
  el.dataset.r4Mechanism=profile;
 }
@@ -147,6 +167,7 @@ function open({onClose,eco,onUpdate}={}){
  function refresh(){
   window.__eclissiR134Guides?.enter(d,'gravita',index,steps[index]?.el.querySelector('.gv-frame'));d.dataset.room=String(index+1);subtitle.textContent=rooms[index];rail.style.setProperty('--shift',(-100*index)+'%');for(const [i,s] of steps.entries()){
   s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0;s.seat.disabled=busy||st[i]>=1;s.seat.hidden=st[i]>=2;s.cart.hidden=st[i]<2;s.cart.disabled=busy||st[i]<2;s.foil.hidden=i!==1||st[i]<3;s.foil.disabled=busy;
+  r174Sync(s.cart,st[i]>=3);
   s.seat.setAttribute('aria-label',st[i]===1?'Meccanismo in movimento':'Inserisci il frammento');s.cart.setAttribute('aria-label',st[i]>=3?'Rivedi ricompensa':'Apri il baule');
   }
   [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;});
@@ -156,7 +177,7 @@ function open({onClose,eco,onUpdate}={}){
  }
  function go(i){if(dead||busy||mode==='pack'||packInspect||i<0||i>3||i===index)return;if(i===3&&!central()){say('Ricostruisci la Centrale per accedere.');return}if(mode)hide();index=i;armed=false;refresh();}
  function insert(i){if(i!==index||busy||st[i]||i===3&&!central())return;st[i]=1;save();if(i===1&&!packPreviewOnly&&!showPreview())localStorage.setItem(Key,'usato');armed=false;sound('incastra');refresh();}
- function turn(i){if(dead||i!==index||busy||st[i]!==1||i===3&&!central())return;busy=true;refresh();const el=steps[i].el;el.dataset.motion='turn';window.__eclissiR82Local.play(d,"gravity",reduced.matches?.12:3.6);timer=setTimeout(()=>{if(dead)return;st[i]=2;el.dataset.motion='arrive';save();refresh();timer=setTimeout(()=>{if(!reduced.matches)window.__eclissiR82Local.play(d,'brake',.35,.39);busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});},reduced.matches?30:2400)},reduced.matches?30:1200);}
+ function turn(i){if(dead||i!==index||busy||st[i]!==1||i===3&&!central())return;busy=true;refresh();const el=steps[i].el;el.dataset.motion='turn';window.__eclissiR82Local.play(d,"gravity",reduced.matches?.12:3.6);timer=setTimeout(()=>{if(dead)return;st[i]=2;const frame=el.querySelector('.gv-frame');frame.style.setProperty('--r174-travel',(frame.clientHeight*.798)+'px');el.dataset.motion='arrive';save();refresh();let finished=false;const finish=()=>{if(dead||finished)return;const chest=steps[i].cart,anim=chest.getAnimations().find(a=>a.animationName==='gv-r174-descend'),progress=anim?.effect?.getComputedTiming().progress;const fr=frame.getBoundingClientRect(),atRest=fr.top+fr.height*.788;if(!reduced.matches&&progress!==null&&progress!==undefined&&progress<.999){timer=setTimeout(finish,150);return;}chest.dataset.r174EndGap=String(Math.abs(chest.getBoundingClientRect().bottom-atRest));finished=true;clearTimeout(timer);steps[i].cart.removeEventListener('animationend',land);if(!reduced.matches)window.__eclissiR82Local.play(d,'brake',.35,.39);busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});};const land=e=>{if(e.target===steps[i].cart&&e.animationName==='gv-r174-descend')finish();};steps[i].cart.addEventListener('animationend',land);timer=setTimeout(finish,reduced.matches?30:3200)},reduced.matches?30:1200);}
  function bind(s,i){const {key,seat,track}=s;
   const clear=()=>{drag=null;for(const prop of ['--dx','--dy','--gv-key-sx','--gv-key-sy'])key.style.removeProperty(prop)};
   key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();const k=key.getBoundingClientRect();drag={id:e.pointerId,x:k.left+k.width/2,y:k.top+k.height/2,w:k.width,h:k.height};key.setPointerCapture(e.pointerId)});
@@ -300,7 +321,7 @@ function open({onClose,eco,onUpdate}={}){
     tamper.append(seal);pack.append(tamper);seal.focus({preventScroll:true});
  }
 
- async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;steps[i].el.dataset.motion='open';if(!window.EclissiRewardFx?.chestOpen('gravita'))sound('apre');await new Promise(r=>setTimeout(r,reduced.matches?30:700));if(dead)return;st[i]=3;save();refresh();delete steps[i].el.dataset.motion;if(i===1){busy=false;refresh();const el=steps[i].el;el.dataset.motion='pack';window.EclissiRewardFx?.play('reveal');say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}busy=false;if(!r?.ok){st[i]=2;save();refresh();say('Premio non disponibile. Riprova.');return}refresh();remember(i,r);onUpdate?.();receipt(r,i);}
+ async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;steps[i].el.dataset.motion='open';if(!window.EclissiRewardFx?.chestOpen('gravita'))sound('apre');const opened=await r174Open(steps[i].cart,reduced.matches,()=>!dead);if(dead)return;if(!opened){busy=false;delete steps[i].el.dataset.motion;refresh();say('Baule non disponibile. Riprova.');return}st[i]=3;save();refresh();delete steps[i].el.dataset.motion;if(i===1){busy=false;refresh();const el=steps[i].el;el.dataset.motion='pack';window.EclissiRewardFx?.play('reveal');say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}busy=false;if(!r?.ok){st[i]=2;save();refresh();say('Premio non disponibile. Riprova.');return}refresh();remember(i,r);onUpdate?.();receipt(r,i);}
  for(let i=0;i<4;i++){const el=n('div','cc-pane gv-pane'),frame=n('div','gv-frame'),photo=im('gv-photo',art('sala-'+(i+1))),door=im('gv-r10-metal',art('rotore-r10')),track=n('div','gv-door-track'),seat=b('gv-seat','Inserisci il frammento'),key=b('gv-key','Frammento '+(i===1?'speciale':'comune')),cart=b('gv-cart','Apri il baule'),foil=b('gv-foil','Apri il pacchetto');
   /* R10: projected key-and-rotor */
   const fragment=art((i===1?'frammento-speciale':'frammento-comune')+'-r10');
@@ -308,7 +329,7 @@ function open({onClose,eco,onUpdate}={}){
   socket.style.setProperty('--gv-r10-mask','url("'+fragment+'")');
   recess.append(socket);
   rotor.append(door,recess,im('gv-r10-installed',fragment));plane.append(rotor);
-  key.append(im('gv-gem',fragment));cart.append(im('gv-cart-img',art('baule')),im('gv-cart-open',art('baule-aperto')));foil.append(im('gv-pack',packet()));
+  key.append(im('gv-gem',fragment));cart.append(im('gv-cart-img',art('baule')),im('gv-cart-open',art('baule-aperto')));const chestCanvas=n('canvas','gv-r174-chest');chestCanvas.width=422;chestCanvas.height=429;chestCanvas.setAttribute('aria-hidden','true');cart.append(chestCanvas);foil.append(im('gv-pack',packet()));
   track.append(plane);frame.append(photo,track,seat,key,cart,foil);r4Mechanism(el,frame,photo,track,seat,cart,i);el.append(frame);rail.append(el);const s={el,seat,track,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
  const filters=document.createElementNS('http://www.w3.org/2000/svg','svg');filters.setAttribute('aria-hidden','true');filters.setAttribute('width','0');filters.setAttribute('height','0');filters.classList.add('gv-filters');filters.innerHTML=`<defs><filter id="gv-gravita-module-filter" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" result="chroma" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 1 1 0 -0.12"/><feComponentTransfer in="chroma" result="mask"><feFuncA type="linear" slope="2.4" intercept="-0.10"/></feComponentTransfer><feColorMatrix in="SourceGraphic" result="violet" type="matrix" values=".14 .76 .12 0 0   .08 .36 .15 0 0   .12 .44 .67 0 0   0 0 0 1 0"/><feComposite in="violet" in2="mask" operator="in" result="tinted"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tinted"/></feMerge></filter></defs>`;
  d.append(world,hdr,status,nav,overlay,filters);document.body.append(d);

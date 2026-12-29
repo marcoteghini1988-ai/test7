@@ -1,0 +1,32 @@
+name: R174 V6 plus R172 earned and preview Pozzo native pack
+on:
+  push:
+    branches: [qa/r174-gravita-vault-pozzo-combined]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        mode: [earned,preview]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=b65dea822e05216421d715094564debb5853036b
+          mkdir -p candidate/campagna/cassaforte-gravita/art
+          for f in campagna/cassaforte-gravita/scene.js campagna/cassaforte-gravita/scene.css campagna/cassaforte-gravita/art/r174-pedana.webp; do
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/dist-stage/$f" -o "candidate/$f"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r174-gravita-vault/qa-combined.mjs" -o qa.mjs
+          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} R134_CITIES=gravita QA_PACK_MODE=${{ matrix.mode }} node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r174-pozzo-${{ matrix.mode }}-${{ matrix.width }}
+          path: evidence
