@@ -205,7 +205,7 @@ async function captureResidents(city,cfg){
  await wait(()=>cityCode(city,"d.querySelector('.wl-altar')?.dataset.r8WindDelivery==='landed'"),'approved physical canopy lands',15000);
  await capture('official-delivery-landed');
  const ledger=()=>cityCode(city,"(()=>{const s=w.EclissiAnelloCripta.read();return {gem:s.fragments.vento===true,clue:s.clues['anello-indizio-vento']===true}})()");
- await ev("window.__r170Arrivals=[];addEventListener('eclissi:r80-reward-arrival',e=>window.__r170Arrivals.push(e.detail));true");
+ await ev("window.__r170Arrivals=[];function listen(w){w.addEventListener('eclissi:r80-reward-arrival',e=>window.__r170Arrivals.push(e.detail));}listen(window);listen(document.querySelector('iframe[data-territorio=vento]').contentWindow);true");
  const gotBefore=await ledger();assert.deepEqual(gotBefore,{gem:false,clue:false},'arrival alone grants nothing');
  for(const [kind,title,expected] of [['fragment','Gemma Vento',{gem:true,clue:false}],['clue','Indizio',{gem:true,clue:true}]]){
   await safeTap(cfg.dialog+' [data-reward="'+kind+'"]:not(:disabled)',12000);
