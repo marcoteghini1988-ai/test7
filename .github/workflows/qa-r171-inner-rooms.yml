@@ -1,0 +1,41 @@
+name: R171 inner rooms
+on:
+  push:
+    branches: ['qa/r171-inner-rooms']
+jobs:
+  inner:
+    name: Inner ${{ matrix.city }} ${{ matrix.width }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [fulmine, luce, acqua, ombra, metallo, ghiaccio, vento, fuoco, terra, gravita]
+        width: [393, 720]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch exact audit overlay
+        run: |
+          set -e
+          pin="${{ github.sha }}"
+          base="https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$pin"
+          curl -fsSL --retry 5 "$base/scripts/staging/r171-visual-audit/rooms.mjs" -o qa.mjs
+          node --check qa.mjs
+          for p in index.html campagna/territorio.html fulmine/index.html r171-visual-gate.js world2475/scripts/overhaul/helios-home.html campagna/loggia/loggia.js; do
+            mkdir -p "candidate/$(dirname "$p")"
+            curl -fsSL --retry 5 "$base/dist-stage/$p" -o "candidate/$p"
+          done
+      - name: Native four lock rooms and postboss arena doors
+        env:
+          R134_SHA: 949d27870e73807d0f558a9c0238e684300af7f8
+          R134_WIDTH: ${{ matrix.width }}
+          R171_CITY: ${{ matrix.city }}
+        run: node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r171-inner-${{ matrix.city }}-${{ matrix.width }}
+          path: evidence
+          if-no-files-found: warn
