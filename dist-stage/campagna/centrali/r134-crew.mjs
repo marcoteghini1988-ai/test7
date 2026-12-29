@@ -53,7 +53,9 @@ const P={
   crediti:{x:[.193,.403,.608,.818],floor:.733,control:.635,role:'ventole e condensatori'},
   energia:{x:[.192,.400,.609,.816],floor:.672,control:.601,rail:[[.065,.925,.629,.635],[.065,.925,.647,.652],[.065,.925,.664,.670]],role:'scambiatori sul camminamento'}},
  vento:{
-  crediti:{x:[.189,.401,.611,.82],floor:.724,control:.637,role:'regolatori della pressione'},
+  // The actual lower deposit frame is at y=.599 and its footing at y=.669.
+  // Stand just in front of the rack, keeping the native body scale (.087 hand/foot delta).
+  crediti:{x:[.189,.401,.611,.82],floor:.686,control:.599,role:'regolatori della pressione'},
   energia:{x:[.188,.405,.620,.828],floor:.621,control:.546,rail:[[.065,.925,.578,.584],[.065,.925,.596,.602],[.065,.925,.613,.621]],role:'telai esterni delle turbine'}},
  fuoco:{
   crediti:{x:[.209,.405,.603,.798],floor:.735,control:.643,role:'valvole dei crogioli'},
@@ -349,7 +351,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
   // The Ombra worker inspects only powered deposits and never idles in
   // the empty area at the opposite end of the hall. Upgrades continue to
   // override this route and use the native tool action on the next cell.
-  const ombraSteps=slug==='ombra'?Array.from({length:lv},(_,j)=>geo((slot+j)%lv)).filter(Boolean).flatMap(site=>[move(site),action(level()>0?'work':'idle',site,level()>0?undefined:2200),action('idle',site,700)]):null;
+  const ombraSteps=(slug==='ombra'||(slug==='vento'&&id==='crediti'))?Array.from({length:lv},(_,j)=>geo((slot+j)%lv)).filter(Boolean).flatMap(site=>[move(site),action(level()>0?'work':'idle',site,level()>0?undefined:2200),action('idle',site,700)]):null;
   const steps=ombraSteps|| (waterHD?(id==='energia'?[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),action('idle',target,1000)]:[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),...(lv>1?[move(destination),action('work',destination)]:[]),action('idle',lv>1?destination:target,700)]):[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),move(visit),action(lv>1?'work':'idle',visit,lv>1?undefined:1200),move(target),action('idle',target,400)]);
   if((slug==='luce'||waterHD)&&entryPending){
    layer.dataset.r147Entry='aisle';

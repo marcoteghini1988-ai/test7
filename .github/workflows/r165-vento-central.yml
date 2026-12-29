@@ -1,0 +1,40 @@
+name: R165 Vento physical built pressure deposit native HD QA
+on:
+  push:
+    branches: [qa/r165-vento-central]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/asset-map.json
+            dist-stage/campagna/centrali/r134-crew.mjs
+            dist-stage/campagna/centrali/arte/vento-hd-r1-crediti.webp
+            dist-stage/campagna/centrali/r161-central-detail/vento/
+            dist-stage/campagna/centrali/r161-central-detail/manifest.json
+            qa/r165-vento-central/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native actual Vento closer pressure rack, built L1/L2 and unaffected energy
+        env:
+          QA_BASE: 6847faf50cae29f1a4555fc8fb87b84e2249d77b
+          R158_CITY: vento
+          R158_WIDTH: ${{ matrix.width }}
+        run: node qa/r165-vento-central/qa.mjs dist-stage evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r165-vento-central-${{ matrix.width }}
+          path: evidence
