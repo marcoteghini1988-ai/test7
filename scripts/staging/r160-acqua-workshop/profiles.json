@@ -1,0 +1,36 @@
+{
+  "workshop-acqua-mother": {
+    "model": "Construction_Female_01",
+    "gender": "female",
+    "headModel": "Female_Adult_07",
+    "tint": [
+      0.52,
+      1.05,
+      1.1
+    ],
+    "accent": [
+      0.55,
+      0.87,
+      0.84
+    ],
+    "darkUniform": true,
+    "palette": "Tidal hydraulic technician waterproof petrol safety workwear, original ponytail, weighted work boots"
+  },
+  "workshop-acqua-support": {
+    "model": "Construction_Male_02",
+    "gender": "male",
+    "tint": [
+      0.48,
+      0.88,
+      1.08
+    ],
+    "accent": [
+      0.34,
+      0.72,
+      0.78
+    ],
+    "darkUniform": true,
+    "palette": "Marine hydraulic maintenance: original occupational waterproof coverall, reflective shoulder and cuff panels, full native boot and original head, no civilian fashion or exposed chest",
+    "headModel": "Construction_Male_06"
+  }
+}

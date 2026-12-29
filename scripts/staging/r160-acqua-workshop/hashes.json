@@ -1,0 +1,32 @@
+{
+  "collaudo/officine/crew-r55/crew.mjs": {
+    "before": "bca3018000ef72171ed163fcfe80184d9a991b7b",
+    "after": "c5dd1ca92119d4aa6acbbb83342e495ef93bcdd3",
+    "sha256": "1b5643959aad30954d58d466d8824c8a7573eb57b30aa7d6f8f7652c54bfe490"
+  },
+  "collaudo/officine/crew-r55/r155-acqua/mother.webp": {
+    "before": "6630781ba115b8f83fb49a4bf6286209291b89d3",
+    "after": "f142583b68ecd00418af5baf25454253b9936f7c",
+    "sha256": "18634c9001d554cc9175142fcbd5ba38eac8be94a6003787ae86c80e2dbfd49d"
+  },
+  "collaudo/officine/crew-r55/r155-acqua/frames.json": {
+    "before": "4f445c3a54f588dc7c40846f6b6350d5a58f4fc4",
+    "after": "2408943410d2fd4dabf031faddb2309b901fb0e3",
+    "sha256": "75aefa9601cb23101289519c915004a35dd8aa1216c5f28d9d6fc5b13b4e7a4f"
+  },
+  "collaudo/officine/crew-r55/r155-acqua/portrait-mother.webp": {
+    "before": "d8f31f68937a4cca10fad5dd13c191b12c569699",
+    "after": "8613ab2c9c4ae3c97e65eb3aae03bcf978dcd06b",
+    "sha256": "981aba9784dbfadf475479627ef1f8f0bdd4d204fae56666d5d2bcea9b321467"
+  },
+  "collaudo/officine/crew-r55/r155-acqua/support.webp": {
+    "before": "ab0571b46f98f63a588a4af4570df053dd49d211",
+    "after": "449aa53435d777df21c1987d56bbf4027b8218f2",
+    "sha256": "4c6ec841ceff192f58c57960414888e9966089932cec9fb0933895ba22d2bf41"
+  },
+  "collaudo/officine/crew-r55/r155-acqua/portrait-support.webp": {
+    "before": "775deaa8ca8d9af346eaab72b07bb9da21f40f9a",
+    "after": "ecd35b2f59a3571e84d05b5714e264a3db6b87ae",
+    "sha256": "2a1dbad14bf1e2dd5df43102ae0a2d283c75b0acce8b725ff4541b6b95716d5e"
+  }
+}
