@@ -1,0 +1,31 @@
+name: R175 native workshop face detail batch
+on:
+  push:
+    branches: [qa/r175-workshop-face-render]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        role: [workshop-luce-mother,workshop-luce-support,workshop-ombra-mother,workshop-ombra-support,workshop-acqua-mother,workshop-acqua-support,workshop-metallo-mother]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/r175-workshop-face-render
+      - run: |
+          curl --retry 4 -fsSL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          python -m pip install pillow numpy
+      - run: bash qa/r175-workshop-face-render/render-ci.sh "${{ matrix.role }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r175-${{ matrix.role }}
+          path: |
+            qa/r175-workshop-face-render/final/
+            qa/r175-workshop-face-render/render.log
+          if-no-files-found: warn
