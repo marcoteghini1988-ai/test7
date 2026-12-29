@@ -135,7 +135,7 @@ function open({onClose}={}){
  const through=btn('loggia-passo','Attraversa l’arco');
  // R155: the two real objects sit on the now-empty stone altar, independent hit targets.
  const treasure=node('div','loggia-tesori');treasure.setAttribute('aria-label','Gemma Acqua e indizio posati sull’altare');
- const gem=node('img','loggia-reward-icon loggia-gem');Object.assign(gem,{src:new URL('../../r127-gems/acqua.webp',media).href,alt:'Gemma Acqua',decoding:'async',draggable:false});
+ const gem=node('img','loggia-reward-icon loggia-gem');Object.assign(gem,{src:new URL('../../../r127-gems/acqua.webp',media).href,alt:'Gemma Acqua',decoding:'async',draggable:false});
  const officialClue=window.EclissiAnelloCripta?.rewards?.acqua?.clue;
  const clue=window.EclissiAnelloCripta?.clueImage('acqua','loggia-reward-icon loggia-clue')||node('img','loggia-reward-icon loggia-clue');
  clue.alt=officialClue?.title||'Indizio 3 · Acqua';clue.draggable=false;
@@ -203,7 +203,7 @@ function open({onClose}={}){
    if(finished){reveal();const next=!gemButton.hidden?gemButton:!clueButton.hidden?clueButton:exit;next.focus({preventScroll:true});}else through.focus({preventScroll:true});
   },reduce.matches?65:FLOW_DUR);
  };
- through.onclick=()=>{if(!pending&&cleared>index&&index<2){load(index+1);actor.focus({preventScroll:true});}};
+ through.onclick=async()=>{if(pending||cleared<=index||index>=2||through.disabled||closed)return;const next=index+1;through.disabled=true;const assets=['sala-'+(next+1),reduce.matches?'custode-'+(next+1):'r163-custode-'+(next+1)+'-motion'];try{await Promise.all(assets.map(name=>{const im=new Image();im.src=url(name);return im.decode();}));if(closed||index+1!==next)return;load(next);actor.focus({preventScroll:true});}catch{if(!closed){note='La sala successiva non è ancora pronta: riprova.';render();}}finally{through.disabled=false;}};
  function collect(kind){
   if(closed||!finished||pending||index!==2||story)return;
   const isGem=kind==='fragment',before=shown(),control=isGem?gemButton:clueButton,item=isGem?gem:clue;
