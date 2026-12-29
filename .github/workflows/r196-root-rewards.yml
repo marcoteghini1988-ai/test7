@@ -1,0 +1,33 @@
+name: R196 actual reward arrival and permanent empty chest
+on:
+  push:
+    branches: [qa/r196-root-rewards]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        mode: [pack,resources]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r196-rewards
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/staging/r196-rewards/qa.mjs /tmp/empty-stage qa-output
+        env:
+          R134_SHA: ${{ github.sha }}
+          R134_WIDTH: ${{ matrix.width }}
+          R196_MODE: ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r196-${{ matrix.width }}-${{ matrix.mode }}
+          path: qa-output/
