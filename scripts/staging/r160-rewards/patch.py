@@ -82,7 +82,7 @@ function r160InstallLockSingle(frame,city){
    else {const sample=frame[wallet]?.previewSingle?.();id=sample?.ok&&sample.cards?.length===1?sample.cards[0].id:null;}
    if(!available(id)||prefix.length+id.length>=120)return{ok:false,reason:'catalogo'};
    const mark=mp(inv,entitlement,0);if(!mark.ok)return{ok:false,reason:mark.reason};
-   const owned={...mark.inventory.owned},limit=ue(id).category==='Robot Attack'?12:Hi(id),before=owned[id]||0;owned[id]=Math.max(before,Math.min(limit,before+1));
+   const owned={...mark.inventory.owned},limit=cv(ue(id)),before=owned[id]||0;if(before>=limit)return{ok:false,reason:'inventory_limit'};owned[id]=before+1;
    const saved=va({...mark.inventory,owned,claimedRewards:[...mark.inventory.claimedRewards,prefix+id]});
    if(!saved.claimedRewards.includes(entitlement)||!saved.claimedRewards.includes(prefix+id)||saved.owned[id]!==owned[id])return{ok:false,reason:'salvataggio'};
    return{ok:true,already:false,cards:[descriptor(id)]};
@@ -92,5 +92,12 @@ function r160InstallLockSingle(frame,city){
 """
     t=swap(t,"/* R155 Rimessa actual island reward wallet; preserves one-time receipts. */",insertion+"/* R155 Rimessa actual island reward wallet; preserves one-time receipts. */")
     t=swap(t,"AXe(B,z),fXe(B,z),lXe(B,z)","AXe(B,z),fXe(B,z),lXe(B,z),r160InstallLockSingle(B,z)")
+    # Match the established inventory capacity of this trial (999) rather than
+    # limiting reward additions to the deck-copy limit; keep exclusive L unique.
+    for exclusive in ('Gn','Dn'):
+        t=swap(t,f'const y=g==={exclusive}?1:i(g).category==="Robot Attack"?12:n(g);',f'const y=g==={exclusive}?1:cv(i(g));')
+    t=swap(t,'const d=c===hr?1:i(c).category==="Robot Attack"?12:n(c);','const d=c===hr?1:cv(i(c));')
+    t=swap(t,'y[f]=Math.min(12,(y[f]||0)+1);','if((y[f]||0)>=cv(ue(f)))return{ok:!1,reason:"inventory_limit"};y[f]=(y[f]||0)+1;')
+
     return t
 update(Path('assets/index-4C3M3Nce.js'),main)

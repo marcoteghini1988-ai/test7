@@ -184,6 +184,12 @@ const reset=()=>ev("window.__r160arrivals=[];if(!window.__r160listener){window.a
 const liveReceipt=city=>cityCode(city,"(()=>{const e=d.querySelector('.f1-sample,.f1-resources');if(!e)return null;return {delivery:e.dataset.r80Delivery,cards:e.querySelectorAll('.f1-card').length,items:[...e.querySelectorAll('.f1-item')].map(x=>x.dataset.kind),text:e.innerText.slice(0,200)}})()");
 const doneSelector='.f1-prize-footer .f1-done';
 const chestSelector='dialog[open] [aria-label="Apri il baule"],dialog[open] [aria-label="Rivedi ricompensa"]';
+async function dragControl(sel,axis){
+ const q=await wait(()=>touchRect(sel),sel,12000);let dx=axis==='x'?Math.min(125,width-q.x-8):0,dy=axis==='y'?Math.min(150,height-q.y-8):0;
+ await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:q.x,y:q.y,id:1}]});
+ for(let i=1;i<=16;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:q.x+dx*i/16,y:q.y+dy*i/16,id:1}]});await sleep(25)}
+ await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(500);
+}
 async function finish(city,count,kinds,delivery,name){
  const receipt=await wait(()=>liveReceipt(city),name+' receipt',30000);
  assert.equal(receipt.delivery,delivery,JSON.stringify(receipt));await sleep(550);
@@ -206,7 +212,8 @@ try{
   await boot();await mapToCity(city);
   // Prepare only chest progression, not currency, cards or reward receipts:
   // exercising actual native open chest/pack/claim/Fatto path after lock solved.
-  await cityCode(city, "(()=>{w.localStorage.setItem("+JSON.stringify(c[0])+",JSON.stringify([2,3,2,0]));w.localStorage.setItem("+JSON.stringify(c[1])+",'usato');for(let i=0;i<4;i++)w.localStorage.setItem('eclissi.collaudo."+city+".guide-serrature.v1.'+i,'1');"+(city==='acqua'?"w.localStorage.setItem('eclissi.collaudo.acqua.conchiglia.approdo.v1','3');":"")+"return true})()");
+  await cityCode(city, "(()=>{w.localStorage.setItem("+JSON.stringify(c[0])+",JSON.stringify([2,3,2,2]));w.localStorage.setItem("+JSON.stringify(c[1])+",'usato');for(let i=0;i<4;i++)w.localStorage.setItem('eclissi.collaudo."+city+".guide-serrature.v1.'+i,'1');"+(city==='acqua'?"w.localStorage.setItem('eclissi.collaudo.acqua.conchiglia.approdo.v1','3');":"")+"return true})()");
+  await cityCode(city,"w.localStorage.setItem('eclissi-stage-2040-centrale-v1:'+"+JSON.stringify(city[0].toUpperCase()+city.slice(1))+",JSON.stringify({level:1,energy:0,credits:0,last:Date.now()/1000,revision:0})),true");
   await cityBuilding(city,'locks');
   await sleep(900);
   let b=await snap();await safeTap(chestSelector,30000);
@@ -215,7 +222,7 @@ try{
   await safeTap(chestSelector,30000);const replay=await finish(city,0,[],'replay','single-replay');assert.deepEqual(await snap(),a,'replay no duplicate');
   await safeTap('dialog[open] .cc-step:nth-child(2)',30000);await sleep(1400);
   const packSelector='dialog[open] button[aria-label*="Apri il pacchetto"]';
-  await safeTap(packSelector,30000);await safeTap('.seal-pull');await safeTap('.tray-pull');await wait(()=>liveReceipt(city),'native pack decode',30000);
+  await safeTap(packSelector,30000);await dragControl('.seal-pull','x');await dragControl('.tray-pull','y');await wait(()=>liveReceipt(city),'native pack decode',30000);
   for(let i=0;i<7;i++){const sel='.f1-card[data-girata="false"]';const target=await touchRect(sel);if(!target)break;await tap(target);await sleep(320);}
   const pack=await finish(city,c[2]==='earned'?7:0,['assetto'],c[2],'pack');
   const p=await snap();if(c[2]==='earned')assert.ok(p.claimed.length>a.claimed.length,'pack accrued');else assert.deepEqual(p,a,'reserved legendary preview no acquisition');
@@ -223,7 +230,10 @@ try{
   const resource=await finish(city,2,['assetto','inventory'],'earned','normal-repairs');const r=await snap();
   assert.ok(r.claimed.length>p.claimed.length,'real acquired resources');assert.equal(r.credits-p.credits,600);
   await safeTap(chestSelector,30000);const resourceReplay=await finish(city,0,[],'replay','resource-replay');assert.deepEqual(await snap(),r,'no duplicate resources');
-  rec2.cities.push({city,single,replay,pack,resource,resourceReplay});console.log('R160 native rewards '+city+' PASS');
+  await safeTap('dialog[open] .cc-step:nth-child(4)',30000);await sleep(1300);await safeTap(chestSelector,30000);
+  const deposits=await finish(city,2,['inventory'],'earned','central-energy');
+  await safeTap(chestSelector,30000);const depositsReplay=await finish(city,0,[],'replay','central-replay');
+  rec2.cities.push({city,single,replay,pack,resource,resourceReplay,deposits,depositsReplay});console.log('R160 native rewards '+city+' PASS');
  }
  rec2.result='PASS';assert.equal(errors.length,0,JSON.stringify(errors));
 }catch(e){rec2.failure=String(e);console.error(String(e),JSON.stringify(await details()));await capture(width+'-failure').catch(()=>{});throw e}
