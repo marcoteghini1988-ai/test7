@@ -1,0 +1,45 @@
+name: R180 integrated Pendolo Braciere Cassaforte
+on:
+  push:
+    branches: ['qa/r180-integrated-stage25']
+jobs:
+  native:
+    name: 'Integrated stage25 ${{ matrix.width }}'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    env:
+      R134_SHA: 80f0dc184d20d597e77c2715d99ce4354a3c1f70
+      R134_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          base="https://raw.githubusercontent.com/marcoteghini1988-ai/test7/$R134_SHA"
+          curl -fsSL --retry 5 "$base/scripts/staging/r175-pendolo/qa.mjs" -o pendolo.mjs
+          curl -fsSL --retry 5 "$base/scripts/staging/r172-braciere/qa.mjs" -o braciere.mjs
+          curl -fsSL --retry 5 "$base/scripts/staging/r174-gravita-vault/qa-combined.mjs" -o vault.mjs
+          for p in pendolo.mjs braciere.mjs vault.mjs; do node --check "$p"; done
+          mkdir -p empty
+      - env:
+          R134_CITIES: gravita
+          TEST_CITY: gravita
+        run: node pendolo.mjs empty evidence/pendolo
+      - env:
+          R134_CITIES: fuoco
+        run: node braciere.mjs empty evidence/braciere
+      - env:
+          R134_CITIES: gravita
+          QA_PACK_MODE: earned
+        run: node vault.mjs empty evidence/vault
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r180-all-stage25-${{ matrix.width }}
+          path: evidence
+          if-no-files-found: warn
