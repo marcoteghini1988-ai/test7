@@ -1,7 +1,7 @@
-name: R166 V4 clear fragment native visual QA
+name: R166 V5 ice floor contact native visual QA
 on:
   push:
-    branches: [qa/r166-lock-custodes-v4]
+    branches: [qa/r166-lock-custodes-v5]
 jobs:
   native:
     runs-on: ubuntu-latest
@@ -9,7 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         width: [393,720]
-        city: [acqua,vento]
+        city: [ghiaccio]
     timeout-minutes: 14
     steps:
       - uses: actions/setup-node@v4

@@ -11,7 +11,7 @@ GEOM={
  'acqua':[[29,89,29,False],[61,89,29,True]],
  'ombra':[[20.5,69,34,False],[79.5,69,34,True]],
  'metallo':[[21,77,32,False],[79,77,32,True]],
- 'ghiaccio':[[25,76,31,False],[76,76,31,True]],
+ 'ghiaccio':[[25,82,31,False],[26,82,31,False]],
  'vento':[[28,63,30,False],[73,63,30,True]],
  'fuoco':[[22,72,32,False],[78,72,32,True]],
  'terra':[[21,75,31,False],[79,75,31,True]],
