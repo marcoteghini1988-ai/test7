@@ -1,0 +1,31 @@
+name: R172 Tidal Well and Mistral Eye real pack QA
+on:
+  push:
+    branches: [qa/r172-tidal-well]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        city: [gravita,vento]
+    timeout-minutes: 18
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}
+          for f in qa.mjs test-engine.mjs test-maestrale.mjs; do curl -fsSL --retry 7 --retry-all-errors "$URL/qa/r172-marea/$f" -o "$f"; done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/dist-stage/assets/index-4C3M3Nce.js" -o patched.js
+          node test-engine.mjs patched.js
+          node test-maestrale.mjs patched.js
+          mkdir -p candidate
+          R134_SHA='${{ github.sha }}' R134_WIDTH=${{ matrix.width }} R134_CITIES=${{ matrix.city }} R160_PACK_REPLAY=1 node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r172-native-${{ matrix.city }}-${{ matrix.width }}
+          path: evidence
