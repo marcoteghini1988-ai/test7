@@ -1,0 +1,49 @@
+name: R179 final coherent native 2040 workshop QA
+on:
+  push:
+    branches: [qa/r179-metallo-final-native]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        city: [metallo]
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            qa/r179-final-metallo
+            dist-stage/collaudo/officine/crew-r55
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Materialize exact final native candidate
+        shell: bash
+        env:
+          CITY: ${{ matrix.city }}
+        run: |
+          set -eu
+          base=collaudo/officine/crew-r55
+          mkdir -p "overlay/$base"
+          cp "dist-stage/$base/crew.mjs" "overlay/$base/"
+          case "$CITY" in acqua) f=r155-acqua;; luce) f=r147-luce;; *) f=r158-native/$CITY;; esac
+          mkdir -p "overlay/$base/$f"
+          # Copy exact complete city ledger including unchanged counterpart needed for two-bay verification.
+          cp "dist-stage/$base/$f/"* "overlay/$base/$f/"
+      - name: Native Chrome mobile actual Home-city-workshop route
+        env:
+          R158_CITY: ${{ matrix.city }}
+          R158_WIDTH: ${{ matrix.width }}
+          R158_PIN: cafe8b0916e734fc078e1fe9b489510a3b5048eb
+        run: node qa/r179-final-metallo/qa.mjs overlay evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r179-final-${{ matrix.city }}-${{ matrix.width }}
+          path: evidence
