@@ -298,7 +298,7 @@ function open({onClose}={}){
  function reveal(){const got=shown(),count=Number(!got.gem)+Number(!got.clue);if(!count)return;delete treasure.dataset.reveal;void treasure.offsetWidth;treasure.dataset.reveal='true';window.EclissiRewardFx?.play('reveal',{count});}
  function render(){
   const done=cleared>index,g=rooms[index],got=shown(),both=got.gem&&got.clue,openedChest=index===2&&(held||got.gem||got.clue),atChest=done&&openedChest&&!opening;
-  d.dataset.replay=String(replay);retry.hidden=busy||story||opening||cleared===0||(index===2&&held&&!both);
+  d.dataset.replay=String(replay);retry.hidden=true;
   d.dataset.room=String(index+1);d.dataset.action=busy?'moving':done?'cleared':'closed';d.dataset.chest=openedChest?'open':'closed';
   d.dataset.termOpening=String(opening);d.dataset.termReward=atChest?(both?'collected':'available'):'waiting';
   const baseSrc=url('sala-'+(index+1));if(base.src!==baseSrc)base.src=baseSrc;
@@ -306,17 +306,17 @@ function open({onClose}={}){
   gate.hidden=index!==0;crane.hidden=index===0;block.hidden=index!==1||done;
   container.hidden=index!==2;container.disabled=busy||!done||openedChest;
   cargo.src=url(openedChest?'r162-contenitore-vuoto':'contenitore-chiuso');
-  actor.hidden=false;actor.disabled=busy||done||story||opening;actor.setAttribute('aria-label','Parla con '+g.name);
+  actor.hidden=false;actor.disabled=true;actor.setAttribute('aria-label','Parla con '+g.name);
   path.hidden=busy||!done||index===2;path.setAttribute('aria-label','Entra nella sala '+(index+2));
   speechBox.hidden=!story;
   treasure.hidden=!atChest;
   gemButton.hidden=!atChest||got.gem;clueButton.hidden=!atChest||got.clue;
   gemButton.disabled=gemButton.hidden;clueButton.disabled=clueButton.hidden;
   caption.hidden=busy||story||opening;
-  caption.textContent=!done?'Tocca il custode':index!==2?'Prosegui nel terminale':!openedChest?'Tocca il contenitore':both?(replay?'Prova completata · nessun premio duplicato.':'Gemma Metallo e indizio raccolti.'):got.gem?'Raccogli l’indizio nel contenitore.':got.clue?'Raccogli la gemma nel contenitore.':'Tocca la gemma e l’indizio nel contenitore.';
+  caption.textContent=!done?'Il passaggio si libera…':index!==2?'Prosegui nel terminale':!openedChest?'Tocca il contenitore':both?(replay?'Prova completata · nessun premio duplicato.':'Gemma Metallo e indizio raccolti.'):got.gem?'Raccogli l’indizio nel contenitore.':got.clue?'Raccogli la gemma nel contenitore.':'Tocca la gemma e l’indizio nel contenitore.';
   const rendered=rig.update(index,busy?'moving':done?'cleared':'closed',openedChest,durations[index],opening);d.dataset.rig=String(rendered);
  }
- function load(i){index=i;story=false;held=false;busy=false;opening=false;render();}
+ function load(i){index=i;story=false;held=false;busy=false;opening=false;render();if(cleared===i)Promise.all([base.decode(),rig.whenReady()]).then(()=>{if(!closed&&index===i)openPassage();}).catch(()=>{if(!closed)caption.textContent='La sala non è pronta. Rientra.';});}
  retry.onclick=()=>{if(busy||story||opening||!cleared)return;++token;clearTimeout(wait);clearTimeout(openTimer);replay=true;replayGot={gem:false,clue:false};cleared=0;delete d.dataset.transit;load(0);actor.focus({preventScroll:true});};
  // The player advances physically towards the far portal.
  async function nextRoom(){
@@ -340,13 +340,13 @@ function open({onClose}={}){
 
  actor.onclick=()=>{if(busy||story||cleared>index)return;story=true;const g=rooms[index];speaker.textContent=g.name;subtitle.textContent=g.role;quote.textContent=g.line;portrait.src=url('ritratto-'+(index+1));render();challenge.focus({preventScroll:true});};
  dismiss.onclick=()=>{story=false;render();actor.focus({preventScroll:true});};
- challenge.onclick=()=>{
-  if(!story||busy||cleared!==index)return;
+ function openPassage(){
+  if(busy||cleared!==index)return;
   // In collaudo soltanto. Il futuro esito del duello chiama questa transizione, non assegna premi direttamente.
   story=false;busy=true;render();if(index===0){window.__eclissiR82Local.play(d,"gate",reduce.matches?.12:durations[index]/1000);}else{window.__eclissiR82Local.play(d,"magnet",reduce.matches?.12:durations[index]/1000*(index===1?.82:1));}
   const current=++token;
   wait=setTimeout(()=>{if(closed||current!==token)return;cleared=index+1;if(!replay)save(cleared);busy=false;render();(index===2?container:path).focus({preventScroll:true});},reduce.matches?80:durations[index]);
- };
+ }
  path.onclick=()=>void nextRoom();
 
  container.onclick=()=>{

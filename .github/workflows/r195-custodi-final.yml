@@ -1,0 +1,39 @@
+name: R195 landmark native QA
+on:
+  push:
+    branches: ['qa/r195-custodi-final']
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+    env:
+      R190_SHA: d113b84d9bb8b8d1296980af2a35547d587779ad
+      R190_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/fulmine/torre/scene.js
+            dist-stage/campagna/terra-interiors/other.js
+            dist-stage/campagna/vento-interni/landmark.js
+            dist-stage/campagna/specchi/casa.js
+            dist-stage/campagna/castello/castello.js
+            dist-stage/campagna/terminale-metallo/terminal.js
+            dist-stage/campagna/braciere/braciere.js
+            dist-stage/campagna/loggia/loggia.js
+            dist-stage/campagna/pendolo-due-cieli/scene.js
+            dist-stage/campagna/ghiaccio-interni/landmark/scene.js
+            tools/r195-custodi-final.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/r195-custodi-final.mjs . qa-r195
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r195-landmark-${{ matrix.width }}
+          path: qa-r195

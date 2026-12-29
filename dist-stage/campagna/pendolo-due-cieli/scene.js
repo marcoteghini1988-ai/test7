@@ -107,8 +107,8 @@ function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,pre
 let opened=false;
 function open({onClose}={}){
  if(opened||!root)return false;opened=true;
- let won=read(), replay=false, active=-1, busy=false, closed=false, wait=0, dialogue=false, held=false,
-     phase=won.size===3?'open':'raised';
+ const firstOpen=read().size!==3;let won=new Set([0,1,2]), replay=false, active=-1, busy=false, closed=false, wait=0, dialogue=false, held=false,
+     phase=firstOpen?'raised':'open';
  const d=node('dialog','pendolo-scene pendolo-r10');d.id='pendolo-due-cieli';d.setAttribute('aria-label',title);
  const world=node('div','pendolo-world'),canvas=node('div','pendolo-canvas'), base=img('pendolo-fondo','sala-r10');
  const rods=[node('span','pendolo-rod pendolo-rod-left'),node('span','pendolo-rod pendolo-rod-right')];
@@ -144,11 +144,11 @@ function open({onClose}={}){
   actors.forEach((a,i)=>{
    a.hidden=false;a.disabled=busy||dialogue||held||won.has(i)||i!==won.size;
    a.dataset.vinto=String(won.has(i));a.dataset.current=String(i===won.size);
-   a.setAttribute('aria-label',won.has(i)?guardians[i].name+', prova superata':'Sfida '+guardians[i].name);
+   a.setAttribute('aria-label',guardians[i].name+', '+guardians[i].role);
    a.disabled ||= a.dataset.r175Ready!=='true';
   });
   // The artefact remains in the physical capsule through all phases; the shells occlude it until opened.
-  replayBtn.hidden=won.size===0||busy||dialogue||held;
+  replayBtn.hidden=true;
   dialogueBox.hidden=!dialogue;pair.refresh();
  }
  async function talk(i){
@@ -174,7 +174,7 @@ function open({onClose}={}){
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);hudObserver?.disconnect();fx.end();d.close();d.remove();onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(dialogue)dismiss.click();else close();});
  d.showModal();render();exit.focus({preventScroll:true});
- r175Decoded.then(ok=>{if(closed)return;if(!ok){status.textContent='Immagini dei custodi non disponibili. Riprova.';status.classList.remove('pendolo-r175-sr');status.hidden=false;return;}actors.forEach((a,i)=>r175Pose(a,i,r175Specs[i].count-1));d.dataset.r175Ready='true';render();});
+ r175Decoded.then(ok=>{if(closed)return;if(!ok){status.textContent='Immagini dei custodi non disponibili. Riprova.';status.classList.remove('pendolo-r175-sr');status.hidden=false;return;}actors.forEach((a,i)=>r175Pose(a,i,r175Specs[i].count-1));d.dataset.r175Ready='true';render();if(firstOpen){busy=true;phase='descending';window.__eclissiR82Local.play(d,'pendulum',reduce.matches?.12:1.96);render();wait=setTimeout(()=>{if(closed)return;phase='opening';window.__eclissiR82Local.play(d,'brake',.35,.43);window.__eclissiR82Local.play(d,'gate',reduce.matches?.12:1.56,.45);render();wait=setTimeout(()=>{if(closed)return;phase='open';busy=false;persist(won);render();pair.reveal();pair.focus();},reduce.matches?65:1560);},reduce.matches?65:1960);}});
  return true;
 }
 window.GravitaLandmark=Object.freeze({open});

@@ -122,7 +122,7 @@ function makeFall(canvas){
 function open({onClose}={}){
  if(opened||!root)return false;opened=true;
  let cleared=read(), index=Math.min(cleared,2), pending=false, story=false, finished=cleared===3, closed=false, wait=0, generation=0, visualPreview=false, previewGot={gem:false,clue:false}, note='';
- const trial=()=>window.__eclissiStageStorage===true&&window.__eclissiProgressionTrial!==true;
+ const trial=()=>false;
  const d=node('dialog','loggia-scene');d.id='loggia-delle-maree';d.setAttribute('aria-label',title);
  const world=node('div','loggia-world'), canvas=node('div','loggia-canvas'), base=img('loggia-fondo','sala-'+(index+1));
  const door=node('div','loggia-porta'), water=node('canvas','loggia-acqua');water.setAttribute('aria-hidden','true');door.append(water);
@@ -172,7 +172,7 @@ function open({onClose}={}){
  function render(){
   const g=rooms[index],openDoor=cleared>index;
   d.dataset.sala=String(index+1);d.dataset.soglia=pending?'drenaggio':openDoor?'aperta':'chiusa';
-  actor.hidden=openDoor||story||pending;actor.setAttribute('aria-label','Parla con '+g.name);
+  actor.hidden=true;actor.disabled=true;actor.setAttribute('aria-label','Parla con '+g.name);
   const residentSprite=url(reduce.matches?'custode-'+(index+1):'r163-custode-'+(index+1)+'-motion');if(actorPic.src!==residentSprite)actorPic.src=residentSprite;
   through.hidden=!openDoor||pending||index===2;through.setAttribute('aria-label','Entra nella sala '+(index+2));
   caption.hidden=story;card.hidden=!story;
@@ -181,11 +181,11 @@ function open({onClose}={}){
   treasure.hidden=!atAltar;gemButton.hidden=!atAltar||got.gem;clueButton.hidden=!atAltar||got.clue;
   gemButton.disabled=gemButton.hidden;clueButton.disabled=clueButton.hidden;
   review.hidden=!(atAltar&&trial()&&real.gem&&real.clue&&both);
-  caption.textContent=note||(pending?'':atAltar?(visualPreview?(both?'Prova completata · nessun premio duplicato.':got.gem?'Prova visiva · tocca l’indizio sull’altare.':got.clue?'Prova visiva · tocca la gemma sull’altare.':'Prova visiva · tocca i reperti sull’altare.'):both?'Gemma Acqua e indizio raccolti.':got.gem?'Raccogli l’indizio sull’altare.':got.clue?'Raccogli la gemma sull’altare.':'Tocca la gemma e l’indizio sull’altare.'):openDoor?'Attraversa l’arco':'Tocca il custode');
+  caption.textContent=note||(pending?'':atAltar?(visualPreview?(both?'Prova completata · nessun premio duplicato.':got.gem?'Prova visiva · tocca l’indizio sull’altare.':got.clue?'Prova visiva · tocca la gemma sull’altare.':'Prova visiva · tocca i reperti sull’altare.'):both?'Gemma Acqua e indizio raccolti.':got.gem?'Raccogli l’indizio sull’altare.':got.clue?'Raccogli la gemma sull’altare.':'Tocca la gemma e l’indizio sull’altare.'):openDoor?'Attraversa l’arco':'Il passaggio si libera…');
  }
  function load(i){
   index=i;story=false;pending=false;visualPreview=false;previewGot={gem:false,clue:false};note='';
-  base.src=url('sala-'+(i+1));seedAspect(i);actorPic.src=url(reduce.matches?'custode-'+(i+1):'r163-custode-'+(i+1)+'-motion');fall.reset(cleared>index);render();syncAudio();
+  base.src=url('sala-'+(i+1));seedAspect(i);actorPic.src=url(reduce.matches?'custode-'+(i+1):'r163-custode-'+(i+1)+'-motion');fall.reset(cleared>index);render();syncAudio();if(cleared===index){const activeIndex=index;base.decode().then(()=>{if(!closed&&activeIndex===index)openPassage();}).catch(()=>{if(!closed){note='La sala non è pronta. Rientra.';render();}});}
  }
  actor.onclick=()=>{
   if(pending||cleared>index||story)return;activity();story=true;
@@ -193,8 +193,8 @@ function open({onClose}={}){
   portrait.src=url('ritratto-'+(index+1));render();proceed.focus({preventScroll:true});
  };
  dismiss.onclick=()=>{story=false;render();actor.focus({preventScroll:true});};
- proceed.onclick=()=>{
-  if(!story||pending||cleared!==index)return;activity();story=false;pending=true;fall.drain();render();syncAudio();
+ function openPassage(){
+  if(pending||cleared!==index)return;activity();story=false;pending=true;fall.drain();render();syncAudio();
   const id=++generation;wait=setTimeout(()=>{
    if(closed||id!==generation)return;
    cleared=index+1;pending=false;finished=cleared===3;
@@ -202,7 +202,7 @@ function open({onClose}={}){
    fall.reset(true);render();syncAudio();
    if(finished){reveal();const next=!gemButton.hidden?gemButton:!clueButton.hidden?clueButton:exit;next.focus({preventScroll:true});}else through.focus({preventScroll:true});
   },reduce.matches?65:FLOW_DUR);
- };
+ }
  through.onclick=async()=>{if(pending||cleared<=index||index>=2||through.disabled||closed)return;const next=index+1;through.disabled=true;const assets=['sala-'+(next+1),reduce.matches?'custode-'+(next+1):'r163-custode-'+(next+1)+'-motion'];try{await Promise.all(assets.map(name=>{const im=new Image();im.src=url(name);return im.decode();}));if(closed||index+1!==next)return;load(next);actor.focus({preventScroll:true});}catch{if(!closed){note='La sala successiva non è ancora pronta: riprova.';render();}}finally{through.disabled=false;}};
  function collect(kind){
   if(closed||!finished||pending||index!==2||story)return;

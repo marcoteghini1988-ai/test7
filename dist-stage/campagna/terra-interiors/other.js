@@ -101,7 +101,7 @@ function landmark({onClose}={}){
  const {d,frame,status,panel,show,hide,lock,timeout,fx}=ui,K='eclissi.collaudo.terra.galleria.v1';
  const actorDimensions=[[390,870],[342,868],[357,868]];
  let cleared=Math.max(0,Math.min(3,Number(read(K,0))||0)),room=Math.min(cleared,2),busy=false,finalScene=null,finalMoving=false;
- const pair=r170Pair({city:'terra',gemTitle:'Gemma Terra',clueTitle:'Indizio 9 · Gravità',media:base,dialog:d,status,visible:()=>room===2&&(cleared===3||finalMoving),ready:()=>room===2&&cleared===3&&!busy&&panel.hidden,fx:()=>fx('gem'),review:true});
+ const pair=r170Pair({city:'terra',gemTitle:'Gemma Terra',clueTitle:'Indizio 9 · Gravità',media:base,dialog:d,status,visible:()=>room===2&&(cleared===3||finalMoving),ready:()=>room===2&&cleared===3&&!busy&&panel.hidden,fx:()=>fx('gem'),review:false});
  // R184: the original vault door rolls aside within its actual circular rim;
  // the original plinth is a separate fixed-proportion piece and carries the
  // real reward buttons while moving along the authored rails.
@@ -117,13 +117,13 @@ function landmark({onClose}={}){
  }
  function render(){d.dataset.room=String(room+1);d.dataset.cleared=String(cleared);status.hidden=false;delete frame.dataset.r184Stage;finalScene=null;
   const bg=art(room===2?'r184-gallery3-clear':'gallery'+(room+1)+(cleared>room&&room<2?'-open':''),'tr-bg');frame.replaceChildren(bg);let g=guards[room];if(room===2)buildFinal(bg);
-  if(cleared<=room){const actor=button('',()=>story(g),'tr-actor','Parla con '+g.n);const resident=art(reduced.matches?'custode-'+(room+1):'r163-custode-'+(room+1)+'-motion','tr-figure-hd'),[w,h]=actorDimensions[room];resident.dataset.r158NativeHd=w+'x'+h;resident.loading='eager';actor.style.setProperty('--r158-aspect',w+'/'+h);actor.append(resident);frame.append(actor);status.textContent='Tocca il custode.';}
+  if(cleared<=room){status.textContent='Il passaggio si libera…';const activeRoom=room;bg.decode().then(()=>{if(!d.isConnected||room!==activeRoom||cleared>room||busy)return;void releasePassage();}).catch(()=>{if(d.isConnected)status.textContent='La sala non è pronta. Rientra.';});}
   else if(room<2){const next=button('',()=>{room++;render()},'tr-passage','Entra nella galleria successiva');frame.append(next);status.textContent='Il passaggio è libero. Tocca il varco.';}
   else {pair.refresh();}
  }
  async function openFinal(){
   if(!finalScene||busy||room!==2||cleared>=3)return;
-  busy=true;lock(true);status.textContent='Il custode libera il passaggio…';
+  busy=true;lock(true);status.textContent='La porta si prepara ad aprirsi…';
   // Decode the exact empty room, real door recess, original pedestal and
   // both physical reward icons before uncovering anything.
   try{await Promise.all([finalScene.bg,finalScene.aperture,finalScene.plinth,...pair.group.querySelectorAll('img')].map(img=>img.decode()));}
@@ -140,7 +140,8 @@ function landmark({onClose}={}){
    },2450);
   },1800);
  }
- function story(g){if(busy)return;show(g.n,g.r);const portrait=mk('div','tr-portrait-hd');portrait.append(art('custode-'+(room+1),'tr-portrait-native'));panel.append(portrait,mk('p','',g.line),button('Sfida',()=>{hide();if(room===2){void openFinal();return;}busy=true;d.dataset.motion='apertura';window.__eclissiR82Local.play(d,"rock",reduced.matches?.12:1.6);const open=art('gallery'+(room+1)+'-open','tr-bg tr-opened');frame.append(open);status.textContent='Il custode libera il passaggio…';timeout(()=>{cleared=Math.max(cleared,room+1);save(K,cleared);delete d.dataset.motion;busy=false;render();},1450)},'jade-key tr-btn','Sfida senza duello nella prova'),button('Chiudi',hide));}
+ function releasePassage(){if(busy)return;if(room===2){void openFinal();return;}busy=true;d.dataset.motion='apertura';window.__eclissiR82Local.play(d,"rock",reduced.matches?.12:1.6);const open=art('gallery'+(room+1)+'-open','tr-bg tr-opened');frame.append(open);status.textContent='La porta si apre…';timeout(()=>{cleared=Math.max(cleared,room+1);save(K,cleared);delete d.dataset.motion;busy=false;render();},1450);}
+
  render();return true;
 }
 let r163SalvageOpening=false;

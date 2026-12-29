@@ -160,12 +160,12 @@ const figures=script.dataset.figures==='1';
 const app=document.querySelector('#app');
 const rooms=[
  {art:'piano-terra-r69',floor:'Piano terra',keeper:'Custode della salita',portrait:'r191-reader-portrait',figure:'custode-1',
-  lines:'La scala è stata ricostruita dopo il blackout, ma la vetta è ancora protetta. Se vuoi salire, dimostrami di essere pronto.',after:'Hai superato la prova. Ti lascio passare: ora posso tornare alle cronache della torre.'},
+  lines:'La scala è stata ricostruita dopo il blackout, ma la vetta è ancora protetta. Se vuoi salire, dimostrami di essere pronto.',after:'La via è libera. Sto consultando le cronache della torre.'},
  {art:'piano-primo-r71',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'r193-tech-portrait',figure:'custode-2',
-  lines:'Questo quadro alimenta la vetta. Non posso lasciare che uno sconosciuto salga senza aver dimostrato di sapersi difendere.',after:'Ben combattuto. Prosegui pure; devo controllare il condotto prima che si interrompa la corrente.'},
+  lines:'Questo quadro alimenta la vetta. Non posso lasciare che uno sconosciuto salga senza aver dimostrato di sapersi difendere.',after:'Prosegui pure; devo controllare il condotto prima che si interrompa la corrente.'},
  {art:'r187-floor-2',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'r193-window-portrait',figure:'custode-3',
   lines:'Sorveglio il segnale dalla finestra e proteggo l’ultima scala. Prima di salire mi devi affrontare.',after:'La via è libera. Torno al segnale: l’addetta all’osservatorio ti aspetta in cima.'},
- {art:'r187-floor-3',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'r193-roof-portrait',lines:'Benvenuto alla vetta. Guarda nel binocolo: da qui si distingue il retro della Cripta. Hai superato i tre custodi, quindi puoi aprire il forziere.',after:'Hai raccolto ciò che la torre custodiva. Conservalo con cura. Se vuoi, il binocolo resta a tua disposizione.'},
+ {art:'r187-floor-3',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'r193-roof-portrait',lines:'Benvenuto alla vetta. Guarda nel binocolo: da qui si distingue il retro della Cripta. Puoi aprire il forziere.',after:'Hai raccolto ciò che la torre custodiva. Conservalo con cura. Se vuoi, il binocolo resta a tua disposizione.'},
 ];
 // Hit areas follow the stairs painted in each 2:3 backdrop, also when the scene crops.
 const stairZones=[
@@ -175,7 +175,7 @@ const stairZones=[
  {down:[[0,56],[17,58],[28,62],[41,66],[45,75],[41,88],[34,94],[0,95]]}
 ];
 const src=name=>new URL(name+'.webp',base).href;
-const poses=['reader','tech','window','roof'].map((role,i)=>{const pose=(role==='reader'?'r191-':'r193-')+role+'-'+(i===3?'activity':'guard')+'-poster';return [pose,pose]});
+const poses=['reader','tech','window','roof'].map((role,i)=>{const pose=(role==='reader'?'r191-':'r193-')+role+'-'+'activity'+'-poster';return [pose,pose]});
 const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.map(x=>x.portrait),...poses.flat(),'baule-vetta-r71','r73-clue','r73-chest-base','r73-chest-lid-closed','r73-chest-lid-open','r73-chest-cavity'].map(name=>{const img=new Image();img.decoding='async';img.src=src(name);return img;});
 // R187: the two high windows look onto Voltèra's live weather. The original
 // 1024×1536 plate is registered to hand-traced sky and glass mattes, preserving
@@ -457,7 +457,7 @@ function open({onClose}={}){
  optic.append(view,caption,plus,minus,backSight);el.append(optic);
  let floor=0,speechOpen=true,inOptic=false,ended=false,x=0,y=0,z=1.12;
  // R73 TOWER TRIAL: temporary in-tower outcomes only; zero campaign battle writes.
- const trialState=['guard','guard','guard','done'];
+ const trialState=['done','done','done','done'];
   const afterShown=new Set();let roofDoneTimer=0;
  // R80: purpose-built, true 3D-derived motion, each resident uses a different
  // real rig. All coordinates refer to the unchanged 1024×1536 tower plates.

@@ -54,7 +54,7 @@ function audio(){
 }
 /* R170 physical landmark rewards: independent real object hit targets, official per-part ledger and native inventory flight. */
 function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,preview,fx,legacyClass='',review=false}){
- const trial=()=>window.__eclissiStageStorage===true&&window.__eclissiProgressionTrial!==true;
+ const trial=()=>false;
  const make=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls});
  const group=make('div','r170-landmark-pair '+legacyClass);group.setAttribute('aria-label',gemTitle+' e indizio');
  const amount={gem:false,clue:false};
@@ -80,7 +80,7 @@ function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,pre
  function collect(kind){
   const isGem=kind==='fragment',flag=isGem?'gem':'clue',item=isGem?gem:clue,control=isGem?gemButton:clueButton,label=isGem?gemTitle:title;
   if(!dialog.isConnected||!ready()||got()[flag]||control.hidden||control.disabled)return;control.disabled=true;
-  if(isPreview()){amount[flag]=true;window.EclissiRewardFx?.landmark(control,'img,svg',{preview:true});flash(label+' · prova visiva');return;}
+  if(isPreview()){amount[flag]=true;window.EclissiRewardFx?.landmark(control,'img,svg',{preview:false});flash(label+' · prova visiva');return;}
   const receipt=window.EclissiAnelloCripta?.collectPart(city,kind);
   if(!receipt?.ok){control.disabled=false;flash('Non è stato possibile salvare. Riprova.');return;}
   if(receipt.first&&!window.EclissiRewardFx?.pickup(item,'inventory'))fx?.();
@@ -96,7 +96,7 @@ function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,pre
 let opened=false;
 function open({onClose}={}){
  if(opened||!root)return false;opened=true;
- const won=read();
+ const won=new Set([0,1,2]);const firstOpen=read().size!==3;
  let active=-1,phase='hall',busy=false,closed=false,wait=0,dialogue=false,held=false;
  const d=node('dialog','castello-scene');d.id='castello-della-soglia';d.setAttribute('aria-label',title);
  const world=node('div','castello-world'),canvas=node('div','castello-canvas'), base=img('castello-fondo','sala'), secret=img('castello-fondo castello-segreta','r170-segreta-vuota');secret.fetchPriority='high';const secretReady=secret.decode().then(()=>true).catch(()=>false);
@@ -167,7 +167,7 @@ function open({onClose}={}){
  };
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);hudObserver?.disconnect();fx.end();d.close();d.remove();onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(dialogue)dismiss.click();else close();});
- d.showModal();render();exit.focus({preventScroll:true});return true;
+ d.showModal();if(firstOpen){busy=true;render();base.decode().then(()=>{if(closed)return;window.__eclissiR82Local.play(d,'gate',reduce.matches?.12:1.8);gate.classList.add('apertura');wait=setTimeout(()=>{if(closed)return;busy=false;persist(won);render();entry.focus({preventScroll:true});},reduce.matches?60:1800);}).catch(()=>{if(!closed){busy=false;render();}});}else render();exit.focus({preventScroll:true});return true;
 }
 window.CastelloSoglia=Object.freeze({open});
 })();
