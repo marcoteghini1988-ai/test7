@@ -333,30 +333,67 @@ function makeCentraleResident(dialog,pane,conf){
  const motionMeta80=name=>r80Motion.types[name]||r79Motion.types[name];
  let atlasUse=0;
  // Native 16-cel pages; decode one at a time and pin the displayed pose.
- let decodeChain=Promise.resolve(),pageRequest='',pageWait=false,crewEpoch=0;
- function close79(entry){entry?.im?.close();if(entry)entry.im=null;}
- function clear79(){crewEpoch++;for(const e of a79.values())close79(e);a79.clear();}
+ let pageRequest='',pageWait=false,crewEpoch=0,fetchBusy79=0,decodeBusy79=false;
+ // CF161: bytes may arrive in parallel, but decode only ONE bitmap at a time.
+ // The currently needed cel always wins the decode queue over look-ahead.
+ // Keep exactly five decoded atlases, and never advance the actor root during
+ // a missing cel. All 16-cell page keys and pose/contact ledgers stay intact.
+ function close79(entry){if(!entry)return;entry.controller?.abort();entry.im?.close();entry.im=null;entry.blob=null;}
+ function clear79(){crewEpoch++;pageRequest='';for(const e of a79.values())close79(e);a79.clear();}
+ function trim79(keep='',limit=5){
+  const pinned=denseKey+':'+Math.floor(denseIndex/16);
+  while([...a79.values()].filter(e=>e.ready).length>limit){
+   const old=[...a79.entries()].filter(([k,v])=>v.ready&&k!==keep&&k!==pageRequest&&k!==pinned).sort((a,b)=>a[1].used-b[1].used)[0];
+   if(!old)break;close79(old[1]);a79.delete(old[0]);
+  }
+  // Speculative compressed bytes are bounded without closing a displayed or
+  // currently required page. Pending old network requests are cancellable.
+  while(a79.size>10){
+   const old=[...a79.entries()].filter(([k,v])=>k!==keep&&k!==pageRequest&&k!==pinned&&!v.ready&&v.phase!=='decoding').sort((a,b)=>a[1].used-b[1].used)[0];
+   if(!old)break;close79(old[1]);a79.delete(old[0]);
+  }
+  pane.dataset.cf79AtlasCache=String([...a79.values()].filter(e=>e.ready).length);
+  pane.dataset.cf161FetchQueue=String([...a79.values()].filter(e=>e.phase==='queued'||e.phase==='fetching').length);
+ }
+ const priority79=(a,b)=>Number(b[0]===pageRequest)-Number(a[0]===pageRequest)||Number(b[1].required)-Number(a[1].required)||b[1].used-a[1].used;
+ function pump79(){
+  const epoch=crewEpoch;
+  while(fetchBusy79<3){
+   const next=[...a79.entries()].filter(([k,e])=>e.phase==='queued').sort(priority79)[0];if(!next)break;
+   const [tag,item]=next;if(fetchBusy79>=2&&tag!==pageRequest&&!item.required)break;item.phase='fetching';fetchBusy79++;
+   const ctl=item.controller=new win.AbortController();const timer=win.setTimeout(()=>ctl.abort(),12000);
+   (async()=>{try{
+    const r=await win.fetch(item.url,{signal:ctl.signal,cache:'force-cache'});if(!r.ok)throw Error('HTTP '+r.status);
+    const blob=await r.blob();if(epoch!==crewEpoch||a79.get(tag)!==item)return;
+    item.blob=blob;item.phase='loaded';
+   }catch(error){if(epoch===crewEpoch&&a79.get(tag)===item){item.failed=true;item.reason=String(error);item.phase='failed';}}
+   finally{win.clearTimeout(timer);fetchBusy79--;item.controller=null;pump79();}})();
+  }
+  if(decodeBusy79)return;
+  const next=[...a79.entries()].filter(([k,e])=>e.phase==='loaded').sort(priority79)[0];if(!next)return;
+  const [tag,item]=next;trim79(tag,4);item.phase='decoding';decodeBusy79=true;
+  const blob=item.blob;item.blob=null;
+  (async()=>{let timer,expired=false;try{
+   const job=win.createImageBitmap(blob).then(im=>{if(expired||epoch!==crewEpoch||a79.get(tag)!==item){im.close();throw Error('stale decoded page');}return im;});
+   const im=await Promise.race([job,new Promise((_,reject)=>{timer=win.setTimeout(()=>{expired=true;reject(Error('decode timeout'));},12000);})]);
+   if(epoch!==crewEpoch||a79.get(tag)!==item){im.close();return;}
+   item.im=im;item.ready=true;item.phase='ready';trim79(tag);
+  }catch(error){if(epoch===crewEpoch&&a79.get(tag)===item){item.failed=true;item.reason=String(error);item.phase='failed';}}
+  finally{win.clearTimeout(timer);decodeBusy79=false;pump79();}})();
+ }
  function ensure79(name,index=0,required=false){
   if(!name||!motionMeta80(name))return null;
   const page=Math.floor(index/16),tag=name+':'+page;
   if(required)pageRequest=tag;
   let e=a79.get(tag);
   if(e?.failed){a79.delete(tag);close79(e);e=null;}
-  if(!e){const epoch=crewEpoch;e={im:null,ready:false,failed:false,used:++atlasUse};a79.set(tag,e);
-   const item=e,url=abs('arte/cf161/'+key+'-'+name+'-'+page+'.webp');
-   const run=async()=>{if(epoch!==crewEpoch)return;let timer,expired=false;try{
-    const controller=new win.AbortController();
-    const job=(async()=>{const r=await win.fetch(url,{signal:controller.signal,cache:'force-cache'});if(!r.ok)throw Error('HTTP '+r.status);const im=await win.createImageBitmap(await r.blob());if(expired||epoch!==crewEpoch){im.close();throw Error('stale page');}return im;})();
-    item.im=await Promise.race([job,new Promise((_,reject)=>{timer=win.setTimeout(()=>{expired=true;controller.abort();reject(Error('decode timeout'));},12000);})]);item.ready=true;
-   }catch(error){item.failed=true;item.reason=String(error);}finally{win.clearTimeout(timer);}};
-   e.done=decodeChain.then(run,run);decodeChain=e.done.catch(()=>{});
-  }e.used=++atlasUse;
-  while(a79.size>5){const old=[...a79.entries()].filter(([k,v])=>k!==tag&&k!==pageRequest&&k!==denseKey+':'+Math.floor(denseIndex/16)&&(v.ready||v.failed)).sort((a,b)=>a[1].used-b[1].used)[0];if(!old)break;close79(old[1]);a79.delete(old[0]);}
-  pane.dataset.cf79AtlasCache=String(a79.size);return e;
+  if(!e){e={im:null,blob:null,ready:false,failed:false,required,used:++atlasUse,phase:'queued',url:abs('arte/cf161/'+key+'-'+name+'-'+page+'.webp')};a79.set(tag,e);}
+  if(required){e.required=true;e.used=++atlasUse;}
+  trim79(tag);pump79();return e;
  }
  const frames79=[];ensure79('idle-2',0,true);
  function atlasName79(kind,face=facing){if(kind.startsWith('turn-'))return kind;if(kind==='walk')return 'walk-'+face;if(kind==='push'&&face===2)return 'push-3';if(kind==='cart-release')return 'cart-release';if(['work','tool','kneel','lower','rise'].includes(kind))return kind;if(kind==='idle'||kind.startsWith('reach-')||kind.startsWith('release-'))return 'idle-'+face;return null;}
- function warmNext79(){const n=route[0];if(!n||!segment||segment.duration-segment.age>500)return;const from=segment.to,face=segment.desired??facing,motion=n.kind==='walk'||n.kind==='push',to=n.to||from,desired=motion?heading(from,to,n.kind):cf75ActionKinds.has(n.kind)?3:face;if(desired!==face){let d=((desired-face+12)%8)-4;if(d===-4)d=4;ensure79('turn-'+(d>0?'plus':'minus')+'-'+face);}else ensure79(atlasName79(n.kind,desired));}
+ function warmNext79(){const n=route[0];if(!n||!segment||segment.duration-segment.age>1100)return;const from=segment.to,face=segment.desired??facing,motion=n.kind==='walk'||n.kind==='push',to=n.to||from,desired=motion?heading(from,to,n.kind):cf75ActionKinds.has(n.kind)?3:face;if(desired!==face){let d=((desired-face+12)%8)-4;if(d===-4)d=4;ensure79('turn-'+(d>0?'plus':'minus')+'-'+face);}else ensure79(atlasName79(n.kind,desired));}
  const faceName=i=>['front','front-left','left','back-left','back','back-right','right','front-right'][i];
  function heading(from,to,kind){
   const r=pane.getBoundingClientRect(),dx=(to.x-from.x)*r.width,dy=(to.y-from.y)*r.height;
@@ -377,7 +414,7 @@ function micro80(kind,phase){
  }
  function gaitBin80(distance){return (Math.round((((distance/r74Stride)%1+1)%1)*16)+16)%16;}
  function prepWalk80(segment){if(segment.kind!=='walk'||!r80Motion.types['stop-'+facing])return;const w=Math.min(145,segment.duration*.27);if(segment.accel&&!segment.fromTurn80&&segment.startBin80===undefined){const r=pane.getBoundingClientRect(),a=segment.from,b=segment.to,delta=Math.hypot((a.x-b.x)*r.width,(a.y-b.y)*r.height),f=ease(w/segment.duration,segment),pixels=delta*f*384/Math.max(1,a.h*r.height);segment.startWindow80=w;segment.startBin80=gaitBin80(pixels);}
-  if(segment.decel&&segment.stopBin80===undefined&&segment.age>=segment.duration-w){segment.stopStart80=segment.age;segment.stopBin80=gaitBin80(gaitDistance);}
+  if(segment.decel&&segment.stopBin80===undefined&&segment.age>=segment.duration-w){segment.stopStart80=segment.age;segment.stopBin80=gaitBin80(gaitDistance);ensure79('stop-'+facing,segment.stopBin80*4);}
  }
  function preloadMicro80(){if(!segment)return;if(segment.bridge80)ensure79(segment.bridge80);if(segment.kind==='walk')ensure79('stop-'+facing);if(segment.kind==='push'||segment.kind==='cart-release')ensure79('cart-bridge');}
  function selection79(kind,phase){
@@ -389,7 +426,7 @@ function micro80(kind,phase){
   const selected=selection79(kind,phase);if(!selected)return false;const {micro,name,m,i,loop,end}=selected,entry=ensure79(name,i,true);if(!entry?.ready||!entry.im){pageWait=true;return true;}
   const j=i%16,im=entry.im;
   if(denseKey!==name||denseIndex!==i||dense.hidden){ctx.clearRect(0,0,dense.width,dense.height);ctx.drawImage(im,(j%4)*480,Math.floor(j/4)*576,480,576,0,0,dense.width,dense.height);for(const sprite of sprites)sprite.hidden=true;dense.hidden=false;denseKey=name;denseIndex=i;button.dataset.frame=kind+':'+name+':'+i;}
-  if(j>=9&&i+7<m.count)ensure79(name,i+7);else if(loop&&i>=m.count-5)ensure79(name,0);
+  if((Math.floor(i/16)+1)*16<m.count)ensure79(name,(Math.floor(i/16)+1)*16);else if(loop)ensure79(name,0);
   motionKind=kind;pane.dataset.cf80Bridge=micro?micro.name:'';button.style.setProperty('--cf68-flip','1');lastFlip=0;pane.dataset.cf79Facing=String(facing);pane.dataset.cf79Direction=faceName(facing);pane.dataset.cf76Facing=[1,2,3].includes(facing)?'l':[5,6,7].includes(facing)?'r':facing===0?'front':'back';return true;
  }
  const images=[...sprites,...frames79];
@@ -578,6 +615,9 @@ function micro80(kind,phase){
  }
  function setupEntry(){
   main=primary();facing=2;
+  if(isCredits){ensure79('push-3',0);ensure79('push-3',16);ensure79('turn-minus-2',0);}
+  else{ensure79('work',0);ensure79('work',16);ensure79('turn-plus-2',0);}
+
   if(isCredits&&modeSeen(id)){
    p=px(1.15,.790,.148,'floor',-1);
    cart={x:1.009,y:.790,h:.0814,dir:-1};
