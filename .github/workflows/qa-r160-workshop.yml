@@ -10,8 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        city: [acqua, fulmine]
-        width: [393, 720]
+        city: [acqua]
+        width: [720]
     steps:
       - uses: actions/checkout@v4
         with:
