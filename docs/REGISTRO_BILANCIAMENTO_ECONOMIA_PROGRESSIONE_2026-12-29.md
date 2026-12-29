@@ -61,3 +61,12 @@ Riferimento alla campagna già definita: [CAMPAGNA_2040_DECISIONI_2026-12-15.md]
 ## 5. Registro modifiche
 
 - 29/12/2026: registrata la capienza confermata (20.000 + 5.000 per boss); salvata separatamente la proposta livelli shop e prezzi. Nessuna modifica al gioco.
+
+## 6. Stato rilevato dei supporti — 29 dicembre (non è una decisione nuova)
+
+- Il percorso a dieci guardiani registra l'accesso all'acquisto del supporto associato al boss: Fulmine → Velo Risanestro (Comune), Luce → Eclisse Sacrificale (Leggendaria, disponibilità subordinata alla rarità). Non è un premio automatico al giocatore; la nuova interfaccia shop va verificata/collegata per l'acquisto effettivo.
+- Hangar livello 2: primo slot supporto; Hangar livello 3: secondo slot supporto.
+- Incoerenza attuale: il calcolo dei supporti avversari usa ancora l'ordine storico a settori, mentre la mappa segue il nuovo ordine dei boss. Il primo sfidante Luce può già avere due supporti, prima della prevista progressione graduale. Da stabilire regola definitiva per i supporti avversari e il loro incontro, acquisto e uso da parte del giocatore.
+- Il collaudo con dotazione preimpostata non prova da solo i tempi effettivi di acquisizione nella campagna normale.
+
+Riferimenti tecnici: src/shipCampaignRewards.js, src/fleetNext/supportShop.js, src/fleetNext/supportCampaign.js, src/OfficialFleetBattle3D.jsx, src/overhaul/villageProgression.js. Solo verifica: nessun parametro modificato.
