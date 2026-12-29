@@ -1,0 +1,40 @@
+name: R161 Ghiaccio real stair route and native HD two-room QA
+on:
+  push:
+    branches: [qa/r161-ghiaccio-route]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/asset-map.json
+            dist-stage/campagna/centrali/r134-crew.mjs
+            dist-stage/campagna/centrali/arte/ghiaccio-hd-r1-crediti.webp
+            dist-stage/campagna/centrali/r161-central-detail/ghiaccio/
+            dist-stage/campagna/centrali/r161-central-detail/manifest.json
+            qa/r161-ghiaccio-route/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native gameplay walk upstairs, rear catwalk, downstairs, front and energy
+        env:
+          QA_BASE: 80bcbf792104d3478f67418299f3ccfa50496a36
+          R158_CITY: ghiaccio
+          R158_WIDTH: ${{ matrix.width }}
+        run: node qa/r161-ghiaccio-route/qa.mjs dist-stage evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r161-ghiaccio-route-${{ matrix.width }}
+          path: evidence
