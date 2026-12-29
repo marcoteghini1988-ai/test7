@@ -1,0 +1,37 @@
+name: QA R181 Fuoco four-chamber exterior
+on:
+  push:
+    branches: [qa/r181-fuoco-lock-exterior]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - width: 393
+            baseline: 1
+          - width: 393
+            baseline: 0
+          - width: 720
+            baseline: 0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r181-fuoco-lock-exterior
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Chrome mobile QA
+        env:
+          R134_SHA: ${{ matrix.baseline == 1 && '4d4c0c4b636589d373032962acbb1a4c25db8d42' || github.sha }}
+          R134_WIDTH: ${{ matrix.width }}
+          R160_BASELINE: ${{ matrix.baseline }}
+        run: node scripts/staging/r181-fuoco-lock-exterior/qa.mjs /tmp/empty-stage qa-output
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r181-fuoco-${{ matrix.width }}-base${{ matrix.baseline }}
+          path: qa-output/
