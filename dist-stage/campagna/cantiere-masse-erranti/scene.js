@@ -40,16 +40,21 @@ function state(){
 function persist(s){localStorage.setItem(KEY,JSON.stringify(s))}
 function gemState(){try{return localStorage.getItem(GEM)}catch{return null}}
 const isClaimed=()=>['trovato','usato'].includes(gemState());
+/* Upper letter chests share the approved lower-room rigid 36-frame atlas. */
+let r173Warm=null,r173Opening=false,r173Art=null;
+const r173Load=()=>r173Warm??=(import(new URL('../../r156-fragment-rewards.mjs',base).href).then(async m=>({m,a:await m.fragmentChestAtlas('gravita')})).then(v=>(r173Art=v,v)).catch(e=>{r173Warm=null;throw e}));
+if(new URLSearchParams(location.search).get('c')==='gravita')void r173Load().catch(()=>{});
 function open({onClose}={}){
- if(opened||window.__eclissiStageStorage!==true)return false;
- opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null,gateOpening=false;
+ if(opened||r173Opening||window.__eclissiStageStorage!==true)return false;
+ if(!r173Art){r173Opening=true;r173Load().then(()=>{r173Opening=false;if(!document.hidden&&window.frameElement?.isConnected!==false)open({onClose})}).catch(e=>{r173Opening=false;console.warn('R173 upper chest atlas',e);onClose?.()});return true;}
+ opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null,gateOpening=false,chestAnimating=false;
  const d=mk('dialog','gravita-cantiere');d.id='cantiere-masse-erranti';d.setAttribute('aria-label','Cantiere delle masse erranti');const view=mk('div','gvcs-view'),world=mk('div','gvcs-world'),upper=art('sala','gvcs-bg gvcs-upper'),lower=art('segreta','gvcs-bg gvcs-lower'),outboundView=art('volo-andata-r10','r10-gravity-outside'),returnView=art('volo-ritorno-r10','r10-gravity-outside'),deck=art('pedana-pov-r10','r10-gravity-deck'),shaftView=mk('div','gvcs-ride-space'),fog=mk('div','gvcs-ride-fog');
  // A real vertical camera path in a full-height shaft, independent cabin in the foreground.
  /* R10: chasm route */ shaftView.append(outboundView,returnView,fog,deck);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','gvcs-landing gvcs-upper-scene'),lowerScene=mk('div','gvcs-landing gvcs-lower-scene');upperScene.append(upper);lowerScene.append(lower);world.append(upperScene,lowerScene,shaftView);
  for(const a of [outboundView,returnView,deck]){a.fetchPriority='high';a.loading='eager';}
  const lockArt=()=>{let el=mk('span','gvcs-lock-art');const pic=mk('img','r163-scene-lock');pic.src=new URL('../campagna/r163-lock-art/closed.webp',document.baseURI).href;pic.alt='';pic.draggable=false;pic.style.setProperty('object-fit','contain','important');el.append(pic);return el};
  const lock=btn('',showLock,'gvcs-object gvcs-lock','Esamina il lucchetto della pedana gravitazionale');lock.append(lockArt());
- const chests=thresholds.map((t,i)=>{const b=btn('',()=>showChest(i),'gvcs-object gvcs-chest','Baule degli amici '+(i+1));b.dataset.chest=i;b.append(art('baule-chiuso','gvcs-closed'),art('baule-aperto','gvcs-open'),mk('strong','gvcs-letter'));return b});
+ const chests=thresholds.map((t,i)=>{const b=btn('',()=>showChest(i),'gvcs-object gvcs-chest','Baule degli amici '+(i+1));b.dataset.chest=i;const canvas=mk('canvas','gvcs-r173-art');canvas.setAttribute('aria-hidden','true');b.style.setProperty('--gvcs-r173-ratio',r173Art.a.W+'/'+r173Art.a.H);r173Art.m.paintFragmentChest(canvas,r173Art.a,s.count>=t?1:0);b.append(canvas,mk('strong','gvcs-letter'));return b});
  const lift=btn('',()=>travel(mode==='lower'?'upper':'lower'),'gvcs-object gvcs-lift','Sali sulla pedana gravitazionale');lift.append(art('piattaforma-viaggio','gvcs-platform-landing'));
  const gem=btn('',takeGem,'gvcs-object gvcs-gem','Raccogli il frammento speciale Gravità');gem.append(art('../../cassaforte-gravita/art/frammento-speciale-r10'));
  const gateWindow=mk('div','r10-gravity-gate-window'),gateLeft=mk('div','r10-gravity-gate-panel r10-gravity-gate-left'),gateRight=mk('div','r10-gravity-gate-panel r10-gravity-gate-right'),gateVista=art('volo-andata-r10','r10-gravity-gate-vista'),returnWindow=mk('div','r10-gravity-return-window'),returnVista=art('volo-ritorno-r10','r10-gravity-gate-vista');gateWindow.append(gateVista,gateLeft,gateRight);returnWindow.append(returnVista);gateWindow.setAttribute('aria-hidden','true');returnWindow.setAttribute('aria-hidden','true');upperScene.append(gateWindow,lock,...chests);lowerScene.append(returnWindow,gem);world.append(lift);view.append(world);
@@ -84,37 +89,37 @@ function open({onClose}={}){
  let gateResize;try{gateResize=new ResizeObserver(staticGateProjection);gateResize.observe(world)}catch{}
  function update(){
   staticGateProjection();
-  d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);rewards?.refresh();let upstairs=mode==='upper',can=!panelMode&&mode!=='moving';
+  d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);rewards?.refresh();let upstairs=mode==='upper',can=!panelMode&&!chestAnimating&&!d.dataset.boarding&&mode!=='moving';
   upperScene.inert=!upstairs;lowerScene.inert=mode!=='lower';upperScene.setAttribute('aria-hidden',String(!upstairs));lowerScene.setAttribute('aria-hidden',String(mode!=='lower'));
-  exit.hidden=!upstairs;exit.disabled=!upstairs;footer.hidden=!upstairs||s.count>=5||!!panelMode;count.textContent=s.count+' / 5 amici';
+  exit.hidden=!upstairs;exit.disabled=!upstairs||chestAnimating||!!d.dataset.boarding;footer.hidden=!upstairs||s.count>=5||!!panelMode||chestAnimating||!!d.dataset.boarding;count.textContent=s.count+' / 5 amici';
   lock.hidden=!upstairs||s.unlocked;lock.disabled=!can;
-  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);window.EclissiRigidChests.attach(b,'gravita',b.querySelector('.gvcs-closed').src,b.querySelector('.gvcs-open').src,yes,b.querySelector('.gvcs-letter'));b.querySelector('.gvcs-letter').textContent=yes?s.code[i]:'';b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
+  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);if(!chestAnimating){r173Art.m.paintFragmentChest(b.querySelector('canvas'),r173Art.a,yes?1:0);b.querySelector('.gvcs-letter').textContent=yes?s.code[i]:'';}b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
   lift.hidden=mode==='moving'||!s.unlocked;lift.disabled=!can||!s.unlocked||gateOpening;
   lift.setAttribute('aria-label',upstairs?'Sali sulla pedana e attraversa il vuoto':'Sali sulla pedana e torna al Cantiere');
   gem.hidden=(mode!=='lower'&&mode!=='moving')||isClaimed();gem.disabled=!can;
   if(panelMode)message('');else if(mode==='upper')message(s.unlocked?(gateOpening?'Il cancello si sta aprendo…':'Cancello aperto. Sali sulla pedana per attraversare il vuoto.'):'Le lettere dei tre bauli aprono il lucchetto.');else if(mode==='lower')message(isClaimed()?'Apri i forzieri oppure torna con la pedana.':'Raccogli il frammento e apri i due forzieri.');
  }
  function showHelp(){
-  if(mode!=='upper'||panelMode||s.count>=5)return;
+  if(mode!=='upper'||panelMode||chestAnimating||s.count>=5)return;
   panelOpen('help','Aiuto di un amico','Nella prova puoi simulare l’aiuto di un amico: non viene inviato alcun invito.');
-  panel.append(btn('Simula un amico · metti una moneta',()=>{
+  panel.append(btn('Simula un amico · metti una moneta',async()=>{
     if(panelMode!=='help'||s.count>=5)return;
     const before=s.count++;persist(s);play('incastro');
-    const i=thresholds.indexOf(s.count);if(i>=0)window.EclissiRewardFx?.chestOpen('gravita');
+    const i=thresholds.indexOf(s.count);if(i>=0){chestAnimating=true;panelClose();message('Il baule si apre…');const b=chests[i];b.querySelector('.gvcs-letter').textContent='';window.EclissiRewardFx?.chestOpen('gravita-letter-'+i);try{await r173Art.m.animateFragmentChest(b.querySelector('canvas'),r173Art.a,()=>d.isConnected&&chestAnimating);if(!d.isConnected)return;}finally{chestAnimating=false;}update();}
     panelOpen('receipt',i>=0?'Baule '+(i+1)+' aperto':'Moneta depositata',i>=0?'Hai trovato la lettera '+s.code[i]+'.':'Hai ricevuto l’aiuto di un amico.');
     panel.append(mk('p','','Come negli altri villaggi, l’amico riceve una carta comune del luogo (qui Gravità). Ricompensa simulata nella prova.'));
     dismiss('Torna alla sala');
   }));dismiss('Annulla');
  }
- function showChest(i){if(panelMode||mode!=='upper')return;if(s.count<thresholds[i]){panelOpen('chest','Baule '+(i+1),(thresholds[i]===1?'Serve 1 amico':'Servono '+thresholds[i]+' amici')+' per aprire questo baule.');panel.append(btn('Simula un amico',()=>{panelClose();showHelp()}));dismiss();return}panelOpen('chest','Baule '+(i+1),'Lettera '+s.code[i]+' · ruota numero '+(i+1)+' del lucchetto.');dismiss()}
+ function showChest(i){if(panelMode||chestAnimating||mode!=='upper')return;if(s.count<thresholds[i]){panelOpen('chest','Baule '+(i+1),(thresholds[i]===1?'Serve 1 amico':'Servono '+thresholds[i]+' amici')+' per aprire questo baule.');panel.append(btn('Simula un amico',()=>{panelClose();showHelp()}));dismiss();return}panelOpen('chest','Baule '+(i+1),'Lettera '+s.code[i]+' · ruota numero '+(i+1)+' del lucchetto.');dismiss()}
  function showLock(){
-  if(panelMode||mode!=='upper'||s.unlocked)return;
+  if(panelMode||chestAnimating||mode!=='upper'||s.unlocked)return;
   panel.style.visibility='hidden';panelOpen('lock','Lucchetto a combinazione','Scorri le rotelle.');
   void import(new URL('../campagna/r163-combination-lock.mjs',document.baseURI).href).then(m=>{if(panelMode!=='lock'||!panel.isConnected){panel.style.removeProperty('visibility');return}m.mountCombination({panel,root:d,letters:thresholds.map((t,i)=>s.count>=t?s.code[i]:null),code:s.code,ready:()=>s.count===5,active:()=>panelMode==='lock',onCancel:panelClose,onSuccess:()=>{s.unlocked=true;gateOpening=true;persist(s);panelClose();lock.hidden=false;d.dataset.release='true';timer=setTimeout(()=>{delete d.dataset.release;gateOpening=false;update()},reduce.matches?20:1280);}})}).catch(e=>{panel.style.removeProperty('visibility');panelClose();console.warn(e)});
  }
 
  async function travel(target){
-  if(rewards?.busy()||panelMode||!s.unlocked||gateOpening||mode==='moving'||target===mode||d.dataset.boarding)return;
+  if(rewards?.busy()||chestAnimating||panelMode||!s.unlocked||gateOpening||mode==='moving'||target===mode||d.dataset.boarding)return;
   d.dataset.boarding='true';
   const from=mode,outbound=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
   const ramp=(t,a,b)=>smooth((t-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
@@ -168,8 +173,15 @@ function open({onClose}={}){
   }
   play('incastro',.17);rideFrame=requestAnimationFrame(tick);
  }
- function takeGem(){if(rewards?.busy()||mode!=='lower'||panelMode||isClaimed())return;play('incastro');panelOpen('gem','Frammento speciale Gravità','Il frammento apre la serratura speciale della Cassaforte a blocchi.');panel.append(art('../../cassaforte-gravita/art/frammento-speciale-r10','gvcs-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);panel.append(btn('Raccogli',()=>{if(isClaimed())return;localStorage.setItem(GEM,'trovato');window.EclissiRewardFx?.landmark(panel,'img');panelClose()}));dismiss('Chiudi');}
- function close(){if(mode!=='upper'||panelMode||d.dataset.boarding)return;rewards?.dispose();clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();gateResize?.disconnect();d.remove();opened=false;onClose?.()}
+ function takeGem(){
+  if(rewards?.busy()||mode!=='lower'||panelMode||d.dataset.boarding||gem.hidden||gem.disabled||isClaimed())return;
+  try{localStorage.setItem(GEM,'trovato');}catch{message('Non riesco a raccogliere il frammento. Riprova.');return;}
+  // One legitimate tap: capture the physical fragment before its scene image disappears.
+  // Same real Inventory flight and arrival cue as Acqua; no second Raccogli dialog.
+  if(window.EclissiRewardFx){window.EclissiRewardFx.play('reveal');window.EclissiRewardFx.pickup(gem,'inventory');}else play('incastro');
+  update();message('Frammento speciale Gravità riposto nell’inventario.');lift.focus({preventScroll:true});
+ }
+ function close(){if(mode!=='upper'||panelMode||chestAnimating||d.dataset.boarding)return;rewards?.dispose();clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();gateResize?.disconnect();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(rewards?.busy())return;if(panelMode)panelClose();else close()});d.showModal();update();return true;
 }
 window.GravitaSalvage=Object.freeze({open,get opened(){return opened}});
