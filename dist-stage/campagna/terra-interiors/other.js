@@ -55,18 +55,59 @@ const guards=[
  {n:'Mirea',r:'Sondatrice della faglia',line:'Questa galleria non perdona chi perde il controllo. Dimostrami che sei pronto per scendere nel cuore della roccia.'},
  {n:'Aldren',r:'Custode dell’altare',line:'Il segreto appartiene a chi rispetta la pietra. Supera l’ultima prova e potrai raccogliere ciò che custodisco.'}
 ];
+/* R170 physical landmark rewards: independent real object hit targets, official per-part ledger and native inventory flight. */
+function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,preview,fx,legacyClass='',review=false}){
+ const trial=()=>window.__eclissiStageStorage===true&&window.__eclissiProgressionTrial!==true;
+ const make=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls});
+ const group=make('div','r170-landmark-pair '+legacyClass);group.setAttribute('aria-label',gemTitle+' e indizio');
+ const amount={gem:false,clue:false};
+ const gem=make('img','r170-landmark-item r170-gem-item');Object.assign(gem,{src:new URL('../../r127-gems/'+city+'.webp',media).href,alt:gemTitle,decoding:'async',draggable:false});
+ const title=window.EclissiAnelloCripta?.rewards?.[city]?.clue?.title||clueTitle;
+ const clue=window.EclissiAnelloCripta?.clueImage(city,'r170-landmark-item r170-clue-item');if(!clue)throw Error('Indizio ufficiale non disponibile: '+city);clue.setAttribute('aria-label',title);clue.alt=title;clue.draggable=false;
+ const button=(kind,item,label)=>{const a=make('button','r170-landmark-reward r170-'+kind);a.type='button';a.dataset.reward=kind;a.setAttribute('aria-label','Raccogli '+label);a.append(item);return a;};
+ const gemButton=button('fragment',gem,gemTitle),clueButton=button('clue',clue,title);group.append(gemButton,clueButton);
+ const repeat=make('button','jade-key r170-landmark-review');repeat.type='button';repeat.textContent='Rivedi premi';repeat.setAttribute('aria-label','Rivedi la comparsa di gemma e indizio senza duplicare i premi');repeat.hidden=true;if(review)dialog.append(repeat);
+ let localPreview=false,note='',noteId=0;
+ const actual=()=>{const s=window.EclissiAnelloCripta?.read?.();return {gem:s?.fragments?.[city]===true,clue:s?.clues?.['anello-indizio-'+city]===true};};
+ const isPreview=()=>localPreview||!!preview?.();
+ const got=()=>isPreview()?amount:actual();
+ function refresh(){
+  const show=!!visible(),can=!!ready(),g=got(),real=actual(),both=g.gem&&g.clue;
+  group.hidden=!show;gemButton.hidden=!show||g.gem;clueButton.hidden=!show||g.clue;
+  gemButton.disabled=!can||gemButton.hidden;clueButton.disabled=!can||clueButton.hidden;
+  dialog.dataset.r170Preview=String(isPreview());dialog.dataset.r170Reward=can?(both?'collected':'available'):'waiting';
+  if(status){status.hidden=!can;status.textContent=note||(isPreview()?(both?'Prova completata · nessun premio duplicato.':g.gem?'Prova visiva · tocca l’indizio.':g.clue?'Prova visiva · tocca la gemma.':'Prova visiva · tocca i reperti.'):both?gemTitle+' e indizio raccolti.':g.gem?'Tocca l’indizio.':g.clue?'Tocca la gemma.':'Tocca la gemma e l’indizio.');}
+  repeat.hidden=!(review&&trial()&&can&&real.gem&&real.clue&&both);
+ }
+ function flash(label){note=label;const n=++noteId;refresh();setTimeout(()=>{if(dialog.isConnected&&n===noteId){note='';refresh();}},1750);}
+ function collect(kind){
+  const isGem=kind==='fragment',flag=isGem?'gem':'clue',item=isGem?gem:clue,control=isGem?gemButton:clueButton,label=isGem?gemTitle:title;
+  if(!dialog.isConnected||!ready()||got()[flag]||control.hidden||control.disabled)return;control.disabled=true;
+  if(isPreview()){amount[flag]=true;window.EclissiRewardFx?.landmark(control,'img,svg',{preview:true});flash(label+' · prova visiva');return;}
+  const receipt=window.EclissiAnelloCripta?.collectPart(city,kind);
+  if(!receipt?.ok){control.disabled=false;flash('Non è stato possibile salvare. Riprova.');return;}
+  if(receipt.first&&!window.EclissiRewardFx?.pickup(item,'inventory'))fx?.();
+  flash(label+' · nella valigetta');
+ }
+ gemButton.onclick=()=>collect('fragment');clueButton.onclick=()=>collect('clue');
+ function resetPreview(){amount.gem=amount.clue=false;note='';noteId++;refresh();}
+ function reveal(){const g=got(),count=Number(!g.gem)+Number(!g.clue);if(!count)return;delete group.dataset.r170Reveal;void group.offsetWidth;group.dataset.r170Reveal='true';window.EclissiRewardFx?.play('reveal',{count});}
+ repeat.onclick=()=>{const real=actual(),g=got();if(!trial()||!ready()||!real.gem||!real.clue||!g.gem||!g.clue)return;localPreview=true;resetPreview();reveal();focus();};
+ function focus(){(!gemButton.hidden?gemButton:!clueButton.hidden?clueButton:repeat.hidden?null:repeat)?.focus({preventScroll:true});}
+ return {group,refresh,resetPreview,reveal,focus};
+}
 function landmark({onClose}={}){
  const ui=shell('gallerie-vena-nera','Gallerie della vena nera',onClose);if(!ui)return false;
  const {d,frame,status,panel,show,hide,timeout,fx}=ui,K='eclissi.collaudo.terra.galleria.v1';
  const actorDimensions=[[390,870],[342,868],[357,868]];
  let cleared=Math.max(0,Math.min(3,Number(read(K,0))||0)),room=Math.min(cleared,2),busy=false;
+ const pair=r170Pair({city:'terra',gemTitle:'Gemma Terra',clueTitle:'Indizio 9 · Gravità',media:base,dialog:d,status,visible:()=>true,ready:()=>room===2&&cleared===3&&!busy&&panel.hidden,fx:()=>fx('gem'),review:true});
  function render(){d.dataset.room=String(room+1);d.dataset.cleared=String(cleared);frame.replaceChildren(art('gallery'+(room+1)+(cleared>room&&room<2?'-open':''),'tr-bg'));let g=guards[room];
   if(cleared<=room){const actor=button('',()=>story(g),'tr-actor','Parla con '+g.n);const resident=art(reduced.matches?'custode-'+(room+1):'r163-custode-'+(room+1)+'-motion','tr-figure-hd'),[w,h]=actorDimensions[room];resident.dataset.r158NativeHd=w+'x'+h;resident.loading='eager';actor.style.setProperty('--r158-aspect',w+'/'+h);actor.append(resident);frame.append(actor);status.textContent='Tocca il custode.';}
   else if(room<2){const next=button('',()=>{room++;render()},'tr-passage','Entra nella galleria successiva');frame.append(next);status.textContent='Il passaggio è libero. Tocca il varco.';}
-  else {const claimed=window.EclissiAnelloCripta?.hasReceipt('terra')===true;const gem=button('',()=>showGem(),'tr-gem','Esamina gemma Terra e indizio');gem.append(art('gemma-terra'));frame.append(gem);gem.hidden=claimed;status.textContent=claimed?'Gemma e indizio raccolti.':'La gemma della vena nera è libera.';}
+  else {frame.append(pair.group);pair.refresh();}
  }
- function story(g){if(busy)return;show(g.n,g.r);const portrait=mk('div','tr-portrait-hd');portrait.append(art('custode-'+(room+1),'tr-portrait-native'));panel.append(portrait,mk('p','',g.line),button('Sfida',()=>{hide();busy=true;d.dataset.motion='apertura';window.__eclissiR82Local.play(d,"rock",reduced.matches?.12:1.6);if(room<2){const open=art('gallery'+(room+1)+'-open','tr-bg tr-opened');frame.append(open);}status.textContent='Il custode libera il passaggio…';timeout(()=>{cleared=Math.max(cleared,room+1);save(K,cleared);delete d.dataset.motion;busy=false;render()},1450)},'jade-key tr-btn','Sfida senza duello nella prova'),button('Chiudi',hide));}
- function showGem(){show('Gemma Terra','Indizio 9 · 🪐 Gravità');panel.append(art('gemma-terra','tr-receipt'),window.EclissiAnelloCripta?.clueImage('terra','tr-receipt')||art('gemma-terra','tr-receipt'),button('Raccogli',()=>{const r=window.EclissiAnelloCripta?.collect?.('terra');if(!r){status.textContent='Ricompensa non disponibile. Riprova.';hide();return;}if(r.first&&!window.EclissiRewardFx?.landmark(panel,'img'))fx('gem');hide();render()}),button('Chiudi',hide));window.EclissiRewardFx?.revealLandmark(panel); }
+ function story(g){if(busy)return;show(g.n,g.r);const portrait=mk('div','tr-portrait-hd');portrait.append(art('custode-'+(room+1),'tr-portrait-native'));panel.append(portrait,mk('p','',g.line),button('Sfida',()=>{hide();busy=true;d.dataset.motion='apertura';window.__eclissiR82Local.play(d,"rock",reduced.matches?.12:1.6);if(room<2){const open=art('gallery'+(room+1)+'-open','tr-bg tr-opened');frame.append(open);}status.textContent='Il custode libera il passaggio…';timeout(()=>{cleared=Math.max(cleared,room+1);save(K,cleared);delete d.dataset.motion;busy=false;render();if(cleared===3){pair.reveal();pair.focus();}},1450)},'jade-key tr-btn','Sfida senza duello nella prova'),button('Chiudi',hide));}
  render();return true;
 }
 let r163SalvageOpening=false;
