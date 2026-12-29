@@ -1,0 +1,31 @@
+name: QA R161 Ombra boss pose
+on:
+  push:
+    branches: [qa/r161-ombra-boss-pose]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r161-ombra-boss
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Chrome mobile QA
+        env:
+          R134_SHA: 4a9373f028b8d19d52781c4ecb6b2d772da60101
+          R134_WIDTH: ${{ matrix.width }}
+          R158_DPR: 2
+        run: node scripts/staging/r161-ombra-boss/qa.mjs /tmp/empty-stage qa-output
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r161-ombra-${{ matrix.width }}
+          path: qa-output/
