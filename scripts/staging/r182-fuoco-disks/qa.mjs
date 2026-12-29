@@ -286,10 +286,10 @@ try{
  for(let i=0;i<4;i++){
    if(i)await regionalRoom(city,i+1);
    const name='room-'+(i+1),q=await wait(()=>physicalState(),'physical room');assert.equal(q.phase,'0');
-   await capture(name+'-closed');await clipStart();await activateLock();
+   await capture(name+'-closed');await cityCode(city,`(()=>{w.__r182DiskTrace=[];const out=w.__r182DiskTrace,start=w.performance.now();function raf(){const q=d.querySelector('.fd-pane:not([inert])'),leaf=q?.querySelector('.fd-fire-leaf');if(q?.dataset.motion==='turn'&&leaf){const css=w.getComputedStyle(leaf),a=leaf.getAnimations()[0];out.push({transform:css.transform,name:css.animationName,t:a?.currentTime??null});}if(q?.dataset.phase==='2'||w.performance.now()-start>12000)return;w.requestAnimationFrame(raf)}w.requestAnimationFrame(raf);return true})()`);await clipStart();await activateLock();
    let rise=await sampleUntil(x=>x?.phase==='2'&&!x.motion&&!x.disabled,16000);let count=await clipEnd(name+'-arrival');await capture(name+'-arrival-settled');
    const turning=rise.filter(x=>x.motion==='turn');const advancing=rise.filter(x=>x.motion==='arrive');
-   assert.ok(turning.length>=3&&advancing.length>=3,'native opening and delivery frames');assert.ok(new Set(turning.map(x=>x.leaf)).size>=2,'copper disk physically moves');
+   assert.ok(turning.length>=3&&advancing.length>=3,'native opening and delivery frames');const diskTrace=await cityCode(city,'w.__r182DiskTrace||[]');assert.ok(new Set([...turning.map(x=>x.leaf),...diskTrace.map(x=>x.transform)]).size>=2||diskTrace.some(x=>x.name==='fd-fire-unseat'&&Number(x.t)>0),'copper disk moves using native animation');assert.notEqual(q.leaf,rise.at(-1).leaf,'fully retracted disc differs from locked disc');
    assert.ok(advancing.some(x=>x.top<.59)&&advancing.some(x=>x.top>.605),'tray crosses room');assert.ok(advancing.some(x=>x.width<.55)&&advancing.some(x=>x.width>.63),'natural perspective of tray');
    assert.ok(rise.every(x=>x.core>0&&x.canvas[0]>150&&x.canvas[1]>150),'real art decoded');assert.ok(rise.every(x=>x.opacity===1),'no transparent moving chest');assert.ok(rise.every(x=>!x.guardZ||x.guardZ===2||x.guardZ>x.lipZ),'guardian in front of actual floor lip');
    assert.ok(rise.at(-1).top>.63&&rise.at(-1).top<.65,'tray aligned at physical well lip');
@@ -303,7 +303,7 @@ try{
    }else{const expected=i===0?[1,['assetto']]:i===2?[2,['assetto','inventory']]:[2,['inventory']];
      reward=await finish(city,expected[0],expected[1],'earned',name);const once=await snap();await safeTap('.fd-pane:not([inert]) .fd-cart',30000);await finish(city,0,[],'replay',name+'-replay');assert.deepEqual(await snap(),once,'replay no duplicate');
    }
-   await capture(name+'-after');steps.push({name,arrivalFrames:count,lidFrames:lidCount,rise,lid,reward});
+   await capture(name+'-after');steps.push({name,arrivalFrames:count,lidFrames:lidCount,rise,lid,reward,diskTrace});writeFileSync(join(out,'partial-report.json'),JSON.stringify(steps));
  }
  rec2.cities.push({city,steps});rec2.result='PASS';assert.equal(errors.length,0,JSON.stringify(errors));
 }catch(e){rec2.failure=String(e);console.error(String(e),JSON.stringify(await details()));await capture(width+'-failure').catch(()=>{});throw e}

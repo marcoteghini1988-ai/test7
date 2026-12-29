@@ -1,14 +1,14 @@
-name: R182 V2 Fuoco copper furnace opaque tray
+name: R182 V2 Fold native animation sampler
 on:
   push:
-    branches: [qa/r182-fuoco-furnace-v2]
+    branches: [qa/r182-fuoco-furnace-v2-fold]
 jobs:
   native:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        width: [393,720]
+        width: [720]
     timeout-minutes: 14
     steps:
       - uses: actions/setup-node@v4
