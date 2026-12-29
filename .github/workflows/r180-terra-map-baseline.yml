@@ -1,0 +1,31 @@
+name: R180 Terra map actual native baseline
+on:
+  push:
+    branches: [qa/r180-terra-map-baseline]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/r180-terra
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Chrome mobile actual Home-city-exterior route
+        env:
+          R158_WIDTH: ${{ matrix.width }}
+          R158_PIN: 4d4c0c4b636589d373032962acbb1a4c25db8d42
+        run: mkdir -p overlay && node qa/r180-terra/qa-map.mjs overlay evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r180-baseline-terra-${{ matrix.width }}
+          path: evidence
