@@ -1,0 +1,170 @@
+[
+  {
+    "path": "dist-stage/r80-rewards/reward-fx.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4233ee1478458da2b78fd0cae917601796fd3010"
+  },
+  {
+    "path": "dist-stage/fulmine/frammento/scene.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b54eb882567dbd6defbf21935445870702776a9b"
+  },
+  {
+    "path": "dist-stage/campagna/conchiglia/conchiglia.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1db4092b2b7338bd637fa0ce605c568a358b3fd6"
+  },
+  {
+    "path": "dist-stage/campagna/caveau-metallo/scene.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9d5b586cd6e1736099edf224f9c6a93c601a113c"
+  },
+  {
+    "path": "dist-stage/campagna/dischi-rame/scene.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9149ec51fa7e83255d913798f904adb7c13dcf12"
+  },
+  {
+    "path": "dist-stage/campagna/vento-interni/locks.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e1f84f09a25cdf6d015bfda0af29b05ccea0a94e"
+  },
+  {
+    "path": "dist-stage/campagna/terra-interiors/locks.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6577de9b382df7cc0ee162d880394c13ec47f30d"
+  },
+  {
+    "path": "dist-stage/campagna/ghiaccio-interni/locks/scene.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e9ad10ec797888a7f9761cdca16fc907bfeab1d4"
+  },
+  {
+    "path": "dist-stage/campagna/cassaforte-gravita/scene.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "04604c38e80be5b8235e59281c3d8ab15863fcb2"
+  },
+  {
+    "path": "dist-stage/campagna/prismi/scene.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b8f74c8db37221b5cc865e4cc5baf252246308c1"
+  },
+  {
+    "path": "dist-stage/campagna/suggelli-ombra/scene.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b6827b6a8740c9539f09536b1128d10c2c55bc22"
+  },
+  {
+    "path": "dist-stage/fulmine/torre/scene.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "292d29b56c7d65261f47e168cdaadc742f3eee6e"
+  },
+  {
+    "path": "dist-stage/campagna/loggia/loggia.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6080a2b2a0b63836b005c41955703b1b9e9bad27"
+  },
+  {
+    "path": "dist-stage/campagna/specchi/casa.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cac996fee8af3a9b69be6283f3fb5ce31bfc3a4c"
+  },
+  {
+    "path": "dist-stage/campagna/pendolo-due-cieli/scene.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bfadafcc18ab434088fb1bb3e7766bb7eb019e78"
+  },
+  {
+    "path": "dist-stage/campagna/terminale-metallo/terminal.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c466fbad5b0f9386d783a68d8ea0e1931f681b43"
+  },
+  {
+    "path": "dist-stage/campagna/braciere/braciere.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "57d7d8f753a33da83a1c318aa3a9fb2e63c1f6b2"
+  },
+  {
+    "path": "dist-stage/campagna/vento-interni/landmark.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4414d7108a711bdd2cf9b2910debffc228c492f1"
+  },
+  {
+    "path": "dist-stage/campagna/terra-interiors/other.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4eca4824edcbf0a5e74889c10ae4d4b643d98f78"
+  },
+  {
+    "path": "dist-stage/campagna/castello/castello.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "036d3365ae73cc03749fefab7d0095876ba362fc"
+  },
+  {
+    "path": "dist-stage/campagna/r156-fragment-rewards.mjs",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "faab97fcfc1638843d6cdf5e2d30381a055ec687"
+  },
+  {
+    "path": "dist-stage/campagna/rimessa-acqua/rewards-r155.mjs",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "631792298d862b3648d5a674211abebac2b4ddf5"
+  },
+  {
+    "path": "dist-stage/campagna/rimessa-acqua/rimessa.mjs",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f84ca5efec11d27d947fe55dc6a90e69bd6ed491"
+  },
+  {
+    "path": "dist-stage/assets/index-4C3M3Nce.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "14161b5884ef4f4cd0e5b6a0c71ce540b2158ca5"
+  },
+  {
+    "path": "dist-stage/campagna/territorio.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d77654127a5150d04f95187cf0efd2980665c39c"
+  },
+  {
+    "path": "dist-stage/campagna/edifici.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "437e4df12942d5e0abb65ded9e513dea12434386"
+  },
+  {
+    "path": "dist-stage/campagna/economia.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fd85cf99151b4bd9393ecc959a8186022eb715bd"
+  },
+  {
+    "path": "dist-stage/fulmine/prova.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3f2c5e3989ea4fca197f2b06976f9ab9534677e6"
+  }
+]
