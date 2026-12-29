@@ -219,7 +219,7 @@ try{
  if(mode==='pack'){
   await safeTap(sel+' .f1-pack-action',20000);
   async function pull(selector,dx,dy){const p=await wait(()=>touchRect(selector),selector,30000);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:p.x,y:p.y,id:1}]});for(let i=1;i<=16;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:p.x+dx*i/16,y:p.y+dy*i/16,id:1}]});await sleep(28)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
-  await pull(sel+' .seal-pull',100,0);await sleep(750);await pull(sel+' .tray-pull',0,130);
+  await sleep(900);for(let n=0;n<3&&!await touchRect(sel+' .tray-pull');n++){await pull(sel+' .seal-pull',100,0);await sleep(900);}await wait(()=>touchRect(sel+' .tray-pull'),'tray after actual seal');await sleep(650);for(let n=0;n<3&&!await code("d.querySelectorAll("+JSON.stringify(sel+' .f1-card')+").length===7");n++){if(await touchRect(sel+' .tray-pull'))await pull(sel+' .tray-pull',0,130);await sleep(1200);}
   await wait(()=>code("d.querySelectorAll("+JSON.stringify(sel+" .f1-card")+").length===7"),'seven official cards',30000);
  }else await wait(()=>touchRect(sel+' .f1-resources .f1-done'),'actual resource receipt',30000);
  const rootSel=sel+(mode==='pack'?' .f1-sample':' .f1-resources');

@@ -540,15 +540,18 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
      button.append(mark);
      let drag=null,done=false,noClickUntil=0;
      const complete=()=>{if(done)return;done=true;finish();};
-     button.addEventListener('pointerdown',e=>{e.stopPropagation();if(!e.isPrimary||e.button!==0||drag)return;
-      button.setPointerCapture(e.pointerId);pack.dataset.grab='true';
-      drag={id:e.pointerId,x:e.clientX,y:e.clientY,p:0,travel:seal?Math.min(83,Math.max(52,button.parentElement.offsetWidth*1.40)):Math.min(112,Math.max(64,pack.getBoundingClientRect().height*.48))};});
-     function move(e){if(!drag||e.pointerId!==drag.id)return;
+     button.addEventListener('pointerdown',e=>{e.stopPropagation();if(!e.isPrimary||e.button!==0||drag||done)return;e.preventDefault();
+      pack.dataset.grab='true';drag={id:e.pointerId,x:e.clientX,y:e.clientY,p:0,travel:seal?Math.min(83,Math.max(52,button.parentElement.offsetWidth*1.40)):Math.min(112,Math.max(64,pack.getBoundingClientRect().height*.48))};
+      try{button.setPointerCapture(e.pointerId);}catch{}});
+     function move(e,final=false){if(!drag||e.pointerId!==drag.id||done)return;e.preventDefault();
       const dx=e.clientX-drag.x,dy=e.clientY-drag.y,len=seal?dx:dy,cross=Math.abs(seal?dy:dx);
       if(!drag.axis&&Math.max(Math.abs(len),cross)>7)drag.axis=Math.abs(len)>cross?'along':'across';
       drag.p=drag.axis==='along'?Math.min(1,Math.max(0,len/Math.max(1,drag.travel))):0;
-      pack.style.setProperty('--pull',drag.p);}
-     function end(e,cancel){if(!drag||e.pointerId!==drag.id)return;if(!cancel)move(e);
+      pack.style.setProperty('--pull',drag.p);
+      // Once the genuine directional gesture reaches its threshold, finish it
+      // immediately: Fold/Chromium may lose the release when the cover moves.
+      if(!final&&drag.p>=.66){drag=null;delete pack.dataset.grab;pack.style.removeProperty('--pull');complete();}}
+     function end(e,cancel){if(!drag||e.pointerId!==drag.id)return;if(!cancel)move(e,true);
       const {p,x,y}=drag;drag=null;delete pack.dataset.grab;pack.style.removeProperty('--pull');
       const delta=Math.hypot(e.clientX-x,e.clientY-y);
       // A genuine short touch completes on release; Chromium can suppress the

@@ -372,13 +372,13 @@ function open({onClose}={}){
      const receipt=window.EclissiAnelloCripta?.collectPart('fulmine',spec.kind);
      if(!receipt?.first){gift.disabled=false;return;}
      if(!window.EclissiRewardFx?.pickup(icon,'inventory'))window.EclissiRewardFx?.towerFlight();gift.remove();rewardNodes.delete(spec.kind);
-     if(rewardSpecs.every(v=>hasReward(v.kind))){chest.setAttribute('aria-label','Forziere dei protettori · svuotato');chest.disabled=true;if(!afterShown.has(3)){afterShown.add(3);roofDoneTimer=setTimeout(()=>{if(!ended&&!inOptic&&floor===3)setSpeech(true);},1250);}}
+     if(rewardSpecs.every(v=>hasReward(v.kind))){chest.setAttribute('aria-label','Forziere dei protettori · svuotato');chest.setAttribute('aria-disabled','true');chest.tabIndex=-1;chest.style.pointerEvents='none';chest.style.opacity='1';if(!afterShown.has(3)){afterShown.add(3);roofDoneTimer=setTimeout(()=>{if(!ended&&!inOptic&&floor===3)setSpeech(true);},1250);}}
     });
    }
-   if(rewardSpecs.every(v=>hasReward(v.kind))){chest.setAttribute('aria-label','Forziere dei protettori · svuotato');chest.disabled=true;}
+   if(rewardSpecs.every(v=>hasReward(v.kind))){chest.setAttribute('aria-label','Forziere dei protettori · svuotato');chest.setAttribute('aria-disabled','true');chest.tabIndex=-1;chest.style.pointerEvents='none';chest.style.opacity='1';}
  }
  chest.addEventListener('click',async()=>{
-   if(ended||inOptic||floor!==3||chestBusy)return;
+   if(ended||inOptic||floor!==3||chestBusy||rewardSpecs.every(v=>hasReward(v.kind)))return;
    setSpeech(false);if(chestOpened){if(chestPainted)showRewards();else restoreOpenedChest();return;}
    chestBusy=true;await chestReady.catch(()=>{});if(ended||inOptic||floor!==3){chestBusy=false;return;}
    const old=chest.querySelector('img');let t0=performance.now();
