@@ -273,7 +273,9 @@ function open({onClose,eco,onUpdate}={}){
   const lineLeft=n('div','cv-hoist-line cv-hoist-left'),lineRight=n('div','cv-hoist-line cv-hoist-right');
   for(const line of [lineLeft,lineRight])line.style.backgroundImage='url("'+art('fune-acciaio')+'")';
   const hookLeft=im('cv-hoist-hook cv-hook-left',art('gancio-sollevamento')),hookRight=im('cv-hoist-hook cv-hook-right',art('gancio-sollevamento'));
-  rider.append(cart,hookLeft,hookRight);liftWell.append(rider);
+  const eyeLeft=n('span','cv-lift-eye cv-eye-left'),eyeRight=n('span','cv-lift-eye cv-eye-right');
+   for(const eye of [eyeLeft,eyeRight])eye.setAttribute('aria-hidden','true');
+   rider.append(cart,eyeLeft,eyeRight,hookLeft,hookRight);liftWell.append(rider);
   frame.append(photo,track,shaft,lineLeft,lineRight,liftWell,shaftFront,motor,motorMotion,seat,key,foil);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
  d.append(world,hdr,status,nav,overlay);document.body.append(d);
  world.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button!==0||busy||mode)return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};world.setPointerCapture(e.pointerId)});world.addEventListener('pointerup',e=>{if(swipe?.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3)go(index+(dx<0?1:-1))});world.addEventListener('pointercancel',()=>{swipe=null});

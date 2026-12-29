@@ -1,0 +1,31 @@
+name: Caveau hoist native visual QA
+on:
+  push:
+    branches: [qa/r161-caveau-hoist-depth]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=80bcbf792104d3478f67418299f3ccfa50496a36
+          SHA=${{ github.sha }}
+          mkdir -p candidate/campagna/caveau-metallo
+          for f in scene.js scene.css; do curl -fsSL --retry 7 --retry-all-errors "$URL/$SHA/dist-stage/campagna/caveau-metallo/$f" -o "candidate/campagna/caveau-metallo/$f"; done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/$SHA/scripts/staging/r161-caveau-hoist/qa.mjs" -o qa.mjs
+          node --check qa.mjs
+          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} R134_CITIES=metallo node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r161-caveau-hoist-${{ matrix.width }}
+          path: evidence
