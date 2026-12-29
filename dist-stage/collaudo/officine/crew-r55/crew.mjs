@@ -80,14 +80,14 @@ async function luceAtlas(side){
  if(img.naturalWidth!==part.size[0]||img.naturalHeight!==part.size[1])throw Error('Luce motion atlas');
  return {img,factor:2,art:'r147',refined:true,frames:part.frames,resolution:meta.resolution};
 }
-// R155: true 336x448 renders of the two Water mechanics using the native rig.
+// R160: native 448×600 whole-body renders, marine workwear and measured room perspective.
 let acquaMeta;
 async function acquaAtlas(side){
  acquaMeta??=fetch(new URL('./r155-acqua/frames.json',import.meta.url),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Acqua motion manifest');return r.json()});
- const meta=await acquaMeta,part=meta.frames[side];if(!part||part.frames.length!==245||meta.resolution[0]!==336||meta.resolution[1]!==448)throw Error('Acqua motion frames');
+ const meta=await acquaMeta,part=meta.frames[side];if(!part||part.frames.length!==245||meta.resolution[0]!==448||meta.resolution[1]!==600)throw Error('Acqua motion frames');
  const warm=await window.__eclissiR155AcquaWorkshopWarm;let img=warm?.[side];if(!img){img=new Image();img.src=new URL('./r155-acqua/'+part.file,import.meta.url).href;await img.decode();}
  if(img.naturalWidth!==part.size[0]||img.naturalHeight!==part.size[1])throw Error('Acqua motion atlas');
- return {img,factor:336/DATA.width,art:'r155',refined:true,frames:part.frames,resolution:meta.resolution};
+ return {img,factor:448/DATA.width,art:'r155',refined:true,frames:part.frames,resolution:meta.resolution};
 }
 // R158_NATIVE_WORKSHOP_REGISTRY — whole 336×448 native UV cels; exact historical timeline.
 let r158WorkshopManifest;
@@ -148,16 +148,21 @@ function make(cell,p){
  resize(s);
  return s;
 }
-// Water has two distinct painted rooms and two real pairs of work benches.
-// Calibrate the worker stature and the foot position against actual tabletop
-// height, interpolating the measured perspective between phone/Fold ratios.
-// Workers stay on the inner dry aisle, outside the channels and pedestal.
+// R160_ACQUA_CONTACT: the two original 1024×1536 room paintings are kept.
+// The equipment, door and ring remain at their native perspective. Endpoints
+// are physically anchored to the REAR usable table edges on each side, not
+// foreground table corners (which inflated both workers). Native reel stature
+// is derived from the confirmed Fulmine/Luce/Metallo comparators: the visible
+// head-to-boot extent is lower than the door, not a tile-height surrogate.
 function acquaGeometry(s){
- const folded=clamp(((s.width/s.height)-393/852)/(720/920-393/852),0,1);
- const lerp=(a,b)=>a+(b-a)*folded;
- const mother=s.node.dataset.side==='mother';
- return mother?{lx:lerp(28.0,27.8),ly:lerp(55.8,52.8),rx:lerp(70.4,72.2),ry:lerp(55.7,52.5),bend:.20,h:lerp(194,221)*s.height/lerp(852,920)}:
- {lx:lerp(29.3,27.1),ly:lerp(57.0,55.1),rx:lerp(70.5,72.9),ry:lerp(56.7,55.0),bend:.22,h:lerp(220,245)*s.height/lerp(852,920)};
+ const folded=clamp(((s.width/s.height)-436.21875/852)/(720/1080-436.21875/852),0,1);
+ const lerp=(a,b)=>a+(b-a)*folded,mother=s.node.dataset.side==='mother';
+ const h=(mother?lerp(146,183):lerp(156,192))*s.height/lerp(852,1080);
+ const p=mother?{left:[232,728],right:[794,721],hand:[.279,-.373],bend:.85}:
+ {left:[230,734],right:[799,724],hand:[.330,-.345],bend:.85};
+ const dx=p.hand[0]*h*.75/s.width*100,dy=p.hand[1]*h/s.height*100;
+ return {lx:p.left[0]/1024*100+dx,ly:p.left[1]/1536*100-dy,
+  rx:p.right[0]/1024*100-dx,ry:p.right[1]/1536*100-dy,bend:p.bend,h};
 }
 // R158_FULMINE_CONTACT: left tool workbench and right tool/spool shelf.
 // Phone and Fold coordinates measured from actual native screenshots. Foot
@@ -253,7 +258,7 @@ function paint(s){
  const x=lx+(rx-lx)*t;
  const y=ly+(ry-ly)*f-bend*Math.sin(Math.PI*f)+(q.y-53.8)*.55;
  const depth=(y-(ly+ry)/2)*.24;
- const tileHeight=fl?clamp(fl.h*(1+depth*.006),115,206):aq?clamp(aq.h*(1+depth*.006),130,264):clamp(s.height*(h+depth)/100,76,165);
+ const tileHeight=fl?clamp(fl.h*(1+depth*.006),115,206):aq?clamp(aq.h*(1+depth*.006),112,206):clamp(s.height*(h+depth)/100,76,165);
  const margin=s.width&&s.height ? (tileHeight*.375+3+Math.max(0,(s.width-innerWidth)/2))*100/s.width : 13;
  s.node.style.left=clamp(x,margin,100-margin).toFixed(3)+'%';s.node.style.top=y.toFixed(3)+'%';
  s.node.style.setProperty('--tech-height',(aq||fl)?tileHeight.toFixed(2)+'px':(h+depth).toFixed(3)+'%');
