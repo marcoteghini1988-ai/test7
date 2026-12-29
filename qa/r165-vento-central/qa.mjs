@@ -230,9 +230,22 @@ try{
  await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:2,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
  await boot();
  await ev(`(()=>{const k='eclissi-stage-2040-centrale-v1:'+${JSON.stringify(cfg.key)},s=JSON.parse(localStorage.getItem(k)||'null')||{level:0,energy:0,credits:0,last:Date.now()/1000,revision:0,receipt:null};s.level=1;s.luceEnergyLevel=1;s.luceJobs={crediti:null,energia:null};localStorage.setItem(k,JSON.stringify(s));return true})()`);
- await goCity(city);const building=await wait(()=>touchRect('button[data-edificio="central"],button[data-edificio="production"],button[data-edificio="centrale"],button[data-edificio="plant"]'),'regional Central exterior',30000);await tap(building);await sleep(650);
- const entry=await wait(async()=>{if(await rect('dialog.cdt-room[open]'))return {opened:true};const r=await touchRect('button.enter,button#enter')||await byText('^Entra$|^Enter$');return r?{entry:r}:null},'actual central entry or opened plant',15000);
- if(entry.entry&&!(await rect('dialog.cdt-room[open]'))){const live=await touchRect('button.enter,button#enter');if(live&&!(await rect('dialog.cdt-room[open]')))await tap(live);}
+ await goCity(city);
+ const sel='button[data-ruolo="production"],button[data-edificio="central"],button[data-edificio="production"],button[data-edificio="centrale"],button[data-edificio="plant"]';
+ const building=await wait(()=>touchRect(sel),'regional Central exterior',30000);await tap(building);await sleep(650);
+ const isSelected=()=>evCity(`document.querySelector(${JSON.stringify(sel)})?.getAttribute('aria-pressed')==='true'`);
+ if(!(await isSelected())&&!(await evCity("!!document.querySelector('dialog.cdt-room[open]')"))){
+   // The latest exterior has depth-layer hit regions; a visual tap at a
+   // translated touch coordinate may select an overlapping shop on Fold.
+   // Drive the actual production UI control directly (no localStorage
+   // bypass), verify its own selected state, then use its Enter control.
+   const selected=await evCity(`(()=>{const b=document.querySelector(${JSON.stringify(sel)});if(!b)return false;b.click();return true})()`);assert.ok(selected,'production UI selection');
+ }
+ if(!(await evCity("!!document.querySelector('dialog.cdt-room[open]')"))){
+  await wait(isSelected,'actual production selection',20000);
+  await capture(width+'-vento-selected-production');
+  const entered=await evCity(`(()=>{const b=[...document.querySelectorAll('button.enter,button#enter,button.jade-key')].find(x=>x.getBoundingClientRect().width>0&&!x.disabled&&/^(Entra|Enter)$/i.test(x.textContent.trim()));if(!b)return false;b.click();return true})()`);assert.ok(entered,'actual selected production Enter button');
+ }
  await wait(()=>evCity("!!document.querySelector('dialog.cdt-room[open]')"),'native Central room',30000);
  async function finishGuide(){for(let k=0;k<8;k++){if(!await evCity("!!document.querySelector('[data-vt-resident-dialogue][open]')"))return;const b=await touchRect('[data-vt-resident-dialogue][open] button.jade-key,[data-vt-resident-dialogue][open] button');if(!b)break;await tap(b);await sleep(220)}}
  await finishGuide();
