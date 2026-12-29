@@ -1,0 +1,168 @@
+import bpy, math, sys, os, json, time
+from mathutils import Vector, Quaternion
+from pathlib import Path
+D=Path(__file__).resolve().parent; A=D/'rocket'; role=sys.argv[-2]; mode=sys.argv[-1]
+profiles=json.loads((D/'profiles.json').read_text()); profile=profiles[role]
+female=profile['gender']=='female';fbx=profile['model']; family=role.split('-')[0]
+assert family=='workshop'
+
+bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+bpy.ops.import_scene.gltf(filepath=str(A/'native.glb'))
+source=next(o for o in bpy.data.objects if o.type=='ARMATURE');source.animation_data.use_nla=False
+for o in bpy.data.objects:
+ if o.type=='MESH':o.hide_render=True
+before=set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(A/(fbx+'.fbx')))
+added=set(bpy.data.objects)-before;target=next(o for o in added if o.type=='ARMATURE');skin=next(o for o in added if o.type=='MESH')
+source.name='Motion source';target.name='Worker rig';target.animation_data_clear();scene=bpy.context.scene
+# Optional native head and hair mesh from the compatible Rocketbox rest skeleton.
+# Match the original actor's hairstyle/complexion to the occupation body. The
+# entire combined character is skinned and rendered as one native mesh.
+if profile.get('headModel'):
+ import bmesh
+ before=set(bpy.data.objects);bpy.ops.import_scene.fbx(filepath=str(A/(profile['headModel']+'.fbx')))
+ donorObjs=set(bpy.data.objects)-before
+ donorRig=next(o for o in donorObjs if o.type=='ARMATURE')
+ donor=next(o for o in donorObjs if o.type=='MESH')
+ for k in ('Bip01 Head','Bip01 Neck'):
+  assert ((target.matrix_world@target.data.bones[k].head_local)-(donorRig.matrix_world@donorRig.data.bones[k].head_local)).length<.004,k
+ def keep(obj,fn):
+  bm=bmesh.new();bm.from_mesh(obj.data)
+  bmesh.ops.delete(bm,geom=[f for f in bm.faces if not fn(obj.data.materials[f.material_index].name)],context='FACES')
+  bm.to_mesh(obj.data);bm.free();obj.data.update()
+ keep(skin,lambda n:not(n.endswith('_head') or n.endswith('_helmet') or n.endswith('_opacity')))
+ keep(donor,lambda n:n.endswith('_head') or n.endswith('_opacity'))
+ for mod in list(donor.modifiers):donor.modifiers.remove(mod)
+ mw=donor.matrix_world.copy();donor.parent=None;donor.matrix_world=mw
+ bpy.ops.object.select_all(action='DESELECT');skin.select_set(True);donor.select_set(True);bpy.context.view_layer.objects.active=skin;bpy.ops.object.join()
+ bpy.data.objects.remove(donorRig,do_unlink=True)
+
+# Whole mesh, no screen-space texture transfer. Grade materials directly in UV space.
+# Retain intact head UV and native shading, build Luce textile colors using actual body texture pixel masks.
+for mat in skin.data.materials:
+ if mat.name.endswith('_helmet'):
+  import bmesh
+  bm=bmesh.new();bm.from_mesh(skin.data);bmesh.ops.delete(bm,geom=[p for p in bm.faces if p.material_index==list(skin.data.materials).index(mat)],context='FACES');bm.to_mesh(skin.data);bm.free();continue
+ name=mat.name.split('.')[0]; nodes=mat.node_tree.nodes; links=mat.node_tree.links; p=nodes.get('Principled BSDF')
+ for n in list(nodes):
+  if n!=p and n.type!='OUTPUT_MATERIAL':nodes.remove(n)
+ color=nodes.new('ShaderNodeTexImage');color.image=bpy.data.images.load(str(A/(name+'_color.tga')),check_existing=True);color.image.colorspace_settings.name='sRGB';color.interpolation='Linear';links.new(color.outputs['Color'],p.inputs['Base Color'])
+ p.inputs['Roughness'].default_value=.69;p.inputs['Specular IOR Level'].default_value=.26
+ if name.endswith('_opacity'):
+  mat.surface_render_method='DITHERED';links.new(color.outputs['Alpha'],p.inputs['Alpha'])
+  if profile.get('hairTint'):
+   shade=nodes.new('ShaderNodeVectorMath');shade.operation='MULTIPLY';links.new(color.outputs['Color'],shade.inputs[0]);shade.inputs[1].default_value=tuple(profile['hairTint']);links.new(shade.outputs[0],p.inputs['Base Color'])
+ if (A/(name+'_normal.tga')).exists():
+  tx=nodes.new('ShaderNodeTexImage');tx.image=bpy.data.images.load(str(A/(name+'_normal.tga')),check_existing=True);tx.image.colorspace_settings.name='Non-Color'; n=nodes.new('ShaderNodeNormalMap');n.inputs['Strength'].default_value=.7;links.new(tx.outputs['Color'],n.inputs['Color']);links.new(n.outputs['Normal'],p.inputs['Normal'])
+ if not name.endswith('_body'):continue
+ # Preserve original textile grain, stitching, shadows and warm skin. Only grade the existing cloth color island.
+ sep=nodes.new('ShaderNodeSeparateColor');links.new(color.outputs['Color'],sep.inputs[0]);r,g,b=[sep.outputs[x] for x in ('Red','Green','Blue')]
+ def mathn(op,x,y):
+  n=nodes.new('ShaderNodeMath');n.operation=op
+  for i,val in enumerate((x,y)):
+   if isinstance(val,(float,int)):n.inputs[i].default_value=val
+   else:links.new(val,n.inputs[i])
+  return n.outputs[0]
+ def val(x,a,b):return mathn('MINIMUM',mathn('MAXIMUM',mathn('DIVIDE',mathn('SUBTRACT',x,a),b-a),0),1)
+ grey=nodes.new('ShaderNodeRGBToBW');links.new(color.outputs['Color'],grey.inputs[0]);l=grey.outputs[0]
+ # Palette remains anchored in actual UV material pixels. Native skin/eye/hair are not warped.
+ blue=val(mathn('SUBTRACT',b,r),.008,.055)
+ warm=mathn('MULTIPLY',val(mathn('SUBTRACT',r,b),.001,.018),val(mathn('SUBTRACT',g,b),.0005,.010))
+ contrast=mathn('SUBTRACT',1,val(l,.13,.29))
+ brown=mathn('MULTIPLY',warm,contrast)
+ # Native adult jacket is leather; native uniform is blue. Both keep every UV detail.
+ primary=brown if female and fbx.startswith('Female_Adult') else blue
+ secondary=blue if female and fbx.startswith('Female_Adult') else mathn('MULTIPLY',val(mathn('SUBTRACT',r,b),.04,.2),val(mathn('SUBTRACT',g,b),.03,.12))
+ # Only use safety yellow secondary color on a uniform; on adult meshes avoid skin.
+ if fbx.startswith('Male_Adult'):
+  primary=mathn('MAXIMUM',brown,blue);secondary=0.0
+ if profile.get('mask')=='brown':primary=brown;secondary=blue
+ if profile.get('mask')=='fire':
+  # Native padded industrial workwear. Grade all cloth UVs, not head or skin; neutralizes existing red service insignia.
+  primary=1.0;secondary=val(l,.18,.50)
+ if profile.get('darkUniform'):
+  # All reflective safety textile, including light-gray stripes, remains local to body UV.
+  neutral=mathn('SUBTRACT',1,val(mathn('SUBTRACT',mathn('MAXIMUM',r,mathn('MAXIMUM',g,b)),mathn('MINIMUM',r,mathn('MINIMUM',g,b))),.012,.12))
+  secondary=mathn('MAXIMUM',secondary,mathn('MULTIPLY',neutral,val(l,.20,.43)))
+ tint=nodes.new('ShaderNodeVectorMath');tint.operation='MULTIPLY';links.new(l,tint.inputs[0]);tint.inputs[1].default_value=tuple(profile['tint'])
+ mix=nodes.new('ShaderNodeMixRGB');
+ if isinstance(primary,float):mix.inputs[0].default_value=primary
+ else:links.new(primary,mix.inputs[0])
+ links.new(color.outputs['Color'],mix.inputs[1]);links.new(tint.outputs[0],mix.inputs[2])
+ acc=nodes.new('ShaderNodeVectorMath');acc.operation='MULTIPLY';links.new(l,acc.inputs[0]);acc.inputs[1].default_value=tuple(profile['accent'])
+ m2=nodes.new('ShaderNodeMixRGB')
+ if isinstance(secondary,float):m2.inputs[0].default_value=secondary
+ else:links.new(secondary,m2.inputs[0])
+ links.new(mix.outputs[0],m2.inputs[1]);links.new(acc.outputs[0],m2.inputs[2]);links.new(m2.outputs[0],p.inputs['Base Color'])
+# The chosen female source wears fashion heels; shape the existing low boot sole into a
+# stable working sole in rest space once. All vertex weights remain original.
+if female and fbx in ('Female_Adult_07',):
+ inv=skin.matrix_world.inverted()
+ for v in skin.data.vertices:
+  p=skin.matrix_world@v.co
+  if .055<abs(p.x)<.22 and -.06<p.y<.14 and -.005<p.z<.075:
+   # The arch gap is filled down from the existing lower shell, not a second animated overlay.
+   ramp=max(0,min(1,(p.y+.06)/.05))*max(0,min(1,(.075-p.z)/.034))
+   p.z=max(0,p.z-.034*ramp);v.co=inv@p
+ skin.data.update()
+# Use native rest rotations and 3D skinning. The source glTF is identical compatible skeleton,
+# except target limb dimensions. Rotation changes are transferred in world space, not translations/scale.
+scene.render.fps=24
+sourceRest={b.name:(source.matrix_world@b.matrix_local).to_quaternion() for b in source.data.bones}
+targetRest={b.name:(target.matrix_world@b.matrix_local).to_quaternion() for b in target.data.bones}
+origT=target.matrix_world.copy();origM=skin.matrix_world.copy()
+# both model and armature placed as rigid group (native character side view), never squashed.
+rig=bpy.data.objects.new('Stage placement',None);bpy.context.collection.objects.link(rig)
+for o in [target,skin]:
+ if o.parent==target:continue
+ mw=o.matrix_world.copy();o.parent=rig;o.matrix_world=mw
+# no animation scaling
+for b in target.pose.bones:b.rotation_mode='QUATERNION';b.location=(0,0,0);b.scale=(1,1,1)
+scene.render.engine='CYCLES';scene.render.use_persistent_data=True;scene.cycles.samples=12;scene.cycles.use_denoising=False;scene.cycles.max_bounces=3;scene.cycles.transparent_max_bounces=6
+scene.render.resolution_x=336;scene.render.resolution_y=448;scene.render.resolution_percentage=100
+scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGBA';scene.render.film_transparent=True;scene.view_settings.view_transform='AgX'
+world=bpy.data.worlds.new('Tidal workshop ambient');scene.world=world;world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(.38,.47,.51,1);world.node_tree.nodes['Background'].inputs[1].default_value=.65
+# Soft warm sunlight and cool reflection from optical glass, stable across all movement frames.
+def area(name,loc,energy,color,size):
+ bpy.ops.object.light_add(type='AREA',location=loc);o=bpy.context.object;o.name=name;o.data.energy=energy;o.data.color=color;o.data.shape='DISK';o.data.size=size;o.rotation_euler=(Vector((0,0,.9))-o.location).to_track_quat('-Z','Y').to_euler()
+area('Finestroni',(-3,1.5,4.7),580,(.88,.97,1),3.7);area('Banco',(3,-1,3.8),460,(1,.87,.72),2.6);area('Rimbalzo',(1.5,-4,4),330,(.75,.91,1),3)
+bpy.ops.object.camera_add();cam=bpy.context.object;scene.camera=cam;cam.data.type='ORTHO';cam.data.ortho_scale=2.15
+cam.location=(0,-6,.87+.82);cam.rotation_euler=(Vector((0,0,.87))-cam.location).to_track_quat('-Z','Y').to_euler()
+bpy.context.view_layer.update(); src_pelv='Bip01 Pelvis'
+def pose_source(name,f):
+ source.animation_data.action=bpy.data.actions[name+'_Bip01'];scene.frame_set(int(f),subframe=f-int(f));bpy.context.view_layer.update()
+ return {b.name:(source.matrix_world@b.matrix).to_quaternion() for b in source.pose.bones}
+def blend_pose(name,f1,f2,u):
+ a=pose_source(name,f1);b=pose_source(name,f2);return {k:a[k].slerp(b[k],u) for k in a}
+def transfer(rot):
+ rig.rotation_euler.z=0;rig.location=(0,0,0);bpy.context.view_layer.update()
+ desired={k:rot[k]@sourceRest[k].inverted()@v for k,v in targetRest.items() if k in rot}
+ for b in target.pose.bones:
+  if b.name not in desired:continue
+  q0=targetRest[b.name];p=b.parent
+  if p is None: basis=q0.inverted()@desired[b.name]
+  else:
+   pr=targetRest[p.name]; pp=desired.get(p.name,pr); local=pr.inverted()@q0;basis=local.inverted()@pp.inverted()@desired[b.name]
+  b.rotation_quaternion=basis.normalized()
+ # Native pelvis elevation only: ground-correct lowest shoe sole by rigid translation.
+ rig.rotation_euler.z=math.pi/2;bpy.context.view_layer.update()
+ dep=bpy.context.evaluated_depsgraph_get();o=skin.evaluated_get(dep);mesh=o.to_mesh();minz=min((o.matrix_world@v.co).z for v in mesh.vertices);o.to_mesh_clear()
+ pelv=target.matrix_world@target.pose.bones[src_pelv].head
+ rig.location=(-pelv.x,-pelv.y,-minz);bpy.context.view_layer.update()
+frames=[]
+for i in range(105):
+ t=i/24
+ if t<2.8:frames.append(('work_table',24*t,None))
+ elif t<3.12:frames.append(('work_table',24*2.8,(24*26.0,(t-2.8)/.32)))
+ else:frames.append(('work_table',24*(26.0+(t-3.12)*1.75),None))
+for name,count in [('turn_right_180',43),('walk_start',23),('walk_neutral',31),('walk_stop',43)]:
+ end=bpy.data.actions[name+'_Bip01'].frame_range[1];frames.extend((name,end*i/(count-1),None) for i in range(count))
+assert len(frames)==245
+out=D/('frames-'+role);out.mkdir(exist_ok=True)
+start=time.monotonic()
+for i,(name,f,mix) in enumerate(frames):
+ if mode=='sample' and i not in (0,24,121,184):continue
+ if mode=='all' and (out/f'{i:04d}.png').is_file():continue
+ q=blend_pose(name,f,*mix) if mix else pose_source(name,f);transfer(q)
+ scene.render.filepath=str(out/f'{i:04d}.png');bpy.ops.render.render(write_still=True)
+ print('FRAME',role,i,'sec',round(time.monotonic()-start,1),flush=True)
