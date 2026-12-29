@@ -1,0 +1,32 @@
+name: R173 Gravita rigid chests and direct fragment native
+on:
+  push:
+    branches: [qa/r173-gravita-chests]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=949d27870e73807d0f558a9c0238e684300af7f8
+          mkdir -p candidate
+          for f in campagna/cantiere-masse-erranti/scene.js campagna/cantiere-masse-erranti/scene.css; do
+            mkdir -p "candidate/$(dirname "$f")"
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/dist-stage/$f" -o "candidate/$f"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r173-gravita-chests/qa.mjs" -o qa.mjs
+          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r173-gravita-${{ matrix.width }}
+          path: evidence
