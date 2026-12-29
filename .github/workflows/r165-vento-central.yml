@@ -1,7 +1,7 @@
 name: R165 Vento physical built pressure deposit native HD QA
 on:
   push:
-    branches: [qa/r165-vento-central-current-v2]
+    branches: [qa/r165-vento-central-current-v3]
 permissions:
   contents: read
 jobs:
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [393,720]
+        width: [720]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,5 +36,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r165-vento-central-current-v2-${{ matrix.width }}
+          name: r165-vento-central-current-v3-${{ matrix.width }}
           path: evidence

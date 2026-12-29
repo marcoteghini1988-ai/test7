@@ -244,7 +244,11 @@ try{
  if(!(await evCity("!!document.querySelector('dialog.cdt-room[open]')"))){
   await wait(isSelected,'actual production selection',20000);
   await capture(width+'-vento-selected-production');
-  const entered=await evCity(`(()=>{const bs=[...document.querySelectorAll('button,[role=button]')].filter(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&!x.disabled&&!x.closest('[hidden],[aria-hidden=true]')});const b=bs.find(x=>/(?:^|\\s)(Entra|Enter)(?:$|\\s)/i.test((x.textContent+' '+(x.getAttribute('aria-label')||'')).trim()));if(!b)return {ok:false,visible:bs.map(x=>({text:x.textContent,aria:x.getAttribute('aria-label'),cls:x.className}))};b.click();return {ok:true}})()`);assert.ok(entered.ok,'actual selected production Enter button '+JSON.stringify(entered));
+  // The jade panel is drawn by the parent shell, not the inner city document.
+  // Touch the actual visible Enter control after the city confirms production selected.
+  const enter=await wait(async()=>await byText('^Entra$|^Enter$')||await touchRect('button.enter,button#enter'),'visible Seven Sails Plant Enter',20000);
+  await tap(enter);await sleep(450);
+
  }
  await wait(()=>evCity("!!document.querySelector('dialog.cdt-room[open]')"),'native Central room',30000);
  async function finishGuide(){for(let k=0;k<8;k++){if(!await evCity("!!document.querySelector('[data-vt-resident-dialogue][open]')"))return;const b=await touchRect('[data-vt-resident-dialogue][open] button.jade-key,[data-vt-resident-dialogue][open] button');if(!b)break;await tap(b);await sleep(220)}}
