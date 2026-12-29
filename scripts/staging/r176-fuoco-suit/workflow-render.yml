@@ -1,0 +1,30 @@
+name: R176 Fire workshop native sci-fi thermal suits
+on:
+  push:
+    branches: [qa/r176-fuoco-suit-render]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [workshop-fuoco-mother,workshop-fuoco-support]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/r176-fuoco-suit-render
+      - run: |
+          curl --retry 4 -fsSL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          python -m pip install pillow numpy scipy
+      - run: bash qa/r176-fuoco-suit-render/render-ci.sh "${{ matrix.role }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r176-${{ matrix.role }}
+          path: |
+            qa/r176-fuoco-suit-render/final/
+            qa/r176-fuoco-suit-render/render.log
+          if-no-files-found: warn
