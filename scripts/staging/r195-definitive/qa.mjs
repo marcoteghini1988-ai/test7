@@ -183,7 +183,7 @@ try{
  await wait(()=>ev("!!document.querySelector('.r140-object-full img[src$=\"campagna/share-key.webp\"]')?.complete&&document.querySelector('.r140-object-full').innerText.includes('Chiavi della condivisione')&&document.querySelector('.r140-object-full').innerText.includes('∞')"),'real key inventory group',20000);
  await capture('02-sharing-keys-inventory');await safeTap('.r140-object-head button');
  await wait(()=>touchRect('[aria-label="Abbassa il coperchio per chiudere l’inventario"]'),'physical lid handle',15000);
- await safeTap('[aria-label="Abbassa il coperchio per chiudere l’inventario"]');
+ {const p=await touchRect('[aria-label="Abbassa il coperchio per chiudere l’inventario"]');await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:p.x,y:p.y,id:1}]});for(let k=1;k<=10;k++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:p.x,y:p.y+80*k/10,id:1}]});await sleep(30)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
  await wait(()=>ev("!document.querySelector('.inv53-case')"),'inventory closed',15000);
  // Real map: later city cannot be entered until the actual previous boss win.
  await safeTap('.pull-grip[aria-expanded=false]',25000);
