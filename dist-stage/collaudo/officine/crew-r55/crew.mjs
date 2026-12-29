@@ -192,7 +192,7 @@ const r158LateWorkshops=Object.freeze({
   support:{left:[165,850],right:[850,848],hand:[.330,-.332],height:[156,195],bend:1.5}},
  gravita:{
   mother:{left:[155,780],right:[851,808],hand:[.330,-.332],height:[155,195],bend:1.25},
-  support:{left:[160,763],right:[900,800],hand:[.277,-.363],height:[152,192],bend:1.15}}
+  support:{left:[160,786],right:[900,800],hand:[.277,-.363],height:[152,192],bend:1.15}}
 });
 function r158LateGeometry(s){
  const p=r158LateWorkshops[s.node.dataset.city]?.[s.node.dataset.side];if(!p)return null;
