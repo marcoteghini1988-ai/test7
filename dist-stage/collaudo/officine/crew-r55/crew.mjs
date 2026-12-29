@@ -158,8 +158,9 @@ async function r158WorkshopAtlas(city,side){
  const registry=await r158WorkshopManifest;if(!registry?.cities?.includes(city))return null;
  const folder=new URL('./r158-native/'+city+'/',import.meta.url);
  const meta=await fetch(new URL('frames.json',folder),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Registro tecnico HD');return r.json()});
- const part=meta.frames?.[side];if(!part||part.frames.length!==245||!([[336,448],[504,672]].some(([w,h])=>meta.resolution[0]===w&&meta.resolution[1]===h)))throw Error('Cel tecnico HD non valido');
- if(part.pages){const pager=await nativePager(folder,part);return {pager,factor:meta.resolution[0]/DATA.width,art:'r158',refined:true,frames:part.frames,resolution:meta.resolution};}
+ const part=meta.frames?.[side];const ventoMother=city==='vento'&&side==='mother';const res=ventoMother&&part?.resolution?part.resolution:meta.resolution;
+ if(!part||part.frames.length!==245||!([[336,448],[504,672],...(ventoMother?[[672,896]]:[])].some(([w,h])=>res[0]===w&&res[1]===h)))throw Error('Cel tecnico HD non valido');
+ if(part.pages){const pager=await nativePager(folder,part);return {pager,factor:res[0]/DATA.width,art:'r158',refined:true,frames:part.frames,resolution:res};}
  let img;for(let attempt=0;attempt<3;attempt++){img=new Image();img.src=new URL(part.file,folder).href;try{await img.decode();break}catch(error){if(attempt===2)throw error;await new Promise(r=>setTimeout(r,200*(attempt+1)));}}
  if(img.naturalWidth!==part.size[0]||img.naturalHeight!==part.size[1])throw Error('Atlante tecnico HD non valido');
  return {img,factor:meta.resolution[0]/DATA.width,art:'r158',refined:true,frames:part.frames,resolution:meta.resolution};
@@ -248,8 +249,10 @@ function metalloGeometry(s){
 // control. Body-native span/stance convert from real hand reach to foot center.
 const r158LateWorkshops=Object.freeze({
  vento:{
-  mother:{left:[130,862],right:[900,861],hand:[.277,-.363],height:[158,196],bend:2.5},
-  support:{left:[138,846],right:[910,823],hand:[.330,-.332],height:[156,192],bend:2.0}},
+  // R165: approved support right station is untouched; left hand reaches lower-right turbine casing nearer the rear door.
+  // Mother workers move into both physical benches, with a precise uniform 10% reduction at both device sizes.
+  mother:{left:[121,848],right:[908,848],hand:[.277,-.363],height:[142.2,176.4],bend:2.5},
+  support:{left:[219,779],right:[910,823],hand:[.330,-.332],height:[156,192],bend:2.0}},
  fuoco:{
   mother:{left:[110,862],right:[861,850],hand:[.330,-.359],height:[160,200],bend:1.6},
   support:{left:[120,830],right:[910,810],hand:[.277,-.363],height:[154,192],bend:1.6}},
