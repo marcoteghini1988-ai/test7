@@ -70,24 +70,84 @@ guideStyle.textContent=`
 `;
 document.head.append(guideStyle);
 const cache=new Map(), staff=new Map();
+// R160 phase-paged native atlases: retain compressed pages, decode only active/current
+// and predicted upcoming phases. All cels retain exact offsets and native dimensions.
+// ImageBitmap.close releases decoded surfaces; no visual rescale or frame interpolation.
+async function nativePager(folder,part){
+ if(!Array.isArray(part.pages)||part.pages.length!==6||part.frames.some(a=>a.length!==7||a[6]<0||a[6]>=part.pages.length))throw Error('Registro paginato HD non valido');
+ const source=await Promise.all(part.pages.map(async p=>{
+  const url=new URL(p.file,folder).href,warm=window.__eclissiWorkshopBlobWarm;
+  if(warm?.has(url)){
+   const pending=warm.get(url);warm.delete(url);
+   try{return await pending;}catch{/* Retry a failed warm fetch using the exact same asset. */}
+  }
+  const response=await fetch(url,{credentials:'same-origin'});
+  if(!response.ok)throw Error('Pagina animazione HD');
+  return response.blob();
+ }));
+ const decoded=new Map(),pending=new Map();let retained=new Set(),disposed=false;
+ function drop(i){const image=decoded.get(i);if(image?.close)image.close();decoded.delete(i);}
+ const api={
+  peek:i=>decoded.get(i)||null,
+  ensure(i){
+   if(disposed||decoded.has(i))return Promise.resolve(decoded.get(i));
+   if(pending.has(i))return pending.get(i);
+   const p=(async()=>{
+    let image;
+    if(typeof createImageBitmap==='function')image=await createImageBitmap(source[i]);
+    else{const url=URL.createObjectURL(source[i]);try{image=new Image();image.src=url;await image.decode()}finally{URL.revokeObjectURL(url)}}
+    const expected=part.pages[i].size;
+    if((image.width||image.naturalWidth)!==expected[0]||(image.height||image.naturalHeight)!==expected[1]){image.close?.();throw Error('Dimensione pagina HD');}
+    if(disposed||!retained.has(i)){image.close?.();return null}
+    decoded.set(i,image);return image;
+   })().finally(()=>pending.delete(i));
+   pending.set(i,p);return p;
+  },
+  retain(ids){retained=new Set(ids);for(const i of decoded.keys())if(!retained.has(i))drop(i);},
+  stats(){return {pages:decoded.size,bytes:[...decoded.keys()].reduce((sum,i)=>sum+part.pages[i].size[0]*part.pages[i].size[1]*4,0)}},
+  dispose(){disposed=true;retained.clear();for(const i of decoded.keys())drop(i);}
+ };
+ return api;
+}
+function nextPagedFrames(s,elapsed=s.elapsed){
+ const frames=s.packedFrames;
+ // Look ahead through the actual motion ledger; page changes are prefetched
+ // before traversal, including wrapped work/walk clips.
+ const ids=new Set([0,300,800,1500,2300].map(t=>frames[frameAt(DATA,elapsed+t,s.idx,reduced.matches,s.loops).frame][6]));
+ return ids;
+}
+function prefetchPaged(s,elapsed=s.elapsed){
+ if(!s.pager)return;
+ const ids=nextPagedFrames(s,elapsed);s.pager.retain(ids);
+ s.pageRequests??=new Set();
+ for(const id of ids)if(!s.pager.peek(id)&&!s.pageRequests.has(id)){
+  s.pageRequests.add(id);void s.pager.ensure(id).then(()=>{if(staff.get(s.cell)===s){markPaged(s);wake()}}).catch(error=>{s.node.dataset.hdPageError=error.message;console.warn('Pagina tecnico HD',error)}).finally(()=>s.pageRequests.delete(id));
+ }
+}
+function markPaged(s){
+ if(!s.pager)return;
+ const stats=s.pager.stats();s.node.dataset.hdPages=String(stats.pages);s.node.dataset.hdDecodedBytes=String(stats.bytes);s.node.dataset.hdPageWait=String(s.pageWait||0);
+}
 // R147: two native, whole-body 288x384 renders of the Luce workers. Their trimmed rectangles
 // reassemble the original pose frame exactly, with no interpolation or body-part projection.
 let luceMeta;
 async function luceAtlas(side){
  luceMeta??=fetch(new URL('./r147-luce/frames.json',import.meta.url),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Luce motion manifest');return r.json()});
- const meta=await luceMeta;const part=meta.frames[side];if(!part||part.frames.length!==245||meta.resolution[0]!==288||meta.resolution[1]!==384)throw Error('Luce motion frames');
+ const meta=await luceMeta;const part=meta.frames[side];if(!part||part.frames.length!==245||!([[288,384],[504,672]].some(([w,h])=>meta.resolution[0]===w&&meta.resolution[1]===h)))throw Error('Luce motion frames');
+ if(part.pages){const pager=await nativePager(new URL('./r147-luce/',import.meta.url),part);return {pager,factor:meta.resolution[0]/DATA.width,art:'r147',refined:true,frames:part.frames,resolution:meta.resolution};}
  const warm=await window.__eclissiR147LuceWorkshopWarm;let img=warm?.[side];if(!img){img=new Image();img.src=new URL('./r147-luce/'+part.file,import.meta.url).href;await img.decode();}
  if(img.naturalWidth!==part.size[0]||img.naturalHeight!==part.size[1])throw Error('Luce motion atlas');
- return {img,factor:2,art:'r147',refined:true,frames:part.frames,resolution:meta.resolution};
+ return {img,factor:meta.resolution[0]/DATA.width,art:'r147',refined:true,frames:part.frames,resolution:meta.resolution};
 }
 // R160: native 448×600 whole-body renders, marine workwear and measured room perspective.
 let acquaMeta;
 async function acquaAtlas(side){
  acquaMeta??=fetch(new URL('./r155-acqua/frames.json',import.meta.url),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Acqua motion manifest');return r.json()});
- const meta=await acquaMeta,part=meta.frames[side];if(!part||part.frames.length!==245||meta.resolution[0]!==448||meta.resolution[1]!==600)throw Error('Acqua motion frames');
+ const meta=await acquaMeta,part=meta.frames[side];if(!part||part.frames.length!==245||!([[448,600],[504,675]].some(([w,h])=>meta.resolution[0]===w&&meta.resolution[1]===h)))throw Error('Acqua motion frames');
+ if(part.pages){const pager=await nativePager(new URL('./r155-acqua/',import.meta.url),part);return {pager,factor:meta.resolution[0]/DATA.width,art:'r155',refined:true,frames:part.frames,resolution:meta.resolution};}
  const warm=await window.__eclissiR155AcquaWorkshopWarm;let img=warm?.[side];if(!img){img=new Image();img.src=new URL('./r155-acqua/'+part.file,import.meta.url).href;await img.decode();}
  if(img.naturalWidth!==part.size[0]||img.naturalHeight!==part.size[1])throw Error('Acqua motion atlas');
- return {img,factor:448/DATA.width,art:'r155',refined:true,frames:part.frames,resolution:meta.resolution};
+ return {img,factor:meta.resolution[0]/DATA.width,art:'r155',refined:true,frames:part.frames,resolution:meta.resolution};
 }
 // R158_NATIVE_WORKSHOP_REGISTRY — whole 336×448 native UV cels; exact historical timeline.
 let r158WorkshopManifest;
@@ -98,10 +158,11 @@ async function r158WorkshopAtlas(city,side){
  const registry=await r158WorkshopManifest;if(!registry?.cities?.includes(city))return null;
  const folder=new URL('./r158-native/'+city+'/',import.meta.url);
  const meta=await fetch(new URL('frames.json',folder),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Registro tecnico HD');return r.json()});
- const part=meta.frames?.[side];if(!part||part.frames.length!==245||meta.resolution[0]!==336||meta.resolution[1]!==448)throw Error('Cel tecnico HD non valido');
+ const part=meta.frames?.[side];if(!part||part.frames.length!==245||!([[336,448],[504,672]].some(([w,h])=>meta.resolution[0]===w&&meta.resolution[1]===h)))throw Error('Cel tecnico HD non valido');
+ if(part.pages){const pager=await nativePager(folder,part);return {pager,factor:meta.resolution[0]/DATA.width,art:'r158',refined:true,frames:part.frames,resolution:meta.resolution};}
  let img;for(let attempt=0;attempt<3;attempt++){img=new Image();img.src=new URL(part.file,folder).href;try{await img.decode();break}catch(error){if(attempt===2)throw error;await new Promise(r=>setTimeout(r,200*(attempt+1)));}}
  if(img.naturalWidth!==part.size[0]||img.naturalHeight!==part.size[1])throw Error('Atlante tecnico HD non valido');
- return {img,factor:336/DATA.width,art:'r158',refined:true,frames:part.frames,resolution:meta.resolution};
+ return {img,factor:meta.resolution[0]/DATA.width,art:'r158',refined:true,frames:part.frames,resolution:meta.resolution};
 }
 const workFrames=DATA.clips.work.length, workMS=workFrames*1000/DATA.fps;
 const metres=(name)=>DATA.clips[name].at(-1).dx;
@@ -144,7 +205,7 @@ function make(cell,p){
  btn.tabIndex=-1;btn.disabled=true;node.append(btn);s.btn=btn;
  btn.onclick=()=>maybeGuide(s);
  staff.set(cell,s);
- atlas(s.model,s.node.dataset.city,s.node.dataset.side).then(result=>{if(!result||staff.get(cell)!==s)return;s.image=result.img;s.factor=result.factor;s.packedFrames=result.frames||null;if(result.resolution){s.canvas.width=result.resolution[0];s.canvas.height=result.resolution[1]}s.node.dataset.r128Atlas=result.refined?s.node.dataset.city+'-'+s.node.dataset.side:'fallback';s.node.dataset.r131Art=result.art;s.ready=true;if(result.art==='r158')resize(s);paint(s);wake();});
+ atlas(s.model,s.node.dataset.city,s.node.dataset.side).then(result=>{if(!result||staff.get(cell)!==s)return;s.image=result.img;s.pager=result.pager||null;s.factor=result.factor;s.packedFrames=result.frames||null;if(result.resolution){s.canvas.width=result.resolution[0];s.canvas.height=result.resolution[1]}s.node.dataset.r128Atlas=result.refined?s.node.dataset.city+'-'+s.node.dataset.side:'fallback';s.node.dataset.r131Art=result.art;s.ready=true;if(result.art==='r158')resize(s);if(s.pager){const page=s.packedFrames[frameAt(DATA,s.elapsed,s.idx,reduced.matches,s.loops).frame][6];s.pager.retain([page]);void s.pager.ensure(page).then(()=>{if(staff.get(cell)===s){paint(s);wake()}}).catch(error=>{s.node.dataset.hdPageError=error.message;console.warn('Pagina iniziale tecnico HD',error)})}else{paint(s);wake()}});
  resize(s);
  return s;
 }
@@ -268,16 +329,24 @@ function paint(s){
  if(fl){s.node.style.height=tileHeight.toFixed(2)+'px';s.node.style.transform='translate(-50%,-90.0924%)';}
 
  if(s.frame!==q.frame||s.flip!==q.flip){
+  let image=s.image;
+  if(s.pager){const page=s.packedFrames[q.frame][6];image=s.pager.peek(page);if(!image){if(!s.pageLoading){s.pageLoading=true;s.pager.retain([page]);void s.pager.ensure(page).then(()=>{s.pageLoading=false;if(staff.get(s.cell)===s){paint(s);wake()}}).catch(error=>{s.pageLoading=false;s.node.dataset.hdPageError=error.message;})}return;}}
   const c=s.ctx,w=s.canvas.width,h=s.canvas.height,sw=DATA.width*s.factor,sh=DATA.height*s.factor;c.clearRect(0,0,w,h);c.save();
   if(q.flip){c.translate(w,0);c.scale(-1,1)}
-  if(s.packedFrames){const a=s.packedFrames[q.frame];c.drawImage(s.image,a[0],a[1],a[2],a[3],a[4],a[5],a[2],a[3]);}
-  else c.drawImage(s.image,(q.frame%DATA.atlasCols)*sw,Math.floor(q.frame/DATA.atlasCols)*sh,sw,sh,0,0,w,h);c.restore();
+  if(s.packedFrames){const a=s.packedFrames[q.frame];c.drawImage(image,a[0],a[1],a[2],a[3],a[4],a[5],a[2],a[3]);}
+  else c.drawImage(image,(q.frame%DATA.atlasCols)*sw,Math.floor(q.frame/DATA.atlasCols)*sh,sw,sh,0,0,w,h);c.restore();
   s.frame=q.frame;s.flip=q.flip;
  }
  s.node.dataset.nativeFrame=String(q.frame);s.node.dataset.task=q.task;s.node.dataset.lato=q.side;s.node.dataset.ready='true';
  if(s.btn){const enabled=q.task==='banco'&&!s.cell.inert&&s.cell.getAttribute('aria-hidden')==='false'&&!guideSeen(s);s.btn.disabled=!enabled;s.btn.tabIndex=enabled?0:-1;}
  maybeGuide(s);
  s.task=q.task;
+ if(s.pager){
+  // Hidden bay keeps its already drawn static cel but releases all decoded pages.
+  if(s.cell.getAttribute('aria-hidden')==='false'&&!ROOM.hidden)prefetchPaged(s);
+  else{s.pager.retain([])}
+  markPaged(s)
+ }
 }
 function active(s){return !ROOM.hidden&&!document.hidden&&s.cell.getAttribute('aria-hidden')==='false'&&STAGE?.dataset.dragging!=='true'&&STAGE?.dataset.arrival==='ready'&&s.ready&&!reduced.matches}
 let raf=0;
@@ -287,15 +356,18 @@ function tick(now){
   if(!active(s)){s.last=null;continue;}
   animate=true;
   const step=s.last==null?0:Math.min(now-s.last,80);s.last=now;
-  s.elapsed+=step;
-  const next=frameAt(DATA,s.elapsed,s.idx,false,s.loops);
+  let elapsed=s.elapsed+step;
+  let next=frameAt(DATA,elapsed,s.idx,false,s.loops);
   // During an enclosed evolution the mechanic remains at an actual bench.
   // If an evolution begins mid-transit, finish the native gait on the back
   // aisle then loop the measured work action; no teleport or abrupt snap.
   if(s.cell.dataset.energized==='true'&&s.task==='banco'&&next.task!=='banco'){
-   s.elapsed-=workMS;
+   elapsed-=workMS;next=frameAt(DATA,elapsed,s.idx,false,s.loops);
   }
-  paint(s);
+  if(s.pager&&!s.pager.peek(s.packedFrames[next.frame][6])){
+   if(s.node.dataset.ready==='true')s.pageWait=(s.pageWait||0)+1;prefetchPaged(s,elapsed);markPaged(s);continue;
+  }
+  s.elapsed=elapsed;paint(s);
  }
  if(animate&&raf===0)raf=requestAnimationFrame(tick);
 }
@@ -314,5 +386,5 @@ const observer=new MutationObserver(schedule);
 observer.observe(ROOM,{subtree:true,attributes:true,attributeFilter:['hidden','aria-hidden','data-element','data-energized','data-dragging','data-arrival']});
 const ro=new ResizeObserver(schedule);ro.observe(STAGE);
 document.addEventListener('visibilitychange',schedule);reduced.addEventListener('change',schedule);
-window.addEventListener('pagehide',()=>{observer.disconnect();ro.disconnect();cancelAnimationFrame(raf)},{once:true});
+window.addEventListener('pagehide',()=>{observer.disconnect();ro.disconnect();cancelAnimationFrame(raf);for(const s of staff.values())s.pager?.dispose();staff.clear();cache.clear()},{once:true});
 sync();
