@@ -159,3 +159,15 @@ body dialog[data-citta-uniforme] .wr-header{position:static!important}
 .vento-rimessa .wr-chest{isolation:isolate}
 .vento-rimessa .wr-chest::before{content:'';position:absolute;z-index:-1;left:15%;right:15%;bottom:3%;height:6%;border-radius:50%;background:#070b0c88;filter:blur(3px);pointer-events:none}
 
+/* R168: upper letters use the real 36-frame R156 atlas with the base planted on its plinth. */
+.vento-rimessa .wr-chest[data-chest]{top:64.7%!important;height:auto!important;min-height:0;aspect-ratio:var(--wr-r168-ratio,1/1);transform:translate(-50%,-100%);width:18.5%;isolation:isolate;overflow:visible}
+.vento-rimessa .wr-chest[data-chest="0"]{left:18.3%}.vento-rimessa .wr-chest[data-chest="1"]{left:50%}.vento-rimessa .wr-chest[data-chest="2"]{left:81.7%}
+.vento-rimessa .wr-chest .wr-r168-art{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;position:absolute;inset:0}
+.vento-rimessa .wr-chest::before{left:5%;right:5%;height:10%;bottom:-1%;background:radial-gradient(ellipse,#15110cc4,transparent 72%);filter:blur(1.5px)}
+.vento-rimessa .wr-chest .wr-letter{left:50%;bottom:32%;top:auto;transform:translateX(-50%);color:#fff2c7;text-shadow:0 2px 3px #24130b;font-weight:850;font-size:clamp(.85rem,3vmin,1.3rem)}
+.wr-r168-parked{position:absolute;left:34%;top:35%;width:32%;height:24%;z-index:1;overflow:hidden;pointer-events:none;visibility:hidden}
+.vento-rimessa[data-unlocked=true] .wr-r168-parked{visibility:visible}
+.wr-r168-parked img{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;object-fit:fill}
+.wr-r168-parked .wr-r168-parked-view{object-fit:cover;object-position:50% 40%}
+/* Keep the actual departure station present until the first canvas frame. */
+.vento-rimessa[data-mode=moving][data-direction=up] .wr-lower-scene{opacity:1}.vento-rimessa[data-mode=moving][data-direction=up] .wr-upper-scene{opacity:0}

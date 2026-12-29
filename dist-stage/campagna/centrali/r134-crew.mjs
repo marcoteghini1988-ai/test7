@@ -64,7 +64,7 @@ const P={
   crediti:{x:[.188,.401,.606,.817],floor:.686,control:.608,rail:[[.073,.920,.644,.649],[.073,.920,.663,.668],[.073,.920,.679,.685]],role:'telai delle vene minerali'},
   energia:{x:[.175,.396,.615,.834],floor:.731,control:.637,role:'valvole geotermiche'}},
  gravita:{
-  crediti:{x:[.211,.405,.605,.800],floor:.662,control:.589,rail:[[.068,.92,.602,.609],[.068,.92,.624,.629],[.068,.92,.651,.659]],role:'regolatori dei contrappesi'},
+  crediti:{x:[.211,.405,.605,.800],floor:.662,control:.589,rail:[],foreground:'gravita-real-brass-rail',role:'regolatori dei contrappesi'},
   energia:{x:[.162,.385,.611,.836],floor:.700,control:.628,rail:[[.065,.93,.645,.652],[.065,.93,.666,.672],[.065,.93,.692,.699]],role:'camere di massa sospesa'}},
  luce:{
   crediti:{role:'cartucce ottiche e collettori'},
@@ -312,12 +312,38 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
   return {...target,x,slot:-1,kind:'idle',zone:'corridoio laterale'};
  }
  function installRail(){
-  const pr=profile(slug,id,pane),strips=pr?.rail||[],src=roomImg?.currentSrc||roomImg?.src,key=src+JSON.stringify(strips);
+  const pr=profile(slug,id,pane),strips=pr?.rail||[],src=roomImg?.currentSrc||roomImg?.src,key=src+JSON.stringify(strips)+(pr?.foreground||'');
   if(key===railKey)return;railKey=key;layer.querySelectorAll('.r134-rail-strip').forEach(n=>n.remove());
   if(iceRoute){
    const im=new Image();im.src=new URL('ghiaccio-stairs-foreground.webp',artBase).href;im.alt='';im.draggable=false;im.className='r134-rail-strip';im.dataset.r161IceRail='true';layer.append(im);return;
   }
   if(!src)return;
+  /* R165 Gravity credit-room foreground matte traced against the exact
+     1024x1536 authored room. The old y=.602 strip painted the background
+     reservoir across the technician; rectangular bands also filled the
+     open railing gaps. Copy ONLY source pixels of the physical brass
+     members into an alpha canvas, aligned to the original floor/rail.
+     This changes neither body geometry nor contact / locomotion routes. */
+  if(pr?.foreground==='gravita-real-brass-rail'){
+   const fg=document.createElement('canvas');fg.className='r134-rail-strip';fg.dataset.r165GravityRail='true';fg.width=1024;fg.height=1536;fg.style.filter='none';const artStyle=getComputedStyle(roomImg);fg.style.setProperty('object-fit',artStyle.objectFit||'fill','important');fg.style.setProperty('object-position',artStyle.objectPosition||'50% 50%','important');fg.setAttribute('aria-hidden','true');layer.append(fg);
+   const draw=()=>{
+    if(!fg.isConnected||railKey!==key||!roomImg?.naturalWidth)return;
+    const c=fg.getContext('2d',{alpha:true});c.clearRect(0,0,1024,1536);
+    // Fail transparent if a different room backdrop is supplied: no fake
+    // foreground over the worker. The official HD texture is immutable.
+    if(!/(?:^|\/)gravita-hd-r1-crediti\.webp(?:[?#]|$)/i.test(src)||roomImg.naturalWidth!==1024||roomImg.naturalHeight!==1536){fg.dataset.r165RailReady='false';return;}
+    c.save();c.beginPath();
+    // Gold top, mid and bottom rails; lower continuous brass deck lip.
+    for(const [x0,x1,y0,y1] of [[83.5,942.5,957.2,961.5],[86.6,941.7,977.8,981.1],[86.6,942.1,996.6,1001.1],[86,942,1003.6,1012.8]])c.rect(x0,y0,x1-x0,y1-y0);
+    // Actual individual posts (not the rear deposit columns or lamps).
+    for(const [x0,x1] of [[85.8,89.7],[136.7,141.1],[174.9,179.1],[208.6,212.5],[247.5,250.9],[271.8,275.2],[300.2,304.2],[328.8,333.1],[344.3,348],[383.4,387.1],[449.6,453.0],[488.8,493],[544.2,548],[585.7,589.8],[614.9,619.3],[652.7,656.3],[698.9,703.3],[731.2,735.3],[820.3,824.6],[858.2,863],[900.4,904.8],[938.5,943.1]])c.rect(x0,959.3,x1-x0,43.2);
+    // Slightly slanted dark-bronze member at the third / fourth bay join.
+    c.moveTo(784.6,959.3);c.lineTo(789,959.3);c.lineTo(785.8,1002.5);c.lineTo(781.7,1002.5);c.closePath();
+    c.clip();c.drawImage(roomImg,0,0,1024,1536);c.restore();
+    fg.dataset.r165RailReady='true';fg.dataset.r165RailSource=src;fg.dataset.r165RailGeometry='alpha-native-1024x1536';
+   };
+   if(roomImg.complete&&roomImg.naturalWidth)draw();else roomImg.addEventListener('load',draw,{once:true});return;
+  }
   for(const [x0,x1,y0,y1] of strips){
    const im=new Image();im.src=src;im.alt='';im.draggable=false;im.className='r134-rail-strip';
    im.style.clipPath='inset('+y0*100+'% '+(1-x1)*100+'% '+(1-y1)*100+'% '+x0*100+'%)';layer.append(im);
