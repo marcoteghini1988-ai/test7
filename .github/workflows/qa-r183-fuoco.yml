@@ -1,0 +1,32 @@
+name: R183 Fire physical stairs and basalt chests
+on:
+  push:
+    branches: [qa/r183-fuoco-cantiere]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    timeout-minutes: 16
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=4d4c0c4b636589d373032962acbb1a4c25db8d42
+          mkdir -p candidate
+          for f in campagna/cantiere-fuoco/cantiere.js campagna/cantiere-fuoco/cantiere.css campagna/cantiere-fuoco/arte/r183-sala-closed.webp campagna/cantiere-fuoco/arte/r183-segreta-floor.webp campagna/cantiere-fuoco/arte/r183-hatch-aperture.webp campagna/cantiere-fuoco/arte/r183-hatch.webp asset-map.json; do
+            mkdir -p "candidate/$(dirname "$f")"
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/dist-stage/$f" -o "candidate/$f"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r183-fuoco/qa.mjs" -o qa.mjs
+          R134_SHA="$PIN" TEST_CITY=fuoco R134_WIDTH=${{ matrix.width }} R172_REWARDS=1 node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r183-fuoco-${{ matrix.width }}
+          path: evidence
