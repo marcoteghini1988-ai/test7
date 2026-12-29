@@ -1,0 +1,31 @@
+name: R175 Fulmine costume priority native playback V6 focused energy QA
+on:
+  push:
+    branches: [qa/r175-fulmine-priority-v6]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r175-fulmine-priority-v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cold native guide, exact contacts, decoded memory and playback QA
+        env:
+          QA_BASE: ${{ github.sha }}
+          R161_WIDTH: ${{ matrix.width }}
+        run: node scripts/staging/r175-fulmine-priority-v6/qa-native-fulmine.mjs /tmp/empty-stage qa-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r175-priority-v6-actual-${{ matrix.width }}
+          path: qa-output/
