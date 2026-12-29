@@ -1,0 +1,40 @@
+name: R161 native Fulmine exact historical multiview pose reconstruction
+on:
+  push:
+    branches: [qa/r161-fulmine-reconstruction-render]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        role: [mira,ennio]
+        group: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            qa/r161-fulmine-reconstruction-render/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Native render dependencies
+        run: |
+          curl --retry 4 -fsSL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          python -m pip install pillow numpy
+      - name: Render exact historical native group, verify contact and alpha
+        run: bash qa/r161-fulmine-reconstruction-render/render-fulmine-ci.sh ${{ matrix.role }} ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r161-fulmine-${{ matrix.role }}-${{ matrix.group }}
+          path: |
+            qa/r161-fulmine-reconstruction-render/candidate/
+            qa/r161-fulmine-reconstruction-render/fulmine-group-*.json
+            qa/r161-fulmine-reconstruction-render/fulmine-group-*-review.jpg
+            qa/r161-fulmine-reconstruction-render/render.log
