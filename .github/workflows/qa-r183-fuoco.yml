@@ -19,7 +19,7 @@ jobs:
           URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
           PIN=4d4c0c4b636589d373032962acbb1a4c25db8d42
           mkdir -p candidate
-          for f in campagna/cantiere-fuoco/cantiere.js campagna/cantiere-fuoco/cantiere.css campagna/cantiere-fuoco/arte/r183-sala-closed.webp campagna/cantiere-fuoco/arte/r183-segreta-floor.webp campagna/cantiere-fuoco/arte/r183-hatch-aperture.webp campagna/cantiere-fuoco/arte/r183-hatch.webp asset-map.json; do
+          for f in campagna/cantiere-fuoco/cantiere.js campagna/cantiere-fuoco/cantiere.css campagna/cantiere-fuoco/arte/r183-sala-closed.webp campagna/cantiere-fuoco/arte/r183-segreta-floor.webp campagna/cantiere-fuoco/arte/r183-hatch-aperture.webp campagna/cantiere-fuoco/arte/r183-hatch.webp campagna/cantiere-fuoco/arte/r183-stair-support-left.webp campagna/cantiere-fuoco/arte/r183-stair-support-right.webp asset-map.json; do
             mkdir -p "candidate/$(dirname "$f")"
             curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/dist-stage/$f" -o "candidate/$f"
           done

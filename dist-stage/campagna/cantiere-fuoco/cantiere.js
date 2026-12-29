@@ -45,7 +45,7 @@ function open({onClose}={}){
  opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null;
  const d=mk('dialog','fuoco-cantiere');d.setAttribute('aria-label','Cantiere degli Archi Bruciati');const view=mk('div','fc-view'),world=mk('div','fc-world'),upper=art('r183-sala-closed','fc-bg fc-upper'),lower=art('r183-segreta-floor','fc-bg fc-lower'),shaft=art('segreta','fc-shaft'),platform=art('r183-hatch','fc-hatch'),aperture=art('r183-hatch-aperture','fc-aperture'),shaftView=mk('div','fc-ride-space'),fog=mk('div','fc-ride-fog');
  // A real vertical camera path in a full-height shaft, independent cabin in the foreground.
- shaftView.append(shaft);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','fc-landing fc-upper-scene'),lowerScene=mk('div','fc-landing fc-lower-scene');upperScene.append(upper,aperture,platform);lowerScene.append(lower);for(const host of [upperScene,lowerScene]){const e=mk('div','fc-r183-atmosphere');e.setAttribute('aria-hidden','true');for(let i=0;i<7;i++){const spark=mk('i');spark.style.setProperty('--i',i);spark.style.top=(66-(i%3)*6)+'%';e.append(spark)}host.append(e)}world.append(upperScene,lowerScene,shaftView);
+ const shaftStage=mk('div','fc-r183-shaft-stage'),shaftProps=mk('div','fc-r183-shaft-props');const stairSupportL=art('r183-stair-support-left','fc-r183-stair-support fc-r183-left'),stairSupportR=art('r183-stair-support-right','fc-r183-stair-support fc-r183-right');shaftStage.append(shaft,stairSupportL,stairSupportR,shaftProps);shaftView.append(shaftStage);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','fc-landing fc-upper-scene'),lowerScene=mk('div','fc-landing fc-lower-scene');upperScene.append(upper,aperture,platform);lowerScene.append(lower);for(const host of [upperScene,lowerScene]){const e=mk('div','fc-r183-atmosphere');e.setAttribute('aria-hidden','true');for(let i=0;i<7;i++){const spark=mk('i');spark.style.setProperty('--i',i);spark.style.top=(66-(i%3)*6)+'%';e.append(spark)}host.append(e)}world.append(upperScene,lowerScene,shaftView);
  for(const a of [shaft,platform]){a.fetchPriority='high';a.loading='eager';}
  const lockArt=()=>{let el=mk('span','fc-lock-art');const pic=mk('img','r163-scene-lock');pic.src=new URL('../campagna/r163-lock-art/closed.webp',document.baseURI).href;pic.alt='';pic.draggable=false;pic.style.setProperty('object-fit','contain','important');el.append(pic);return el};
  const lock=btn('',showLock,'fc-object fc-lock','Esamina il lucchetto della botola');lock.append(lockArt());
@@ -98,9 +98,9 @@ function open({onClose}={}){
   if(rewards?.busy()||panelMode||!s.unlocked||mode==='moving'||target===mode||d.dataset.boarding)return;
   d.dataset.boarding='true';update();if(!await r176RewardReady||!d.isConnected){delete d.dataset.boarding;if(d.isConnected){update();message('I forzieri non sono ancora pronti. Riprova.');}return;}
   const down=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},ramp=(t,a,b)=>smooth((t-a)/(b-a));
-  await Promise.allSettled([shaft.decode(),platform.decode(),aperture.decode(),upper.decode(),lower.decode(),nativeChestReady]);
+  await Promise.allSettled([shaft.decode(),stairSupportL.decode(),stairSupportR.decode(),platform.decode(),aperture.decode(),upper.decode(),lower.decode(),nativeChestReady]);
   if(!d.isConnected){delete d.dataset.boarding;return}
-  d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;message(down?'Scendi nella gola':'Risali al Cantiere degli Archi Bruciati');
+  shaftProps.replaceChildren();const sourceChests=[...lowerScene.querySelectorAll('.r156-fragment-chest canvas')];sourceChests.forEach((c,i)=>{const copy=mk('canvas','fc-r183-shaft-chest');copy.width=c.width;copy.height=c.height;copy.dataset.frame=c.dataset.frame||'0';copy.getContext('2d').drawImage(c,0,0);copy.style.left=(i===0?35.5:64.7)+'%';copy.style.top='52.55%';shaftProps.append(copy)});const livePack=lowerScene.querySelector('.r156-fragment-pack');if(livePack&&!livePack.hidden){const clone=livePack.cloneNode(true);clone.disabled=true;clone.classList.add('fc-r183-shaft-pack');clone.style.setProperty('--x','64.7%');clone.style.setProperty('--y','50.6%');clone.style.setProperty('--w','4.5%');shaftProps.append(clone)}if(!isClaimed()){const g=art('gemma-speciale','fc-r183-shaft-gem');shaftProps.append(g)}d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;message(down?'Scendi nella gola':'Risali al Cantiere degli Archi Bruciati');
   const duration=reduce.matches?250:6800;let start=null,foley=false;
   const originalStyles=[upper.style.cssText,lower.style.cssText,upperScene.style.cssText,lowerScene.style.cssText,platform.style.cssText];
   upper.style.opacity=lower.style.opacity='1';upperScene.style.opacity='1';lowerScene.style.opacity='1';shaftView.style.opacity='0';upperScene.style.transformOrigin='50% 61.5%';lowerScene.style.transformOrigin='50% 50%';
@@ -111,12 +111,12 @@ function open({onClose}={}){
    upperScene.style.transform='scale('+(1+1.6*approach)+')';
    upperScene.style.opacity=String(1-ramp(p,.30,.42));upperScene.style.zIndex=p<.41?'2':'1';
    shaftView.style.opacity=String(ramp(p,.30,.42)*(1-ramp(p,.73,.88)));
-   shaft.style.transform='scale('+(1+1.45*stairs)+') translateY('+(-1.5*stairs)+'%)';
+   shaftStage.style.transform='scale('+(1+1.45*stairs)+') translateY('+(-1.5*stairs)+'%)';
    lowerScene.style.opacity=String(ramp(p,.73,.88));lowerScene.style.zIndex='2';lowerScene.style.transform='scale('+(1.12-.12*land)+')';
    d.dataset.rideProgress=String(Math.round(t*100));d.dataset.hatchAngle=String(Math.round(95*hinge));
    if(!foley&&t>.16&&!reduce.matches){foley=true;window.__eclissiR82Local.play(d,'stairs',5.1,.45);}
    if(t<1){rideFrame=requestAnimationFrame(tick);return}
-   window.__eclissiR82Local.stop(d,'stairs');activeAudio?.pause();shaftView.hidden=true;shaftView.style.opacity='';
+   window.__eclissiR82Local.stop(d,'stairs');activeAudio?.pause();shaftView.hidden=true;shaftView.style.opacity='';shaftProps.replaceChildren();shaftStage.style.transform='';
    [upper,lower,upperScene,lowerScene,platform].forEach((el,i)=>el.style.cssText=originalStyles[i]);delete d.dataset.rideProgress;delete d.dataset.boarding;delete d.dataset.hatchAngle;mode=target;
    if(mode==='upper')rewards?.reset();update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
   }

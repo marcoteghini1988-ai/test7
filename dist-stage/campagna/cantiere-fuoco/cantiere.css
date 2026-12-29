@@ -130,3 +130,15 @@ dialog.castello-scene button.castello-btn,dialog.fuoco-cantiere .fc-action,dialo
 .fc-upper-scene .fc-r183-atmosphere::before{background:radial-gradient(ellipse 4% 12% at 8% 38%,#ff7b2566,transparent 90%),radial-gradient(ellipse 8% 7% at 9% 55%,#e6852466,transparent 95%)}
 .fc-lower-scene .fc-r183-atmosphere::before{background:radial-gradient(ellipse 13% 14% at 2% 46%,#ff74276b,transparent 90%),radial-gradient(ellipse 13% 14% at 98% 46%,#ff74276b,transparent 90%)}
 @keyframes fc-r183-heat{0%{opacity:.17}35%{opacity:.35}62%{opacity:.24}100%{opacity:.42}}
+
+.fc-r183-shaft-stage{position:absolute;inset:0;transform-origin:50% 51%;will-change:transform}
+.fc-r183-shaft-props{position:absolute;inset:0;z-index:2;pointer-events:none}
+ .fc-r183-shaft-chest{position:absolute;width:7.55%;height:auto;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 4px #160c08aa)}
+.fc-r183-shaft-gem{position:absolute;left:47.35%;top:46.4%;width:5.3%;height:2.9%;object-fit:contain;filter:drop-shadow(0 0 4px #ff9e59)}
+
+.fuoco-cantiere .fc-chest[data-chest]{z-index:6}
+@media(min-aspect-ratio:3/4){.fuoco-cantiere .fc-chest[data-chest="1"]{width:min(23%,10.5vh)}}
+
+.fc-r183-stair-support{position:absolute;width:9.5%;height:3.8%;top:51.7%;object-fit:fill;transform:translateX(-50%);z-index:2;pointer-events:none}
+.fc-r183-stair-support.fc-r183-left{left:35.5%}.fc-r183-stair-support.fc-r183-right{left:64.7%}
+.fc-r183-shaft-props{z-index:3}
