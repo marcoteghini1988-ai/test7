@@ -21,6 +21,7 @@
 .castello-custode[data-i="0"]{--niche-x:9%;--niche-y:59.5%;--niche-h:17%;--end-x:22%;--end-y:83%;--end-h:28%}
 .castello-custode[data-i="1"]{--niche-x:23.4%;--niche-y:59.5%;--niche-h:13.6%;--end-x:39%;--end-y:80%;--end-h:25%}
 .castello-custode[data-i="2"]{--niche-x:91.3%;--niche-y:59.6%;--niche-h:17%;--end-x:79%;--end-y:83%;--end-h:28%}
+.castello-custode:disabled{opacity:1;cursor:default}
 .castello-custode::before{content:"";position:absolute;z-index:-1;left:27%;bottom:0;width:46%;height:5%;border-radius:50%;background:#0504098c;filter:blur(3px);pointer-events:none}
 .castello-custode .castello-silhouette,.castello-figura{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
 .castello-custode .castello-silhouette{opacity:0;filter:brightness(.035) saturate(.1) drop-shadow(0 0 2px #15111a);z-index:0}

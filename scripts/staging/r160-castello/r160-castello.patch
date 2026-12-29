@@ -52,7 +52,7 @@
    },reduce.matches?65:740);
 --- a/dist-stage/campagna/castello/castello.css
 +++ b/dist-stage/campagna/castello/castello.css
-@@ -9,22 +9,35 @@
+@@ -9,22 +9,36 @@
  .castello-top h2{margin:0 49px;text-align:center;color:#fff5e0;font:700 clamp(1.09rem,4vw,1.8rem)/1.08 Georgia;text-shadow:0 2px 6px #000,0 1px 3px #000}
  :root body .castello-top button.cgc-exit.eclissi-room-return.eclissi-room-return-corner:not([hidden]){top:0!important;left:0!important;pointer-events:auto!important}
  .castello-world button{position:absolute;appearance:none;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0;cursor:pointer}
@@ -82,6 +82,7 @@
 +.castello-custode[data-i="0"]{--niche-x:9%;--niche-y:59.5%;--niche-h:17%;--end-x:22%;--end-y:83%;--end-h:28%}
 +.castello-custode[data-i="1"]{--niche-x:23.4%;--niche-y:59.5%;--niche-h:13.6%;--end-x:39%;--end-y:80%;--end-h:25%}
 +.castello-custode[data-i="2"]{--niche-x:91.3%;--niche-y:59.6%;--niche-h:17%;--end-x:79%;--end-y:83%;--end-h:28%}
++.castello-custode:disabled{opacity:1;cursor:default}
 +.castello-custode::before{content:"";position:absolute;z-index:-1;left:27%;bottom:0;width:46%;height:5%;border-radius:50%;background:#0504098c;filter:blur(3px);pointer-events:none}
 +.castello-custode .castello-silhouette,.castello-figura{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
 +.castello-custode .castello-silhouette{opacity:0;filter:brightness(.035) saturate(.1) drop-shadow(0 0 2px #15111a);z-index:0}
