@@ -76,7 +76,12 @@ const cache=new Map(), staff=new Map();
 async function nativePager(folder,part){
  if(!Array.isArray(part.pages)||part.pages.length!==6||part.frames.some(a=>a.length!==7||a[6]<0||a[6]>=part.pages.length))throw Error('Registro paginato HD non valido');
  const source=await Promise.all(part.pages.map(async p=>{
-  const response=await fetch(new URL(p.file,folder),{credentials:'same-origin'});
+  const url=new URL(p.file,folder).href,warm=window.__eclissiWorkshopBlobWarm;
+  if(warm?.has(url)){
+   const pending=warm.get(url);warm.delete(url);
+   try{return await pending;}catch{/* Retry a failed warm fetch using the exact same asset. */}
+  }
+  const response=await fetch(url,{credentials:'same-origin'});
   if(!response.ok)throw Error('Pagina animazione HD');
   return response.blob();
  }));
@@ -138,10 +143,11 @@ async function luceAtlas(side){
 let acquaMeta;
 async function acquaAtlas(side){
  acquaMeta??=fetch(new URL('./r155-acqua/frames.json',import.meta.url),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Acqua motion manifest');return r.json()});
- const meta=await acquaMeta,part=meta.frames[side];if(!part||part.frames.length!==245||meta.resolution[0]!==448||meta.resolution[1]!==600)throw Error('Acqua motion frames');
+ const meta=await acquaMeta,part=meta.frames[side];if(!part||part.frames.length!==245||!([[448,600],[504,675]].some(([w,h])=>meta.resolution[0]===w&&meta.resolution[1]===h)))throw Error('Acqua motion frames');
+ if(part.pages){const pager=await nativePager(new URL('./r155-acqua/',import.meta.url),part);return {pager,factor:meta.resolution[0]/DATA.width,art:'r155',refined:true,frames:part.frames,resolution:meta.resolution};}
  const warm=await window.__eclissiR155AcquaWorkshopWarm;let img=warm?.[side];if(!img){img=new Image();img.src=new URL('./r155-acqua/'+part.file,import.meta.url).href;await img.decode();}
  if(img.naturalWidth!==part.size[0]||img.naturalHeight!==part.size[1])throw Error('Acqua motion atlas');
- return {img,factor:448/DATA.width,art:'r155',refined:true,frames:part.frames,resolution:meta.resolution};
+ return {img,factor:meta.resolution[0]/DATA.width,art:'r155',refined:true,frames:part.frames,resolution:meta.resolution};
 }
 // R158_NATIVE_WORKSHOP_REGISTRY — whole 336×448 native UV cels; exact historical timeline.
 let r158WorkshopManifest;

@@ -2250,16 +2250,27 @@ async function switchCity(k){
   const paths=[...new Set(['support','mother'].map(side=>localRoomURL(k,side,payload.room)))];
   if(Object.hasOwn({"fuoco": ["fuoco-officina-npc.webp", "fuoco-officina-fx.webp"], "gravita": ["gravita-officina-npc.webp", "gravita-officina-fx.webp"], "terra": ["terra-officina-fx.webp", "terra-officina-npc.webp"], "ghiaccio": ["ghiaccio-officina-npc.webp", "ghiaccio-officina-fx.webp"], "vento": ["vento-officina-fx.webp", "vento-officina-npc.webp"]},k))paths.push(...{"fuoco": ["fuoco-officina-npc.webp", "fuoco-officina-fx.webp"], "gravita": ["gravita-officina-npc.webp", "gravita-officina-fx.webp"], "terra": ["terra-officina-fx.webp", "terra-officina-npc.webp"], "ghiaccio": ["ghiaccio-officina-npc.webp", "ghiaccio-officina-fx.webp"], "vento": ["vento-officina-fx.webp", "vento-officina-npc.webp"]}[k].map(asset=>new URL(asset,document.baseURI).href));
   if(k==='metallo')paths.push(...["metallo-corona-scintille.webp", "metallo-corona-tecnico.webp"].map(asset=>new URL(asset,document.baseURI).href));
-  if(k==='luce'){
-   window.__eclissiR147LuceWorkshopWarm??=Promise.all(['support','mother'].map(async side=>{
-    const picture=new Image();picture.src=new URL('./crew-r55/r147-luce/'+side+'.webp',document.baseURI).href;await picture.decode();return [side,picture];
-   })).then(entries=>Object.fromEntries(entries)).catch(()=>null);
-  }
-  if(k==='acqua'){
-   window.__eclissiR155AcquaWorkshopWarm??=Promise.all(['support','mother'].map(async side=>{
-    const picture=new Image();picture.src=new URL('./crew-r55/r155-acqua/'+side+'.webp',document.baseURI).href;await picture.decode();return [side,picture];
-   })).then(entries=>Object.fromEntries(entries)).catch(()=>null);
-  }
+  // R160 native phase pages: warm compressed sources, not two decoded
+  // monolithic worker surfaces. The active crew pager owns image decoding.
+  const warmNativeCrew=async folder=>{
+   const base=new URL('./crew-r55/'+folder+'/',document.baseURI);
+   const meta=await fetch(new URL('frames.json',base),{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
+   if(meta?.frames?.support?.pages&&meta?.frames?.mother?.pages){
+    window.__eclissiWorkshopBlobWarm??=new Map();
+    const cache=window.__eclissiWorkshopBlobWarm;
+    const pending=['support','mother'].flatMap(side=>meta.frames[side].pages).map(page=>{
+     const url=new URL(page.file,base).href;
+     if(!cache.has(url))cache.set(url,fetch(url,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Pagina tecnico HD');return r.blob();}));
+     return cache.get(url);
+    });
+    await Promise.all(pending);return null;
+   }
+   return Promise.all(['support','mother'].map(async side=>{
+    const picture=new Image();picture.src=new URL(side+'.webp',base).href;await picture.decode();return [side,picture];
+   })).then(entries=>Object.fromEntries(entries));
+  };
+  if(k==='luce')window.__eclissiR147LuceWorkshopWarm??=warmNativeCrew('r147-luce').catch(()=>null);
+  if(k==='acqua')window.__eclissiR155AcquaWorkshopWarm??=warmNativeCrew('r155-acqua').catch(()=>null);
   const decoded=await Promise.all(paths.map(async path=>{
    const picture=new Image();picture.src=path;await picture.decode();return picture;
   }));
