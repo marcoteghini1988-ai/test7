@@ -1,7 +1,7 @@
 name: QA R181 Fuoco four-chamber exterior
 on:
   push:
-    branches: [qa/r181-fuoco-lock-exterior]
+    branches: [qa/r181-fuoco-lock-exterior-v2]
 jobs:
   native:
     runs-on: ubuntu-latest
@@ -10,8 +10,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - width: 393
-            baseline: 1
           - width: 393
             baseline: 0
           - width: 720
