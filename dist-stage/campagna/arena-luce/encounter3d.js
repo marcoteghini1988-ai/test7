@@ -62368,7 +62368,7 @@ async function makeEncounter(canvas,base,signal,localEncounter){
     if(disposed||signal.aborted){tex.dispose();return null;}
     tex.colorSpace=SRGBColorSpace;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
     const aspect=tex.image.width/tex.image.height,W=height*aspect,root=new Group();
-    const ombraIdle=/boss-(?:6-standing-idle-r161|11-standing-human-idle-r163|14-standing-idle-r165|nadir-standing-idle-r165)\.webp$/.test(localEncounter.bossArt);
+    const ombraIdle=/boss-(?:6-standing-idle-r161|11-standing-human-idle-r163|14-standing-idle-r165|nadir-standing-idle-r165|19-standing-idle-r171)\.webp$/.test(localEncounter.bossArt);
     // Tavren's authored relaxed stance stays grounded. Only the upper body
     // shifts gently over planted feet, with no global resizing or vertical bounce.
     const geometry=new PlaneGeometry(W,height,1,ombraIdle?32:1);
