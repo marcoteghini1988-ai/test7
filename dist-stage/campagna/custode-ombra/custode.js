@@ -41,23 +41,25 @@ function gemState(){try{return localStorage.getItem(GEM)}catch{return null}}
 const isClaimed=()=>['trovato','usato'].includes(gemState());
 function open({onClose}={}){
  if(opened||window.__eclissiStageStorage!==true)return false;
- opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null,fragmentRewards=null;
+ opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null,fragmentRewards=null,chestAnimating=false,visual=null;
  const d=mk('dialog','ombra-custode');d.setAttribute('aria-label','Casa del Custode');const view=mk('div','oc-view'),world=mk('div','oc-world'),upper=art('sala','oc-bg oc-upper'),lower=art('segreta','oc-bg oc-lower'),shaft=art('pozzo-viaggio','oc-shaft'),platform=art('piattaforma-viaggio','oc-cabina'),shaftView=mk('div','oc-ride-space'),fog=mk('div','oc-ride-fog');
  // A real vertical camera path in a full-height shaft, independent cabin in the foreground.
  shaftView.append(shaft,fog,platform);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','oc-landing oc-upper-scene'),lowerScene=mk('div','oc-landing oc-lower-scene');upperScene.append(upper);lowerScene.append(lower);world.append(upperScene,lowerScene,shaftView);
  for(const a of [shaft,platform]){a.fetchPriority='high';a.loading='eager';}
  const lockArt=()=>{let el=mk('span','oc-lock-art');el.append(art('lucchetto-arco','oc-shackle'),art('lucchetto-corpo','oc-lockbody'));return el};
  const lock=btn('',showLock,'oc-object oc-lock','Esamina il lucchetto del montacarichi');lock.append(lockArt());
- const chests=thresholds.map((t,i)=>{const b=btn('',()=>showChest(i),'oc-object oc-chest','Baule degli amici '+(i+1));b.dataset.chest=i;b.append(art('baule-chiuso','oc-closed'),art('baule-aperto','oc-open'),mk('strong','oc-letter'));return b});
+ const chests=thresholds.map((t,i)=>{const b=btn('',()=>showChest(i),'oc-object oc-chest','Baule degli amici '+(i+1));b.dataset.chest=i;b.append(mk('canvas','oc-rigid-art'),mk('strong','oc-letter'));return b});
  const lift=btn('',()=>travel(mode==='lower'?'upper':'lower'),'oc-object oc-lift','Scendi con il montacarichi');
  const gem=btn('',takeGem,'oc-object oc-gem','Raccogli il frammento speciale Ombra');gem.append(art('gemma-speciale'));
  upperScene.append(lock,...chests);lowerScene.append(gem);world.append(lift);view.append(world);
+ const chestArt=import(new URL('../chest-r160.mjs',base).href);
+ const visuals=chestArt.then(async m=>{visual=await m.getChest();if(d.isConnected){for(const [i,b] of chests.entries()){b.style.setProperty('--oc-ratio',visual.W+'/'+visual.H);visual.render(b.querySelector('canvas'),s.count>=thresholds[i]?1:0);}d.dataset.r160ChestReady='true';update();}return m;});
  const header=mk('header','oc-header'),exit=btn('',close,'cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 11 6 19v10h7v-7h7v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';header.append(exit,mk('h2','','Casa del Custode'));
  const footer=mk('div','oc-footer'),help=btn('Simula un amico',showHelp),count=mk('span');footer.append(count,help);
  const cue=mk('div','oc-cue');cue.setAttribute('role','status');
  const panel=mk('section','oc-panel');panel.hidden=true;panel.setAttribute('aria-label','Interazione');d.append(view,header,footer,cue,panel);document.body.append(d);
  // R156 final fragment-room treasure; local lift and three letter chests remain native.
- void import(new URL('../../r156-fragment-rewards.mjs',base).href).then(m=>{if(d.isConnected){fragmentRewards=m.mountFragmentRewards({city:'ombra',dialog:d,host:lowerScene,positions:[[28,86,20],[61,86,20]],active:()=>mode==='lower'&&s.unlocked&&!panelMode});fragmentRewards?.refresh();}}).catch(console.warn);
+ void import(new URL('../../r156-fragment-rewards.mjs',base).href).then(m=>{if(d.isConnected){fragmentRewards=m.mountFragmentRewards({city:'ombra',dialog:d,host:lowerScene,positions:[[23,83,24],[53,83,24]],drawers:[()=>chestArt.then(m=>m.getChest()),()=>chestArt.then(m=>m.getChest())],active:()=>mode==='lower'&&s.unlocked&&!panelMode});fragmentRewards?.refresh();}}).catch(console.warn);
  let hudResize;try{const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;if(hdr&&frame){const resize=()=>d.style.setProperty('--oc-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');hudResize=new ResizeObserver(resize);hudResize.observe(hdr);hudResize.observe(frame);resize()}}catch{}
  function play(name,v=.35,loop=false){try{if(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden)return;activeAudio?.pause();activeAudio=new Audio(new URL('../../../fulmine/frammento/'+name+'.ogg',base));activeAudio.volume=v;activeAudio.loop=loop;void activeAudio.play().catch(()=>{})}catch{}}
  function message(t){cue.textContent=t}
@@ -65,11 +67,11 @@ function open({onClose}={}){
  function panelClose(){panelMode='';panel.hidden=true;panel.replaceChildren();update()}
  function dismiss(label='Chiudi'){panel.append(btn(label,panelClose,'oc-action oc-quiet'))}
  function update(){
-  d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);let upstairs=mode==='upper',can=!panelMode&&mode!=='moving';
+  d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);let upstairs=mode==='upper',can=!panelMode&&!chestAnimating&&mode!=='moving';
   upperScene.inert=!upstairs;lowerScene.inert=mode!=='lower';upperScene.setAttribute('aria-hidden',String(!upstairs));lowerScene.setAttribute('aria-hidden',String(mode!=='lower'));
-  exit.hidden=!upstairs;exit.disabled=!upstairs;footer.hidden=!upstairs||s.count>=5||!!panelMode;count.textContent=s.count+' / 5 amici';
+  exit.hidden=!upstairs;exit.disabled=!upstairs;footer.hidden=!upstairs||s.count>=5||!!panelMode||chestAnimating;count.textContent=s.count+' / 5 amici';
   lock.hidden=!upstairs||s.unlocked;lock.disabled=!can;
-  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);window.EclissiRigidChests.attach(b,'ombra',b.querySelector('.oc-closed').src,b.querySelector('.oc-open').src,yes,b.querySelector('.oc-letter'));b.querySelector('.oc-letter').textContent=yes?s.code[i]:'';b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
+  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);if(!chestAnimating&&visual){visual.render(b.querySelector('canvas'),yes?1:0);b.querySelector('.oc-letter').textContent=yes?s.code[i]:'';}b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
   lift.hidden=mode==='moving';lift.disabled=!can||!s.unlocked;
   lift.setAttribute('aria-label',upstairs?'Scendi con il montacarichi':'Risali con il montacarichi');
   gem.hidden=(mode!=='lower'&&mode!=='moving')||isClaimed();gem.disabled=!can;
@@ -77,20 +79,23 @@ function open({onClose}={}){
   if(panelMode)message('');else if(mode==='upper')message(s.unlocked?'Il montacarichi è libero. Tocca la piattaforma.':'Le lettere dei tre bauli aprono il lucchetto.');else if(mode==='lower')message(isClaimed()?'Torna alla Casa del Custode con il montacarichi.':'Raccogli il frammento nascosto.');
  }
  function showHelp(){
-  if(mode!=='upper'||panelMode||s.count>=5)return;
+  if(mode!=='upper'||panelMode||chestAnimating||s.count>=5)return;
   panelOpen('help','Aiuto di un amico','Nella prova puoi simulare l’aiuto di un amico: non viene inviato alcun invito.');
-  panel.append(btn('Simula un amico · metti una moneta',()=>{
+  panel.append(btn('Simula un amico · metti una moneta',async()=>{
     if(panelMode!=='help'||s.count>=5)return;
     const before=s.count++;persist(s);window.__eclissiR84RegionalPhysical?.fire(d,'ombra',thresholds.includes(s.count)?'coin-chest':'coin',.48);
     const i=thresholds.indexOf(s.count);
+    if(i>=0){chestAnimating=true;panelClose();message('Il baule si apre…');
+     try{const m=await visuals;if(!d.isConnected)return;const b=chests[i];b.querySelector('.oc-letter').textContent='';visual.render(b.querySelector('canvas'),0);await m.playChest(b.querySelector('canvas'),reduce.matches);if(!d.isConnected)return;b.querySelector('.oc-letter').textContent=s.code[i];}finally{chestAnimating=false;}update();
+    }
     panelOpen('receipt',i>=0?'Baule '+(i+1)+' aperto':'Moneta depositata',i>=0?'Hai trovato la lettera '+s.code[i]+'.':'Hai ricevuto l’aiuto di un amico.');
     panel.append(mk('p','','Come negli altri villaggi, l’amico riceve una carta comune del luogo (qui Ombra). Ricompensa simulata nella prova.'));
     dismiss('Torna alla sala');
   }));dismiss('Annulla');
  }
- function showChest(i){if(panelMode||mode!=='upper')return;if(s.count<thresholds[i]){panelOpen('chest','Baule '+(i+1),(thresholds[i]===1?'Serve 1 amico':'Servono '+thresholds[i]+' amici')+' per aprire questo baule.');panel.append(btn('Simula un amico',()=>{panelClose();showHelp()}));dismiss();return}panelOpen('chest','Baule '+(i+1),'Lettera '+s.code[i]+' · ruota numero '+(i+1)+' del lucchetto.');dismiss()}
+ function showChest(i){if(panelMode||chestAnimating||mode!=='upper')return;if(s.count<thresholds[i]){panelOpen('chest','Baule '+(i+1),(thresholds[i]===1?'Serve 1 amico':'Servono '+thresholds[i]+' amici')+' per aprire questo baule.');panel.append(btn('Simula un amico',()=>{panelClose();showHelp()}));dismiss();return}panelOpen('chest','Baule '+(i+1),'Lettera '+s.code[i]+' · ruota numero '+(i+1)+' del lucchetto.');dismiss()}
  function showLock(){
-  if(panelMode||mode!=='upper'||s.unlocked)return;
+  if(panelMode||chestAnimating||mode!=='upper'||s.unlocked)return;
   panelOpen('lock','Lucchetto del montacarichi','Gira le tre ruote con il dito e inserisci le lettere trovate nei bauli.');
   const letters=mk('p','oc-recovered','Lettere trovate: '+thresholds.map((n,i)=>s.count>=n?s.code[i]:'•').join('   '));
   const face=mk('div','oc-face'),bank=mk('div','oc-bank'),error=mk('p','oc-error'),values=[0,0,0];error.setAttribute('role','alert');face.append(lockArt(),bank);
@@ -108,7 +113,7 @@ function open({onClose}={}){
   }));dismiss();
  }
  function travel(target){
-  if(panelMode||!s.unlocked||mode==='moving'||target===mode||fragmentRewards?.busy())return;
+  if(panelMode||chestAnimating||!s.unlocked||mode==='moving'||target===mode||fragmentRewards?.busy())return;
   const from=mode,down=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
   d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;
   message(down?'Discesa nella gola':'Risalita verso la Casa del Custode');
@@ -138,7 +143,7 @@ function open({onClose}={}){
   play('incastro',.17);tick(start);
  }
  function takeGem(){if(mode!=='lower'||panelMode||isClaimed()||fragmentRewards?.busy())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Ombra','Il frammento apre la serratura speciale della Camera dei quattro sigilli.');panel.append(art('gemma-speciale','oc-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
- function close(){if(mode!=='upper'||panelMode||fragmentRewards?.busy())return;fragmentRewards?.dispose();clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}
+ function close(){if(mode!=='upper'||panelMode||chestAnimating||fragmentRewards?.busy())return;fragmentRewards?.dispose();clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(panelMode)panelClose();else close()});d.showModal();update();return true;
 }
 window.OmbraCustode=Object.freeze({open,get opened(){return opened}});

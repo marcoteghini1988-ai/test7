@@ -64,3 +64,14 @@ dialog.castello-scene button.castello-btn,dialog.ombra-custode .oc-action,dialog
 .ombra-custode[data-mode=moving] .oc-landing{will-change:transform,opacity}
 .oc-world>.oc-lift{z-index:5}
 @media(prefers-reduced-motion:reduce){.ombra-custode[data-mode=moving] .oc-landing{transform:none!important}}
+
+/* R160 Custode: rigid authored 3D poses, anchored feet on the painted floor. */
+.ombra-custode .oc-chest{height:auto;min-height:0;width:25%;aspect-ratio:var(--oc-ratio,1/1);top:83%;transform:translate(-50%,-100%);isolation:isolate;overflow:visible}
+.ombra-custode .oc-chest[data-chest="0"]{left:18%;top:81%}
+.ombra-custode .oc-chest[data-chest="1"]{left:50%;top:84%}
+.ombra-custode .oc-chest[data-chest="2"]{left:82%;top:81%}
+.ombra-custode .oc-chest::before,dialog.ombra-custode .r156-fragment-chest::before{content:"";position:absolute;z-index:-1;left:2%;right:2%;height:13%;bottom:0%;border-radius:50%;background:radial-gradient(ellipse,#0c080fe0 0%,#130d1c9f 40%,transparent 73%);filter:blur(1.2px);pointer-events:none}
+.ombra-custode .oc-rigid-art{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.ombra-custode .oc-letter{top:64%;font-size:clamp(.85rem,2.4vmin,1.3rem);pointer-events:none}
+dialog.ombra-custode .r156-fragment-chest:active:not(:disabled) .r156-chest-art{transform:none;filter:brightness(1.04)}
+.ombra-custode .oc-chest:active .oc-rigid-art{filter:brightness(1.04)}

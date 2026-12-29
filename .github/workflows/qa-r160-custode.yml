@@ -1,0 +1,31 @@
+name: R160 native Custode chest hinges
+on:
+  push:
+    branches: [qa/r160-custode-chests]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=bc8473d367257481bf7f72aff2cf8da1c8670a96
+          mkdir -p candidate/campagna/custode-ombra/arte
+          for f in custode.js custode.css chest-r160.mjs arte/custode-chest-r160-0.webp arte/custode-chest-r160-1.webp; do
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/dist-stage/campagna/custode-ombra/$f" -o "candidate/campagna/custode-ombra/$f"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r160-custode/qa.mjs" -o qa.mjs
+          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r160-custode-${{ matrix.width }}
+          path: evidence
