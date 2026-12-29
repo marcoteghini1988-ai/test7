@@ -184,7 +184,7 @@ try{
  await dismiss();await safeTap('.f1-nav-des');await wait(async()=> (await actual()).room==='quarta','special room',15000);await dismiss();await capture('02-fragment-ready');
  assert.equal((await actual()).central,false);assert.equal((await actual()).special,'trovato');
  // The final reserve room must still be inaccessible with the Central offline.
- await safeTap('.f1-nav-des');await wait(()=>code("!!d.querySelector('.f1-central-gate')"),'reserve room still gated',10000);assert.equal((await actual()).room,'quarta');await safeTap('.f1-central-gate');await sleep(500);
+ await safeTap('.f1-nav-des');await wait(()=>code("!!d.querySelector('.f1-central-gate')"),'reserve room still gated',10000);assert.equal((await actual()).room,'quarta');await wait(()=>code("!d.querySelector('.f1-central-gate')"),'reserve notice clears',10000);
  if(width===393){await nativeDrag(room+' .f1-frammento',room+' .f1-alloggio');}else{await safeTap(room+' .f1-frammento');await wait(async()=> (await actual()).armed==='true','native tap selects fragment');await safeTap(room+' .f1-alloggio');}
  await wait(async()=>{let a=await actual();return a.phase==='pronto'&&a.lock==='speciale'?a:null},'special lock opened and chest raised',20000);rec.opened=await actual();await capture('03-opened');
  await safeTap(room+' .f1-baule');await safeTap(room+' .f1-pack-action',20000);await safeTap(room+' .seal-pull');await safeTap(room+' .tray-pull');
