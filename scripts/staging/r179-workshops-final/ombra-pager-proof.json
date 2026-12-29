@@ -1,0 +1,434 @@
+[
+  {
+    "side": "support",
+    "loops": 2,
+    "mode": "old",
+    "maxDecodedMiB": 93.6484375,
+    "minLeadMs": 1050,
+    "walkPage8": [
+      1050,
+      2300,
+      1050,
+      2300
+    ]
+  },
+  {
+    "side": "support",
+    "loops": 2,
+    "mode": "new",
+    "maxDecodedMiB": 75.90625,
+    "minLeadMs": 1130,
+    "walkPage8": [
+      1960,
+      3210,
+      1960,
+      3210
+    ]
+  },
+  {
+    "side": "support",
+    "loops": 3,
+    "mode": "old",
+    "maxDecodedMiB": 93.6484375,
+    "minLeadMs": 0,
+    "walkPage8": [
+      0,
+      1250,
+      2500,
+      0,
+      1250,
+      2500
+    ]
+  },
+  {
+    "side": "support",
+    "loops": 3,
+    "mode": "new",
+    "maxDecodedMiB": 75.90625,
+    "minLeadMs": 1130,
+    "walkPage8": [
+      1960,
+      3210,
+      4460,
+      1960,
+      3210,
+      4460
+    ]
+  },
+  {
+    "side": "support",
+    "loops": 4,
+    "mode": "old",
+    "maxDecodedMiB": 93.6484375,
+    "minLeadMs": 0,
+    "walkPage8": [
+      0,
+      0,
+      1250,
+      2500,
+      0,
+      0,
+      1250,
+      2500
+    ]
+  },
+  {
+    "side": "support",
+    "loops": 4,
+    "mode": "new",
+    "maxDecodedMiB": 75.90625,
+    "minLeadMs": 1130,
+    "walkPage8": [
+      1960,
+      3210,
+      4460,
+      5710,
+      1960,
+      3210,
+      4460,
+      5710
+    ]
+  },
+  {
+    "side": "support",
+    "loops": 5,
+    "mode": "old",
+    "maxDecodedMiB": 93.6484375,
+    "minLeadMs": 0,
+    "walkPage8": [
+      0,
+      0,
+      0,
+      1250,
+      2500,
+      0,
+      0,
+      0,
+      1250,
+      2500
+    ]
+  },
+  {
+    "side": "support",
+    "loops": 5,
+    "mode": "new",
+    "maxDecodedMiB": 75.90625,
+    "minLeadMs": 1130,
+    "walkPage8": [
+      1960,
+      3210,
+      4460,
+      5710,
+      6960,
+      1960,
+      3210,
+      4460,
+      5710,
+      6960
+    ]
+  },
+  {
+    "side": "support",
+    "loops": 6,
+    "mode": "old",
+    "maxDecodedMiB": 93.6484375,
+    "minLeadMs": 0,
+    "walkPage8": [
+      0,
+      0,
+      0,
+      0,
+      1250,
+      2500,
+      0,
+      0,
+      0,
+      0,
+      1250,
+      2500
+    ]
+  },
+  {
+    "side": "support",
+    "loops": 6,
+    "mode": "new",
+    "maxDecodedMiB": 75.90625,
+    "minLeadMs": 1130,
+    "walkPage8": [
+      1960,
+      3210,
+      4460,
+      5710,
+      6960,
+      8210,
+      1960,
+      3210,
+      4460,
+      5710,
+      6960,
+      8210
+    ]
+  },
+  {
+    "side": "support",
+    "loops": 7,
+    "mode": "old",
+    "maxDecodedMiB": 93.6484375,
+    "minLeadMs": 0,
+    "walkPage8": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1250,
+      2500,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1250,
+      2500
+    ]
+  },
+  {
+    "side": "support",
+    "loops": 7,
+    "mode": "new",
+    "maxDecodedMiB": 75.90625,
+    "minLeadMs": 1130,
+    "walkPage8": [
+      1960,
+      3210,
+      4460,
+      5710,
+      6960,
+      8210,
+      9460,
+      1960,
+      3210,
+      4460,
+      5710,
+      6960,
+      8210,
+      9460
+    ]
+  },
+  {
+    "side": "mother",
+    "loops": 2,
+    "mode": "old",
+    "maxDecodedMiB": 89.3359375,
+    "minLeadMs": 1050,
+    "walkPage8": [
+      1050,
+      2300,
+      1050,
+      2300
+    ]
+  },
+  {
+    "side": "mother",
+    "loops": 2,
+    "mode": "new",
+    "maxDecodedMiB": 72.453125,
+    "minLeadMs": 1130,
+    "walkPage8": [
+      1960,
+      3210,
+      1960,
+      3210
+    ]
+  },
+  {
+    "side": "mother",
+    "loops": 3,
+    "mode": "old",
+    "maxDecodedMiB": 89.3359375,
+    "minLeadMs": 0,
+    "walkPage8": [
+      0,
+      1250,
+      2500,
+      0,
+      1250,
+      2500
+    ]
+  },
+  {
+    "side": "mother",
+    "loops": 3,
+    "mode": "new",
+    "maxDecodedMiB": 72.453125,
+    "minLeadMs": 1130,
+    "walkPage8": [
+      1960,
+      3210,
+      4460,
+      1960,
+      3210,
+      4460
+    ]
+  },
+  {
+    "side": "mother",
+    "loops": 4,
+    "mode": "old",
+    "maxDecodedMiB": 89.3359375,
+    "minLeadMs": 0,
+    "walkPage8": [
+      0,
+      0,
+      1250,
+      2500,
+      0,
+      0,
+      1250,
+      2500
+    ]
+  },
+  {
+    "side": "mother",
+    "loops": 4,
+    "mode": "new",
+    "maxDecodedMiB": 72.453125,
+    "minLeadMs": 1130,
+    "walkPage8": [
+      1960,
+      3210,
+      4460,
+      5710,
+      1960,
+      3210,
+      4460,
+      5710
+    ]
+  },
+  {
+    "side": "mother",
+    "loops": 5,
+    "mode": "old",
+    "maxDecodedMiB": 89.3359375,
+    "minLeadMs": 0,
+    "walkPage8": [
+      0,
+      0,
+      0,
+      1250,
+      2500,
+      0,
+      0,
+      0,
+      1250,
+      2500
+    ]
+  },
+  {
+    "side": "mother",
+    "loops": 5,
+    "mode": "new",
+    "maxDecodedMiB": 72.453125,
+    "minLeadMs": 1130,
+    "walkPage8": [
+      1960,
+      3210,
+      4460,
+      5710,
+      6960,
+      1960,
+      3210,
+      4460,
+      5710,
+      6960
+    ]
+  },
+  {
+    "side": "mother",
+    "loops": 6,
+    "mode": "old",
+    "maxDecodedMiB": 89.3359375,
+    "minLeadMs": 0,
+    "walkPage8": [
+      0,
+      0,
+      0,
+      0,
+      1250,
+      2500,
+      0,
+      0,
+      0,
+      0,
+      1250,
+      2500
+    ]
+  },
+  {
+    "side": "mother",
+    "loops": 6,
+    "mode": "new",
+    "maxDecodedMiB": 72.453125,
+    "minLeadMs": 1130,
+    "walkPage8": [
+      1960,
+      3210,
+      4460,
+      5710,
+      6960,
+      8210,
+      1960,
+      3210,
+      4460,
+      5710,
+      6960,
+      8210
+    ]
+  },
+  {
+    "side": "mother",
+    "loops": 7,
+    "mode": "old",
+    "maxDecodedMiB": 89.3359375,
+    "minLeadMs": 0,
+    "walkPage8": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1250,
+      2500,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1250,
+      2500
+    ]
+  },
+  {
+    "side": "mother",
+    "loops": 7,
+    "mode": "new",
+    "maxDecodedMiB": 72.453125,
+    "minLeadMs": 1130,
+    "walkPage8": [
+      1960,
+      3210,
+      4460,
+      5710,
+      6960,
+      8210,
+      9460,
+      1960,
+      3210,
+      4460,
+      5710,
+      6960,
+      8210,
+      9460
+    ]
+  }
+]
