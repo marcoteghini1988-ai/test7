@@ -51,7 +51,7 @@ const entryArt=available?Object.fromEntries(['baule-chiuso.webp','baule-aperto.w
  const asset=new Image();asset.fetchPriority='high';asset.src=src(file);return [file,asset];
 })):{};
 const entryImage=(file,cls='')=>{const el=entryArt[file]?.cloneNode()||img(file,cls);el.className=cls;el.alt='';el.draggable=false;return el;};
-function lockArt(){const el=node('span','rai-lock-art');el.append(entryImage('lucchetto-arco.webp','rai-shackle'),entryImage('lucchetto-corpo.webp','rai-lockbody'));return el;}
+function lockArt(){const el=node('span','rai-lock-art'),pic=node('img','r163-scene-lock');pic.src=new URL('../campagna/r163-lock-art/closed.webp',document.baseURI).href;pic.alt='';pic.draggable=false;pic.style.setProperty('object-fit','contain','important');el.append(pic);return el;}
 const priority=()=>{photo.fetchPriority='high';boatAsset.fetchPriority='high';};
 let opened=false;
 function sound(){
@@ -188,34 +188,8 @@ function open({onClose}={}){
  }
  function showLock(){
   if(panelMode||mode!=='pier'||state.unlocked)return;
-  panelOpen('lock','Lucchetto della barca','Gira le ruote dal primo al terzo baule. Tieni premuto e trascina verso l’alto o il basso.');
-  const face=node('div','rai-lock-face'),bank=node('div','rai-lock-bank'),problem=node('p','rai-error'), values=[0,0,0];
-  const combination=node('p','rai-recovered','Lettere trovate:  '+[0,1,2].map(i=>state.count>i?state.code[i]:'•').join('   '));
-  problem.setAttribute('role','alert');face.append(lockArt(),bank);
-  for(let i=0;i<3;i++){
-   const col=node('div','rai-lock-col'), wheel=node('div','rai-wheel');wheel.tabIndex=0;
-   wheel.setAttribute('role','spinbutton');wheel.setAttribute('aria-label','Lettera '+(i+1));wheel.setAttribute('aria-valuemin','1');wheel.setAttribute('aria-valuemax','26');
-   const a=node('span','rai-edge'),b=node('strong','rai-center'),c=node('span','rai-edge'), strip=node('div','rai-wheel-strip');
-   strip.setAttribute('aria-hidden','true');strip.append(a,b,c);wheel.append(strip);
-   const paint=()=>{const v=values[i];a.textContent=LETTERS[wrap(v-1)];b.textContent=LETTERS[v];c.textContent=LETTERS[wrap(v+1)];wheel.setAttribute('aria-valuenow',v+1);wheel.setAttribute('aria-valuetext',LETTERS[v]);};
-   const rotate=n=>{if(panelMode!=='lock'||!n)return;values[i]=wrap(values[i]+n);problem.textContent='';paint();if(n%26!==0)window.__eclissiR84RegionalPhysical?.fire(d,'acqua','dial',.43);
-    if(!reduce.matches){strip.getAnimations().forEach(x=>x.cancel());strip.animate([{transform:'translateY('+Math.sign(n)*33+'%)'},{transform:'translateY(0)'}],{duration:150,easing:'ease-out'});}};
-   let drag;
-   wheel.onpointerdown=e=>{if(e.isPrimary&&e.button===0){drag={id:e.pointerId,y:e.clientY};wheel.setPointerCapture(e.pointerId);}};
-   wheel.onpointermove=e=>{if(drag?.id!==e.pointerId)return;const n=Math.trunc((drag.y-e.clientY)/18);if(n){drag.y-=n*18;rotate(n);}};
-   const release=e=>{if(drag?.id===e.pointerId)drag=null;};wheel.onpointerup=wheel.onpointercancel=wheel.onlostpointercapture=release;
-   wheel.onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();rotate(e.key==='ArrowDown'?1:-1);}else if(/^[a-z]$/i.test(e.key)&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();rotate(LETTERS.indexOf(e.key.toUpperCase())-values[i]);}};
-   col.append(button('▴',()=>rotate(-1),'rai-step','Lettera precedente, ruota '+(i+1)),wheel,button('▾',()=>rotate(1),'rai-step','Lettera successiva, ruota '+(i+1)));bank.append(col);paint();
-  }
-  const apply=button('Prova il lucchetto',()=>{
-   if(panelMode!=='lock')return;
-   const result=dial(state,values.map(v=>LETTERS[v]).join(''));
-   if(result!=='open'){problem.textContent=result==='letters'?'Trova prima le lettere nei tre bauli.':'Combinazione sbagliata. La catena rimane chiusa.';return;}
-   saveProgress(localStorage,state);
-   window.__eclissiR82Local.play(d,"chain",.85);d.dataset.sgancio='';panelClose(traveler);announce('Il lucchetto scatta: la catena cade sul pontile.');
-   timeout=setTimeout(()=>{delete d.dataset.sgancio;update();},reduce.matches?30:850);
-  });
-  panel.append(combination,face,problem,apply);dismiss('Torna al pontile',dockLock);bank.querySelector('[role=spinbutton]').focus();
+  panel.style.visibility='hidden';panelOpen('lock','Lucchetto a combinazione','Scorri le rotelle.');
+  void import(new URL('../campagna/r163-combination-lock.mjs',document.baseURI).href).then(m=>{if(panelMode!=='lock'||!panel.isConnected){panel.style.removeProperty('visibility');return}m.mountCombination({panel,root:d,letters:THRESHOLDS.map((t,i)=>state.count>=t?state.code[i]:null),code:state.code,ready:()=>state.count===3,active:()=>panelMode==='lock',onCancel:()=>panelClose(dockLock),onSuccess:()=>{if(dial(state,state.code)!=='open')return;saveProgress(localStorage,state);d.dataset.sgancio='';panelClose(traveler);announce('Il lucchetto scatta: la catena cade sul pontile.');timeout=setTimeout(()=>{delete d.dataset.sgancio;update();},reduce.matches?30:850);}})}).catch(e=>{panel.style.removeProperty('visibility');panelClose();console.warn(e)});
  }
  // Distort the painted river itself. The cutout follows the shore and
  // foreground posts, excluding the dock, rock arch and island.
