@@ -40,7 +40,7 @@ try{
   assert.equal(await visible(),true,'actual touch opens speech on floor '+i);
  };
  const named=label=>ev(`(()=>{const label=${JSON.stringify(label)};for(const e of document.querySelectorAll('button')){if(![e.innerText?.trim(),e.getAttribute('aria-label')].includes(label))continue;const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;if(r.width&&r.height&&e.contains(document.elementFromPoint(x,y))&&!e.disabled)return {x,y}}return null})()`);
- const enter=()=>ev(`(()=>{function locate(root){const e=root.querySelector('button.enter');if(e){const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;if(r.width&&r.height&&!e.hidden&&!e.disabled){let hit=root.elementFromPoint(x,y);if(e===hit||e.contains(hit))return {x,y}}}for(const host of root.querySelectorAll('*'))if(host.shadowRoot){const p=locate(host.shadowRoot);if(p)return p}return null}return locate(document)})()`);
+ const enter=()=>ev(`(()=>{function locate(root){for(const e of root.querySelectorAll('button.enter, button.inspect')){const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;if(r.width&&r.height&&!e.hidden&&!e.disabled){let hit=root.elementFromPoint(x,y);if(e===hit||e.contains(hit))return {x,y}}}for(const host of root.querySelectorAll('*'))if(host.shadowRoot){const p=locate(host.shadowRoot);if(p)return p}return null}return locate(document)})()`);
 
  await send('Page.enable');await send('Runtime.enable');
  const width=Number(process.env.R190_WIDTH)||393,height=width===720?920:852;
@@ -67,11 +67,11 @@ try{
    console.log('CITY',city,width);
    await send('Page.navigate',{url:'http://127.0.0.1:'+port+prefix+'campagna/territorio.html?c='+city});
    const map=()=>ev("document.querySelector('#app')?.dataset.scena==='citta'");
-   await wait(()=>ev('!!document.querySelector("[data-edificio=locks]")&&!!window.CampagnaEconomia?.snapshots'),'native city '+city,45000);
+   await wait(()=>ev(`document.querySelector('#app')?.dataset.citta===${JSON.stringify(city)}&&document.querySelector('#stato')?.hidden&&!!document.querySelector('[data-edificio=locks]')`),'native city '+city,45000);
    async function open(){
     await wait(map,'map');
-    await click('[data-edificio="locks"]','native lock building');
-    await tap(await wait(enter,'native Enter',15000));await wait(()=>ev(`!!document.querySelector(${JSON.stringify(dlg+'[open]')})`),'four locks dialog');
+    await tap(await wait(()=>point('[data-edificio="locks"]'),'native lock building'));await wait(()=>ev("document.querySelector('[data-edificio=locks]').getAttribute('aria-pressed')==='true'"),'native building selected');
+    await tap(await wait(enter,'native Enter or Inspect',30000));await wait(()=>ev(`!!document.querySelector(${JSON.stringify(dlg+'[open]')})`),'four locks dialog');
     await sleep(600);
    }
    const q=which=>dlg+' '+which;
