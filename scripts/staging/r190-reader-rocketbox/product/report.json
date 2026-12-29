@@ -1,0 +1,38 @@
+{
+  "guard": {
+    "count": 32,
+    "bbox": [
+      118,
+      17,
+      304,
+      447
+    ],
+    "sourceClipped": [],
+    "detachedVisible": [],
+    "fileBytes": 494668
+  },
+  "route": {
+    "count": 116,
+    "bbox": [
+      64,
+      10,
+      319,
+      451
+    ],
+    "sourceClipped": [],
+    "detachedVisible": [],
+    "fileBytes": 1783186
+  },
+  "activity": {
+    "count": 72,
+    "bbox": [
+      119,
+      36,
+      274,
+      447
+    ],
+    "sourceClipped": [],
+    "detachedVisible": [],
+    "fileBytes": 861570
+  }
+}
