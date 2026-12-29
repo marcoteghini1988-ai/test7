@@ -203,7 +203,7 @@ try{
  await safeTap('.fd-hatch');await wait(()=>touchRect('.r163-wheel[data-index="1"]'),'native padlock wheels',15000);
  for(const [i,n,sign] of [[0,5,1],[1,6,-1],[2,11,1]])for(let j=0;j<n;j++){const sel='.r163-wheel[data-index="'+i+'"]';const p=await wait(()=>touchRect(sel),sel);const h=await code(`Math.max(15,d.querySelector('${sel}').clientHeight*.45)+4`);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:p.x,y:p.y,id:1}]});for(let k=1;k<=6;k++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:p.x,y:p.y-sign*h*k/6,id:1}]});await sleep(30)}await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(170)}
  await wait(()=>code("d.querySelector('.fd-hatch').getAttribute('aria-label')==='Scendi dalla botola'"),'actual combination solved',20000);
- await safeTap('.fd-hatch',30000);await wait(()=>code("d.querySelector('.fd-room')?.dataset.cellar==='open'"),'actual cellar arrival',120000);
+ await sleep(2200);for(let n=0;n<4&&!await code("d.querySelector('.fd-room')?.dataset.cellar==='open'");n++){const pt=await touchRect('.fd-hatch');if(pt)await tap(pt);for(let k=0;k<12;k++){if(await code("d.querySelector('.fd-room')?.dataset.cellar==='open'"))break;await sleep(1000);}}await wait(()=>code("d.querySelector('.fd-room')?.dataset.cellar==='open'"),'actual cellar arrival',30000);
  await safeTap('.fd-cellar-gem-r7',60000);await wait(async()=> (await actual()).special==='trovato','persisted special fragment',15000);await capture('06-fragment-collected');
  await safeTap('.fd-cellar-stairs-r7',60000);await safeTap('.r39-exit',120000);await wait(()=>code("!d.querySelector('.fd-room[open]')"),'return to city',45000);
  assert.equal(await ev('EclissiShareKeys.snapshot().spent'),30);
