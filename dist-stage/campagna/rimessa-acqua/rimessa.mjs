@@ -109,6 +109,13 @@ function open({onClose}={}){
   premium.append(b);return b;
  });
  const islandPack=button('',openIslandPack,'rai-island-pack','Apri il pacchetto Acqua del secondo baule');islandPack.append(packArtwork());islandPack.hidden=true;
+ // Capture a genuine short touch release even if the emerging package's transform
+ // moves its contact bounds before the browser delivers the compatibility click.
+ let packTouch=null;
+ islandPack.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||islandPack.disabled)return;e.stopPropagation();packTouch={id:e.pointerId,x:e.clientX,y:e.clientY};try{islandPack.setPointerCapture(e.pointerId)}catch{}});
+ islandPack.addEventListener('pointerup',e=>{if(packTouch?.id!==e.pointerId)return;const p=packTouch;packTouch=null;e.stopPropagation();if(Math.hypot(e.clientX-p.x,e.clientY-p.y)<18)openIslandPack()});
+ for(const type of ['pointercancel','lostpointercapture'])islandPack.addEventListener(type,e=>{if(packTouch?.id===e.pointerId)packTouch=null});
+
  world.append(mural,caustics,tide,rope,dockLock,...chests,gem,premium,islandPack,traveler);
  viewport.append(world,shade);
  const heading=node('h2','',label), top=node('header','rai-header');
@@ -128,7 +135,7 @@ function open({onClose}={}){
  }catch{}
  const mounted=()=>!closed&&d.isConnected;
  const prizes=createIslandPrizes(d,{claim:claimWallet,closed:()=>{panelMode='';packReady=false;update();traveler.focus({preventScroll:true});}});
- async function claimWallet(kind){const i=kind==='prisms'?0:1;if(mode!=='island'||!state.unlocked||state.count!==3||!state.islandChests[i]||!mounted())return {ok:false,reason:'sequenza'};const wallet=window.frameElement?.rimessaWallet;if(!wallet)return {ok:false,reason:'portafoglio'};d.dataset.r155Claim=kind;try{return await (kind==='prisms'?wallet.claimPrisms():wallet.claimPack());}catch{return {ok:false,reason:'portafoglio'};}finally{delete d.dataset.r155Claim;}}
+ async function claimWallet(kind){const i=kind==='prisms'?0:1;if(mode!=='island'||!state.unlocked||state.count!==3||!state.islandChests[i]||!mounted())return {ok:false,reason:'sequenza'};const wallet=window.frameElement?.rimessaWallet;if(!wallet)return {ok:false,reason:'portafoglio'};d.dataset.r155Claim=kind;try{const result=await(kind==='prisms'?wallet.claimPrisms():wallet.claimPack());if(result?.ok)confirmedRewards[i]=true;return result;}catch{return {ok:false,reason:'portafoglio'};}finally{delete d.dataset.r155Claim;}}
  function announce(text){clearTimeout(toastTimer);cue.textContent=text;cue.dataset.notice='';toastTimer=setTimeout(()=>{if(mounted()){delete cue.dataset.notice;update();}},4200);}
  function panelOpen(kind,title,text){
   if(panel.hidden)oldFocus=document.activeElement;
@@ -136,7 +143,8 @@ function open({onClose}={}){
  }
  function panelClose(focus=oldFocus){panelMode='';panel.hidden=true;panel.replaceChildren();update();if(focus?.isConnected&&!focus.hidden&&!focus.disabled)focus.focus({preventScroll:true});}
  function dismiss(caption='Chiudi',focus){const b=button(caption,()=>panelClose(focus),'rai-action rai-quiet');panel.append(b);return b;}
- const rewardClaimed=i=>{try{return window.frameElement?.rimessaWallet?.isClaimed?.(i===0?'prisms':'pack')===true}catch{return false}};
+ const confirmedRewards=[false,false];
+ const rewardClaimed=i=>{if(confirmedRewards[i])return true;try{return window.frameElement?.rimessaWallet?.isClaimed?.(i===0?'prisms':'pack')===true}catch{return false}};
  function update(){
   const moving=mode==='aboard', pier=mode==='pier', island=mode==='island', canInteract=!panelMode&&!moving;
   d.dataset.luogo=moving?'viaggio':island?'isolotto':'pontile';
@@ -157,7 +165,7 @@ function open({onClose}={}){
   gem.hidden=claimed;gem.disabled=!canInteract||!island||claimed;islandPack.hidden=!island||!packReady||!!panelMode;islandPack.disabled=!canInteract||!island||!packReady;
   islandChests.forEach((b,i)=>{
    const taken=rewardClaimed(i);if(taken)state.islandChests[i]=true;b.disabled=!canInteract||!island||taken;b.dataset.claimed=String(taken);b.dataset.aperto=String(state.islandChests[i]===true);paintChest(b,state.islandChests[i]===true);
-   b.setAttribute('aria-label',(state.islandChests[i]?'Esamina':'Apri')+' il baule '+(i+1)+' dell’isolotto');
+   b.setAttribute('aria-label',taken?'Baule aperto e vuoto':(state.islandChests[i]?'Ritira il premio dal':'Apri il')+' baule '+(i+1)+' dell’isolotto');
   });
   if(!cue.hasAttribute('data-notice'))cue.textContent=panelMode?'':moving?'':island?(claimed?'Esplora i bauli o risali sulla barca':'Raccogli il frammento sull’isolotto'):state.unlocked?'La barca è libera. Tocca per salire.':'Le lettere dei tre bauli aprono il lucchetto.';
  }
@@ -301,7 +309,7 @@ function open({onClose}={}){
   if(i===1){panelMode='';packReady=true;update();islandPack.animate([{transform:'translate(-50%,-45%) scale(.50)',opacity:0},{transform:'translate(-50%,-100%) scale(1)',opacity:1}],{duration:reduce.matches?30:550,fill:'both'});window.EclissiRewardFx?.play('reveal');announce('Il pacchetto Acqua emerge dal baule. Toccalo per aprirlo.');islandPack.focus({preventScroll:true});return;}
   const result=await claimWallet('prisms');if(!mounted()||mode!=='island'||panelMode!=='opening')return;
   if(!result?.ok||result.prisms!==10){panelOpen('island-chest','Premio non disponibile','Non riesco a consegnare i prismi. Tocca nuovamente il baule per riprovare.');dismiss('Torna all’isolotto',islandChests[i]);return;}
-  panelMode='reward';panel.hidden=true;update();prizes.showPrisms(result);
+  if(result.already){panelMode='';update();return;}panelMode='reward';panel.hidden=true;update();prizes.showPrisms(result);
  }
  function openIslandPack(){if(mode!=='island'||panelMode||!packReady||!state.islandChests[1]||rewardClaimed(1))return;panelMode='pack';panel.hidden=true;update();prizes.openPack();}
  function takeFragment(){

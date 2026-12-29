@@ -1,0 +1,36 @@
+name: R196 fragment room true wallet receipt QA
+on:
+  push:
+    branches: ['qa/r197-fragment-cards']
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+        city: [fulmine, acqua]
+    env:
+      R134_SHA: fae4db9bcadb79e5a3bdc3662634feacf2b3c036
+      R134_WIDTH: ${{ matrix.width }}
+      QA_CITY: ${{ matrix.city }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/r80-rewards/reward-fx.js
+            dist-stage/assets/index-4C3M3Nce.js
+            dist-stage/campagna/r156-fragment-rewards.mjs
+            dist-stage/campagna/rimessa-acqua/rewards-r155.mjs
+            dist-stage/campagna/rimessa-acqua/rimessa.mjs
+            tools/r196-fragment-rewards.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/r196-fragment-rewards.mjs dist-stage qa-r196-fragment
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r196-fragment-${{ matrix.width }}-${{ matrix.city }}
+          path: qa-r196-fragment
