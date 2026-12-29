@@ -1,0 +1,37 @@
+name: R161 native Fulmine exact poses direct actual QA
+on:
+  push:
+    branches: [qa/r161-fulmine-energy-fold]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/asset-map.json
+            dist-stage/fulmine/residenti/scene.js
+            dist-stage/fulmine/residenti/arte/cf161/
+            qa/r161-fulmine-runtime/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Fulmine cart/lever/tool and both actual upgrades
+        env:
+          QA_BASE: 80bcbf792104d3478f67418299f3ccfa50496a36
+          R161_WIDTH: ${{ matrix.width }}
+        run: node qa/r161-fulmine-runtime/qa-native-fulmine-energy-fold.mjs dist-stage evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r161-fulmine-hd16-energy-fold-${{ matrix.width }}
+          path: evidence
