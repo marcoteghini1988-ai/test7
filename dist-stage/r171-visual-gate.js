@@ -20,10 +20,10 @@ let ready=doc.readyState==='complete';const gates=new Set(),recent=new Map();let
 const counters={opened:0,released:0,waiting:0,failed:0,entryDeferred:0};
 function sync(){if(gates.size)html.dataset.r171Opening='true';else delete html.dataset.r171Opening;}
 const primary=/\b(?:.*(?:bg|backdrop|background|photo|fondo|base|upper|lower|sala|frame-art|cgc-image|cdt-picture|cc-art|room-art).*)\b/i;
-const actual=(el)=>{if(!el||el.closest('[hidden]'))return false;let cs=el.ownerDocument.defaultView?.getComputedStyle(el);if(!cs||cs.display==='none'||cs.visibility==='hidden'||Number(cs.opacity)===0)return false;const r=el.getBoundingClientRect();return r.width>2&&r.height>2&&r.right>0&&r.bottom>0&&r.left<el.ownerDocument.defaultView.innerWidth&&r.top<el.ownerDocument.defaultView.innerHeight;};
+const actual=(el)=>{if(!el||el.closest('[hidden]'))return false;let cs=el.ownerDocument.defaultView?.getComputedStyle(el);if(!cs||cs.display==='none'||cs.visibility==='hidden'||Number(cs.opacity)===0)return false;for(let p=el.parentElement;p&&p!==el.ownerDocument.documentElement;p=p.parentElement){if(p.dataset.r171Pending==='true')continue;const pc=p.ownerDocument.defaultView?.getComputedStyle(p);if(pc&&(pc.display==='none'||pc.visibility==='hidden'||Number(pc.opacity)===0))return false;}const r=el.getBoundingClientRect();return r.width>2&&r.height>2&&r.right>0&&r.bottom>0&&r.left<el.ownerDocument.defaultView.innerWidth&&r.top<el.ownerDocument.defaultView.innerHeight;};
 const area=(el)=>{const r=el.getBoundingClientRect(),w=el.ownerDocument.defaultView;return r.width*r.height/Math.max(1,w.innerWidth*w.innerHeight);};
 const decode=new WeakMap();
-function decoded(im){const src=im.currentSrc||im.src;if(!src||!im.complete||!im.naturalWidth)return false;if(!im.srcset&&im.src&&im.currentSrc&&im.src!==im.currentSrc)return false;
+function decoded(im){const src=im.currentSrc||im.src;if(!src||!im.complete||!im.naturalWidth)return false;const responsive=!!im.srcset||!!im.closest('picture')?.querySelector('source[srcset]');if(!responsive&&im.src&&im.currentSrc&&im.src!==im.currentSrc)return false;
  let state=decode.get(im);if(state?.src===src)return state.done;
  state={src,done:false};decode.set(im,state);
  if(typeof im.decode==='function')im.decode().then(()=>{state.done=true;},()=>{state.done=!!im.complete&&im.naturalWidth>0;});else state.done=true;
@@ -44,7 +44,7 @@ const sceneAssets={
  vento:{landmark:['vento-interni/arte/belvedere.webp'],locks:range('vento-interni/arte/','sala-',4)},
  fuoco:{landmark:['braciere/arte/sala.webp','braciere/arte/segreta.webp'],locks:range('dischi-rame/art/','sala-',4)},
  ombra:{landmark:['castello/arte/sala.webp','castello/arte/segreta.webp'],locks:['suggelli-ombra/art/sala.webp']},
- terra:{locks:range('terra-interiors/art/','locks',4)},
+ terra:{landmark:[...range('terra-interiors/art/','gallery',3),'terra-interiors/art/gallery1-open.webp','terra-interiors/art/gallery2-open.webp',...Array.from({length:3},(_,i)=>'terra-interiors/art/r163-custode-'+(i+1)+'-motion.webp')],locks:range('terra-interiors/art/','locks',4)},
  gravita:{landmark:['pendolo-due-cieli/arte/sala-r10.webp'],locks:range('cassaforte-gravita/art/','sala-',4)}
 };
 function city(){return new URLSearchParams(location.search).get('c')||(doc.querySelector('#app[data-voltera]')?'fulmine':'home');}
@@ -89,9 +89,10 @@ function sceneStatus(dialog,home=false){
   // Do not show the empty preboss field before its actual encounter arrived.
   if(phase==='prima'){const actor=dialog.querySelector('.fa-encounter,.aea-models');const error=dialog.querySelector('[data-error=true]');if(actor&&!actual(actor)&&!error&&!/in preparazione|non caricati|non riesco/i.test(dialog.textContent))return {ok:false,reason:'arena-encounter'};}
  }
- if(!imgs.length&&!canvas.length)return {ok:false,reason:'scene-art'};
+ const cssUrls=cssArt(dialog);
+ if(!imgs.length&&!canvas.length&&!cssUrls.length)return {ok:false,reason:'scene-art'};
  if(imgs.some(im=>!decoded(im)))return {ok:false,reason:'image-decode'};
- for(const u of cssArt(dialog)){const v=recent.get(u);if(!v){void warm(u);return {ok:false,reason:'css-art'};}if(!v.done)return {ok:false,reason:'css-art'};}
+ for(const u of cssUrls){const v=recent.get(u);if(!v){void warm(u);return {ok:false,reason:'css-art'};}if(!v.done)return {ok:false,reason:'css-art'};}
  return {ok:true,reason:'ready',signature:imgs.map(im=>im.currentSrc||im.src).join('|')+';'+canvas.map(x=>x.dataset.arenaRenderer||className(x)).join('|')};
 }
 function begin(dialog,home=false){
@@ -124,7 +125,7 @@ function begin(dialog,home=false){
 // approved building roots; do not touch inventory, duel, event monitor or modals.
 const seenHome=new WeakMap();
 function homeSignature(node){if(!node?.closest('.approved-village-home'))return '';for(const [id,sel] of [['arena','.arena-room'],['shop','.market-room'],['hangar','.machine-bay'],['library','.gallery'],['crypt','.crypt-room']])if(node.querySelector(sel))return id;return '';}
-function scanHome(){if(new URLSearchParams(location.search).has('mercatoTerritorio'))return;for(const panel of doc.querySelectorAll('.approved-village-home .approved-village-panel,.approved-village-home .thread-interior')){if(panel.matches('.thread-interior')&&!panel.querySelector(':scope > .crypt-room'))continue;const sig=homeSignature(panel);if(!sig){seenHome.delete(panel);continue;}if(seenHome.get(panel)===sig)continue;seenHome.set(panel,sig);begin(panel,true);}}
+function scanHome(){if(new URLSearchParams(location.search).has('mercatoTerritorio'))return;for(const panel of doc.querySelectorAll('.approved-village-home .approved-village-panel,.approved-village-home .thread-interior')){if(panel.matches('.thread-interior')&&!panel.querySelector(':scope > .crypt-room'))continue;const sig=homeSignature(panel);if(!sig){seenHome.delete(panel);continue;}if(seenHome.get(panel)===sig||panel.closest('[hidden]')||panel.getBoundingClientRect().width<20||panel.getBoundingClientRect().height<20)continue;seenHome.set(panel,sig);begin(panel,true);}}
 if(!new URLSearchParams(location.search).has('c')&&!doc.querySelector('#app[data-voltera]')){
  const observer=new MutationObserver(scanHome);observer.observe(html,{childList:true,subtree:true});doc.addEventListener('DOMContentLoaded',scanHome,{once:true});scanHome();
 }

@@ -135,7 +135,7 @@ function open({onClose}={}){
  const through=btn('loggia-passo','Attraversa l’arco');
  // R155: the two real objects sit on the now-empty stone altar, independent hit targets.
  const treasure=node('div','loggia-tesori');treasure.setAttribute('aria-label','Gemma Acqua e indizio posati sull’altare');
- const gem=node('img','loggia-reward-icon loggia-gem');Object.assign(gem,{src:new URL('../../../r127-gems/acqua.webp',media).href,alt:'Gemma Acqua',decoding:'async',draggable:false});
+ const gem=node('img','loggia-reward-icon loggia-gem');Object.assign(gem,{src:new URL('../../r127-gems/acqua.webp',media).href,alt:'Gemma Acqua',decoding:'async',draggable:false});
  const officialClue=window.EclissiAnelloCripta?.rewards?.acqua?.clue;
  const clue=window.EclissiAnelloCripta?.clueImage('acqua','loggia-reward-icon loggia-clue')||node('img','loggia-reward-icon loggia-clue');
  clue.alt=officialClue?.title||'Indizio 3 · Acqua';clue.draggable=false;

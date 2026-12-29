@@ -280,7 +280,7 @@ function open({onClose}={}){
  tools.append(challenge,dismiss);speech.append(speaker,subtitle,quote,tools);speechBox.append(portrait,speech);
  const treasure=node('div','term-treasure');treasure.setAttribute('aria-label','Reperti nel contenitore');
  const gemButton=btn('term-treasure-item term-gem-button','Raccogli Gemma Metallo');
- const gem=node('img','term-reward-icon');Object.assign(gem,{src:new URL('../../../r127-gems/metallo.webp',media).href,alt:'Gemma Metallo',decoding:'async',draggable:false});
+ const gem=node('img','term-reward-icon');Object.assign(gem,{src:new URL('../../r127-gems/metallo.webp',media).href,alt:'Gemma Metallo',decoding:'async',draggable:false});
  const clue=window.EclissiAnelloCripta?.clueImage('metallo','term-reward-icon')||node('img','term-reward-icon');
  const clueButton=btn('term-treasure-item term-clue-button','Raccogli '+(clue.alt||'Indizio Metallo'));
  gemButton.append(gem);clueButton.append(clue);treasure.append(gemButton,clueButton);scene.append(treasure);
