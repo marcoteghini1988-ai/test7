@@ -1,0 +1,32 @@
+name: R160 Luce map native QA
+on:
+  push:
+    branches: [qa/r160-luce-map-native]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        baseline: [0,1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r160-luce-map
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Chrome through original game entry path
+        env:
+          R134_WIDTH: ${{ matrix.width }}
+          R160_BASELINE: ${{ matrix.baseline }}
+          R134_SHA: ${{ matrix.baseline == 1 && '89ee5fd23225e57dc13299d364709a28ef19213c' || 'd3102492c486969b6b6945406f164abee8ed89b7' }}
+        run: node scripts/staging/r160-luce-map/qa.mjs /tmp/empty-qa-dir qa-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r160-luce-${{ matrix.width }}-baseline-${{ matrix.baseline }}
+          path: qa-output/
