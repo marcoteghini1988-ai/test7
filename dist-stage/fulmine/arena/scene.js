@@ -55,7 +55,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  const viewport=create('div','fa-panorama');
  viewport.tabIndex=0;
  viewport.setAttribute('aria-label','Interno dell’Arena di Fulmine');
- const sky=create('div','fa-sky');sky.setAttribute('aria-hidden','true');
+ const sky=create('div','fa-sky');sky.setAttribute('aria-hidden','true');sky.hidden=true;
  const canvas=create('canvas','fa-orbit');canvas.setAttribute('aria-hidden','true');canvas.hidden=true;
  viewport.append(sky,canvas);el.append(viewport);
  const exit=button('fa-exit eclissi-room-return','Torna in città');
@@ -72,7 +72,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  actors.setAttribute('aria-label','Soreno Nerqavol in piedi accanto a Voltillery leggendaria.');
  const rest=create('img','fa-actor-preview');
  rest.alt='';rest.hidden=true;rest.setAttribute('aria-hidden','true');
- rest.src=new URL("soreno-voltillery.webp",base).href;
+ // Legacy still artwork is intentionally never requested.
  encounter.append(rest,actors);
  viewport.append(encounter);
  const modelStatus=create('p','fa-model-state');modelStatus.hidden=true;modelStatus.setAttribute('role','status');el.append(modelStatus);
@@ -159,13 +159,13 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
    bossTap.style.left=target.x+'px';bossTap.style.top=target.y+'px';
    bossTap.style.width=target.width+'px';bossTap.style.height=target.height+'px';
   }
-  bossTap.hidden=phase()!=='prima'||!speech.hidden||!info.hidden;
+  bossTap.hidden=phase()!=='prima'||!paint||!figures||!speech.hidden||!info.hidden;
  }
  async function startOrbit(){
   if(load)return load;
   load=arenaReady().then(({nativeOrbit})=>nativeOrbit(canvas,base)).then(draw=>{
    if(ended){draw.dispose?.();return;}
-   paint=draw;refresh();resize();
+   paint=draw;resize();refresh();
   }).catch(()=>{if(!ended){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
   return load;
  }
@@ -208,9 +208,9 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   speech.hidden=!talking;exit.hidden=talking;
   viewport.inert=talking||!info.hidden;
   roster.hidden=intro;
-  bossTap.hidden=!intro||talking||!info.hidden;
-  encounter.hidden=!intro||!info.hidden;
-  if(!encounter.hidden)void tryEncounter();
+  bossTap.hidden=!intro||!paint||!figures||talking||!info.hidden;
+  encounter.hidden=!intro||!paint||!figures||!info.hidden;
+  if(intro)void tryEncounter();
   visibilityChanged();
   door.hidden=!rotating||!paint||!info.hidden;
   door.disabled=!can&&!canTry;

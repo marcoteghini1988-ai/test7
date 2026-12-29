@@ -60,7 +60,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  const viewport=create('div','fa-panorama');
  viewport.tabIndex=0;
  viewport.setAttribute('aria-label','Interno dell’Arena di Luce');
- const sky=create('div','fa-sky');sky.setAttribute('aria-hidden','true');
+ const sky=create('div','fa-sky');sky.setAttribute('aria-hidden','true');sky.hidden=true;
  const canvas=create('canvas','fa-orbit');canvas.setAttribute('aria-hidden','true');canvas.hidden=true;
  viewport.append(sky,canvas);el.append(viewport);
  const exit=button('fa-exit eclissi-room-return','Torna in città');
@@ -171,7 +171,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   if(load)return load;
   load=arenaReady().then(({nativeOrbit})=>nativeOrbit(canvas,base)).then(draw=>{
    if(ended){draw.dispose?.();return;}
-   paint=draw;refresh();resize();el.dataset.r147LuceBoot='ready';
+   paint=draw;resize();refresh();el.dataset.r147LuceBoot='ready';
   }).catch(()=>{if(!ended){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
   return load;
  }

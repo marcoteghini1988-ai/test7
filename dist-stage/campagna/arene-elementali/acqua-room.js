@@ -40,9 +40,9 @@ function open(o){
  dialog=el;
  const viewport=node('div','fa-panorama'),sky=node('div','fa-sky'),staticView=node('img','aea-art'),canvas=node('canvas','fa-orbit'),figures=node('canvas','aea-models');
  const authored=panorami[o.slug];
- staticView.alt='';staticView.draggable=false;staticView.src=authored?new URL(authored.image,base).href:o.interior;figures.hidden=true;
+ staticView.alt='';staticView.draggable=false;staticView.hidden=true;figures.hidden=true;
  canvas.hidden=true;sky.hidden=true;viewport.tabIndex=0;
- viewport.append(sky,staticView,canvas,figures);el.append(viewport);
+ viewport.append(sky,canvas,figures);el.append(viewport);
  const header=node('header','fa-sign');header.append(node('h2','',o.title));el.append(header);
  const exit=btn('fa-exit eclissi-room-return','Torna in città');
  exit.innerHTML='<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';el.append(exit);
@@ -73,11 +73,8 @@ function open(o){
   const orbitRatio=Math.min(2,1350/Math.max(w,h),Math.max(1,devicePixelRatio));
   if(canvas.width!==Math.round(w*orbitRatio)||canvas.height!==Math.round(h*orbitRatio)){canvas.width=Math.round(w*orbitRatio);canvas.height=Math.round(h*orbitRatio);}
   draw();
-  if(!profile||!orbit&&!staticView.naturalWidth)return;
-  const scale=orbit?1:Math.max(w/staticView.naturalWidth,h/staticView.naturalHeight);
-  const sw=staticView.naturalWidth*scale,sh=staticView.naturalHeight*scale;
-  const [xp,yp]=profile.feet;
-  const point=orbit?.placement?.(), x=point?.x??w*.5, y=point?.y??((h-sh)*.5+yp*sh);
+  if(!profile||!orbit)return;
+  const point=orbit?.placement?.(), x=point?.x??w*.5, y=point?.y??h*.64;
   const figHeight=point?.height??Math.min(w*.30,h*.17,165);
   model?.resize(w,h,ratio,{x,y,height:figHeight});
   const target=model?.bossTarget(w,h)??{x,y:y-figHeight*.46,width:50,height:figHeight+11};
@@ -86,7 +83,7 @@ function open(o){
 
  function loadOrbit(){
   if(orbitLoading||signal.aborted)return;orbitLoading=true;
-  import(new URL('inside-field-r3.mjs',base).href).then(m=>m.regionOrbit(canvas,sky,base,o.slug,pct=>{if(phase()==='aperta')hitbox(door,pct);})).then(paint=>{if(signal.aborted){paint.dispose?.();return;}orbit=paint;el.dataset.arenaInside='true';refresh();resize();}).catch(()=>{if(!signal.aborted){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
+  import(new URL('inside-field-r3.mjs',base).href).then(m=>m.regionOrbit(canvas,sky,base,o.slug,pct=>{if(phase()==='aperta')hitbox(door,pct);})).then(paint=>{if(signal.aborted){paint.dispose?.();return;}orbit=paint;el.dataset.arenaInside='true';resize();refresh();}).catch(()=>{if(!signal.aborted){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
  }
 
  function refresh(){
@@ -97,14 +94,14 @@ function open(o){
   const speaking=state==='prima'&&line>=0;
   if(state!=='prima')line=-1;
   const ready=!!orbit;
-  staticView.hidden=!!orbit;
+  staticView.hidden=true;
   canvas.hidden=!orbit;sky.hidden=true;
-  figures.hidden=state!=='prima'||!model;
-  boss.hidden=state!=='prima'||speaking||!profile;
+  figures.hidden=state!=='prima'||!model||!orbit;
+  boss.hidden=state!=='prima'||!orbit||speaking||!profile;
   boss.disabled=speaking;model?.visible(!figures.hidden&&!document.hidden);
   speech.hidden=!speaking;exit.hidden=speaking;
   swipe.hidden=!duels||!ready;door.hidden=!duels||!ready||speaking;firedLabel();
-  footer.hidden=speaking||state==='prima'&&!notice;
+  footer.hidden=speaking||state==='prima'&&!notice&&ready;
   tier.hidden=!duels;prize.hidden=!duels;enter.hidden=!duels;infoBtn.hidden=!duels;if(!duels)rules.hidden=true;footer.inert=!rules.hidden;
   const entry=entries[selected];
   tier.textContent='Sfida '+entry.name.toLowerCase();
@@ -112,7 +109,7 @@ function open(o){
   enter.textContent='Gioca';enter.setAttribute('aria-label',enter.textContent);
   for(const [key,value] of [['role','slider'],['aria-valuemin','1'],['aria-valuemax','3'],['aria-valuenow',String(selected+1)],['aria-valuetext',entry.name]]){if(duels)viewport.setAttribute(key,value);else viewport.removeAttribute(key);}
   enter.disabled=!o.available(entry.id);door.disabled=enter.disabled;
-  status.textContent=notice||(duels?s.arenaNotice||(!ready?'Caricamento…':''):state==='rovina'?'Ricostruisci l’Arena in città per visitare gli ingressi.':actorError?'Modelli non caricati. Il dialogo è comunque disponibile.':'');
+  status.textContent=notice||(!ready?'Caricamento dell’Arena…':duels?s.arenaNotice||(!ready?'Caricamento…':''):state==='rovina'?'Ricostruisci l’Arena in città per visitare gli ingressi.':actorError?'Modelli non caricati. Il dialogo è comunque disponibile.':'');
   if(state==='prima'&&actorError&&!speaking)footer.hidden=false;
   status.hidden=!status.textContent;
   viewport.inert=speaking||!rules.hidden;
@@ -154,7 +151,7 @@ function open(o){
  for(const type of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(type,e=>{const d=drag;if(d?.id!==e.pointerId||type==='lostpointercapture'&&e.target!==d.capture)return;drag=null;if(!d.horizontal)return;lastSwipe=performance.now();if(phase()!=='aperta'||!orbit)return;cancelAnimationFrame(dragRAF);dragRAF=0;const dx=e.clientX-d.x;slide(type==='pointerup'&&Math.abs(dx)>Math.min(d.span*.21,64)?(dx>0?Math.floor(d.start+.08)+1:Math.ceil(d.start-.08)-1):direction);},{signal});
 
  const ro=new ResizeObserver(resize);ro.observe(viewport);signal.addEventListener('abort',()=>ro.disconnect(),{once:true});
- document.addEventListener('visibilitychange',refresh,{signal}); staticView.addEventListener('load',resize,{signal});
+ document.addEventListener('visibilitychange',refresh,{signal});
  document.body.append(el);el.showModal();hud(el,signal);app.dataset.arenaInterno='aperto';
  render=refresh;refresh(); viewport.focus({preventScroll:true});
  window.ArenaCollaudo?.mount(el,{get:()=>o.phaseControl?.get()??mock,set:value=>{if(o.phaseControl){o.phaseControl.set(value);mock=null;}else mock=value;line=-1;notice='';drag=null;refresh();resize();}});
