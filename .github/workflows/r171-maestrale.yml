@@ -1,0 +1,29 @@
+name: R171 Mistral Eye native pack QA
+on:
+  push:
+    branches: [qa/r171-maestrale]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    timeout-minutes: 18
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}
+          for f in qa-v1.mjs test-engine.mjs; do curl -fsSL --retry 7 --retry-all-errors "$URL/qa/r171-maestrale/$f" -o "$f"; done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/dist-stage/assets/index-4C3M3Nce.js" -o patched.js
+          node test-engine.mjs patched.js
+          mkdir -p candidate
+          R134_SHA='${{ github.sha }}' R134_WIDTH=${{ matrix.width }} R134_CITIES=vento R160_PACK_REPLAY=1 node qa-v1.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r171-maestrale-native-${{ matrix.width }}
+          path: evidence
