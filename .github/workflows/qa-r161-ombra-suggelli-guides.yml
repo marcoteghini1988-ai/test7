@@ -1,0 +1,30 @@
+name: R161 Ombra custodian composition native QA
+on:
+  push:
+    branches: [qa/r161-ombra-suggelli-guides]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - width: 393
+            group: ombra
+          - width: 720
+            group: ombra
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          curl -fsSL --retry 7 --retry-all-errors 'https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}/scripts/staging/r161-ombra-suggelli-guides/qa.mjs' -o qa.mjs
+          node --check qa.mjs
+          CITIES=$(echo '${{ matrix.group }}' | tr '-' ',')
+          R134_SHA='${{ github.sha }}' R134_WIDTH=${{ matrix.width }} R134_CITIES="$CITIES" node qa.mjs /tmp/empty-r158 evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r161-suggelli-${{ matrix.group }}-${{ matrix.width }}
+          path: evidence
