@@ -1,0 +1,1009 @@
+{
+  "id": "ombra",
+  "name": "Città Ombra",
+  "element": "Ombra",
+  "accent": "#d3af79",
+  "background": "art/ombra-scale-r1/territorio.webp",
+  "boss": {
+    "name": "Tavren Qordelis",
+    "machine": "Corvo a Impulsi"
+  },
+  "landmarks": [
+    {
+      "id": "workshop",
+      "name": "Officina delle Lanterne",
+      "description": "La ruota aziona il mantice del forno delle macchine Ombra.",
+      "x": 19.8,
+      "y": 52.8,
+      "w": 21.5,
+      "h": 10.6,
+      "art": "art/ombra-scale-r1/r160/workshop-ruin-composito.webp",
+      "restoredArt": "art/ombra-scale-r1/r160/workshop-1-composito.webp",
+      "volume": {
+        "w": 700,
+        "h": 576,
+        "states": {
+          "1": [
+            {
+              "src": "art/ombra-scale-r1/r160/workshop-1-contatto.webp",
+              "x": 18,
+              "y": 515,
+              "w": 682,
+              "h": 61,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/workshop-1-roof.webp",
+              "x": 10,
+              "y": 19,
+              "w": 677,
+              "h": 307,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/workshop-1-side.webp",
+              "x": 448,
+              "y": 126,
+              "w": 241,
+              "h": 364,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/workshop-1-front.webp",
+              "x": 28,
+              "y": 119,
+              "w": 512,
+              "h": 371,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/workshop-1-base.webp",
+              "x": 24,
+              "y": 482,
+              "w": 663,
+              "h": 74,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/workshop-1-door.webp",
+              "x": 237,
+              "y": 229,
+              "w": 232,
+              "h": 322,
+              "z": 0.78
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/ombra-scale-r1/r160/workshop-ruin-contatto.webp",
+              "x": 9,
+              "y": 515,
+              "w": 691,
+              "h": 61,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/workshop-ruin-roof.webp",
+              "x": 18,
+              "y": 15,
+              "w": 664,
+              "h": 310,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/workshop-ruin-side.webp",
+              "x": 447,
+              "y": 123,
+              "w": 238,
+              "h": 366,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/workshop-ruin-front.webp",
+              "x": 28,
+              "y": 116,
+              "w": 510,
+              "h": 373,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/workshop-ruin-base.webp",
+              "x": 15,
+              "y": 481,
+              "w": 669,
+              "h": 75,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/workshop-ruin-door.webp",
+              "x": 238,
+              "y": 227,
+              "w": 230,
+              "h": 319,
+              "z": 0.78
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "production",
+      "name": "Centrale della Penombra",
+      "description": "I condensatori producono energia e crediti Ombra dopo il restauro.",
+      "x": 29.2,
+      "y": 44.5,
+      "w": 18.5,
+      "h": 11.4,
+      "art": "art/ombra-scale-r1/r160/production-ruin-composito.webp",
+      "restoredArt": "art/ombra-scale-r1/r160/production-1-composito.webp",
+      "volume": {
+        "w": 700,
+        "h": 626,
+        "states": {
+          "1": [
+            {
+              "src": "art/ombra-scale-r1/r160/production-1-contatto.webp",
+              "x": 8,
+              "y": 559,
+              "w": 692,
+              "h": 67,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-1-roof.webp",
+              "x": 43,
+              "y": 16,
+              "w": 613,
+              "h": 360,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-1-side.webp",
+              "x": 518,
+              "y": 301,
+              "w": 161,
+              "h": 224,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-1-front.webp",
+              "x": 28,
+              "y": 307,
+              "w": 502,
+              "h": 218,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-1-base.webp",
+              "x": 17,
+              "y": 517,
+              "w": 665,
+              "h": 87,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-1-door.webp",
+              "x": 199,
+              "y": 247,
+              "w": 235,
+              "h": 356,
+              "z": 0.78
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/ombra-scale-r1/r160/production-ruin-contatto.webp",
+              "x": 2,
+              "y": 559,
+              "w": 698,
+              "h": 67,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-ruin-roof.webp",
+              "x": 34,
+              "y": 16,
+              "w": 646,
+              "h": 360,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-ruin-side.webp",
+              "x": 522,
+              "y": 301,
+              "w": 164,
+              "h": 224,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-ruin-front.webp",
+              "x": 25,
+              "y": 307,
+              "w": 509,
+              "h": 218,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-ruin-base.webp",
+              "x": 12,
+              "y": 517,
+              "w": 676,
+              "h": 87,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-ruin-door.webp",
+              "x": 197,
+              "y": 247,
+              "w": 238,
+              "h": 356,
+              "z": 0.78
+            }
+          ],
+          "2": [
+            {
+              "src": "art/ombra-scale-r1/r160/production-2-contatto.webp",
+              "x": 8,
+              "y": 559,
+              "w": 692,
+              "h": 67,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-2-roof.webp",
+              "x": 43,
+              "y": 16,
+              "w": 613,
+              "h": 360,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-2-side.webp",
+              "x": 518,
+              "y": 301,
+              "w": 161,
+              "h": 224,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-2-front.webp",
+              "x": 28,
+              "y": 307,
+              "w": 502,
+              "h": 218,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-2-base.webp",
+              "x": 17,
+              "y": 517,
+              "w": 665,
+              "h": 87,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-2-door.webp",
+              "x": 199,
+              "y": 247,
+              "w": 235,
+              "h": 356,
+              "z": 0.78
+            }
+          ],
+          "3": [
+            {
+              "src": "art/ombra-scale-r1/r160/production-3-contatto.webp",
+              "x": 2,
+              "y": 559,
+              "w": 698,
+              "h": 67,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-3-roof.webp",
+              "x": 35,
+              "y": 20,
+              "w": 641,
+              "h": 357,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-3-side.webp",
+              "x": 522,
+              "y": 303,
+              "w": 165,
+              "h": 223,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-3-front.webp",
+              "x": 21,
+              "y": 309,
+              "w": 513,
+              "h": 217,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-3-base.webp",
+              "x": 10,
+              "y": 518,
+              "w": 679,
+              "h": 86,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/production-3-door.webp",
+              "x": 196,
+              "y": 249,
+              "w": 239,
+              "h": 354,
+              "z": 0.78
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shop",
+      "name": "Mercato delle Candele",
+      "description": "I ceri illuminano i banchi delle carte e dei pacchetti Ombra.",
+      "x": 19.1,
+      "y": 64.3,
+      "w": 24,
+      "h": 11,
+      "art": "art/ombra-scale-r1/r160/shop-ruin-composito.webp",
+      "restoredArt": "art/ombra-scale-r1/r160/shop-1-composito.webp",
+      "volume": {
+        "w": 900,
+        "h": 880,
+        "states": {
+          "1": [
+            {
+              "src": "art/ombra-scale-r1/r160/shop-1-contatto.webp",
+              "x": 15,
+              "y": 785,
+              "w": 885,
+              "h": 95,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/shop-1-roof.webp",
+              "x": 28,
+              "y": 22,
+              "w": 843,
+              "h": 501,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/shop-1-side.webp",
+              "x": 630,
+              "y": 440,
+              "w": 241,
+              "h": 297,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/shop-1-front.webp",
+              "x": 28,
+              "y": 192,
+              "w": 625,
+              "h": 545,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/shop-1-base.webp",
+              "x": 28,
+              "y": 729,
+              "w": 843,
+              "h": 120,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/shop-1-door.webp",
+              "x": 209,
+              "y": 472,
+              "w": 354,
+              "h": 364,
+              "z": 0.78
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/ombra-scale-r1/r160/shop-ruin-contatto.webp",
+              "x": 4,
+              "y": 785,
+              "w": 896,
+              "h": 95,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/shop-ruin-roof.webp",
+              "x": 36,
+              "y": 23,
+              "w": 844,
+              "h": 491,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/shop-ruin-side.webp",
+              "x": 634,
+              "y": 440,
+              "w": 242,
+              "h": 297,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/shop-ruin-front.webp",
+              "x": 46,
+              "y": 192,
+              "w": 612,
+              "h": 545,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/shop-ruin-base.webp",
+              "x": 19,
+              "y": 729,
+              "w": 857,
+              "h": 120,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/shop-ruin-door.webp",
+              "x": 204,
+              "y": 472,
+              "w": 362,
+              "h": 364,
+              "z": 0.78
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "locks",
+      "name": "Sala dei Quattro Suggelli",
+      "description": "Quattro suggelli monumentali proteggono i premi. Inserisci il frammento Ombra, ruotalo e apri il baule.",
+      "x": 76.9,
+      "y": 55.1,
+      "w": 23.5,
+      "h": 13.3,
+      "art": "art/ombra-scale-r1/r160/locks-ruin-composito.webp",
+      "restoredArt": "art/ombra-scale-r1/r160/locks-1-composito.webp",
+      "volume": {
+        "w": 700,
+        "h": 625,
+        "states": {
+          "1": [
+            {
+              "src": "art/ombra-scale-r1/r160/locks-1-contatto.webp",
+              "x": 1,
+              "y": 558,
+              "w": 699,
+              "h": 67,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/locks-1-roof.webp",
+              "x": 35,
+              "y": 20,
+              "w": 646,
+              "h": 209,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/locks-1-side.webp",
+              "x": 467,
+              "y": 204,
+              "w": 222,
+              "h": 303,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/locks-1-front.webp",
+              "x": 26,
+              "y": 193,
+              "w": 449,
+              "h": 314,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/locks-1-base.webp",
+              "x": 10,
+              "y": 499,
+              "w": 648,
+              "h": 104,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/locks-1-door.webp",
+              "x": 135,
+              "y": 301,
+              "w": 287,
+              "h": 301,
+              "z": 0.78
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/ombra-scale-r1/r160/locks-ruin-contatto.webp",
+              "x": 1,
+              "y": 558,
+              "w": 699,
+              "h": 67,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/locks-ruin-roof.webp",
+              "x": 34,
+              "y": 18,
+              "w": 639,
+              "h": 209,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/locks-ruin-side.webp",
+              "x": 467,
+              "y": 203,
+              "w": 222,
+              "h": 304,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/locks-ruin-front.webp",
+              "x": 23,
+              "y": 191,
+              "w": 452,
+              "h": 316,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/locks-ruin-base.webp",
+              "x": 10,
+              "y": 499,
+              "w": 639,
+              "h": 104,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/locks-ruin-door.webp",
+              "x": 135,
+              "y": 300,
+              "w": 287,
+              "h": 302,
+              "z": 0.78
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "arena",
+      "name": "Arena del Corvo",
+      "description": "Il corvo di bronzo sovrasta la porta della sala dei duelli.",
+      "x": 69.5,
+      "y": 73.2,
+      "w": 48.5,
+      "h": 17.8,
+      "art": "art/ombra-scale-r1/r160/arena-ruin-composito.webp",
+      "restoredArt": "art/ombra-scale-r1/r160/arena-1-composito.webp",
+      "interior": "art/arena-mappa-interno.webp",
+      "restoredInterior": "art/arena-mappa-interno-restauro.webp",
+      "volume": {
+        "w": 960,
+        "h": 356,
+        "states": {
+          "1": [
+            {
+              "src": "art/ombra-scale-r1/r160/arena-1-contatto.webp",
+              "x": 24,
+              "y": 318,
+              "w": 877,
+              "h": 38,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/arena-1-roof.webp",
+              "x": 22,
+              "y": 12,
+              "w": 913,
+              "h": 212,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/arena-1-side.webp",
+              "x": 522,
+              "y": 176,
+              "w": 423,
+              "h": 135,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/arena-1-front.webp",
+              "x": 14,
+              "y": 162,
+              "w": 516,
+              "h": 149,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/arena-1-base.webp",
+              "x": 78,
+              "y": 303,
+              "w": 728,
+              "h": 41,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/arena-1-door.webp",
+              "x": 77,
+              "y": 62,
+              "w": 314,
+              "h": 282,
+              "z": 0.78
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/ombra-scale-r1/r160/arena-ruin-contatto.webp",
+              "x": 20,
+              "y": 318,
+              "w": 902,
+              "h": 38,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/arena-ruin-roof.webp",
+              "x": 27,
+              "y": 9,
+              "w": 903,
+              "h": 212,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/arena-ruin-side.webp",
+              "x": 521,
+              "y": 175,
+              "w": 423,
+              "h": 136,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/arena-ruin-front.webp",
+              "x": 15,
+              "y": 161,
+              "w": 514,
+              "h": 150,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/arena-ruin-base.webp",
+              "x": 79,
+              "y": 303,
+              "w": 753,
+              "h": 41,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/arena-ruin-door.webp",
+              "x": 78,
+              "y": 59,
+              "w": 313,
+              "h": 285,
+              "z": 0.78
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "salvage",
+      "name": "Casa del Custode",
+      "description": "Il paranco solleva le casse del deposito dal fondo della gola.",
+      "x": 19.2,
+      "y": 81.7,
+      "w": 25.2,
+      "h": 12.2,
+      "art": "art/ombra-scale-r1/r160/salvage-ruin-composito.webp",
+      "restoredArt": "art/ombra-scale-r1/r160/salvage-1-composito.webp",
+      "volume": {
+        "w": 700,
+        "h": 400,
+        "states": {
+          "1": [
+            {
+              "src": "art/ombra-scale-r1/r160/salvage-1-contatto.webp",
+              "x": 28,
+              "y": 358,
+              "w": 672,
+              "h": 42,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/salvage-1-roof.webp",
+              "x": 10,
+              "y": 13,
+              "w": 677,
+              "h": 221,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/salvage-1-side.webp",
+              "x": 392,
+              "y": 175,
+              "w": 297,
+              "h": 162,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/salvage-1-front.webp",
+              "x": 10,
+              "y": 62,
+              "w": 421,
+              "h": 275,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/salvage-1-base.webp",
+              "x": 31,
+              "y": 329,
+              "w": 658,
+              "h": 57,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/salvage-1-door.webp",
+              "x": 148,
+              "y": 162,
+              "w": 213,
+              "h": 221,
+              "z": 0.78
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/ombra-scale-r1/r160/salvage-ruin-contatto.webp",
+              "x": 7,
+              "y": 358,
+              "w": 693,
+              "h": 42,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/salvage-ruin-roof.webp",
+              "x": 10,
+              "y": 28,
+              "w": 646,
+              "h": 212,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/salvage-ruin-side.webp",
+              "x": 392,
+              "y": 183,
+              "w": 297,
+              "h": 156,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/salvage-ruin-front.webp",
+              "x": 10,
+              "y": 75,
+              "w": 421,
+              "h": 264,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/salvage-ruin-base.webp",
+              "x": 10,
+              "y": 331,
+              "w": 679,
+              "h": 55,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/salvage-ruin-door.webp",
+              "x": 148,
+              "y": 170,
+              "w": 213,
+              "h": 213,
+              "z": 0.78
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "landmark",
+      "name": "Castello della Soglia",
+      "description": "La galleria del castello si affaccia sulla gola.",
+      "x": 72.8,
+      "y": 39.3,
+      "w": 34.8,
+      "h": 18.1,
+      "art": "art/ombra-scale-r1/r160/landmark-ruin-composito.webp",
+      "restoredArt": "art/ombra-scale-r1/r160/landmark-1-composito.webp",
+      "interior": "art/landmark-sala0.webp",
+      "restoredInterior": "art/landmark-sala1.webp",
+      "volume": {
+        "w": 960,
+        "h": 385,
+        "states": {
+          "1": [
+            {
+              "src": "art/ombra-scale-r1/r160/landmark-1-contatto.webp",
+              "x": 15,
+              "y": 344,
+              "w": 945,
+              "h": 41,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/landmark-1-roof.webp",
+              "x": 53,
+              "y": 13,
+              "w": 856,
+              "h": 168,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/landmark-1-side.webp",
+              "x": 676,
+              "y": 132,
+              "w": 269,
+              "h": 193,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/landmark-1-front.webp",
+              "x": 16,
+              "y": 132,
+              "w": 685,
+              "h": 193,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/landmark-1-base.webp",
+              "x": 14,
+              "y": 317,
+              "w": 930,
+              "h": 55,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/landmark-1-door.webp",
+              "x": 289,
+              "y": 145,
+              "w": 344,
+              "h": 227,
+              "z": 0.78
+            }
+          ],
+          "ruin": [
+            {
+              "src": "art/ombra-scale-r1/r160/landmark-ruin-contatto.webp",
+              "x": 13,
+              "y": 344,
+              "w": 947,
+              "h": 41,
+              "z": 0,
+              "ground": true
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/landmark-ruin-roof.webp",
+              "x": 55,
+              "y": 13,
+              "w": 837,
+              "h": 167,
+              "z": -0.64
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/landmark-ruin-side.webp",
+              "x": 676,
+              "y": 132,
+              "w": 269,
+              "h": 193,
+              "z": -0.3
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/landmark-ruin-front.webp",
+              "x": 17,
+              "y": 132,
+              "w": 684,
+              "h": 193,
+              "z": 0.12
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/landmark-ruin-base.webp",
+              "x": 14,
+              "y": 317,
+              "w": 931,
+              "h": 52,
+              "z": 0.48
+            },
+            {
+              "src": "art/ombra-scale-r1/r160/landmark-ruin-door.webp",
+              "x": 289,
+              "y": 145,
+              "w": 344,
+              "h": 227,
+              "z": 0.78
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Vela della Notte I",
+      "x": 47.5,
+      "y": 40.5,
+      "description": "Sotto le mura del castello."
+    },
+    {
+      "name": "Vela della Notte II",
+      "x": 47.1,
+      "y": 46.6,
+      "description": "Al bivio dei condensatori."
+    },
+    {
+      "name": "Vela della Notte III",
+      "x": 38.3,
+      "y": 53,
+      "description": "Ai forni della bottega."
+    },
+    {
+      "name": "Vela della Notte IV",
+      "x": 46.5,
+      "y": 58.4,
+      "description": "Fra le lanterne dei tre suggelli."
+    },
+    {
+      "name": "Mosaico di Ombra I",
+      "x": 37.6,
+      "y": 64.2,
+      "description": "Sul sentiero dei banchi."
+    },
+    {
+      "name": "Mosaico di Ombra II",
+      "x": 36.3,
+      "y": 81.9,
+      "description": "Accanto al paranco."
+    },
+    {
+      "name": "Mosaico di Ombra III",
+      "x": 40.6,
+      "y": 87.6,
+      "description": "Ai piedi della scala del corvo."
+    },
+    {
+      "name": "Mosaico di Ombra IV",
+      "x": 36.5,
+      "y": 70,
+      "description": "A sinistra del portone."
+    },
+    {
+      "name": "Cervo di Bruma",
+      "x": 43.5,
+      "y": 76.8,
+      "description": "A destra del portone."
+    }
+  ],
+  "wideBackground": "art/ombra-scale-r1/largo.webp"
+}
