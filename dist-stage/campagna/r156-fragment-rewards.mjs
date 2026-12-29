@@ -73,13 +73,14 @@ function mount(config){const {city,dialog}=config;
   const [x,y,w]=cfg.positions[1];const ratio=decoded[1]?decoded[1].H/decoded[1].W:1,r=cfg.host.getBoundingClientRect();pack.style.setProperty('--x',x+'%');pack.style.setProperty('--y',(y-w*ratio*.46*(r.width/Math.max(1,r.height)))+'%');pack.style.setProperty('--w',Math.min(13,w*.57)+'%');
  }
  function refresh(){
-  if(dead)return;const current=isActive();
-  if(!current&&!busy()&&!visible(cfg.host)&&(opened.some(Boolean)||packReady)){opened=[false,false];packReady=false;for(let i=0;i<2;i++)if(decoded[i])paint(canvases[i],decoded[i],0);}
+  if(dead)return;const current=isActive();let retained=false;try{retained=!current&&!busy()&&!!cfg.retainDuringTravel?.();}catch{}
+  if(!current&&!retained&&!busy()&&!visible(cfg.host)&&(opened.some(Boolean)||packReady)){opened=[false,false];packReady=false;for(let i=0;i<2;i++)if(decoded[i])paint(canvases[i],decoded[i],0);}
   if(current!==was)was=current;
-  const show=current&&ready;layer.hidden=!show;
-  if(show)layer.dataset.r156FragmentRewards=city;else delete layer.dataset.r156FragmentRewards;
-  chests.forEach((b,i)=>{b.dataset.open=String(opened[i]);b.disabled=!show||busy();});
-  pack.hidden=!show||!packReady||!!overlay||working||receiving;pack.disabled=pack.hidden;position();
+  const show=(current||retained)&&ready;layer.hidden=!show;
+  if(current&&ready)layer.dataset.r156FragmentRewards=city;else delete layer.dataset.r156FragmentRewards;
+  if(retained&&ready)layer.dataset.r176Retained='true';else delete layer.dataset.r176Retained;
+  chests.forEach((b,i)=>{b.dataset.open=String(opened[i]);b.disabled=!current||!ready||busy();});
+  pack.hidden=!show||!packReady||!!overlay||working||receiving;pack.disabled=!current||pack.hidden;position();
  }
  const sizeObserver=new ResizeObserver(()=>position());
  function rebind(next){cfg=next;next.host.append(layer);sizeObserver.disconnect();sizeObserver.observe(next.host);position();refresh();}
@@ -131,8 +132,23 @@ function mount(config){const {city,dialog}=config;
  dialog.addEventListener('close',dispose,{once:true});
  rebind(cfg);
  function getAtlas(i){if(cfg.drawers?.[i])return cfg.drawers[i]();if(cfg.atlases?.[i])return atlas(key(city,i),cfg.atlases[i]);return manifest().then(m=>{const e=m?.cities?.[city];return atlas(key(city,i),e?{fw:e.frame[0],fh:e.frame[1],url0:new URL('r156-chest-art/'+e.files[0],base).href,url1:new URL('r156-chest-art/'+e.files[1],base).href}:null);});}
- Promise.all([styles(),...chests.map((_,i)=>getAtlas(i))]).then(([,a,b])=>{if(dead)return;decoded[0]=a;decoded[1]=b;for(let i=0;i<2;i++)paint(canvases[i],decoded[i],0);ready=true;position();refresh();}).catch(()=>{if(!dead){layer.dataset.r156AssetError='true';refresh();}});
+ const visualReady=Promise.all([styles(),...chests.map((_,i)=>getAtlas(i))]).then(([,a,b])=>{if(dead)return false;decoded[0]=a;decoded[1]=b;for(let i=0;i<2;i++)paint(canvases[i],decoded[i],0);ready=true;position();refresh();return true;}).catch(()=>{if(!dead){layer.dataset.r156AssetError='true';refresh();}return false;});
  function reset(){if(busy())return false;opened=[false,false];packReady=false;for(let i=0;i<2;i++)if(decoded[i])paint(canvases[i],decoded[i],0);refresh();return true;}
- const api=Object.freeze({refresh,dispose,busy,rebind,reset});return api;
+ const api=Object.freeze({refresh,dispose,busy,rebind,reset,whenReady:()=>visualReady});return api;
 }
 export function mountFragmentRewards(config){if(!config?.dialog||!config.host||!config.active||!TITLES[config.city]||!Array.isArray(config.positions)||config.positions.length!==2)return null;const prev=sessions.get(config.dialog);if(prev){prev.rebind(config);return prev;}const api=mount(config);sessions.set(config.dialog,api);return api;}
+
+/* R176: registered camera art only. Native reward state remains the sole authority. */
+export async function prepareFragmentRewardArt(city){const [,a,b]=await Promise.all([styles(),fragmentChestAtlas(city,0),fragmentChestAtlas(city,1)]);return [a,b];}
+export function captureRegisteredLanding(background,root,selectors,matchViewport=false){
+ const rect=root.getBoundingClientRect(),scale=Math.min(2.2,1100/Math.max(1,rect.width),1800/Math.max(1,rect.height)),W=matchViewport?Math.round(rect.width*scale):background.naturalWidth,H=matchViewport?Math.round(rect.height*scale):background.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;
+ if(!W||!H||!rect.width||!rect.height)throw Error('Landing art not ready');const g=c.getContext('2d');g.drawImage(background,0,0,W,H);const poses=[];
+ for(const n of root.querySelectorAll(selectors)){if(n.closest('[hidden]'))continue;const r=n.getBoundingClientRect();if(!r.width||!r.height)continue;const cs=getComputedStyle(n),tag=n.tagName;let x=(r.left-rect.left)*W/rect.width,y=(r.top-rect.top)*H/rect.height,w=r.width*W/rect.width,h=r.height*H/rect.height;
+  if(tag==='CANVAS'||tag==='IMG'){const iw=n.naturalWidth||n.width,ih=n.naturalHeight||n.height;if(!iw||!ih)continue;
+   if(tag==='IMG'&&cs.objectFit==='contain'){const z=Math.min(r.width/iw,r.height/ih),nw=iw*z*W/rect.width,nh=ih*z*H/rect.height;const pos=cs.objectPosition.split(' '),ax=parseFloat(pos[0])/100,ay=parseFloat(pos[1])/100;x+=(w-nw)*(Number.isFinite(ax)?ax:.5);y+=(h-nh)*(Number.isFinite(ay)?ay:.5);w=nw;h=nh;}
+   g.save();g.globalAlpha=Math.min(1,Math.max(0,Number(cs.opacity)||0));if(tag==='CANVAS'){g.shadowColor='#17121388';g.shadowBlur=W*.004;g.shadowOffsetY=H*.002;}g.drawImage(n,x,y,w,h);g.restore();poses.push(tag==='CANVAS'?n.dataset.frame||n.dataset.progress||'canvas':'img');
+  }else if(n.textContent.trim()){g.save();g.font=cs.fontWeight+' '+(parseFloat(cs.fontSize)*H/rect.height)+'px '+cs.fontFamily;g.fillStyle=cs.color;g.textAlign='center';g.textBaseline='middle';g.shadowColor='#1b1210';g.shadowBlur=W*.004;g.fillText(n.textContent.trim(),x+w/2,y+h/2);g.restore();poses.push('letter');}
+ }
+ c.dataset.r176Pose=poses.join(',');return c;
+}
+export async function registeredLandingImage(canvas){const im=new Image();im.dataset.r176Pose=canvas.dataset.r176Pose||'';im.src=canvas.toDataURL('image/png');await im.decode();return im;}

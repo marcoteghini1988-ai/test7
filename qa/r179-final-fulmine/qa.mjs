@@ -223,7 +223,7 @@ try{
  try{
  await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:2,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
  await goCity(city,true);await dismissGreeting();await closeMapIfOpen();
- await safeTap('button.edificio[data-edificio=workshop]',30000);await sleep(700);
+ if(city==='fulmine'){await fixturePrepare(city,'hangar',rec);await selectBuilding(city,'hangar');}else await safeTap('button.edificio[data-edificio=workshop]',30000);await sleep(700);
  let open=await rect('dialog.officina-urbana-staging[open]');if(!open){await safeTap('button.enter',20000);}
  await wait(()=>rect('#inside:not([hidden]) #stage'),'actual optical workshop',45000);
  // The stock workshop's initial active bay is Supporto; honor saved state if different.

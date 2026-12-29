@@ -20,6 +20,6 @@ export function profilo(slug){
  const p=profiles[slug];
  if(!p)return null;
  return {...p,models:[p.boss==null?null:art+'character-art-compact/boss-character-'+p.boss+'.glb',motherModel(p.mother)],airborne:airborne(p.mother),
- bossArt:p.boss==null?null:new URL('bosses-r153/boss-'+p.boss+'-standing.webp',import.meta.url).href,
- portrait:p.boss==null?null:new URL('bosses-r153/boss-'+p.boss+'-portrait.webp',import.meta.url).href};
+ bossArt:p.boss==null?null:new URL(p.boss===3?'bosses-r153/boss-3-standing-idle-r179.webp':p.boss===7?'bosses-r153/boss-7-standing-idle-r179.webp':'bosses-r153/boss-'+p.boss+'-standing.webp',import.meta.url).href,
+ portrait:p.boss==null?null:new URL(p.boss===3?'bosses-r153/boss-3-portrait-hd-r179.webp':p.boss===7?'bosses-r153/boss-7-portrait-hd-r179.webp':p.boss===6?'bosses-r153/boss-6-portrait-hd-r179.webp':'bosses-r153/boss-'+p.boss+'-portrait.webp',import.meta.url).href};
 }

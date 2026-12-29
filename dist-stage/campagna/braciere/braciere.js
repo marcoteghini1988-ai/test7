@@ -30,9 +30,9 @@ if(window.__eclissiStageStorage!==true)return;
 const media=new URL('./',document.currentScript.src), root=document.querySelector('#app');
 const key='eclissi.collaudo.fuoco.braciere.v1', title='Braciere delle Sette Fiamme', reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const guardians=[
- {name:'Aren',role:'Custode delle Braci',line:'Io custodisco i primi due bracieri. Supera la mia prova: il loro fuoco tornerà vivo.'},
- {name:'Calda',role:'Custode delle Fucine',line:'Hai risvegliato le prime due fiamme. Le prossime sono affidate a me. Dimostra di saper dominare il calore.'},
- {name:'Teren',role:'Custode del Braciere',line:'Quattro fiamme sono pronte. Se superi anche la mia prova, tutte e sei ti indicheranno la terrazza della settima fiamma, dove custodiamo la gemma.'}
+ {name:'Aren',role:'Custode delle Braci',line:'Custodisco le prime due fiamme del braciere. Supera la mia prova e si placheranno.'},
+ {name:'Calda',role:'Custode delle Fucine',line:'Le prime fiamme si sono placate. Le prossime sono affidate a me. Dimostra di saper dominare il calore.'},
+ {name:'Teren',role:'Custode del Braciere',line:'Quattro fiamme si sono placate. Se superi anche la mia prova, il braciere svelerà ciò che custodisce.'}
 ];
 const url=n=>new URL('arte/'+n+'.webp',media).href;
 const node=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt)a.textContent=txt;return a;};
@@ -97,63 +97,85 @@ function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,pre
 let opened=false;
 function open({onClose}={}){
  if(opened||!root)return false;opened=true;
- /* R11 Braciere */ let won=read(), replay=false;
- let active=-1,phase='hall',busy=false,closed=false,wait=0,dialogue=false,held=false;
- const d=node('dialog','braciere-scene');d.id='braciere-della-soglia';d.setAttribute('aria-label',title);
- const world=node('div','braciere-world'),canvas=node('div','braciere-canvas'), base=img('braciere-fondo','sala'), secret=img('braciere-fondo braciere-segreta','segreta');
- const hall=node('div','braciere-hall-r11'), terrace=node('div','braciere-terrace-r11');
- const flames=Array.from({length:6},(_,i)=>{const f=node('div','braciere-fiamma-r11');f.dataset.i=i;f.setAttribute('aria-hidden','true');return f;});
- const actorDimensions=[[259,722],[281,723],[342,716]];
- const actors=[];
+ let won=read(),replay=false;
+ let active=-1,phase=won.size===3?'secret':'hall',busy=false,closed=false,wait=0,dialogue=false,held=false,serial=0;
+ const d=node('dialog','braciere-scene braciere-r172');d.id='braciere-della-soglia';d.setAttribute('aria-label',title);
+ const world=node('div','braciere-world'),canvas=node('div','braciere-canvas'),hall=node('div','braciere-hall-r11 braciere-hall-r172');
+ const base=img('braciere-fondo','r172-hall'),recess=img('braciere-recess-r172','r172-brazier-recess'),openDoor=img('braciere-open-r172','r172-brazier-open'),hatch=node('div','braciere-hatch-r172');const doorLeft=img('braciere-leaf-r172 braciere-leaf-left','r172-brazier-door-left'),doorRight=img('braciere-leaf-r172 braciere-leaf-right','r172-brazier-door-right');hatch.append(doorLeft,doorRight);
+ const fire=node('div','braciere-fires-r172');fire.setAttribute('aria-hidden','true');
+ const flames=Array.from({length:7},(_,i)=>{const f=img('braciere-fiamma-r172','r172-flame');f.dataset.i=i;f.setAttribute('aria-hidden','true');fire.append(f);return f;});
+ const actors=[],frames=[];
+ const poses=['idle','profile','front'];
+ const preload=source=>{const a=new Image();a.decoding='async';a.src=source;return a.decode().then(()=>true,()=>false);};
+ const artReady=[];
  guardians.forEach((g,i)=>{
-  const a=btn('braciere-custode','Parla con '+g.name);a.dataset.i=i;const [w,h]=actorDimensions[i],figure=img('braciere-figura',reduce.matches?'custode-'+(i+1):'r163-custode-'+(i+1)+'-motion');figure.dataset.r158NativeHd=w+'x'+h;figure.loading='eager';a.style.setProperty('--r158-aspect',w+'/'+h);a.append(figure);actors.push(a);
+  const a=btn('braciere-custode','Parla con '+g.name);a.dataset.i=i;
+  const figure=img('braciere-figura','r172-custode-'+(i+1)+'-idle');figure.loading='eager';figure.dataset.r172Pose='idle';a.append(figure);actors.push(a);
+  const uses=Object.fromEntries(poses.map(p=>[p,url('r172-custode-'+(i+1)+'-'+p)]));frames.push({figure,uses});for(const source of Object.values(uses))artReady.push(preload(source));
  });
- const entry=btn('braciere-varco','Avvicinati al braciere','Raggiungi il braciere');
- const status=node('p','r170-landmark-status');status.setAttribute('role','status');
- hall.append(base,...flames,...actors,entry);terrace.append(secret);canvas.append(hall,terrace);world.append(canvas);
- const top=node('header','braciere-top'),heading=node('h2','',title); const retry=btn('braciere-btn braciere-replay-r11','Ripeti la sequenza nel collaudo','Riprova');
+ [base,recess,openDoor,doorLeft,doorRight,...flames].forEach(a=>artReady.push(preload(a.src)));
+ let artPrepared=Promise.allSettled(artReady);
+ const status=node('p','r170-landmark-status r172-a11y-status');status.setAttribute('role','status');
+ hall.append(base,recess,openDoor,hatch,fire,...actors);canvas.append(hall);world.append(canvas);
+ const top=node('header','braciere-top'),heading=node('h2','',title),retry=btn('braciere-btn braciere-replay-r11','Ripeti la sequenza nel collaudo','Riprova');
  const exit=btn('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');
  exit.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';top.append(exit,heading,retry);
  const dialogueBox=node('section','fa-speech braciere-vignetta');dialogueBox.setAttribute('aria-label','Incontro con il custode');
- const portrait=img('fa-speech-portrait braciere-ritratto','ritratto-1'), speech=node('div','fa-speech-copy braciere-testo');
+ const portrait=img('fa-speech-portrait braciere-ritratto','ritratto-1'),speech=node('div','fa-speech-copy braciere-testo');
  const speaker=node('h3'),role=node('small'),line=node('p','fa-quote');
  const challenge=btn('braciere-btn','Sfida il custode senza duello nel collaudo','Sfida'),dismiss=btn('braciere-btn braciere-alt','Chiudi dialogo','Chiudi');
  const opts=node('div','braciere-opzioni');opts.append(challenge,dismiss);speech.append(speaker,role,line,opts);dialogueBox.append(portrait,speech);
  d.append(world,top,dialogueBox,status);document.body.append(d);
  const pair=r170Pair({city:'fuoco',gemTitle:'Gemma Fuoco',clueTitle:'Indizio 8 · Terra',media,dialog:d,status,visible:()=>phase==='secret',ready:()=>phase==='secret'&&!busy&&!dialogue&&won.size===3,preview:()=>replay,fx:()=>fx.play('gem')});
- terrace.append(pair.group);
+ hall.append(pair.group);
  let hudObserver=null;
  try{
   const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;
   if(hdr&&frame){const resize=()=>d.style.setProperty('--braciere-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');hudObserver=new ResizeObserver(resize);hudObserver.observe(hdr);hudObserver.observe(frame);resize();}
  }catch{}
  const fx=audio();
+ const delay=ms=>new Promise(resolve=>{wait=setTimeout(resolve,reduce.matches?25:ms);});
+ function setPose(i,p){const f=frames[i];f.figure.src=f.uses[p];f.figure.dataset.r172Pose=p;actors[i].dataset.pose=p;}
+ async function turn(i,front,token){
+  await artPrepared;if(closed||token!==serial)return false;
+  setPose(i,'profile');await delay(145);if(closed||token!==serial)return false;
+  setPose(i,front?'front':'idle');await delay(145);return !closed&&token===serial;
+ }
  function render(){
   d.dataset.fase=phase;d.dataset.vinti=String(won.size);d.dataset.incontro=busy?'movimento':dialogue?'dialogo':'libero';
-  hall.hidden=phase==='secret';terrace.hidden=phase==='hall';
-  actors.forEach((a,i)=>{a.hidden=phase==='secret';a.disabled=busy||dialogue||held||phase!=='hall'||won.has(i)||i!==won.size;a.dataset.active=String(i===won.size&&phase==='hall'&&!dialogue&&!busy);a.dataset.defeated=String(won.has(i));a.setAttribute('aria-label',guardians[i].name+(won.has(i)?', prova superata':i===won.size?', Sfida':', custode in attesa'));});
-  flames.forEach((f,i)=>f.dataset.active=String(Math.floor(i/2)<won.size));
-  entry.hidden=phase!=='hall'||won.size!==3||busy;
+  d.dataset.r172Hatch=phase==='hall'?'closed':phase==='approach'?'opening':'open';
+  actors.forEach((a,i)=>{a.disabled=busy||dialogue||held||phase!=='hall'||won.has(i)||i!==won.size;a.dataset.active=String(i===won.size&&phase==='hall'&&!dialogue&&!busy);a.dataset.defeated=String(won.has(i));a.setAttribute('aria-label',guardians[i].name+(won.has(i)?', prova superata':i===won.size?', Sfida':', custode in attesa'));});
+  flames.forEach((f,i)=>{f.dataset.active=String(won.size<3&&i>=won.size*2);});
   retry.hidden=busy||dialogue||held||won.size===0;
   dialogueBox.hidden=!dialogue;pair.refresh();
  }
- function talk(i){
+ async function talk(i){
   if(closed||busy||dialogue||won.has(i)||i!==won.size||phase!=='hall')return;
-  active=i;dialogue=true;const g=guardians[i];speaker.textContent=g.name;role.textContent=g.role;line.textContent=g.line;portrait.src=url('ritratto-'+(i+1));render();challenge.focus({preventScroll:true});
+  active=i;busy=true;const token=++serial;render();
+  if(!await turn(i,true,token))return;
+  busy=false;dialogue=true;const g=guardians[i];speaker.textContent=g.name;role.textContent=g.role;line.textContent=g.line;portrait.src=url('ritratto-'+(i+1));render();challenge.focus({preventScroll:true});
  }
- actors.forEach((a,i)=>a.onclick=()=>{if(i===won.size)talk(i)});
- dismiss.onclick=()=>{dialogue=false;active=-1;render();};
- challenge.onclick=()=>{if(!dialogue||active!==won.size||won.has(active))return;
-  const i=active;dialogue=false;busy=true;render();
-  wait=setTimeout(()=>{if(closed)return;won.add(i);window.__eclissiR82Local.play(d,"flame",reduce.matches?.12:1.3);if(!replay)persist(won);active=-1;render();
-   wait=setTimeout(()=>{if(closed)return;busy=false;render();(won.size===3?entry:actors[won.size]).focus({preventScroll:true});},reduce.matches?25:1300);
-  },reduce.matches?25:250);
+ actors.forEach((a,i)=>a.onclick=()=>{if(i===won.size)void talk(i)});
+ dismiss.onclick=async()=>{if(!dialogue||active<0)return;const i=active,token=++serial;dialogue=false;busy=true;render();if(!await turn(i,false,token))return;active=-1;busy=false;render();actors[i].focus({preventScroll:true});};
+ async function openHatch(token){
+  if(closed||token!==serial||won.size!==3)return;
+  phase='approach';render();
+  window.__eclissiR82Local.play(d,'gate',reduce.matches?.12:1.75,.45);
+  await delay(1550);if(closed||token!==serial)return;
+  phase='secret';busy=false;render();pair.reveal();pair.focus();
+ }
+ challenge.onclick=async()=>{
+  if(!dialogue||active!==won.size||won.has(active))return;
+  const i=active,token=++serial;dialogue=false;busy=true;render();
+  await delay(250);if(closed||token!==serial)return;
+  won.add(i);window.__eclissiR82Local.play(d,'flame',reduce.matches?.12:1.3);if(!replay)persist(won);render();
+  if(!await turn(i,false,token))return;
+  active=-1;await delay(650);if(closed||token!==serial)return;
+  if(won.size===3){await openHatch(token);return;}
+  busy=false;render();actors[won.size].focus({preventScroll:true});
  };
- entry.onclick=()=>{if(won.size!==3||busy||phase!=='hall')return;busy=true;phase='approach';if(!reduce.matches)window.__eclissiR82Local.play(d,'stairs',2.05,.38);render();
-  wait=setTimeout(()=>{if(closed)return;phase='secret';busy=false;render();pair.reveal();pair.focus();},reduce.matches?30:2050);
- };
- retry.onclick=()=>{if(busy||dialogue||held)return;replay=true;won=new Set();phase='hall';active=-1;pair.resetPreview();render();actors[0].focus({preventScroll:true});};
- function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);hudObserver?.disconnect();fx.end();d.close();d.remove();onClose?.();}
+ retry.onclick=()=>{if(busy||dialogue||held)return;serial++;replay=true;won=new Set();phase='hall';active=-1;for(let i=0;i<actors.length;i++)setPose(i,'idle');pair.resetPreview();render();actors[0].focus({preventScroll:true});};
+ function close(){if(closed)return;closed=true;serial++;opened=false;clearTimeout(wait);hudObserver?.disconnect();fx.end();d.close();d.remove();onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(dialogue)dismiss.click();else close();});
  d.showModal();render();exit.focus({preventScroll:true});return true;
 }

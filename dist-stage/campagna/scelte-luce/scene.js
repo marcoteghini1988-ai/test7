@@ -383,6 +383,8 @@ const EclissiTravelR7=(()=>{
   await ready([upper,lower,flight,destination,...(turnStart?[turnStart]:[])]);if(!valid())return false;
   if(![upper,lower,flight,destination].every(im=>im?.naturalWidth)){if(valid())onFinish?.();return true;}
   const view=sheet(host),ctx=view.ctx;if(!ctx){view.remove();if(valid())onFinish?.();return false;}
+  view.layer.style.visibility='hidden';view.c.dataset.r174Props=lower.dataset?.r174Props||'';view.c.dataset.r174Pose=lower.dataset?.r174Pose||'';
+  const reveal=()=>{view.layer.style.visibility='visible';view.c.dataset.r174FirstFrame='true';};
   const hatch=mouth.map(([x,y])=>[x/1024,y/1536]);
   const stair=city==='fulmine'?[[.015,.15],[.385,.145],[.337,.44],[.245,.72],[.015,.73]]:[[.005,.10],[.27,.10],[.29,.50],[.25,.66],[0,.66]];
   const entrance=up?stair:hatch,vanish=up?[.50,city==='fulmine'?.36:.29]:[.50,.49];
@@ -391,7 +393,7 @@ const EclissiTravelR7=(()=>{
    function complete(ok){delete host.dataset.journeyProgress;delete host.dataset.r10Route;view.remove();if(ok&&valid())onFinish?.();resolve(ok);}
    function tick(now){
     if(!valid()){complete(false);return;}if(startTime===null){startTime=now;/* R84 HFL actual stair phase cue from runtime */}
-    const turnMs=up&&turnStart?.naturalWidth?380:0,elapsed=now-startTime,[W,H]=view.size();if(elapsed<turnMs){const a=smooth(elapsed/turnMs);ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;r10drawFit(ctx,turnStart,W,H,r10fit(host,turnStart,city,false,W,H));ctx.globalAlpha=a;r10drawFit(ctx,lower,W,H,r10fit(host,lower,city,false,W,H));ctx.globalAlpha=1;requestAnimationFrame(tick);return;}const t=clamp((elapsed-turnMs)/duration);
+    const turnMs=up&&turnStart?.naturalWidth?380:0,elapsed=now-startTime,[W,H]=view.size();if(elapsed<turnMs){const a=smooth(elapsed/turnMs),p=r10fit(host,turnStart,city,false,W,H),q=r10fit(host,lower,city,false,W,H),fit=Object.fromEntries(['x','y','w','h'].map(k=>[k,p[k]+(q[k]-p[k])*a]));ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;r10drawFit(ctx,turnStart,W,H,fit);ctx.globalAlpha=a;r10drawFit(ctx,lower,W,H,fit);ctx.globalAlpha=1;reveal();requestAnimationFrame(tick);return;}const t=clamp((elapsed-turnMs)/duration);
     const start=up?lower:upper, startFit=r10fit(host,start,city,!up,W,H), flightFit=r10flightFit(flight,W,H);
     const endFit=up?r10flightFit(destination,W,H):r10fit(host,destination,city,false,W,H);
     ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
@@ -413,7 +415,7 @@ const EclissiTravelR7=(()=>{
      r30step(ctx,flight,flightFit,W,H,1,up,vanish);r30blend(ctx,destination,endFit,q);
      host.dataset.r10Route=up?'emerge-opposite-wall':'arrive-pedestal';
     }
-    if(t>=.28&&t<=.82&&t-r104Previous<.12&&[.325,.415,.505,.595,.685,.775].some(k=>r104Previous<k&&t>=k))window.__eclissiR104Foley?.play(host,up?'step-up':'step-down',.23,.9);r104Previous=t;host.dataset.journeyProgress=String(Math.round(t*100));if(t<1)requestAnimationFrame(tick);else complete(true);
+    if(t>=.28&&t<=.82&&t-r104Previous<.12&&[.325,.415,.505,.595,.685,.775].some(k=>r104Previous<k&&t>=k))window.__eclissiR104Foley?.play(host,up?'step-up':'step-down',.23,.9);r104Previous=t;host.dataset.journeyProgress=String(Math.round(t*100));reveal();if(t<1)requestAnimationFrame(tick);else complete(true);
    }
    requestAnimationFrame(tick);
   });
@@ -640,12 +642,12 @@ async function open({onClose,onError}={}){
    };
    const observer=new ResizeObserver(resizeBelow);observer.observe(el);
    el.addEventListener('close',()=>observer.disconnect(),{once:true});
-   const result=el._cellar={layer,picture,travelPicture,stairs,fragment,resizeBelow,rewards:null};
+   const result=el._cellar={layer,view,picture,travelPicture,stairs,fragment,resizeBelow,rewards:null};
    // R156 final fragment-room treasure; no change to the letter chests.
    void import(new URL('../r156-fragment-rewards.mjs',base).href).then(m=>{if(!closing&&el.isConnected){result.rewards=m.mountFragmentRewards({city:'luce',dialog:el,host:view,positions:[[28, 78, 18], [72, 78, 18]],active:()=>mode==='underground'&&s.unlocked&&!layer.hidden&&!layer.inert});result.rewards?.refresh();}}).catch(console.warn);
    return result;
   }
-  function fragmentCollected(){try{return localStorage.getItem('eclissi.collaudo.luce.frammento-quarto.v1')==='trovato';}catch{return false;}}
+  function fragmentCollected(){try{return ['trovato','usato'].includes(localStorage.getItem('eclissi.collaudo.luce.frammento-quarto.v1'));}catch{return false;}}
   function collectFragment(){
    if(mode!=='underground'||fragmentCollected()||el._cellar?.rewards?.busy())return;
    try{
@@ -654,22 +656,56 @@ async function open({onClose,onError}={}){
     toast('Frammento speciale di Luce raccolto.');
    }catch{toast('Impossibile salvare il frammento. Riprova.');}
   }
+  function r174Props(c){
+   const rect=c.view.getBoundingClientRect(),W=c.picture.naturalWidth,H=c.picture.naturalHeight,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+   if(!rect.width||!rect.height||!W||!H)throw Error('Sotterraneo non misurabile');
+   const g=cv.getContext('2d');let props=[],poses=[];
+   const project=(n,kind)=>{if(!n||n.closest('[hidden]'))return;const r=n.getBoundingClientRect();if(!r.width||!r.height)return;
+    const iw=n.naturalWidth||n.width,ih=n.naturalHeight||n.height;if(!iw||!ih)return;
+    let x=(r.left-rect.left)*W/rect.width,y=(r.top-rect.top)*H/rect.height,w=r.width*W/rect.width,h=r.height*H/rect.height;
+    if(n.tagName==='IMG'&&getComputedStyle(n).objectFit==='contain'){const z=Math.min(w/iw,h/ih),nw=iw*z,nh=ih*z;x+=(w-nw)/2;y+=(h-nh)/2;w=nw;h=nh;}
+    g.save();if(kind==='fragment'){g.shadowColor='#fff3ae';g.shadowBlur=W*.015;}else if(kind==='chest'){g.shadowColor='#17121388';g.shadowOffsetY=H*.002;g.shadowBlur=W*.004;}
+    g.drawImage(n,x,y,w,h);g.restore();props.push(kind);poses.push(kind==='chest'?n.dataset.frame:kind);
+   };
+   for(const n of c.view.querySelectorAll('.r156-fragment-chest canvas[data-frame]'))project(n,'chest');
+   for(const n of c.view.querySelectorAll('.r156-fragment-pack img'))project(n,'pack');
+   if(!fragmentCollected())project(c.fragment.querySelector('img'),'fragment');
+   return {cv,props,poses};
+  }
+  async function r174Plate(bg,props){
+   await bg.decode();const cv=document.createElement('canvas');cv.width=bg.naturalWidth;cv.height=bg.naturalHeight;
+   const g=cv.getContext('2d');g.drawImage(bg,0,0);g.drawImage(props.cv,0,0,cv.width,cv.height);
+   const im=new Image();if(bg.dataset.r105Cellar==='true')im.dataset.r105Cellar='true';im.dataset.r174Props=props.props.join(',');im.dataset.r174Pose=props.poses.join(',');im.src=cv.toDataURL('image/png');await im.decode();return im;
+  }
+  async function r174PrepareArrival(c){
+   // Give the native reward renderer time to decode its actual canvases;
+   // no credits, letters or cards are granted during preparation.
+   const end=performance.now()+15000;let rewardLayer;
+   while(!closing&&performance.now()<end){rewardLayer=c.view.querySelector('.r156-fragment-rewards');if(c.rewards&&rewardLayer?.querySelectorAll('canvas[data-frame]').length===2)break;await new Promise(r=>setTimeout(r,60));}
+   if(closing||!rewardLayer||rewardLayer.querySelectorAll('canvas[data-frame]').length!==2)throw Error('Forzieri non pronti');
+   if(!fragmentCollected())await c.fragment.querySelector('img').decode();
+   c.rewards.refresh();const was={hidden:c.layer.hidden,inert:c.layer.inert,visibility:c.layer.style.visibility,rewards:rewardLayer.hidden,fragment:c.fragment.hidden};
+   try{c.layer.style.visibility='hidden';c.layer.inert=true;c.layer.hidden=false;c.resizeBelow();rewardLayer.hidden=false;c.fragment.hidden=fragmentCollected();
+    const p=r174Props(c);if(p.props.filter(x=>x==='chest').length!==2)throw Error('Forzieri non misurabili');return await r174Plate(c.picture,p);
+   }finally{rewardLayer.hidden=was.rewards;c.fragment.hidden=was.fragment;c.layer.hidden=was.hidden;c.layer.inert=was.inert;c.layer.style.visibility=was.visibility;}
+  }
   async function descend(){
    if(!s.unlocked||mode!=='owner'||closing||Number(r8Hatch.dataset.progress)!==1)return;
-   mode='descend';update();const c=cellar();
-   try{await c.picture.decode();}catch{if(!closing){mode='owner';update();hatch.focus();toast('Non riesco ad aprire il sotterraneo. Riprova.');}return;}
+   mode='descend';update();const c=cellar();let arrival;
+   try{await c.picture.decode();arrival=await r174PrepareArrival(c);}catch{if(!closing){mode='owner';update();hatch.focus();toast('Non riesco ad aprire il sotterraneo. Riprova.');}return;}
    if(closing)return;
    world.inert=true;footer.hidden=true;exit.hidden=true;
-   await EclissiTravelR7.stairs10({host:el,upper:await r134Travel(),lower:c.picture,style:'light',city:'luce',mouth:[[253,1172],[755,1172],[841,1410],[176,1410]],flight:r10Flights.down,up:false,valid:()=>!closing&&el.isConnected,onFinish:()=>{
+   await EclissiTravelR7.stairs10({host:el,upper:await r134Travel(),lower:arrival,style:'light',city:'luce',mouth:[[253,1172],[755,1172],[841,1410],[176,1410]],flight:r10Flights.down,up:false,valid:()=>!closing&&el.isConnected,onFinish:()=>{
     c.fragment.hidden=fragmentCollected();c.layer.hidden=false;c.resizeBelow();
     el.dataset.cellar='open';title.querySelector('h2').textContent='Sotterraneo';mode='underground';c.rewards?.refresh();c.stairs.focus({preventScroll:true});
    }});
   }
   async function ascend(){
    if(mode!=='underground'||closing||el._cellar?.rewards?.busy())return;
-   const c=cellar();mode='ascend';c.layer.inert=true;c.rewards?.refresh();
-   await EclissiTravelR7.stairs10({host:el,upper:await r134Travel(),lower:c.travelPicture,turnStart:c.picture,style:'light',city:'luce',mouth:[[253,1172],[755,1172],[841,1410],[176,1410]],flight:r10Flights.up,landing:r10Flights.landing,up:true,valid:()=>!closing&&el.isConnected,onFinish:()=>{
-    delete el.dataset.cellar;c.layer.hidden=true;c.layer.inert=false;exit.hidden=false;
+   const c=cellar();let props;try{props=r174Props(c)}catch{toast('Non riesco ad aprire le scale. Riprova.');return;}mode='ascend';c.layer.inert=true;
+   let lower,turnStart;try{[lower,turnStart]=await Promise.all([r174Plate(c.travelPicture,props),r174Plate(c.picture,props)])}catch{mode='underground';c.layer.inert=false;c.rewards?.refresh();toast('Non riesco ad aprire le scale. Riprova.');return;}
+   await EclissiTravelR7.stairs10({host:el,upper:await r134Travel(),lower,turnStart,style:'light',city:'luce',mouth:[[253,1172],[755,1172],[841,1410],[176,1410]],flight:r10Flights.up,landing:r10Flights.landing,up:true,valid:()=>!closing&&el.isConnected,onFinish:()=>{
+    delete el.dataset.cellar;c.layer.hidden=true;c.layer.inert=false;c.rewards?.refresh();exit.hidden=false;
     title.querySelector('h2').textContent='Sala delle Scelte';showRearLanding();
    }});
   }
