@@ -2,9 +2,9 @@
    native motion captures as Voltèra; localized original appearance, no
    skeletal cutouts or frame stretching. Economy remains native. */
 const base=new URL('./r134-crew/',import.meta.url);
-const luceHDBase=new URL('../r158-luce-hd/',base);
+const luceHDBase=new URL('../r161-central-detail/luce/',base);
 const luceHD=await (new URL(location.href).searchParams.get('c')==='luce'?Promise.all(['mira','ennio'].map(rig=>fetch(new URL('motion-'+rig+'.json',luceHDBase)).then(r=>{if(!r.ok)throw Error('Registro Luce HD');return r.json()}))).then(([mira,ennio])=>({mira,ennio})).catch(()=>null):Promise.resolve(null));
-const acquaBase=new URL('../r157-acqua-crew/',base);
+const acquaBase=new URL('../r161-central-detail/acqua/',base);
 const acquaHD=await (/(?:[?&](?:c|city|slug)=acqua(?:&|$))|acqua/i.test(location.search+location.pathname)?Promise.all(['mira','ennio'].map(rig=>fetch(new URL('motion-'+rig+'.json',acquaBase)).then(r=>{if(!r.ok)throw Error('Registro Acqua HD');return r.json()}))).then(([mira,ennio])=>({mira,ennio})).catch(()=>null):Promise.resolve(null));
 const meta=await fetch(new URL('motion.json',base)).then(r=>{if(!r.ok)throw Error('Registro movimenti della centrale');return r.json()});
 // R151: Mira complete, fixed-scale native rotational rig only.
@@ -12,7 +12,7 @@ const r151Motion={"tips":{"work":[[74.434,107.018],[74.433,107.018],[74.429,107.
 // R158_NATIVE_CENTRAL_REGISTRY: lazy per-city native pose assets. Never
 // touches the separately approved water or optical paths. Both role ledgers
 // decode before creating a regional actor, eliminating old/new image flashes.
-const r158Base=new URL('../r158-native/',base);
+const r158Base=new URL('../r161-central-detail/',base);
 let r158Registry;
 const r158Loads=new Map();
 async function loadR158Crew(slug){
@@ -121,11 +121,12 @@ function profile(slug,id,pane){
 }
 function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=null){
  const rig=RIG[slug]?.[id==='crediti'?0:1],mira2=slug==='luce'&&id==='energia',waterHD=slug==='acqua'&&!!acquaHD?.[rig],luceNativeHD=slug==='luce'&&!!luceHD?.[rig],ennioHD=luceNativeHD&&id==='crediti',regionalHD=!!regionalMotion,nativeWhole=mira2||waterHD||luceNativeHD||regionalHD,motion=regionalHD?{...meta.rigs[rig],clips:meta.rigs.mira.clips,...regionalMotion}:luceNativeHD?{...meta.rigs[rig],...luceHD[rig]}:waterHD?{...meta.rigs[rig],clips:meta.rigs.mira.clips,...acquaHD[rig]}:mira2?{...meta.rigs[rig],...r151Motion}:meta.rigs[rig];
- const atlas=(waterHD||luceNativeHD||regionalHD)?{tile:[320,384],columns:8,rows:8,pageFrames:64}:{tile:[192,230],columns:meta.columns,rows:meta.rows,pageFrames:meta.pageFrames},[tw,th]=atlas.tile;
+ const detailAtlas=motion?.atlas?.tile?.[0]===480&&motion.atlas.tile[1]===576&&motion.atlas.columns===8&&motion.atlas.rows===4&&motion.atlas.pageFrames===32?motion.atlas:null;
+ const atlas=detailAtlas||(waterHD||luceNativeHD||regionalHD?{tile:[320,384],columns:8,rows:8,pageFrames:64}:{tile:[192,230],columns:meta.columns,rows:meta.rows,pageFrames:meta.pageFrames}),[tw,th]=atlas.tile;
  if(!motion)return null;
  const register=pane.querySelector('.cdt-shadow-register,.cdt-foundry-register,.cdt-element-register,.cdt-hyd-picture,.luce-superficie')||pane;
  const roomImg=pane.querySelector('.cdt-paint,.luce-paint');
- const layer=document.createElement('div');layer.className='r134-crew-layer';layer.dataset.city=slug;layer.dataset.station=id;layer.dataset.rig=rig;layer.setAttribute('aria-hidden','true');
+ const layer=document.createElement('div');layer.className='r134-crew-layer';layer.dataset.city=slug;layer.dataset.station=id;layer.dataset.rig=rig;if(detailAtlas)layer.dataset.r161Detail='native-480x576';layer.setAttribute('aria-hidden','true');
  const shadow=document.createElement('span');shadow.className='r134-central-shadow';
  const worker=document.createElement('div');worker.className='r134-central-worker';
  const canvas=document.createElement('canvas');canvas.width=tw;canvas.height=th;worker.style.aspectRatio=tw+'/'+th;canvas.setAttribute('aria-hidden','true');worker.append(canvas);layer.append(shadow,worker);register.append(layer);
@@ -146,7 +147,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
   e.used=performance.now();
   // The actual scene uses only two people; cache an active and upcoming
   // page plus one warmed page, and evict decoded inactive atlases.
-  while(pageCache.size>4){const old=[...pageCache.entries()].filter(([k,v])=>k!==key&&(v.ready||v.failed)).sort((a,b)=>a[1].used-b[1].used)[0];if(!old)break;pageCache.delete(old[0]);}
+  while(pageCache.size>4){const old=[...pageCache.entries()].filter(([k,v])=>k!==key&&(v.ready||v.failed)).sort((a,b)=>a[1].used-b[1].used)[0];if(!old)break;pageCache.delete(old[0]);if(detailAtlas&&!luceWarmPages.has(old[0]))old[1].img.src='';}
   return e;
  }
  function frameRef(name,i){
