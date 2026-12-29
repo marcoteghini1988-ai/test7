@@ -1,0 +1,32 @@
+name: QA R178 Tower and Mirror House character review
+on:
+  push:
+    branches: [qa/r178-hangar-review]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [home]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r178-hangar-review
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Chrome mobile QA
+        env:
+          R134_SHA: b65dea8
+          R134_WIDTH: 393
+          R158_CITY: ${{ matrix.city }}
+          R158_DPR: 2
+        run: node scripts/staging/r178-hangar-review/qa.mjs /tmp/empty-stage qa-output
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r178-hangar-${{ matrix.city }}-393
+          path: qa-output/
