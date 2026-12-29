@@ -1,0 +1,34 @@
+name: R163 native identical letter locks
+on:
+  push:
+    branches: [qa/r163-fulmine-route]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 393, city: fulmine}
+          - {width: 720, city: fulmine}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=13ede61c8854aeb46a66bdcf35e4996d2861bb91
+          mkdir -p candidate
+          for f in fulmine/decisioni/scene.js campagna/scelte-luce/scene.js campagna/rimessa-acqua/rimessa.mjs campagna/custode-ombra/custode.js campagna/cantiere-metallo/cantiere.js campagna/ghiaccio-interni/salvage/scene.js campagna/vento-interni/salvage.js campagna/cantiere-fuoco/cantiere.js campagna/terra-interiors/other.js campagna/cantiere-masse-erranti/scene.js campagna/r163-combination-lock.mjs campagna/r163-lock-art/{closed,shackle}.webp campagna/terra-interiors/art/r163-salvageTop.webp; do
+            mkdir -p "candidate/$(dirname "$f")"
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/dist-stage/$f" -o "candidate/$f"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r163-locks/qa-fulmine.mjs" -o qa.mjs
+          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} TEST_CITY=${{ matrix.city }} node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r163-lock-fulmine-retry-${{ matrix.city }}-${{ matrix.width }}
+          path: evidence
