@@ -1,0 +1,49 @@
+name: R163 Belvedere actual native summit receipts and custodian idle
+on:
+  push:
+    branches: [qa/r163-belvedere-native]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            qa/r163-belvedere-native
+            dist-stage/campagna/ghiaccio-interni/landmark
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --retries 6 pillow
+      - name: Materialize exact isolated scene and motion assets
+        run: |
+          set -eu
+          folder=campagna/ghiaccio-interni/landmark
+          mkdir -p overlay/$folder/arte
+          for p in scene.js scene.css arte/custode-1-motion.webp arte/custode-2-motion.webp arte/custode-3-motion.webp; do
+            cp "dist-stage/$folder/$p" "overlay/$folder/$p"
+          done
+      - name: Actual Chrome mobile Home-Ghiaccio-Belvedere and repeat collection
+        env:
+          R158_WIDTH: ${{ matrix.width }}
+          R158_PIN: 8e6b70e6348997cd768adaaf84c7102fe7aeb39a
+        run: node qa/r163-belvedere-native/qa-native.mjs overlay evidence
+      - name: Verify native cels actually change in screen and bodies stay stationary
+        env:
+          R158_WIDTH: ${{ matrix.width }}
+        run: python qa/r163-belvedere-native/verify-motion.py evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r163-belvedere-native-${{ matrix.width }}
+          path: evidence
