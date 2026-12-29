@@ -94,17 +94,19 @@ Ogni baule delle sale della condivisione richiede 10 chiavi. Le chiavi sono una 
 
 Il livello 2 abilita il primo supporto; il livello 3 abilita il secondo. Tempi di costruzione e costi d’acquisto dei supporti da definire. Decisioni registrate soltanto: non applicare al gioco fino all’autorizzazione di integrazione.
 
-## 10. Arena Home — proposta in discussione, non applicare
+## 10. Arena Home — progressione e costi confermati, integrazione da autorizzare
 
-| Livello | Modalità sbloccate | Momento proposto | Capienza |
-| --- | --- | --- | ---: |
-| 1 | PvP normale | Inizio | 20.000 |
-| 2 | Sfide a puntata | Dopo Fulmine | 25.000 |
-| 3 | PvP Arene + Sfida del Giorno | Dopo Acqua | 35.000 |
-| 4 | PvP Elite | Dopo Fuoco (8°), se tutte le meccaniche sono già state introdotte | 60.000 |
+| Livello | Modalità sbloccate | Momento | Capienza | Costo |
+| --- | --- | --- | ---: | ---: |
+| 1 | PvP normale | Inizio | 20.000 | 0 |
+| 2 | Sfide a puntata | Dopo Fulmine | 25.000 | 12.500 |
+| 3 | PvP Arene + Sfida del Giorno | Dopo Acqua | 35.000 | 17.500 |
+| 4 | PvP Elite | Dopo Fuoco (8°), se tutte le meccaniche sono già state introdotte | 60.000 | 30.000 |
 
-Proposta del 29 dicembre: alternare le modalità Arena ai nuovi supporti; i costi e i tempi sono da definire con l’autore. Il codice attuale contiene requisiti provvisori di livello giocatore 5, 10 e 18; non sono ora i requisiti definitivi. Nessun parametro applicato.
+Proposta del 29 dicembre: alternare le modalità Arena ai nuovi supporti; i tempi sono da definire con l’autore. Il codice attuale contiene requisiti provvisori di livello giocatore 5, 10 e 18; non sono ora i requisiti definitivi. Nessun parametro applicato.
 
-**Decisione confermata dall’autore:** tutti gli sblocchi Arena dipendono dalla campagna (boss sconfitti), non dal livello del giocatore. Il PvP normale del livello 1 è reale, disponibile dall'inizio e rappresenta una fonte di crediti normali. Integrazione multiplayer subordinata al futuro server; ricompense e costi da bilanciare. Le tre assegnazioni di boss ai livelli successivi nella tabella restano proposte finché confermate singolarmente.
+**Decisione confermata dall’autore:** tutti gli sblocchi Arena dipendono dalla campagna (boss sconfitti), non dal livello del giocatore. Il PvP normale del livello 1 è reale, disponibile dall'inizio e rappresenta una fonte di crediti normali. Integrazione multiplayer subordinata al futuro server; ricompense e costi da bilanciare. Le assegnazioni nella tabella sono confermate insieme al costo percentuale; mantenere il requisito di apprendimento per Elite.
 
-**Criterio Elite confermato dall’autore:** disponibile soltanto quando il giocatore ha appreso tutte le meccaniche. Proposta aggiornata: dopo Fuoco (8°), subordinata all'introduzione effettiva di supporti, rarità e fusioni nella campagna. Non fissare lo sblocco a un livello XP; il boss esatto e i costi attendono conferma.
+**Criterio Elite confermato dall’autore:** disponibile soltanto quando il giocatore ha appreso tutte le meccaniche. Proposta aggiornata: dopo Fuoco (8°), subordinata all'introduzione effettiva di supporti, rarità e fusioni nella campagna. Non fissare lo sblocco a un livello XP; il costo è il 50% della capienza al momento dello sblocco, come confermato alle 22:49.
+
+**Costi Arena confermati:** 50% della capienza dei crediti al relativo traguardo della campagna (12.500, 17.500, 30.000). Non è il 50% del saldo effettivamente posseduto. Tempi da definire, nessuna modifica al gioco fino all’autorizzazione di integrazione.
