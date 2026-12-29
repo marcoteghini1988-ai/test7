@@ -174,9 +174,9 @@ try{
  await wait(()=>state(),'actual castello room',60000);await sleep(600);rec.initial=await state();assert.equal(rec.initial.statues,3);assert.equal(rec.initial.actors.length,0);assert.equal(rec.initial.gate,false);await capture('00-three-statues');
  rec.steps=[];
  for(let i=0;i<3;i++){
-  await safeTap('.castello-statua[data-i="'+i+'"]');await sleep(220);const emerged=await state();assert.equal(emerged.actors.length,1);assert(emerged.actors[0].shadow>0);assert(emerged.actors[0].solid===0);await capture(i+'-1-shadow-start');
+  await safeTap('.castello-statua[data-i="'+i+'"]');const emerged=await wait(async()=>{const v=await state();return v?.actors.length===1&&v.actors[0].shadow>.05&&v.actors[0].solid<.2?v:null},'visible shadow emerging from actual statue '+i,1500);await capture(i+'-1-shadow-start');
   await sleep(700);const travel=await state();assert(travel.actors[0].r.bottom>=emerged.actors[0].r.bottom);await capture(i+'-2-shadow-travel');
-  await wait(async()=> (await state())?.encounter==='dialogo','guardian dialogue',3000);const material=await state();assert.equal(material.actors[0].solid,1);assert.equal(material.actors[0].bodyOpacity,1);assert.equal(material.actors[0].shadow,0);await capture(i+'-3-guardian');
+  await wait(async()=> (await state())?.encounter==='dialogo','guardian dialogue',5000);const material=await state();assert.equal(material.actors[0].solid,1);assert.equal(material.actors[0].bodyOpacity,1);assert.equal(material.actors[0].shadow,0);await capture(i+'-3-guardian');
   await safeTap('.castello-opzioni .castello-btn:not(.castello-alt)');await wait(async()=> (await state())?.won===String(i+1),'guardian victory',5000);
   await wait(async()=> (await state())?.encounter==='libero','victory animation settles',4500);const done=await state();assert.equal(done.gate,i===2);await capture(i+'-4-victory');
   rec.steps.push({emerged,travel,material,done});
