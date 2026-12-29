@@ -1,0 +1,31 @@
+name: R182 Fuoco copper furnace native four rooms
+on:
+  push:
+    branches: [qa/r182-fuoco-furnace]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=4d4c0c4b636589d373032962acbb1a4c25db8d42
+          mkdir -p candidate/campagna/dischi-rame/art
+          for f in campagna/dischi-rame/scene.js campagna/dischi-rame/scene.css campagna/dischi-rame/art/r183-furnace-recess.webp; do
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/dist-stage/$f" -o "candidate/$f"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r182-fuoco-disks/qa.mjs" -o qa.mjs
+          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} R134_CITIES=fuoco node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r182-fuoco-${{ matrix.width }}
+          path: evidence
