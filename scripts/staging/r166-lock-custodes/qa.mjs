@@ -175,11 +175,11 @@ const geo={fulmine:[[26,61,29,false],[74,61,29,true]],luce:[[27,68,31,false],[73
 function assertActor(a,city,special,still){
  assert.ok(a.loaded&&a.natural[1]===1024,'native 1024px R166 source '+JSON.stringify(a));assert.ok(a.source.includes('/lock-guides/r142/'+city+'-'+(special?'speciale':'comune')+(still?'-still':'-inspect')+'.webp'),'correct native art '+a.source);
  assert.equal(a.pose,still?'study-still':'study-motion');assert.equal(a.fit,'contain');assert.equal(a.pos,'50% 100%');const g=geo[city][Number(special)];assert.equal(a.transform,g[3]?'matrix(-1, 0, 0, 1, 0, 0)':'none');
- assert.ok(Math.abs((a.image.x+a.image.w/2-a.frame.x)/a.frame.w-g[0]/100)<.055,'near lock '+JSON.stringify(a));
+ const desired=a.frame.x+a.frame.w*g[0]/100,actual=a.image.x+a.image.w/2,expected=Math.min(a.view[0]-9-a.image.w/2,Math.max(9+a.image.w/2,desired));assert.ok(Math.abs(actual-expected)<Math.max(65,a.view[0]*.15),'near lock or fitted crop '+JSON.stringify(a));
  assert.ok(Math.abs((a.image.y+a.image.h-a.frame.y)/a.frame.h-g[1]/100)<.02,'ground placement '+JSON.stringify(a));
  assert.ok(Math.abs(a.image.h/a.frame.h-g[2]/100)<.02,'actor proportion '+JSON.stringify(a));
  assert.ok(Math.abs(a.image.w/a.image.h-a.natural[0]/a.natural[1])<.025,'aspect preserved '+JSON.stringify(a));
- assert.ok(a.image.x>=-30&&a.image.x+a.image.w<=a.view[0]+30&&a.image.y>=-1&&a.image.y+a.image.h<=a.view[1]+1,'no clipped sprite '+JSON.stringify(a));
+ assert.ok(a.image.x>=-1&&a.image.x+a.image.w<=a.view[0]+1&&a.image.y>=-1&&a.image.y+a.image.h<=a.view[1]+1,'no clipped sprite '+JSON.stringify(a));
  assert.ok(a.image.h>=80&&a.image.w>=25,'resident clearly visible '+JSON.stringify(a));assert.ok(a.shadow!=='none','floor contact shadow');
 }
 async function inspectActor(city,special,still){

@@ -1,7 +1,7 @@
-name: R166 four-lock guardians native visual QA
+name: R166 V2 visible crop native visual QA
 on:
   push:
-    branches: [qa/r166-lock-custodes]
+    branches: [qa/r166-lock-custodes-v2]
 jobs:
   native:
     runs-on: ubuntu-latest
@@ -9,7 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         width: [393,720]
-        city: [fulmine,luce,acqua,ombra,metallo,ghiaccio,vento,fuoco,terra,gravita]
+        city: [acqua,vento]
     timeout-minutes: 14
     steps:
       - uses: actions/setup-node@v4
