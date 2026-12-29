@@ -1,0 +1,31 @@
+name: QA R163 Ghiaccio human boss and weather
+on:
+  push:
+    branches: [qa/r163-ghiaccio-weather-v2]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r163-ghiaccio
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Chrome mobile QA
+        env:
+          R134_SHA: d442fae7156de9672c52046185e6e9a2fb974ad8
+          R134_WIDTH: ${{ matrix.width }}
+          R158_DPR: 2
+        run: node scripts/staging/r163-ghiaccio/qa.mjs /tmp/empty-stage qa-output
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r163-ghiaccio-${{ matrix.width }}
+          path: qa-output/
