@@ -175,7 +175,7 @@ const stairZones=[
  {down:[[0,56],[17,58],[28,62],[41,66],[45,75],[41,88],[34,94],[0,95]]}
 ];
 const src=name=>new URL(name+'.webp',base).href;
-const poses=['reader','tech','window','roof'].map((role,i)=>{const pose=(role==='reader'?'r191-':'r193-')+role+'-'+'activity'+'-poster';return [pose,pose]});
+const poses=['reader','tech','window','roof'].map((role,i)=>{const stem=(role==='reader'?'r191-':role==='roof'?'r198-':'r193-')+role+'-';return [stem+(i===3?'activity':'guard')+'-poster',stem+'-activity-poster']});
 const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.map(x=>x.portrait),...poses.flat(),'baule-vetta-r71','r73-clue','r73-chest-base','r73-chest-lid-closed','r73-chest-lid-open','r73-chest-cavity'].map(name=>{const img=new Image();img.decoding='async';img.src=src(name);return img;});
 // R187: the two high windows look onto Voltèra's live weather. The original
 // 1024×1536 plate is registered to hand-traced sky and glass mattes, preserving
@@ -237,8 +237,20 @@ const button=(cls,label,text)=>{
 };
 const art=(name,cls,alt='')=>Object.assign(create('img',cls),{src:src(name),alt,decoding:'sync',draggable:false});
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+const towerTrialKey='eclissi.collaudo.fulmine.torre-custodi-v1';
+function towerTrialWins(){
+ if(window.__eclissiStageStorage!==true)return [];
+ try{const raw=JSON.parse(localStorage.getItem(towerTrialKey)||'[]'),wins=[];if(Array.isArray(raw))for(let i=0;i<3&&raw.includes(i);i++)wins.push(i);return wins;}catch{return [];}
+}
+function saveTowerTrialWin(i){
+ if(window.__eclissiStageStorage!==true)return;
+ const wins=towerTrialWins();if(wins.length!==i)return;
+ try{localStorage.setItem(towerTrialKey,JSON.stringify([...wins,i]));}catch{}
+}
+
 function open({onClose}={}){
  if(session?.isConnected)return false;
+ const approvedTowerTrial=window.__eclissiStageStorage===true,trialWins=towerTrialWins();
  const el=create('dialog','tf-room');el.setAttribute('aria-label','Torre d’osservazione di Fulmine');
  session=el;
 
@@ -279,13 +291,13 @@ function open({onClose}={}){
   const panel=create('section','tf-floor');panel.hidden=i!==0;panel.dataset.piano=String(i);
   panel.append(art(room.art,'tf-backdrop'));
   const actor=button('tf-presenza','Parla: '+room.keeper);
-  const fallback=art(poses[i][i===0?0:1],'tf-presidio-posa');
+  const fallback=art(poses[i][i===3||trialWins.includes(i)?1:0],'tf-presidio-posa');
   const actorCanvas=create('canvas','tf-r80-frame'),reflectCanvas=create('canvas','tf-r80-reflect');actorCanvas.width=reflectCanvas.width=384;actorCanvas.height=reflectCanvas.height=480; // R118 native 2x raster, exact same CSS footprint
   actor.dataset.azione=[
    'Presidia in piedi il passaggio per la scala',
    'Legge il tester accanto al condotto',
    'Controlla il segnale alla finestra',
-   'Mette a fuoco il binocolo'
+   'Osserva il panorama dalla finestra'
   ][i];
   actor.setAttribute('aria-expanded','false');
   fallback.addEventListener('error',()=>{if(fallback.src.includes('/r191-')||fallback.src.includes('/r193-'))return});
@@ -420,12 +432,12 @@ function open({onClose}={}){
  const caption=create('p','tf-optic-caption','Retro della Cripta');
  optic.append(view,caption,plus,minus,backSight);el.append(optic);
  let floor=0,speechOpen=true,inOptic=false,ended=false,x=0,y=0,z=1.12;
- // R73 TOWER TRIAL: temporary in-tower outcomes only; zero campaign battle writes.
- const trialState=['done','done','done','done'];
+ // R198: explicit user-approved local collaudo; guards block the stairs until the visual trial is won. No campaign battle writes.
+ const trialState=[0,1,2].map(i=>trialWins.includes(i)?'done':'guard').concat('done');
   const afterShown=new Set();let roofDoneTimer=0;
  // R80: purpose-built, true 3D-derived motion, each resident uses a different
  // real rig. All coordinates refer to the unchanged 1024×1536 tower plates.
- const R80={"reader":{"guard":{"count":3,"w":384,"h":480,"cols":4,"rows":1,"duration":6.0,"holds":[6000,0,0]},"route":{"count":16,"w":384,"h":480,"cols":4,"rows":4,"duration":1.5,"fps":10,"turnN":3,"walkN":9,"endN":2,"setupN":2,"path":[0.0,0.0,0.0,0.0,0.00909090909090909,0.12727272727272726,0.38181818181818183,0.5636363636363636,0.8,0.9,0.9272727272727272,1.0,1.0,1.0,1.0,1.0],"pathX":[0.0,0.0,0.0,0.0,0.00909090909090909,0.12727272727272726,0.38181818181818183,0.5636363636363636,0.8,0.9,0.9272727272727272,1.0,1.0,1.0,1.0,1.0],"rootPixels":[0,0,0,0,1,14,42,62,88,99,102,110,110,110,110,110]},"activity":{"count":9,"w":384,"h":480,"cols":4,"rows":3,"duration":4.2,"holds":[1500,125,125,125,125,125,125,125,1825]}},"tech":{"guard":{"count":3,"w":384,"h":480,"cols":4,"rows":1,"duration":6,"holds":[6000,0,0]},"route":{"count":10,"w":384,"h":480,"cols":4,"rows":3,"duration":0.9,"fps":10,"turnN":2,"walkN":7,"endN":1,"setupN":0,"path":[0.0,0.0,0.08080808080808081,0.20202020202020202,0.41414141414141414,0.7575757575757576,0.9494949494949495,1.0,1.0,1.0],"pathX":[0.0,0.0,0.08080808080808081,0.20202020202020202,0.41414141414141414,0.7575757575757576,0.9494949494949495,1.0,1.0,1.0],"rootPixels":[0,0,8,20,41,75,94,99,99,99]},"activity":{"count":9,"w":384,"h":480,"cols":4,"rows":3,"duration":3.7,"holds":[900,150,150,150,300,160,590,250,1050]}},"window":{"guard":{"count":3,"w":384,"h":480,"cols":4,"rows":1,"duration":6.0,"holds":[6000,0,0]},"route":{"count":15,"w":384,"h":480,"cols":4,"rows":4,"duration":1.4,"fps":10,"turnN":4,"walkN":9,"endN":2,"setupN":0,"path":[0.0,0.0,0.0,0.0,0.0,0.20689655172413793,0.2413793103448276,0.25862068965517243,0.5517241379310345,0.7327586206896551,0.853448275862069,0.9827586206896551,1.0,1.0,1.0],"pathX":[0.0,0.0,0.0,0.0,0.0,0.20689655172413793,0.2413793103448276,0.25862068965517243,0.5517241379310345,0.7327586206896551,0.853448275862069,0.9827586206896551,1.0,1.0,1.0],"rootPixels":[0,0,0,0,0,24,28,30,64,85,99,114,116,116,116]},"activity":{"count":4,"w":384,"h":480,"cols":4,"rows":1,"duration":6.2,"holds":[2100,700,1400,2000]}},"roof":{"activity":{"count":10,"duration":8.36,"w":384,"h":480,"cols":4,"rows":3,"holds":[2200,200,1000,180,700,220,1000,200,180,2480]}}};
+ const R80={"reader":{"guard":{"count":3,"w":384,"h":480,"cols":4,"rows":1,"duration":6.0,"holds":[6000,0,0]},"route":{"count":16,"w":384,"h":480,"cols":4,"rows":4,"duration":1.5,"fps":10,"turnN":3,"walkN":9,"endN":2,"setupN":2,"path":[0.0,0.0,0.0,0.0,0.00909090909090909,0.12727272727272726,0.38181818181818183,0.5636363636363636,0.8,0.9,0.9272727272727272,1.0,1.0,1.0,1.0,1.0],"pathX":[0.0,0.0,0.0,0.0,0.00909090909090909,0.12727272727272726,0.38181818181818183,0.5636363636363636,0.8,0.9,0.9272727272727272,1.0,1.0,1.0,1.0,1.0],"rootPixels":[0,0,0,0,1,14,42,62,88,99,102,110,110,110,110,110]},"activity":{"count":9,"w":384,"h":480,"cols":4,"rows":3,"duration":4.2,"holds":[1500,125,125,125,125,125,125,125,1825]}},"tech":{"guard":{"count":3,"w":384,"h":480,"cols":4,"rows":1,"duration":6,"holds":[6000,0,0]},"route":{"count":10,"w":384,"h":480,"cols":4,"rows":3,"duration":0.9,"fps":10,"turnN":2,"walkN":7,"endN":1,"setupN":0,"path":[0.0,0.0,0.08080808080808081,0.20202020202020202,0.41414141414141414,0.7575757575757576,0.9494949494949495,1.0,1.0,1.0],"pathX":[0.0,0.0,0.08080808080808081,0.20202020202020202,0.41414141414141414,0.7575757575757576,0.9494949494949495,1.0,1.0,1.0],"rootPixels":[0,0,8,20,41,75,94,99,99,99]},"activity":{"count":9,"w":384,"h":480,"cols":4,"rows":3,"duration":3.7,"holds":[900,150,150,150,300,160,590,250,1050]}},"window":{"guard":{"count":3,"w":384,"h":480,"cols":4,"rows":1,"duration":6.0,"holds":[6000,0,0]},"route":{"count":15,"w":384,"h":480,"cols":4,"rows":4,"duration":1.4,"fps":10,"turnN":4,"walkN":9,"endN":2,"setupN":0,"path":[0.0,0.0,0.0,0.0,0.0,0.20689655172413793,0.2413793103448276,0.25862068965517243,0.5517241379310345,0.7327586206896551,0.853448275862069,0.9827586206896551,1.0,1.0,1.0],"pathX":[0.0,0.0,0.0,0.0,0.0,0.20689655172413793,0.2413793103448276,0.25862068965517243,0.5517241379310345,0.7327586206896551,0.853448275862069,0.9827586206896551,1.0,1.0,1.0],"rootPixels":[0,0,0,0,0,24,28,30,64,85,99,114,116,116,116]},"activity":{"count":4,"w":384,"h":480,"cols":4,"rows":1,"duration":6.2,"holds":[2100,700,1400,2000]}},"roof":{"activity":{"count":10,"duration":7.46,"w":384,"h":480,"cols":4,"rows":3,"holds":[1800,120,600,120,900,120,1100,600,700,1400]}}};
  const R128={"reader":{"guard":{"count":3,"cols":4,"rows":1,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[51.04,-1.62,40.73],[51.04,-1.62,40.73],[51.04,-1.62,40.73]]},"route":{"count":16,"cols":4,"rows":4,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[51.04,-1.62,40.73],[51.04,-1.62,40.73],[50.91,-1.62,41.51],[48.57,-1.62,31.09],[52.86,-1.62,27.71],[46.48,-1.62,47.24],[46.35,-1.62,63.12],[47.53,-1.62,56.09],[47.66,-1.62,42.29],[47.27,-1.62,35.78],[48.18,-1.62,35.52],[48.31,-1.62,31.61],[50.91,-1.62,41.51],[51.17,-1.62,40.47],[51.17,-1.62,41.51],[51.17,-1.62,40.47]]},"activity":{"count":9,"cols":4,"rows":3,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[51.17,-1.62,40.47],[51.17,-1.62,40.47],[51.04,-1.62,40.73],[50.91,-1.62,40.47],[51.17,-1.62,40.47],[51.04,-1.62,40.73],[50.91,-1.62,40.47],[51.04,-1.62,40.21],[51.04,-1.62,40.73]]}},"tech":{"guard":{"count":3,"cols":4,"rows":1,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[47.79,-1.83,30.57],[47.79,-1.83,30.57],[47.79,-1.83,30.57]]},"route":{"count":10,"cols":4,"rows":3,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[47.79,-1.83,30.57],[48.18,-1.62,30.83],[53.12,-1.62,24.58],[44.66,-1.62,47.76],[45.05,-1.62,58.44],[48.18,-1.42,45.94],[46.09,-1.62,31.88],[48.83,-1.62,32.14],[48.7,-1.62,30.83],[48.83,-1.62,32.14]]},"activity":{"count":9,"cols":4,"rows":3,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[48.83,-1.62,32.14],[49.09,-1.62,32.14],[49.09,-1.62,32.14],[48.96,-1.62,31.88],[48.96,-1.62,31.88],[49.09,-1.62,32.14],[48.83,-1.42,32.14],[49.09,-1.62,32.14],[49.09,-1.62,32.14]]}},"window":{"guard":{"count":3,"cols":4,"rows":1,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[50.91,-1.62,43.07],[50.91,-1.62,43.07],[50.91,-1.62,43.07]]},"route":{"count":15,"cols":4,"rows":4,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[50.91,-1.62,43.07],[50.78,-1.62,42.81],[48.7,-1.62,40.73],[49.09,-1.62,32.14],[48.44,-1.62,30.31],[55.73,-1.62,28.23],[57.16,-1.62,27.45],[41.28,-1.62,60.26],[47.14,-1.62,55.31],[46.35,-1.62,43.33],[45.7,-1.83,33.18],[50.26,-1.62,32.92],[47.92,-1.83,30.31],[48.57,-1.62,40.99],[48.57,-1.83,40.99]]},"activity":{"count":4,"cols":4,"rows":1,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[48.57,-1.83,40.99],[48.7,-1.62,40.73],[48.7,-1.62,40.73],[48.57,-1.83,40.99]]}},"roof":{"activity":{"count":10,"cols":4,"rows":3,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[48.57,-1.62,37.34],[48.57,-1.62,37.34],[48.57,-1.62,36.82],[48.57,-1.83,37.34],[48.44,-1.83,37.08],[48.57,-1.83,36.82],[48.57,-1.62,36.82],[48.7,-1.62,37.08],[48.7,-1.62,36.56],[48.57,-1.62,37.34]]}}};
  const roles=['reader','tech','window','roof'];
  const R193_POS={"roof":{"x":32,"y":49.5,"height":24,"stepPixels":0},"window":{"x":65,"y":55.5,"height":25,"stepPixels":-116},"tech":{"x":62.2,"y":60,"height":25.5,"stepPixels":-99}};
@@ -497,7 +509,7 @@ function open({onClose}={}){
    })}
    value.promise=(async()=>{
      const revised=key==='reader-activity'||key==='reader-route',check=v=>v.naturalWidth===q.cols*q.w&&v.naturalHeight===q.rows*q.h;
-     try{const name=(i===0?(mode==='route'?'r192-':'r191-'):'r193-')+key;const im=await load(name,check,12000).catch(()=>load(name,check,12000));im.__r191=true;im.__r193=i!==0;im.__r140=true;im.__r131Book=revised;im.__r128=q;value.im=im;value.done=true;return im}
+     try{const name=(i===0?(mode==='route'?'r192-':'r191-'):i===3?'r198-':'r193-')+key;const im=await load(name,check,12000).catch(()=>load(name,check,12000));im.__r191=true;im.__r193=i!==0;im.__r140=true;im.__r131Book=revised;im.__r128=q;value.im=im;value.done=true;return im}
      catch(e){cache.delete(key);throw e}
    })();
    return value.promise;
@@ -511,7 +523,7 @@ function open({onClose}={}){
    }).catch(()=>{});
  }
  function showPoster(i,mode){
-   const actor=floors[i].querySelector('.tf-presenza');const img=actor.querySelector('.tf-presidio-posa');const key=atlasKey(i,mode);const p=src((i===0?'r191-':'r193-')+key+'-poster');
+   const actor=floors[i].querySelector('.tf-presenza');const img=actor.querySelector('.tf-presidio-posa');const key=atlasKey(i,mode);const p=src((i===0?'r191-':i===3?'r198-':'r193-')+key+'-poster');
    if(img.src!==p)img.src=p;actor.dataset.r80Mode='poster-'+mode;delete actor.dataset.r80Canvas;actor.dataset.frame='0';
  }
  function paintAt(i,mode,im,k){
@@ -525,7 +537,7 @@ function open({onClose}={}){
    g.drawImage(im,(k%q.cols)*q.w,Math.floor(k/q.cols)*q.h,q.w,q.h,q.x,q.y,q.w,q.h);
    actor.dataset.r128Quality=im.__r191?'painted-full-body-2x':'rigged-full-body-2x';
    actor.dataset.r140Quality='contextual-tower-uniform';
-   actor.dataset.r189Quality=im.__r191?'painted-2d-cels':'fixed-length-3d-skeleton-render';if(im.__r191){actor.dataset.r191Quality='original-illustrated-full-cels';if(im.__r193)actor.dataset.r193Quality='original-illustrated-full-cels';const c=q.contact?.[k];if(c){actor.style.setProperty('--r190-shadow-x',c[0]+'%');actor.style.setProperty('--r190-shadow-bottom',c[1]+'%');actor.style.setProperty('--r190-shadow-width',c[2]+'%');}}
+   actor.dataset.r189Quality=im.__r191?'painted-2d-cels':'fixed-length-3d-skeleton-render';if(im.__r191){actor.dataset.r191Quality='original-illustrated-full-cels';if(im.__r193)actor.dataset.r193Quality='original-illustrated-full-cels';if(i===3)actor.dataset.r198Roof='rear-three-quarter-window-observer';const c=q.contact?.[k];if(c){actor.style.setProperty('--r190-shadow-x',c[0]+'%');actor.style.setProperty('--r190-shadow-bottom',c[1]+'%');actor.style.setProperty('--r190-shadow-width',c[2]+'%');}}
    actor.dataset.r131Book=im.__r131Book?(im.__r191?'painted-page-turn':'rigged-contact'):'original';
    actor.dataset.r118Detail='single-frame-2x';
    const rg=ref.getContext('2d',{alpha:true});rg.clearRect(0,0,ref.width,ref.height);rg.drawImage(cvs,0,0);
@@ -582,7 +594,7 @@ function open({onClose}={}){
  }
  async function beginWalk(i){
    if(ended||i!==floor||trialState[i]!=='victory')return;
-   let im,job;try{[im,job]=await Promise.all([ensureAtlas(i,'route'),ensureAtlas(i,'activity')]);}catch{if(!ended&&i===floor){walking=false;trialState[i]='guard';syncCustode();resumeActivity();}return;}
+   let im,job;try{[im,job]=await Promise.all([ensureAtlas(i,'route'),ensureAtlas(i,'activity')]);}catch{if(!ended&&i===floor){walking=false;trialState[i]='done';syncCustode();resumeActivity();if(!afterShown.has(i)){afterShown.add(i);setSpeech(true);}}return;}
    if(ended||i!==floor||trialState[i]!=='victory')return;stopActivity();
    const m=R80[roles[i]].route;trialState[i]='walk';syncCustode();
    let elapsed=0,prev=0;paintAt(i,'route',im,0);positionActor(i,0);
@@ -603,9 +615,10 @@ function open({onClose}={}){
  }
  function challengeGuard(i=floor){
    if(ended||walking||i>2||trialState[i]!=='guard')return;
+   if(!approvedTowerTrial){quote.textContent='Il duello del custode non è ancora disponibile.';return;}
    setSpeech(false);stopActivity();walking=true;trialState[i]='victory';listen.hidden=true;syncCustode();settleGuard(i);
-   // Same stage-only victory; never write a campaign outcome or spend a card.
-   victoryTimer=setTimeout(()=>beginWalk(i),760);
+   // Approved visual collaudo only: no battle, no campaign stars, no card reward.
+   victoryTimer=setTimeout(()=>{if(ended||i!==floor||trialState[i]!=='victory')return;saveTowerTrialWin(i);beginWalk(i);},760);
  }
  let phaseAt=performance.now();
  function syncGuard(){if(document.hidden)stopActivity();else if(!ended&&!inOptic&&!walking)resumeActivity();if(ended||inOptic||document.hidden)weather.stop();else weather.show(floor);}
