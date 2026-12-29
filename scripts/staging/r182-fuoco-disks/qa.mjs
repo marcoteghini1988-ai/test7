@@ -264,7 +264,7 @@ async function auditTraditional(city){
 }
 const city='fuoco';
 async function physicalState(){
- return cityCode(city,`(()=>{const e=d.querySelector('.fd-pane:not([inert])'),f=e?.querySelector('.fd-frame'),c=e?.querySelector('.fd-cart'),leaf=e?.querySelector('.fd-fire-leaf'),a=e?.querySelector('.fd-fire-cavity'),canvas=e?.querySelector('.fd-fire-chest'),r=c?.getBoundingClientRect(),fr=f?.getBoundingClientRect();return e&&f&&c&&leaf&&a&&canvas?{phase:e.dataset.phase,motion:e.dataset.motion||'',mechanism:f.dataset.r182FireMechanism,top:(r.bottom-fr.top)/fr.height,width:r.width/fr.width,leaf:w.getComputedStyle(leaf).transform,visible:w.getComputedStyle(a).visibility,core:e.querySelector('.fd-fire-core').naturalWidth,atlas:c.dataset.r182Atlas,chestFrame:Number(canvas.dataset.frame),canvas:[canvas.width,canvas.height],cartHidden:c.hidden,disabled:c.disabled}:null})()`);
+ return cityCode(city,`(()=>{const e=d.querySelector('.fd-pane:not([inert])'),f=e?.querySelector('.fd-frame'),c=e?.querySelector('.fd-cart'),leaf=e?.querySelector('.fd-fire-leaf'),a=e?.querySelector('.fd-fire-cavity'),canvas=e?.querySelector('.fd-fire-chest'),r=c?.getBoundingClientRect(),fr=f?.getBoundingClientRect();return e&&f&&c&&leaf&&a&&canvas?{phase:e.dataset.phase,motion:e.dataset.motion||'',mechanism:f.dataset.r182FireMechanism,top:(r.bottom-fr.top)/fr.height,width:r.width/fr.width,leaf:w.getComputedStyle(leaf).transform,opacity:Number(w.getComputedStyle(c).opacity),guardZ:Number(w.getComputedStyle(e.querySelector('.r134-custode')||a).zIndex)||0,lipZ:Number(w.getComputedStyle(e.querySelector('.fd-fire-lip')).zIndex),visible:w.getComputedStyle(a).visibility,core:e.querySelector('.fd-fire-core').naturalWidth,atlas:c.dataset.r182Atlas,chestFrame:Number(canvas.dataset.frame),canvas:[canvas.width,canvas.height],cartHidden:c.hidden,disabled:c.disabled}:null})()`);
 }
 async function clipStart(){cast=[];recording=true;await send('Page.startScreencast',{format:'jpeg',quality:90,everyNthFrame:2});}
 async function clipEnd(name){recording=false;await send('Page.stopScreencast');const fs=await import('node:fs');for(const v of cast)fs.renameSync(join(out,v.file),join(out,name+'-'+v.file));return cast.length;}
@@ -291,11 +291,11 @@ try{
    const turning=rise.filter(x=>x.motion==='turn');const advancing=rise.filter(x=>x.motion==='arrive');
    assert.ok(turning.length>=3&&advancing.length>=3,'native opening and delivery frames');assert.ok(new Set(turning.map(x=>x.leaf)).size>=2,'copper disk physically moves');
    assert.ok(advancing.some(x=>x.top<.59)&&advancing.some(x=>x.top>.605),'tray crosses room');assert.ok(advancing.some(x=>x.width<.55)&&advancing.some(x=>x.width>.63),'natural perspective of tray');
-   assert.ok(rise.every(x=>x.core>0&&x.canvas[0]>150&&x.canvas[1]>150),'real art decoded');
+   assert.ok(rise.every(x=>x.core>0&&x.canvas[0]>150&&x.canvas[1]>150),'real art decoded');assert.ok(rise.every(x=>x.opacity===1),'no transparent moving chest');assert.ok(rise.every(x=>!x.guardZ||x.guardZ===2||x.guardZ>x.lipZ),'guardian in front of actual floor lip');
    assert.ok(rise.at(-1).top>.63&&rise.at(-1).top<.65,'tray aligned at physical well lip');
    await clipStart();await safeTap('.fd-pane:not([inert]) .fd-cart',30000);
    const lid=await sampleUntil(x=>x?.phase==='3'&&x.chestFrame===35,14000);const lidCount=await clipEnd(name+'-lid');
-   assert.ok(new Set(lid.map(x=>x.chestFrame)).size>=6,'rigid native hinge poses');assert.equal(lid.at(-1).chestFrame,35);
+   assert.ok(new Set(lid.map(x=>x.chestFrame)).size>=6,'rigid native hinge poses');assert.ok(lid.every(x=>x.opacity===1),'no fading/deforming physical lid');assert.equal(lid.at(-1).chestFrame,35);
    let reward;
    if(i===1){
      const previewBefore=await snap();await safeTap('.fd-pane:not([inert]) .fd-foil',30000);await dragControl('.seal-pull','x');await dragControl('.tray-pull','y');await wait(()=>liveReceipt(city),'native seven cards',30000);

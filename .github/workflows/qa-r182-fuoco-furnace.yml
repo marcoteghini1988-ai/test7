@@ -1,7 +1,7 @@
-name: R182 Fuoco copper furnace native four rooms
+name: R182 V2 Fuoco copper furnace opaque tray
 on:
   push:
-    branches: [qa/r182-fuoco-furnace]
+    branches: [qa/r182-fuoco-furnace-v2]
 jobs:
   native:
     runs-on: ubuntu-latest
