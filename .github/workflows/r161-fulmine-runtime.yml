@@ -21,20 +21,6 @@ jobs:
             dist-stage/fulmine/residenti/arte/cf161/
             qa/r161-fulmine-runtime/
           sparse-checkout-cone-mode: false
-      - name: Wait for two exact transport retry groups
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for i in $(seq 1 80); do
-            result=$(gh run view 52488987655 --repo "$GITHUB_REPOSITORY" --json status,conclusion)
-            status=$(jq -r .status <<<"$result")
-            if [ "$status" = completed ]; then
-              [ "$(jq -r .conclusion <<<"$result")" = success ] || { echo "$result"; exit 1; }
-              break
-            fi
-            sleep 15
-          done
-          [ "$status" = completed ]
       - uses: actions/download-artifact@v4
         with:
           pattern: r161-fulmine-*

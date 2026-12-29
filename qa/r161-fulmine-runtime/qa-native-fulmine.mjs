@@ -220,12 +220,12 @@ try{
  await selectBuilding(city,'centrale','dialog.fc-room[open]');
  if(!(await rect('dialog.fc-room[open]')))await safeTap('button.enter,button#enter');
  await wait(()=>evCity("!!document.querySelector('dialog.fc-room[open]')"),'native Fulmine Central',35000);
- async function finishGuide(){for(let k=0;k<8;k++){const b=await touchRect('.vt-centrale-dialogue:not([hidden]) button');if(!b)break;await tap(b);await sleep(220)}}
- await finishGuide();
+ async function finishGuide(){const button=await wait(async()=>await touchRect('.vt-centrale-dialogue:not([hidden]) button')||await byText('^Continua$'),'actual resident first access vignette',60000);await tap(button);await sleep(150);}
  for(const [i,side] of [[0,'crediti'],[1,'risorsa']]){
-  if(i){await swipe('dialog.fc-room[open]');await wait(()=>evCity("document.querySelector('.fc-pane[data-room=risorsa]')?.getAttribute('aria-hidden')==='false'"),'native energy chamber');await finishGuide();}
+  if(i){await swipe('dialog.fc-room[open]');await wait(()=>evCity("document.querySelector('.fc-pane[data-room=risorsa]')?.getAttribute('aria-hidden')==='false'"),'native energy chamber');}
   await evCity(`(()=>{const a=document.querySelector('.fc-pane[data-room="${side}"]');window.__cfTrack=[];window.__cfTrackActive=true;
   function tick(ts){if(!window.__cfTrackActive)return;const c=a.querySelector('.cf71-dense');if(c&&!c.hidden){const r=a.querySelector('.cf68-worker-layer').getBoundingClientRect();window.__cfTrack.push({t:ts,frame:c.parentElement.dataset.frame,task:a.dataset.cf68Action,mode:a.dataset.cf68Mode,zone:a.dataset.cf68Zone,gap:a.dataset.cf75Gap,contact:a.dataset.cf75Contact,cartGap:a.dataset.cf79CartGap,x:+a.dataset.cf68X,y:+a.dataset.cf68Y,wait:a.dataset.cf80Waiting,w:r.width,h:r.height,bridge:a.dataset.cf80Bridge});}requestAnimationFrame(tick)}requestAnimationFrame(tick);return true})()`);
+  await finishGuide();
   const initial=i?null:await phase(side,'carrello',x=>x.cf68Action==='push'&&x.cf79CartGap!==undefined);
   const work=await phase(side,'lavoro',x=>x.cf68Action==='work'&&x.cf75Contact==='levetta');
   assert.ok(+work.cf75Gap<=3.3,'actual lever contact');
@@ -247,6 +247,6 @@ try{
   writeFileSync(join(out,'track-'+side+'.json'),JSON.stringify(rows));rec.checks.push({side,initial,work,tool,resumed,metrics,frames:rows.length,wait:waits.length,assets});
  }
  assert.ok(!errors.some(x=>/TypeError|ReferenceError|Invalid hook call/.test(x)),JSON.stringify(errors));rec.result='PASS';
-}catch(e){rec.error=String(e);console.error('FAIL',rec.error);await capture(width+'-error').catch(()=>{});throw e}
+}catch(e){rec.error=String(e);console.error('FAIL',rec.error);try{rec.failureState={crediti:await get('crediti'),risorsa:await get('risorsa'),guide:await evCity("document.querySelector('.vt-centrale-dialogue:not([hidden])')?.textContent")};console.error('FAIL_STATE',JSON.stringify(rec.failureState))}catch{};await capture(width+'-error').catch(()=>{});throw e}
 finally{rec.errors=errors;console.log(JSON.stringify(rec));writeFileSync(join(out,'report.json'),JSON.stringify(rec,null,2))}
 }finally{try{socket?.close()}catch{}proc.kill();server.close();}
