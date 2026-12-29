@@ -58,11 +58,11 @@ function permafrostBoulder(el,frame,photo,track,seat,cart,i){
 function open({onClose,eco,onUpdate}={}){
  if(session)return false;session=true;let st=read(),index=0,steps=[],busy=false,dead=false,mode='',drag=null,swipe=null,timer,armed=false,watches;
  // The card rewards are reversible previews pending the user's card choices.
- const packPreviewOnly=!['trovato','usato'].includes(localStorage.getItem(Key)), originalPhases=[st[0],st[1]];
- const save=()=>{const durable=[...st];durable[0]=originalPhases[0];if(packPreviewOnly)durable[1]=originalPhases[1];write(durable);};
+ const packPreviewOnly=true, originalPhases=[st[0],st[1]];
+ const save=()=>{const durable=[...st];if(packPreviewOnly)durable[1]=originalPhases[1];write(durable);};
  let receipts;try{receipts=JSON.parse(localStorage.getItem(RK)||'[]')}catch{receipts=[]}
- delete receipts[0];if(packPreviewOnly)delete receipts[1];
- const remember=(i,r)=>{receipts[i]=r;const durable=[...receipts];delete durable[0];if(packPreviewOnly)delete durable[1];localStorage.setItem(RK,JSON.stringify(durable));};
+ if(receipts[0]?.preview||/anteprima|preview/i.test(receipts[0]?.note||''))delete receipts[0];if(packPreviewOnly)delete receipts[1];
+ const remember=(i,r)=>{receipts[i]=r;const durable=[...receipts];if(packPreviewOnly)delete durable[1];localStorage.setItem(RK,JSON.stringify(durable));};
  const d=n('dialog','cc-scena ig-scena');d.id='cassaforte-del-permafrost';d.setAttribute('aria-label','Cassaforte del Permafrost');
  const world=n('div','cc-world'),rail=n('div','cc-rail'),hdr=n('header','cc-top'),exit=b('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML=icon;world.append(rail);
  const subtitle=n('small','cc-sala'),status=n('p','cc-status');status.setAttribute('role','status');hdr.append(exit,n('h2','','Cassaforte del Permafrost'),subtitle);
@@ -79,10 +79,7 @@ function open({onClose,eco,onUpdate}={}){
    try{p=await frameElement?.ghiaccioWallet?.claimPack?.();}finally{delete d.dataset.riscossione;}
    return p?.ok&&p.cards?.length===7?p:{ok:false,reason:p?.reason||'catalogo'};
   }
-  if(i===0){
-   const p=frameElement?.ghiaccioWallet?.previewSingle?.();
-   return p?.ok?{...p,note:'Carta in anteprima. Nessun accredito.'}:{ok:false,reason:'catalogo'};
-  }
+  if(i===0){d.dataset.r160Claim='single';let r;try{r=await frameElement?.r160SingleReward?.claim();}finally{delete d.dataset.r160Claim;}return r?.ok?{...r,note:r.already?'Carta già riscattata.':'Carta ricevuta.'}:r||{ok:false,reason:'catalogo'};}
   if(i===2){d.dataset.riscossione='true';let w;try{w=await frameElement?.ghiaccioWallet?.claimCarico?.();}finally{delete d.dataset.riscossione;}return w?.ok?{...w,credit:0,energy:0}:w||{ok:false};}
   const r=eco?.market?.creditGhiaccioCassaforte('riserva');return r||{ok:false};
  };
@@ -100,7 +97,7 @@ function open({onClose,eco,onUpdate}={}){
  function insert(i){if(i!==index||busy||st[i]||i===3&&!central()||i===1&&!specialAvailable())return;if(i===1)localStorage.setItem(Key,'usato');st[i]=1;save();armed=false;sound('incastra');refresh();}
  function turn(i){if(dead||i!==index||busy||st[i]!==1||i===3&&!central())return;busy=true;refresh();const el=steps[i].el;el.dataset.motion='turn';sound('porta');timer=setTimeout(()=>{if(dead)return;st[i]=2;el.dataset.motion='arrive';save();refresh();timer=setTimeout(()=>{busy=false;delete el.dataset.motion;refresh();steps[i].cart.focus({preventScroll:true});},reduced.matches?30:300)},reduced.matches?30:2300);}
  function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i)});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca la frattura nel ghiaccio.')}};seat.onclick=()=>{if(!st[i]&&armed)insert(i)};}
- const hide=()=>{removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
+ const hide=()=>{if(d.dataset.r160Settling)return;removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
  // The exact receipt presentation of Camera dei Quattro Riflessi: real
  // collectibles eject in the room and the single card is already face up.
  function receipt(result,at){
@@ -224,7 +221,7 @@ function open({onClose,eco,onUpdate}={}){
     const seal=control(true,()=>{tamper.remove();box.dataset.stage='tray';if(!window.EclissiRewardFx)sound('incastra');
       const pull=control(false,()=>{pack.dataset.away='true';pull.disabled=true;hint.textContent='Preparazione delle sette carte…';cancel.disabled=true;
        setTimeout(async()=>{if(dead||packHost!==host)return;
-        let r;try{r=receipts[1]?{...receipts[1],already:true}:await reward(1);}catch{r={ok:false};}if(dead||packHost!==host)return;
+        d.dataset.r160Settling='true';let r;try{r=receipts[1]?{...receipts[1],already:true}:await reward(1);}catch{r={ok:false};}finally{delete d.dataset.r160Settling;}if(dead||packHost!==host)return;
         if(!r?.ok){cancel.disabled=false;hint.textContent='Le carte non sono disponibili; chiudi e riprova.';return;}
         remember(1,r);st[1]=3;save();refresh();nativeCards(r);
        },reduced.matches?30:450);
@@ -234,7 +231,7 @@ function open({onClose,eco,onUpdate}={}){
     tamper.append(seal);pack.append(tamper);seal.focus({preventScroll:true});
  }
 
- async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;steps[i].el.dataset.motion='open';if(!window.EclissiRewardFx?.chestOpen('ghiaccio'))sound('apre');await new Promise(r=>setTimeout(r,reduced.matches?30:700));if(dead)return;st[i]=3;save();busy=false;refresh();delete steps[i].el.dataset.motion;if(i===1){const el=steps[i].el;el.dataset.motion='pack';window.EclissiRewardFx?.play('reveal');say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}if(!r?.ok){st[i]=2;save();refresh();say(r?.reason==='capienza'?'Libera spazio nei due depositi della Centrale del disgelo per ricevere 30+30.':'Premio non disponibile. Riprova.');return}remember(i,r);onUpdate?.();receipt(r,i);}
+ async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;steps[i].el.dataset.motion='open';if(!window.EclissiRewardFx?.chestOpen('ghiaccio'))sound('apre');await new Promise(r=>setTimeout(r,reduced.matches?30:700));if(dead)return;st[i]=3;save();refresh();delete steps[i].el.dataset.motion;if(i===1){busy=false;refresh();const el=steps[i].el;el.dataset.motion='pack';window.EclissiRewardFx?.play('reveal');say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}busy=false;if(!r?.ok){st[i]=2;save();refresh();say(r?.reason==='capienza'?'Libera spazio nei due depositi della Centrale del disgelo per ricevere 30+30.':'Premio non disponibile. Riprova.');return}refresh();remember(i,r);onUpdate?.();receipt(r,i);}
  for(let i=0;i<4;i++){const el=n('div','cc-pane ig-pane'),frame=n('div','ig-frame'),photo=im('ig-photo',art('permafrost-room-'+(i+1))),door=im('ig-door',art('porta')),track=n('div','ig-door-track'),
    seat=b('ig-seat','Inserisci il frammento'),key=b('ig-key','Frammento '+(i===1?'speciale':'comune')),cart=b('ig-cart','Apri il baule'),foil=b('ig-foil','Apri il pacchetto');
   seat.append(im('ig-socket '+(i===1?'special':'common'),art(i===1?'incavo-speciale':'incavo-comune')),im('ig-installed-gem',art(i===1?'frammento-speciale':'frammento-comune')));key.append(im('ig-gem',art(i===1?'frammento-speciale':'frammento-comune')));
@@ -256,7 +253,7 @@ function open({onClose,eco,onUpdate}={}){
   frame.append(photo,track,seat,key,cart,foil);permafrostBoulder(el,frame,photo,track,seat,cart,i);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
  d.append(world,hdr,status,nav,overlay);document.body.append(d);
  world.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button!==0||busy||mode)return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};world.setPointerCapture(e.pointerId)});world.addEventListener('pointerup',e=>{if(swipe?.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3)go(index+(dx<0?1:-1))});world.addEventListener('pointercancel',()=>{swipe=null});
- function close(){if(dead)return;dead=true;session=false;clearTimeout(timer);watches?.disconnect();if(ac){void ac.close().catch(()=>{});ac=null;}d.close();d.remove();onClose?.();}
+ function close(){if(dead||busy||d.dataset.r160Settling)return;dead=true;session=false;clearTimeout(timer);watches?.disconnect();if(ac){void ac.close().catch(()=>{});ac=null;}d.close();d.remove();onClose?.();}
  exit.onclick=close;d.oncancel=e=>{e.preventDefault();if(packInspect)closePackInspect();else if(mode)hide();else close()};
  try{const p=parent.document.querySelector('.pull-home-hud .helios-thread'),f=frameElement;if(p&&f){const update=()=>d.style.setProperty('--cc-hud',Math.max(0,p.getBoundingClientRect().bottom-f.getBoundingClientRect().top)+'px');watches=new ResizeObserver(update);watches.observe(p);watches.observe(f);update()}}catch{}
  d.showModal();refresh();exit.focus({preventScroll:true});return true;

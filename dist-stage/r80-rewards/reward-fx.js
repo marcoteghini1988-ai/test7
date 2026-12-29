@@ -139,18 +139,18 @@ observer.observe(document.documentElement,{subtree:true,childList:true,attribute
 // Travel over the actual city iFrame into the actual HUD. The assets are cloned
 // from the live receipt nodes, not approximated/reconstructed. No fallback target
 // exists: stand-alone previews without a HUD cannot pretend to collect a reward.
-const targetSelectors={assetto:'.helios-thread .collaudo2040-zaino,#filo-dotazione',inventory:'.helios-thread .kit53-inventory-trigger,#filo-inventario'};
+const targetSelectors={assetto:'.collaudo2040-zaino,#filo-dotazione',inventory:'.kit53-inventory-trigger,#filo-inventario'};
 function target(kind){
- let w=window,dx=0,dy=0;
+ let w=window,dx=0,dy=0,sx=1,sy=1;
  for(let i=0;i<5;i++){
   try{
    const doc=w.document;
    for(const node of doc.querySelectorAll(targetSelectors[kind]||targetSelectors.inventory)){
     const r=node.getBoundingClientRect();
-    if(r.width>0&&r.height>0&&!node.closest('[hidden],[aria-hidden=true],[inert]')&&w.getComputedStyle(node).visibility!=='hidden'&&w.getComputedStyle(node).display!=='none')return {doc,node,rect:r,dx,dy};
+    if(r.width>0&&r.height>0&&!node.closest('[hidden],[aria-hidden=true],[inert]')&&w.getComputedStyle(node).visibility!=='hidden'&&w.getComputedStyle(node).display!=='none')return {doc,node,rect:r,dx,dy,sx,sy};
    }
    if(w===w.parent||!w.frameElement)break;
-   const f=w.frameElement,r=f.getBoundingClientRect();dx+=r.left+f.clientLeft;dy+=r.top+f.clientTop;w=w.parent;
+   const f=w.frameElement,r=f.getBoundingClientRect(),fx=r.width/f.offsetWidth||1,fy=r.height/f.offsetHeight||1;dx=r.left+(f.clientLeft+dx)*fx;dy=r.top+(f.clientTop+dy)*fy;sx*=fx;sy*=fy;w=w.parent;
   }catch{break}
  }
  return null;
@@ -179,7 +179,7 @@ function art(source,kind){
   if(!match)return null;item=dest.doc.createElement('img');item.src=new URL(match[1],document.baseURI).href;item.alt='';
  }
  Object.assign(item.style,{width:'100%',height:'100%',display:'block',objectFit:'contain',margin:'0',padding:'0',pointerEvents:'none'});
- return{item,dest,kind,left:r.left+dest.dx,top:r.top+dest.dy,w:r.width,h:r.height};
+ return{item,dest,kind,left:r.left*dest.sx+dest.dx,top:r.top*dest.sy+dest.dy,w:r.width*dest.sx,h:r.height*dest.sy};
 }
 function visualInside(root,kind){
  const candidates=root.matches('img,svg,.case-back')?[root]:Array.from(root.querySelectorAll('img,svg,.case-back'));
@@ -192,7 +192,7 @@ function gather(root){
   if(card.querySelector('.cc-native-reserved'))continue;
   let source;
   if(card.matches('.turn-card'))source=card.dataset.up==='true'?card.querySelector('.stall-face img')||card.querySelector('img'):card.querySelector('.case-back');
-  else if(card.matches('.f1-card'))source=card.dataset.girata==='true'?card.querySelector('img.f1-card-front'):card.querySelector('img.f1-card-back');
+  else if(card.matches('.f1-card')){const face=card.querySelector(card.dataset.girata==='true'?'.f1-card-front':'.f1-card-back');source=face?.matches('img,svg,.case-back')?face:face?.querySelector('img,svg,.case-back');}
   else source=card.querySelector('.stall-face img')||card.querySelector('img');
   const a=art(source,'assetto');if(a)out.push(a);
  }
@@ -212,7 +212,7 @@ function fly(items,meta={}){
   const max=Math.min(120,Math.max(28,Math.max(w,h))),scale0=Math.min(1,max/Math.max(w,h));let W=w*scale0,H=h*scale0;let ox=left+(w-W)/2,oy=top+(h-H)/2;
   const cx=ox+W/2,cy=oy+H/2,r=targetNode.getBoundingClientRect(),tx=r.left+r.width/2,ty=r.top+r.height/2,dx=tx-cx,dy=ty-cy;
   Object.assign(wrap.style,{position:'fixed',left:ox+'px',top:oy+'px',width:W+'px',height:H+'px',zIndex:'2147483647',pointerEvents:'none',transformOrigin:'center center',filter:'drop-shadow(0 3px 5px #0b1118aa)'});
-  wrap.append(item);(doc.fullscreenElement||doc.body).append(wrap);
+  wrap.append(item);(targetNode.closest('dialog[open]')||doc.fullscreenElement||doc.body).append(wrap);
   const duration=motion.matches?280:680,delay=motion.matches?index*24:index*62,finalScale=Math.min(.48,Math.max(.14,Math.min(r.width/W,r.height/H)*.78));
   const anim=wrap.animate([
    {transform:'translate(0px,0px) scale(1)',opacity:1,offset:0},
@@ -239,7 +239,7 @@ document.addEventListener('click',e=>{
  if(!button||button.disabled||pendingDone.has(button))return;
  const root=button.closest('.unboxing,.f1-sample,.f1-resources,.unseal');if(!root)return;
  const delivery=root.dataset.r80Delivery||'earned';
- if(delivery==='replay')return; // do not simulate storing already-collected rewards.
+ if(delivery==='replay'||delivery==='preview')return; // never simulate storing unearned or already-collected rewards.
  const items=gather(root);if(!items.length)return;
  pendingDone.add(button);
  // Let existing native handler decide if receipt can finish (e.g. active flip

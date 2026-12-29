@@ -223,7 +223,7 @@ function sound(action){
 function open({onClose,eco,reward,onUpdate}={}){
  if(session)return false;session=true;
  const boat=ownsWaterKey(),roomCount=4;let index=0,st=read(),busy=false,dead=false,steps=[],timer=0,swipe=null,drag=null,mode='',watches=null, voyage=null,frameId=0,receipts=readReceipts();
- function readReceipts(){try{const a=JSON.parse(localStorage.getItem(RECEIPT_KEY)||'[]');if(!Array.isArray(a))return [];if(a[1]?.cards?.some(c=>c.reserved||!c.id))delete a[1];if(a[0]?.cards?.some(c=>c.id==='weapon-designed-refrigerant-bassa-marea')&&/anteprima/i.test(a[0].note||''))a[0]={...a[0],preview:true,note:'Anteprima: carta da definire. Nessun accredito.'};return a;}catch{return [];}}
+ function readReceipts(){try{const a=JSON.parse(localStorage.getItem(RECEIPT_KEY)||'[]');if(!Array.isArray(a))return [];if(a[1]?.cards?.some(c=>c.reserved||!c.id))delete a[1];if(a[0]?.preview||/anteprima|preview/i.test(a[0]?.note||''))delete a[0];return a;}catch{return [];}}
  function remember(i,result){receipts[i]=result;try{localStorage.setItem(RECEIPT_KEY,JSON.stringify(receipts));}catch{}}
  if(boat){st[1]=boatProgress();if(st[1]>0)write(st,true);}
  const d=n('dialog','cc-scena');d.id='camera-della-conchiglia';d.setAttribute('aria-label','Camera della Conchiglia');
@@ -299,7 +299,7 @@ function open({onClose,eco,reward,onUpdate}={}){
   key.addEventListener('click',e=>{if(st[i]||busy)return;armed=!armed;key.setAttribute('aria-pressed',String(armed));say(armed?'Frammento selezionato. Tocca l’incavo nella roccia.':'Trascina il frammento nell’incavo nella roccia.');});
   seat.addEventListener('click',()=>{if(armed){armed=false;key.setAttribute('aria-pressed','false');pick(i);}});
  }
- const hide=()=>{removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
+ const hide=()=>{if(d.dataset.r160Settling)return;removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
  function show(titleText){
   overlay.hidden=false;overlay.replaceChildren(n('h3','',titleText));const esc=b('cc-action','Chiudi ricompensa','Chiudi');esc.onclick=hide;overlay.append(esc);return esc;
  }
@@ -352,7 +352,7 @@ function open({onClose,eco,reward,onUpdate}={}){
    const display=label(create('section','f1-sample'+(single?' f1-single-receipt':'')),single?'Carta del baule':'Sette carte Acqua del pacchetto');
    display.dataset.r80Delivery=result.already?'replay':((typeof packPreviewOnly!=='undefined'&&packPreviewOnly&&!single)||result.preview||/anteprima|preview/i.test(String(result.note||'')))?'preview':'earned';
    const grid=create('div','f1-card-grid'),caption=create('p','f1-sample-caption'),guide=create('p','f1-card-guide');
-   caption.textContent=single?'Carta in anteprima':'Carte del baule ricevute';let count=single?1:0;
+   caption.textContent=single?'Carta del baule ricevuta':'Carte del baule ricevute';let count=single?1:0;
    const updateGuide=()=>{guide.textContent=single||count===list.length?'Tocca una carta per esaminarla':'Tocca una carta coperta · '+count+'/'+list.length;};
    updateGuide();
    for(const [i,{id,name,rarity,path,reserved}] of list.entries()){
@@ -415,7 +415,7 @@ function open({onClose,eco,reward,onUpdate}={}){
     const seal=control(true,()=>{tamper.remove();box.dataset.stage='tray';if(!window.EclissiRewardFx)sound('incastra');
       const pull=control(false,()=>{pack.dataset.away='true';pull.disabled=true;hint.textContent='Preparazione delle sette carte…';cancel.disabled=true;
        setTimeout(async()=>{if(dead||packHost!==host)return;
-        let r;try{r=receipts[1]?{...receipts[1],already:true}:await reward(1);}catch{r={ok:false};}if(dead||packHost!==host)return;
+        d.dataset.r160Settling='true';let r;try{r=receipts[1]?{...receipts[1],already:true}:await reward(1);}catch{r={ok:false};}finally{delete d.dataset.r160Settling;}if(dead||packHost!==host)return;
         if(!r?.ok){cancel.disabled=false;hint.textContent='Le carte non sono disponibili; chiudi e riprova.';return;}
         remember(1,r);st[1]=3;write(st,boat);refresh();nativeCards(r);
        },reduced.matches?30:450);
@@ -440,7 +440,7 @@ function open({onClose,eco,reward,onUpdate}={}){
  async function revisit(i){
   mode='receipt';const close=show('Ricompensa del baule');
   try{
-   const r=await reward(i);
+   d.dataset.r160Settling='true';if(i===0)d.dataset.r160Claim='single';let r;try{r=await reward(i);}finally{delete d.dataset.r160Claim;delete d.dataset.r160Settling;}
    if(dead||mode!=='receipt')return;
    if(r?.ok){remember(i,r);receipt(r,i);}
    else overlay.insertBefore(n('p','cc-nota','Premio già ritirato.'),close);
@@ -450,8 +450,8 @@ function open({onClose,eco,reward,onUpdate}={}){
   if(busy||st[i]!==2)return;busy=true;refresh();
   let r;
   if(i===2)d.dataset.caricoInRiscossione='true';
-  try{r=await reward(i);}catch{r={ok:false,reason:'salvataggio'};}
-  finally{delete d.dataset.caricoInRiscossione;}
+  if(i===0)d.dataset.r160Claim='single';try{r=await reward(i);}catch{r={ok:false,reason:'salvataggio'};}
+  finally{delete d.dataset.caricoInRiscossione;delete d.dataset.r160Claim;}
   if(dead)return;busy=false;
   if(r?.ok){remember(i,r);st[i]=3;write(st,boat);onUpdate?.();refresh();receipt(r,i);}
   else{st[i]=1;write(st,boat);refresh();say(r?.reason==='capienza'?'Il deposito è pieno. Libera spazio e riprova.':'Non riesco a consegnare il premio. Tocca il baule per riprovare.');}
@@ -482,7 +482,7 @@ function open({onClose,eco,reward,onUpdate}={}){
  world.addEventListener('pointerup',e=>{if(swipe?.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3)go(index+(dx<0?1:-1));});
  world.addEventListener('pointercancel',()=>{swipe=null;});
  d.addEventListener('keydown',e=>{if(mode||e.target.closest('.cc-key,.cc-seat'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1));}});
- function close(){if(dead)return;dead=true;session=false;clearTimeout(timer);cancelAnimationFrame(frameId);watches?.disconnect();if(ac){void ac.close().catch(()=>{});ac=null;}d.close();d.remove();onClose?.();}
+ function close(){if(dead||busy||d.dataset.r160Settling)return;dead=true;session=false;clearTimeout(timer);cancelAnimationFrame(frameId);watches?.disconnect();if(ac){void ac.close().catch(()=>{});ac=null;}d.close();d.remove();onClose?.();}
  exit.onclick=close;d.oncancel=e=>{e.preventDefault();if(packInspect)closePackInspect();else if(mode)hide();else close();};
  try{const p=parent.document.querySelector('.pull-home-hud .helios-thread'),f=frameElement;
   if(p&&f){const update=()=>d.style.setProperty('--cc-hud',Math.max(0,p.getBoundingClientRect().bottom-f.getBoundingClientRect().top)+'px');watches=new ResizeObserver(update);watches.observe(p);watches.observe(f);update();}}
