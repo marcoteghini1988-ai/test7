@@ -1,0 +1,84 @@
+{
+  "reader": {
+    "guard": {
+      "frameCount": 43,
+      "neutralBottom": 445,
+      "bounds": [
+        118,
+        18,
+        270,
+        447
+      ],
+      "nontrivialDetachedAreas": [],
+      "clippedFrames": [],
+      "fileBytes": 717996
+    },
+    "route": {
+      "frameCount": 100,
+      "neutralBottom": 445,
+      "bounds": [
+        112,
+        19,
+        269,
+        475
+      ],
+      "nontrivialDetachedAreas": [],
+      "clippedFrames": [],
+      "fileBytes": 1513448
+    },
+    "activity": {
+      "frameCount": 121,
+      "neutralBottom": 445,
+      "bounds": [
+        118,
+        22,
+        266,
+        447
+      ],
+      "nontrivialDetachedAreas": [],
+      "clippedFrames": [],
+      "fileBytes": 1818896
+    }
+  },
+  "tech": {
+    "guard": {
+      "frameCount": 43,
+      "neutralBottom": 444,
+      "bounds": [
+        130,
+        19,
+        254,
+        446
+      ],
+      "nontrivialDetachedAreas": [],
+      "clippedFrames": [],
+      "fileBytes": 708066
+    },
+    "route": {
+      "frameCount": 116,
+      "neutralBottom": 444,
+      "bounds": [
+        84,
+        19,
+        256,
+        472
+      ],
+      "nontrivialDetachedAreas": [],
+      "clippedFrames": [],
+      "fileBytes": 1750180
+    },
+    "activity": {
+      "frameCount": 121,
+      "neutralBottom": 447,
+      "bounds": [
+        69,
+        22,
+        236,
+        449
+      ],
+      "nontrivialDetachedAreas": [],
+      "clippedFrames": [],
+      "fileBytes": 1649788
+    }
+  }
+}
