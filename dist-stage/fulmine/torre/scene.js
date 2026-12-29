@@ -159,13 +159,13 @@ const base=new URL('./',script.src);
 const figures=script.dataset.figures==='1';
 const app=document.querySelector('#app');
 const rooms=[
- {art:'piano-terra-r69',floor:'Piano terra',keeper:'Custode della salita',portrait:'r140-reader-portrait',figure:'custode-1',
+ {art:'piano-terra-r69',floor:'Piano terra',keeper:'Custode della salita',portrait:'r188-reader-portrait',figure:'custode-1',
   lines:'La scala è stata ricostruita dopo il blackout, ma la vetta è ancora protetta. Se vuoi salire, dimostrami di essere pronto.',after:'Hai superato la prova. Ti lascio passare: ora posso tornare alle cronache della torre.'},
- {art:'piano-primo-r71',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'r140-tech-portrait',figure:'custode-2',
+ {art:'piano-primo-r71',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'r188-tech-portrait',figure:'custode-2',
   lines:'Questo quadro alimenta la vetta. Non posso lasciare che uno sconosciuto salga senza aver dimostrato di sapersi difendere.',after:'Ben combattuto. Prosegui pure; devo controllare il condotto prima che si interrompa la corrente.'},
- {art:'r187-floor-2',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'r140-window-portrait',figure:'custode-3',
+ {art:'r187-floor-2',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'r188-window-portrait',figure:'custode-3',
   lines:'Sorveglio il segnale dalla finestra e proteggo l’ultima scala. Prima di salire mi devi affrontare.',after:'La via è libera. Torno al segnale: l’addetta all’osservatorio ti aspetta in cima.'},
- {art:'r187-floor-3',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'r140-roof-portrait',lines:'Benvenuto alla vetta. Guarda nel binocolo: da qui si distingue il retro della Cripta. Hai superato i tre custodi, quindi puoi aprire il forziere.',after:'Hai raccolto ciò che la torre custodiva. Conservalo con cura. Se vuoi, il binocolo resta a tua disposizione.'},
+ {art:'r187-floor-3',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'r188-roof-portrait',lines:'Benvenuto alla vetta. Guarda nel binocolo: da qui si distingue il retro della Cripta. Hai superato i tre custodi, quindi puoi aprire il forziere.',after:'Hai raccolto ciò che la torre custodiva. Conservalo con cura. Se vuoi, il binocolo resta a tua disposizione.'},
 ];
 // Hit areas follow the stairs painted in each 2:3 backdrop, also when the scene crops.
 const stairZones=[
@@ -175,15 +175,17 @@ const stairZones=[
  {down:[[0,56],[17,58],[28,62],[41,66],[45,75],[41,88],[34,94],[0,95]]}
 ];
 const src=name=>new URL(name+'.webp',base).href;
-const poses=['reader','tech','window','roof'].map((role,i)=>{const pose='r140-'+role+'-'+(i===3?'activity':'guard')+'-poster';return [pose,pose]});
+const poses=['reader','tech','window','roof'].map((role,i)=>{const pose='r188-'+role+'-'+(i===3?'activity':'guard')+'-poster';return [pose,pose]});
 const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.map(x=>x.portrait),...poses.flat(),'baule-vetta-r71','r73-clue','r73-chest-base','r73-chest-lid-closed','r73-chest-lid-open','r73-chest-cavity'].map(name=>{const img=new Image();img.decoding='async';img.src=src(name);return img;});
 // R187: the two high windows look onto Voltèra's live weather. The original
 // 1024×1536 plate is registered to hand-traced sky and glass mattes, preserving
 // each mullion, compass spoke, railing and all interior fixtures. A clean
 // storm backdrop is preloaded as a fail-safe; no baked sun or lightning.
+// R188: the roof has a matched full-pane wet/dry panorama; broad cloud haze
+// feathers into the distant valley rather than terminating at the mountain line.
 const R187Weather=(()=>{
  const W=1024,H=680,S=.75,rate=40;
- const names=['r187-cielo','r187-2-sky','r187-2-glass','r187-3-sky','r187-3-glass'];
+ const names=['r187-cielo','r187-2-sky','r187-2-glass','r187-3-sky','r187-3-glass','r188-vetta-storm-wet','r187-floor-3'];
  const assets=Object.fromEntries(names.map(name=>{const im=new Image();im.decoding='async';im.src=src(name);return[name,im]}));
  const ready=Promise.all(Object.values(assets).map(im=>im.decode())).then(()=>true).catch(()=>false);
  const rand=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
@@ -211,10 +213,10 @@ const R187Weather=(()=>{
   const dry=()=>{const p=app.dataset.r86Weather;if(p)return p==='stabile';const s=window.VolteraEconomia?.snapshot?.();return s?.arenaTrialPhase?s.boss===true:(app.dataset.boss==='true'||app.dataset.dialoghi==='dopo')};
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   function display(at){if(dead||active<2||document.hidden||!loaded)return;const i=active,l=layers.get(i),{c,g}=l;if(at-last<rate){raf=requestAnimationFrame(display);return}last=at;
-   const t=(at-t0)/1000,phase=dry()?'stabile':'instabile';if(l.phase!==phase){l.phase=phase;l.next=t+(phase==='stabile'?2.4:1.8);l.flash=-10;l.strike=null}
+   const t=(at-t0)/1000,phase=dry()?'stabile':'instabile';if(l.phase!==phase){l.phase=phase;l.next=t+(phase==='stabile'?2.4:1.8);l.flash=-10;l.strike=null;if(i===3){const plate=panels[i].querySelector('img.tf-backdrop');if(plate)plate.src=assets[phase==='instabile'?'r188-vetta-storm-wet':'r187-floor-3'].src}}
    if(t>=l.next){l.count++;l.strike=build(i,l.count);l.flash=t;l.next=t+(phase==='stabile'?[9.2,12.4,8.6,11.3]:[6.1,8.2,5.4,7.6])[(l.count-1)%4]}
    const movement=reduced.matches?0:Math.sin(t*.15)*95;clear(g);clear(sg);sg.drawImage(assets['r187-cielo'],-170+movement,(i===3?65:205)+Math.sin(t*.09)*9,1330,880);
-   const flash=paintBolt(sg,l.strike,t-l.flash);mask(sg,assets[`r187-${i}-sky`]);g.drawImage(scratch,0,0,W,H);
+   let flash=0;if(i===2){flash=paintBolt(sg,l.strike,t-l.flash);mask(sg,assets[`r187-${i}-sky`]);g.drawImage(scratch,0,0,W,H)}else{mask(sg,assets['r187-3-sky']);g.drawImage(scratch,0,0,W,H);clear(sg);flash=paintBolt(sg,l.strike,t-l.flash);mask(sg,assets['r187-3-glass']);g.drawImage(scratch,0,0,W,H)}
    if(phase==='instabile'&&!reduced.matches){clear(sg);paintRain(sg,t,flash);mask(sg,assets[`r187-${i}-glass`]);g.drawImage(scratch,0,0,W,H)}
    c.dataset.weatherPhase=phase;c.dataset.raining=String(phase==='instabile'&&!reduced.matches);c.dataset.cloudX=movement.toFixed(2);c.dataset.strikes=String(l.count);c.dataset.flash=flash.toFixed(3);c.dataset.frames=String(++l.frames);c.dataset.ready='true';raf=requestAnimationFrame(display);
   }
@@ -286,7 +288,7 @@ function open({onClose}={}){
    'Mette a fuoco il binocolo'
   ][i];
   actor.setAttribute('aria-expanded','false');
-  fallback.addEventListener('error',()=>{if(fallback.src.includes('/r140-')){const old=/\/r140-reader-(?:activity|route)-poster\.webp/.test(fallback.src)?'r131-':'r128-';fallback.src=fallback.src.replace('/r140-','/'+old);}else if(fallback.src.includes('/r131-'))fallback.src=fallback.src.replace('/r131-','/r128-');else if(fallback.src.includes('/r128-'))fallback.src=fallback.src.replace('/r128-','/r118-');else if(fallback.src.includes('/r118-'))fallback.src=fallback.src.replace('/r118-','/r80-');});
+  fallback.addEventListener('error',()=>{if(fallback.src.includes('/r188-'))fallback.src=fallback.src.replace('/r188-','/r140-')});
   actor.append(reflectCanvas,fallback,actorCanvas);
   actor.addEventListener('click',()=>{if(!inOptic&&!ended&&!walking&&i===floor)setSpeech(!speechOpen);});
   // The R67 painted civilian is the visible resident on every floor; no old astronaut atlas.
@@ -460,7 +462,7 @@ function open({onClose}={}){
  // R80: purpose-built, true 3D-derived motion, each resident uses a different
  // real rig. All coordinates refer to the unchanged 1024×1536 tower plates.
  const R80={"reader":{"guard":{"count":43,"duration":2.8,"w":192,"h":240,"cols":8,"rows":6},"route":{"count":80,"duration":3.3333333333333335,"path":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.027777777777777776,0.05555555555555555,0.08333333333333333,0.1111111111111111,0.1388888888888889,0.16666666666666666,0.19444444444444445,0.2222222222222222,0.25,0.2777777777777778,0.3055555555555556,0.3333333333333333,0.3611111111111111,0.3888888888888889,0.4166666666666667,0.4444444444444444,0.4722222222222222,0.5,0.5277777777777778,0.5555555555555556,0.5833333333333334,0.6111111111111112,0.6388888888888888,0.6666666666666666,0.6944444444444444,0.7222222222222222,0.75,0.7777777777777778,0.8055555555555556,0.8333333333333334,0.8611111111111112,0.8888888888888888,0.9166666666666666,0.9444444444444444,0.9722222222222222,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"turnN":13,"walkN":37,"endN":14,"setupN":16,"w":192,"h":240,"cols":8,"rows":10},"activity":{"count":121,"duration":5.041666666666667,"w":192,"h":240,"cols":8,"rows":16}},"tech":{"guard":{"count":43,"duration":2.8,"w":192,"h":240,"cols":8,"rows":6},"route":{"count":85,"duration":3.5416666666666665,"path":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.024390243902439025,0.04878048780487805,0.07317073170731707,0.0975609756097561,0.12195121951219512,0.14634146341463414,0.17073170731707318,0.1951219512195122,0.21951219512195122,0.24390243902439024,0.2682926829268293,0.2926829268292683,0.3170731707317073,0.34146341463414637,0.36585365853658536,0.3902439024390244,0.4146341463414634,0.43902439024390244,0.4634146341463415,0.4878048780487805,0.5121951219512195,0.5365853658536586,0.5609756097560976,0.5853658536585366,0.6097560975609756,0.6341463414634146,0.6585365853658537,0.6829268292682927,0.7073170731707317,0.7317073170731707,0.7560975609756098,0.7804878048780488,0.8048780487804879,0.8292682926829268,0.8536585365853658,0.8780487804878049,0.9024390243902439,0.926829268292683,0.9512195121951219,0.975609756097561,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"turnN":13,"walkN":42,"endN":14,"setupN":16,"w":192,"h":240,"cols":8,"rows":11},"activity":{"count":121,"duration":5.041666666666667,"w":192,"h":240,"cols":8,"rows":16}},"window":{"guard":{"count":43,"duration":2.8,"w":192,"h":240,"cols":8,"rows":6},"route":{"count":90,"duration":3.75,"path":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.021739130434782608,0.043478260869565216,0.06521739130434782,0.08695652173913043,0.10869565217391304,0.13043478260869565,0.15217391304347827,0.17391304347826086,0.1956521739130435,0.21739130434782608,0.2391304347826087,0.2608695652173913,0.2826086956521739,0.30434782608695654,0.32608695652173914,0.34782608695652173,0.3695652173913043,0.391304347826087,0.41304347826086957,0.43478260869565216,0.45652173913043476,0.4782608695652174,0.5,0.5217391304347826,0.5434782608695652,0.5652173913043478,0.5869565217391305,0.6086956521739131,0.6304347826086957,0.6521739130434783,0.6739130434782609,0.6956521739130435,0.717391304347826,0.7391304347826086,0.7608695652173914,0.782608695652174,0.8043478260869565,0.8260869565217391,0.8478260869565217,0.8695652173913043,0.8913043478260869,0.9130434782608695,0.9347826086956522,0.9565217391304348,0.9782608695652174,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"turnN":13,"walkN":47,"endN":14,"setupN":16,"w":192,"h":240,"cols":8,"rows":12},"activity":{"count":97,"duration":4.041666666666667,"w":192,"h":240,"cols":8,"rows":13}},"roof":{"activity":{"count":97,"duration":4.041666666666667,"w":192,"h":240,"cols":8,"rows":13}}};
- const R128={"reader":{"activity":{"canvasH":480,"canvasW":384,"cols":8,"count":121,"h":424,"rows":16,"w":154,"x":110,"y":56},"guard":{"canvasH":480,"canvasW":384,"cols":8,"count":43,"h":426,"rows":6,"w":154,"x":114,"y":54},"route":{"canvasH":480,"canvasW":384,"cols":8,"count":80,"h":430,"rows":10,"w":216,"x":74,"y":50}},"roof":{"activity":{"canvasH":480,"canvasW":384,"cols":8,"count":97,"h":434,"rows":13,"w":128,"x":130,"y":44}},"tech":{"activity":{"canvasH":480,"canvasW":384,"cols":8,"count":121,"h":430,"rows":16,"w":178,"x":76,"y":48},"guard":{"canvasH":480,"canvasW":384,"cols":8,"count":43,"h":432,"rows":6,"w":136,"x":118,"y":46},"route":{"canvasH":480,"canvasW":384,"cols":8,"count":85,"h":438,"rows":11,"w":220,"x":74,"y":42}},"window":{"activity":{"canvasH":480,"canvasW":384,"cols":8,"count":97,"h":428,"rows":13,"w":148,"x":114,"y":48},"guard":{"canvasH":480,"canvasW":384,"cols":8,"count":43,"h":428,"rows":6,"w":156,"x":114,"y":52},"route":{"canvasH":480,"canvasW":384,"cols":8,"count":90,"h":432,"rows":12,"w":216,"x":74,"y":48}}};
+ const R128={"reader":{"guard":{"count":43,"cols":8,"rows":6,"x":113,"y":50,"w":158,"h":430,"canvasW":384,"canvasH":480},"route":{"count":80,"cols":8,"rows":10,"x":73,"y":50,"w":227,"h":430,"canvasW":384,"canvasH":480},"activity":{"count":121,"cols":8,"rows":16,"x":111,"y":50,"w":163,"h":430,"canvasW":384,"canvasH":480}},"tech":{"guard":{"count":43,"cols":8,"rows":6,"x":123,"y":43,"w":141,"h":437,"canvasW":384,"canvasH":480},"route":{"count":85,"cols":8,"rows":11,"x":75,"y":43,"w":199,"h":437,"canvasW":384,"canvasH":480},"activity":{"count":121,"cols":8,"rows":16,"x":71,"y":43,"w":198,"h":437,"canvasW":384,"canvasH":480}},"window":{"guard":{"count":43,"cols":8,"rows":6,"x":112,"y":48,"w":161,"h":432,"canvasW":384,"canvasH":480},"route":{"count":90,"cols":8,"rows":12,"x":67,"y":47,"w":215,"h":433,"canvasW":384,"canvasH":480},"activity":{"count":97,"cols":8,"rows":13,"x":116,"y":47,"w":156,"h":433,"canvasW":384,"canvasH":480}},"roof":{"activity":{"count":97,"cols":8,"rows":13,"x":125,"y":41,"w":136,"h":439,"canvasW":384,"canvasH":480}}};
  const roles=['reader','tech','window','roof'];
  const routes=[
    {from:[56,83,32.8],to:[42,70.8,28.2]},
@@ -485,21 +487,7 @@ function open({onClose}={}){
    // mobile memory bounded; the browser can still reuse its HTTP cache.
    const p=roles[i]+'-';for(const [k,v] of cache)if(!k.startsWith(p)&&v.done)cache.delete(k);
  }
- // R118: original skeletal animation remains the authoritative base. The
- // registered 2x upper-body patch adds the same model's portrait texture only
- // where its original head faces the camera; rear/profile frames are refined
- // from their own raster and never use a pasted front face. Narrow tiles
- // avoid duplicating the full-body sheets in mobile memory.
- function ensureDetail(m,key){
-   const im=new Image();im.decoding='async';
-   return new Promise(resolve=>{
-     let settled=false;const finish=v=>{if(settled)return;settled=true;clearTimeout(timer);im.onload=im.onerror=null;resolve(v)};
-     const timer=setTimeout(()=>finish(null),5500);
-     im.onload=async()=>{try{if(im.decode)await im.decode();finish(im.naturalWidth===m.cols*224&&im.naturalHeight===m.rows*180?im:null);}catch{finish(null)}};
-     im.onerror=()=>finish(null);
-     im.src=src('r118-'+key);
-   });
- }
+ // R188: complete painted poses are retained throughout every frame.
  function ensureAtlas(i,mode){
    const key=atlasKey(i,mode);let value=cache.get(key);if(value)return value.promise;
    const m=R80[roles[i]][mode],q=R128[roles[i]][mode];
@@ -512,9 +500,8 @@ function open({onClose}={}){
    })}
    value.promise=(async()=>{
      const revised=key==='reader-activity'||key==='reader-route',check=v=>v.naturalWidth===q.cols*q.w&&v.naturalHeight===q.rows*q.h;
-     try{const im=await load('r140-'+key,check);im.__r140=true;im.__r131Book=revised;im.__r128=q;value.im=im;value.done=true;return im}
-     catch{try{const im=await load((revised?'r131-':'r128-')+key,check);im.__r131Book=revised;im.__r128=q;value.im=im;value.done=true;return im}
-       catch{try{const [im,detail]=await Promise.all([load('r80-'+key),ensureDetail(m,key)]);im.__r118Detail=detail;value.im=im;value.done=true;return im}catch(e){cache.delete(key);throw e}}}
+     try{const im=await load('r188-'+key,check);im.__r188=true;im.__r140=true;im.__r131Book=revised;im.__r128=q;value.im=im;value.done=true;return im}
+     catch(e){cache.delete(key);throw e}
    })();
    return value.promise;
  }
@@ -527,7 +514,7 @@ function open({onClose}={}){
    }).catch(()=>{});
  }
  function showPoster(i,mode){
-   const actor=floors[i].querySelector('.tf-presenza');const img=actor.querySelector('.tf-presidio-posa');const key=atlasKey(i,mode);const p=src('r140-'+key+'-poster');
+   const actor=floors[i].querySelector('.tf-presenza');const img=actor.querySelector('.tf-presidio-posa');const key=atlasKey(i,mode);const p=src('r188-'+key+'-poster');
    if(img.src!==p)img.src=p;actor.dataset.r80Mode='poster-'+mode;delete actor.dataset.r80Canvas;actor.dataset.frame='0';
  }
  function paintAt(i,mode,im,k){
@@ -535,19 +522,15 @@ function open({onClose}={}){
    if(actor.dataset.r80Mode===mode&&actor.dataset.frame===String(k)&&actor.dataset.r80Canvas==='true')return;
    const cvs=actor.querySelector('.tf-r80-frame'),ref=actor.querySelector('.tf-r80-reflect'),g=cvs.getContext('2d',{alpha:true});
    g.clearRect(0,0,cvs.width,cvs.height);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
-   if(im.__r128){
-     // Full-body original painted sprite, packed tightly at 2x.
-     // Dest rect is in the authoritative R80 canvas; feet/scale stay exact.
-     const q=im.__r128;
-     g.drawImage(im,(k%q.cols)*q.w,Math.floor(k/q.cols)*q.h,q.w,q.h,q.x,q.y,q.w,q.h);
-     actor.dataset.r128Quality='painted-full-body-2x';actor.dataset.r140Quality=im.__r140?'contextual-tower-uniform':'legacy-fallback';actor.dataset.r131Book=im.__r131Book?'painted-contact':'original';
-     actor.dataset.r118Detail='registered-2x';
-   }else{
-     const sx=(k%m.cols)*m.w,sy=Math.floor(k/m.cols)*m.h;g.drawImage(im,sx,sy,m.w,m.h,0,0,cvs.width,cvs.height);
-     const detail=im.__r118Detail;if(detail){g.clearRect(72,32,224,180);g.drawImage(detail,(k%m.cols)*224,Math.floor(k/m.cols)*180,224,180,72,32,224,180);}
-     actor.dataset.r118Detail=detail?'registered-2x':'base-fallback';
-     actor.dataset.r128Quality='fallback';actor.dataset.r140Quality='legacy-fallback';
-   }
+   const q=im.__r128;
+   // Exactly one indivisible full-body raster; no masking, independent
+   // scaling of limbs, head/torso patch or second-body crossfade.
+   g.drawImage(im,(k%q.cols)*q.w,Math.floor(k/q.cols)*q.h,q.w,q.h,q.x,q.y,q.w,q.h);
+   actor.dataset.r128Quality='painted-full-body-2x';
+   actor.dataset.r140Quality='contextual-tower-uniform';
+   actor.dataset.r188Quality='continuous-painted-single-silhouette';
+   actor.dataset.r131Book=im.__r131Book?'painted-contact':'original';
+   actor.dataset.r118Detail='single-frame-2x';
    const rg=ref.getContext('2d',{alpha:true});rg.clearRect(0,0,ref.width,ref.height);rg.drawImage(cvs,0,0);
    actor.dataset.r80Mode=mode;actor.dataset.r80Canvas='true';actor.dataset.frame=String(k);actor.dataset.frameCount=String(m.count);
    actor.dataset.r80Action=mode==='route'?(k<m.turnN?'si gira':k<m.turnN+m.walkN?'cammina':k<m.turnN+m.walkN+m.endN?'si orienta':'raggiunge il compito'):mode==='activity'?activityTitles[i]:'presidia';
