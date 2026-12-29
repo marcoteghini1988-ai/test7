@@ -33,7 +33,7 @@ const button=(txt,fn,cls='jade-key tr-btn',label=txt)=>{const a=mk('button',cls,
 const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const exitIcon='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-11 9 11-11 12 11M13 4H3m4-3L3 4l4 4"/></svg>';
-const warm=[];if(new URLSearchParams(location.search).get('c')==='terra')for(const name of ['gallery1','gallery2','gallery3','gallery1-open','gallery2-open','custode-1','custode-2','custode-3','gemma-terra','r163-salvageTop','salvageTop-open','salvageBottom','shaft','gabbia','baule','baule-aperto','frammento-speciale']){let i=art(name);i.fetchPriority=['gallery1','r163-salvageTop','salvageTop-open'].includes(name)?'high':'low';warm.push(i);void i.decode().catch(()=>{});}
+const warm=[];if(new URLSearchParams(location.search).get('c')==='terra')for(const name of ['gallery1','gallery2','gallery3','gallery1-open','gallery2-open','custode-1','custode-2','custode-3','gemma-terra','r163-salvageTop','r184-upper-open','r184-lower-cage','shaft','gabbia','baule','baule-aperto','frammento-speciale']){let i=art(name);i.fetchPriority=['gallery1','r163-salvageTop','r184-upper-open'].includes(name)?'high':'low';warm.push(i);void i.decode().catch(()=>{});}
 let openRoom=false;function shell(id,title,onClose){
  if(openRoom)return null;openRoom=true;
  const d=mk('dialog','terra-room');d.id=id;d.setAttribute('aria-label',title);
@@ -113,28 +113,28 @@ function landmark({onClose}={}){
 let r163SalvageOpening=false;
 function salvage({onClose}={}){
  if(openRoom||r163SalvageOpening)return false;
- const saved=read('eclissi.collaudo.terra.pozzo.v1',null),name=saved?.count===5&&saved?.open?'salvageTop-open':'r163-salvageTop';
+ const saved=read('eclissi.collaudo.terra.pozzo.v1',null),name=saved?.count===5&&saved?.open?'r184-upper-open':'r163-salvageTop';
  const pre=warm.find(x=>x.src.endsWith('/'+name+'.webp'));
  if(pre&&(!pre.complete||!pre.naturalWidth)){
   r163SalvageOpening=true;pre.decode().then(()=>{r163SalvageOpening=false;if(!document.hidden&&window.frameElement?.isConnected!==false)salvage({onClose})}).catch(error=>{r163SalvageOpening=false;console.warn('Terra: fondale non disponibile',error);onClose?.()});return true;
  }
  const ui=shell('pozzo-recuperi','Pozzo dei recuperi',onClose);if(!ui)return false;
  const {d,frame,panel,show,hide,lock,timeout,fx,status}=ui,K='eclissi.collaudo.terra.pozzo.v1';
- let s=read(K,null),floor='upper',moving=false,rewards=null,mountGeneration=0,upperLanding=null;const rewardsActive=()=>floor==='lower'&&!moving&&panel.hidden;
+ let s=read(K,null),floor='upper',moving=false,rewards=null,mountGeneration=0,upperLanding=null;const prizePositions=[[29,85.5,25],[65,85.5,25]],gemPoint=[21.7,63.7],approachName='r184-upper-open',lowerName='r184-lower-cage';const rewardsActive=()=>floor==='lower'&&!moving&&panel.hidden;
  if(!s||!/^[A-Z]{3}$/.test(s.code)||new Set(s.code).size!==3){let pool=[...alphabet],code='';const vals=crypto.getRandomValues(new Uint32Array(3));for(const v of vals)code+=pool.splice(v%pool.length,1)[0];s={code,count:0,open:false};save(K,s)}
  s.count=Math.max(0,Math.min(5,Number(s.count)||0));s.open=!!s.open&&s.count===5;
- function render(arrivalPlate=null){const generation=++mountGeneration;const previous=Array.from(frame.querySelectorAll('.tr-chest')).map(e=>Number(e.querySelector('canvas')?.dataset.progress??(e.dataset.aperto==='true'?1:0)));d.dataset.floor=floor;if(floor==='upper')rewards?.reset();rewards?.refresh();const bgName=floor==='upper'?(s.open?'salvageTop-open':'r163-salvageTop'):'salvageBottom',bg=warm.find(x=>x.src.endsWith('/'+bgName+'.webp')&&x.complete&&x.naturalWidth)||art(bgName);bg.className='tr-bg';frame.replaceChildren(bg);lock(floor!=='upper'||moving);
-  if(floor==='upper'){for(const [i,n] of max.entries()){const chest=button('',()=>chestInfo(i),'tr-chest','Baule degli amici '+(i+1));chest.dataset.chest=i;chest.dataset.aperto=String(s.count>=n);const closed=art('baule'),opened=art('baule-aperto');opened.hidden=s.count<n;closed.hidden=s.count>=n;chest.append(closed,opened);if(s.count>=n)chest.append(mk('strong','tr-letter',s.code[i]));frame.append(chest);window.EclissiRigidChests.attach(chest,'terra',closed.src,opened.src,s.count>=n,chest.querySelector('.tr-letter'),previous[i]);}
+ function render(arrivalPlate=null){const generation=++mountGeneration;const previous=Array.from(frame.querySelectorAll('.tr-chest')).map(e=>Number(e.querySelector('canvas')?.dataset.progress??(e.dataset.aperto==='true'?1:0)));d.dataset.floor=floor;if(floor==='upper')rewards?.reset();rewards?.refresh();const bgName=floor==='upper'?(s.open?approachName:'r163-salvageTop'):lowerName,bg=warm.find(x=>x.src.endsWith('/'+bgName+'.webp')&&x.complete&&x.naturalWidth)||art(bgName);bg.className='tr-bg';frame.replaceChildren(bg);lock(floor!=='upper'||moving);
+  if(floor==='upper'){if(!s.open){for(const [i,n] of max.entries()){const chest=button('',()=>chestInfo(i),'tr-chest','Baule degli amici '+(i+1));chest.dataset.chest=i;chest.dataset.aperto=String(s.count>=n);const closed=art('baule'),opened=art('baule-aperto');opened.hidden=s.count<n;closed.hidden=s.count>=n;chest.append(closed,opened);if(s.count>=n)chest.append(mk('strong','tr-letter',s.code[i]));frame.append(chest);window.EclissiRigidChests.attach(chest,'terra',closed.src,opened.src,s.count>=n,chest.querySelector('.tr-letter'),previous[i]);}
    const help=button('Simula un amico',helpPanel,'jade-key tr-btn tr-help');help.hidden=s.count>=5;frame.append(help);
-   const gate=button('',()=>s.open?ride('lower'):combination(),'tr-salvagegate',s.open?'Entra nel montacarichi':'Esamina il lucchetto del pozzo');if(!s.open){const pic=mk('img','r163-scene-lock');pic.src=new URL('../campagna/r163-lock-art/closed.webp',document.baseURI).href;pic.alt='';pic.draggable=false;pic.style.cssText='position:absolute;width:37%;height:85%;max-width:none;object-fit:contain;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%)';gate.append(pic)}frame.append(gate);
-   if(s.open){const ctl=button('Scendi nel pozzo',()=>ride('lower'),'jade-key tr-btn tr-lock');frame.append(ctl)}
+   }const gate=button('',()=>s.open?ride('lower'):combination(),'tr-salvagegate',s.open?'Entra nel montacarichi':'Esamina il lucchetto del pozzo');if(!s.open){const pic=mk('img','r163-scene-lock');pic.src=new URL('../campagna/r163-lock-art/closed.webp',document.baseURI).href;pic.alt='';pic.draggable=false;pic.style.cssText='position:absolute;width:37%;height:85%;max-width:none;object-fit:contain;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%)';gate.append(pic)}frame.append(gate);
+   if(s.open)gate.classList.add('tr-cage-entry');
    status.textContent=s.open?'Il montacarichi ti aspetta.':'Aiuti ricevuti: '+s.count+' / 5';
   }else{
-   const claimed=['trovato','usato'].includes(localStorage.getItem(key));const gem=button('',takeGem,'tr-gem','Raccogli frammento speciale Terra');gem.append(art('frammento-speciale'));gem.hidden=claimed;
-   const lift=button('',()=>ride('upper'),'tr-returnlift','Torna in superficie con il montacarichi');lift.append(art('gabbia'));frame.append(gem,lift);import(new URL('../r156-fragment-rewards.mjs',base)).then(({mountFragmentRewards})=>{if(!d.isConnected||generation!==mountGeneration||floor!=='lower')return;rewards=mountFragmentRewards({city:'terra',dialog:d,host:frame,positions:[[23,81,27],[58,82,27]],active:rewardsActive});rewards.refresh();}).catch(error=>console.error('R156 terra',error));status.textContent=claimed?'Apri i forzieri oppure risali con il montacarichi.':'Raccogli il frammento e apri i due forzieri.';
+   const claimed=['trovato','usato'].includes(localStorage.getItem(key));const gem=button('',takeGem,'tr-gem','Raccogli frammento speciale Terra');gem.append(art('frammento-speciale'));gem.hidden=claimed;gem.style.left=gemPoint[0]+'%';gem.style.top=gemPoint[1]+'%';
+   const lift=button('',()=>ride('upper'),'tr-returnlift','Torna in superficie con il montacarichi');lift.classList.add('tr-cage-entry');frame.append(gem,lift);import(new URL('../r156-fragment-rewards.mjs',base)).then(({mountFragmentRewards})=>{if(!d.isConnected||generation!==mountGeneration||floor!=='lower')return;rewards=mountFragmentRewards({city:'terra',dialog:d,host:frame,positions:prizePositions,active:rewardsActive});rewards.refresh();}).catch(error=>console.error('R156 terra',error));status.textContent=claimed?'Apri i forzieri oppure risali con il montacarichi.':'Raccogli il frammento e apri i due forzieri.';
   }
   if(arrivalPlate){arrivalPlate.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:12;pointer-events:auto!important;transform:none;opacity:1';arrivalPlate.className='tr-bg tr-r176-arrived';arrivalPlate.setAttribute('aria-hidden','true');frame.append(arrivalPlate);let attempts=0,stable=0;
-   const uncover=()=>{if(!d.isConnected||generation!==mountGeneration){arrivalPlate.remove();return;}const actual=floor==='upper'?[...frame.querySelectorAll('.tr-chest canvas[data-frame]')]:[...frame.querySelectorAll('.r156-fragment-chest canvas[data-frame]')];const ready=actual.length===(floor==='upper'?3:2)&&actual.every(c=>c.width>0&&c.height>0&&!c.closest('[hidden]'));if(ready)stable++;else stable=0;if(stable>=2||++attempts>200){arrivalPlate.remove();return;}requestAnimationFrame(uncover);};requestAnimationFrame(uncover);
+   const uncover=()=>{if(!d.isConnected||generation!==mountGeneration){arrivalPlate.remove();return;}const actual=floor==='upper'?[...frame.querySelectorAll('.tr-chest canvas[data-frame]')]:[...frame.querySelectorAll('.r156-fragment-chest canvas[data-frame]')];const ready=actual.length===(floor==='upper'?(s.open?0:3):2)&&actual.every(c=>c.width>0&&c.height>0&&!c.closest('[hidden]'));if(ready)stable++;else stable=0;if(stable>=2||++attempts>200){arrivalPlate.remove();return;}requestAnimationFrame(uncover);};requestAnimationFrame(uncover);
   }
  }
  function closePanel(){hide();render();}
@@ -142,21 +142,45 @@ function salvage({onClose}={}){
  function helpPanel(){if(s.count>=5){closePanel();return}show('Aiuto di un amico','Collaudo: simula la moneta di un amico. Nessun invito viene inviato.');panel.append(button('Simula un amico · metti una moneta',()=>{if(s.count>=5)return;s.count++;save(K,s);fx('gem');let i=max.indexOf(s.count);if(i>=0)window.EclissiRewardFx?.chestOpen('terra');show(i>=0?'Baule '+(i+1)+' aperto':'Moneta depositata',i>=0?'Lettera '+s.code[i]:'Un amico ha contribuito.');panel.append(mk('p','','Chi aiuta riceve una carta comune Terra (ricompensa simulata nella prova).'),button('Fatto',closePanel));if(i>=0)render()}),button('Annulla',closePanel));}
  function combination(){
   if(s.open)return;panel.style.visibility='hidden';show('Lucchetto a combinazione','Scorri le rotelle.');
-  void import(new URL('../campagna/r163-combination-lock.mjs',document.baseURI).href).then(m=>{if(panel.hidden||!panel.isConnected){panel.style.removeProperty('visibility');return}m.mountCombination({panel,root:d,letters:max.map((t,i)=>s.count>=t?s.code[i]:null),code:s.code,ready:()=>s.count===5,active:()=>!panel.hidden,onCancel:closePanel,onSuccess:()=>{s.open=true;save(K,s);hide();d.dataset.motion='unlock';const open=art('salvageTop-open','tr-bg tr-opened');frame.append(open);timeout(()=>{delete d.dataset.motion;render()},900)}})}).catch(e=>{panel.style.removeProperty('visibility');closePanel();console.warn(e)});
+  void import(new URL('../campagna/r163-combination-lock.mjs',document.baseURI).href).then(m=>{if(panel.hidden||!panel.isConnected){panel.style.removeProperty('visibility');return}m.mountCombination({panel,root:d,letters:max.map((t,i)=>s.count>=t?s.code[i]:null),code:s.code,ready:()=>s.count===5,active:()=>!panel.hidden,onCancel:closePanel,onSuccess:()=>{void revealApproach()}})}).catch(e=>{panel.style.removeProperty('visibility');closePanel();console.warn(e)});
  }
 
+ async function revealApproach(){
+  if(moving||s.open)return;
+  moving=true;lock(true);
+  const old=frame.querySelector('.tr-bg'),next=warm.find(x=>x.src.endsWith('/'+approachName+'.webp'))||art(approachName);
+  try{
+   const m=await import(new URL('../r156-fragment-rewards.mjs',base));await Promise.all([old.decode(),next.decode()]);
+   if(!d.isConnected)return;
+   // Old room retains its three true letter chests through the camera approach.
+   // Their registered floor contact leaves the frame before the clean landing appears.
+   const plate=m.captureRegisteredLanding(old,frame,'.tr-chest canvas,.tr-letter',true);
+   plate.className='tr-bg tr-r184-approach-depart';plate.style.cssText='z-index:8;transform-origin:50% 24%';
+   next.className='tr-bg tr-r184-approach-arrive';next.style.cssText='z-index:9;opacity:0';
+   hide();frame.inert=true;s.open=true;save(K,s);d.dataset.motion='approach';status.textContent='Il passaggio si apre.';frame.append(plate,next);
+   const duration=reduced.matches?40:1700,start=performance.now();
+   function advance(now){
+    if(!d.isConnected)return;const t=Math.min(1,(now-start)/duration),ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+    plate.style.transform='scale('+(1+2.55*ease(t/.72))+')';
+    next.style.opacity=String(ease((t-.72)/.28));
+    if(t<1){requestAnimationFrame(advance);return;}
+    next.removeAttribute('style');moving=false;frame.inert=false;delete d.dataset.motion;render();
+   }
+   window.__eclissiR82Local?.play(d,'gate',duration/1000,.42);requestAnimationFrame(advance);
+  }catch(e){if(!d.isConnected)return;moving=false;hide();lock(false);status.textContent='Passaggio non ancora pronto. Riprova.';console.warn('Terra approccio',e);}
+ }
  async function ride(to){
   if(rewards?.busy()||moving||!s.open||floor===to)return;
-  const down=to==='lower',shaft=art('shaft','tr-shaft-r3'),rail=art('shaft','tr-rail-r3'),incomingArt=art(down?'salvageBottom':'salvageTop-open'),sourceArt=frame.querySelector('.tr-bg');
+  const down=to==='lower',shaft=art('shaft','tr-shaft-r3'),rail=art('shaft','tr-rail-r3'),incomingArt=art(down?lowerName:approachName),sourceArt=frame.querySelector('.tr-bg');
   // Capture before the native layer becomes inactive; it contains the exact open
   // or closed chest poses, letters and the unclaimed physical fragment/pack.
   const module=import(new URL('../r156-fragment-rewards.mjs',base));moving=true;lock(true);frame.inert=true;
   let departing,incoming;
   try{const m=await module;await Promise.all([sourceArt.decode(),shaft.decode(),rail.decode(),incomingArt.decode()]);
-   departing=m.captureRegisteredLanding(sourceArt,frame,down?'.tr-chest canvas,.tr-letter':'.r156-fragment-chest canvas,.r156-fragment-pack img,.tr-gem img');
+   departing=m.captureRegisteredLanding(sourceArt,frame,down?'.tr-r184-never':'.r156-fragment-chest canvas,.r156-fragment-pack img,.tr-gem img',true);
    if(down){upperLanding=departing;const atlases=await m.prepareFragmentRewardArt('terra');const bg=incomingArt,W=bg.naturalWidth,H=bg.naturalHeight,rect=frame.getBoundingClientRect(),cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.drawImage(bg,0,0);
-    for(const [i,[x,y,w]] of [[23,81,27],[58,82,27]].entries()){const artCanvas=document.createElement('canvas');m.paintFragmentChest(artCanvas,atlases[i],0);const sw=W*w/100,sh=rect.width*w/100*artCanvas.height/artCanvas.width*H/rect.height;g.save();g.shadowColor='#17121388';g.shadowBlur=W*.004;g.shadowOffsetY=H*.002;g.drawImage(artCanvas,W*x/100-sw/2,H*y/100-sh,sw,sh);g.restore();}
-    if(!['trovato','usato'].includes(localStorage.getItem(key))){const gemArt=art('frammento-speciale');await gemArt.decode();const r=rect,bw=Math.max(44,r.width*.13),bh=Math.max(44,r.height*.10),sc=Math.min(bw/gemArt.naturalWidth,bh/gemArt.naturalHeight),gw=gemArt.naturalWidth*sc*W/r.width,gh=gemArt.naturalHeight*sc*H/r.height;g.drawImage(gemArt,W*.44-gw/2,H*.62-gh,gw,gh);}
+    for(const [i,[x,y,w]] of prizePositions.entries()){const artCanvas=document.createElement('canvas');m.paintFragmentChest(artCanvas,atlases[i],0);const sw=W*w/100,sh=rect.width*w/100*artCanvas.height/artCanvas.width*H/rect.height;g.save();g.shadowColor='#17121388';g.shadowBlur=W*.004;g.shadowOffsetY=H*.002;g.drawImage(artCanvas,W*x/100-sw/2,H*y/100-sh,sw,sh);g.restore();}
+    if(!['trovato','usato'].includes(localStorage.getItem(key))){const gemArt=art('frammento-speciale');await gemArt.decode();const r=rect,bw=Math.max(44,r.width*.13),bh=Math.max(44,r.height*.10),sc=Math.min(bw/gemArt.naturalWidth,bh/gemArt.naturalHeight),gw=gemArt.naturalWidth*sc*W/r.width,gh=gemArt.naturalHeight*sc*H/r.height;g.drawImage(gemArt,W*gemPoint[0]/100-gw/2,H*gemPoint[1]/100-gh,gw,gh);}
     cv.dataset.r176Pose='0,0'+(!['trovato','usato'].includes(localStorage.getItem(key))?',img':'');incoming=cv;
    }else{if(!upperLanding)throw Error('Superficie non pronta');incoming=upperLanding;}
   }catch(e){if(d.isConnected){moving=false;frame.inert=false;lock(floor!=='upper');rewards?.refresh();status.textContent='Il montacarichi non è ancora pronto. Riprova.';}return;}
@@ -164,8 +188,8 @@ function salvage({onClose}={}){
   // Independent real camera plates. The native source stays present until the
   // first plate is installed, then all props move with their physical room.
   const layer=mk('div','tr-ride-r3');layer.style.zIndex='11';layer.append(shaft,rail);
-  departing.className='tr-bg tr-r176-departing';departing.style.zIndex='9';departing.style.transformOrigin=down?'48% 51%':'84% 58%';
-  incoming.className='tr-bg tr-arrival-r3';incoming.style.zIndex='10';incoming.style.opacity='0';incoming.style.transform='';
+  departing.className='tr-bg tr-r176-departing';departing.style.zIndex='9';departing.style.transformOrigin=down?'47.5% 58%':'45% 58%';
+  incoming.className='tr-bg tr-arrival-r3';incoming.style.zIndex='10';incoming.style.opacity='0';incoming.style.transform='';incoming.style.transformOrigin=down?'45% 58%':'47.5% 58%';
   frame.append(departing,incoming,layer);const h=frame.clientHeight;
   const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},ramp=(x,a,b)=>smooth((x-a)/(b-a));
   d.dataset.floor='moving';status.textContent=down?'Discesa nel pozzo…':'Risalita alla superficie…';rewards?.refresh();layer.style.opacity='0';
@@ -173,12 +197,12 @@ function salvage({onClose}={}){
   function tick(now){
    if(!d.isConnected)return;if(start===null)start=now;
    const t=clamp((now-start)/duration),board=ramp(t,0,.24),depart=ramp(t,.15,.29),arrive=ramp(t,.73,.87),step=ramp(t,.28,.74),exit=ramp(t,.85,1);
-   departing.style.transform='scale('+(1+board*1.1)+')';
-   if(t>.72){incoming.style.opacity='1';incoming.style.transform='scale('+(1+.55*(1-exit))+')'}
+   departing.style.transform='scale('+(1+board*.85)+')';
+   if(t>.72){incoming.style.opacity='1';incoming.style.transform='scale('+(1+.70*(1-exit))+')'}
    layer.style.opacity=String(t<.72?depart:1-arrive);
-   // The shaft texture is clipped to 140% of frame height; a travel span of
-   // 66% leaves 74% coverage, overlapping the stationary railing at 71%.
-   const pos=down?step:1-step;shaft.style.transform='translate3d(0,'+(-.66*h*pos)+'px,0)';
+   // Uniform 1.8x camera scale preserves the shaft's real perspective; no vertical stretch.
+   // The top 70% crop spans 126% of the viewport, with 42% travel: 84% coverage.
+   const pos=down?step:1-step;shaft.style.transform='translate3d(0,'+(-.42*h*pos)+'px,0) scale(1.8)';
    const S=window.__eclissiR82Local, ph=t<.28?'board':t<.74?'ride':t<.85?'arrival':'exit';if(ph!==r84phase&&!reduced.matches){r84phase=ph;if(ph==='board')S.play(d,'stairs',duration*.24/1000,.30);else if(ph==='ride')S.play(d,'well',duration*.46/1000,.52);else if(ph==='arrival'){S.stop(d,'well');S.play(d,'brake',.45,.46)}else S.play(d,'stairs',duration*.15/1000,.28)}d.dataset.rideProgress=String(Math.round(step*100));
    if(t<1){requestAnimationFrame(tick);return;}
    frame.inert=false;floor=to;moving=false;delete d.dataset.rideProgress;render(incoming);

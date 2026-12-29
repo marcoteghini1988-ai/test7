@@ -83,3 +83,19 @@
 @media(prefers-reduced-motion:reduce){.r170-landmark-pair[data-r170-reveal=true] .r170-landmark-item{animation:none}}
 
 .terra-room#gallerie-vena-nera .r170-fragment{left:43%;top:59.2%;width:10.8%;height:8%}.terra-room#gallerie-vena-nera .r170-clue{left:56.5%;top:59.3%;width:9.1%;height:5.7%}
+
+/* R184 Pozzo dei recuperi: fixed natural camera and one physical central cage.
+ * On a narrow display crop lateral margins rather than squeezing stonework,
+ * characters, ropes, or the authored chest sprites. Other Terra rooms untouched. */
+#pozzo-recuperi .tr-frame{width:56.2799dvh;height:100dvh;max-width:none}
+#pozzo-recuperi .tr-bg{object-fit:contain}
+#pozzo-recuperi .tr-chest{width:20%}
+#pozzo-recuperi .tr-chest[data-chest="0"]{left:19.5%}
+#pozzo-recuperi .tr-chest[data-chest="2"]{left:80.5%}
+#pozzo-recuperi button.tr-cage-entry{left:50%;top:58%;width:30%;height:25%;transform:translate(-50%,-50%);background:transparent!important;outline:0;box-shadow:none!important}
+#pozzo-recuperi .tr-cage-entry.tr-salvagegate{left:47.5%;top:58.4%;width:28%;height:18.5%}
+#pozzo-recuperi .tr-cage-entry.tr-returnlift{left:44.8%;top:59%;width:24%;height:13%}
+#pozzo-recuperi button.tr-cage-entry:focus-visible{outline:2px solid #d5b571!important;outline-offset:3px}
+#pozzo-recuperi .tr-ride-r3{background:#261b14}
+#pozzo-recuperi .tr-shaft-r3{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 0;clip-path:inset(0 0 30% 0)}
+#pozzo-recuperi .tr-rail-r3{object-fit:contain;clip-path:polygon(evenodd,0 60%,8% 62%,13% 68%,13% 71%,87% 71%,87% 68%,92% 62%,100% 60%,100% 100%,0 100%,0 60%,22% 75.4%,28% 75.4%,28% 94%,22% 94%,22% 75.4%,0 60%,33% 75.4%,38.2% 75.4%,38.2% 94%,33% 94%,33% 75.4%,0 60%,43.5% 75.4%,48% 75.4%,48% 94%,43.5% 94%,43.5% 75.4%,0 60%,53% 75.4%,57.5% 75.4%,57.5% 94%,53% 94%,53% 75.4%,0 60%,62% 75.4%,66.6% 75.4%,66.6% 94%,62% 94%,62% 75.4%,0 60%,72.2% 75.4%,78% 75.4%,78% 94%,72.2% 94%,72.2% 75.4%,0 60%)}
