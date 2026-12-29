@@ -1,0 +1,133 @@
+--- a/dist-stage/campagna/arene-elementali/profili.js
++++ b/dist-stage/campagna/arene-elementali/profili.js
+@@ -21,6 +21,6 @@
+  const p=profiles[slug];
+  if(!p)return null;
+  return {...p,models:[p.boss==null?null:art+'character-art-compact/boss-character-'+p.boss+'.glb',motherModel(p.mother)],airborne:airborne(p.mother),
+- bossArt:p.boss==null?null:new URL('bosses-r153/boss-'+p.boss+'-standing.webp',import.meta.url).href,
++ bossArt:p.boss==null?null:new URL(p.boss===6?'bosses-r153/boss-6-standing-idle-r161.webp':'bosses-r153/boss-'+p.boss+'-standing.webp',import.meta.url).href,
+  portrait:p.boss==null?null:new URL('bosses-r153/boss-'+p.boss+'-portrait.webp',import.meta.url).href};
+ }
+--- a/dist-stage/campagna/arene-elementali/encounter-cpu-r3.mjs
++++ b/dist-stage/campagna/arene-elementali/encounter-cpu-r3.mjs
+@@ -67,6 +67,9 @@
+ export async function makeEncounterCPU(canvas,base,signal,{loader,Box3,Vector3,disposeAsset,installMotherDrag,airborne=false,bossArt,loadRetry},files){
+  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)throw Error('Canvas 2D personaggi non disponibile');
+  let disposed=false,layout=null,visible=true,w=0,h=0,ratio=1,sprites=[],scenes=[],lastTarget=null,motherTarget=null,angle=0,queued=0,settle=0,hdSession=null,hdPending=null,hdDrawing=false;
++ const ombraIdle=/boss-6-standing-idle-r161\.webp$/.test(bossArt||''),reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;let idleFrame=0,idleTime=0,idleLast=0;
++ function idleTick(now){idleFrame=0;if(!visible||disposed||!ombraIdle||reduced())return;if(idleLast)idleTime+=Math.min(.10,(now-idleLast)*.001);idleLast=now;draw();idleFrame=requestAnimationFrame(idleTick);}
++ function setIdle(on){cancelAnimationFrame(idleFrame);idleFrame=0;idleLast=0;if(on&&ombraIdle&&!reduced()&&!disposed)idleFrame=requestAnimationFrame(idleTick);}
+  const regionalHd=isRegionalHdMother(files[1]),rasterApi={Box3,Vector3};
+  const paintMother=async(scene,angle=0,quality=880)=>{
+   const start=performance.now();hdSession??=createRegionalHdSession(scene,rasterApi,files[1],!files[0]);
+@@ -88,7 +91,7 @@
+   finally{hdDrawing=false;if(hdPending&&!disposed)pumpMother();}
+  }
+  function queueMother(quality){hdPending={angle,quality};void pumpMother();}
+- const abort=()=>{disposed=true;clearTimeout(queued);clearTimeout(settle);hdSession?.dispose();hdPending=null;for(const sprite of sprites)if(sprite?.hd)sprite.canvas?.close?.();for(const s of scenes)if(s)disposeAsset?.(s);scenes=[];sprites=[];lastTarget=null;motherTarget=null;};signal.addEventListener('abort',abort,{once:true});
++ const abort=()=>{disposed=true;setIdle(false);clearTimeout(queued);clearTimeout(settle);hdSession?.dispose();hdPending=null;for(const sprite of sprites)if(sprite?.hd)sprite.canvas?.close?.();for(const s of scenes)if(s)disposeAsset?.(s);scenes=[];sprites=[];lastTarget=null;motherTarget=null;};signal.addEventListener('abort',abort,{once:true});
+  try{
+   sprites=await Promise.all(files.map(async (file,i)=>{
+    if(!file)return null;
+@@ -108,8 +111,16 @@
+   const y=layout.y,spacing=sprites[0]&&sprites[1]?sprites[0].w*.48+sprites[1].radius+.024:0,raw=sprites.map((s,i)=>s?{s,i,offset:i===0?-spacing*.5:spacing*.5}:null).filter(Boolean);if(!raw.length)return;
+   const lo=Math.min(...raw.map(({s,offset,i})=>(i===1?-s.radius:s.minX)+offset)),hi=Math.max(...raw.map(({s,offset,i})=>(i===1?s.radius:s.minX+s.w)+offset)),H=Math.min(layout.height,w*.72/(hi-lo)),x=layout.x-(lo+hi)*.5*H;
+   function shadow(cx,cy,rx,ry){const g=ctx.createRadialGradient(cx,cy,0,cx,cy,rx);g.addColorStop(0,'rgba(8,10,16,.50)');g.addColorStop(1,'rgba(8,10,16,0)');ctx.save();ctx.translate(cx,cy);ctx.scale(1,ry/rx);ctx.translate(-cx,-cy);ctx.fillStyle=g;ctx.fillRect(cx-rx,cy-rx,rx*2,rx*2);ctx.restore();}
+-  function put(s,px,py){ctx.drawImage(s.canvas,px+s.minX*H,py+s.minY*H,s.w*H,s.h*H);}
+-  for(const {s,i,offset} of raw.slice().reverse()){const px=x+offset*H;shadow(px,y+H*.01,(i===1?.47:.32)*H,(i===1?.088:.09)*H);put(s,px,y-(i===1&&airborne?H*.218:0));if(i===1){const py=y-(airborne?H*.218:0);motherTarget={left:px+s.minX*H,right:px+(s.minX+s.w)*H,top:py+s.minY*H,bottom:py+(s.minY+s.h)*H};canvas.dataset.r145MotherBounds=JSON.stringify(motherTarget);}if(i===0)lastTarget={x:px+(s.minX+s.w*.5)*H,y:y+(s.minY+s.h*.5)*H,width:Math.max(44,s.w*H),height:Math.max(44,s.h*H+12)};}
++  function put(s,px,py,i){
++   const x0=px+s.minX*H,y0=py+s.minY*H,ww=s.w*H,hh=s.h*H;
++   if(i!==0||!ombraIdle||reduced()){ctx.drawImage(s.canvas,x0,y0,ww,hh);return;}
++   const a=.016*Math.sin(idleTime*1.12)+.004*Math.sin(idleTime*2.15+.6),n=Math.max(48,Math.min(200,Math.ceil(hh*ratio))),sw=s.canvas.width,sh=s.canvas.height;
++   // Continuous displacement expressed in figure heights, grounded below hips.
++   // Render one horizontal source band per destination pixel; never alter height.
++   for(let j=0;j<n;j++){const q=1-(j+.5)/n,u=Math.max(0,Math.min(1,(q-.40)/.56)),dx=H*a*u*u*(3-2*u);ctx.drawImage(s.canvas,0,j*sh/n,sw,sh/n,x0+dx,y0+j*hh/n,ww,hh/n);}
++   canvas.dataset.r161BossIdle='active';canvas.dataset.r161BossIdlePhase=a.toFixed(5);
++  }
++  for(const {s,i,offset} of raw.slice().reverse()){const px=x+offset*H;shadow(px,y+H*.01,(i===1?.47:.32)*H,(i===1?.088:.09)*H);put(s,px,y-(i===1&&airborne?H*.218:0),i);if(i===1){const py=y-(airborne?H*.218:0);motherTarget={left:px+s.minX*H,right:px+(s.minX+s.w)*H,top:py+s.minY*H,bottom:py+(s.minY+s.h)*H};canvas.dataset.r145MotherBounds=JSON.stringify(motherTarget);}if(i===0)lastTarget={x:px+(s.minX+s.w*.5)*H,y:y+(s.minY+s.h*.5)*H,width:Math.max(44,s.w*H),height:Math.max(44,s.h*H+12)};}
+   canvas.dataset.r107Models=String(raw.length);canvas.dataset.r107GroupCenter=String(layout.x/w);canvas.dataset.r107GroupWidth=String((hi-lo)*H/w);canvas.dataset.r107Ground=airborne?'airborne':'grounded';canvas.dataset.r143Front=String(sprites[1]?.front??0);canvas.dataset.r143ActorScale=String(H);canvas.dataset.r144Proportions=JSON.stringify({boss:sprites[0]?{width:sprites[0].w*H,height:sprites[0].h*H}:null,mother:sprites[1]?{width:sprites[1].w*H,height:sprites[1].h*H}:null});
+   canvas.dataset.rendered='true';canvas.dataset.encounterRenderer='software-glb';
+  }
+@@ -128,6 +139,6 @@
+   if(queued)return;
+   queued=setTimeout(()=>{queued=0;if(!disposed&&scenes[1]){sprites[1]=bake(scenes[1],{Box3,Vector3},true,files[1],!files[0],angle);draw();}},55);
+  },()=>visible&&!disposed&&!canvas.closest('[hidden]'));
+- return Object.freeze({resize,visible(on){visible=on;draw();},dispose(){abort();signal.removeEventListener('abort',abort);},bossTarget});
++ return Object.freeze({resize,visible(on){if(visible!==on||on&&!idleFrame){visible=on;setIdle(on);}draw();},dispose(){abort();signal.removeEventListener('abort',abort);},bossTarget});
+ }
+ 
+--- a/dist-stage/campagna/arena-luce/encounter3d.js
++++ b/dist-stage/campagna/arena-luce/encounter3d.js
+@@ -62368,11 +62368,18 @@
+     if(disposed||signal.aborted){tex.dispose();return null;}
+     tex.colorSpace=SRGBColorSpace;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+     const aspect=tex.image.width/tex.image.height,W=height*aspect,root=new Group();
++    const ombraIdle=/boss-6-standing-idle-r161\.webp$/.test(localEncounter.bossArt);
++    // Tavren's authored relaxed stance stays grounded. Only the upper body
++    // shifts gently over planted feet, with no global resizing or vertical bounce.
++    const geometry=new PlaneGeometry(W,height,1,ombraIdle?32:1);
++    const idlePositions=ombraIdle?geometry.attributes.position:null;
++    const idleRest=idlePositions?Float32Array.from(idlePositions.array):null;
++    const idle=ombraIdle?(t)=>{const a=.016*Math.sin(t*1.12)+.004*Math.sin(t*2.15+.6);for(let n=0;n<idlePositions.count;n++){const q=(idleRest[n*3+1]/height+.5),u=Math.max(0,Math.min(1,(q-.40)/.56));idlePositions.setX(n,idleRest[n*3]+height*a*u*u*(3-2*u));}idlePositions.needsUpdate=true;canvas.dataset.r161BossIdle='active';canvas.dataset.r161BossIdlePhase=a.toFixed(5);}:null;
+     root.position.set(x,0,z);
+-    const figure=new Mesh(new PlaneGeometry(W,height),new MeshBasicMaterial({map:tex,transparent:true,alphaTest:.02,depthWrite:false,toneMapped:false,side:DoubleSide}));
++    const figure=new Mesh(geometry,new MeshBasicMaterial({map:tex,transparent:true,alphaTest:.02,depthWrite:false,toneMapped:false,side:DoubleSide}));
+     figure.position.y=height*.5;figure.castShadow=true;figure.frustumCulled=false;root.add(figure);
+     scene.add(root);canvas.dataset.r147BossArt='authored-vamor';
+-    return {root,mixer:null,hover:false,angle:0,y:0,isMother:false,signedFront:0,radius:W*.5,halfHeight:height};
++    return {root,mixer:null,hover:false,angle:0,y:0,isMother:false,signedFront:0,radius:W*.5,halfHeight:height,idle};
+    }
+    const gltf=await (localEncounter?.bossArt?r147Load(()=>loader.loadAsync(source(base,file)),signal):loader.loadAsync(source(base,file)));
+    if(disposed||signal.aborted){disposeAsset(gltf.scene);return null;}
+@@ -62455,6 +62462,7 @@
+   const dt=last?Math.min(.05,(timestamp-last)*.001):0;last=timestamp;time+=dt;
+   for(const entry of mixers){
+    entry.mixer?.update(dt);
++   entry.idle?.(time);
+    if(entry.hover){
+     entry.root.position.y=entry.y+.003*Math.sin(time*1.35);
+     entry.root.rotation.y=entry.angle;
+--- a/dist-stage/campagna/arene-elementali/room.js
++++ b/dist-stage/campagna/arene-elementali/room.js
+@@ -86,7 +86,7 @@
+ 
+  function loadOrbit(){
+   if(orbitLoading||signal.aborted)return;orbitLoading=true;
+-  import(new URL('inside-field-r3.mjs',base).href).then(m=>m.regionOrbit(canvas,sky,base,o.slug,pct=>{if(phase()==='aperta')hitbox(door,pct);})).then(paint=>{if(signal.aborted){paint.dispose?.();return;}orbit=paint;el.dataset.arenaInside='true';resize();refresh();}).catch(()=>{if(!signal.aborted){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
++  import(new URL('inside-field-r3.mjs',base).href).then(m=>m.regionOrbit(canvas,sky,base,o.slug,pct=>{if(phase()==='aperta')hitbox(door,pct);})).then(paint=>{if(signal.aborted){paint.dispose?.();return;}orbit=paint;el.dataset.arenaInside='true';refresh();resize();}).catch(()=>{if(!signal.aborted){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
+  }
+ 
+  function refresh(){
+--- a/dist-stage/campagna/arene-elementali/acqua-room.js
++++ b/dist-stage/campagna/arene-elementali/acqua-room.js
+@@ -83,7 +83,7 @@
+ 
+  function loadOrbit(){
+   if(orbitLoading||signal.aborted)return;orbitLoading=true;
+-  import(new URL('inside-field-r3.mjs',base).href).then(m=>m.regionOrbit(canvas,sky,base,o.slug,pct=>{if(phase()==='aperta')hitbox(door,pct);})).then(paint=>{if(signal.aborted){paint.dispose?.();return;}orbit=paint;el.dataset.arenaInside='true';resize();refresh();}).catch(()=>{if(!signal.aborted){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
++  import(new URL('inside-field-r3.mjs',base).href).then(m=>m.regionOrbit(canvas,sky,base,o.slug,pct=>{if(phase()==='aperta')hitbox(door,pct);})).then(paint=>{if(signal.aborted){paint.dispose?.();return;}orbit=paint;el.dataset.arenaInside='true';refresh();resize();}).catch(()=>{if(!signal.aborted){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
+  }
+ 
+  function refresh(){
+--- a/dist-stage/campagna/arena-luce/room.js
++++ b/dist-stage/campagna/arena-luce/room.js
+@@ -171,7 +171,7 @@
+   if(load)return load;
+   load=arenaReady().then(({nativeOrbit})=>nativeOrbit(canvas,base)).then(draw=>{
+    if(ended){draw.dispose?.();return;}
+-   paint=draw;resize();refresh();el.dataset.r147LuceBoot='ready';
++   paint=draw;refresh();resize();el.dataset.r147LuceBoot='ready';
+   }).catch(()=>{if(!ended){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
+   return load;
+  }
+--- a/dist-stage/fulmine/arena/scene.js
++++ b/dist-stage/fulmine/arena/scene.js
+@@ -165,7 +165,7 @@
+   if(load)return load;
+   load=arenaReady().then(({nativeOrbit})=>nativeOrbit(canvas,base)).then(draw=>{
+    if(ended){draw.dispose?.();return;}
+-   paint=draw;resize();refresh();
++   paint=draw;refresh();resize();
+   }).catch(()=>{if(!ended){notice='La visuale a rotazione non si è caricata. Riapri l’Arena per riprovare.';refresh();}});
+   return load;
+  }

@@ -1,0 +1,377 @@
+{
+  "candidate": "21547f05858b16d7a757c95c7c602cb98e2edc3a",
+  "installerBlob": "2fd324709b315d529aa99be7dd3852284f93e169",
+  "qa_runs": [
+    52470489058,
+    52470653354,
+    52471103496
+  ],
+  "scope": "Native Chromium mobile 393x852 and Fold 720x920, actual city building entry; fixture pre-solves locks, gives no rewards; real claim path and Fatto; double input while wallet locked; cue events verified; no physical phone",
+  "verifiedCityViewports": 20,
+  "verifiedRooms": 80,
+  "rows": [
+    {
+      "city": "acqua",
+      "single": 1,
+      "pack": 7,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "earned",
+      "width": 393,
+      "job": 162320707447,
+      "errors": 0
+    },
+    {
+      "city": "acqua",
+      "single": 1,
+      "pack": 7,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "earned",
+      "width": 720,
+      "job": 162320707406,
+      "errors": 0
+    },
+    {
+      "city": "fulmine",
+      "single": 1,
+      "pack": 7,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "earned",
+      "width": 393,
+      "job": 162320707049,
+      "errors": 0
+    },
+    {
+      "city": "fulmine",
+      "single": 1,
+      "pack": 7,
+      "resource": [
+        "inventory",
+        "assetto"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "earned",
+      "width": 720,
+      "job": 162320707409,
+      "errors": 0
+    },
+    {
+      "city": "fuoco",
+      "single": 1,
+      "pack": 0,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "preview",
+      "width": 393,
+      "job": 162320707528,
+      "errors": 0
+    },
+    {
+      "city": "fuoco",
+      "single": 1,
+      "pack": 0,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "preview",
+      "width": 720,
+      "job": 162320707555,
+      "errors": 0
+    },
+    {
+      "city": "ghiaccio",
+      "single": 1,
+      "pack": 0,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "reveal:",
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "preview",
+      "width": 393,
+      "job": 162320707426,
+      "errors": 0
+    },
+    {
+      "city": "ghiaccio",
+      "single": 1,
+      "pack": 0,
+      "resource": [
+        "inventory",
+        "assetto"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "preview",
+      "width": 720,
+      "job": 162320707432,
+      "errors": 0
+    },
+    {
+      "city": "gravita",
+      "single": 1,
+      "pack": 0,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "preview",
+      "width": 393,
+      "job": 162322728908,
+      "errors": 0
+    },
+    {
+      "city": "gravita",
+      "single": 1,
+      "pack": 0,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "preview",
+      "width": 720,
+      "job": 162322729360,
+      "errors": 0
+    },
+    {
+      "city": "luce",
+      "single": 1,
+      "pack": 0,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "preview",
+      "width": 393,
+      "job": 162321248355,
+      "errors": 0
+    },
+    {
+      "city": "luce",
+      "single": 1,
+      "pack": 0,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "preview",
+      "width": 720,
+      "job": 162321248332,
+      "errors": 0
+    },
+    {
+      "city": "metallo",
+      "single": 1,
+      "pack": 7,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "reveal:",
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "earned",
+      "width": 393,
+      "job": 162320707426,
+      "errors": 0
+    },
+    {
+      "city": "metallo",
+      "single": 1,
+      "pack": 7,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "earned",
+      "width": 720,
+      "job": 162320707432,
+      "errors": 0
+    },
+    {
+      "city": "ombra",
+      "single": 1,
+      "pack": 7,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "earned",
+      "width": 393,
+      "job": 162320707447,
+      "errors": 0
+    },
+    {
+      "city": "ombra",
+      "single": 1,
+      "pack": 7,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "earned",
+      "width": 720,
+      "job": 162320707406,
+      "errors": 0
+    },
+    {
+      "city": "terra",
+      "single": 1,
+      "pack": 0,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "reveal:",
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "preview",
+      "width": 393,
+      "job": 162320707515,
+      "errors": 0
+    },
+    {
+      "city": "terra",
+      "single": 1,
+      "pack": 0,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "preview",
+      "width": 720,
+      "job": 162320707306,
+      "errors": 0
+    },
+    {
+      "city": "vento",
+      "single": 1,
+      "pack": 0,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "preview",
+      "width": 393,
+      "job": 162320707528,
+      "errors": 0
+    },
+    {
+      "city": "vento",
+      "single": 1,
+      "pack": 0,
+      "resource": [
+        "assetto",
+        "inventory"
+      ],
+      "deposits": 2,
+      "cues": [
+        "takeoff:pickup",
+        "arrival:assetto"
+      ],
+      "receiptPack": "preview",
+      "width": 720,
+      "job": 162320707555,
+      "errors": 0
+    }
+  ]
+}
