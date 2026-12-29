@@ -211,8 +211,6 @@ async function captureResidents(city,cfg){
   await safeTap(cfg.dialog+' [data-reward="'+kind+'"]:not(:disabled)',12000);
   await wait(()=>cityCode(city,"(()=>{let e=d.querySelector('.wl-prize');return e&&!e.hidden&&e.querySelector('h3')?.textContent.includes("+JSON.stringify(title)+")})()"),'named reward '+kind,12000);
   await capture('reward-'+kind+'-label');
-  const before=await ledger();assert.notDeepEqual(before,expected,'opening card does not store it prematurely');
-  await safeTap(cfg.dialog+' .wl-prize button[aria-label^="Fatto"]',12000);
   await wait(async()=>JSON.stringify(await ledger())===JSON.stringify(expected),'only chosen reward stored '+kind,15000);
   await wait(()=>ev("window.__r170Arrivals.filter(x=>x.kind==='inventory'&&!x.preview).length >= "+(kind==='fragment'?1:2)),'reward flies to inventory',12000);
   await capture('reward-'+kind+'-collected');
@@ -223,7 +221,7 @@ async function captureResidents(city,cfg){
  await safeTap(cfg.dialog+' .wl-replay',12000);
  for(let i=0;i<3;i++){await safeTap(cfg.dialog+' '+cfg.actor+':not(:disabled)',15000);await safeTap(cfg.dialog+' '+cfg.challenge,12000);await wait(()=>cityCode(city,"d.querySelector('#belvedere-arpe-eolie')?.dataset.vinti==='"+(i+1)+"'"),'replay victory '+i,15000);}
  await wait(()=>cityCode(city,"d.querySelector('.wl-altar')?.dataset.r8WindDelivery==='landed'"),'replay lands',15000);
- await safeTap(cfg.dialog+' [data-reward="fragment"]:not(:disabled)',12000);await safeTap(cfg.dialog+' .wl-prize button[aria-label^="Fatto"]',12000);
+ await safeTap(cfg.dialog+' [data-reward="fragment"]:not(:disabled)',12000);await wait(()=>cityCode(city,"d.querySelector('[data-reward=fragment]')?.hidden===true"),'preview object disappears',12000);
  await sleep(900);assert.deepEqual(await ledger(),{gem:true,clue:true},'replay does not modify earned ledger');
  return {city,before:first,after,distinct:distinct.map(x=>x.size),arrivals,ledger:await ledger()};
 }
