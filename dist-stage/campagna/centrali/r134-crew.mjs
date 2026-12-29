@@ -40,8 +40,12 @@ const P={
   crediti:{x:[.322,.478,.638,.791],floor:.556,scale:.107,wide:{x:[.322,.478,.638,.791],floor:.703,scale:.158},role:'valvole e tubi di ciascun deposito'},
   energia:{x:[.37,.48,.60,.71],floor:.423,scale:.102,machine:.52,entry:.80,rail:[[.28,.80,.421,.430]],wide:{x:[.37,.48,.60,.71],floor:.516,scale:.145,machine:.52,entry:.82,rail:[[.28,.85,.516,.526]]},role:'turbina sulla passerella posteriore'}},
  ombra:{
-  crediti:{x:[.198,.404,.608,.81],floor:.704,control:.614,role:'regolatori delle celle schermate'},
-  energia:{x:[.234,.412,.591,.769],floor:.709,control:.612,role:'alimentatori schermati'}},
+  // R160: the brass lower ring and the copper collars are actual reachable
+  // fittings, not the floor-level decorative vents. In both formats the
+  // foot line is just in front of the painted plinth (393: at 562/579,
+  // Fold: at 632/654); the existing native scale is retained.
+  crediti:{x:[.215,.421,.625,.827],floor:.660,control:.570,role:'giunti in ottone dell’anello inferiore'},
+  energia:{x:[.218,.396,.576,.754],floor:.680,control:.583,role:'collari in rame delle camere di energia'}},
  metallo:{
   crediti:{x:[.205,.414,.622,.828],floor:.664,control:.594,rail:[[.055,.893,.627,.633],[.055,.893,.646,.651],[.055,.893,.658,.664]],role:'comandi della colata'},
   energia:{x:[.205,.410,.609,.812],floor:.792,control:.700,role:'recupero termico e flange'}},
@@ -201,6 +205,11 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
  // R147 Luce aisle: start on the painted dry paving to the side of
  // the modules, rather than materialising on top of the selected machine.
  function entrySite(target){
+  if(slug==='ombra'){
+   const {r,v,width:W}=dimensions();
+   const x=clamp((v.left-r.left)/W+.09,.07,.17);
+   return {...target,x,slot:-1,kind:'idle',zone:'corridoio dei macchinari'};
+  }
   if(slug!=='luce'&&!waterHD)return target;
   if(waterHD){const pr=profile(slug,id,pane);return {...target,x:id==='energia'?pr.entry:.15,slot:-1,kind:'idle',zone:id==='energia'?'accesso laterale alla passerella':'corridoio dei depositi'};}
   const {r,v,width:W,height:H}=dimensions();
@@ -232,7 +241,11 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
   if(!p)p=entrySite(target);
   const toward=geo(lv>1?(slot+1)%lv:3);const destination=toward||target;
   const visit=lv>1?destination:{...destination,slot:-1,kind:'idle'};
-  const steps=waterHD?(id==='energia'?[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),action('idle',target,1000)]:[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),...(lv>1?[move(destination),action('work',destination)]:[]),action('idle',lv>1?destination:target,700)]):[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),move(visit),action(lv>1?'work':'idle',visit,lv>1?undefined:1200),move(target),action('idle',target,400)];
+  // The Ombra worker inspects only powered deposits and never idles in
+  // the empty area at the opposite end of the hall. Upgrades continue to
+  // override this route and use the native tool action on the next cell.
+  const ombraSteps=slug==='ombra'?Array.from({length:lv},(_,j)=>geo((slot+j)%lv)).filter(Boolean).flatMap(site=>[move(site),action(level()>0?'work':'idle',site,level()>0?undefined:2200),action('idle',site,700)]):null;
+  const steps=ombraSteps|| (waterHD?(id==='energia'?[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),action('idle',target,1000)]:[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),...(lv>1?[move(destination),action('work',destination)]:[]),action('idle',lv>1?destination:target,700)]):[move(target),action(level()>0?'work':'idle',target,level()>0?undefined:2200),move(visit),action(lv>1?'work':'idle',visit,lv>1?undefined:1200),move(target),action('idle',target,400)]);
   if((slug==='luce'||waterHD)&&entryPending){
    layer.dataset.r147Entry='aisle';
    steps.unshift({...action('idle',p,480),heading:facing});
