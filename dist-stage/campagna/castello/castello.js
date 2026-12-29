@@ -54,7 +54,6 @@ function audio(){
 }
 /* R170 physical landmark rewards: independent real object hit targets, official per-part ledger and native inventory flight. */
 function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,preview,fx,legacyClass='',review=false}){
- const trial=()=>false;
  const make=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls});
  const group=make('div','r170-landmark-pair '+legacyClass);group.setAttribute('aria-label',gemTitle+' e indizio');
  const amount={gem:false,clue:false};
@@ -63,10 +62,9 @@ function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,pre
  const clue=window.EclissiAnelloCripta?.clueImage(city,'r170-landmark-item r170-clue-item');if(!clue)throw Error('Indizio ufficiale non disponibile: '+city);clue.setAttribute('aria-label',title);clue.alt=title;clue.draggable=false;
  const button=(kind,item,label)=>{const a=make('button','r170-landmark-reward r170-'+kind);a.type='button';a.dataset.reward=kind;a.setAttribute('aria-label','Raccogli '+label);a.append(item);return a;};
  const gemButton=button('fragment',gem,gemTitle),clueButton=button('clue',clue,title);group.append(gemButton,clueButton);
- const repeat=make('button','jade-key r170-landmark-review');repeat.type='button';repeat.textContent='Rivedi premi';repeat.setAttribute('aria-label','Rivedi la comparsa di gemma e indizio senza duplicare i premi');repeat.hidden=true;if(review)dialog.append(repeat);
- let localPreview=false,note='',noteId=0;
+ let note='',noteId=0;
  const actual=()=>{const s=window.EclissiAnelloCripta?.read?.();return {gem:s?.fragments?.[city]===true,clue:s?.clues?.['anello-indizio-'+city]===true};};
- const isPreview=()=>localPreview||!!preview?.();
+ const isPreview=()=>false;
  const got=()=>isPreview()?amount:actual();
  function refresh(){
   const show=!!visible(),can=!!ready(),g=got(),real=actual(),both=g.gem&&g.clue;
@@ -74,7 +72,6 @@ function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,pre
   gemButton.disabled=!can||gemButton.hidden;clueButton.disabled=!can||clueButton.hidden;
   dialog.dataset.r170Preview=String(isPreview());dialog.dataset.r170Reward=can?(both?'collected':'available'):'waiting';
   if(status){status.hidden=!can;status.textContent=note||(isPreview()?(both?'Prova completata · nessun premio duplicato.':g.gem?'Prova visiva · tocca l’indizio.':g.clue?'Prova visiva · tocca la gemma.':'Prova visiva · tocca i reperti.'):both?gemTitle+' e indizio raccolti.':g.gem?'Tocca l’indizio.':g.clue?'Tocca la gemma.':'Tocca la gemma e l’indizio.');}
-  repeat.hidden=!(review&&trial()&&can&&real.gem&&real.clue&&both);
  }
  function flash(label){note=label;const n=++noteId;refresh();setTimeout(()=>{if(dialog.isConnected&&n===noteId){note='';refresh();}},1750);}
  function collect(kind){
@@ -89,8 +86,7 @@ function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,pre
  gemButton.onclick=()=>collect('fragment');clueButton.onclick=()=>collect('clue');
  function resetPreview(){amount.gem=amount.clue=false;note='';noteId++;refresh();}
  function reveal(){const g=got(),count=Number(!g.gem)+Number(!g.clue);if(!count)return;delete group.dataset.r170Reveal;void group.offsetWidth;group.dataset.r170Reveal='true';window.EclissiRewardFx?.play('reveal',{count});}
- repeat.onclick=()=>{const real=actual(),g=got();if(!trial()||!ready()||!real.gem||!real.clue||!g.gem||!g.clue)return;localPreview=true;resetPreview();reveal();focus();};
- function focus(){(!gemButton.hidden?gemButton:!clueButton.hidden?clueButton:repeat.hidden?null:repeat)?.focus({preventScroll:true});}
+ function focus(){(!gemButton.hidden?gemButton:!clueButton.hidden?clueButton:null)?.focus({preventScroll:true});}
  return {group,refresh,resetPreview,reveal,focus};
 }
 let opened=false;

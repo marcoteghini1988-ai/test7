@@ -42,7 +42,6 @@ let state=read(),view=null,pending=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let replay=false;
 const write=()=>{if(replay)return true;try{const old=JSON.parse(localStorage.getItem(stateKey)||'{}')||{};localStorage.setItem(stateKey,JSON.stringify({...old,cleared:state.cleared,shown:state.shown,reward:state.reward,r143:1}));return true;}catch{return false;}};
-const trial=()=>false;
 const node=(tag,c,txt)=>{const a=document.createElement(tag);if(c)a.className=c;if(txt)a.textContent=txt;return a;};
 const aImg=(src,c)=>Object.assign(node('img',c),{src,alt:'',decoding:'async',draggable:false});
 const src=f=>new URL(f,art).href;
@@ -150,9 +149,7 @@ function open({onClose}={}){
  const next=button('specchi-key r133-next','Avanza nella sala successiva','Avanza');next.hidden=true;
  const prizes=node('section','specchi-premio');prizes.hidden=true;prizes.setAttribute('aria-label','Reperti dell’altare');
  const receipt=node('p','specchi-ricevuta');receipt.setAttribute('role','status');
- const repeat=button('specchi-key r143-repeat','Ripeti il percorso di prova','Ripeti prova');repeat.hidden=true;
- const review=button('specchi-key r146-review','Rivedi la comparsa di gemma e indizio','Rivedi premi');review.hidden=true;
- prizes.append(receipt,review,repeat);
+ prizes.append(receipt);
  d.append(scenic,heading,exit,out,card,next,prizes);document.body.append(d);
  const enteredAt=performance.now();
  let done=false,index=Math.min(2,Math.max(0,state.shown-1)),phase=state.reward?'premio':state.cleared>index?'pronto':'attesa',note='',timer=0,raf=0,visualPreview=false,previewGot={gem:false,clue:false};
@@ -194,7 +191,6 @@ function open({onClose}={}){
    r.gemButton.disabled=!revealed||got.gem;r.clueButton.disabled=!revealed||got.clue;
    if(revealed){
     receipt.textContent=visualPreview?(collected?'Prova completata · nessun premio duplicato.':'Prova visiva · tocca i reperti sull’altare.'):collected?'Gemma e indizio raccolti.':got.gem?'Raccogli l’indizio sull’altare.':got.clue?'Raccogli la gemma sull’altare.':'Tocca la gemma e l’indizio sull’altare.';
-    repeat.hidden=!trial();review.hidden=!trial()||(!visualPreview&&!(real.gem&&real.clue))||visualPreview&&!collected;
    }
    if(collected&&phase==='premio'){phase='raccolto';d.dataset.fase=phase;}
   }
@@ -257,8 +253,6 @@ function open({onClose}={}){
   render();
  }
  actorNodes[2].gemButton.onclick=()=>collect('fragment');actorNodes[2].clueButton.onclick=()=>collect('clue');
- review.onclick=()=>{if(done||performance.now()-enteredAt<550||!state.reward||!trial()||index!==2)return;const real=existing();if(visualPreview||real.gem&&real.clue)revealPreview();};
- repeat.onclick=()=>{if(done||performance.now()-enteredAt<550||!state.reward||!trial())return;replay=true;visualPreview=false;previewGot={gem:false,clue:false};state={cleared:0,shown:1,reward:false};pending=null;index=0;phase='attesa';note='';restoreRoom();render();exit.focus({preventScroll:true});};
  function close(){if(done)return;done=true;clearTimeout(timer);cancelAnimationFrame(raf);window.__eclissiR82Local?.stop(d);view=null;libera();d.close();d.remove();
   delete root.dataset.specchiInterno;root.dataset.scena='citta';root.dispatchEvent(new Event('fulmine:presenza'));onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();close();});

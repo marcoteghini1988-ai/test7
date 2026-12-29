@@ -258,20 +258,11 @@ function open(params={}){
    panel.addEventListener('click',close);done.addEventListener('click',close);
    panel.append(full,done);el.append(panel);inspect={el:panel,source:button};done.focus({preventScroll:true});
   }
-  function playReceiptAgain(r){
-   hideInspect();
-   display?.remove();display=null;
-   // Replays never ask the bridge to credit a second time.
-   const render=()=>showReceipt({...r,already:true});
-   if(spec.index===2)revealFoil(render);else render();
-  }
   function footer(r){
-   const f=create('div','f1-prize-footer'),replay=makeButton('jade-key f1-replay','Rivedi premi');
-   replay.textContent='Rivedi premi';
-   replay.addEventListener('click',()=>{replay.remove();if(!window.EclissiRewardFx)play(spec.index,'baule');playReceiptAgain(r);});
-   const done=makeButton('jade-key f1-done','Fatto');done.textContent='Fatto';done.dataset.r80Added='true';
-   done.addEventListener('click',()=>{hideInspect();display?.remove();display=null;replay.classList.add('f1-pack-action');position(replay,[.50,.86]);plate.append(replay);});
-   f.append(replay,done);return f;
+   const f=create('div','f1-prize-footer'),done=makeButton('jade-key f1-done','Fatto');done.textContent='Fatto';done.dataset.r80Manual='true';
+   const close=()=>{hideInspect();display?.remove();display=null;world.dataset.r196Settled='true';announcing('Premio ricevuto.');};
+   done.addEventListener('click',()=>{if(display)window.EclissiRewardFx?.finishReceipt?.(display,close)??close();});
+   f.append(done);return f;
   }
   function receiptResources(r){
    const p=r.received;
@@ -341,6 +332,7 @@ function open(params={}){
    const result=await grant();
    if(ended||display||!result)return;
    if(!result.ok){announcing('Premio non disponibile. Riprova consegna.');settleAfterFlight();showRetry(receive);return;}
+   if(result.already){world.dataset.r196Settled='true';settleAfterFlight();announcing('Premio già ricevuto.');return;}
    showReceipt(result);
    if(active===spec.index){
     announcing(result.already?'Premio già ricevuto.':spec.index===0?'Carta ricevuta.':spec.index===2?'Sette carte ricevute. Tocca una carta per voltarla.':'Risorse ricevute.');
@@ -436,7 +428,7 @@ function open(params={}){
    });
   }
   set('inizio');choose(false);
-  if(rewardClaimed(spec)&&wallet.lockOpen(spec.id)){set('aperto');revealStarted=true;piece.hidden=true;seat.disabled=true;}
+  if(rewardClaimed(spec)&&wallet.lockOpen(spec.id)){set('aperto');revealStarted=true;piece.hidden=true;seat.disabled=true;world.dataset.r196Settled='true';}
   else if(wallet.lockOpen(spec.id)){set('pronto');seat.disabled=true;piece.hidden=false;piece.disabled=true;position(piece,g.seated);}
   function refreshKey(){if(state==='inizio')piece.hidden=!ownFragment(spec.index);}
   return {spec,world,piece,refreshKey,hideInspect,resumeReveal,get state(){return state;},cancelDrag(){

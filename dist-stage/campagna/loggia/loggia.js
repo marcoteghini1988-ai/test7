@@ -122,7 +122,6 @@ function makeFall(canvas){
 function open({onClose}={}){
  if(opened||!root)return false;opened=true;
  let cleared=read(), index=Math.min(cleared,2), pending=false, story=false, finished=cleared===3, closed=false, wait=0, generation=0, visualPreview=false, previewGot={gem:false,clue:false}, note='';
- const trial=()=>false;
  const d=node('dialog','loggia-scene');d.id='loggia-delle-maree';d.setAttribute('aria-label',title);
  const world=node('div','loggia-world'), canvas=node('div','loggia-canvas'), base=img('loggia-fondo','sala-'+(index+1));
  const door=node('div','loggia-porta'), water=node('canvas','loggia-acqua');water.setAttribute('aria-hidden','true');door.append(water);
@@ -151,8 +150,7 @@ function open({onClose}={}){
  const speaker=node('h3'), subtitle=node('small'), line=node('p','fa-quote');
  const proceed=btn('loggia-btn','Continua senza duello','Continua'), dismiss=btn('loggia-btn loggia-alt','Chiudi dialogo','Chiudi');
  const tools=node('div','loggia-options');tools.append(proceed,dismiss);speech.append(speaker,subtitle,line,tools);card.append(portrait,speech);
- const review=btn('jade-key loggia-review','Rivedi la comparsa di gemma e indizio (prova)','Rivedi premi');review.hidden=true;
- d.append(world,top,caption,card,review);document.body.append(d);
+ d.append(world,top,caption,card);document.body.append(d);
  for(const prefix of ['sala','custode','ritratto'])for(let i=1;i<=3;i++)warm(prefix+'-'+i,i===index+1?'high':'low');
  const audio=makeAudio();
  const syncAudio=()=>audio.volume(pending?1:cleared>index?2:0);
@@ -180,7 +178,6 @@ function open({onClose}={}){
   d.dataset.r155Preview=String(visualPreview);d.dataset.r155Reward=atAltar?(both?'raccolto':'premio'):'attesa';d.dataset.r155Cleared=String(cleared);
   treasure.hidden=!atAltar;gemButton.hidden=!atAltar||got.gem;clueButton.hidden=!atAltar||got.clue;
   gemButton.disabled=gemButton.hidden;clueButton.disabled=clueButton.hidden;
-  review.hidden=!(atAltar&&trial()&&real.gem&&real.clue&&both);
   caption.textContent=note||(pending?'':atAltar?(visualPreview?(both?'Prova completata · nessun premio duplicato.':got.gem?'Prova visiva · tocca l’indizio sull’altare.':got.clue?'Prova visiva · tocca la gemma sull’altare.':'Prova visiva · tocca i reperti sull’altare.'):both?'Gemma Acqua e indizio raccolti.':got.gem?'Raccogli l’indizio sull’altare.':got.clue?'Raccogli la gemma sull’altare.':'Tocca la gemma e l’indizio sull’altare.'):openDoor?'Attraversa l’arco':'Il passaggio si libera…');
  }
  function load(i){
@@ -216,7 +213,6 @@ function open({onClose}={}){
   render();
  }
  gemButton.onclick=()=>collect('fragment');clueButton.onclick=()=>collect('clue');
- review.onclick=()=>{const real=existing(),got=shown();if(closed||!trial()||!finished||pending||index!==2||!real.gem||!real.clue||!got.gem||!got.clue)return;visualPreview=true;previewGot={gem:false,clue:false};note='';render();reveal();};
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);fall.destroy();life?.disconnect();audio.end();removeEventListener('storage',setting);document.removeEventListener('visibilitychange',setting);d.close();d.remove();onClose?.();}
  exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(story)dismiss.click();else close();});
  d.showModal();load(index);activity();exit.focus({preventScroll:true});return true;
