@@ -110,7 +110,7 @@ function open({onClose}={}){
  statues.forEach((s,i)=>s.onclick=()=>{if(busy||dialogue||won.has(i)||phase!=='hall')return;
   active=i;busy=true;const actor=actors[i];actor.classList.remove('svanisce','comparsa');
   actor.classList.add('comparsa');window.__eclissiR82Local.play(d,"shadow",reduce.matches?.12:1.75);render();
-  wait=setTimeout(()=>{if(closed)return;busy=false;actor.classList.remove('comparsa');talk(i);},reduce.matches?55:1750);
+  wait=setTimeout(()=>{if(closed)return;busy=false;actor.classList.remove('comparsa');talk(i);},reduce.matches?55:2300);
  });
  actors.forEach((a,i)=>a.onclick=()=>talk(i));
  dismiss.onclick=()=>{dialogue=false;active=-1;render();};
