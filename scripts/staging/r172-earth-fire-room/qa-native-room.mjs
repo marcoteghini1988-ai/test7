@@ -288,9 +288,9 @@ try{
   for(const a of hits)check(a,workX);
   let ventoRoute=null;
   if(city==='fuoco'||city==='terra'){
-   const atL1=await evCity(`new Promise(resolve=>{const el=document.querySelector('.r134-crew-layer[data-station="crediti"]'),rows=[],end=performance.now()+9000;function f(){const d=el.dataset;rows.push({task:d.r134Task,x:+d.r134X,y:+d.r134Y,slot:+d.r134Station,frame:d.r134Frame});if(performance.now()<end)requestAnimationFrame(f);else resolve(rows)}requestAnimationFrame(f)})`);
+   const atL1=await evCity(`new Promise(resolve=>{const el=document.querySelector('.r134-crew-layer[data-station="${side}"]'),rows=[],end=performance.now()+9000;function f(){const d=el.dataset;rows.push({task:d.r134Task,x:+d.r134X,y:+d.r134Y,slot:+d.r134Station,frame:d.r134Frame});if(performance.now()<end)requestAnimationFrame(f);else resolve(rows)}requestAnimationFrame(f)})`);
    assert.ok(atL1.length>15,'actual L1 movement samples');
-   assert.ok(atL1.every(q=>Math.abs(q.x-workX)<.14&&Math.abs(q.y-floor)<.006&&['0','-1'].includes(String(q.slot))),'L1 stays at installed first physical deposit');
+   assert.ok(atL1.every(q=>Math.abs(q.x-workX)<.14&&Math.abs(q.y-floor)<.006&&['0','-1'].includes(String(q.slot))),'L1 stays at installed first physical deposit '+JSON.stringify(atL1.slice(0,20)));
    ventoRoute={level1:atL1};
   }
   await approve('.cdt-button[aria-label*="Migliora"]:not([hidden])');

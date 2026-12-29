@@ -1,7 +1,7 @@
 name: QA R172 Earth and Fire central rebuild
 on:
   push:
-    branches: [qa/r172-earth-fire-room]
+    branches: [qa/r172-earth-fire-room-v2]
 jobs:
   native:
     runs-on: ubuntu-latest
