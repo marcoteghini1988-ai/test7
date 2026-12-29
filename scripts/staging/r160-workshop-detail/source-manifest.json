@@ -1,0 +1,19 @@
+{
+  "README.md": "1f7b68cbd0485cdfa549b7b4e4c588215b9f81aa",
+  "render-workshop.py": "0e7e6dd87a70705d1b142aae6871ecb6cf3fb724",
+  "render-luce.py": "fb01aa60d42a2a1837b21397523068e3c391a292",
+  "paint-ombra-uv.py": "dc7be1a342105464614cde689e9115c4c67cd4b6",
+  "paint-role-uv.py": "b9fcbf9a5a6dbdf65c1962425de13e2408aef5e8",
+  "profiles.json": "17bd3351110e9af3aa1be6659f5bc5124ddeba69",
+  "rocket-source-manifest.json": "5ddc887bec7177a5eb969fb059c6ac0deb3e7f4d",
+  "fetch-models.py": "ff2953f3f8d4973e881029942a4bfa9ca040c7a2",
+  "pack-detail.py": "f10d76343ff3052f4eb36dec0158620926bb109c",
+  "segment-atlas.py": "ce45e4f8ae29fcbb29d1dac2dcada5211a7ebf74",
+  "merge-pair.py": "ae35fd7e90c4b2e41c89ea7880f84857e1359fbb",
+  "merge-paged.py": "d5b3ed9828123577d152c21988fbc9f0f8dbb178",
+  "install-paged.py": "2233cb298c5e4f0e6a91e32f84f1724224f2cea0",
+  "crew-paged.mjs": "6585792bade3087b30254814ffb4078dff2f1119",
+  "qa-workshops-native.mjs": "7178c2f9ab11a8887929657c5d0e1d0b2db2b533",
+  "render-ci.sh": "26aa55f367e6d8a8ae0269d451ccdd270f24282e",
+  "blob-manifest.json": "e4b5d67986a5fee0440fc34b4b520b7b9d360218"
+}

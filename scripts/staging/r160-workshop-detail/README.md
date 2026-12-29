@@ -33,4 +33,8 @@ Ombra final: candidate ae5ac0810f410e16d54563941265aa61489f0c9d, QA run 52474199
 
 Fulmine, Vento, Gravità final batch candidate 12f22b4ca7d068cee5d7821e18e69ba62147e7d2, run 52475886313 6/6. Fulmine evidence 18126201156 (393), 18125717164 (720), Vento 18126076445 (393), 18124679222 (720), Gravità 18126220834 (393), 18124994092 (720), actual UI evidence visually inspected. All 6 device/city cases covered both contacts per actor, guide/catalog, native phase motions; peak decoded ~72.07 MB, hidden 0, no page wait increase after activation warm-up, no errors. Actual motion counts Fulmine 105/107 and 87/87; Vento 96/96 and 111/118; Gravità 79/83 and 106/111.
 
-First release batch: Ombra + Ghiaccio + Fulmine + Vento + Gravità, all final exact pairs 10/10 native DPR2 QA, 50 additional page paths, no monolithic atlas duplicates. Physical smartphone test remains the user's manual collaudo. Metallo/Terra, Fuoco/Luce, and dedicated Acqua are separate ongoing batches; do not promote before final QA.
+First release batch: Ombra + Ghiaccio + Fulmine + Vento + Gravità, all final exact pairs 10/10 native DPR2 QA, 50 additional page paths, no monolithic atlas duplicates.
+
+Metallo (Officina della Corona) and Terra final batch candidate b9c6c182e3d927c73b3f0e0ed9b2bf59bb43da05, run 52476456712 4/4. Metallo artifacts 18126062106 (393) and 18125048575 (720), Terra 18125871704 (393) and 18125956853 (720), actual UI evidence visually inspected. Native poses Metallo 75/77 and 99/98, Terra 92/94 and 112/113; all both work contacts/guide/catalog. Peak decoded max76.18MB, hidden0, page wait range unchanged after warm-up, no errors. Twenty additional page paths; exact same crew compatibility.
+
+Total 7 cities final exact 14/14 native DPR2 QA. Physical smartphone remains user's manual collaudo. Fuoco/Luce and dedicated Acqua are ongoing; do not promote before final QA.
