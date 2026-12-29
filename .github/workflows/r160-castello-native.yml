@@ -21,7 +21,7 @@ jobs:
       - name: Native Chrome through original game entry path
         env:
           R134_WIDTH: ${{ matrix.width }}
-          R134_SHA: 21a08fa8b1aebb7f17a548396aed66a28a92db81
+          R134_SHA: a1a7d394e9f6ae9656f9402e3d930599eed07fb3
         run: node scripts/staging/r160-castello/qa.mjs /tmp/empty-qa-dir qa-output
       - uses: actions/upload-artifact@v4
         if: always()

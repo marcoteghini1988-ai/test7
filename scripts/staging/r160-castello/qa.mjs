@@ -167,7 +167,7 @@ try{
 
  const city='ombra';
  const state=()=>cityCode(city,`(()=>{const e=d.querySelector('#castello-della-soglia'); if(!e)return null;const vis=x=>!!x&&!x.hidden&&getComputedStyle(x).display!=='none'&&x.getBoundingClientRect().width>0;
- return {phase:e.dataset.fase,won:e.dataset.vinti,encounter:e.dataset.incontro,statues:[...e.querySelectorAll('.castello-statua')].filter(vis).length,actors:[...e.querySelectorAll('.castello-custode')].filter(vis).map(x=>({i:x.dataset.i,shadow:+getComputedStyle(x.querySelector('.castello-silhouette')).opacity,solid:+getComputedStyle(x.querySelector('.castello-figura')).opacity,r:x.getBoundingClientRect().toJSON()})),gate:vis(e.querySelector('.castello-varco')),claim:vis(e.querySelector('.castello-premio .castello-btn')),receipt:w.EclissiAnelloCripta?.hasReceipt('ombra')===true};})()`);
+ return {phase:e.dataset.fase,won:e.dataset.vinti,encounter:e.dataset.incontro,statues:[...e.querySelectorAll('.castello-statua')].filter(vis).length,actors:[...e.querySelectorAll('.castello-custode')].filter(vis).map(x=>({i:x.dataset.i,bodyOpacity:+getComputedStyle(x).opacity,shadow:+getComputedStyle(x.querySelector('.castello-silhouette')).opacity,solid:+getComputedStyle(x.querySelector('.castello-figura')).opacity,r:x.getBoundingClientRect().toJSON()})),gate:vis(e.querySelector('.castello-varco')),claim:vis(e.querySelector('.castello-premio .castello-btn')),receipt:w.EclissiAnelloCripta?.hasReceipt('ombra')===true};})()`);
  try{
  await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'}); await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:2,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
  await boot();await mapToCity(city);await cityBuilding(city,'landmark');
@@ -176,7 +176,7 @@ try{
  for(let i=0;i<3;i++){
   await safeTap('.castello-statua[data-i="'+i+'"]');await sleep(220);const emerged=await state();assert.equal(emerged.actors.length,1);assert(emerged.actors[0].shadow>0);assert(emerged.actors[0].solid===0);await capture(i+'-1-shadow-start');
   await sleep(700);const travel=await state();assert(travel.actors[0].r.bottom>=emerged.actors[0].r.bottom);await capture(i+'-2-shadow-travel');
-  await wait(async()=> (await state())?.encounter==='dialogo','guardian dialogue',3000);const material=await state();assert.equal(material.actors[0].solid,1);assert.equal(material.actors[0].shadow,0);await capture(i+'-3-guardian');
+  await wait(async()=> (await state())?.encounter==='dialogo','guardian dialogue',3000);const material=await state();assert.equal(material.actors[0].solid,1);assert.equal(material.actors[0].bodyOpacity,1);assert.equal(material.actors[0].shadow,0);await capture(i+'-3-guardian');
   await safeTap('.castello-opzioni .castello-btn:not(.castello-alt)');await wait(async()=> (await state())?.won===String(i+1),'guardian victory',5000);
   await wait(async()=> (await state())?.encounter==='libero','victory animation settles',4500);const done=await state();assert.equal(done.gate,i===2);await capture(i+'-4-victory');
   rec.steps.push({emerged,travel,material,done});
