@@ -39,7 +39,7 @@ export function mountCombination({panel,root,letters,code,ready,active=()=>true,
  guide=el('p','r163-lock-guide','Scorri ogni rotella verso l’alto o il basso.'), status=el('p','r163-lock-status');status.setAttribute('role','status');
  const assembly=el('div','r163-assembly'),shackle=im('r163-shackle',U),body=im('r163-lock-body',B);assembly.append(shackle,body);
  const close=el('button','r163-dismiss','Torna alla stanza');close.type='button';close.onclick=()=>{if(!opening){dispose();onCancel?.()}};
- const wheels=[],strips=[];let opening=false,disposed=false,checkTimer=0;
+ const wheels=[],strips=[];let opening=false,disposed=false,checkTimer=0,pointerActive=null;
  const connected=()=>!disposed&&panel.contains(view)&&panel.isConnected&&!panel.hidden&&active();
  function dispose(){if(disposed)return;disposed=true;clearTimeout(checkTimer);observer.disconnect();root.removeEventListener('cancel',preventCancel,true);panel.classList.remove('r163-lock-panel');root.classList.remove('r163-inspecting-lock');}
  function preventCancel(e){if(opening){e.preventDefault();e.stopImmediatePropagation()}}
@@ -47,7 +47,7 @@ export function mountCombination({panel,root,letters,code,ready,active=()=>true,
  const observer=new MutationObserver(()=>{if(!panel.contains(view)||panel.hidden)dispose()});observer.observe(panel,{attributes:true,attributeFilter:['hidden'],childList:true});
  function foley(name){const S=window.__eclissiR82Local;if(S)S.play(root,name,name==='lock'?.12:.72,name==='lock'?.28:.64);else if(name==='chain')window.EclissiRewardFx?.play?.('chest');}
  function verify(){
-  if(!connected()||opening)return;
+  if(!connected()||opening||pointerActive!==null)return;
   if(!ready()){status.textContent='Trova le tre lettere nei bauli.';return}
   if(values.map(v=>A[v]).join('')!==expected){status.textContent='Combinazione non corretta.';return}
   opening=true;onStart?.();view.dataset.phase='opening';status.textContent='Il lucchetto si apre.';close.disabled=true;
@@ -65,11 +65,12 @@ export function mountCombination({panel,root,letters,code,ready,active=()=>true,
   if(check){clearTimeout(checkTimer);checkTimer=setTimeout(verify,125)}
  }
  for(let i=0;i<3;i++){const wheel=el('div','r163-wheel'),strip=el('div','r163-wheel-strip');wheel.dataset.index=i;wheel.tabIndex=0;wheel.setAttribute('role','spinbutton');wheel.setAttribute('aria-label','Lettera '+(i+1));wheel.setAttribute('aria-valuemin','1');wheel.setAttribute('aria-valuemax','26');strip.setAttribute('aria-hidden','true');strip.append(el('span'),el('strong'),el('span'));wheel.append(strip);assembly.append(wheel);wheels.push(wheel);strips.push(strip);paint(i);let drag=null;
-  wheel.onpointerdown=e=>{if(opening||!e.isPrimary||e.button!==0)return;e.preventDefault();clearTimeout(checkTimer);drag={id:e.pointerId,y:e.clientY};wheel.setPointerCapture(e.pointerId)};
-  wheel.onpointermove=e=>{if(drag?.id!==e.pointerId||opening)return;const step=Math.max(15,wheel.clientHeight*.45),n=Math.trunc((drag.y-e.clientY)/step);if(n){drag.y-=n*step;rotate(i,n,false)}};
-  wheel.onpointerup=e=>{if(drag?.id!==e.pointerId)return;drag=null;verify()};wheel.onpointercancel=wheel.onlostpointercapture=()=>{drag=null};
-  wheel.onkeydown=e=>{if(opening)return;if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();rotate(i,e.key==='ArrowDown'?1:-1)}else if(/^[a-z]$/i.test(e.key)&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();rotate(i,A.indexOf(e.key.toUpperCase())-values[i]);}};
-  wheel.addEventListener('wheel',e=>{if(opening)return;e.preventDefault();rotate(i,e.deltaY>0?1:-1)},{passive:false});
+  wheel.onpointerdown=e=>{if(opening||pointerActive!==null||!e.isPrimary||e.button!==0)return;e.preventDefault();clearTimeout(checkTimer);pointerActive=e.pointerId;drag={id:e.pointerId,y:e.clientY,start:values[i],changed:false};wheel.setPointerCapture(e.pointerId)};
+  wheel.onpointermove=e=>{if(drag?.id!==e.pointerId||opening)return;const step=Math.max(15,wheel.clientHeight*.45),n=Math.trunc((drag.y-e.clientY)/step);if(n){drag.y-=n*step;drag.changed=true;rotate(i,n,false)}};
+  wheel.onpointerup=e=>{if(drag?.id!==e.pointerId)return;const changed=drag.changed;drag=null;pointerActive=null;if(changed)verify()};
+  const cancelDrag=e=>{if(drag?.id!==e.pointerId)return;values[i]=drag.start;strips[i].getAnimations().forEach(x=>x.cancel());paint(i);drag=null;pointerActive=null;clearTimeout(checkTimer)};wheel.onpointercancel=wheel.onlostpointercapture=cancelDrag;
+  wheel.onkeydown=e=>{if(opening||pointerActive!==null)return;if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();rotate(i,e.key==='ArrowDown'?1:-1)}else if(/^[a-z]$/i.test(e.key)&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();rotate(i,A.indexOf(e.key.toUpperCase())-values[i]);}};
+  wheel.addEventListener('wheel',e=>{if(opening||pointerActive!==null)return;e.preventDefault();rotate(i,e.deltaY>0?1:-1)},{passive:false});
  }
  view.append(title,clues,guide,assembly,status,close);panel.replaceChildren(view);panel.classList.add('r163-lock-panel');root.classList.add('r163-inspecting-lock');panel.style.removeProperty('visibility');return true;
 }
