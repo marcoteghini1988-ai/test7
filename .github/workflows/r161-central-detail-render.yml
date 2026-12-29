@@ -1,0 +1,46 @@
+name: R161 central native detailed actors
+on:
+  push:
+    branches: [qa/r161-central-detail-render]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        actor:
+          - central-ombra-crediti
+          - central-ombra-energia
+          - central-metallo-crediti
+          - central-metallo-energia
+          - central-ghiaccio-crediti
+          - central-ghiaccio-energia
+          - central-vento-crediti
+          - central-vento-energia
+          - central-fuoco-crediti
+          - central-fuoco-energia
+          - central-terra-crediti
+          - central-terra-energia
+          - central-gravita-crediti
+          - central-gravita-energia
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/r161-central-detail-render
+      - run: |
+          curl --retry 4 -fsSL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          python -m pip install pillow numpy
+      - run: bash qa/r161-central-detail-render/render-ci.sh "${{ matrix.actor }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r161-${{ matrix.actor }}
+          path: |
+            qa/r161-central-detail-render/candidate/
+            qa/r161-central-detail-render/*-review.jpg
+            qa/r161-central-detail-render/render.log
+          if-no-files-found: warn
