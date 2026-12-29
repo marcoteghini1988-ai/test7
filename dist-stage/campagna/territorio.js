@@ -124,7 +124,7 @@
  q('#apri-home').addEventListener('click',exit);
  function updateAmbient(){
    if(!cfg)return;
-   const useWide=(slug==='vento'?matchMedia('(min-aspect-ratio: 2/3)').matches:['luce','ghiaccio','ombra'].includes(slug)?luceWide.matches:wide.matches)&&!!cfg.wideBackground, url=useWide?cfg.wideBackground:cfg.background;
+   const useWide=((slug==='vento'||(slug==='terra'&&cfg?.exteriorRevision==='R180-earth-native-v1'))?matchMedia('(min-aspect-ratio: 2/3)').matches:['luce','ghiaccio','ombra'].includes(slug)?luceWide.matches:wide.matches)&&!!cfg.wideBackground, url=useWide?cfg.wideBackground:cfg.background;
    if(ambient.dataset.url!==url){
      ambient.dataset.url=url;
      ambient.onerror=()=>{if(ambient.getAttribute('src')!==cfg.background){ambient.onerror=null;ambient.dataset.url=cfg.background;setArt(ambient,cfg.background);app.dataset.pianoLargo='false';}};
@@ -132,7 +132,7 @@
    }
    app.dataset.pianoLargo=String(useWide&&ambient.getAttribute('src')===cfg.wideBackground);
  }
- wide.addEventListener('change',updateAmbient);matchMedia('(min-aspect-ratio: 2/3)').addEventListener('change',()=>{if(slug==='vento')updateAmbient()});luceWide.addEventListener('change',()=>{if(['luce','ghiaccio','ombra'].includes(slug))updateAmbient();});
+ wide.addEventListener('change',updateAmbient);matchMedia('(min-aspect-ratio: 2/3)').addEventListener('change',()=>{if(slug==='vento'||(slug==='terra'&&cfg?.exteriorRevision==='R180-earth-native-v1'))updateAmbient()});luceWide.addEventListener('change',()=>{if(['luce','ghiaccio','ombra'].includes(slug))updateAmbient();});
  function updateLayout(){
    cancelAnimationFrame(layoutRaf);
    layoutRaf=requestAnimationFrame(()=>{
