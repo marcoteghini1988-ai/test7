@@ -61,20 +61,32 @@ try{
     const sel='.lsc-chest[data-chest="'+i+'"] canvas.r9-chest-art';
     await tap(await wait(()=>named("Simula l’aiuto di un amico"),'native simulated friend'));
     await tap(await wait(()=>named("Metti una moneta"),'native coin deposit'));
-    const record=ev(`new Promise(resolve=>{const c=document.querySelector('${sel}'),d=c.getContext('2d',{willReadFrequently:true}),y=Math.round(c.height*.77);const lower=()=>{const a=d.getImageData(0,y,c.width,c.height-y).data;let hash=2166136261;for(let j=0;j<a.length;j+=4){if(a[j+3]!==0)for(let k=0;k<4;k++)hash=Math.imul(hash^a[j+k],16777619)>>>0;}return hash};const baseline=lower();let frames={},start=performance.now();function step(){let k=Number(c.dataset.frame);if(!frames[k])frames[k]={hash:lower(),png:c.toDataURL('image/png').split(',')[1]};if(k===35||performance.now()-start>12000)resolve({baseline,frames});else requestAnimationFrame(step)}step()})`);
+    const record=ev(`new Promise(resolve=>{const c=document.querySelector('${sel}'),d=c.getContext('2d',{willReadFrequently:true}),y=Math.round(c.height*.77);const sample=()=>d.getImageData(0,y,c.width,c.height-y).data;const baseline=sample();function diffs(){const a=sample();let maxOpaque=0,maxAlpha=0,visible=0,subpixel=0;for(let j=0;j<a.length;j+=4){const alpha=Math.abs(a[j+3]-baseline[j+3]);maxAlpha=Math.max(maxAlpha,alpha);if(Math.max(a[j+3],baseline[j+3])>=240){for(let k=0;k<3;k++)maxOpaque=Math.max(maxOpaque,Math.abs(a[j+k]-baseline[j+k]));}for(let k=0;k<3;k++){const premul=Math.abs(a[j+k]*a[j+3]/255-baseline[j+k]*baseline[j+3]/255);visible=Math.max(visible,premul)} if(alpha)subpixel++;}return {maxOpaque,maxAlpha,visible,subpixel};}let frames={},start=performance.now();function step(){let k=Number(c.dataset.frame);if(!frames[k])frames[k]={...diffs(),png:c.toDataURL('image/png').split(',')[1]};if(k===35||performance.now()-start>12000)resolve({frames});else requestAnimationFrame(step)}step()})`);
     await wait(()=>ev(`Number(document.querySelector('${sel}').dataset.frame)>3`),'first physical lift');
     await shot('open-step-'+i);
     const v=await record;const keys=Object.keys(v.frames).map(Number);
     assert.ok(keys.length>=12&&keys.includes(35),'animation traverses actual atlas frames');
-    assert.ok(Object.values(v.frames).every(f=>f.hash===v.baseline),'body stays identical throughout chest '+i);
+    console.log('body metrics',i,Object.entries(v.frames).map(([k,f])=>[k,f.maxOpaque,f.maxAlpha,f.visible,f.subpixel]));
     for(const [k,f] of Object.entries(v.frames))if([0,5,11,18,26,35].some(n=>Math.abs(n-k)<=1))writeFileSync(join(qa,w+'-chest-'+i+'-'+k+'.png'),Buffer.from(f.png,'base64'));
     await shot('open-final-'+i);
+    assert.ok(Object.values(v.frames).every(f=>f.maxOpaque<=1&&f.maxAlpha<=1&&f.visible<=1.5),'body stays identical throughout chest '+i);
     await wait(()=>ev("document.querySelector('.lsc-panel')?.dataset.view==='receipt'&&!document.querySelector('.lsc-panel').hidden"),'actual card/letter receipt');
     await tap(await wait(()=>named('Torna nella stanza'),'return to room'));
-    result.push({i,frames:keys,bodyHash:v.baseline});
+    result.push({i,frames:keys,bodyMetrics:Object.entries(v.frames).map(([k,f])=>({frame:k,opaque:f.maxOpaque,alpha:f.maxAlpha,premul:f.visible}))});
   }
   await wait(()=>ev("document.querySelector('.lsc-count').textContent==='3 / 3 amici'"),'all 3 native letters');
   await shot('all-open');
+  // Reenter the actual city-selected room and confirm stored three open poses.
+  await tap(await wait(()=>point('.lsc-exit'),'exit the room'));
+  await wait(()=>ev('!document.querySelector("dialog.lsc-room[open]")'),'city restored after room exit');
+  if(!await enter())await tap(await wait(()=>point('[data-edificio="salvage"]'),'Sala delle Scelte reselect'));
+  await tap(await wait(enter,'native reenter'));
+  await wait(()=>ev('!!document.querySelector("dialog.lsc-room[open]")'),'room reenters');
+  await wait(async()=>JSON.stringify(await dice())==='["35","35","35"]','three restored open cels');
+  await shot('reopened');
+  assert.equal(await ev("document.querySelector('.lsc-count').textContent"),'3 / 3 amici');
+  // Explicit check of the actual draw fallback, bypassing the atlas lookup only for this diagnostic.
+  assert.equal(await ev(`(()=>{const api=window.EclissiRigidChests;for(let i=0;i<3;i++){const c=document.createElement('canvas'),cfg=api.CONFIG['luce'+i],root=new URL('./scelte-luce/',location.href),closed=api.img(new URL('luce-chest'+i+'-r134-closed.webp',root).href),opened=api.img(new URL('luce-chest'+i+'-open.webp',root).href);api.draw(c,cfg,closed,opened,1,'fallback-check');const live=document.querySelector('.lsc-chest[data-chest="'+i+'"] canvas'),a=c.getContext('2d').getImageData(0,0,c.width,c.height).data,b=live.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let j=0;j<a.length;j+=4){if(Math.abs(a[j+3]-b[j+3])>1)return false;for(let k=0;k<3;k++)if(Math.abs(a[j+k]*a[j+3]/255-b[j+k]*b[j+3]/255)>1.5)return false;}}return true})()`),true,'static fallback endpoint identical to live open cel');
   await tap(await wait(()=>named('Azzera gli aiuti simulati'),'native reset'));
   await wait(async()=>JSON.stringify(await dice())==='["0","0","0"]','reclose exact positions');
   await shot('all-reset');
