@@ -124,3 +124,35 @@ Shop, Hangar, Arena e Monitor partono distrutti. Ordine stabilito: 1) ricostruzi
 ## 13. Biblioteca e Cripta nella Home iniziale — proposta
 
 Biblioteca già integra e accessibile, con guida dopo la scelta del primo mazzo per far scoprire la collezione e le carte mancanti. Cripta già edificata, antica e sigillata: custode esterna dice soltanto che servono tutte e dieci le gemme; nessun indizio sulla porta nascosta. Le due strutture non richiederebbero altra ricostruzione obbligatoria all'inizio. Questa è una proposta da confermare; resta confermato il criterio preesistente delle 10 gemme per l'accesso alla Cripta.
+
+
+## 14. Criteri di ricostruzione e miglioramento — registro da utilizzare per l'integrazione
+
+L'autore chiede di conservare, oltre ai costi, **tutti i prerequisiti** per ciascun edificio e livello. Per ogni riga annotare: città/edificio, livello a cui si accede, prerequisito di campagna, eventuale funzione/azione precedente, valuta e costo, durata, nuova funzione/ricompensa sbloccata e stato (confermato/proposto/da definire). Non trasformare una proposta in regola attiva prima della conferma. La ricostruzione e il successivo miglioramento sono due azioni diverse.
+
+### Home
+
+| Edificio / livello | Prerequisito | Costo / tempo | Sblocca | Stato |
+| --- | --- | --- | --- | --- |
+| Shop 1, ricostruzione | Primo avvio, prima azione obbligatoria guidata | 500 crediti / 10 s | Scelta del primo mazzo | Confermato |
+| Hangar 1, ricostruzione | Completata la scelta del primo mazzo | 500 crediti / 10 s | Prima macchina madre, guida del tecnico | Confermato |
+| Arena 1, ricostruzione | Completato Hangar 1 e prima macchina madre ottenuta | 500 crediti / 10 s | Allenamento/prime battaglie e crediti; PvP normale reale quando il server è disponibile | Confermato |
+| Monitor, ricostruzione | Dopo Arena e primo apprendimento del duello (ordine finale del Monitor da confermare) | 500 crediti / 10 s | Obiettivi e, quando le modalità PvP saranno sbloccate, relative classifiche | Costo confermato; posizione tutorial proposta |
+| Hangar 2 | Boss Luce sconfitto, Hangar 1 ricostruito | 24.000 crediti / durata da definire | Primo slot supporto | Confermato |
+| Hangar 3 | Boss Ombra sconfitto, Hangar 2 completato | 32.000 crediti / durata da definire | Secondo slot supporto | Confermato |
+| Arena 2 | Boss Fulmine sconfitto, Arena 1 completata | 12.500 crediti / durata da definire | Sfide a puntata | Confermato |
+| Arena 3 | Boss Acqua sconfitto, Arena 2 completata | 17.500 crediti / durata da definire | PvP Arene + Sfida del Giorno | Confermato |
+| Arena 4 | Boss Fuoco sconfitto, Arena 3 completata, tutte le meccaniche necessarie introdotte | 30.000 crediti / durata da definire | PvP Elite | Criterio confermato |
+| Shop 2–5 | Boss specifici indicati nella sezione 2 e livello precedente completato | Valori indicati nella sezione 2 / durate da definire | Banco scambi e rarità secondo sequenza da definire definitivamente | Proposta, non applicare |
+| Biblioteca | Proposta: accessibile dopo scelta del primo mazzo, già integra | Da confermare | Scoperta della collezione | Proposta |
+| Cripta | Porta accessibile solo con 10 gemme; ordine 1–10 delle macchine determinato da indizi | Costi/tempi di eventuali interventi da definire | Porta nascosta dopo sequenza corretta | Requisito gemme e sequenza confermati |
+
+### Città degli elementi
+
+- Accesso ordinario agli edifici solo dopo ricostruzione completata; annullamento, risorse insufficienti senza conferma o lavori in corso non sbloccano l'ingresso. La sfida al boss è separata dall'ingresso ordinario nell'Arena in rovina; dopo la vittoria, ricostruire l'Arena per sbloccare le sfide locali.
+- Città successiva: si sblocca dopo la sconfitta effettiva del boss precedente; non legare alla sola crescita del livello XP.
+- Per gli shop elementali: registrare i prerequisiti di ogni rarità e miglioramento, valuta dell'elemento e detail strutturale aggiunto per ogni livello. Calendario, costi e tempi specifici ancora da definire.
+- Per centrali e officine: prezzi, tempi, capienza, produzione, rarità/macchine ammesse e prerequisiti locali da definire singolarmente. Non introdurre automaticamente nuovi valori dalla discussione.
+- Usare il criterio già stabilito dei miglioramenti sequenziali e dell'effetto visivo comune. Conservare il preventivo; se mancano risorse, la conversione in Prismi richiede conferma esplicita, senza spesa se annullata.
+
+Questa tabella è una registrazione di design, non un'implementazione automatica. Aggiornare le righe man mano che l'autore decide nuovi criteri.
