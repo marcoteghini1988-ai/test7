@@ -64,3 +64,6 @@
 #gallerie-vena-nera .tr-portrait-hd{position:relative;width:min(100%,210px);height:clamp(120px,24dvh,215px);overflow:hidden;margin:6px auto 10px;background:radial-gradient(ellipse at 50% 48%,#694e3090,#171c2000 73%);}
 #gallerie-vena-nera .tr-portrait-native{display:block;width:100%;height:auto;object-fit:contain;object-position:50% 0;image-rendering:auto}
 @media(prefers-reduced-motion:reduce){#gallerie-vena-nera .tr-figure-hd{animation:none!important}}
+
+/* R163 authored human keyframes, not sheet scaling or oscillator filtering. */
+#gallerie-vena-nera .tr-actor .tr-figure-hd{animation:none!important;transform:none!important}

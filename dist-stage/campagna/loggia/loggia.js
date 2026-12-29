@@ -127,10 +127,11 @@ function open({onClose}={}){
  const world=node('div','loggia-world'), canvas=node('div','loggia-canvas'), base=img('loggia-fondo','sala-'+(index+1));
  const door=node('div','loggia-porta'), water=node('canvas','loggia-acqua');water.setAttribute('aria-hidden','true');door.append(water);
  const fall=makeFall(water);
- const actor=btn('loggia-custode','Parla con il custode'), actorPic=img('loggia-figura','custode-'+(index+1));actor.append(actorPic);
+ const actor=btn('loggia-custode','Parla con il custode'), actorPic=img('loggia-figura',reduce.matches?'custode-'+(index+1):'r163-custode-'+(index+1)+'-motion');actor.append(actorPic);
  // R158: use the native transparent HD cutout at its authored aspect ratio.
  // Keep the existing floor point, no scaling of body parts or CSS morph.
- const sizeKeeper=()=>{if(actorPic.naturalWidth&&actorPic.naturalHeight){actor.style.aspectRatio=actorPic.naturalWidth+'/'+actorPic.naturalHeight;actor.dataset.r158Native=actorPic.naturalWidth+'x'+actorPic.naturalHeight;}};actorPic.addEventListener('load',sizeKeeper);sizeKeeper();
+ const residentAspects=[[648,1523],[806,1510],[684,1512]];const seedAspect=i=>{const [w,h]=residentAspects[i];actor.style.aspectRatio=w+'/'+h;};seedAspect(index);
+ const sizeKeeper=()=>{if(actorPic.naturalWidth&&actorPic.naturalHeight)actor.dataset.r158Native=actorPic.naturalWidth+'x'+actorPic.naturalHeight;};actorPic.addEventListener('load',sizeKeeper);sizeKeeper();
  const through=btn('loggia-passo','Attraversa l’arco');
  // R155: the two real objects sit on the now-empty stone altar, independent hit targets.
  const treasure=node('div','loggia-tesori');treasure.setAttribute('aria-label','Gemma Acqua e indizio posati sull’altare');
@@ -172,7 +173,7 @@ function open({onClose}={}){
   const g=rooms[index],openDoor=cleared>index;
   d.dataset.sala=String(index+1);d.dataset.soglia=pending?'drenaggio':openDoor?'aperta':'chiusa';
   actor.hidden=openDoor||story||pending;actor.setAttribute('aria-label','Parla con '+g.name);
-  const residentSprite=url('custode-'+(index+1));if(actorPic.src!==residentSprite)actorPic.src=residentSprite;
+  const residentSprite=url(reduce.matches?'custode-'+(index+1):'r163-custode-'+(index+1)+'-motion');if(actorPic.src!==residentSprite)actorPic.src=residentSprite;
   through.hidden=!openDoor||pending||index===2;through.setAttribute('aria-label','Entra nella sala '+(index+2));
   caption.hidden=story;card.hidden=!story;
   const atAltar=finished&&openDoor&&!pending&&index===2,got=shown(),real=existing(),both=got.gem&&got.clue;
@@ -184,7 +185,7 @@ function open({onClose}={}){
  }
  function load(i){
   index=i;story=false;pending=false;visualPreview=false;previewGot={gem:false,clue:false};note='';
-  base.src=url('sala-'+(i+1));actorPic.src=url('custode-'+(i+1));fall.reset(cleared>index);render();syncAudio();
+  base.src=url('sala-'+(i+1));seedAspect(i);actorPic.src=url(reduce.matches?'custode-'+(i+1):'r163-custode-'+(i+1)+'-motion');fall.reset(cleared>index);render();syncAudio();
  }
  actor.onclick=()=>{
   if(pending||cleared>index||story)return;activity();story=true;

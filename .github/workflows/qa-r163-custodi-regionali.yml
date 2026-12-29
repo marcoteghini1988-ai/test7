@@ -1,0 +1,50 @@
+name: R163 regional guardian native motion
+on:
+  push:
+    branches: [qa/r163-custodi-regionali]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        group: [gravita,terra-acqua,ombra]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=528fce2b1926bc031874f9f993ca6f19f04b3817
+          SHA=${{ github.sha }}
+          GROUP=${{ matrix.group }}
+          case "$GROUP" in
+            gravita) folders=pendolo-due-cieli; cities=gravita; script=qa ;;
+            terra-acqua) folders="terra-interiors loggia"; cities=terra,acqua; script=sequential ;;
+            ombra) folders=castello; cities=ombra; script=sequential ;;
+          esac
+          for folder in $folders; do
+            file=scene; arts=arte; css=1
+            case "$folder" in
+              terra-interiors) file=other; arts=art ;;
+              loggia) file=loggia; css=0 ;;
+              castello) file=castello; css=0 ;;
+            esac
+            mkdir -p "candidate/campagna/$folder/$arts"
+            for f in "$file.js" "$arts/r163-custode-1-motion.webp" "$arts/r163-custode-2-motion.webp" "$arts/r163-custode-3-motion.webp"; do
+              curl -fsSL --retry 7 --retry-all-errors "$URL/$SHA/dist-stage/campagna/$folder/$f" -o "candidate/campagna/$folder/$f"
+            done
+            if [ "$css" = 1 ]; then curl -fsSL --retry 7 --retry-all-errors "$URL/$SHA/dist-stage/campagna/$folder/$file.css" -o "candidate/campagna/$folder/$file.css"; fi
+            node --check "candidate/campagna/$folder/$file.js"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/$SHA/scripts/staging/r163-landmark-motion/$script.mjs" -o qa.mjs
+          node --check qa.mjs
+          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} R134_CITIES="$cities" R163_MODE=candidate node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r163-${{ matrix.group }}-${{ matrix.width }}
+          path: evidence

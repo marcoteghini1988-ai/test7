@@ -66,7 +66,7 @@ function open({onClose}={}){
   const s=btn('castello-statua','Esamina la statua '+(i+1));s.dataset.i=i;statues.push(s);
   // One continuous character silhouette, materialising only after emerging from the stone.
   const a=btn('castello-custode','Parla con '+g.name);a.dataset.i=i;
-  a.append(img('castello-silhouette','custode-'+(i+1)),img('castello-figura','custode-'+(i+1)));actors.push(a);
+  a.append(img('castello-silhouette','custode-'+(i+1)),img('castello-figura',reduce.matches?'custode-'+(i+1):'r163-custode-'+(i+1)+'-motion'));actors.push(a);
  });
  const entry=btn('castello-varco','Entra nella sala segreta');
  const altar=btn('castello-altare','Esamina gemma e indizio');
