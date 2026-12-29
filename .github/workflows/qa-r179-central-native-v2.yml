@@ -1,0 +1,31 @@
+name: R179 native actual room QA per authoritative region
+on:
+  push:
+    branches: [qa/r179-central-native-v2]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        city: [ombra,metallo,ghiaccio]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r179-central-costumes
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Actual native model contact and room QA incl ice staircase
+        env:
+          QA_BASE: 1dfe6c7ad357c2d4d78d60bc012ba6bc7ff4a3da
+          R172_WIDTH: ${{ matrix.width }}
+          R172_CITY: ${{ matrix.city }}
+        run: node scripts/staging/r179-central-costumes/qa-native-room.mjs /tmp/empty-stage qa-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r179-costume-v2-actual-${{ matrix.city }}-${{ matrix.width }}
+          path: qa-output/
