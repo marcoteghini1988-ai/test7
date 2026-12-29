@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         width: [393,720]
-        mode: [full,boss]
+        mode: [full,boss,pack]
     steps:
       - uses: actions/checkout@v4
         with:

@@ -196,6 +196,7 @@ try{
  assert.equal(await code("[...d.querySelectorAll('.fd-stage')].some(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0)"),false,'test button removed');
  await capture('04-fulmine-no-debug');
  if(process.env.R195_MODE!=='boss'){
+ if(process.env.R195_MODE!=='pack'){
  // Actual sharing chests; canonical F U L lettering, no fixture.
  await cityBuilding(city,'recupero');await wait(()=>code("!!d.querySelector('.fd-room[open]')"),'decision room',30000);await dismiss();
  for(let i=0;i<3;i++){const sel='.fd-chest[data-chest="'+i+'"]';for(let retry=0;retry<5&&!await ev(`EclissiShareKeys.claimed('letter:fulmine:${i+1}')`);retry++){await dismiss();await safeTap(sel,30000);await sleep(1200);}await wait(()=>code(`JSON.parse(w.localStorage.getItem('eclissi.collaudo.fulmine.decisioni.amici.v1')||'{}').count===${i+1}`),'key-paid chest '+i,12000);await sleep(4200);assert.equal(await ev('EclissiShareKeys.snapshot().spent'),10*(i+1));}
@@ -207,6 +208,7 @@ try{
  await safeTap('.fd-cellar-gem-r7',60000);await wait(async()=> (await actual()).special==='trovato','persisted special fragment',15000);await capture('06-fragment-collected');
  await safeTap('.fd-cellar-stairs-r7',60000);await safeTap('.r39-exit',120000);await wait(()=>code("!d.querySelector('.fd-room[open]')"),'return to city',45000);
  assert.equal(await ev('EclissiShareKeys.snapshot().spent'),30);
+ }else {await code("w.localStorage.setItem('eclissi.collaudo.fulmine.frammento-quarto.v1','trovato');true");}
  // Actual common entitlement and official permanent seven-card pack.
  await cityBuilding(city,'serrature');await wait(()=>code("!!d.querySelector('.f1-room[open]')"),'locks open',60000);await dismiss();
  assert.equal(await code("!!d.querySelector('.f1-room button.lp-preview,.f1-room button.lp-direct')"),false);
