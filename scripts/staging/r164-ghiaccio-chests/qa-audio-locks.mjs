@@ -270,7 +270,7 @@ try{
   await boot();await mapToCity(city);
   // Prepare only chest progression, not currency, cards or reward receipts:
   // exercising actual native open chest/pack/claim/Fatto path after lock solved.
-  await cityCode(city, "(()=>{w.localStorage.setItem("+JSON.stringify(c[0])+",JSON.stringify([2,3,2,2]));w.localStorage.setItem("+JSON.stringify(c[1])+",'usato');for(let i=0;i<4;i++)w.localStorage.setItem('eclissi.collaudo."+city+".guide-serrature.v1.'+i,'1');"+(city==='acqua'?"w.localStorage.setItem('eclissi.collaudo.acqua.conchiglia.approdo.v1','3');":"")+"return true})()");
+  await cityCode(city, "(()=>{w.localStorage.setItem("+JSON.stringify(c[0])+",JSON.stringify("+JSON.stringify(city==='acqua'?[1,3,2,2]:[2,3,2,2])+"));w.localStorage.setItem("+JSON.stringify(c[1])+",'usato');for(let i=0;i<4;i++)w.localStorage.setItem('eclissi.collaudo."+city+".guide-serrature.v1.'+i,'1');"+(city==='acqua'?"w.localStorage.setItem('eclissi.collaudo.acqua.conchiglia.approdo.v1','3');":"")+"return true})()");
   await cityCode(city,"w.localStorage.setItem('eclissi-stage-2040-centrale-v1:'+"+JSON.stringify(city==='gravita'?'Gravità':city[0].toUpperCase()+city.slice(1))+",JSON.stringify({level:1,energy:0,credits:0,last:Date.now()/1000,revision:0})),true");
   await cityBuilding(city,'locks');
   await sleep(900);await reset();
