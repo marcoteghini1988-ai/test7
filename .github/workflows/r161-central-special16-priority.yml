@@ -1,7 +1,7 @@
 name: R161 special16 priority-load verification
 on:
   push:
-    branches: [qa/r161-central-special16-priority]
+    branches: [qa/r161-central-special16-priority-fold]
 permissions:
   contents: read
 jobs:
@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        city: [acqua,luce]
-        width: [393,720]
+        city: [luce]
+        width: [720]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,9 +32,9 @@ jobs:
           R158_CITY: ${{ matrix.city }}
           R158_WIDTH: ${{ matrix.width }}
           R157_WIDTH: ${{ matrix.width }}
-        run: node "qa/r161-central-special16/qa-${{ matrix.city }}.mjs" dist-stage evidence
+        run: node "qa/r161-central-special16/qa-luce-fold-evidence.mjs" dist-stage evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r161-special16-priority-${{ matrix.city }}-${{ matrix.width }}
+          name: r161-special16-priority-fold-${{ matrix.city }}-${{ matrix.width }}
           path: evidence
