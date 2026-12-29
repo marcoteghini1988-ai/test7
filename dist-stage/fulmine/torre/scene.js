@@ -198,11 +198,11 @@ const R187Weather=(()=>{
   const a=[anchor+(r()-.5)*25,y-16],b=[anchor+(r()-.5)*95,i===2?506:386],trunk=route(a,b,6,56,r);trunk.push(b);
   const forks=[];for(let j=1;j<=4;j++){const v=trunk[10+j*10],side=j%2?1:-1,end=[v[0]+side*(19+r()*40),v[1]+18+r()*53];const p=route(v,end,4,27,r);p.push(end);forks.push(p)}return {trunk,forks};}
  const stroke=(g,p)=>{g.beginPath();g.moveTo(...p[0]);for(let i=1;i<p.length;i++)g.lineTo(...p[i]);g.stroke()};
- function paintBolt(g,strike,age){if(!strike||age<0||age>.65)return 0;const energy=age<.11?age/.11:Math.exp(-(age-.11)*7.4)*(.74+.26*Math.cos(age*56)**2);
+ function paintBolt(g,strike,age){if(!strike||age<0||age>1.17)return 0;const energy=age<.08?age/.08:Math.exp(-(age-.08)*3.9)*(.84+.16*Math.cos(age*36)**2);
   g.save();g.globalCompositeOperation='screen';const fog=g.createRadialGradient(strike.trunk[0][0],strike.trunk[0][1]+50,0,strike.trunk[0][0],strike.trunk[0][1]+50,180);
   fog.addColorStop(0,`rgba(116,188,255,${energy*.28})`);fog.addColorStop(1,'rgba(116,188,255,0)');g.fillStyle=fog;g.fillRect(0,0,W,H);
   g.lineJoin='round';g.lineCap='round';g.strokeStyle=`rgba(89,159,255,${energy*.42})`;g.lineWidth=7;stroke(g,strike.trunk);g.lineWidth=3.5;for(const p of strike.forks)stroke(g,p);
-  g.strokeStyle=`rgba(219,244,255,${energy*.96})`;g.lineWidth=1.6;stroke(g,strike.trunk);g.strokeStyle=`rgba(174,217,255,${energy*.73})`;g.lineWidth=.9;for(const p of strike.forks)stroke(g,p);g.restore();return energy;}
+  g.strokeStyle=`rgba(219,244,255,${energy*.96})`;g.lineWidth=2;stroke(g,strike.trunk);g.strokeStyle=`rgba(174,217,255,${energy*.73})`;g.lineWidth=.9;for(const p of strike.forks)stroke(g,p);g.restore();return energy;}
  function paintRain(g,t,light){g.save();g.lineCap='round';for(const [x,y,z,fade] of drops){const px=((x*1180+(-30-18*z)*t)%1180+1180)%1180-78,py=((y*840+(168+124*z)*t)%840+840)%840-80;
   const len=8+z*13;g.strokeStyle=`rgba(196,221,238,${(.08+.08*fade)*(1+.65*light)})`;g.lineWidth=.6+z*.55;g.beginPath();g.moveTo(px,py);g.lineTo(px-len*.29,py+len);g.stroke()}g.restore()}
  function mount(panels,app){
