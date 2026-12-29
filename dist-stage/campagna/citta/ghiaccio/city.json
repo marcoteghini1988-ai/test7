@@ -832,7 +832,7 @@
     {
       "id": "salvage",
       "name": "Rimessa delle Turbine",
-      "description": "Tre bauli degli amici svelano una combinazione personale. Il montacarichi conduce al frammento speciale nascosto sotto la rimessa.",
+      "description": "Tre bauli, ciascuno apribile con 10 chiavi della condivisione, custodiscono le lettere. Il montacarichi conduce al frammento speciale nascosto sotto la rimessa.",
       "x": 65.2,
       "y": 78,
       "w": 41,
