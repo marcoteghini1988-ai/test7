@@ -1,0 +1,63 @@
+# Registro bilanciamenti — economia e progressione
+
+**Avviato il 29 dicembre 2026.** Registro di lavoro per le decisioni del giocatore/autore di Eclissi Stellare. Questo documento raccoglie costi, tempi, sblocchi, limiti e proposte; non modifica il gioco.
+
+## Regola operativa
+
+- **Confermato**: decisione approvata dall'autore, pronta per l'integrazione quando richiesta.
+- **Proposto**: valore o regola in discussione; non applicare finché non confermato.
+- **Da definire**: nessun valore deciso.
+- **Integrazione**: mantenere separata dalla decisione. Aggiornare lo stato a «inserito» solo dopo modifica, verifica e pubblicazione richieste dall'autore.
+- Non introdurre automaticamente costi, spese, blocchi o variazioni del catalogo mentre si discute il bilanciamento.
+
+## 1. Capienza dei crediti normali — confermato
+
+| Condizione | Capienza |
+| --- | ---: |
+| Inizio partita | 20.000 |
+| Ogni boss degli elementi sconfitto per la prima volta | +5.000 |
+| Dopo 10 boss | 70.000 (20.000 + 10 × 5.000) |
+
+La capienza non deve obbligare il giocatore a salire di livello generale. L'aumento è legato alla progressione dei boss. Stato implementazione: da verificare/inserire su richiesta esplicita.
+
+## 2. Shop Home, livelli e sblocchi — proposta del 29 dicembre, NON applicare ancora
+
+| Livello | Condizione proposta | Costo proposto in crediti normali |
+| --- | --- | ---: |
+| 1 | Già sbloccato | 0 |
+| 2 | Dopo il primo boss | 20.000 |
+| 3 | Dopo il boss Luce | 25.000 |
+| 4 | Dopo il boss Metallo | 30.000 |
+| 5 | Dopo il boss del livello 80 | 35.000 |
+
+Da definire: tempi dei miglioramenti, distribuzione esatta delle rarità in ciascun livello, contenuti del banco scambi, corrispondenza «boss di livello 80» nell'ordine della campagna effettivo, e differenze rispetto agli shop degli elementi. L'autore ha detto espressamente «aspetta a inserire questi parametri»; resta una proposta.
+
+## 3. Prezzi dei pacchetti — proposta, NON applicare ancora
+
+| Tipo | Prezzo proposto |
+| --- | ---: |
+| Comune | 500 |
+| Raro | 1.000 |
+| Epico | 2.500 |
+| Leggendario | 5.000 |
+
+Da definire: prezzi dei misti, mazzi preconfezionati, carte singole, scambi, valuta e condizioni di sblocco degli shop elementali. Bilanciare i prezzi rispetto a guadagni reali in battaglia, quantità ottenute dai pacchetti, rarità e carte esclusive.
+
+## 4. Decisioni e verifiche da completare
+
+| Ambito | Stato |
+| --- | --- |
+| Guadagni dei crediti normali per vittoria, sconfitte, obiettivi e livelli | Da definire |
+| Guadagni dei crediti elementali, capacità e produzione dei depositi | Da riesaminare rispetto alle regole di campagna già definite |
+| Ricostruzione e miglioramento di tutti gli edifici, tempi, costi e prerequisiti | Da definire |
+| Primo e secondo supporto: quando si incontrano/si ottengono e quando si equipaggiano | Verifica dello stato effettivo in corso |
+| Hangar, miglioramenti e riparazioni di madri e supporti | Tempi e costi da bilanciare |
+| Conversione Prismi-tempo e copertura crediti mancanti | Da definire |
+| Prezzi e tempi evoluzione macchine per rarità, nei rispettivi elementi | Da definire |
+| Sblocchi città, boss, arena e servizi | Registrare valori concordati e confrontarli con la campagna esistente |
+
+Riferimento alla campagna già definita: [CAMPAGNA_2040_DECISIONI_2026-12-15.md](CAMPAGNA_2040_DECISIONI_2026-12-15.md) e [REGISTRO_PASSAGGI_CAMPAGNA_2040.md](REGISTRO_PASSAGGI_CAMPAGNA_2040.md). In caso di conflitto fanno fede le nuove decisioni esplicite dell'autore; mantenere distinta la situazione attuale dalla proposta.
+
+## 5. Registro modifiche
+
+- 29/12/2026: registrata la capienza confermata (20.000 + 5.000 per boss); salvata separatamente la proposta livelli shop e prezzi. Nessuna modifica al gioco.
