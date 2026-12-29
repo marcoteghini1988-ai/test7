@@ -40,17 +40,8 @@ jobs:
           R158_WIDTH: ${{ matrix.width }}
           R158_PIN: 4e7208eb14df6fba2c48695ba621745baf70948f
         run: node qa/r160-ombra-workshop-paged/qa-all-workshops.mjs overlay evidence
-      - name: Make small visual evidence sheet
-        if: always()
-        run: |
-          mkdir -p review
-          cp evidence/report.json review/ || true
-          for f in evidence/*guide.png evidence/*contact*.png evidence/*giro*.png evidence/*passaggio*.png evidence/*failure.png evidence/*owned-machine-catalog.png; do
-            test -f "$f" || continue
-            convert "$f" -resize '960x960>' -quality 91 "review/$(basename "$f" .png).jpg" || true
-          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: r160-ombra-workshop-paged-${{ matrix.city }}-${{ matrix.width }}
-          path: review
+          path: evidence

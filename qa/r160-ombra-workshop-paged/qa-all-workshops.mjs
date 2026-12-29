@@ -62,7 +62,7 @@ try{
    await wait(async()=>await rect(sel+'[aria-pressed="true"]')||await rect(inside),'selected '+id,12000);
    if(!(await rect(inside))){await hit('button.enter,button#enter');}
    await wait(()=>rect(inside),'native room '+id,35000);
- }const capture=async(name)=>{const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(join(out,name+'.png'),Buffer.from(shot.data,'base64'));};
+ }const capture=async(name)=>{const shot=await send('Page.captureScreenshot',{format:'jpeg',quality:94});writeFileSync(join(out,name+'.jpg'),Buffer.from(shot.data,'base64'));};
 
  // Native public-path QA. All storage isolated by fresh temporary Chromium profile.
  // No real purchase, paid pack or actual user account. Optional setup only uses
