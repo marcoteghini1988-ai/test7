@@ -1,0 +1,31 @@
+name: R175 Pendolo inward custodians real pose turn and direct reward
+on:
+  push:
+    branches: [qa/r175-pendolo-native]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    timeout-minutes: 16
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=949d27870e73807d0f558a9c0238e684300af7f8
+          mkdir -p candidate/campagna/pendolo-due-cieli/arte
+          for f in campagna/pendolo-due-cieli/scene.js campagna/pendolo-due-cieli/scene.css campagna/pendolo-due-cieli/arte/r175-turn-1.webp campagna/pendolo-due-cieli/arte/r175-turn-2.webp campagna/pendolo-due-cieli/arte/r175-turn-3.webp; do
+            curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/dist-stage/$f" -o "candidate/$f"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/${{ github.sha }}/scripts/staging/r175-pendolo/qa.mjs" -o qa.mjs
+          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} TEST_CITY=gravita node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r175-pendolo-${{ matrix.width }}
+          path: evidence

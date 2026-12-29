@@ -148,3 +148,14 @@ dialog.pendolo-scene button.pendolo-btn,dialog.ombra-custode .oc-action,dialog.o
 
 /* R170 identity label has its own row; retain replay as a separate clear target. */
 .pendolo-r10 .pendolo-replay{bottom:max(66px,calc(env(safe-area-inset-bottom) + 56px));}
+
+/* R175 guardians form a triangle around the actual dais, gazing toward the pendulum.
+   Constant-foot native cel art at fixed scale; no flip, stretch, brightness oscillation. */
+.pendolo-r10 .pendolo-custode[data-i="0"],.pendolo-r10 .pendolo-custode[data-i="2"]{--r158-h:20.8%;--r158-feet:28.2%}
+.pendolo-r10 .pendolo-custode[data-i="1"]{--r158-h:23%;--r158-feet:19.2%}
+.pendolo-r10 .pendolo-custode[data-i="0"]{left:23%}
+.pendolo-r10 .pendolo-custode[data-i="2"]{left:77%}
+.pendolo-r10 .pendolo-custode .pendolo-figura{display:block;position:relative;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;animation:none!important;transform:none!important;}
+.pendolo-r10 .pendolo-custode:not([data-r175-ready=true]){visibility:hidden;}
+.pendolo-r10 .pendolo-custode::before{inset:auto 26% -1% 26%;height:3.4%;}
+.pendolo-r10 .pendolo-r175-sr{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(100%)!important;overflow:hidden!important;padding:0!important;margin:0!important;border:0!important;white-space:nowrap!important;}
