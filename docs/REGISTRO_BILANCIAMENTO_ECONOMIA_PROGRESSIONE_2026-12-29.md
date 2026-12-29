@@ -118,3 +118,5 @@ Al primo avvio, Hangar distrutto. Il giocatore deve ricostruirlo con 500 crediti
 ## 12. Primo avvio Home — tutorial guidato e obbligatorio (confermato)
 
 Shop, Hangar, Arena e Monitor partono distrutti. Ordine stabilito: 1) ricostruzione Shop e scelta del primo mazzo, 2) ricostruzione Hangar per 500 crediti / 10 secondi e prima macchina madre, 3) ricostruzione Arena, allenamento guidato e primi crediti guadagnati, 4) ricostruzione Monitor e apprendimento obiettivi (collocazione dopo Arena proposta). Ogni prima azione è obbligatoria e guidata in scena. Restano da definire crediti iniziali, costi e tempi di Shop/Arena/Monitor, mazzi iniziali, prima battaglia e ricompense. Non introdurre i parametri nel gioco finché l'autore non richiede l'integrazione.
+
+**Costi e tempi iniziali confermati:** tutti e quattro gli edifici (Shop, Hangar, Arena, Monitor) richiedono 500 crediti normali e 10 secondi ciascuno; totale 2.000 crediti e 40 secondi. Proposta non confermata: saldo iniziale 1.500 crediti per i primi tre edifici, primi 500 guadagnati nella battaglia guidata per ricostruire il Monitor. Da decidere saldo e ricompensa effettivi. Non ancora implementato.
