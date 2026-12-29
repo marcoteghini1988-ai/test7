@@ -1,0 +1,32 @@
+name: R198 native Tower custodians visual QA
+on:
+  push:
+    branches: ['qa/r198-tower-native']
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+    env:
+      R134_SHA: adfd46d717f68c7e1cf8c0f590b1a8d94daa462b
+      R134_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/r198-tower-native.mjs
+            dist-stage/fulmine/torre/scene.js
+            dist-stage/fulmine/torre/r198-roof-activity.webp
+            dist-stage/fulmine/torre/r198-roof-activity-poster.webp
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/r198-tower-native.mjs dist-stage qa-r198
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r198-tower-${{ matrix.width }}
+          path: qa-r198
