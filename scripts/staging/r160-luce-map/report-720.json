@@ -1,0 +1,548 @@
+{
+  "width": 720,
+  "height": 920,
+  "rewards": [],
+  "errors": [],
+  "result": "PASS",
+  "city": "luce",
+  "map": {
+    "city": "luce",
+    "scene": "citta",
+    "wide": "true",
+    "stage": {
+      "x": 148.515625,
+      "y": 0,
+      "width": 422.96875,
+      "height": 835,
+      "top": 0,
+      "right": 571.484375,
+      "bottom": 835,
+      "left": 148.515625
+    },
+    "background": "http://127.0.0.1:43431/test7/collaudo-gioco/campagna/luce-terreno-valle-finale.webp",
+    "backgroundSize": [
+      1160,
+      2290
+    ],
+    "ambient": "http://127.0.0.1:43431/test7/collaudo-gioco/campagna/luce-terreno-crinale-r160.webp",
+    "ambientSize": [
+      2748,
+      2290
+    ],
+    "people": [
+      {
+        "r": {
+          "x": 310.078125,
+          "y": 712.92626953125,
+          "width": 44,
+          "height": 46,
+          "top": 712.92626953125,
+          "right": 354.078125,
+          "bottom": 758.92626953125,
+          "left": 310.078125
+        },
+        "aria": "Incontro 1: Juqelvessa"
+      },
+      {
+        "r": {
+          "x": 371.40625,
+          "y": 653.81689453125,
+          "width": 44,
+          "height": 46,
+          "top": 653.81689453125,
+          "right": 415.40625,
+          "bottom": 699.81689453125,
+          "left": 371.40625
+        },
+        "aria": "Incontro 2: Ingegnere dei sistemi"
+      },
+      {
+        "r": {
+          "x": 372.25,
+          "y": 594.94189453125,
+          "width": 44,
+          "height": 46,
+          "top": 594.94189453125,
+          "right": 416.25,
+          "bottom": 640.94189453125,
+          "left": 372.25
+        },
+        "aria": "Incontro 3: Tecnico del sacrificio"
+      },
+      {
+        "r": {
+          "x": 370.984375,
+          "y": 542.17626953125,
+          "width": 44,
+          "height": 46,
+          "top": 542.17626953125,
+          "right": 414.984375,
+          "bottom": 588.17626953125,
+          "left": 370.984375
+        },
+        "aria": "Incontro 4: Operatrice degli scudi"
+      },
+      {
+        "r": {
+          "x": 304.15625,
+          "y": 472.9574890136719,
+          "width": 44,
+          "height": 46.000030517578125,
+          "top": 472.9574890136719,
+          "right": 348.15625,
+          "bottom": 518.95751953125,
+          "left": 304.15625
+        },
+        "aria": "Incontro 5: Lirena Vessalun"
+      },
+      {
+        "r": {
+          "x": 350.6875,
+          "y": 404.9887390136719,
+          "width": 44,
+          "height": 46,
+          "top": 404.9887390136719,
+          "right": 394.6875,
+          "bottom": 450.9887390136719,
+          "left": 350.6875
+        },
+        "aria": "Incontro 6: Tecnico di recupero"
+      },
+      {
+        "r": {
+          "x": 308.8125,
+          "y": 343.6137390136719,
+          "width": 44,
+          "height": 46,
+          "top": 343.6137390136719,
+          "right": 352.8125,
+          "bottom": 389.6137390136719,
+          "left": 308.8125
+        },
+        "aria": "Incontro 7: Capomeccanico"
+      },
+      {
+        "r": {
+          "x": 368.453125,
+          "y": 278.2387390136719,
+          "width": 44,
+          "height": 46,
+          "top": 278.2387390136719,
+          "right": 412.453125,
+          "bottom": 324.2387390136719,
+          "left": 368.453125
+        },
+        "aria": "Incontro 8: Ingegnere energetico"
+      },
+      {
+        "r": {
+          "x": 331.4375,
+          "y": 211.92625427246094,
+          "width": 44,
+          "height": 46.00001525878906,
+          "top": 211.92625427246094,
+          "right": 375.4375,
+          "bottom": 257.92626953125,
+          "left": 331.4375
+        },
+        "aria": "Incontro 9: Ufficiale del reattore"
+      }
+    ],
+    "buildings": [
+      {
+        "id": "landmark",
+        "stato": "rovina",
+        "rect": {
+          "x": 197.3671875,
+          "y": 153.234375,
+          "width": 121.390625,
+          "height": 91.421875,
+          "top": 153.234375,
+          "right": 318.7578125,
+          "bottom": 244.65625,
+          "left": 197.3671875
+        },
+        "images": [
+          {
+            "width": 389,
+            "height": 293,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/landmark-rovina.webp"
+          },
+          {
+            "width": 310,
+            "height": 27,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/depth/landmark-piede-74f202e66b.webp"
+          },
+          {
+            "width": 330,
+            "height": 197,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/depth/landmark-atrio-cec28b1bef.webp"
+          },
+          {
+            "width": 58,
+            "height": 141,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/depth/landmark-fianco-bdc1af1087.webp"
+          },
+          {
+            "width": 377,
+            "height": 246,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/depth/landmark-muratura-73f398fed0.webp"
+          },
+          {
+            "width": 348,
+            "height": 147,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/depth/landmark-loggia-639bc7c082.webp"
+          },
+          {
+            "width": 99,
+            "height": 100,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/depth/landmark-portico-afd74785b7.webp"
+          }
+        ]
+      },
+      {
+        "id": "production",
+        "stato": "rovina",
+        "rect": {
+          "x": 436.34375,
+          "y": 193.65625,
+          "width": 87.96875,
+          "height": 96.6875,
+          "top": 193.65625,
+          "right": 524.3125,
+          "bottom": 290.34375,
+          "left": 436.34375
+        },
+        "images": [
+          {
+            "width": 252,
+            "height": 277,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/production-rovina.webp"
+          },
+          {
+            "width": 164,
+            "height": 25,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/depth/production-piede-8767398f7e.webp"
+          },
+          {
+            "width": 215,
+            "height": 115,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/depth/production-galleria-21a6c91c2b.webp"
+          },
+          {
+            "width": 55,
+            "height": 96,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/depth/production-levante-a5f746ebf3.webp"
+          },
+          {
+            "width": 105,
+            "height": 260,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/depth/production-faro-c870d298df.webp"
+          },
+          {
+            "width": 96,
+            "height": 214,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/depth/production-ponente-c2a562b793.webp"
+          },
+          {
+            "width": 73,
+            "height": 22,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/depth/production-ballatoi-56946206d8.webp"
+          },
+          {
+            "width": 78,
+            "height": 85,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/depth/production-ingresso-1ca8f5f963.webp"
+          }
+        ]
+      },
+      {
+        "id": "arena",
+        "stato": "rovina",
+        "rect": {
+          "x": 151.4765625,
+          "y": 499.34375,
+          "width": 227.546875,
+          "height": 169.5,
+          "top": 499.34375,
+          "right": 379.0234375,
+          "bottom": 668.84375,
+          "left": 151.4765625
+        },
+        "images": [
+          {
+            "width": 497,
+            "height": 384,
+            "complete": true,
+            "src": "https://raw.githubusercontent.com/marcoteghini1988-ai/test7/3eba50c514bfe0c212ac690123667e8730fe7da0/public/campagna/citta/luce/art/arena-mappa-rovina.webp"
+          }
+        ]
+      },
+      {
+        "id": "workshop",
+        "stato": "rovina",
+        "rect": {
+          "x": 179.8125,
+          "y": 273.890625,
+          "width": 123.5,
+          "height": 80.15625,
+          "top": 273.890625,
+          "right": 303.3125,
+          "bottom": 354.046875,
+          "left": 179.8125
+        },
+        "images": [
+          {
+            "width": 700,
+            "height": 410,
+            "complete": true,
+            "src": "http://127.0.0.1:43431/test7/collaudo-gioco/campagna/citta/luce/art/officina-lenti-ruin.webp"
+          },
+          {
+            "width": 700,
+            "height": 185,
+            "complete": true,
+            "src": "http://127.0.0.1:43431/test7/collaudo-gioco/campagna/citta/luce/art/officina-lenti-ruin-tetto.webp"
+          },
+          {
+            "width": 700,
+            "height": 231,
+            "complete": true,
+            "src": "http://127.0.0.1:43431/test7/collaudo-gioco/campagna/citta/luce/art/officina-lenti-ruin-corpo.webp"
+          }
+        ]
+      },
+      {
+        "id": "shop",
+        "stato": "rovina",
+        "rect": {
+          "x": 164.796875,
+          "y": 380.265625,
+          "width": 102.78125,
+          "height": 73.140625,
+          "top": 380.265625,
+          "right": 267.578125,
+          "bottom": 453.40625,
+          "left": 164.796875
+        },
+        "images": [
+          {
+            "width": 440,
+            "height": 313,
+            "complete": true,
+            "src": "http://127.0.0.1:43431/test7/collaudo-gioco/campagna/citta/luce/art/forgia-luce-shop-ruin.webp"
+          }
+        ]
+      },
+      {
+        "id": "locks",
+        "stato": "rovina",
+        "rect": {
+          "x": 441.421875,
+          "y": 351.96875,
+          "width": 92.625,
+          "height": 70.125,
+          "top": 351.96875,
+          "right": 534.046875,
+          "bottom": 422.09375,
+          "left": 441.421875
+        },
+        "images": [
+          {
+            "width": 440,
+            "height": 419,
+            "complete": true,
+            "src": "http://127.0.0.1:43431/test7/collaudo-gioco/campagna/citta/luce/art/forgia-luce-locks-ruin.webp"
+          }
+        ]
+      },
+      {
+        "id": "salvage",
+        "stato": "rovina",
+        "rect": {
+          "x": 452.4140625,
+          "y": 506.859375,
+          "width": 97.703125,
+          "height": 70.546875,
+          "top": 506.859375,
+          "right": 550.1171875,
+          "bottom": 577.40625,
+          "left": 452.4140625
+        },
+        "images": [
+          {
+            "width": 440,
+            "height": 302,
+            "complete": true,
+            "src": "http://127.0.0.1:43431/test7/collaudo-gioco/campagna/citta/luce/art/forgia-luce-salvage-ruin.webp"
+          }
+        ]
+      }
+    ]
+  },
+  "taps": [
+    {
+      "id": "landmark",
+      "point": {
+        "x": 247.6796875,
+        "y": 219.1953125,
+        "w": 133.734375,
+        "h": 100.734375,
+        "text": "",
+        "aria": "House of Mirrors",
+        "hit": "<button type=\"button\" class=\"edificio con-volume\" data-edificio=\"landmark\" data-ruolo=\"landmark\" aria-pressed=\"false\" title=\"House of Mirrors\" aria-label=\"House of Mirrors\" data-stato=\"rovina\" style=\"--x: 25.9%; --y: 29.3%; --w: 28.7%; --h: 10.95%;\" "
+      },
+      "enter": {
+        "x": 360,
+        "y": 886.5,
+        "w": 116,
+        "h": 55,
+        "text": "Enter",
+        "aria": null,
+        "hit": "<div lang=\"en\"></div>"
+      }
+    },
+    {
+      "id": "production",
+      "point": {
+        "x": 492.5703125,
+        "y": 266.625,
+        "w": 96.921875,
+        "h": 106.53125,
+        "text": "",
+        "aria": "Three Lamps Plant",
+        "hit": "<button type=\"button\" class=\"edificio con-volume\" data-edificio=\"production\" data-ruolo=\"production\" aria-pressed=\"false\" title=\"Three Lamps Plant\" aria-label=\"Three Lamps Plant\" data-stato=\"rovina\" style=\"--x: 78.45%; --y: 34.77%; --w: 20.8%; --h: 1"
+      },
+      "enter": {
+        "x": 360,
+        "y": 886.5,
+        "w": 116,
+        "h": 55,
+        "text": "Enter",
+        "aria": null,
+        "hit": "<div lang=\"en\"></div>"
+      }
+    },
+    {
+      "id": "workshop",
+      "point": {
+        "x": 229.5078125,
+        "y": 345.9375,
+        "w": 136.0625,
+        "h": 88.3125,
+        "text": "",
+        "aria": "Lens Workshop",
+        "hit": "<button type=\"button\" class=\"edificio con-volume\" data-edificio=\"workshop\" data-ruolo=\"workshop\" aria-pressed=\"false\" title=\"Lens Workshop\" aria-label=\"Lens Workshop\" data-stato=\"rovina\" style=\"--x: 22%; --y: 42.4%; --w: 29.2%; --h: 9.6%;\" data-volum"
+      },
+      "enter": {
+        "x": 360,
+        "y": 886.5,
+        "w": 116,
+        "h": 55,
+        "text": "Enter",
+        "aria": null,
+        "hit": "<div lang=\"en\"></div>"
+      }
+    },
+    {
+      "id": "locks",
+      "point": {
+        "x": 500.7265625,
+        "y": 426.4296875,
+        "w": 102.046875,
+        "h": 77.265625,
+        "text": "",
+        "aria": "Four Reflections Chamber",
+        "hit": "<button type=\"button\" class=\"edificio con-volume\" data-edificio=\"locks\" data-ruolo=\"locks\" aria-pressed=\"false\" title=\"Four Reflections Chamber\" aria-label=\"Four Reflections Chamber\" data-stato=\"rovina\" style=\"--x: 80.2%; --y: 50.55%; --w: 21.9%; --h"
+      },
+      "enter": {
+        "x": 360,
+        "y": 886.5,
+        "w": 116,
+        "h": 55,
+        "text": "Enter",
+        "aria": null,
+        "hit": "<div lang=\"en\"></div>"
+      }
+    },
+    {
+      "id": "shop",
+      "point": {
+        "x": 201.5546875,
+        "y": 459.2734375,
+        "w": 113.234375,
+        "h": 80.578125,
+        "text": "",
+        "aria": "Water Lily Market",
+        "hit": "<button type=\"button\" class=\"edificio con-volume\" data-edificio=\"shop\" data-ruolo=\"shop\" aria-pressed=\"false\" title=\"Water Lily Market\" aria-label=\"Water Lily Market\" data-r141-shop-level=\"0\" data-stato=\"rovina\" style=\"--x: 16%; --y: 54.3%; --w: 24.3"
+      },
+      "enter": {
+        "x": 360,
+        "y": 886.5,
+        "w": 116,
+        "h": 55,
+        "text": "Enter",
+        "aria": null,
+        "hit": "<div lang=\"en\"></div>"
+      }
+    },
+    {
+      "id": "salvage",
+      "point": {
+        "x": 515.6484375,
+        "y": 597.3203125,
+        "w": 107.640625,
+        "h": 77.734375,
+        "text": "",
+        "aria": "Hall of Choices",
+        "hit": "<button type=\"button\" class=\"edificio con-volume\" data-edificio=\"salvage\" data-ruolo=\"salvage\" aria-pressed=\"false\" title=\"Hall of Choices\" aria-label=\"Hall of Choices\" data-stato=\"rovina\" style=\"--x: 83.4%; --y: 69.15%; --w: 23.1%; --h: 8.45%;\" data"
+      },
+      "enter": {
+        "x": 360,
+        "y": 886.5,
+        "w": 116,
+        "h": 55,
+        "text": "Enter",
+        "aria": null,
+        "hit": "<div lang=\"en\"></div>"
+      }
+    },
+    {
+      "id": "arena",
+      "point": {
+        "x": 255.6015625,
+        "y": 643.546875,
+        "w": 250.703125,
+        "h": 186.75,
+        "text": "",
+        "aria": "Royal Eclipse Arena",
+        "hit": "<button type=\"button\" class=\"edificio\" data-edificio=\"arena\" data-ruolo=\"arena\" aria-pressed=\"false\" title=\"Royal Eclipse Arena\" aria-label=\"Royal Eclipse Arena\" data-stato=\"rovina\" style=\"--x: 27.6%; --y: 80.1%; --w: 53.8%; --h: 20.3%;\"><img alt=\"\" "
+      },
+      "enter": {
+        "x": 360,
+        "y": 886.5,
+        "w": 116,
+        "h": 55,
+        "text": "Enter",
+        "aria": null,
+        "hit": "<div lang=\"en\"></div>"
+      }
+    }
+  ],
+  "proxyFailures": []
+}
