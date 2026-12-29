@@ -7,7 +7,7 @@ SPEC={
  'luce':('m105_body',(.205,.188,.135),(.29,.25,.17),(179,158,98),'optic'),
  'acqua':('m101_body',(.072,.12,.145),(.09,.18,.19),(81,149,154),'pressure'),
  'ombra':('m105_body',(.085,.074,.13),(.125,.095,.18),(118,92,154),'shadow'),
- 'metallo':('m102_body',(.105,.12,.13),(.155,.17,.17),(139,153,161),'servo'),
+ 'metallo':('m101_body',(.105,.12,.13),(.155,.17,.17),(139,153,161),'servo'),
  'gravita':('m105_body',(.10,.09,.145),(.16,.12,.21),(139,111,178),'field')}
 name,baseTone,panelTone,accent,motif=SPEC[city];raw=D/(name+'_color.tga')
 # Preserve original actual face/skin and shoe source. Dedicated marine material stays base for Acqua.
@@ -31,7 +31,7 @@ def line(points,color=icon):
  ps=xy(points);dc.line(ps,fill=color,width=max(2,w//600),joint='curve');dh.line(ps,fill=150,width=max(2,w//600))
 # One compact integrated instrument on actual chest UV; opposite side retains original pocket.
 # Small shoulder/forearm interface pads, not an armor cosplay or municipal fluorescent uniform.
-xx=.414 if city=='acqua' else .427;yy=.542 if city=='acqua' else .547;dx=.021;dy=.023
+xx=.414 if name=='m101_body' else .427;yy=.542 if name=='m101_body' else .547;dx=.021;dy=.023
 panel([(xx-dx,yy-dy),(xx+dx,yy-dy),(xx+dx+.005,yy+dy*.6),(xx+dx*.7,yy+dy),(xx-dx,yy+dy)],(37,43,49,255))
 if motif=='optic':line([(xx-dx*.65,yy+dy*.6),(xx,yy-dy*.65),(xx+dx*.65,yy+dy*.6),(xx-dx*.65,yy+dy*.6)]);line([(xx,yy),(xx+dx*.5,yy+dy*.4)])
 elif motif=='pressure':
