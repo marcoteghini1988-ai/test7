@@ -61,7 +61,7 @@ function landmark({onClose}={}){
  const actorDimensions=[[390,870],[342,868],[357,868]];
  let cleared=Math.max(0,Math.min(3,Number(read(K,0))||0)),room=Math.min(cleared,2),busy=false;
  function render(){d.dataset.room=String(room+1);d.dataset.cleared=String(cleared);frame.replaceChildren(art('gallery'+(room+1)+(cleared>room&&room<2?'-open':''),'tr-bg'));let g=guards[room];
-  if(cleared<=room){const actor=button('',()=>story(g),'tr-actor','Parla con '+g.n);const resident=art('custode-'+(room+1),'tr-figure-hd'),[w,h]=actorDimensions[room];resident.dataset.r158NativeHd=w+'x'+h;resident.loading='eager';actor.style.setProperty('--r158-aspect',w+'/'+h);actor.append(resident);frame.append(actor);status.textContent='Tocca il custode.';}
+  if(cleared<=room){const actor=button('',()=>story(g),'tr-actor','Parla con '+g.n);const resident=art(reduced.matches?'custode-'+(room+1):'r163-custode-'+(room+1)+'-motion','tr-figure-hd'),[w,h]=actorDimensions[room];resident.dataset.r158NativeHd=w+'x'+h;resident.loading='eager';actor.style.setProperty('--r158-aspect',w+'/'+h);actor.append(resident);frame.append(actor);status.textContent='Tocca il custode.';}
   else if(room<2){const next=button('',()=>{room++;render()},'tr-passage','Entra nella galleria successiva');frame.append(next);status.textContent='Il passaggio è libero. Tocca il varco.';}
   else {const claimed=window.EclissiAnelloCripta?.hasReceipt('terra')===true;const gem=button('',()=>showGem(),'tr-gem','Esamina gemma Terra e indizio');gem.append(art('gemma-terra'));frame.append(gem);gem.hidden=claimed;status.textContent=claimed?'Gemma e indizio raccolti.':'La gemma della vena nera è libera.';}
  }

@@ -40,6 +40,13 @@ function atlas(k,override){
  banks.set(cache,p);p.catch(()=>banks.delete(cache));return p;
 }
 function paint(c,a,p){if(!a)return;if(a.render){a.render(c,p);c.dataset.progress=p.toFixed(3);c.dataset.frame=String(Math.round(p*35));return;}const f=Math.max(0,Math.min(35,Math.round(p*35))),j=f%18;if(c.width!==a.W||c.height!==a.H){c.width=a.W;c.height=a.H}const g=c.getContext('2d');g.imageSmoothingQuality='high';g.clearRect(0,0,a.W,a.H);g.drawImage(a.imgs[f<18?0:1],(j%6)*a.fw+a.L,(j/6|0)*a.fh+a.T,a.W,a.H,0,0,a.W,a.H);c.dataset.progress=p.toFixed(3);c.dataset.frame=String(f);}
+/* R164: reuse the same approved fragment chest art and animation for letter chests.
+   This does not claim or transfer letter rewards, and the lower scene is unchanged. */
+export function fragmentChestAtlas(city,i=0){return manifest().then(m=>{const e=m?.cities?.[city];return atlas(key(city,i),e?{fw:e.frame[0],fh:e.frame[1],url0:new URL('r156-chest-art/'+e.files[0],base).href,url1:new URL('r156-chest-art/'+e.files[1],base).href}:null);});}
+export function paintFragmentChest(canvas,a,p){paint(canvas,a,p)}
+export function animateFragmentChest(canvas,a,active=()=>canvas.isConnected){
+ return new Promise(resolve=>{let elapsed=0,last=null;function tick(now){if(!active()||!canvas.isConnected){resolve(false);return;}if(last!==null)elapsed+=Math.min(34,Math.max(0,now-last));last=now;let t=motion.matches?1:Math.min(1,elapsed/1080);paint(canvas,a,t*t*(3-2*t));if(t<1)requestAnimationFrame(tick);else resolve(true);}requestAnimationFrame(tick);});
+}
 function packArt(city){const e=n('span','r156-pack-art');e.setAttribute('aria-hidden','true');e.append(im('r156-pack-body',art(city+'-body.webp')),im('r156-pack-plaque',art('special-plaque.webp')));return e;}
 function visible(e){if(!e?.isConnected||e.closest('[hidden],[inert],[aria-hidden=true]'))return false;let r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden';}
 function countRarity(cards){let o={common:0,rare:0,epic:0};for(const c of cards){const r=String(c.rarity).toLowerCase();if(/^(common|comun[ei])$/.test(r))o.common++;else if(/^(rare|rar[aoei])$/.test(r))o.rare++;else if(/^(epic|epic[aoie]|epiche)$/.test(r))o.epic++;else return false;}return o.common===2&&o.rare===2&&o.epic===1;}

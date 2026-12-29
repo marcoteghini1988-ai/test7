@@ -263,32 +263,50 @@ const warm=[];if(new URLSearchParams(location.search).get('c')==='ghiaccio')for(
 let opened=false;
 function open({onClose}={}){
  if(opened)return false;opened=true;
- let cleared=read(),i=Math.min(cleared,2),moving=false,talking=false,held=false,dead=false,tm,ctx,resize;
+ let cleared=read(),i=Math.min(cleared,2),moving=false,talking=false,dead=false,tm,ctx,resize,rewardError='';
  const d=n('dialog','ice-belvedere');d.id='belvedere-del-prisma';d.setAttribute('aria-label','Belvedere del Prisma');
  const world=n('div','ib-world'),plate=n('div','ib-plate'),background=art('sala-'+(i+1),'ib-bg'),gate=n('div','ib-gate'),left=art('anta','ib-leaf left'),right=art('anta','ib-leaf right');gate.append(left,right);
  const actor=button('ib-actor','Parla al custode'),fig=art('custode-'+(i+1),'ib-person');actor.append(fig);
  const passage=button('ib-passage','Entra nella sala successiva');
- const gem=button('ib-gem','Raccogli Gemma Ghiaccio e indizio');gem.append(art('gemma','ib-fragment'));
- plate.append(background,gate,actor,passage,gem);world.append(plate);
+ const gem=button('ib-gem ib-reward','Raccogli Gemma Ghiaccio');gem.dataset.rewardPart='fragment';gem.append(art('gemma','ib-fragment'));
+ const clueBtn=button('ib-clue ib-reward','Raccogli indizio della cripta');clueBtn.dataset.rewardPart='clue';
+ const clueImage=window.EclissiAnelloCripta?.clueImage('ghiaccio','ib-clue-art');
+ if(clueImage){clueBtn.append(clueImage);clueBtn.setAttribute('aria-label','Raccogli '+clueImage.alt);}
+ const shadow=(el)=>{const s=n('span','ib-reward-contact');s.setAttribute('aria-hidden','true');el.prepend(s);};shadow(gem);shadow(clueBtn);
+ plate.append(background,gate,actor,passage,gem,clueBtn);world.append(plate);
  const top=n('header','ib-top'),exit=button('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 11 6 19v10h7v-7h4v7h7V19l-9-8Zm-11 9 11-11 12 11M13 4H3m4-3L3 4l4 4"/></svg>';top.append(exit,n('h2','','Belvedere del Prisma'));
  const caption=n('p','ib-caption');caption.role='status';
  const speech=n('section','fa-speech ib-dialogue'),portrait=art('ritratto-'+(i+1),'fa-speech-portrait ib-portrait'),copy=n('div','fa-speech-copy ib-copy'),name=n('h3'),role=n('small'),quote=n('p','fa-quote'),actions=n('div','ib-actions'),challenge=button('jade-key ib-action','Continua senza duello nella prova','Continua'),dismiss=button('jade-key ib-action','Chiudi','Chiudi');actions.append(challenge,dismiss);copy.append(name,role,quote,actions);speech.append(portrait,copy);
- const prize=n('section','ib-prize'),img=art('gemma','ib-receipt-gem'),label=n('h3','','Gemma Ghiaccio e indizio'),clue=n('p','','Indizio 6 · ☀️ Luce'),claim=button('jade-key ib-action','Raccogli','Raccogli'),finish=button('jade-key ib-action','Chiudi premio','Chiudi'),receipt=n('p','ib-receipt');const r140Clue=window.EclissiAnelloCripta?.clueImage('ghiaccio');if(r140Clue){Object.assign(r140Clue.style,{width:'min(30vw,120px)',height:'min(12vh,80px)',display:'block',margin:'0 auto 2px'});clue.prepend(r140Clue)}
- prize.append(img,label,clue,claim,finish,receipt);
- d.append(world,top,caption,speech,prize);document.body.append(d);
+ d.append(world,top,caption,speech);document.body.append(d);
  function sound(kind){try{if(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden)return;ctx??=new AudioContext();void ctx.resume().catch(()=>{});const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(kind==='gem'?490:80,t);osc.frequency.exponentialRampToValueAtTime(kind==='gem'?880:38,t+.68);gain.gain.setValueAtTime(.001,t);gain.gain.linearRampToValueAtTime(.055,t+.14);gain.gain.exponentialRampToValueAtTime(.001,t+.78);osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+.8)}catch{}}
+ const motionCache=new Map();
+ function prepareMotion(number){
+  if(motionCache.has(number))return motionCache.get(number);
+  const image=new Image(),entry={image,ready:false};motionCache.set(number,entry);
+  image.src=url('custode-'+number+'-motion');
+  void image.decode().then(()=>{entry.ready=true;entry.image=null;if(!dead&&i+1===number)render();}).catch(()=>{entry.failed=true;});
+  return entry;
+ }
  function render(){
- const done=cleared>i,g=rooms[i],collected=window.EclissiAnelloCripta?.hasReceipt('ghiaccio')===true;
+ const done=cleared>i,g=rooms[i],ledger=window.EclissiAnelloCripta?.read(),gemTaken=ledger?.fragments?.ghiaccio===true,clueTaken=!!window.EclissiAnelloCripta?.discoveredClue('ghiaccio'),summit=i===2&&done&&!moving;
  d.dataset.room=String(i+1);d.dataset.action=moving?'moving':done?'cleared':'closed';
- background.src=url('sala-'+(i+1));fig.src=url('custode-'+(i+1));
- gate.hidden=i===2;actor.hidden=done||talking||moving;actor.setAttribute('aria-label','Parla con '+g.name);
- passage.hidden=!done||moving||i===2;gem.hidden=i!==2||!done||moving||held;
- speech.hidden=!talking;prize.hidden=!held;claim.hidden=collected;receipt.textContent=collected?'Gemma e indizio raccolti.':'';
- caption.hidden=talking||held||moving;caption.textContent=done?(i===2?'Tocca la gemma':'Entra nella sala successiva'):'Tocca il custode';
+ const sceneSrc=url('sala-'+(i+1));if(background.src!==sceneSrc)background.src=sceneSrc;
+ const sceneReady=background.complete&&background.naturalWidth>0;
+ d.dataset.sceneReady=String(sceneReady);plate.style.visibility=sceneReady?'visible':'hidden';
+ const active=sceneReady&&!reduced.matches&&!done&&!moving&&!talking;
+ const cache=active?prepareMotion(i+1):null,animated=!!cache?.ready&&active;
+ const custodeSrc=url('custode-'+(i+1)+(animated?'-motion':''));
+ if(fig.src!==custodeSrc)fig.src=custodeSrc;
+ actor.dataset.animation=animated?'native':active?'static-loading':'static';
+ gate.hidden=!sceneReady||i===2;actor.hidden=!sceneReady||done||talking||moving;actor.setAttribute('aria-label','Parla con '+g.name);
+ passage.hidden=!sceneReady||!done||moving||i===2;
+ gem.hidden=!sceneReady||!summit||gemTaken;clueBtn.hidden=!sceneReady||!summit||clueTaken||!clueImage;
+ speech.hidden=!talking;
+ caption.hidden=talking||moving;caption.textContent=!sceneReady?'Caricamento…':rewardError||(!done?'Tocca il custode':i<2?'Entra nella sala successiva':gemTaken&&clueTaken?'Gemma e indizio raccolti':gemTaken?'Raccogli l’indizio':clueTaken?'Raccogli la gemma':'Raccogli la gemma e l’indizio');
  }
  actor.onclick=()=>{if(moving||cleared>i)return;talking=true;const g=rooms[i];name.textContent=g.name;role.textContent=g.role;quote.textContent=g.line;portrait.src=url('ritratto-'+(i+1));render();challenge.focus({preventScroll:true})};
  dismiss.onclick=()=>{talking=false;render();actor.focus({preventScroll:true})};
- challenge.onclick=()=>{if(!talking||moving||cleared!==i)return;talking=false;moving=true;render();window.__eclissiR82Local.play(d,"ice",reduced.matches?.12:1.85);tm=setTimeout(()=>{if(dead)return;cleared=i+1;persist(cleared);moving=false;render();(i===2?gem:passage).focus({preventScroll:true})},reduced.matches?50:1850)};
+ challenge.onclick=()=>{if(!talking||moving||cleared!==i)return;talking=false;moving=true;render();window.__eclissiR82Local.play(d,"ice",reduced.matches?.12:1.85);tm=setTimeout(()=>{if(dead)return;cleared=i+1;persist(cleared);moving=false;render();if(i===2){if(!gem.hidden||!clueBtn.hidden)window.EclissiRewardFx?.play('reveal',{count:Number(!gem.hidden)+Number(!clueBtn.hidden),kind:'landmark'});(!gem.hidden?gem:!clueBtn.hidden?clueBtn:exit).focus({preventScroll:true});}else passage.focus({preventScroll:true})},reduced.matches?50:1850)};
  passage.onclick=async()=>{
   if(moving||cleared<=i||i>=2||dead)return;
   const next=i+1,from=art('sala-'+(i+1)),to=art('sala-'+(next+1)),wall=EclissiTravelR7.img(new URL('../locks/art/permafrost-room-1.webp',media).href);moving=true;
@@ -298,12 +316,20 @@ function open({onClose}={}){
   const finish=()=>{if(dead)return;i=next;moving=false;exit.hidden=false;render();actor.focus({preventScroll:true})};
   await EclissiTravelR7.stairs({host:d,from,to,materialImage:from,wallImage:wall,style:'ice',up:true,anchor:[i===0?.524:.499,i===0?.55:.52],valid:()=>!dead&&d.isConnected,onFinish:finish});
  };
- gem.onclick=()=>{if(i===2&&cleared===3&&!moving){held=true;render();window.EclissiRewardFx?.revealLandmark(prize);(claim.hidden?finish:claim).focus({preventScroll:true})}};
- claim.onclick=()=>{if(!held||cleared!==3)return;if(window.EclissiAnelloCripta?.collect('ghiaccio')?.first&&!window.EclissiRewardFx?.landmark(prize,'img'))sound('gem');render();finish.focus({preventScroll:true})};
- finish.onclick=()=>{held=false;render();gem.focus({preventScroll:true})};
- function close(){if(dead||d.dataset.journeyProgress!==undefined)return;dead=true;opened=false;clearTimeout(tm);resize?.disconnect();if(ctx)void ctx.close().catch(()=>{});d.close();d.remove();onClose?.()}
- exit.onclick=close;d.oncancel=e=>{e.preventDefault();if(d.dataset.journeyProgress!==undefined)return;if(held)finish.click();else if(talking)dismiss.click();else close()};
+ function pick(el,kind){
+  if(i!==2||cleared!==3||moving||dead||el.hidden)return;
+  const result=window.EclissiAnelloCripta?.collectPart('ghiaccio',kind);
+  if(!result?.ok){rewardError='Non è stato possibile raccogliere. Riprova.';render();return;}
+  rewardError='';
+  if(result.first&&!window.EclissiRewardFx?.pickup(el,'inventory'))sound('gem');
+  render();
+  (!gem.hidden?gem:!clueBtn.hidden?clueBtn:exit).focus({preventScroll:true});
+ }
+ gem.onclick=()=>pick(gem,'fragment');clueBtn.onclick=()=>pick(clueBtn,'clue');
+ function close(){if(dead||d.dataset.journeyProgress!==undefined)return;dead=true;opened=false;motionCache.clear();clearTimeout(tm);resize?.disconnect();if(ctx)void ctx.close().catch(()=>{});d.close();d.remove();onClose?.()}
+ exit.onclick=close;d.oncancel=e=>{e.preventDefault();if(d.dataset.journeyProgress!==undefined)return;if(talking)dismiss.click();else close()};
  try{const h=window.parent.document.querySelector('.pull-home-hud .helios-thread'),f=frameElement;if(h&&f){const update=()=>d.style.setProperty('--ib-hud',Math.max(0,h.getBoundingClientRect().bottom-f.getBoundingClientRect().top)+'px');resize=new ResizeObserver(update);resize.observe(h);resize.observe(f);update()}}catch{}
+ background.addEventListener('load',()=>{if(!dead)render()});background.addEventListener('error',()=>{if(!dead){caption.textContent='Caricamento interrotto. Rientra nel Belvedere.';caption.hidden=false;}});
  d.showModal();render();exit.focus({preventScroll:true});return true;
 }
 window.GhiaccioLandmark=Object.freeze({open});

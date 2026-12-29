@@ -113,16 +113,21 @@ function state(){
 function persist(s){localStorage.setItem(KEY,JSON.stringify(s))}
 function gemState(){try{return localStorage.getItem(GEM)}catch{return null}}
 const isClaimed=()=>['trovato','usato'].includes(gemState());
+// The three upper chests use the predecoded, approved R156 lower-room model.
+let r164Warm=null,r164Opening=false,r164Art=null;
+const r164Load=()=>r164Warm??=(import(new URL('../../../r156-fragment-rewards.mjs',base).href).then(async m=>({m,a:await m.fragmentChestAtlas('ghiaccio')})).then(v=>(r164Art=v,v)).catch(e=>{r164Warm=null;throw e}));
+if(new URLSearchParams(location.search).get('c')==='ghiaccio')void r164Load().catch(()=>{});
 function open({onClose}={}){
- if(opened||window.__eclissiStageStorage!==true)return false;
- opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null,fragmentRewards=null;
+ if(opened||r164Opening||window.__eclissiStageStorage!==true)return false;
+ if(!r164Art){r164Opening=true;r164Load().then(()=>{r164Opening=false;if(!document.hidden&&window.frameElement?.isConnected!==false)open({onClose})}).catch(e=>{r164Opening=false;console.warn('R164 upper chest atlas',e);onClose?.()});return true;}
+ opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null,fragmentRewards=null,chestAnimating=false;
  const d=mk('dialog','ghiaccio-turbine');d.id='rimessa-delle-turbine';d.setAttribute('aria-label','Rimessa delle Turbine');const view=mk('div','iturb-view'),world=mk('div','iturb-world'),upper=art('sala','iturb-bg iturb-upper'),lower=art('segreta','iturb-bg iturb-lower'),shaft=art('pozzo-viaggio','iturb-shaft'),platform=art('piattaforma-viaggio','iturb-cabina'),shaftView=mk('div','iturb-ride-space'),fog=mk('div','iturb-ride-fog');
  // A real vertical camera path in a full-height shaft, independent cabin in the foreground.
  shaftView.append(shaft,fog,platform);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','iturb-landing iturb-upper-scene'),lowerScene=mk('div','iturb-landing iturb-lower-scene');upperScene.append(upper);lowerScene.append(lower);world.append(upperScene,lowerScene,shaftView);
  for(const a of [shaft,platform]){a.fetchPriority='high';a.loading='eager';}
  const lockArt=()=>{let el=mk('span','iturb-lock-art');const pic=mk('img','r163-scene-lock');pic.src=new URL('../campagna/r163-lock-art/closed.webp',document.baseURI).href;pic.alt='';pic.draggable=false;pic.style.setProperty('object-fit','contain','important');el.append(pic);return el};
  const lock=btn('',showLock,'iturb-object iturb-lock','Esamina il lucchetto del montacarichi');lock.append(lockArt());
- const chests=thresholds.map((t,i)=>{const b=btn('',()=>showChest(i),'iturb-object iturb-chest','Baule degli amici '+(i+1));b.dataset.chest=i;b.append(art('baule-chiuso','iturb-closed'),art('baule-aperto','iturb-open'),mk('strong','iturb-letter'));return b});
+ const chests=thresholds.map((t,i)=>{const b=btn('',()=>showChest(i),'iturb-object iturb-chest','Baule degli amici '+(i+1));b.dataset.chest=i;const canvas=mk('canvas','iturb-r164-art');canvas.setAttribute('aria-hidden','true');b.style.setProperty('--iturb-r164-ratio',r164Art.a.W+'/'+r164Art.a.H);r164Art.m.paintFragmentChest(canvas,r164Art.a,s.count>=t?1:0);b.append(canvas,mk('strong','iturb-letter'));return b});
  const lift=btn('',()=>travel(mode==='lower'?'upper':'lower'),'iturb-object iturb-lift','Scendi con il montacarichi');
  const gem=btn('',takeGem,'iturb-object iturb-gem','Raccogli il frammento speciale Ghiaccio');gem.append(art('gemma-speciale'));
  upperScene.append(lock,...chests);lowerScene.append(gem);world.append(lift);view.append(world);
@@ -143,11 +148,11 @@ function open({onClose}={}){
  function panelClose(){panelMode='';panel.hidden=true;panel.replaceChildren();update()}
  function dismiss(label='Chiudi'){panel.append(btn(label,panelClose,'iturb-action iturb-quiet'))}
  function update(){
-  d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);let upstairs=mode==='upper',can=!panelMode&&mode!=='moving';
+  d.dataset.mode=mode;d.dataset.unlocked=String(s.unlocked);let upstairs=mode==='upper',can=!panelMode&&!chestAnimating&&mode!=='moving';
   upperScene.inert=!upstairs;lowerScene.inert=mode!=='lower';upperScene.setAttribute('aria-hidden',String(!upstairs));lowerScene.setAttribute('aria-hidden',String(mode!=='lower'));
-  exit.hidden=!upstairs;exit.disabled=!upstairs;footer.hidden=!upstairs||s.count>=5||!!panelMode;count.textContent=s.count+' / 5 amici';
+  exit.hidden=!upstairs;exit.disabled=!upstairs||chestAnimating;footer.hidden=!upstairs||s.count>=5||!!panelMode||chestAnimating;count.textContent=s.count+' / 5 amici';
   lock.hidden=!upstairs||s.unlocked;lock.disabled=!can;
-  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);window.EclissiRigidChests.attach(b,'ghiaccio',b.querySelector('.iturb-closed').src,b.querySelector('.iturb-open').src,yes,b.querySelector('.iturb-letter'));b.querySelector('.iturb-letter').textContent=yes?s.code[i]:'';b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
+  chests.forEach((b,i)=>{let yes=s.count>=thresholds[i];b.hidden=!upstairs&&mode!=='moving';b.disabled=!can;b.dataset.aperto=String(yes);if(!chestAnimating){r164Art.m.paintFragmentChest(b.querySelector('canvas'),r164Art.a,yes?1:0);b.querySelector('.iturb-letter').textContent=yes?s.code[i]:'';}b.setAttribute('aria-label','Baule degli amici '+(i+1)+(yes?' · lettera '+s.code[i]:' · '+thresholds[i]+(thresholds[i]===1?' amico':' amici')))});
   lift.hidden=mode==='moving';lift.disabled=!can||!s.unlocked;
   lift.setAttribute('aria-label',upstairs?'Scendi con il montacarichi':'Risali con il montacarichi');
   gem.hidden=(mode!=='lower'&&mode!=='moving')||isClaimed();gem.disabled=!can;
@@ -155,26 +160,31 @@ function open({onClose}={}){
   if(panelMode)message('');else if(mode==='upper')message(s.unlocked?'Il montacarichi è libero. Tocca la piattaforma.':'Le lettere dei tre bauli aprono il lucchetto.');else if(mode==='lower')message(isClaimed()?'Torna alla Rimessa delle Turbine con il montacarichi.':'Raccogli il frammento e apri i due forzieri.');
  }
  function showHelp(){
-  if(mode!=='upper'||panelMode||s.count>=5)return;
+  if(mode!=='upper'||panelMode||chestAnimating||s.count>=5)return;
   panelOpen('help','Aiuto di un amico','Nella prova puoi simulare l’aiuto di un amico: non viene inviato alcun invito.');
-  panel.append(btn('Simula un amico · metti una moneta',()=>{
+  panel.append(btn('Simula un amico · metti una moneta',async()=>{
     if(panelMode!=='help'||s.count>=5)return;
     const before=s.count++;persist(s);play('incastro');
-    const i=thresholds.indexOf(s.count);if(i>=0)window.EclissiRewardFx?.chestOpen('ghiaccio');
+    const i=thresholds.indexOf(s.count);
+    if(i>=0){chestAnimating=true;panelClose();message('Il baule si apre…');
+     const b=chests[i];b.querySelector('.iturb-letter').textContent='';window.EclissiRewardFx?.chestOpen('ghiaccio-letter-'+i);
+     try{await r164Art.m.animateFragmentChest(b.querySelector('canvas'),r164Art.a,()=>d.isConnected&&chestAnimating);if(!d.isConnected)return;}finally{chestAnimating=false;}
+     update();
+    }
     panelOpen('receipt',i>=0?'Baule '+(i+1)+' aperto':'Moneta depositata',i>=0?'Hai trovato la lettera '+s.code[i]+'.':'Hai ricevuto l’aiuto di un amico.');
     panel.append(mk('p','','Come negli altri villaggi, l’amico riceve una carta comune del luogo (qui Ghiaccio). Ricompensa simulata nella prova.'));
     dismiss('Torna alla sala');
   }));dismiss('Annulla');
  }
- function showChest(i){if(panelMode||mode!=='upper')return;if(s.count<thresholds[i]){panelOpen('chest','Baule '+(i+1),(thresholds[i]===1?'Serve 1 amico':'Servono '+thresholds[i]+' amici')+' per aprire questo baule.');panel.append(btn('Simula un amico',()=>{panelClose();showHelp()}));dismiss();return}panelOpen('chest','Baule '+(i+1),'Lettera '+s.code[i]+' · ruota numero '+(i+1)+' del lucchetto.');dismiss()}
+ function showChest(i){if(panelMode||chestAnimating||mode!=='upper')return;if(s.count<thresholds[i]){panelOpen('chest','Baule '+(i+1),(thresholds[i]===1?'Serve 1 amico':'Servono '+thresholds[i]+' amici')+' per aprire questo baule.');panel.append(btn('Simula un amico',()=>{panelClose();showHelp()}));dismiss();return}panelOpen('chest','Baule '+(i+1),'Lettera '+s.code[i]+' · ruota numero '+(i+1)+' del lucchetto.');dismiss()}
  function showLock(){
-  if(panelMode||mode!=='upper'||s.unlocked)return;
+  if(panelMode||chestAnimating||mode!=='upper'||s.unlocked)return;
   panel.style.visibility='hidden';panelOpen('lock','Lucchetto a combinazione','Scorri le rotelle.');
   void import(new URL('../campagna/r163-combination-lock.mjs',document.baseURI).href).then(m=>{if(panelMode!=='lock'||!panel.isConnected){panel.style.removeProperty('visibility');return}m.mountCombination({panel,root:d,letters:thresholds.map((t,i)=>s.count>=t?s.code[i]:null),code:s.code,ready:()=>s.count===5,active:()=>panelMode==='lock',onCancel:panelClose,onSuccess:()=>{s.unlocked=true;persist(s);panelClose();lock.hidden=false;d.dataset.release='true';timer=setTimeout(()=>{delete d.dataset.release;update()},reduce.matches?20:800);}})}).catch(e=>{panel.style.removeProperty('visibility');panelClose();console.warn(e)});
  }
 
  async function travel(target){
-  if(fragmentRewards?.busy()||panelMode||!s.unlocked||mode==='moving'||target===mode||d.dataset.boarding)return;
+  if(fragmentRewards?.busy()||panelMode||chestAnimating||!s.unlocked||mode==='moving'||target===mode||d.dataset.boarding)return;
   const down=target==='lower',from=down?upper:lower,to=down?lower:upper;
   d.dataset.boarding='true';fragmentRewards?.refresh();const cabin=art('ghiaccio-cabin-r8'),mesh=art('ghiaccio-gate-r8');
   try{await Promise.all([from,to,cabin,mesh,shaft].map(im=>im.decode()));}catch{delete d.dataset.boarding;message('Non riesco ad aprire la cabina. Riprova.');return;}
@@ -185,7 +195,7 @@ function open({onClose}={}){
   }});}catch{delete d.dataset.boarding;mode=down?'upper':'lower';update();}
  }
  function takeGem(){if(mode!=='lower'||panelMode||fragmentRewards?.busy()||isClaimed())return;localStorage.setItem(GEM,'trovato');play('incastro');panelOpen('gem','Frammento speciale Ghiaccio','Il frammento apre la serratura speciale della Cassaforte del Permafrost.');panel.append(art('gemma-speciale','iturb-gem-receipt'));window.EclissiRewardFx?.revealLandmark(panel);dismiss('Raccogli');panel.lastElementChild?.addEventListener('click',()=>{window.EclissiRewardFx?.landmark(panel,'img')},{capture:true,once:true});}
- function close(){if(mode!=='upper'||panelMode||d.dataset.boarding)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();fragmentRewards?.dispose();d.remove();opened=false;onClose?.()}
+ function close(){if(mode!=='upper'||panelMode||chestAnimating||d.dataset.boarding)return;clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();fragmentRewards?.dispose();d.remove();opened=false;onClose?.()}
  d.addEventListener('cancel',e=>{e.preventDefault();if(panelMode)panelClose();else close()});d.showModal();update();return true;
 }
 window.GhiaccioSalvage=Object.freeze({open,get opened(){return opened}});

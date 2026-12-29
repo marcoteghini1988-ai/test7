@@ -67,7 +67,7 @@ function open({onClose}={}){
  capsule.append(altar,capTop,capBottom);
  const actorDimensions=[[366,850],[354,850],[378,850]];
  const actors=guardians.map((g,i)=>{
-  const a=btn('pendolo-custode','Sfida '+g.name);a.dataset.i=i;const [w,h]=actorDimensions[i],figure=img('pendolo-figura','custode-'+(i+1));figure.dataset.r158NativeHd=w+'x'+h;figure.loading='eager';a.style.setProperty('--r158-aspect',w+'/'+h);a.append(figure);return a;
+  const a=btn('pendolo-custode','Sfida '+g.name);a.dataset.i=i;const [w,h]=actorDimensions[i],figure=img('pendolo-figura',reduce.matches?'custode-'+(i+1):'r163-custode-'+(i+1)+'-motion');figure.dataset.r158NativeHd=w+'x'+h;figure.loading='eager';a.style.setProperty('--r158-aspect',w+'/'+h);a.append(figure);return a;
  });
  canvas.append(base,...rods,capsule,...actors);world.append(canvas);
  const top=node('header','pendolo-top'),heading=node('h2','',title);
@@ -97,7 +97,7 @@ function open({onClose}={}){
    a.hidden=false;a.disabled=busy||dialogue||held||won.has(i)||i!==won.size;
    a.dataset.vinto=String(won.has(i));a.dataset.current=String(i===won.size);
    a.setAttribute('aria-label',won.has(i)?guardians[i].name+', prova superata':'Sfida '+guardians[i].name);
-   const pic=a.firstElementChild,next=url('custode-'+(i+1));if(pic.src!==next)pic.src=next;
+   const pic=a.firstElementChild,next=url(reduce.matches?'custode-'+(i+1):'r163-custode-'+(i+1)+'-motion');if(pic.src!==next)pic.src=next;
   });
   // The artefact remains in the physical capsule through all phases; the shells occlude it until opened.
   altar.hidden=false;altar.disabled=phase!=='open'||busy||held;
