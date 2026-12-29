@@ -1,0 +1,56 @@
+name: R197 actual official regional card and pack faces
+on:
+  push:
+    branches: ['qa/r197-campaign-locks']
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 393, group: 0, task: card}
+          - {width: 393, group: 1, task: card}
+          - {width: 393, group: 2, task: card}
+          - {width: 720, group: 0, task: card}
+          - {width: 720, group: 1, task: card}
+          - {width: 720, group: 2, task: card}
+          - {width: 393, group: 0, task: pack}
+          - {width: 393, group: 1, task: pack}
+          - {width: 720, group: 0, task: pack}
+          - {width: 720, group: 1, task: pack}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch candidate sources
+        shell: bash
+        run: |
+          set -eu
+          base=https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
+          mkdir -p "$(dirname 'dist-stage/campagna/suggelli-ombra/scene.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/suggelli-ombra/scene.js" -o 'dist-stage/campagna/suggelli-ombra/scene.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/terra-interiors/locks.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/terra-interiors/locks.js" -o 'dist-stage/campagna/terra-interiors/locks.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/vento-interni/locks.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/vento-interni/locks.js" -o 'dist-stage/campagna/vento-interni/locks.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/caveau-metallo/scene.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/caveau-metallo/scene.js" -o 'dist-stage/campagna/caveau-metallo/scene.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/ghiaccio-interni/locks/scene.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/ghiaccio-interni/locks/scene.js" -o 'dist-stage/campagna/ghiaccio-interni/locks/scene.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/conchiglia/conchiglia.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/conchiglia/conchiglia.js" -o 'dist-stage/campagna/conchiglia/conchiglia.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/prismi/scene.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/prismi/scene.js" -o 'dist-stage/campagna/prismi/scene.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/dischi-rame/scene.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/dischi-rame/scene.js" -o 'dist-stage/campagna/dischi-rame/scene.js'
+          mkdir -p "$(dirname 'dist-stage/campagna/cassaforte-gravita/scene.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/campagna/cassaforte-gravita/scene.js" -o 'dist-stage/campagna/cassaforte-gravita/scene.js'
+          mkdir -p "$(dirname 'dist-stage/r80-rewards/reward-fx.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/r80-rewards/reward-fx.js" -o 'dist-stage/r80-rewards/reward-fx.js'
+          mkdir -p "$(dirname 'dist-stage/assets/index-4C3M3Nce.js')"; curl --retry 5 --retry-all-errors -fsSL "$base/dist-stage/assets/index-4C3M3Nce.js" -o 'dist-stage/assets/index-4C3M3Nce.js'
+          mkdir -p "$(dirname 'scripts/staging/r197-regional-card-qa.mjs')"; curl --retry 5 --retry-all-errors -fsSL "$base/scripts/staging/r197-regional-card-qa.mjs" -o 'scripts/staging/r197-regional-card-qa.mjs'
+          mkdir -p "$(dirname 'scripts/staging/r197-regional-pack-qa.mjs')"; curl --retry 5 --retry-all-errors -fsSL "$base/scripts/staging/r197-regional-pack-qa.mjs" -o 'scripts/staging/r197-regional-pack-qa.mjs'
+      - name: Test native official cards rendered and actual HUD delivery
+        env:
+          R134_SHA: ${{ github.sha }}
+          R134_WIDTH: ${{ matrix.width }}
+          R196_GROUP: ${{ matrix.group }}
+        run: node scripts/staging/r197-regional-${{ matrix.task }}-qa.mjs dist-stage qa-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r197-${{ matrix.task }}-${{ matrix.width }}-${{ matrix.group }}
+          path: qa-output
+          if-no-files-found: warn

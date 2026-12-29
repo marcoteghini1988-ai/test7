@@ -249,29 +249,35 @@ function open(params={}){
    if(active===spec.index&&source.isConnected)source.focus({preventScroll:true});
    return true;
   }
-  function showInspect({name,rarity,path},button){
+ function currentFace(cls,id){
+   const el=create('span',cls+' lp-native-face r197-card-face-host');
+   // The front remains a single face: the existing card CSS manages the
+   // turn, while this native host occupies exactly the old image rectangle.
+   if(cls==='f1-card-front')Object.assign(el.style,{position:'absolute',inset:'0',width:'100%',height:'100%',display:'block',transition:'transform 330ms cubic-bezier(.21,.82,.22,1), opacity 150ms ease',backfaceVisibility:'hidden',filter:'drop-shadow(0 3px 4px #000b)'});
+   else Object.assign(el.style,{display:'block',width:'min(390px,100%,calc((100dvh - 140px) * .666667))',height:'auto',aspectRatio:'2 / 3',maxHeight:'100%',minHeight:'0',filter:'drop-shadow(0 6px 14px #000b)'});
+
+   el.dataset.cardId=id||'';
+   // Render the canonical owned card with the exact native Shop face. Never
+   // use the legacy art URL from a receipt as a substitute for the real card.
+   const bridge=window.frameElement?.r197RewardFace;
+   if(id&&bridge?.canFace?.(id)&&bridge?.mountFace?.(el,id))return el;
+   el.dataset.r197Unavailable='true';el.textContent='Carta non disponibile';el.setAttribute('role','status');Object.assign(el.style,{display:'grid',placeItems:'center',background:'#17252c',color:'#ffe4b2',fontSize:'12px'});
+   return el;
+ }
+   function showInspect({id,name,rarity,path},button){
    hideInspect();
    const panel=label(create('section','f1-inspect'),'Esamina · '+name);
-   const full=img(path,'f1-inspect-card');full.alt=name+' · '+rarity;
+   const full=currentFace('f1-inspect-card',id);full.setAttribute('aria-label',name+' · '+rarity);
    const done=makeButton('jade-key f1-done','Fatto');done.textContent='Fatto';
    const close=e=>{if(e.type==='click'&&(e.currentTarget===done||e.target===panel))hideInspect();};
    panel.addEventListener('click',close);done.addEventListener('click',close);
    panel.append(full,done);el.append(panel);inspect={el:panel,source:button};done.focus({preventScroll:true});
   }
-  function playReceiptAgain(r){
-   hideInspect();
-   display?.remove();display=null;
-   // Replays never ask the bridge to credit a second time.
-   const render=()=>showReceipt({...r,already:true});
-   if(spec.index===2)revealFoil(render);else render();
-  }
   function footer(r){
-   const f=create('div','f1-prize-footer'),replay=makeButton('jade-key f1-replay','Rivedi premi');
-   replay.textContent='Rivedi premi';
-   replay.addEventListener('click',()=>{replay.remove();if(!window.EclissiRewardFx)play(spec.index,'baule');playReceiptAgain(r);});
-   const done=makeButton('jade-key f1-done','Fatto');done.textContent='Fatto';done.dataset.r80Added='true';
-   done.addEventListener('click',()=>{hideInspect();display?.remove();display=null;replay.classList.add('f1-pack-action');position(replay,[.50,.86]);plate.append(replay);});
-   f.append(replay,done);return f;
+   const f=create('div','f1-prize-footer'),done=makeButton('jade-key f1-done','Fatto');done.textContent='Fatto';done.dataset.r80Manual='true';
+   const close=()=>{hideInspect();display?.remove();display=null;world.dataset.r196Settled='true';announcing('Premio ricevuto.');};
+   done.addEventListener('click',()=>{if(display)window.EclissiRewardFx?.finishReceipt?.(display,close)??close();});
+   f.append(done);return f;
   }
   function receiptResources(r){
    const p=r.received;
@@ -313,9 +319,9 @@ function open(params={}){
    function updateGuide(){guide.textContent=single?'Tocca la carta per esaminarla':count===r.received.cards.length?'Tocca una carta per esaminarla':'Tocca una carta coperta · '+count+'/'+r.received.cards.length;}
    updateGuide();
    for(const [i,{id,name,rarity,path}] of r.received.cards.entries()){
-    const card=makeButton('f1-card',single?'Esamina · '+name+' · '+rarity:'Volta carta '+(i+1));card.dataset.rarity=rarity;card.dataset.girata=String(single);
+    const card=makeButton('f1-card',single?'Esamina · '+name+' · '+rarity:'Volta carta '+(i+1));card.dataset.cardId=id||'';card.dataset.rarity=rarity;card.dataset.girata=String(single);
     card.style.setProperty('--stamp',i);
-    const front=img(path,'f1-card-front');
+    const front=currentFace('f1-card-front',id);
     const back=img(publicArt('deck-backs/neutral_starter.png'),'f1-card-back');
     const words=create('span','f1-card-caption');words.textContent=name+' · '+rarity;words.hidden=!single;
     front.addEventListener('error',()=>{card.dataset.errore='true';words.hidden=false;},{once:true});
@@ -341,6 +347,7 @@ function open(params={}){
    const result=await grant();
    if(ended||display||!result)return;
    if(!result.ok){announcing('Premio non disponibile. Riprova consegna.');settleAfterFlight();showRetry(receive);return;}
+   if(result.already){world.dataset.r196Settled='true';settleAfterFlight();announcing('Premio già ricevuto.');return;}
    showReceipt(result);
    if(active===spec.index){
     announcing(result.already?'Premio già ricevuto.':spec.index===0?'Carta ricevuta.':spec.index===2?'Sette carte ricevute. Tocca una carta per voltarla.':'Risorse ricevute.');
@@ -436,7 +443,7 @@ function open(params={}){
    });
   }
   set('inizio');choose(false);
-  if(rewardClaimed(spec)&&wallet.lockOpen(spec.id)){set('aperto');revealStarted=true;piece.hidden=true;seat.disabled=true;}
+  if(rewardClaimed(spec)&&wallet.lockOpen(spec.id)){set('aperto');revealStarted=true;piece.hidden=true;seat.disabled=true;world.dataset.r196Settled='true';}
   else if(wallet.lockOpen(spec.id)){set('pronto');seat.disabled=true;piece.hidden=false;piece.disabled=true;position(piece,g.seated);}
   function refreshKey(){if(state==='inizio')piece.hidden=!ownFragment(spec.index);}
   return {spec,world,piece,refreshKey,hideInspect,resumeReveal,get state(){return state;},cancelDrag(){

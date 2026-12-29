@@ -224,8 +224,9 @@ function open({onClose,eco,reward,onUpdate}={}){
  if(session)return false;session=true;
  const boat=ownsWaterKey(),roomCount=4;let index=0,st=read(),busy=false,dead=false,steps=[],timer=0,swipe=null,drag=null,mode='',watches=null, voyage=null,frameId=0,receipts=readReceipts();
  function readReceipts(){try{const a=JSON.parse(localStorage.getItem(RECEIPT_KEY)||'[]');if(!Array.isArray(a))return [];if(a[1]?.cards?.some(c=>c.reserved||!c.id))delete a[1];if(a[0]?.preview||/anteprima|preview/i.test(a[0]?.note||''))delete a[0];return a;}catch{return [];}}
+ const settled=i=>receipts[i]?.ok===true&&!receipts[i].preview&&!/anteprima|preview|nessun accredito/i.test(String(receipts[i].note||''))&&!receipts[i].cards?.some(c=>!c.id||c.reserved);
  function remember(i,result){receipts[i]=result;try{localStorage.setItem(RECEIPT_KEY,JSON.stringify(receipts));}catch{}}
- st[1]=boat?boatProgress():0;if(boat&&st[1]>0)write(st,true);
+ st[1]=boat?boatProgress():0;for(let i=0;i<4;i++)if(settled(i)&&(i!==1||boat))st[i]=3;if(boat&&st[1]>0)write(st,true);
  const d=n('dialog','cc-scena');d.id='camera-della-conchiglia';d.setAttribute('aria-label','Camera della Conchiglia');
  const world=n('div','cc-world'),rail=n('div','cc-rail');world.append(rail);
  const hdr=n('header','cc-top'),exit=b('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML=icon;
@@ -256,9 +257,9 @@ function open({onClose,eco,reward,onUpdate}={}){
   for(const [i,s] of steps.entries()){
    const phase=st[i];s.el.inert=i!==index;s.el.dataset.phase=String(phase);
    s.key.hidden=phase!==0||(i===1&&!boat);s.seat.disabled=phase!==0||(i===1&&!boat);
-   s.shore.hidden=phase<1;s.shore.disabled=busy||phase===0||(i===1&&phase>=2);
-   s.shore.setAttribute('aria-label',phase>=2?'Rivedi ricompensa':'Apri il baule');
-   s.foil.hidden=i!==1||phase<2||(busy&&s.el.dataset.motion!=='premio');s.foil.disabled=i!==1||phase<2||busy;
+   s.shore.hidden=phase<1;s.shore.disabled=busy||phase===0||settled(i)||(i===1&&phase>=2);
+   s.shore.setAttribute('aria-label',settled(i)?'Baule vuoto':phase>=2?'Completa la consegna':'Apri il baule');s.el.dataset.r196Settled=String(settled(i));
+   s.foil.hidden=i!==1||phase<2||settled(i)||(busy&&s.el.dataset.motion!=='premio');s.foil.disabled=i!==1||phase<2||busy||settled(i);
    s.el.classList.toggle('cc-aperto',phase>=2);
    s.glint.hidden=phase===0||phase!==1||reduced.matches;
    if(phase>0&&(!voyage||voyage.i!==i))suit(s,floatAt(performance.now(),i));
@@ -266,7 +267,7 @@ function open({onClose,eco,reward,onUpdate}={}){
   [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;const blocked=i===3&&!eco?.plantDeposits?.snapshot()?.active;a.classList.toggle('cc-step-closed',blocked);if(i===3)a.setAttribute('aria-label',blocked?'Chiusa Profonda · ricostruisci la Centrale':'Vai a Chiusa Profonda');});
   const s=st[index];
   hint.textContent=index===1?(s?'Frammento speciale inserito':boat?'Frammento speciale dell’approdo':'Frammento speciale da recuperare'):('Frammenti comuni · '+st.filter((x,i)=>i!==1&&x===0).length);
-  say(s===0?(index===1?(boat?'Trascina il frammento dell’approdo nell’incavo nella roccia.':'Recupera il frammento speciale alla Rimessa delle Imbarcazioni.'):'Trascina il frammento nell’incavo nella roccia.'):s===1?'Il fiume ha portato il baule alla passerella. Toccalo per aprirlo.':s===2&&index===1?'Tocca il pacchetto uscito dal baule per aprirlo.':s===3?'Tocca il premio per rivederlo.':'');
+  say(settled(index)?'Baule vuoto. Premio ricevuto.':s===0?(index===1?(boat?'Trascina il frammento dell’approdo nell’incavo nella roccia.':'Recupera il frammento speciale alla Rimessa delle Imbarcazioni.'):'Trascina il frammento nell’incavo nella roccia.'):s===1?'Il fiume ha portato il baule alla passerella. Toccalo per aprirlo.':s===2&&index===1?'Tocca il pacchetto uscito dal baule per aprirlo.':s===3?'Tocca il baule per completare la consegna.':'');
  }
  function go(i){
   if(dead||busy||mode==='pack'||packInspect||i<0||i>3||i===index)return;
@@ -322,6 +323,11 @@ function open({onClose,eco,reward,onUpdate}={}){
    removePack();overlay.hidden=true;overlay.replaceChildren();const host=n('section','f1-room cc-native-pack');host.setAttribute('open','');d.append(host);packHost=host;return host;
  }
  function nativeDone(cls,txt,fn){const ctl=b('jade-key '+cls,txt,txt);ctl.onclick=fn;return ctl;}
+ function finishButton(display){
+   const done=nativeDone('f1-done','Fatto',()=>{window.EclissiRewardFx?.finishReceipt?.(display,hide)??hide();});
+   done.dataset.r80Manual='true';return done;
+ }
+
  function nativeResources(result,at){
    const host=nativeHost();mode='receipt';host.dataset.presentation='receipt';
    const display=label(create('section','f1-resources'), 'Premi del baule');
@@ -344,10 +350,25 @@ function open({onClose,eco,reward,onUpdate}={}){
     value.textContent='+'+n;caption.textContent=name;li.append(figure,value,caption);stack.append(li);
    }
    const note=create('p','f1-receipt-note');note.textContent=result.already?'Già riscattati':'Premi ricevuti';
-   const footer=create('div','f1-prize-footer');footer.append(nativeDone('f1-replay','Rivedi premi',()=>nativeResources({...result,already:true},at)),nativeDone('f1-done','Fatto',hide));
+   const footer=create('div','f1-prize-footer');footer.append(finishButton(display));
    display.append(stack,note);if(result.note&&(result.credit<result.nominalCredits||result.energy<result.nominalEnergy))display.append(create('p','cc-native-note',result.note));display.append(footer);host.append(display);footer.lastChild.focus({preventScroll:true});
  }
- function nativeCards(result,at=1){
+ function currentFace(cls,id){
+   const el=create('span',cls+' cc-native-face r197-card-face-host');
+   // The front remains a single face: the existing card CSS manages the
+   // turn, while this native host occupies exactly the old image rectangle.
+   if(cls==='f1-card-front')Object.assign(el.style,{position:'absolute',inset:'0',width:'100%',height:'100%',display:'block',transition:'transform 330ms cubic-bezier(.21,.82,.22,1), opacity 150ms ease',backfaceVisibility:'hidden',filter:'drop-shadow(0 3px 4px #000b)'});
+   else Object.assign(el.style,{display:'block',width:'min(390px,100%,calc((100dvh - 140px) * .666667))',height:'auto',aspectRatio:'2 / 3',maxHeight:'100%',minHeight:'0',filter:'drop-shadow(0 6px 14px #000b)'});
+
+   el.dataset.cardId=id||'';
+   // Render the canonical owned card with the exact native Shop face. Never
+   // use the legacy art URL from a receipt as a substitute for the real card.
+   const bridge=window.frameElement?.r197RewardFace;
+   if(id&&bridge?.canFace?.(id)&&bridge?.mountFace?.(el,id))return el;
+   el.dataset.r197Unavailable='true';el.textContent='Carta non disponibile';el.setAttribute('role','status');Object.assign(el.style,{display:'grid',placeItems:'center',background:'#17252c',color:'#ffe4b2',fontSize:'12px'});
+   return el;
+ }
+  function nativeCards(result,at=1){
    const host=nativeHost();mode='receipt';host.dataset.presentation='receipt';const list=result.cards||[],single=list.length===1;
    const display=label(create('section','f1-sample'+(single?' f1-single-receipt':'')),single?'Carta del baule':'Sette carte Acqua del pacchetto');
    display.dataset.r80Delivery=result.already?'replay':((typeof packPreviewOnly!=='undefined'&&packPreviewOnly&&!single)||result.preview||/anteprima|preview/i.test(String(result.note||'')))?'preview':'earned';
@@ -356,8 +377,8 @@ function open({onClose,eco,reward,onUpdate}={}){
    const updateGuide=()=>{guide.textContent=single||count===list.length?'Tocca una carta per esaminarla':'Tocca una carta coperta · '+count+'/'+list.length;};
    updateGuide();
    for(const [i,{id,name,rarity,path,reserved}] of list.entries()){
-     const card=makeButton('f1-card',single?'Esamina · '+name+' · '+rarity:'Volta carta '+(i+1));card.dataset.rarity=rarity;card.dataset.girata=String(single);card.style.setProperty('--stamp',i);if(single)card.disabled=true;
-     const front=reserved?create('div','f1-card-front cc-native-reserved','Posto leggendario riservato'):im('f1-card-front',path);
+     const card=makeButton('f1-card',single?'Esamina · '+name+' · '+rarity:'Volta carta '+(i+1));card.dataset.cardId=id||'';card.dataset.rarity=rarity;card.dataset.girata=String(single);card.style.setProperty('--stamp',i);if(single)card.disabled=true;
+     const front=currentFace('f1-card-front',reserved?null:id);
      const back=im('f1-card-back',publicArt('deck-backs/neutral_starter.png'));if(!reserved)front.fetchPriority='high';back.fetchPriority='high';
      const words=create('span','f1-card-caption');words.textContent=name+' · '+rarity;words.hidden=!single;
      front.addEventListener('error',()=>{card.dataset.errore='true';words.hidden=false;},{once:true});
@@ -366,7 +387,7 @@ function open({onClose,eco,reward,onUpdate}={}){
        if(card.dataset.girata==='true'){
          if(reserved)return;
          closePackInspect();
-         const panel=label(create('section','f1-inspect'),'Esamina · '+name),full=im('f1-inspect-card',path);full.alt=name+' · '+rarity;
+         const panel=label(create('section','f1-inspect'),'Esamina · '+name),full=currentFace('f1-inspect-card',id);full.setAttribute('aria-label',name+' · '+rarity);
          const done=nativeDone('f1-done','Fatto',closePackInspect);
          panel.addEventListener('click',e=>{if(e.target===panel)closePackInspect();});
          panel.append(full,done);host.append(panel);packInspect={panel,source:card};done.focus({preventScroll:true});return;
@@ -375,11 +396,11 @@ function open({onClose,eco,reward,onUpdate}={}){
      });
      grid.append(card);
    }
-   const footer=create('div','f1-prize-footer');footer.append(nativeDone('f1-replay','Rivedi premi',()=>{removePack();mode='';if(single)nativeCards({...result,already:true},at);else openPack();}),nativeDone('f1-done','Fatto',hide));
+   const footer=create('div','f1-prize-footer');footer.append(finishButton(display));
    display.append(caption,grid,guide,create('p','cc-native-note',result.note||''),footer);host.append(display);if(single){const one=grid.querySelector('button');setTimeout(()=>{if(one?.isConnected){one.disabled=false;one.focus({preventScroll:true});}},reduced.matches?30:580);}else grid.querySelector('button')?.focus({preventScroll:true});
  }
  function openPack(){
-   if(mode||busy||st[1]<2)return;mode='pack';const host=nativeHost();host.dataset.presentation='unbox';
+   if(mode||busy||st[1]<2||settled(1))return;mode='pack';const host=nativeHost();host.dataset.presentation='unbox';
    const box=label(create('section','f1-unbox unboxing'),'Apertura pacchetto Acqua');box.dataset.stage='sealed';
    box.style.setProperty('--back','url("'+publicArt('deck-backs/neutral_starter.png')+'")');
    const pack=create('div','slipcase'),skin=im('foil',art('pacchetto')),tray=create('div','inner-tray'),hint=create('footer');
@@ -415,9 +436,9 @@ function open({onClose,eco,reward,onUpdate}={}){
     const seal=control(true,()=>{tamper.remove();box.dataset.stage='tray';if(!window.EclissiRewardFx)sound('incastra');
       const pull=control(false,()=>{pack.dataset.away='true';pull.disabled=true;hint.textContent='Preparazione delle sette carte…';cancel.disabled=true;
        setTimeout(async()=>{if(dead||packHost!==host)return;
-        d.dataset.r160Settling='true';let r;try{r=receipts[1]?{...receipts[1],already:true}:await reward(1);}catch{r={ok:false};}finally{delete d.dataset.r160Settling;}if(dead||packHost!==host)return;
+        d.dataset.r160Settling='true';let r;try{r=await reward(1);}catch{r={ok:false};}finally{delete d.dataset.r160Settling;}if(dead||packHost!==host)return;
         if(!r?.ok){cancel.disabled=false;hint.textContent='Le carte non sono disponibili; chiudi e riprova.';return;}
-        remember(1,r);st[1]=3;write(st,boat);refresh();nativeCards(r);
+        remember(1,r);st[1]=3;write(st,boat);refresh();if(r.already){hide();return;}nativeCards(r);
        },reduced.matches?30:450);
       });
       tray.append(pull);pull.focus({preventScroll:true});
@@ -426,7 +447,7 @@ function open({onClose,eco,reward,onUpdate}={}){
  }
  function arrive(i){
   if(i!==index||busy||!st[i]||mode)return;
-  if(st[i]>=2){if(i===1)openPack();else if(receipts[i])receipt({...receipts[i],already:true},i);else if(st[i]===3)void revisit(i);else void claim(i);return;}
+  if(settled(i))return;if(st[i]>=2){if(i===1)openPack();else void claim(i);return;}
   if(!window.EclissiRewardFx?.chestOpen('acqua'))window.__eclissiR84RegionalPhysical?.fire(d,'acqua','chest-lid',.54);st[i]=2;write(st,boat);
   busy=true;refresh();
   steps[i].el.dataset.motion='apertura';say('Il baule si apre.');
@@ -437,23 +458,14 @@ function open({onClose,eco,reward,onUpdate}={}){
    busy=false;delete steps[i].el.dataset.motion;refresh();void claim(i);
   },reduced.matches?160:560);
  }
- async function revisit(i){
-  mode='receipt';const close=show('Ricompensa del baule');
-  try{
-   d.dataset.r160Settling='true';if(i===0)d.dataset.r160Claim='single';let r;try{r=await reward(i);}finally{delete d.dataset.r160Claim;delete d.dataset.r160Settling;}
-   if(dead||mode!=='receipt')return;
-   if(r?.ok){remember(i,r);receipt(r,i);}
-   else overlay.insertBefore(n('p','cc-nota','Premio già ritirato.'),close);
-  }catch{if(close.isConnected)overlay.insertBefore(n('p','cc-nota','Premio già ritirato.'),close);}
- }
  async function claim(i){
-  if(busy||st[i]!==2)return;busy=true;refresh();
+  if(busy||st[i]<2||settled(i)||i===1)return;busy=true;refresh();
   let r;
   if(i===2)d.dataset.caricoInRiscossione='true';
   if(i===0)d.dataset.r160Claim='single';try{r=await reward(i);}catch{r={ok:false,reason:'salvataggio'};}
   finally{delete d.dataset.caricoInRiscossione;delete d.dataset.r160Claim;}
   if(dead)return;busy=false;
-  if(r?.ok){remember(i,r);st[i]=3;write(st,boat);onUpdate?.();refresh();receipt(r,i);}
+  if(r?.ok){remember(i,r);st[i]=3;write(st,boat);onUpdate?.();refresh();if(!r.already)receipt(r,i);}
   else{st[i]=1;write(st,boat);refresh();say(r?.reason==='capienza'?'Il deposito è pieno. Libera spazio e riprova.':'Non riesco a consegnare il premio. Tocca il baule per riprovare.');}
  }
  for(const [i,room] of rooms.slice(0,roomCount).entries()){
