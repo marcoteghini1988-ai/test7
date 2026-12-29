@@ -1,0 +1,598 @@
+{
+  "workshop-fulmine-support": {
+    "model": "Construction_Female_01",
+    "gender": "female",
+    "tint": [
+      0.54,
+      0.72,
+      1.08
+    ],
+    "accent": [
+      1.36,
+      0.81,
+      0.21
+    ],
+    "palette": "Sira electrical technician original navy and ochre; native safety workwear; no heel or fashion jacket",
+    "headModel": "Female_Adult_07"
+  },
+  "workshop-fulmine-mother": {
+    "model": "Construction_Male_06",
+    "gender": "male",
+    "tint": [
+      0.48,
+      0.68,
+      1.05
+    ],
+    "accent": [
+      1.29,
+      0.79,
+      0.22
+    ],
+    "palette": "native Dario electrical workwear: dark navy suit, bronze-yellow toolbelt, dark curly hair and beard",
+    "headModel": "Male_Adult_04"
+  },
+  "central-ombra-crediti": {
+    "model": "Construction_Female_01",
+    "gender": "female",
+    "tint": [
+      0.58,
+      0.48,
+      0.78
+    ],
+    "accent": [
+      0.21,
+      0.17,
+      0.31
+    ],
+    "palette": "native graphite/violet industrial uniform; original Ombra female short dark hair",
+    "headModel": "Female_Adult_09",
+    "darkUniform": true
+  },
+  "central-ombra-energia": {
+    "model": "Construction_Male_03",
+    "gender": "male",
+    "tint": [
+      0.64,
+      0.52,
+      0.86
+    ],
+    "accent": [
+      0.34,
+      0.28,
+      0.46
+    ],
+    "palette": "native graphite/violet industrial uniform; original dark-skinned Ombra male technician"
+  },
+  "central-metallo-crediti": {
+    "model": "Construction_Male_02",
+    "gender": "male",
+    "tint": [
+      0.84,
+      0.77,
+      0.69
+    ],
+    "accent": [
+      1.3,
+      0.74,
+      0.34
+    ],
+    "palette": "older bearded steel foundry mechanic, gray and orange",
+    "headModel": "Male_Adult_05"
+  },
+  "central-metallo-energia": {
+    "model": "Construction_Female_01",
+    "gender": "female",
+    "tint": [
+      0.61,
+      0.62,
+      0.65
+    ],
+    "accent": [
+      0.29,
+      0.23,
+      0.17
+    ],
+    "palette": "short dark hair, industrial charcoal and bronze",
+    "headModel": "Female_Adult_14",
+    "darkUniform": true
+  },
+  "central-ghiaccio-crediti": {
+    "model": "Fire_Male_01",
+    "gender": "male",
+    "tint": [
+      0.82,
+      1.22,
+      1.82
+    ],
+    "accent": [
+      0.5,
+      0.73,
+      1.01
+    ],
+    "palette": "blond young ice technician in padded frost-blue workwear",
+    "headModel": "Male_Adult_16",
+    "mask": "fire",
+    "darkUniform": false
+  },
+  "central-ghiaccio-energia": {
+    "model": "Construction_Female_01",
+    "gender": "female",
+    "tint": [
+      0.52,
+      0.76,
+      0.93
+    ],
+    "accent": [
+      0.23,
+      0.37,
+      0.57
+    ],
+    "palette": "dark ponytail, cold slate gloves and silver panels",
+    "headModel": "Female_Adult_07",
+    "darkUniform": true
+  },
+  "central-vento-crediti": {
+    "model": "Construction_Female_01",
+    "gender": "female",
+    "tint": [
+      0.64,
+      0.95,
+      0.88
+    ],
+    "accent": [
+      0.46,
+      0.52,
+      0.33
+    ],
+    "palette": "bun, sage/teal ventilation overalls",
+    "headModel": "Female_Adult_04",
+    "darkUniform": true
+  },
+  "central-vento-energia": {
+    "model": "Construction_Male_06",
+    "gender": "male",
+    "tint": [
+      0.74,
+      1.03,
+      0.82
+    ],
+    "accent": [
+      1.13,
+      0.91,
+      0.5
+    ],
+    "palette": "dark beard, olive wind-turbine technician",
+    "headModel": "Male_Adult_04"
+  },
+  "central-fuoco-crediti": {
+    "model": "Fire_Male_01",
+    "gender": "male",
+    "tint": [
+      2.22,
+      0.96,
+      0.46
+    ],
+    "accent": [
+      1.3,
+      0.64,
+      0.31
+    ],
+    "palette": "older shaved-headed furnace technician, heat-resistant rust/copper gear",
+    "headModel": "Male_Adult_14",
+    "mask": "fire",
+    "darkUniform": false
+  },
+  "central-fuoco-energia": {
+    "model": "Construction_Female_01",
+    "gender": "female",
+    "tint": [
+      1.2,
+      0.52,
+      0.3
+    ],
+    "accent": [
+      0.5,
+      0.2,
+      0.07
+    ],
+    "palette": "tied brown-red hair, copper thermal workwear",
+    "headModel": "Female_Adult_04",
+    "darkUniform": true
+  },
+  "central-terra-crediti": {
+    "model": "Construction_Female_01",
+    "gender": "female",
+    "tint": [
+      1.12,
+      0.84,
+      0.48
+    ],
+    "accent": [
+      0.38,
+      0.28,
+      0.13
+    ],
+    "palette": "dark hair, amber/brown miner technician",
+    "headModel": "Female_Adult_08",
+    "darkUniform": true
+  },
+  "central-terra-energia": {
+    "model": "Construction_Male_02",
+    "gender": "male",
+    "tint": [
+      1.08,
+      0.76,
+      0.45
+    ],
+    "accent": [
+      1.27,
+      0.91,
+      0.49
+    ],
+    "palette": "mature beard, sand and ochre mineral-station overalls",
+    "headModel": "Male_Adult_05"
+  },
+  "central-gravita-crediti": {
+    "model": "Construction_Male_06",
+    "gender": "male",
+    "tint": [
+      0.71,
+      0.56,
+      0.96
+    ],
+    "accent": [
+      0.82,
+      0.67,
+      0.99
+    ],
+    "palette": "young dark-haired purple/graphite gravity regulator",
+    "headModel": "Male_Adult_01"
+  },
+  "central-gravita-energia": {
+    "model": "Construction_Female_01",
+    "gender": "female",
+    "tint": [
+      0.56,
+      0.47,
+      0.77
+    ],
+    "accent": [
+      0.25,
+      0.19,
+      0.39
+    ],
+    "palette": "long brown hair, violet field technician",
+    "headModel": "Female_Adult_15",
+    "darkUniform": true
+  },
+  "workshop-metallo-support": {
+    "model": "Construction_Male_03",
+    "gender": "male",
+    "tint": [
+      0.84,
+      0.76,
+      0.64
+    ],
+    "accent": [
+      1.4,
+      0.75,
+      0.32
+    ],
+    "palette": "dark curly beard, metal-gray and copper tools",
+    "headModel": "Male_Adult_04"
+  },
+  "workshop-metallo-mother": {
+    "model": "Construction_Male_02",
+    "gender": "male",
+    "tint": [
+      0.6,
+      0.62,
+      0.65
+    ],
+    "accent": [
+      0.96,
+      0.79,
+      0.53
+    ],
+    "palette": "young straight dark hair, charcoal metallic workwear",
+    "headModel": "Male_Adult_01"
+  },
+  "workshop-ombra-support": {
+    "model": "Construction_Male_06",
+    "gender": "male",
+    "tint": [
+      0.53,
+      0.48,
+      0.76
+    ],
+    "accent": [
+      0.71,
+      0.57,
+      0.91
+    ],
+    "palette": "dark short-haired Ombra support mechanic",
+    "headModel": "Male_Adult_01"
+  },
+  "workshop-ombra-mother": {
+    "model": "Construction_Female_01",
+    "gender": "female",
+    "tint": [
+      0.52,
+      0.45,
+      0.72
+    ],
+    "accent": [
+      0.2,
+      0.17,
+      0.3
+    ],
+    "palette": "dark ponytail Ombra mother mechanic",
+    "headModel": "Female_Adult_07",
+    "darkUniform": true
+  },
+  "workshop-fuoco-support": {
+    "model": "Construction_Female_01",
+    "gender": "female",
+    "tint": [
+      1.24,
+      0.57,
+      0.31
+    ],
+    "accent": [
+      0.5,
+      0.2,
+      0.07
+    ],
+    "palette": "red-brown longer hair, copper heat workshop overalls",
+    "headModel": "Female_Adult_04",
+    "darkUniform": true,
+    "hairTint": [
+      0.72,
+      0.38,
+      0.22
+    ]
+  },
+  "workshop-fuoco-mother": {
+    "model": "Fire_Male_01",
+    "gender": "male",
+    "tint": [
+      2.22,
+      0.96,
+      0.46
+    ],
+    "accent": [
+      1.3,
+      0.64,
+      0.31
+    ],
+    "palette": "dark beard, protective rust/copper furnace mechanics",
+    "headModel": "Male_Adult_04",
+    "mask": "fire",
+    "darkUniform": false
+  },
+  "workshop-ghiaccio-support": {
+    "model": "Fire_Male_01",
+    "gender": "male",
+    "tint": [
+      0.82,
+      1.22,
+      1.82
+    ],
+    "accent": [
+      0.5,
+      0.73,
+      1.01
+    ],
+    "palette": "young blond padded blue frost workshop",
+    "headModel": "Male_Adult_16",
+    "mask": "fire",
+    "darkUniform": false
+  },
+  "workshop-ghiaccio-mother": {
+    "model": "Fire_Male_01",
+    "gender": "male",
+    "tint": [
+      1.05,
+      1.22,
+      1.45
+    ],
+    "accent": [
+      0.66,
+      0.77,
+      0.89
+    ],
+    "palette": "older bearded padded gray ice workshop",
+    "headModel": "Male_Adult_05",
+    "mask": "fire",
+    "darkUniform": false
+  },
+  "workshop-vento-support": {
+    "model": "Construction_Male_06",
+    "gender": "male",
+    "tint": [
+      0.53,
+      0.91,
+      0.8
+    ],
+    "accent": [
+      0.95,
+      0.8,
+      0.36
+    ],
+    "palette": "curly dark beard, teal wind workshop",
+    "headModel": "Male_Adult_04"
+  },
+  "workshop-vento-mother": {
+    "model": "Construction_Female_01",
+    "gender": "female",
+    "tint": [
+      0.72,
+      0.91,
+      0.75
+    ],
+    "accent": [
+      0.37,
+      0.44,
+      0.28
+    ],
+    "palette": "brown ponytail, sage and amber wind workshop",
+    "headModel": "Female_Adult_07",
+    "darkUniform": true
+  },
+  "workshop-terra-support": {
+    "model": "Construction_Male_02",
+    "gender": "male",
+    "tint": [
+      0.95,
+      0.76,
+      0.49
+    ],
+    "accent": [
+      1.15,
+      0.85,
+      0.45
+    ],
+    "palette": "older dark/gray beard, earth-toned workshop",
+    "headModel": "Male_Adult_04"
+  },
+  "workshop-terra-mother": {
+    "model": "Construction_Female_01",
+    "gender": "female",
+    "tint": [
+      1.16,
+      0.89,
+      0.54
+    ],
+    "accent": [
+      0.47,
+      0.33,
+      0.15
+    ],
+    "palette": "auburn long hair, ochre terra workshop",
+    "headModel": "Female_Adult_15",
+    "darkUniform": true
+  },
+  "workshop-gravita-support": {
+    "model": "Construction_Female_01",
+    "gender": "female",
+    "tint": [
+      0.66,
+      0.47,
+      0.86
+    ],
+    "accent": [
+      0.32,
+      0.21,
+      0.46
+    ],
+    "palette": "dark tied hair, violet gravity support engineer",
+    "headModel": "Female_Adult_07",
+    "darkUniform": true
+  },
+  "workshop-gravita-mother": {
+    "model": "Construction_Male_06",
+    "gender": "male",
+    "tint": [
+      0.64,
+      0.52,
+      0.85
+    ],
+    "accent": [
+      0.82,
+      0.67,
+      0.98
+    ],
+    "palette": "young dark straight hair, purple gravity mother engineer",
+    "headModel": "Male_Adult_01"
+  },
+  "workshop-luce-mother": {
+    "model": "Construction_Male_06",
+    "gender": "male",
+    "tint": [
+      1.68,
+      1.56,
+      1.2
+    ],
+    "accent": [
+      1.05,
+      0.95,
+      0.72
+    ],
+    "palette": "original Luce optics workwear, taupe slate and bronze"
+  },
+  "workshop-luce-support": {
+    "model": "Female_Adult_07",
+    "gender": "female",
+    "tint": [
+      3.05,
+      2.77,
+      2.15
+    ],
+    "accent": [
+      1.1,
+      0.94,
+      0.68
+    ],
+    "palette": "original Luce optical mechanic, warm sand/bronze"
+  },
+  "central-acqua-crediti": {
+    "model": "Female_Adult_04",
+    "gender": "female",
+    "tint": [
+      0.67,
+      0.88,
+      1
+    ],
+    "accent": [
+      0.28,
+      0.6,
+      0.67
+    ],
+    "palette": "original acqua native technician preserving existing material palette and rig"
+  },
+  "central-acqua-energia": {
+    "model": "Male_Adult_05",
+    "gender": "male",
+    "tint": [
+      0.67,
+      0.88,
+      1
+    ],
+    "accent": [
+      0.28,
+      0.6,
+      0.67
+    ],
+    "palette": "original acqua native technician preserving existing material palette and rig"
+  },
+  "central-luce-crediti": {
+    "model": "Male_Adult_05",
+    "gender": "male",
+    "tint": [
+      0.97,
+      0.88,
+      0.72
+    ],
+    "accent": [
+      0.68,
+      0.54,
+      0.33
+    ],
+    "palette": "original luce native technician preserving existing material palette and rig"
+  },
+  "central-luce-energia": {
+    "model": "Female_Adult_04",
+    "gender": "female",
+    "tint": [
+      0.97,
+      0.88,
+      0.72
+    ],
+    "accent": [
+      0.68,
+      0.54,
+      0.33
+    ],
+    "palette": "original luce native technician preserving existing material palette and rig"
+  }
+}

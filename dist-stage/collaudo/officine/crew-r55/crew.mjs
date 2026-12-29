@@ -142,8 +142,8 @@ function markPaged(s){
 let luceMeta;
 async function luceAtlas(side){
  luceMeta??=fetch(new URL('./r147-luce/frames.json',import.meta.url),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Luce motion manifest');return r.json()});
- const meta=await luceMeta;const part=meta.frames[side];if(!part||part.frames.length!==245||!([[288,384],[504,672]].some(([w,h])=>meta.resolution[0]===w&&meta.resolution[1]===h)))throw Error('Luce motion frames');
- if(part.pages){const pager=await nativePager(new URL('./r147-luce/',import.meta.url),part);return {pager,factor:meta.resolution[0]/DATA.width,art:'r147',refined:true,frames:part.frames,resolution:meta.resolution};}
+ const meta=await luceMeta;const part=meta.frames[side];if(!part||part.frames.length!==245||!([[288,384],[504,672],[672,896]].some(([w,h])=>meta.resolution[0]===w&&meta.resolution[1]===h)))throw Error('Luce motion frames');
+ if(part.pages){const pager=await nativePager(new URL('./r147-luce/',import.meta.url),part,meta.resolution[0]===672?10:6);return {pager,factor:meta.resolution[0]/DATA.width,art:'r147',refined:true,frames:part.frames,resolution:meta.resolution};}
  const warm=await window.__eclissiR147LuceWorkshopWarm;let img=warm?.[side];if(!img){img=new Image();img.src=new URL('./r147-luce/'+part.file,import.meta.url).href;await img.decode();}
  if(img.naturalWidth!==part.size[0]||img.naturalHeight!==part.size[1])throw Error('Luce motion atlas');
  return {img,factor:meta.resolution[0]/DATA.width,art:'r147',refined:true,frames:part.frames,resolution:meta.resolution};
@@ -167,7 +167,7 @@ async function r158WorkshopAtlas(city,side){
  const registry=await r158WorkshopManifest;if(!registry?.cities?.includes(city))return null;
  const folder=new URL('./r158-native/'+city+'/',import.meta.url);
  const meta=await fetch(new URL('frames.json',folder),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Registro tecnico HD');return r.json()});
- const part=meta.frames?.[side];const refinedHD=['fuoco','gravita','ombra'].includes(city)||(['metallo','terra','vento'].includes(city)&&side==='mother')||(['fulmine'].includes(city)&&side==='support');const res=refinedHD&&part?.resolution?part.resolution:meta.resolution;
+ const part=meta.frames?.[side];const refinedHD=['fuoco','ghiaccio','gravita','ombra'].includes(city)||(['metallo','terra','vento'].includes(city)&&side==='mother')||(['fulmine'].includes(city)&&side==='support');const res=refinedHD&&part?.resolution?part.resolution:meta.resolution;
  if(!part||part.frames.length!==245||!([[336,448],[504,672],...(refinedHD?[[672,896]]:[])].some(([w,h])=>res[0]===w&&res[1]===h)))throw Error('Cel tecnico HD non valido');
  if(part.pages){const pager=await nativePager(folder,part,refinedHD&&res[0]===672?10:6);return {pager,factor:res[0]/DATA.width,art:'r158',refined:true,frames:part.frames,resolution:res};}
  let img;for(let attempt=0;attempt<3;attempt++){img=new Image();img.src=new URL(part.file,folder).href;try{await img.decode();break}catch(error){if(attempt===2)throw error;await new Promise(r=>setTimeout(r,200*(attempt+1)));}}
