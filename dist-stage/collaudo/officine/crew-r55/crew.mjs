@@ -176,9 +176,46 @@ function metalloGeometry(s){
  return mother?{lx:lerp(22.4,21.25),ly:lerp(60.4,60.4),rx:lerp(77.6,83.33),ry:lerp(60.4,60.4),bend:.28,h:lerp(155,200)*s.height/lerp(852,1080)}:
  {lx:lerp(21.9,18.6),ly:lerp(60.7,60.7),rx:lerp(77.4,77.1),ry:lerp(60.7,60.7),bend:.28,h:lerp(156,192)*s.height/lerp(852,1080)};
 }
+// R158_LATE_WORKSHOP_CONTACT: measured ORIGINAL room art 1024x1536, not
+// screen snapshots distorted by Fold. Each endpoint corresponds to an actual
+// physical worktop, turbine valve, pipe manifold, stone grinder or gravimetric
+// control. Body-native span/stance convert from real hand reach to foot center.
+const r158LateWorkshops=Object.freeze({
+ vento:{
+  mother:{left:[130,862],right:[900,861],hand:[.277,-.363],height:[158,196],bend:2.5},
+  support:{left:[138,846],right:[910,823],hand:[.330,-.332],height:[156,192],bend:2.0}},
+ fuoco:{
+  mother:{left:[110,862],right:[861,850],hand:[.330,-.359],height:[160,200],bend:1.6},
+  support:{left:[120,830],right:[910,810],hand:[.277,-.363],height:[154,192],bend:1.6}},
+ terra:{
+  mother:{left:[190,800],right:[870,800],hand:[.277,-.363],height:[152,192],bend:1.3},
+  support:{left:[165,850],right:[850,808],hand:[.330,-.332],height:[156,195],bend:1.5}},
+ gravita:{
+  mother:{left:[155,780],right:[851,808],hand:[.330,-.332],height:[155,195],bend:1.25},
+  support:{left:[160,763],right:[900,800],hand:[.277,-.363],height:[152,192],bend:1.15}}
+});
+function r158LateGeometry(s){
+ const p=r158LateWorkshops[s.node.dataset.city]?.[s.node.dataset.side];if(!p)return null;
+ const folded=clamp(((s.width/s.height)-436.21875/852)/(720/1080-436.21875/852),0,1);
+ const lerp=(a,b)=>a+(b-a)*folded,h=lerp(...p.height)*s.height/lerp(852,1080);
+ // Every room image fills the physical bay rectangle with original UV.
+ // The existing timeline has a 90.0924% bottom-pivot and a 3:4 tile ratio.
+ const handDx=p.hand[0]*h*.75/s.width*100,handDy=p.hand[1]*h/s.height*100;
+ return {lx:p.left[0]/1024*100+handDx,ly:p.left[1]/1536*100-handDy,
+ rx:p.right[0]/1024*100-handDx,ry:p.right[1]/1536*100-handDy,bend:p.bend,h};
+}
+// R158_GHIACCIO_CONTACT: cold-room shelf and worktops, not the void
+// beside the forge. Explicit native stature/foot registration by viewport.
+function ghiaccioGeometry(s){
+ const folded=clamp(((s.width/s.height)-436.21875/852)/(720/1080-436.21875/852),0,1);
+ const lerp=(a,b)=>a+(b-a)*folded,mother=s.node.dataset.side==='mother';
+ return mother?{lx:lerp(22.2,18.4),ly:lerp(63.1,63.1),rx:lerp(77.8,81.5),ry:lerp(63.05,63.05),bend:.28,h:lerp(160,205)*s.height/lerp(852,1080)}:
+ {lx:lerp(22.0,19.8),ly:lerp(60.05,60.05),rx:lerp(77.2,76.5),ry:lerp(60.05,60.05),bend:.28,h:lerp(156,194)*s.height/lerp(852,1080)};
+}
 function r158WorkshopGeometry(s){
  if(s.node.dataset.r131Art!=='r158')return null;
- return s.node.dataset.city==='fulmine'?fulmineGeometry(s):s.node.dataset.city==='metallo'?metalloGeometry(s):null;
+ const regional=r158LateGeometry(s);if(regional)return regional;
+ return s.node.dataset.city==='fulmine'?fulmineGeometry(s):s.node.dataset.city==='metallo'?metalloGeometry(s):s.node.dataset.city==='ghiaccio'?ghiaccioGeometry(s):null;
 }
 function resize(s){
  const rect=s.cell.getBoundingClientRect();
