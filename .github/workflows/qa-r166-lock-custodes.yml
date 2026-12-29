@@ -1,0 +1,30 @@
+name: R166 four-lock guardians native visual QA
+on:
+  push:
+    branches: [qa/r166-lock-custodes]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+        city: [fulmine,luce,acqua,ombra,metallo,ghiaccio,vento,fuoco,terra,gravita]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          RAW='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/${{ github.sha }}'
+          curl -fsSL --retry 7 --retry-all-errors "$RAW/scripts/staging/r166-lock-custodes/qa.mjs" -o qa.mjs
+          curl -fsSL --retry 7 --retry-all-errors "$RAW/scripts/staging/r166-lock-custodes/qa-screens.py" -o qa-screens.py
+          R134_SHA='${{ github.sha }}' R134_WIDTH=${{ matrix.width }} R134_CITIES='${{ matrix.city }}' node qa.mjs /tmp/empty-r166 evidence
+          python -m pip install -q pillow numpy
+          python qa-screens.py evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r166-lock-custodes-${{ matrix.city }}-${{ matrix.width }}
+          path: evidence
