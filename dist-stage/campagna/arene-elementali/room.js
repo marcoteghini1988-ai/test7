@@ -178,6 +178,17 @@ function open(o){
    .then(m=>m.makeEncounter(figures,base,signal,{models:profile.models,airborne:profile.airborne,trim:profile.trim,ink:profile.ink,bossArt:profile.bossArt}))
    .then(m=>{if(signal.aborted){m.dispose();return;}model=m;if(profile.bossArt)figures.dataset.r153BossArt='native-official-'+profile.boss;refresh();resize();});
  }).catch(()=>{if(!signal.aborted){actorError=true;refresh();}});
+ // Only Ghiaccio: exterior storm before defeat; calm flakes afterward. The
+ // restored corridor is a sheltered interior; show flakes through the open
+ // physical gate only. No weather layer in any other arena or building.
+ if(o.slug==='ghiaccio')import(new URL('../ghiaccio-weather-r163.mjs',base).href).then(({mountBlizzard})=>{
+  if(signal.aborted)return;
+  const weather=mountBlizzard(viewport,()=>{if(signal.aborted||!el.open||canvas.hidden)return null;const p=phase();if(p!=='aperta')return {phase:p==='prima'?'storm':'calm'};
+   if(Number(canvas.dataset.arenaApproach||0)>=.86)return {phase:'calm'};
+   if(el.dataset.arenaPortalReady!=='true'||door.hidden)return null;
+   const a=viewport.getBoundingClientRect(),b=door.getBoundingClientRect();return {phase:'calm',clip:{x:b.left-a.left+b.width*.06,y:b.top-a.top+b.height*.06,w:b.width*.88,h:b.height*.88}};
+  },{z:3,label:'arena',seed:16342});signal.addEventListener('abort',()=>weather.destroy(),{once:true});
+ }).catch(e=>console.warn('Ghiaccio: neve non caricata',e));
  return true;
 }
 window.CampagnaArena=Object.freeze({open,refresh:()=>render?.(),get opened(){return !!dialog?.isConnected;}});

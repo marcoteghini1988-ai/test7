@@ -1,3 +1,4 @@
+import {mountBlizzard} from '../../ghiaccio-weather-r163.mjs';
 // Coordinates follow the 390 × 827 centre plate. The fjord extends beyond it on wide screens.
 export function mount({app,stage,plane,weather}) {
   const host = plane('ambiente');
@@ -47,6 +48,7 @@ export function mount({app,stage,plane,weather}) {
     return {canvas,ctx:canvas.getContext('2d'),left,top,w,h,ids};
   }
   const sheets=[sheet(-225,58,412,177,[0,1,2,5]),sheet(301,438,302,217,[3,4,6])];
+  const snowfall=mountBlizzard(app,()=>!dead&&!paused&&!stage.hidden&&app.dataset.scena==='citta'&&!document.querySelector('dialog[open]')?{phase:weather.stable()?'calm':'storm'}:null,{z:4,label:'citta'});
   function resize(){
     if(dead)return;
     wide=app.dataset.pianoLargo==='true' && app.clientWidth>stage.clientWidth+18;
@@ -61,7 +63,7 @@ export function mount({app,stage,plane,weather}) {
     }
   }
   function paint(){
-    const power=weather.strength(),wind=time+power*(.24*sin(time*1.27)+.1*sin(time*.63));
+    const power=weather.stable()?0:weather.strength(),wind=time+power*(.24*sin(time*1.27)+.1*sin(time*.63));
     if(sin(time*1.48)>.92)weather.cue('ice',power);
     for(const a of sheets){
       const {ctx,left,top,w,h,ids}=a;
@@ -117,9 +119,9 @@ export function mount({app,stage,plane,weather}) {
   document.addEventListener('visibilitychange',sync);
   layout();
   return {
-    setPaused(value){paused=!!value;sync()},
+    setPaused(value){paused=!!value;snowfall.setPaused(paused);sync()},
     destroy(){
-      dead=true;sync();ro.disconnect();mo.disconnect();io.disconnect();
+      dead=true;snowfall.destroy();sync();ro.disconnect();mo.disconnect();io.disconnect();
       document.removeEventListener('visibilitychange',sync);
       reduced.removeEventListener('change',sync);
       for(const {canvas} of sheets)canvas.remove();

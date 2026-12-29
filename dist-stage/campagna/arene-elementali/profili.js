@@ -21,6 +21,6 @@ export function profilo(slug){
  const p=profiles[slug];
  if(!p)return null;
  return {...p,models:[p.boss==null?null:art+'character-art-compact/boss-character-'+p.boss+'.glb',motherModel(p.mother)],airborne:airborne(p.mother),
- bossArt:p.boss==null?null:new URL(p.boss===6?'bosses-r153/boss-6-standing-idle-r161.webp':'bosses-r153/boss-'+p.boss+'-standing.webp',import.meta.url).href,
- portrait:p.boss==null?null:new URL('bosses-r153/boss-'+p.boss+'-portrait.webp',import.meta.url).href};
+ bossArt:p.boss==null?null:new URL(p.boss===6?'bosses-r153/boss-6-standing-idle-r161.webp':p.boss===11?'bosses-r153/boss-11-standing-human-idle-r163.webp':'bosses-r153/boss-'+p.boss+'-standing.webp',import.meta.url).href,
+ portrait:p.boss==null?null:new URL(p.boss===11?'bosses-r153/boss-11-portrait-human-r163.webp':'bosses-r153/boss-'+p.boss+'-portrait.webp',import.meta.url).href};
 }
