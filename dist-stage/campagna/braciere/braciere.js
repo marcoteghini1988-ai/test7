@@ -53,6 +53,47 @@ function audio(){
   o.connect(gain);o2.connect(gain);gain.connect(ctx.destination);o.start();o2.start();o.stop(t+duration);o2.stop(t+duration);
  }catch{}},end(){if(ctx&&ctx.state!=='closed')void ctx.close().catch(()=>{});}};
 }
+/* R170 physical landmark rewards: independent real object hit targets, official per-part ledger and native inventory flight. */
+function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,preview,fx,legacyClass='',review=false}){
+ const trial=()=>window.__eclissiStageStorage===true&&window.__eclissiProgressionTrial!==true;
+ const make=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls});
+ const group=make('div','r170-landmark-pair '+legacyClass);group.setAttribute('aria-label',gemTitle+' e indizio');
+ const amount={gem:false,clue:false};
+ const gem=make('img','r170-landmark-item r170-gem-item');Object.assign(gem,{src:new URL('../../r127-gems/'+city+'.webp',media).href,alt:gemTitle,decoding:'async',draggable:false});
+ const title=window.EclissiAnelloCripta?.rewards?.[city]?.clue?.title||clueTitle;
+ const clue=window.EclissiAnelloCripta?.clueImage(city,'r170-landmark-item r170-clue-item');if(!clue)throw Error('Indizio ufficiale non disponibile: '+city);clue.setAttribute('aria-label',title);clue.alt=title;clue.draggable=false;
+ const button=(kind,item,label)=>{const a=make('button','r170-landmark-reward r170-'+kind);a.type='button';a.dataset.reward=kind;a.setAttribute('aria-label','Raccogli '+label);a.append(item);return a;};
+ const gemButton=button('fragment',gem,gemTitle),clueButton=button('clue',clue,title);group.append(gemButton,clueButton);
+ const repeat=make('button','jade-key r170-landmark-review');repeat.type='button';repeat.textContent='Rivedi premi';repeat.setAttribute('aria-label','Rivedi la comparsa di gemma e indizio senza duplicare i premi');repeat.hidden=true;if(review)dialog.append(repeat);
+ let localPreview=false,note='',noteId=0;
+ const actual=()=>{const s=window.EclissiAnelloCripta?.read?.();return {gem:s?.fragments?.[city]===true,clue:s?.clues?.['anello-indizio-'+city]===true};};
+ const isPreview=()=>localPreview||!!preview?.();
+ const got=()=>isPreview()?amount:actual();
+ function refresh(){
+  const show=!!visible(),can=!!ready(),g=got(),real=actual(),both=g.gem&&g.clue;
+  group.hidden=!show;gemButton.hidden=!show||g.gem;clueButton.hidden=!show||g.clue;
+  gemButton.disabled=!can||gemButton.hidden;clueButton.disabled=!can||clueButton.hidden;
+  dialog.dataset.r170Preview=String(isPreview());dialog.dataset.r170Reward=can?(both?'collected':'available'):'waiting';
+  if(status){status.hidden=!can;status.textContent=note||(isPreview()?(both?'Prova completata · nessun premio duplicato.':g.gem?'Prova visiva · tocca l’indizio.':g.clue?'Prova visiva · tocca la gemma.':'Prova visiva · tocca i reperti.'):both?gemTitle+' e indizio raccolti.':g.gem?'Tocca l’indizio.':g.clue?'Tocca la gemma.':'Tocca la gemma e l’indizio.');}
+  repeat.hidden=!(review&&trial()&&can&&real.gem&&real.clue&&both);
+ }
+ function flash(label){note=label;const n=++noteId;refresh();setTimeout(()=>{if(dialog.isConnected&&n===noteId){note='';refresh();}},1750);}
+ function collect(kind){
+  const isGem=kind==='fragment',flag=isGem?'gem':'clue',item=isGem?gem:clue,control=isGem?gemButton:clueButton,label=isGem?gemTitle:title;
+  if(!dialog.isConnected||!ready()||got()[flag]||control.hidden||control.disabled)return;control.disabled=true;
+  if(isPreview()){amount[flag]=true;window.EclissiRewardFx?.landmark(control,'img,svg',{preview:true});flash(label+' · prova visiva');return;}
+  const receipt=window.EclissiAnelloCripta?.collectPart(city,kind);
+  if(!receipt?.ok){control.disabled=false;flash('Non è stato possibile salvare. Riprova.');return;}
+  if(receipt.first&&!window.EclissiRewardFx?.pickup(item,'inventory'))fx?.();
+  flash(label+' · nella valigetta');
+ }
+ gemButton.onclick=()=>collect('fragment');clueButton.onclick=()=>collect('clue');
+ function resetPreview(){amount.gem=amount.clue=false;note='';noteId++;refresh();}
+ function reveal(){const g=got(),count=Number(!g.gem)+Number(!g.clue);if(!count)return;delete group.dataset.r170Reveal;void group.offsetWidth;group.dataset.r170Reveal='true';window.EclissiRewardFx?.play('reveal',{count});}
+ repeat.onclick=()=>{const real=actual(),g=got();if(!trial()||!ready()||!real.gem||!real.clue||!g.gem||!g.clue)return;localPreview=true;resetPreview();reveal();focus();};
+ function focus(){(!gemButton.hidden?gemButton:!clueButton.hidden?clueButton:repeat.hidden?null:repeat)?.focus({preventScroll:true});}
+ return {group,refresh,resetPreview,reveal,focus};
+}
 let opened=false;
 function open({onClose}={}){
  if(opened||!root)return false;opened=true;
@@ -68,8 +109,8 @@ function open({onClose}={}){
   const a=btn('braciere-custode','Parla con '+g.name);a.dataset.i=i;const [w,h]=actorDimensions[i],figure=img('braciere-figura',reduce.matches?'custode-'+(i+1):'r163-custode-'+(i+1)+'-motion');figure.dataset.r158NativeHd=w+'x'+h;figure.loading='eager';a.style.setProperty('--r158-aspect',w+'/'+h);a.append(figure);actors.push(a);
  });
  const entry=btn('braciere-varco','Avvicinati al braciere','Raggiungi il braciere');
- const altar=btn('braciere-altare','Esamina gemma e indizio');altar.append(img('braciere-altare-gemma','reperto'));
- hall.append(base,...flames,...actors,entry);terrace.append(secret,altar);canvas.append(hall,terrace);world.append(canvas);
+ const status=node('p','r170-landmark-status');status.setAttribute('role','status');
+ hall.append(base,...flames,...actors,entry);terrace.append(secret);canvas.append(hall,terrace);world.append(canvas);
  const top=node('header','braciere-top'),heading=node('h2','',title); const retry=btn('braciere-btn braciere-replay-r11','Ripeti la sequenza nel collaudo','Riprova');
  const exit=btn('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');
  exit.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-12 9 12-11 13 11M13 4H3m4-3L3 4l4 4"/></svg>';top.append(exit,heading,retry);
@@ -78,12 +119,9 @@ function open({onClose}={}){
  const speaker=node('h3'),role=node('small'),line=node('p','fa-quote');
  const challenge=btn('braciere-btn','Sfida il custode senza duello nel collaudo','Sfida'),dismiss=btn('braciere-btn braciere-alt','Chiudi dialogo','Chiudi');
  const opts=node('div','braciere-opzioni');opts.append(challenge,dismiss);speech.append(speaker,role,line,opts);dialogueBox.append(portrait,speech);
- const prize=node('section','braciere-premio');prize.setAttribute('aria-label','Gemma Fuoco e indizio');
- const prizeTitle=node('h3','','Gemma Fuoco'),hint=node('p','','Indizio 8 · 🪨 Terra');
- const claim=btn('braciere-btn','Raccogli Gemma Fuoco e indizio','Raccogli'),closePrize=btn('braciere-btn braciere-alt','Chiudi ricompensa','Chiudi'),receipt=node('p','braciere-ricevuta');receipt.setAttribute('role','status');
- const r140Clue=window.EclissiAnelloCripta?.clueImage('fuoco');if(r140Clue){Object.assign(r140Clue.style,{width:'min(30vw,120px)',height:'min(12vh,80px)',display:'block',margin:'0 auto 2px'});hint.prepend(r140Clue)}
- prize.append(img('braciere-reperto','reperto'),prizeTitle,hint,claim,closePrize,receipt);
- d.append(world,top,dialogueBox,prize);document.body.append(d);
+ d.append(world,top,dialogueBox,status);document.body.append(d);
+ const pair=r170Pair({city:'fuoco',gemTitle:'Gemma Fuoco',clueTitle:'Indizio 8 · Terra',media,dialog:d,status,visible:()=>phase==='secret',ready:()=>phase==='secret'&&!busy&&!dialogue&&won.size===3,preview:()=>replay,fx:()=>fx.play('gem')});
+ terrace.append(pair.group);
  let hudObserver=null;
  try{
   const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;
@@ -96,11 +134,8 @@ function open({onClose}={}){
   actors.forEach((a,i)=>{a.hidden=phase==='secret';a.disabled=busy||dialogue||held||phase!=='hall'||won.has(i)||i!==won.size;a.dataset.active=String(i===won.size&&phase==='hall'&&!dialogue&&!busy);a.dataset.defeated=String(won.has(i));a.setAttribute('aria-label',guardians[i].name+(won.has(i)?', prova superata':i===won.size?', Sfida':', custode in attesa'));});
   flames.forEach((f,i)=>f.dataset.active=String(Math.floor(i/2)<won.size));
   entry.hidden=phase!=='hall'||won.size!==3||busy;
-  altar.hidden=phase==='hall';altar.disabled=phase!=='secret'||busy||held;
   retry.hidden=busy||dialogue||held||won.size===0;
-  dialogueBox.hidden=!dialogue;prize.hidden=!held;
-  const collected=window.EclissiAnelloCripta?.hasReceipt('fuoco')===true;
-  claim.hidden=collected&&!replay;claim.textContent=replay?'Concludi prova':'Raccogli';receipt.textContent=collected&&!replay?'Gemma Fuoco e indizio raccolti.':'';
+  dialogueBox.hidden=!dialogue;pair.refresh();
  }
  function talk(i){
   if(closed||busy||dialogue||won.has(i)||i!==won.size||phase!=='hall')return;
@@ -115,14 +150,11 @@ function open({onClose}={}){
   },reduce.matches?25:250);
  };
  entry.onclick=()=>{if(won.size!==3||busy||phase!=='hall')return;busy=true;phase='approach';if(!reduce.matches)window.__eclissiR82Local.play(d,'stairs',2.05,.38);render();
-  wait=setTimeout(()=>{if(closed)return;phase='secret';busy=false;render();altar.focus({preventScroll:true});},reduce.matches?30:2050);
+  wait=setTimeout(()=>{if(closed)return;phase='secret';busy=false;render();pair.reveal();pair.focus();},reduce.matches?30:2050);
  };
- retry.onclick=()=>{if(busy||dialogue||held)return;replay=true;won=new Set();phase='hall';active=-1;render();actors[0].focus({preventScroll:true});};
- altar.onclick=()=>{if(phase!=='secret'||busy||held)return;held=true;render();window.EclissiRewardFx?.revealLandmark(prize);(claim.hidden?closePrize:claim).focus({preventScroll:true});};
- claim.onclick=()=>{if(!held||won.size!==3)return;if(replay){held=false;render();return;}const earned=window.EclissiAnelloCripta?.collect('fuoco');if(earned?.first)window.EclissiRewardFx?.landmark(prize,'img');render();closePrize.focus({preventScroll:true});};
- closePrize.onclick=()=>{held=false;render();altar.focus({preventScroll:true});};
+ retry.onclick=()=>{if(busy||dialogue||held)return;replay=true;won=new Set();phase='hall';active=-1;pair.resetPreview();render();actors[0].focus({preventScroll:true});};
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);hudObserver?.disconnect();fx.end();d.close();d.remove();onClose?.();}
- exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(held)closePrize.click();else if(dialogue)dismiss.click();else close();});
+ exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(dialogue)dismiss.click();else close();});
  d.showModal();render();exit.focus({preventScroll:true});return true;
 }
 window.FuocoBraciere=Object.freeze({open});

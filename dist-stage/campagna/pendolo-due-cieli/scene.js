@@ -53,6 +53,47 @@ function audio(){
   o.connect(gain);o2.connect(gain);gain.connect(ctx.destination);o.start();o2.start();o.stop(t+duration);o2.stop(t+duration);
  }catch{}},end(){if(ctx&&ctx.state!=='closed')void ctx.close().catch(()=>{});}};
 }
+/* R170 physical landmark rewards: independent real object hit targets, official per-part ledger and native inventory flight. */
+function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,preview,fx,legacyClass='',review=false}){
+ const trial=()=>window.__eclissiStageStorage===true&&window.__eclissiProgressionTrial!==true;
+ const make=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls});
+ const group=make('div','r170-landmark-pair '+legacyClass);group.setAttribute('aria-label',gemTitle+' e indizio');
+ const amount={gem:false,clue:false};
+ const gem=make('img','r170-landmark-item r170-gem-item');Object.assign(gem,{src:new URL('../../r127-gems/'+city+'.webp',media).href,alt:gemTitle,decoding:'async',draggable:false});
+ const title=window.EclissiAnelloCripta?.rewards?.[city]?.clue?.title||clueTitle;
+ const clue=window.EclissiAnelloCripta?.clueImage(city,'r170-landmark-item r170-clue-item');if(!clue)throw Error('Indizio ufficiale non disponibile: '+city);clue.setAttribute('aria-label',title);clue.alt=title;clue.draggable=false;
+ const button=(kind,item,label)=>{const a=make('button','r170-landmark-reward r170-'+kind);a.type='button';a.dataset.reward=kind;a.setAttribute('aria-label','Raccogli '+label);a.append(item);return a;};
+ const gemButton=button('fragment',gem,gemTitle),clueButton=button('clue',clue,title);group.append(gemButton,clueButton);
+ const repeat=make('button','jade-key r170-landmark-review');repeat.type='button';repeat.textContent='Rivedi premi';repeat.setAttribute('aria-label','Rivedi la comparsa di gemma e indizio senza duplicare i premi');repeat.hidden=true;if(review)dialog.append(repeat);
+ let localPreview=false,note='',noteId=0;
+ const actual=()=>{const s=window.EclissiAnelloCripta?.read?.();return {gem:s?.fragments?.[city]===true,clue:s?.clues?.['anello-indizio-'+city]===true};};
+ const isPreview=()=>localPreview||!!preview?.();
+ const got=()=>isPreview()?amount:actual();
+ function refresh(){
+  const show=!!visible(),can=!!ready(),g=got(),real=actual(),both=g.gem&&g.clue;
+  group.hidden=!show;gemButton.hidden=!show||g.gem;clueButton.hidden=!show||g.clue;
+  gemButton.disabled=!can||gemButton.hidden;clueButton.disabled=!can||clueButton.hidden;
+  dialog.dataset.r170Preview=String(isPreview());dialog.dataset.r170Reward=can?(both?'collected':'available'):'waiting';
+  if(status){status.hidden=!can;status.textContent=note||(isPreview()?(both?'Prova completata · nessun premio duplicato.':g.gem?'Prova visiva · tocca l’indizio.':g.clue?'Prova visiva · tocca la gemma.':'Prova visiva · tocca i reperti.'):both?gemTitle+' e indizio raccolti.':g.gem?'Tocca l’indizio.':g.clue?'Tocca la gemma.':'Tocca la gemma e l’indizio.');}
+  repeat.hidden=!(review&&trial()&&can&&real.gem&&real.clue&&both);
+ }
+ function flash(label){note=label;const n=++noteId;refresh();setTimeout(()=>{if(dialog.isConnected&&n===noteId){note='';refresh();}},1750);}
+ function collect(kind){
+  const isGem=kind==='fragment',flag=isGem?'gem':'clue',item=isGem?gem:clue,control=isGem?gemButton:clueButton,label=isGem?gemTitle:title;
+  if(!dialog.isConnected||!ready()||got()[flag]||control.hidden||control.disabled)return;control.disabled=true;
+  if(isPreview()){amount[flag]=true;window.EclissiRewardFx?.landmark(control,'img,svg',{preview:true});flash(label+' · prova visiva');return;}
+  const receipt=window.EclissiAnelloCripta?.collectPart(city,kind);
+  if(!receipt?.ok){control.disabled=false;flash('Non è stato possibile salvare. Riprova.');return;}
+  if(receipt.first&&!window.EclissiRewardFx?.pickup(item,'inventory'))fx?.();
+  flash(label+' · nella valigetta');
+ }
+ gemButton.onclick=()=>collect('fragment');clueButton.onclick=()=>collect('clue');
+ function resetPreview(){amount.gem=amount.clue=false;note='';noteId++;refresh();}
+ function reveal(){const g=got(),count=Number(!g.gem)+Number(!g.clue);if(!count)return;delete group.dataset.r170Reveal;void group.offsetWidth;group.dataset.r170Reveal='true';window.EclissiRewardFx?.play('reveal',{count});}
+ repeat.onclick=()=>{const real=actual(),g=got();if(!trial()||!ready()||!real.gem||!real.clue||!g.gem||!g.clue)return;localPreview=true;resetPreview();reveal();focus();};
+ function focus(){(!gemButton.hidden?gemButton:!clueButton.hidden?clueButton:repeat.hidden?null:repeat)?.focus({preventScroll:true});}
+ return {group,refresh,resetPreview,reveal,focus};
+}
 let opened=false;
 function open({onClose}={}){
  if(opened||!root)return false;opened=true;
@@ -63,8 +104,8 @@ function open({onClose}={}){
  const rods=[node('span','pendolo-rod pendolo-rod-left'),node('span','pendolo-rod pendolo-rod-right')];
  const capsule=node('div','pendolo-capsule');capsule.setAttribute('aria-label','Contrappeso del Pendolo');
  const capTop=node('span','pendolo-shell pendolo-shell-upper'),capBottom=node('span','pendolo-shell pendolo-shell-lower');
- const altar=btn('pendolo-altare','Esamina gemma e indizio');altar.append(img('pendolo-altare-gemma','reperto'),img('pendolo-altare-indizio','indizio-r10'));
- capsule.append(altar,capTop,capBottom);
+ const status=node('p','r170-landmark-status');status.setAttribute('role','status');
+ capsule.append(capTop,capBottom);
  const actorDimensions=[[366,850],[354,850],[378,850]];
  const actors=guardians.map((g,i)=>{
   const a=btn('pendolo-custode','Sfida '+g.name);a.dataset.i=i;const [w,h]=actorDimensions[i],figure=img('pendolo-figura',reduce.matches?'custode-'+(i+1):'r163-custode-'+(i+1)+'-motion');figure.dataset.r158NativeHd=w+'x'+h;figure.loading='eager';a.style.setProperty('--r158-aspect',w+'/'+h);a.append(figure);return a;
@@ -79,11 +120,9 @@ function open({onClose}={}){
  const speaker=node('h3'),role=node('small'),line=node('p','fa-quote');
  const challenge=btn('pendolo-btn','Sfida il custode senza duello nel collaudo','Sfida'),dismiss=btn('pendolo-btn pendolo-alt','Chiudi dialogo','Chiudi');
  const opts=node('div','pendolo-opzioni');opts.append(challenge,dismiss);speech.append(speaker,role,line,opts);dialogueBox.append(portrait,speech);
- const prize=node('section','pendolo-premio');prize.setAttribute('aria-label','Gemma Gravità e indizio');
- const prizeTitle=node('h3','','Gemma Gravità'),hint=node('p','','Indizio 10 · ⚡ Fulmine');
- const claim=btn('pendolo-btn','Raccogli Gemma Gravità e indizio','Raccogli'),closePrize=btn('pendolo-btn pendolo-alt','Chiudi ricompensa','Chiudi'),receipt=node('p','pendolo-ricevuta');receipt.setAttribute('role','status');
- const prizeArt=node('div','pendolo-reward-art');prizeArt.append(img('pendolo-reperto','reperto'),window.EclissiAnelloCripta?.clueImage('gravita','pendolo-indizio')||img('pendolo-indizio','indizio-r10'));prize.append(prizeArt,prizeTitle,hint,claim,closePrize,receipt);
- d.append(world,top,replayBtn,dialogueBox,prize);document.body.append(d);
+ d.append(world,top,replayBtn,dialogueBox,status);document.body.append(d);
+ const pair=r170Pair({city:'gravita',gemTitle:'Gemma Gravità',clueTitle:'Indizio 10 · Fulmine',media,dialog:d,status,visible:()=>true,ready:()=>phase==='open'&&!busy&&!dialogue&&won.size===3,preview:()=>replay,fx:()=>fx.play('gem'),legacyClass:'pendolo-altare'});
+ capsule.prepend(pair.group);
  let hudObserver=null;
  try{
   const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;
@@ -100,10 +139,8 @@ function open({onClose}={}){
    const pic=a.firstElementChild,next=url(reduce.matches?'custode-'+(i+1):'r163-custode-'+(i+1)+'-motion');if(pic.src!==next)pic.src=next;
   });
   // The artefact remains in the physical capsule through all phases; the shells occlude it until opened.
-  altar.hidden=false;altar.disabled=phase!=='open'||busy||held;
   replayBtn.hidden=won.size===0||busy||dialogue||held;
-  dialogueBox.hidden=!dialogue;prize.hidden=!held;
-  const owned=collected();claim.hidden=owned||replay;receipt.textContent=replay?'Solo anteprima: i progressi e i premi restano invariati.':owned?'Gemma Gravità e indizio raccolti.':'';
+  dialogueBox.hidden=!dialogue;pair.refresh();
  }
  function talk(i){
   if(closed||busy||dialogue||held||won.has(i)||i!==won.size)return;
@@ -117,18 +154,15 @@ function open({onClose}={}){
   if(won.size<3){render();actors[won.size].focus({preventScroll:true});return;}
   // A continuous real movement: twin rods extend, the capsule docks at the dais, then its bronze cup opens.
   busy=true;phase='descending';window.__eclissiR82Local.play(d,"pendulum",reduce.matches?.12:1.96);render();
-  wait=setTimeout(()=>{if(closed)return;phase='opening';window.__eclissiR82Local.play(d,'brake',.35,.43);window.__eclissiR82Local.play(d,'gate',reduce.matches?.12:1.56,.45);render();wait=setTimeout(()=>{if(closed)return;phase='open';busy=false;render();altar.focus({preventScroll:true});},reduce.matches?65:1560);},reduce.matches?65:1960);
+  wait=setTimeout(()=>{if(closed)return;phase='opening';window.__eclissiR82Local.play(d,'brake',.35,.43);window.__eclissiR82Local.play(d,'gate',reduce.matches?.12:1.56,.45);render();wait=setTimeout(()=>{if(closed)return;phase='open';busy=false;render();pair.reveal();pair.focus();},reduce.matches?65:1560);},reduce.matches?65:1960);
  };
  replayBtn.onclick=()=>{
   if(held||dialogue||busy||won.size===0)return;
-  replay=true;won=new Set();active=-1;phase='raised';busy=true;if(!reduce.matches)window.__eclissiR82Local.play(d,'pendulum',1.72,.47);render();
+  replay=true;won=new Set();active=-1;phase='raised';busy=true;pair.resetPreview();if(!reduce.matches)window.__eclissiR82Local.play(d,'pendulum',1.72,.47);render();
   wait=setTimeout(()=>{if(closed)return;busy=false;render();actors[0].focus({preventScroll:true});},reduce.matches?55:1720);
  };
- altar.onclick=()=>{if(won.size!==3||phase!=='open'||busy)return;held=true;render();if(!window.EclissiRewardFx?.revealLandmark(prize))fx.play('gem');(claim.hidden?closePrize:claim).focus({preventScroll:true});};
- claim.onclick=()=>{if(!held||replay||won.size!==3||collected())return;const earned=window.EclissiAnelloCripta?.collect('gravita');if(earned?.first&&!window.EclissiRewardFx?.landmark(prize,'img'))fx.play('gem');render();closePrize.focus({preventScroll:true});};
- closePrize.onclick=()=>{held=false;render();altar.focus({preventScroll:true});};
  function close(){if(closed)return;closed=true;opened=false;clearTimeout(wait);hudObserver?.disconnect();fx.end();d.close();d.remove();onClose?.();}
- exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(held)closePrize.click();else if(dialogue)dismiss.click();else close();});
+ exit.onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();if(dialogue)dismiss.click();else close();});
  d.showModal();render();exit.focus({preventScroll:true});return true;
 }
 window.GravitaLandmark=Object.freeze({open});
