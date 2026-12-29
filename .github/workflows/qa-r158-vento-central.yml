@@ -1,7 +1,7 @@
-name: R158 Ghiaccio central native HD verification
+name: R158 Vento central native HD verification
 on:
   push:
-    branches: [qa/r158-ghiaccio-central-native]
+    branches: [qa/r158-vento-central-native]
 permissions:
   contents: read
 jobs:
@@ -15,32 +15,32 @@ jobs:
     steps:
       - name: Fetch exact R157 base and paired native candidate
         env:
-          BASE: d8e37a84dbc7c8a937967ad472e0d0971cb3e99f
+          BASE: 97b8ad87595a2c80a537120417c1c76a5dfcda37
           HEAD: ${{ github.sha }}
         run: |
           r=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
-          mkdir -p dist-stage/campagna/centrali candidate/campagna/centrali/r158-native/ghiaccio/art
+          mkdir -p dist-stage/campagna/centrali candidate/campagna/centrali/r158-native/vento/art
           mkdir -p dist-stage/campagna/centrali/r158-native
           for p in asset-map.json campagna/centrali/r134-crew.mjs campagna/centrali/r158-native/manifest.json; do curl --retry 4 -fsSL "$r/$BASE/dist-stage/$p" -o "dist-stage/$p"; done
           for role in crediti energia; do
-            curl --retry 4 -fsSL "$r/$HEAD/qa-r158-central/assets/motion-$role.json" -o "candidate/campagna/centrali/r158-native/ghiaccio/motion-$role.json"
-            for i in {0..10}; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158-central/assets/art/ghiaccio-$role-$i.webp" -o "candidate/campagna/centrali/r158-native/ghiaccio/art/ghiaccio-$role-$i.webp"; done
+            curl --retry 4 -fsSL "$r/$HEAD/qa-r158-central/assets/motion-$role.json" -o "candidate/campagna/centrali/r158-native/vento/motion-$role.json"
+            for i in {0..10}; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158-central/assets/art/vento-$role-$i.webp" -o "candidate/campagna/centrali/r158-native/vento/art/vento-$role-$i.webp"; done
           done
           for p in install-central.py qa-all-centrals.mjs; do curl --retry 4 -fsSL "$r/$HEAD/qa-r158-central/$p" -o "$p"; done
           python install-central.py dist-stage candidate
           node --check dist-stage/campagna/centrali/r134-crew.mjs
           node --check qa-all-centrals.mjs
-          sha256sum dist-stage/campagna/centrali/r134-crew.mjs dist-stage/campagna/centrali/r158-native/ghiaccio/art/* > manifest.txt
+          sha256sum dist-stage/campagna/centrali/r134-crew.mjs dist-stage/campagna/centrali/r158-native/vento/art/* > manifest.txt
       - name: Native actual city entry, both central rooms, contact and improvement
         env:
-          R158_CITY: ghiaccio
+          R158_CITY: vento
           R158_WIDTH: ${{ matrix.width }}
-          QA_BASE: d8e37a84dbc7c8a937967ad472e0d0971cb3e99f
+          QA_BASE: 97b8ad87595a2c80a537120417c1c76a5dfcda37
         run: node qa-all-centrals.mjs dist-stage native-out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r158-ghiaccio-central-${{ matrix.width }}
+          name: r158-vento-central-${{ matrix.width }}
           path: |
             native-out/
             manifest.txt
