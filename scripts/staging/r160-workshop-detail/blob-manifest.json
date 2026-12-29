@@ -134,5 +134,39 @@
     "support-p4.webp": "878722e77965cabb32e9e9b58129e3b716369146",
     "support-p5.webp": "8889299a803757ddff076a93c0d428ebfbf5ff80",
     "support.webp": "90a7184b05c15b9fa787eae0095d46cb4b281b03"
+  },
+  "fuoco": {
+    "frames.json": "96f9076f5f2636fe6ce14d7d8b564438d9e28f1d",
+    "mother-p1.webp": "60508c9077512e1e47f6450e08057ff2a8399a18",
+    "mother-p2.webp": "687932f93cef2a934635fb376aaecad8e4a758be",
+    "mother-p3.webp": "b417ffe8738cd95a2db96828219435f05ec3394d",
+    "mother-p4.webp": "1a9ca49babd38054f983227c1a25e09a7f472b0d",
+    "mother-p5.webp": "0bc630609a371e7b00d8f527b05731d4921a0ee3",
+    "mother.webp": "47092d1b56696aaa605ea06b260c1feb7f22d714",
+    "portrait-mother.webp": "96e564b024cf0142b946db5b4d70c5e63fa79ddd",
+    "portrait-support.webp": "164d49ff51f67b8761604f069140de5df729bcc6",
+    "support-p1.webp": "1b11c77ca5f914557b31d1aaa42875db8db12a59",
+    "support-p2.webp": "a93485252a3165bfff624dbe808e78457a297e22",
+    "support-p3.webp": "0cccc1d94854bda13d26266a2d22b0d00b105dc6",
+    "support-p4.webp": "a5bb0e2f8f58f99455b0741de5c04f26e34258a1",
+    "support-p5.webp": "1e5ec1463a24ff944a3ea0cecb2ba343b0d02b18",
+    "support.webp": "b7375c76f0b5d47c6c9b8d24761579a45de91316"
+  },
+  "acqua": {
+    "mother.webp": "bb34ce5fba1316885f57178bd8fd1d7319d6dea8",
+    "mother-p1.webp": "97e7a877f68b107eb4e6124f2fa015f47a1cda79",
+    "mother-p2.webp": "df5d18e990216b7e7168aed4905d182349278998",
+    "mother-p3.webp": "9ef572d6182579a5c774c2fe6a353686db6afaca",
+    "mother-p4.webp": "00b95c5054ae3252327168215e918b7578ebc3de",
+    "mother-p5.webp": "ad078327c141f6aae82bca57f757b44139715baf",
+    "portrait-mother.webp": "f3fbcf16b1b976fe386ab9caad89e53031f28004",
+    "frames.json": "c6dfc0fa29a22d9c3822cb81fea9e73e1d839536",
+    "portrait-support.webp": "4dcd4fddd31aed259c37ad6854d4684ed1e4ee82",
+    "support-p3.webp": "3bc9d16480ac061c8ad68f752e5a326e82e6642f",
+    "support-p4.webp": "fb0d9b46231ca1de38bec5892a6fd7cc045926a4",
+    "support-p2.webp": "eaa8a805e1e72f8567972d373b9d0b0dad17a211",
+    "support.webp": "3c97ce97ae71eb24fa3d932ff3458e6947d0506c",
+    "support-p1.webp": "6e3aaa0244afc417f8087d2c48dcfad4ceecc19e",
+    "support-p5.webp": "4a137c7bd52c13a5928c187f0fcad48883a678cc"
   }
 }

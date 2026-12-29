@@ -1,0 +1,129 @@
+--- a/dist-stage/campagna/arene-elementali/room.js
++++ b/dist-stage/campagna/arene-elementali/room.js
+@@ -178,6 +178,17 @@
+    .then(m=>m.makeEncounter(figures,base,signal,{models:profile.models,airborne:profile.airborne,trim:profile.trim,ink:profile.ink,bossArt:profile.bossArt}))
+    .then(m=>{if(signal.aborted){m.dispose();return;}model=m;if(profile.bossArt)figures.dataset.r153BossArt='native-official-'+profile.boss;refresh();resize();});
+  }).catch(()=>{if(!signal.aborted){actorError=true;refresh();}});
++ // Only Ghiaccio: exterior storm before defeat; calm flakes afterward. The
++ // restored corridor is a sheltered interior; show flakes through the open
++ // physical gate only. No weather layer in any other arena or building.
++ if(o.slug==='ghiaccio')import(new URL('../ghiaccio-weather-r163.mjs',base).href).then(({mountBlizzard})=>{
++  if(signal.aborted)return;
++  const weather=mountBlizzard(viewport,()=>{if(signal.aborted||!el.open||canvas.hidden)return null;const p=phase();if(p!=='aperta')return {phase:p==='prima'?'storm':'calm'};
++   if(Number(canvas.dataset.arenaApproach||0)>=.86)return {phase:'calm'};
++   if(el.dataset.arenaPortalReady!=='true'||door.hidden)return null;
++   const a=viewport.getBoundingClientRect(),b=door.getBoundingClientRect();return {phase:'calm',clip:{x:b.left-a.left+b.width*.06,y:b.top-a.top+b.height*.06,w:b.width*.88,h:b.height*.88}};
++  },{z:3,label:'arena',seed:16342});signal.addEventListener('abort',()=>weather.destroy(),{once:true});
++ }).catch(e=>console.warn('Ghiaccio: neve non caricata',e));
+  return true;
+ }
+ window.CampagnaArena=Object.freeze({open,refresh:()=>render?.(),get opened(){return !!dialog?.isConnected;}});
+--- a/dist-stage/campagna/citta/ghiaccio/motion.js
++++ b/dist-stage/campagna/citta/ghiaccio/motion.js
+@@ -1,3 +1,4 @@
++import {mountBlizzard} from '../../ghiaccio-weather-r163.mjs';
+ // Coordinates follow the 390 × 827 centre plate. The fjord extends beyond it on wide screens.
+ export function mount({app,stage,plane,weather}) {
+   const host = plane('ambiente');
+@@ -47,6 +48,7 @@
+     return {canvas,ctx:canvas.getContext('2d'),left,top,w,h,ids};
+   }
+   const sheets=[sheet(-225,58,412,177,[0,1,2,5]),sheet(301,438,302,217,[3,4,6])];
++  const snowfall=mountBlizzard(app,()=>!dead&&!paused&&!stage.hidden&&app.dataset.scena==='citta'&&!document.querySelector('dialog[open]')?{phase:weather.stable()?'calm':'storm'}:null,{z:4,label:'citta'});
+   function resize(){
+     if(dead)return;
+     wide=app.dataset.pianoLargo==='true' && app.clientWidth>stage.clientWidth+18;
+@@ -61,7 +63,7 @@
+     }
+   }
+   function paint(){
+-    const power=weather.strength(),wind=time+power*(.24*sin(time*1.27)+.1*sin(time*.63));
++    const power=weather.stable()?0:weather.strength(),wind=time+power*(.24*sin(time*1.27)+.1*sin(time*.63));
+     if(sin(time*1.48)>.92)weather.cue('ice',power);
+     for(const a of sheets){
+       const {ctx,left,top,w,h,ids}=a;
+@@ -117,9 +119,9 @@
+   document.addEventListener('visibilitychange',sync);
+   layout();
+   return {
+-    setPaused(value){paused=!!value;sync()},
++    setPaused(value){paused=!!value;snowfall.setPaused(paused);sync()},
+     destroy(){
+-      dead=true;sync();ro.disconnect();mo.disconnect();io.disconnect();
++      dead=true;snowfall.destroy();sync();ro.disconnect();mo.disconnect();io.disconnect();
+       document.removeEventListener('visibilitychange',sync);
+       reduced.removeEventListener('change',sync);
+       for(const {canvas} of sheets)canvas.remove();
+--- a/dist-stage/campagna/arene-elementali/profili.js
++++ b/dist-stage/campagna/arene-elementali/profili.js
+@@ -21,6 +21,6 @@
+  const p=profiles[slug];
+  if(!p)return null;
+  return {...p,models:[p.boss==null?null:art+'character-art-compact/boss-character-'+p.boss+'.glb',motherModel(p.mother)],airborne:airborne(p.mother),
+- bossArt:p.boss==null?null:new URL(p.boss===6?'bosses-r153/boss-6-standing-idle-r161.webp':'bosses-r153/boss-'+p.boss+'-standing.webp',import.meta.url).href,
+- portrait:p.boss==null?null:new URL('bosses-r153/boss-'+p.boss+'-portrait.webp',import.meta.url).href};
++ bossArt:p.boss==null?null:new URL(p.boss===6?'bosses-r153/boss-6-standing-idle-r161.webp':p.boss===11?'bosses-r153/boss-11-standing-human-idle-r163.webp':'bosses-r153/boss-'+p.boss+'-standing.webp',import.meta.url).href,
++ portrait:p.boss==null?null:new URL(p.boss===11?'bosses-r153/boss-11-portrait-human-r163.webp':'bosses-r153/boss-'+p.boss+'-portrait.webp',import.meta.url).href};
+ }
+--- a/dist-stage/soundscape-r81/runtime.js
++++ b/dist-stage/soundscape-r81/runtime.js
+@@ -647,26 +647,29 @@
+ const bus=(()=>{try{return window.top.__eclissiR81Bus}catch{return window.__eclissiR81Bus}})();if(!bus)return;
+ const slug=new URLSearchParams(location.search).get('c');
+ const profiles={acqua:'water',luce:'glass',ombra:'shadow',metallo:'metal',ghiaccio:'ice',vento:'wind',fuoco:'fire',terra:'earth',gravita:'gravity'};
+-const effect=profiles[slug];if(!effect)return;bus.preload(slug==='acqua'?['r86-weather-water-instabile','r86-weather-water-stabile']:['r86-weather-'+effect+'-instabile','r86-weather-'+effect+'-stabile']);
++const effect=profiles[slug];if(!effect)return;const ice=slug==='ghiaccio',snowClips=['r163-ghiaccio-bufera','r163-ghiaccio-quiete'],arena=()=>ice?document.querySelector('dialog.arena-elementare-native[open][data-territorio=ghiaccio]'):null;
++const phaseNow=()=>arena()?(arena().dataset.fase==='prima'?'instabile':'stabile'):(app.dataset.r86Weather==='stabile'?'stabile':'instabile');
++const tracks=ice?snowClips:slug==='acqua'?['r86-weather-water-instabile','r86-weather-water-stabile']:['r86-weather-'+effect+'-instabile','r86-weather-'+effect+'-stabile'];bus.preload(tracks);
+ const owner={};let dead=false,active=false,lastCue=-Infinity,phase='',timer,phaseSince=0;const stats={cues:0,loops:0};
+ const sfx=()=>{try{const p=localStorage.getItem('eclissi_volume_sfx');return p!==null&&p!==''&&Number.isFinite(Number(p))?Number(p)>0:localStorage.getItem('eclissi_muted_sfx')!=='true'}catch{return false}};
+-function visible(){try{if(dead||document.hidden||stage.hidden||app.dataset.scena!=='citta'||app.hasAttribute('data-mercato-aperto')||document.querySelector('dialog[open]'))return false;
+- let w=window;while(w!==w.top){const f=w.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"],[data-away="true"]')||!f.getBoundingClientRect().width)return false;w=w.parent;}return !w.document.hidden&&stage.getBoundingClientRect().width>0;
++function visible(){try{const a=arena(),outdoor=!stage.hidden&&app.dataset.scena==='citta'&&!app.hasAttribute('data-mercato-aperto')&&!document.querySelector('dialog[open]');if(dead||document.hidden||(!a&&!outdoor))return false;
++ let w=window;while(w!==w.top){const f=w.frameElement;if(!f||!f.isConnected||f.closest('[hidden],[inert],[aria-hidden="true"],[data-away="true"]')||!f.getBoundingClientRect().width)return false;w=w.parent;}return !w.document.hidden&&(a||stage).getBoundingClientRect().width>0;
+  }catch{return false}}
+ const valid=()=>sfx()&&visible();
+-function refresh(){const go=valid(),p=app.dataset.r86Weather==='stabile'?'stabile':'instabile';
++function refresh(){const go=valid(),p=phaseNow();
+  if(!go){if(active)bus.release(owner);active=false;phase='';return;}
+- if(!active||phase!==p){bus.release(owner);lastCue=-Infinity;phaseSince=performance.now();stats.loops+=slug==='acqua'?1:0;}
++ if(!active||phase!==p){bus.release(owner);lastCue=-Infinity;phaseSince=performance.now();stats.loops+=(slug==='acqua'||ice)?1:0;}
+  active=true;phase=p;
+  // A real, mask-bounded continuously flowing river, not a bed applied to rooms.
+- if(slug==='acqua')bus.loop(owner,'r86-weather-water-'+p,valid);
++ if(ice)bus.loop(owner,p==='stabile'?snowClips[1]:snowClips[0],()=>valid()&&phaseNow()===p);
++ else if(slug==='acqua')bus.loop(owner,'r86-weather-water-'+p,valid);
+  // R116: the wind is still present in settled weather. Natural canvas gusts remain the primary trigger;
+  // if low frame rate or reduced motion delays them indefinitely, render-independent ambient cue
+  // after 18.5 s stable / 8.5 s unstable. Reuses existing clip, level, owner, and shared throttle.
+  else if(slug==='vento'&&performance.now()-Math.max(lastCue,phaseSince)>=(p==='stabile'?18500:8500))cue({detail:{city:slug,kind:effect}});
+ }
+-function unlock(){if(valid()){bus.ensure();bus.warm(slug==='acqua'?['r86-weather-water-instabile','r86-weather-water-stabile']:['r86-weather-'+effect+'-instabile','r86-weather-'+effect+'-stabile']);refresh();}}
+-function cue(e){if(!valid()||slug==='acqua'||e.detail?.city!==slug||e.detail?.kind!==effect)return;
++function unlock(){if(valid()){bus.ensure();bus.warm(tracks);refresh();}}
++function cue(e){if(!valid()||slug==='acqua'||ice||e.detail?.city!==slug||e.detail?.kind!==effect)return;
+  const p=app.dataset.r86Weather==='stabile'?'stabile':'instabile',now=performance.now(),min=p==='stabile'?14000:5200;
+  if(now-lastCue<min)return;lastCue=now;stats.cues++;
+  const eventPhase=p;
+--- a/dist-stage/campagna/arena-luce/encounter3d.js
++++ b/dist-stage/campagna/arena-luce/encounter3d.js
+@@ -62368,7 +62368,7 @@
+     if(disposed||signal.aborted){tex.dispose();return null;}
+     tex.colorSpace=SRGBColorSpace;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+     const aspect=tex.image.width/tex.image.height,W=height*aspect,root=new Group();
+-    const ombraIdle=/boss-6-standing-idle-r161\.webp$/.test(localEncounter.bossArt);
++    const ombraIdle=/boss-(?:6-standing-idle-r161|11-standing-human-idle-r163)\.webp$/.test(localEncounter.bossArt);
+     // Tavren's authored relaxed stance stays grounded. Only the upper body
+     // shifts gently over planted feet, with no global resizing or vertical bounce.
+     const geometry=new PlaneGeometry(W,height,1,ombraIdle?32:1);
+--- a/dist-stage/campagna/arene-elementali/encounter-cpu-r3.mjs
++++ b/dist-stage/campagna/arene-elementali/encounter-cpu-r3.mjs
+@@ -67,7 +67,7 @@
+ export async function makeEncounterCPU(canvas,base,signal,{loader,Box3,Vector3,disposeAsset,installMotherDrag,airborne=false,bossArt,loadRetry},files){
+  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)throw Error('Canvas 2D personaggi non disponibile');
+  let disposed=false,layout=null,visible=true,w=0,h=0,ratio=1,sprites=[],scenes=[],lastTarget=null,motherTarget=null,angle=0,queued=0,settle=0,hdSession=null,hdPending=null,hdDrawing=false;
+- const ombraIdle=/boss-6-standing-idle-r161\.webp$/.test(bossArt||''),reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;let idleFrame=0,idleTime=0,idleLast=0;
++ const ombraIdle=/boss-(?:6-standing-idle-r161|11-standing-human-idle-r163)\.webp$/.test(bossArt||''),reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;let idleFrame=0,idleTime=0,idleLast=0;
+  function idleTick(now){idleFrame=0;if(!visible||disposed||!ombraIdle||reduced())return;if(idleLast)idleTime+=Math.min(.10,(now-idleLast)*.001);idleLast=now;draw();idleFrame=requestAnimationFrame(idleTick);}
+  function setIdle(on){cancelAnimationFrame(idleFrame);idleFrame=0;idleLast=0;if(on&&ombraIdle&&!reduced()&&!disposed)idleFrame=requestAnimationFrame(idleTick);}
+  const regionalHd=isRegionalHdMother(files[1]),rasterApi={Box3,Vector3};

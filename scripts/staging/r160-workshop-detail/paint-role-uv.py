@@ -82,9 +82,3 @@ for name,e in M.items():
   d.rounded_rectangle((cx-bw//2,cy-bh//2,cx+bw//2,cy+bh//2),radius=max(2,bw//10),fill=bg,outline=edge,width=max(2,w//512))
   s=int(.008*w);d.polygon([(cx,cy-s),(cx+s,cy),(cx,cy+s),(cx-s,cy)],fill=edge);d.polygon([(cx,cy-s//2),(cx+s//2,cy),(cx,cy+s//2),(cx-s//2,cy)],fill=bg)
  result.save(R/(role+'-'+stem+'_detail.png'))
-if role=='workshop-fuoco-support':
- # Tile of genuine source blonde fibres for the repaired native bun shell.
- from PIL import ImageOps
- im=Image.open(R/'f004_head_color.tga').convert('RGB');w,h=im.size
- im=im.crop((int(.80*w),int(.755*h),int(.90*w),int(.845*h)))
- tile=Image.new('RGB',(im.width*2,im.height*2));tile.paste(im,(0,0));tile.paste(ImageOps.mirror(im),(im.width,0));tile.paste(ImageOps.flip(im),(0,im.height));tile.paste(ImageOps.flip(ImageOps.mirror(im)),(im.width,im.height));tile.save(R/'f004_bun_tile.png')

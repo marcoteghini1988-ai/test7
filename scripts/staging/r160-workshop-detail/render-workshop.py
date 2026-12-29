@@ -46,7 +46,7 @@ for mat in skin.data.materials:
  name=mat.name.split('.')[0]; nodes=mat.node_tree.nodes; links=mat.node_tree.links; p=nodes.get('Principled BSDF')
  for n in list(nodes):
   if n!=p and n.type!='OUTPUT_MATERIAL':nodes.remove(n)
- color=nodes.new('ShaderNodeTexImage');authored=A/(name+'_ombra_detail.png' if role.startswith('workshop-ombra-') else role+'-'+name+'_detail.png');color.image=bpy.data.images.load(str(authored if authored.exists() else A/(name+'_color.tga')),check_existing=True);color.image.colorspace_settings.name='sRGB';color.interpolation='Linear';links.new(color.outputs['Color'],p.inputs['Base Color'])
+ color=nodes.new('ShaderNodeTexImage');authored=A/(name+'_ombra_detail.png' if role.startswith('workshop-ombra-') else role+'-'+name+'_detail.png');color.image=bpy.data.images.load(str(A/'f004-opacity-native-repaired.png' if role=='workshop-fuoco-support' and name=='f004_opacity' else A/'f004-head-native-repaired.png' if role=='workshop-fuoco-support' and name=='f004_head' else authored if authored.exists() else A/(name+'_color.tga')),check_existing=True);color.image.colorspace_settings.name='sRGB';color.interpolation='Linear';links.new(color.outputs['Color'],p.inputs['Base Color'])
  p.inputs['Roughness'].default_value=.72 if name.endswith('_head') else .84 if name.endswith('_opacity') else .71;p.inputs['Specular IOR Level'].default_value=.20 if name.endswith('_head') else .12 if name.endswith('_opacity') else .25
  if name.endswith('_head'):
   p.inputs['Subsurface Weight'].default_value=.055;p.inputs['Subsurface Scale'].default_value=.008
@@ -55,7 +55,7 @@ for mat in skin.data.materials:
   # Native M002 short hair is already fully textured on the scalp. Its obsolete
   # auxiliary hair cards carry hard black edge ribbons; omitting only that layer
   # restores the same identity and naturally textured short-hair silhouette.
-  if name in ('m002_opacity','m006_opacity','f004_opacity'):p.inputs['Alpha'].default_value=0.
+  if name in ('m002_opacity','m006_opacity'):p.inputs['Alpha'].default_value=0.
   else:links.new(color.outputs['Alpha'],p.inputs['Alpha'])
   if profile.get('hairTint'):
    shade=nodes.new('ShaderNodeVectorMath');shade.operation='MULTIPLY';links.new(color.outputs['Color'],shade.inputs[0]);shade.inputs[1].default_value=tuple(profile['hairTint']);links.new(shade.outputs[0],p.inputs['Base Color'])
@@ -111,45 +111,6 @@ for mat in skin.data.materials:
  if p.inputs['Normal'].is_linked:
   original=p.inputs['Normal'].links[0].from_socket;links.new(original,bump.inputs['Normal'])
  links.new(bump.outputs['Normal'],p.inputs['Normal'])
-# The F004 bun is part of the original weighted head mesh, but the original UV
-# gutter maps a hard black ribbon across its curved surface. Keep native topology
-# and hairstyle; assign only the bun rest-space faces a coherent hair-fibre material.
-if role=='workshop-fuoco-support':
- hairMat=bpy.data.materials.new('F004 native bun hair fibres');hairMat.use_nodes=True
- ns=hairMat.node_tree.nodes;ls=hairMat.node_tree.links;bs=ns.get('Principled BSDF')
- bs.inputs['Roughness'].default_value=.78;bs.inputs['Specular IOR Level'].default_value=.20
- tex=ns.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=170;tex.inputs['Detail'].default_value=3.0
- uv=ns.new('ShaderNodeTexCoord');ls.new(uv.outputs['Generated'],tex.inputs['Vector'])
- ramp=ns.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].position=.15;ramp.color_ramp.elements[0].color=(.27,.15,.06,1);ramp.color_ramp.elements[1].position=.85;ramp.color_ramp.elements[1].color=(.62,.45,.22,1)
- ls.new(tex.outputs['Fac'],ramp.inputs[0])
- image=ns.new('ShaderNodeTexImage');image.image=bpy.data.images.load(str(A/'f004_bun_tile.png'),check_existing=True);image.image.colorspace_settings.name='sRGB';ls.new(uv.outputs['UV'],image.inputs['Vector'])
- mix=ns.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=.16;ls.new(image.outputs['Color'],mix.inputs[1]);ls.new(ramp.outputs['Color'],mix.inputs[2]);ls.new(mix.outputs[0],bs.inputs['Base Color'])
- bump=ns.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.22;bump.inputs['Distance'].default_value=.0008;ls.new(tex.outputs['Fac'],bump.inputs['Height']);ls.new(bump.outputs['Normal'],bs.inputs['Normal'])
- # Reconstruct only the tiny bun shell, preserving exact native role face and rest location.
- import bmesh
- bm=bmesh.new();bm.from_mesh(skin.data)
- delete=[]
- for face in bm.faces:
-  mat=skin.data.materials[face.material_index];v=skin.matrix_world@face.calc_center_median()
-  if mat.name.split('.')[0]=='f004_opacity' or (mat.name.split('.')[0]=='f004_head' and v.y>.09 and v.z>1.63):delete.append(face)
- bmesh.ops.delete(bm,geom=delete,context='FACES');bm.to_mesh(skin.data);bm.free();skin.data.update()
- # Native-rest tied hair knot: coiled hair tube and compact core, not a featureless sphere.
- bpy.ops.mesh.primitive_torus_add(major_segments=64,minor_segments=20,location=(-.006,.145,1.692),rotation=(math.pi/2,0,0),major_radius=.032,minor_radius=.025)
- bun=bpy.context.object;bun.name='Native rest coiled bun'
- for v in bun.data.vertices:
-  p=v.co;phi=math.atan2(p.y,p.x);rad=1+.082*math.sin(5*phi+.8);p.x*=rad*.97;p.y*=rad*.86;p.z*=.96
- for layer in bun.data.uv_layers:layer.name=skin.data.uv_layers.active.name
- bun.data.materials.append(hairMat)
- for poly in bun.data.polygons:poly.use_smooth=True
- bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=20,radius=1,location=(-.006,.142,1.691))
- knot=bpy.context.object;knot.name='Clipped bun core'
- for v in knot.data.vertices:v.co.x*=.022;v.co.y*=.027;v.co.z*=.021
- for layer in knot.data.uv_layers:layer.name=skin.data.uv_layers.active.name
- knot.data.materials.append(hairMat)
- for poly in knot.data.polygons:poly.use_smooth=True
- bpy.ops.object.select_all(action='DESELECT');bun.select_set(True);knot.select_set(True);bpy.context.view_layer.objects.active=bun;bpy.ops.object.join()
- vg=bun.vertex_groups.new(name='Bip01 Head');vg.add(list(range(len(bun.data.vertices))),1.0,'REPLACE')
- bpy.ops.object.select_all(action='DESELECT');skin.select_set(True);bun.select_set(True);bpy.context.view_layer.objects.active=skin;bpy.ops.object.join()
 # The chosen female source wears fashion heels; shape the existing low boot sole into a
 # stable working sole in rest space once. All vertex weights remain original.
 if female and fbx in ('Female_Adult_07',):
@@ -174,7 +135,7 @@ for o in [target,skin]:
  mw=o.matrix_world.copy();o.parent=rig;o.matrix_world=mw
 # no animation scaling
 for b in target.pose.bones:b.rotation_mode='QUATERNION';b.location=(0,0,0);b.scale=(1,1,1)
-scene.render.engine='CYCLES';scene.render.use_persistent_data=True;scene.cycles.samples=32;scene.cycles.use_denoising=False;scene.cycles.max_bounces=3;scene.cycles.transparent_max_bounces=6
+scene.render.engine='CYCLES';scene.render.use_persistent_data=True;scene.cycles.samples=32;scene.cycles.use_denoising=False;scene.cycles.max_bounces=6 if role=='workshop-fuoco-support' else 3;scene.cycles.transparent_max_bounces=48 if role=='workshop-fuoco-support' else 6
 scene.render.resolution_x=504;scene.render.resolution_y=672;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGBA';scene.render.film_transparent=True;scene.view_settings.view_transform='AgX'
 world=bpy.data.worlds.new('Tidal workshop ambient');scene.world=world;world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(.34,.32,.43,1);world.node_tree.nodes['Background'].inputs[1].default_value=.75

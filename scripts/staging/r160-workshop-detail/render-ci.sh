@@ -8,6 +8,7 @@ cat /tmp/native.00 /tmp/native.01 /tmp/native.02 >rocket/native.glb
 echo 'e11a8aa1b3561da04b9c403c4685ada8dd7f4215fca348b76b1758bb281f2e34  rocket/native.glb' | sha256sum -c
 python fetch-models.py $(python -c 'import json,sys;p=json.load(open("profiles.json"))[sys.argv[1]];print(p["model"],p.get("headModel",""))' "$role")
 python paint-role-uv.py "$role"
+if [ "$role" = workshop-fuoco-support ]; then python repair-f004-uv.py; fi
 script=render-workshop.py
 case "$role" in workshop-luce-*) script=render-luce.py;; esac
 blender -b -t 4 --python "$script" -- "$role" all >render.log 2>&1 || { tail -100 render.log;exit 1; }

@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-29",
   "physicalPhone": false,
-  "nativeDpr2Passed": 16,
+  "nativeDpr2Passed": 20,
   "cities": {
     "ombra": {
       "candidate": "ae5ac0810f410e16d54563941265aa61489f0c9d",
@@ -773,6 +773,208 @@
               "pageErrors": []
             }
           ]
+        }
+      ]
+    },
+    "fuoco": {
+      "candidate": "43d1d8d9787cb521cb33cb01d57870b913cf2cc0",
+      "run": 52479827182,
+      "status": "PASS",
+      "reviewed": true,
+      "devices": [
+        {
+          "width": 393,
+          "height": 852,
+          "dpr": 2,
+          "artifactId": 18127766608,
+          "status": "PASS",
+          "guideAndCatalog": true,
+          "actors": [
+            {
+              "side": "support",
+              "sampledFrames": 97,
+              "phases": [
+                "banco",
+                "giro",
+                "passaggio"
+              ],
+              "contacts": 2,
+              "pageWaitMotionRange": [
+                0,
+                0
+              ],
+              "decodedPeak": 72048640,
+              "hiddenDecodedPeak": 0,
+              "pageErrors": []
+            },
+            {
+              "side": "mother",
+              "sampledFrames": 94,
+              "phases": [
+                "banco",
+                "giro",
+                "passaggio"
+              ],
+              "contacts": 2,
+              "pageWaitMotionRange": [
+                4,
+                4
+              ],
+              "decodedPeak": 75677696,
+              "hiddenDecodedPeak": 0,
+              "pageErrors": []
+            }
+          ]
+        },
+        {
+          "width": 720,
+          "height": 920,
+          "dpr": 2,
+          "artifactId": 18127766848,
+          "status": "PASS",
+          "guideAndCatalog": true,
+          "actors": [
+            {
+              "side": "support",
+              "sampledFrames": 114,
+              "phases": [
+                "banco",
+                "giro",
+                "passaggio"
+              ],
+              "contacts": 2,
+              "pageWaitMotionRange": [
+                0,
+                0
+              ],
+              "decodedPeak": 71098368,
+              "hiddenDecodedPeak": 0,
+              "pageErrors": []
+            },
+            {
+              "side": "mother",
+              "sampledFrames": 114,
+              "phases": [
+                "banco",
+                "giro",
+                "passaggio"
+              ],
+              "contacts": 2,
+              "pageWaitMotionRange": [
+                4,
+                4
+              ],
+              "decodedPeak": 71933952,
+              "hiddenDecodedPeak": 0,
+              "pageErrors": []
+            }
+          ]
+        }
+      ]
+    },
+    "acqua": {
+      "candidate": "a920681317f34be735259242f0fa655e1cfb2f21",
+      "run": 52479946066,
+      "status": "PASS",
+      "reviewed": true,
+      "devices": [
+        {
+          "width": 393,
+          "height": 852,
+          "dpr": 2,
+          "artifactId": 18128026068,
+          "status": "PASS",
+          "guideAndCatalog": true,
+          "actors": [
+            {
+              "side": "support",
+              "sampledFrames": 80,
+              "phases": [
+                "banco",
+                "giro",
+                "passaggio"
+              ],
+              "contacts": 2,
+              "pageWaitMotionRange": [
+                0,
+                0
+              ],
+              "decodedPeak": 70868992,
+              "hiddenDecodedPeak": 0,
+              "pageErrors": []
+            },
+            {
+              "side": "mother",
+              "sampledFrames": 80,
+              "phases": [
+                "banco",
+                "giro",
+                "passaggio"
+              ],
+              "contacts": 2,
+              "pageWaitMotionRange": [
+                3,
+                3
+              ],
+              "decodedPeak": 71114752,
+              "hiddenDecodedPeak": 0,
+              "pageErrors": []
+            }
+          ],
+          "nativeWarm": {
+            "promise": true,
+            "decodedLegacy": false,
+            "compressedPending": 0
+          }
+        },
+        {
+          "width": 720,
+          "height": 920,
+          "dpr": 2,
+          "artifactId": 18128016370,
+          "status": "PASS",
+          "guideAndCatalog": true,
+          "actors": [
+            {
+              "side": "support",
+              "sampledFrames": 96,
+              "phases": [
+                "banco",
+                "giro",
+                "passaggio"
+              ],
+              "contacts": 2,
+              "pageWaitMotionRange": [
+                0,
+                0
+              ],
+              "decodedPeak": 70991872,
+              "hiddenDecodedPeak": 0,
+              "pageErrors": []
+            },
+            {
+              "side": "mother",
+              "sampledFrames": 94,
+              "phases": [
+                "banco",
+                "giro",
+                "passaggio"
+              ],
+              "contacts": 2,
+              "pageWaitMotionRange": [
+                4,
+                4
+              ],
+              "decodedPeak": 71114752,
+              "hiddenDecodedPeak": 0,
+              "pageErrors": []
+            }
+          ],
+          "nativeWarm": {
+            "promise": true,
+            "decodedLegacy": false,
+            "compressedPending": 0
+          }
         }
       ]
     }
