@@ -25,7 +25,9 @@ const css=`
 .r163-wheel-strip span{opacity:.52;font-size:.62em}.r163-wheel-strip strong{font:inherit;}
 .r163-dismiss{display:inline-flex!important;justify-content:center;align-items:center;min-height:44px!important;padding:6px 17px!important;color:#fff5da!important;background:radial-gradient(ellipse at top,#348d7b,#0d6258 54%,#12363b)!important;border:1px solid #d5b571!important;border-radius:22px!important;box-shadow:0 .2rem .32rem #0008!important;font:650 .9rem/1.1 system-ui!important;pointer-events:auto!important;cursor:pointer!important;}
 .r163-lock-view[data-phase=opening] .r163-dismiss,.r163-lock-view[data-phase=opening] .r163-wheel{pointer-events:none!important}
-.r163-lock-view[data-phase=opening] .r163-dismiss{opacity:0}
+.r163-inspecting-lock .r163-scene-lock{visibility:hidden!important}
+.r163-lock-view:not([data-phase=closed]) :is(.r163-lock-title,.r163-lock-clues,.r163-lock-guide,.r163-dismiss){visibility:hidden!important;pointer-events:none!important}
+.r163-lock-view:not([data-phase=closed]) .r163-wheel{pointer-events:none!important}
 @media(max-height:600px){.r163-assembly{width:min(56vw,200px,36vh)}.r163-lock-view{gap:4px}}
 `;
 function styles(){if(document.getElementById('r163-lock-style'))return;const s=el('style');s.id='r163-lock-style';s.textContent=css;document.head.append(s)}
@@ -39,7 +41,7 @@ export function mountCombination({panel,root,letters,code,ready,active=()=>true,
  const close=el('button','r163-dismiss','Torna alla stanza');close.type='button';close.onclick=()=>{if(!opening){dispose();onCancel?.()}};
  const wheels=[],strips=[];let opening=false,disposed=false,checkTimer=0;
  const connected=()=>!disposed&&panel.contains(view)&&panel.isConnected&&!panel.hidden&&active();
- function dispose(){if(disposed)return;disposed=true;clearTimeout(checkTimer);observer.disconnect();root.removeEventListener('cancel',preventCancel,true);panel.classList.remove('r163-lock-panel');}
+ function dispose(){if(disposed)return;disposed=true;clearTimeout(checkTimer);observer.disconnect();root.removeEventListener('cancel',preventCancel,true);panel.classList.remove('r163-lock-panel');root.classList.remove('r163-inspecting-lock');}
  function preventCancel(e){if(opening){e.preventDefault();e.stopImmediatePropagation()}}
  root.addEventListener('cancel',preventCancel,true);
  const observer=new MutationObserver(()=>{if(!panel.contains(view)||panel.hidden)dispose()});observer.observe(panel,{attributes:true,attributeFilter:['hidden'],childList:true});
@@ -69,5 +71,5 @@ export function mountCombination({panel,root,letters,code,ready,active=()=>true,
   wheel.onkeydown=e=>{if(opening)return;if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();rotate(i,e.key==='ArrowDown'?1:-1)}else if(/^[a-z]$/i.test(e.key)&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();rotate(i,A.indexOf(e.key.toUpperCase())-values[i]);}};
   wheel.addEventListener('wheel',e=>{if(opening)return;e.preventDefault();rotate(i,e.deltaY>0?1:-1)},{passive:false});
  }
- view.append(title,clues,guide,assembly,status,close);panel.replaceChildren(view);panel.classList.add('r163-lock-panel');panel.style.removeProperty('visibility');return true;
+ view.append(title,clues,guide,assembly,status,close);panel.replaceChildren(view);panel.classList.add('r163-lock-panel');root.classList.add('r163-inspecting-lock');panel.style.removeProperty('visibility');return true;
 }
