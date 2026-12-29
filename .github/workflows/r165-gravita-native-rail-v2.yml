@@ -1,0 +1,37 @@
+name: R165 Gravity Central genuine alpha rail native Android Fold
+on:
+  push:
+    branches: [qa/r165-gravita-native-rail-v2]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /qa/r165-gravita-native-rail-v2/
+            /dist-stage/asset-map.json
+            /dist-stage/campagna/centrali/r134-crew.mjs
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          set -eux
+          mkdir -p overlay/campagna/centrali
+          cp dist-stage/asset-map.json overlay/
+          cp dist-stage/campagna/centrali/r134-crew.mjs overlay/campagna/centrali/
+          QA_BASE=7105d7b5deec231b518bac8b1d0fd32c28a3e2b0 R158_WIDTH=${{ matrix.width }} R158_CITY=gravita node qa/r165-gravita-native-rail-v2/qa-native.mjs overlay evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r165-gravita-rail-v2-${{ matrix.width }}
+          path: evidence
