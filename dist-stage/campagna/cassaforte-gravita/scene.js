@@ -147,7 +147,10 @@ function open({onClose,eco,onUpdate}={}){
  // Older preview receipts were limited to six approved cards and a placeholder. Replace them when opened again; they never granted inventory.
  
  if(!['trovato','usato'].includes(localStorage.getItem(Key))||receipts[1]?.preview||/anteprima|preview|nessun accredito/i.test(receipts[1]?.note||'')||receipts[1]?.cards?.some(c=>!c.id||c.reserved))delete receipts[1];
+ const settled=i=>receipts[i]?.ok===true&&!receipts[i].preview&&!/anteprima|preview|nessun accredito/i.test(String(receipts[i].note||''))&&!receipts[i].cards?.some(c=>!c.id||c.reserved);
  const remember=(i,r)=>{receipts[i]=r;localStorage.setItem(RK,JSON.stringify(receipts));};
+ for(let i=0;i<4;i++){if(settled(i))st[i]=3;}
+
  const d=n('dialog','cc-scena gv-scena');d.id='cassaforte-gravita';d.setAttribute('aria-label','Cassaforte a blocchi');
  const world=n('div','cc-world'),rail=n('div','cc-rail'),hdr=n('header','cc-top'),exit=b('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML=icon;world.append(rail);
  const subtitle=n('small','cc-sala'),status=n('p','cc-status');status.setAttribute('role','status');hdr.append(exit,n('h2','','Cassaforte a blocchi'),subtitle);
@@ -166,12 +169,12 @@ function open({onClose,eco,onUpdate}={}){
  };
  function refresh(){
   window.__eclissiR134Guides?.enter(d,'gravita',index,steps[index]?.el.querySelector('.gv-frame'));d.dataset.room=String(index+1);subtitle.textContent=rooms[index];rail.style.setProperty('--shift',(-100*index)+'%');for(const [i,s] of steps.entries()){
-  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0||(i===1&&!specialAvailable());s.seat.disabled=busy||st[i]>=1||(i===1&&!specialAvailable());s.seat.hidden=st[i]>=2;s.cart.hidden=st[i]<2;s.cart.disabled=busy||st[i]<2;s.foil.hidden=i!==1||st[i]<3;s.foil.disabled=busy;
+  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0||(i===1&&!specialAvailable());s.seat.disabled=busy||st[i]>=1||(i===1&&!specialAvailable());s.seat.hidden=st[i]>=2;s.cart.hidden=st[i]<2;s.cart.disabled=busy||st[i]<2||settled(i);s.foil.hidden=i!==1||st[i]<3||settled(i);s.foil.disabled=busy||settled(i);
   r174Sync(s.cart,st[i]>=3);
-  s.seat.setAttribute('aria-label',st[i]===1?'Meccanismo in movimento':'Inserisci il frammento');s.cart.setAttribute('aria-label',st[i]>=3?'Rivedi ricompensa':'Apri il baule');
+  s.seat.setAttribute('aria-label',st[i]===1?'Meccanismo in movimento':'Inserisci il frammento');s.cart.setAttribute('aria-label',settled(i)?'Baule vuoto':st[i]>=3?'Completa la consegna':'Apri il baule');s.el.dataset.r196Settled=String(settled(i));
   }
   [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;});
-  say(busy?'Meccanismo in movimento.':st[index]===0?(index===1?(!specialAvailable()?'Recupera il frammento speciale in Cantiere delle Masse Erranti.':'Trascina il frammento speciale Gravità nel volantino in bronzo.'):'Trascina un frammento Gravità nel volantino in bronzo.') :st[index]===1?'Il frammento è inserito. Il meccanismo si avvia.':st[index]===2?'Tocca il baule per aprirlo.':index===1?'Tocca il pacchetto per aprirlo.':'Tocca il baule per rivedere il premio.');
+  say(settled(index)?'Baule vuoto. Premio ricevuto.':busy?'Meccanismo in movimento.':st[index]===0?(index===1?(!specialAvailable()?'Recupera il frammento speciale in Cantiere delle Masse Erranti.':'Trascina il frammento speciale Gravità nel volantino in bronzo.'):'Trascina un frammento Gravità nel volantino in bronzo.') :st[index]===1?'Il frammento è inserito. Il meccanismo si avvia.':st[index]===2?'Tocca il baule per aprirlo.':index===1?'Tocca il pacchetto per aprirlo.':'Tocca il baule per completare la consegna.');
   // R3: avvio automatico dopo innesto (anche per un salvataggio precedente).
   if(!dead&&!busy&&st[index]===1&&(index!==3||central()))turn(index);
  }
@@ -211,6 +214,11 @@ function open({onClose,eco,onUpdate}={}){
    removePack();overlay.hidden=true;overlay.replaceChildren();const host=n('section','f1-room cc-native-pack');host.setAttribute('open','');d.append(host);packHost=host;return host;
  }
  function nativeDone(cls,txt,fn){const ctl=b('jade-key '+cls,txt,txt);ctl.onclick=fn;return ctl;}
+ function finishButton(display){
+   const done=nativeDone('f1-done','Fatto',()=>{window.EclissiRewardFx?.finishReceipt?.(display,hide)??hide();});
+   done.dataset.r80Manual='true';return done;
+ }
+
  function nativeResources(result,at){
    const host=nativeHost();mode='receipt';host.dataset.presentation='receipt';
    const display=label(create('section','f1-resources'), 'Premi del baule');
@@ -235,15 +243,25 @@ function open({onClose,eco,onUpdate}={}){
     value.textContent='+'+n;caption.textContent=name;li.append(figure,value,caption);stack.append(li);
    }
    const note=create('p','f1-receipt-note');note.textContent=result.already?'Già riscattati':'Premi ricevuti';
-   const footer=create('div','f1-prize-footer');footer.append(nativeDone('f1-replay','Rivedi premi',()=>nativeResources({...result,already:true},at)),nativeDone('f1-done','Fatto',hide));
+   const footer=create('div','f1-prize-footer');footer.append(finishButton(display));
    display.append(stack,note);if(result.note&&(result.credit<result.nominalCredits||result.energy<result.nominalEnergy))display.append(create('p','cc-native-note',result.note));display.append(footer);host.append(display);footer.lastChild.focus({preventScroll:true});
  }
- function currentFace(cls,id,path){
-   const el=create('span',cls+' gv-native-face');
-   if(id&&frameElement?.gravitaWallet?.mountFace?.(el,id,path))return el;
-   return im(cls,path);
+ function currentFace(cls,id){
+   const el=create('span',cls+' gv-native-face r197-card-face-host');
+   // The front remains a single face: the existing card CSS manages the
+   // turn, while this native host occupies exactly the old image rectangle.
+   if(cls==='f1-card-front')Object.assign(el.style,{position:'absolute',inset:'0',width:'100%',height:'100%',display:'block',transition:'transform 330ms cubic-bezier(.21,.82,.22,1), opacity 150ms ease',backfaceVisibility:'hidden',filter:'drop-shadow(0 3px 4px #000b)'});
+   else Object.assign(el.style,{display:'block',width:'min(390px,100%,calc((100dvh - 140px) * .666667))',height:'auto',aspectRatio:'2 / 3',maxHeight:'100%',minHeight:'0',filter:'drop-shadow(0 6px 14px #000b)'});
+
+   el.dataset.cardId=id||'';
+   // Render the canonical owned card with the exact native Shop face. Never
+   // use the legacy art URL from a receipt as a substitute for the real card.
+   const bridge=window.frameElement?.r197RewardFace;
+   if(id&&bridge?.canFace?.(id)&&bridge?.mountFace?.(el,id))return el;
+   el.dataset.r197Unavailable='true';el.textContent='Carta non disponibile';el.setAttribute('role','status');Object.assign(el.style,{display:'grid',placeItems:'center',background:'#17252c',color:'#ffe4b2',fontSize:'12px'});
+   return el;
  }
- function nativeCards(result,at=1){
+  function nativeCards(result,at=1){
    const host=nativeHost();mode='receipt';host.dataset.presentation='receipt';const list=result.cards||[],single=list.length===1;
    const display=label(create('section','f1-sample'+(single?' f1-single-receipt':'')),single?'Carta del baule':'Sette carte Gravità del pacchetto');
    display.dataset.r80Delivery=result.already?'replay':(result.preview||/anteprima|preview/i.test(String(result.note||'')))?'preview':'earned';
@@ -252,8 +270,8 @@ function open({onClose,eco,onUpdate}={}){
    const updateGuide=()=>{guide.textContent=single||count===list.length?'Tocca una carta per esaminarla':'Tocca una carta coperta · '+count+'/'+list.length;};
    updateGuide();
    for(const [i,{id,name,rarity,path,reserved}] of list.entries()){
-     const card=makeButton('f1-card',single?'Esamina · '+name+' · '+rarity:'Volta carta '+(i+1));card.dataset.rarity=rarity;card.dataset.girata=String(single);card.style.setProperty('--stamp',i);if(single)card.disabled=true;
-     const front=reserved?create('div','f1-card-front cc-native-reserved','Posto leggendario riservato'):currentFace('f1-card-front',id,path);
+     const card=makeButton('f1-card',single?'Esamina · '+name+' · '+rarity:'Volta carta '+(i+1));card.dataset.cardId=id||'';card.dataset.rarity=rarity;card.dataset.girata=String(single);card.style.setProperty('--stamp',i);if(single)card.disabled=true;
+     const front=currentFace('f1-card-front',reserved?null:id);
      const back=im('f1-card-back',publicArt('deck-backs/neutral_starter.png'));if(!reserved)front.fetchPriority='high';back.fetchPriority='high';
      const words=create('span','f1-card-caption');words.textContent=name+' · '+rarity;words.hidden=!single;
      front.addEventListener('error',()=>{card.dataset.errore='true';words.hidden=false;},{once:true});
@@ -262,7 +280,7 @@ function open({onClose,eco,onUpdate}={}){
        if(card.dataset.girata==='true'){
          if(reserved)return;
          closePackInspect();
-         const panel=label(create('section','f1-inspect'),'Esamina · '+name),full=currentFace('f1-inspect-card',id,path);full.alt=name+' · '+rarity;
+         const panel=label(create('section','f1-inspect'),'Esamina · '+name),full=currentFace('f1-inspect-card',id);full.setAttribute('aria-label',name+' · '+rarity);
          const done=nativeDone('f1-done','Fatto',closePackInspect);
          panel.addEventListener('click',e=>{if(e.target===panel)closePackInspect();});
          panel.append(full,done);host.append(panel);packInspect={panel,source:card};done.focus({preventScroll:true});return;
@@ -271,11 +289,11 @@ function open({onClose,eco,onUpdate}={}){
      });
      grid.append(card);
    }
-   const footer=create('div','f1-prize-footer');footer.append(nativeDone('f1-replay','Rivedi premi',()=>{removePack();mode='';if(single)nativeCards({...result,already:true},at);else openPack();}),nativeDone('f1-done','Fatto',hide));
+   const footer=create('div','f1-prize-footer');footer.append(finishButton(display));
    display.append(caption,grid,guide,create('p','cc-native-note',result.note||''),footer);host.append(display);if(single){const one=grid.querySelector('button');setTimeout(()=>{if(one?.isConnected){one.disabled=false;one.focus({preventScroll:true});}},reduced.matches?30:580);}else grid.querySelector('button')?.focus({preventScroll:true});
  }
  function openPack(){
-   if(mode||busy||st[1]<2)return;mode='pack';const host=nativeHost();host.dataset.presentation='unbox';
+   if(mode||busy||st[1]<2||settled(1))return;mode='pack';const host=nativeHost();host.dataset.presentation='unbox';
    const box=label(create('section','f1-unbox unboxing'),'Apertura pacchetto Gravità');box.dataset.stage='sealed';
    box.style.setProperty('--back','url("'+publicArt('deck-backs/neutral_starter.png')+'")');
    const pack=create('div','slipcase'),skin=im('foil',packet()),tray=create('div','inner-tray'),hint=create('footer');
@@ -311,9 +329,9 @@ function open({onClose,eco,onUpdate}={}){
     const seal=control(true,()=>{tamper.remove();box.dataset.stage='tray';if(!window.EclissiRewardFx)sound('incastra');
       const pull=control(false,()=>{pack.dataset.away='true';pull.disabled=true;hint.textContent='Preparazione delle sette carte…';cancel.disabled=true;
        setTimeout(async()=>{if(dead||packHost!==host)return;
-        d.dataset.r160Settling='true';let r;try{r=receipts[1]?{...receipts[1],already:true}:await reward(1);}catch{r={ok:false};}finally{delete d.dataset.r160Settling;}if(dead||packHost!==host)return;
+        d.dataset.r160Settling='true';let r;try{r=await reward(1);}catch{r={ok:false};}finally{delete d.dataset.r160Settling;}if(dead||packHost!==host)return;
         if(!r?.ok){cancel.disabled=false;hint.textContent=r?.reason==='legendary_pending'?'La ricompensa esclusiva è in preparazione. Il baule resta disponibile.':'Le carte non sono disponibili; chiudi e riprova.';return;}
-        remember(1,r);st[1]=3;save();refresh();nativeCards(r);
+        remember(1,r);st[1]=3;save();refresh();if(r.already){hide();return;}nativeCards(r);
        },reduced.matches?30:450);
       });
       tray.append(pull);pull.focus({preventScroll:true});
@@ -321,7 +339,7 @@ function open({onClose,eco,onUpdate}={}){
     tamper.append(seal);pack.append(tamper);seal.focus({preventScroll:true});
  }
 
- async function claim(i){if(busy||mode||i!==index||st[i]<2)return;if(i===1&&st[i]>=3){openPack();return}if(receipts[i]){receipt({...receipts[i],already:true},i);return}busy=true;steps[i].el.dataset.motion='open';if(!window.EclissiRewardFx?.chestOpen('gravita'))sound('apre');const opened=await r174Open(steps[i].cart,reduced.matches,()=>!dead);if(dead)return;if(!opened){busy=false;delete steps[i].el.dataset.motion;refresh();say('Baule non disponibile. Riprova.');return}st[i]=3;save();refresh();delete steps[i].el.dataset.motion;if(i===1){busy=false;refresh();const el=steps[i].el;el.dataset.motion='pack';window.EclissiRewardFx?.play('reveal');say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}busy=false;if(!r?.ok){st[i]=2;save();refresh();say('Premio non disponibile. Riprova.');return}refresh();remember(i,r);onUpdate?.();receipt(r,i);}
+ async function claim(i){if(busy||mode||i!==index||st[i]<2||settled(i))return;if(i===1&&st[i]>=3){openPack();return}busy=true;steps[i].el.dataset.motion='open';if(!window.EclissiRewardFx?.chestOpen('gravita'))sound('apre');const opened=await r174Open(steps[i].cart,reduced.matches,()=>!dead);if(dead)return;if(!opened){busy=false;delete steps[i].el.dataset.motion;refresh();say('Baule non disponibile. Riprova.');return}st[i]=3;save();refresh();delete steps[i].el.dataset.motion;if(i===1){busy=false;refresh();const el=steps[i].el;el.dataset.motion='pack';window.EclissiRewardFx?.play('reveal');say('Tocca il pacchetto per aprirlo.');setTimeout(()=>{if(el.dataset.motion==='pack')delete el.dataset.motion;},850);return}let r;try{r=await reward(i)}catch{r={ok:false}}busy=false;if(!r?.ok){st[i]=2;save();refresh();say('Premio non disponibile. Riprova.');return}remember(i,r);refresh();onUpdate?.();if(!r.already)receipt(r,i);}
  for(let i=0;i<4;i++){const el=n('div','cc-pane gv-pane'),frame=n('div','gv-frame'),photo=im('gv-photo',art('sala-'+(i+1))),door=im('gv-r10-metal',art('rotore-r10')),track=n('div','gv-door-track'),seat=b('gv-seat','Inserisci il frammento'),key=b('gv-key','Frammento '+(i===1?'speciale':'comune')),cart=b('gv-cart','Apri il baule'),foil=b('gv-foil','Apri il pacchetto');
   /* R10: projected key-and-rotor */
   const fragment=art((i===1?'frammento-speciale':'frammento-comune')+'-r10');

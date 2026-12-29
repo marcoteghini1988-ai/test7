@@ -43,13 +43,13 @@ const B={
  torre:{nome:'Torre d’osservazione',x:66.6,y:22.45,w:16.5,info:'Sulla piazzola della cresta, in fondo al sentiero. Dalla finestra si può osservare il panorama di Fulmine.'},
  hangar:{nome:'Officina di Fulmine',x:74,y:32.7,w:29,info:'Due postazioni separate per Madre e Supporto. Le lavorazioni disponibili sono di collaudo.'},
  shop:{nome:'Shop',x:24.6,y:42,w:28,info:'Pacchetti, carte singole, mazzi e scambi. Gli acquisti usano i crediti prodotti dalla Centrale di Fulmine.'},
- serrature:{nome:'Edificio delle quattro serrature',x:78,y:45.7,w:24,info:'Tre serrature usano frammenti comuni. L’ultima richiede il frammento speciale a due punte.'},
+ serrature:{nome:'Edificio delle quattro serrature',x:78,y:43.9,w:24,info:'Tre serrature usano frammenti comuni. L’ultima richiede il frammento speciale a due punte.'},
  recupero:{nome:'Stanza delle decisioni',x:19,y:52,w:20,info:'L’interno è visitabile dopo il restauro.'},
  arena:{nome:'Arena di Voltillery',x:46.5,y:66.8,w:75,info:'Qui ti attende Soreno Nerqavol. In collaudo puoi visitare senza duellare.'}
 };
 let stato=R.create(),sel=null,scene='citta',openFrom=null,detail=null;
 const dialoghi=window.FulmineDialoghi,vol=window.VolteraEconomia;
-const ponte=window.CampagnaPonte;const exteriorPaused=()=>dialoghi?.exteriorPaused===true;const stageInspection=()=>window.__eclissiStageStorage===true&&window.parent!==window&&ponte?.active===true;let sessionBossReward=false;
+const ponte=window.CampagnaPonte;const exteriorPaused=()=>dialoghi?.exteriorPaused===true;let sessionBossReward=false;
 function economiaFulmine(){
  const balance={get:()=>stato.crediti,set:v=>{stato.crediti=v}};
  const e=CampagnaEconomia.create('Fulmine',{balance,persist:!!ponte?.active});
@@ -250,9 +250,9 @@ function entraArenaFulmine(){
  return window.FulmineArena.open({progress,challenge:id=>ponte?.challenge(id),trial:id=>parent.postMessage({type:'campagna2040:prova-arena-fulmine',opponent:id},location.origin),onClose:()=>{scegli('arena');jade.focus();}});
 }
 function apriInternoDialoghi(id){
- if(!stageInspection()&&!vol.snapshot()?.restored.includes(id)&&!['arena','torre'].includes(id)){jade.notice('Puoi vedere l’esterno; restaura l’edificio prima di usarlo.');return false;}
+ if(!vol.snapshot()?.restored.includes(id)){jade.notice('Puoi vedere l’esterno; restaura l’edificio prima di usarlo.');return false;}
  const open=()=>id==='recupero'?window.FulmineDecisioni.open({onClose:()=>{scegli('recupero');jade.focus();},onError:()=>jade.notice('La stanza non si è caricata. Riprova.')}):id==='arena'?entraArenaFulmine():id==='centrale'?window.FulmineCentrale.open({plant:eco.plant,treasureTotals:()=>eco.status(),onClose:()=>{scegli('centrale');jade.focus();}}):id==='shop'?entraMercato():id==='hangar'?entraOfficina():id==='serrature'?window.FulmineFrammento.open({centralOnline:()=>vol.snapshot()?.restored.includes('centrale')===true,claimFourth:()=>eco.market.creditStageFourth(),reservesClaimed:()=>eco.market.stageResourceClaimed?.(),onClose:()=>{scegli('serrature');jade.focus();}}):id==='torre'?window.FulmineTorre.open({onClose:()=>{scegli('torre');jade.focus();}}):entra('dettaglio');
- return dialoghi&&!stageInspection()?dialoghi.enter(id,open):open();
+ return dialoghi?dialoghi.enter(id,open):open();
 }
 function entraMercato(){
  if(!ponte?.active||!window.openCampaignMarket){jade.notice('Per usare lo Shop, entra in Fulmine dalla mappa del gioco.');return false;}
@@ -450,16 +450,17 @@ const reasonsVoltera={normal:'Crediti normali insufficienti.',energy:'Energia Fu
  if(onBuilding){
   const central=sel==='centrale',done=stato.riparati.has(sel),locked=sel==='arena'&&!(exteriorPaused()?ponte?.available('boss')||stato.boss:R.arenaAperta(stato))&&!officinaStage?.staged;
   const buttons=[];
-  if(stageInspection()||done||sel==='arena'||sel==='torre'){
-   buttons.push({kind:'enter',fire:()=>apriInternoDialoghi(sel)});
-  }
   const id=sel, w=vol.snapshot();
+  const preBossArena=id==='arena'&&w?.boss!==true;
+  if(preBossArena){
+   if(ponte?.available('boss')===true)buttons.push({kind:'enter',caption:'Sfida il boss',fire:()=>{if(sel==='arena'&&vol.snapshot()?.boss!==true&&ponte?.available('boss')===true)return entraArenaFulmine();return false;}});
+  }else if(done)buttons.push({kind:'enter',fire:()=>apriInternoDialoghi(id)});
   const job=w?.pending[id], spec=vol.builds[id];
   const missingPris=spec&&w?.unlimitedPrisms?vol.prismCost({normal:Math.max(0,spec.normal-w.normal),energy:Math.max(0,spec.energy-w.energy)}):0;
   const info=!w?'Salvataggio non disponibile':job?'Restauro in corso · '+timerVoltera(job.due-w.now):done?'Restaurato':
     id==='arena'&&!w.boss?'Prima sconfiggi Soreno nell’Arena.':spec.normal+' crediti normali'+(spec.energy?' + '+spec.energy+' Energia Fulmine':'')+' · '+spec.minutes+' min · '+Object.keys(w.pending).length+'/2 cantieri'+(missingPris?' · Mancante: '+missingPris+' Prismi di prova':'');
   if(job)buttons.push({kind:'upgrade',caption:'Completa prima',fire:()=>rushVoltera(id)});
-  else if(w&&!done)buttons.push({kind:central?'rebuild':'restore',caption:central?'Ricostruisci':'Restaura',fire:()=>{
+  else if(w&&!done&&!preBossArena)buttons.push({kind:central?'rebuild':'restore',caption:central?'Ricostruisci':'Restaura',fire:()=>{
    const apply=(yes)=>vol.start(id,yes);
    const report=result=>{
     if(!result.ok)jade.notice(reasonsVoltera[result.reason]||'Restauro non disponibile.');

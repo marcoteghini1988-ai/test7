@@ -214,7 +214,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
  const rewardClaimed=spec=>spec.index===1?reservesClaimed?.()===true:
   ledger()?.claimed?.(spec.id)===true;
  const needs=spec=>spec.index===2?fourthGate():spec.index===1&&!centralOnline?.()?'Restaura la Centrale per avere i depositi delle risorse.':
-  !ownFragment(spec.index)?'Serve un frammento di Fulmine comune. Si ottiene a tre stelle dai tre sfidanti che lo custodiscono.':null;
+  !ownFragment(spec.index)?'Non hai altri frammenti di Fulmine comune.':null;
  // The special pack only needs its own fragment; central restoration gates the reserve room.
  const fourthGate=()=>!hasFragment()?'Recupera il quarto frammento dalla botola della Stanza delle decisioni.':null;
  if(session?.isConnected)return false;
@@ -410,6 +410,15 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
    retry.addEventListener('click',()=>{retry.remove();void fn();});
    plate.append(retry);if(active===spec.index)retry.focus({preventScroll:true});
   }
+  function officialFront(id,path,klass){
+   const bridge=window.frameElement?.r197RewardFace;
+   if(!bridge&&window.parent===window)return img(path,klass); // isolated direct-source preview only
+   const host=create('div',klass);host.dataset.r197CardId=id;
+   if(klass==='f1-card-front')Object.assign(host.style,{position:'absolute',inset:'0',width:'100%',height:'100%',display:'block',transition:'transform 330ms cubic-bezier(.21,.82,.22,1), opacity 150ms ease',backfaceVisibility:'hidden',pointerEvents:'none',filter:'drop-shadow(0 3px 4px #000b)'});
+   else Object.assign(host.style,{width:'min(76vw, 390px, 42dvh)',aspectRatio:'2/3',display:'block',maxHeight:'64dvh',filter:'drop-shadow(0 6px 14px #000b)'});
+   if(!bridge?.mountFace(host,id)){host.dataset.r197NativeUnavailable='true';host.textContent='Grafica ufficiale non disponibile.';}
+   return host;
+  }
   let inspect=null;
   function hideInspect(){
    if(!inspect)return false;
@@ -417,29 +426,26 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
    if(active===spec.index&&source.isConnected)source.focus({preventScroll:true});
    return true;
   }
-  function showInspect({name,rarity,path},button){
+  function showInspect({id,name,rarity,path},button){
    hideInspect();
    const panel=label(create('section','f1-inspect'),'Esamina · '+name);
-   const full=img(path,'f1-inspect-card');full.alt=name+' · '+rarity;
+   const full=officialFront(id,path,'f1-inspect-card');full.setAttribute('aria-label',name+' · '+rarity);
    const done=makeButton('jade-key f1-done','Fatto');done.textContent='Fatto';
    const close=e=>{if(e.type==='click'&&(e.currentTarget===done||e.target===panel))hideInspect();};
    panel.addEventListener('click',close);done.addEventListener('click',close);
    panel.append(full,done);el.append(panel);inspect={el:panel,source:button};done.focus({preventScroll:true});
   }
-  function playReceiptAgain(r){
-   hideInspect();
-   display?.remove();display=null;
-   // Replays never ask the bridge to credit a second time.
-   const render=()=>showReceipt({...r,already:true});
-   if(spec.index===2)revealFoil(render);else render();
+  function finishDelivered(){
+   hideInspect();display?.remove();display=null;
+   world.dataset.r196Claimed='true';chest.disabled=true;
+   chest.setAttribute('aria-label','Baule aperto, premio raccolto');
+   if(active===spec.index)announcing('Premio raccolto.');
   }
   function footer(r){
-   const f=create('div','f1-prize-footer'),replay=makeButton('jade-key f1-replay','Rivedi premi');
-   replay.textContent='Rivedi premi';
-   replay.addEventListener('click',()=>{replay.remove();if(!window.EclissiRewardFx)play(spec.index,'baule');playReceiptAgain(r);});
-   const done=makeButton('jade-key f1-done','Fatto');done.textContent='Fatto';done.dataset.r80Added='true';
-   done.addEventListener('click',()=>{hideInspect();display?.remove();display=null;replay.classList.add('f1-pack-action');position(replay,[.50,.86]);plate.append(replay);});
-   f.append(replay,done);return f;
+   const f=create('div','f1-prize-footer');
+   const done=makeButton('jade-key f1-done','Fatto');done.textContent='Fatto';done.dataset.r80Manual='true';
+   done.addEventListener('click',()=>{const receipt=display;if(!receipt||done.disabled)return;done.disabled=true;const fx=window.EclissiRewardFx;if(fx?.finishReceipt)fx.finishReceipt(receipt,finishDelivered);else finishDelivered();});
+   f.append(done);return f;
   }
   function receiptResources(r){
    const p=r.received;
@@ -485,7 +491,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
    for(const [i,{id,name,rarity,path}] of r.received.cards.entries()){
     const card=makeButton('f1-card',single?'Esamina · '+name+' · '+rarity:'Volta carta '+(i+1));card.dataset.rarity=rarity;card.dataset.girata=String(single);
     card.style.setProperty('--stamp',i);
-    const front=img(path,'f1-card-front');
+    const front=officialFront(id,path,'f1-card-front');card.dataset.r197CardId=id;
     const back=img(publicArt('deck-backs/neutral_starter.png'),'f1-card-back');
     const words=create('span','f1-card-caption');words.textContent=name+' · '+rarity;words.hidden=!single;
     front.addEventListener('error',()=>{card.dataset.errore='true';words.hidden=false;},{once:true});
@@ -507,6 +513,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
    if(ended||display||!result)return;
    if(!result.ok){announcing('Premio non disponibile. Riprova consegna.');showRetry(receive);return;}
    if(spec.index===-1&&result.received?.credits){const saved=window.VolteraEconomia.creditNormal(result.received.credits,{transactionId:'treasure:left-normal'});if(!saved.ok){showRetry(receive);return;}}
+   if(result.already){finishDelivered();return;}
    showReceipt(result);
    if(!display)return;
    if(active===spec.index){
@@ -572,7 +579,7 @@ function open({onClose,centralOnline,claimFourth,reservesClaimed}={}){
   set('inizio');choose(false);
   if(rewardClaimed(spec)&&wallet.lockOpen(spec.id)){
    set('aperto');piece.hidden=true;seat.disabled=true;chest.disabled=true;
-   chest.setAttribute('aria-label','Baule già aperto, premio già ricevuto');
+   world.dataset.r196Claimed='true';chest.setAttribute('aria-label','Baule aperto, premio raccolto');
   }
   else if(wallet.lockOpen(spec.id)){set('pronto');seat.disabled=true;chest.disabled=false;piece.hidden=false;piece.disabled=true;position(piece,g.seated);}
   function refreshKey(){if(state==='inizio')piece.hidden=!ownFragment(spec.index);}
@@ -645,4 +652,5 @@ window.FulmineFrammento=Object.freeze({open});
 })();
 
 /* R80 reward hook */
+
 

@@ -329,54 +329,18 @@ function open({onClose}={}){
    const state=window.EclissiAnelloCripta?.read();
    return kind==='fragment'?state?.fragments?.fulmine===true:state?.clues?.['anello-indizio-fulmine']===true;
  };
- function targetInventory(){
-   // Same-origin parent coordinates include every actual embedded city frame.
-   let w=window,dx=0,dy=0;
-   for(let i=0;i<5;i++){
-    try{
-     const doc=w.document;
-     const target=doc.querySelector('#filo-inventario')||doc.querySelector('.kit53-inventory-trigger');
-     if(target){
-      const r=target.getBoundingClientRect();
-      if(r.width>0&&r.height>0)return {doc,target,rect:r,dx,dy};
-     }
-     if(w===w.parent)break;
-     const frame=w.frameElement;if(!frame)break;const r=frame.getBoundingClientRect();
-     dx+=r.left+frame.clientLeft;dy+=r.top+frame.clientTop;w=w.parent;
-    }catch{break;}
-   }
-   return null;
+ const chestOpenKey='eclissi.collaudo.fulmine.torre-forziere-v1';
+ function readChestOpened(){
+  try{return localStorage.getItem(chestOpenKey)==='true'||rewardSpecs.some(v=>hasReward(v.kind));}catch{return rewardSpecs.some(v=>hasReward(v.kind));}
  }
- function flyInventory(origin,spec){
-   const target=targetInventory(),r=origin.getBoundingClientRect();
-   const doc=target?.doc||document;
-   const node=doc.createElement('img');node.src=spec.url;node.alt='';node.className='tf-r74-flight';
-   const dx=target?.dx||0,dy=target?.dy||0;
-   const left=r.left+dx,top=r.top+dy,cx=left+r.width/2,cy=top+r.height/2;
-   const tx=target?target.rect.left+target.rect.width/2:Math.max(28,innerWidth-30),
-         ty=target?target.rect.top+target.rect.height/2:26;
-   Object.assign(node.style,{position:'fixed',left:left+'px',top:top+'px',width:r.width+'px',height:r.height+'px',objectFit:'contain',pointerEvents:'none',zIndex:'2147483647',transformOrigin:'center center',filter:'drop-shadow(0 2px 6px #ebd38eaa)'});
-   // The tower dialogue itself is a native top-layer modal; append there only
-   // in the stand-alone test. The actual game target is in the parent HUD.
-   (doc===document?el:doc.body).append(node);
-   node.dataset.target=target?.target.id||'inventory-trigger-standalone';
-   node.dataset.targetX=String(tx);node.dataset.targetY=String(ty);
-   const ex=tx-cx,ey=ty-cy,finalScale=target?Math.min(.4,Math.max(.16,target.rect.width/r.width*.67)):.22;
-   const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?260:850;
-   const anim=node.animate([
-    {transform:'translate(0px,0px) scale(1)',opacity:1,offset:0},
-    {transform:'translate('+ex*.23+'px,'+(ey*.30-22)+'px) scale(.9)',opacity:1,offset:.34},
-    {transform:'translate('+ex*.79+'px,'+ey*.80+'px) scale(.49)',opacity:1,offset:.80},
-    {transform:'translate('+ex+'px,'+ey+'px) scale('+finalScale+')',opacity:.25,offset:1}
-   ],{duration,easing:'cubic-bezier(.30,.09,.38,1)',fill:'forwards'});
-   anim.finished.catch(()=>{}).finally(()=>{
-    const landed=node.getBoundingClientRect(),actualX=landed.left+landed.width/2,actualY=landed.top+landed.height/2;
-    if(target&&node.isConnected){
-     doc.defaultView.dispatchEvent(new doc.defaultView.CustomEvent('eclissi:r74-inventory-arrival',{detail:{kind:spec.kind,target:target.target.id||'inventory-trigger',actualX,actualY,targetX:tx,targetY:ty}}));
-    }
-    node.remove();
-    if(target?.target?.isConnected)target.target.animate([{filter:'brightness(1)'},{filter:'brightness(1.7)'},{filter:'brightness(1)'}],{duration:420});
-   });
+ function markChestOpened(){try{localStorage.setItem(chestOpenKey,'true');}catch{}}
+ function restoreOpenedChest(){
+  if(!chestOpened||chestPainted||chestBusy||floor!==3||ended||inOptic)return;
+  chestBusy=true;chestReady.then(()=>{
+   chestBusy=false;if(ended||inOptic||floor!==3)return;
+   chest.querySelector('img').hidden=true;chestCanvas.hidden=false;R74Chest.draw(chestCanvas,chestParts,1);chestPainted=true;
+   chest.setAttribute('aria-expanded','true');showRewards();
+  }).catch(()=>{chestBusy=false;});
  }
  function showRewards(){
    if(ended||inOptic||floor!==3)return;
@@ -407,15 +371,15 @@ function open({onClose}={}){
      if(hasReward(spec.kind)){gift.remove();rewardNodes.delete(spec.kind);return;}
      const receipt=window.EclissiAnelloCripta?.collectPart('fulmine',spec.kind);
      if(!receipt?.first){gift.disabled=false;return;}
-     window.EclissiRewardFx?.towerFlight();flyInventory(icon,spec);gift.remove();rewardNodes.delete(spec.kind);
-     if(rewardSpecs.every(v=>hasReward(v.kind))){chest.setAttribute('aria-label','Forziere dei protettori · svuotato');if(!afterShown.has(3)){afterShown.add(3);roofDoneTimer=setTimeout(()=>{if(!ended&&!inOptic&&floor===3)setSpeech(true);},1250);}}
+     if(!window.EclissiRewardFx?.pickup(icon,'inventory'))window.EclissiRewardFx?.towerFlight();gift.remove();rewardNodes.delete(spec.kind);
+     if(rewardSpecs.every(v=>hasReward(v.kind))){chest.setAttribute('aria-label','Forziere dei protettori · svuotato');chest.disabled=true;if(!afterShown.has(3)){afterShown.add(3);roofDoneTimer=setTimeout(()=>{if(!ended&&!inOptic&&floor===3)setSpeech(true);},1250);}}
     });
    }
-   if(rewardSpecs.every(v=>hasReward(v.kind)))chest.setAttribute('aria-label','Forziere dei protettori · svuotato');
+   if(rewardSpecs.every(v=>hasReward(v.kind))){chest.setAttribute('aria-label','Forziere dei protettori · svuotato');chest.disabled=true;}
  }
  chest.addEventListener('click',async()=>{
    if(ended||inOptic||floor!==3||chestBusy)return;
-   setSpeech(false);if(chestOpened){showRewards();return;}
+   setSpeech(false);if(chestOpened){if(chestPainted)showRewards();else restoreOpenedChest();return;}
    chestBusy=true;await chestReady.catch(()=>{});if(ended||inOptic||floor!==3){chestBusy=false;return;}
    const old=chest.querySelector('img');let t0=performance.now();
    function step(t){
@@ -423,7 +387,7 @@ function open({onClose}={}){
      const p=clamp((t-t0)/1250,0,1),q=p*p*(3-2*p);
      if(p>.015){const firstLid=chestCanvas.hidden;chestCanvas.hidden=false;old.hidden=true;R74Chest.draw(chestCanvas,chestParts,q);if(firstLid)window.__eclissiR84HFL?.contact(chestCanvas,'tower-lid');}
      if(p<1)chestRAF=requestAnimationFrame(step);
-     else{chestOpened=true;chestBusy=false;showRewards();}
+     else{chestOpened=true;chestPainted=true;markChestOpened();chestBusy=false;showRewards();}
    }
    chestRAF=requestAnimationFrame(step);
  });
@@ -475,7 +439,7 @@ function open({onClose}={}){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const cache=new Map();let clockId=0;
  let walking=false,walkRAF=0,victoryTimer=0,activityRAF=0;
- let chestRAF=0,chestOpened=false,chestBusy=false;
+ let chestRAF=0,chestOpened=readChestOpened(),chestBusy=false,chestPainted=false;
  const atlasKey=(i,mode)=>roles[i]+'-'+mode;
  function positionActor(i,q,qx=q){
    const node=floors[i].querySelector('.tf-presenza'),r=routes[i],a=r.from,b=r.to;
@@ -660,7 +624,7 @@ function open({onClose}={}){
   speaker.textContent=room.keeper;refreshSpeech();
   if(room.portrait)portrait.src=src(room.portrait);
   listen.hidden=!room.keeper;sight.hidden=floor!==rooms.length-1;
-  syncCustode();setSpeech(false);resumeActivity();title.textContent=room.floor;
+  syncCustode();setSpeech(false);resumeActivity();if(floor===3)restoreOpenedChest();title.textContent=room.floor;
   if(focus)title.focus({preventScroll:true});
  }
  function transform(){
