@@ -97,3 +97,12 @@ body dialog[data-citta-uniforme] .wl-top{position:static!important}
 
 /* R163 authored human keyframes, not sheet scaling or oscillator filtering. */
 .wind-landmark .wl-resident .wl-body{animation:none!important;transform:none!important}
+
+/* Individual reward targets: same physical tray, same placement, descent intact. */
+.wind-landmark .wl-altar[data-r8-wind-delivery] .wl-reward-tap{appearance:none;display:block;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;opacity:1!important;pointer-events:auto;cursor:pointer;touch-action:manipulation;min-height:0;min-width:0;}
+.wind-landmark .wl-altar[data-r8-wind-delivery] .wl-reward-tap img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;display:block;pointer-events:none;}
+.wind-landmark .wl-altar[data-r8-wind-delivery] .wl-reward-tap:disabled{opacity:1!important;pointer-events:none;cursor:default;}
+.wind-landmark .wl-altar[data-r8-wind-delivery] .wl-reward-tap:focus-visible{outline:2px solid #fff3c7;outline-offset:3px;border-radius:10px;}
+.wind-landmark .wl-altar[data-r8-wind-delivery][data-busy=true]{pointer-events:none;}
+.wind-landmark .wl-loot-art img{max-width:85%;max-height:100%;}
+.wind-landmark .wl-prize p:empty{display:none;}
