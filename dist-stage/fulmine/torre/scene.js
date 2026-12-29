@@ -161,11 +161,11 @@ const app=document.querySelector('#app');
 const rooms=[
  {art:'piano-terra-r69',floor:'Piano terra',keeper:'Custode della salita',portrait:'r191-reader-portrait',figure:'custode-1',
   lines:'La scala è stata ricostruita dopo il blackout, ma la vetta è ancora protetta. Se vuoi salire, dimostrami di essere pronto.',after:'Hai superato la prova. Ti lascio passare: ora posso tornare alle cronache della torre.'},
- {art:'piano-primo-r71',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'r188-tech-portrait',figure:'custode-2',
+ {art:'piano-primo-r71',floor:'Primo piano',keeper:'Tecnica del quadro',portrait:'r193-tech-portrait',figure:'custode-2',
   lines:'Questo quadro alimenta la vetta. Non posso lasciare che uno sconosciuto salga senza aver dimostrato di sapersi difendere.',after:'Ben combattuto. Prosegui pure; devo controllare il condotto prima che si interrompa la corrente.'},
- {art:'r187-floor-2',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'r188-window-portrait',figure:'custode-3',
+ {art:'r187-floor-2',floor:'Secondo piano',keeper:'Custode del segnale',portrait:'r193-window-portrait',figure:'custode-3',
   lines:'Sorveglio il segnale dalla finestra e proteggo l’ultima scala. Prima di salire mi devi affrontare.',after:'La via è libera. Torno al segnale: l’addetta all’osservatorio ti aspetta in cima.'},
- {art:'r187-floor-3',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'r188-roof-portrait',lines:'Benvenuto alla vetta. Guarda nel binocolo: da qui si distingue il retro della Cripta. Hai superato i tre custodi, quindi puoi aprire il forziere.',after:'Hai raccolto ciò che la torre custodiva. Conservalo con cura. Se vuoi, il binocolo resta a tua disposizione.'},
+ {art:'r187-floor-3',floor:'Vetta',keeper:'Addetta all’osservatorio',portrait:'r193-roof-portrait',lines:'Benvenuto alla vetta. Guarda nel binocolo: da qui si distingue il retro della Cripta. Hai superato i tre custodi, quindi puoi aprire il forziere.',after:'Hai raccolto ciò che la torre custodiva. Conservalo con cura. Se vuoi, il binocolo resta a tua disposizione.'},
 ];
 // Hit areas follow the stairs painted in each 2:3 backdrop, also when the scene crops.
 const stairZones=[
@@ -175,7 +175,7 @@ const stairZones=[
  {down:[[0,56],[17,58],[28,62],[41,66],[45,75],[41,88],[34,94],[0,95]]}
 ];
 const src=name=>new URL(name+'.webp',base).href;
-const poses=['reader','tech','window','roof'].map((role,i)=>{const pose=(role==='reader'?'r191-':'r189-')+role+'-'+(i===3?'activity':'guard')+'-poster';return [pose,pose]});
+const poses=['reader','tech','window','roof'].map((role,i)=>{const pose=(role==='reader'?'r191-':'r193-')+role+'-'+(i===3?'activity':'guard')+'-poster';return [pose,pose]});
 const preload=[...rooms.map(x=>x.art),'cripta-retro',...rooms.map(x=>x.portrait),...poses.flat(),'baule-vetta-r71','r73-clue','r73-chest-base','r73-chest-lid-closed','r73-chest-lid-open','r73-chest-cavity'].map(name=>{const img=new Image();img.decoding='async';img.src=src(name);return img;});
 // R187: the two high windows look onto Voltèra's live weather. The original
 // 1024×1536 plate is registered to hand-traced sky and glass mattes, preserving
@@ -288,7 +288,7 @@ function open({onClose}={}){
    'Mette a fuoco il binocolo'
   ][i];
   actor.setAttribute('aria-expanded','false');
-  fallback.addEventListener('error',()=>{if(fallback.src.includes('/r191-'))return;else if(fallback.src.includes('/r189-'))fallback.src=fallback.src.replace('/r189-','/r188-')});
+  fallback.addEventListener('error',()=>{if(fallback.src.includes('/r191-')||fallback.src.includes('/r193-'))return});
   actor.append(reflectCanvas,fallback,actorCanvas);
   actor.addEventListener('click',()=>{if(!inOptic&&!ended&&!walking&&i===floor)setSpeech(!speechOpen);});
   // The R67 painted civilian is the visible resident on every floor; no old astronaut atlas.
@@ -461,16 +461,17 @@ function open({onClose}={}){
   const afterShown=new Set();let roofDoneTimer=0;
  // R80: purpose-built, true 3D-derived motion, each resident uses a different
  // real rig. All coordinates refer to the unchanged 1024×1536 tower plates.
- const R80={"reader":{"guard":{"count":3,"w":384,"h":480,"cols":4,"rows":1,"duration":6.0,"holds":[6000,0,0]},"route":{"count":16,"w":384,"h":480,"cols":4,"rows":4,"duration":1.5,"fps":10,"turnN":3,"walkN":9,"endN":2,"setupN":2,"path":[0.0,0.0,0.0,0.0,0.00909090909090909,0.12727272727272726,0.38181818181818183,0.5636363636363636,0.8,0.9,0.9272727272727272,1.0,1.0,1.0,1.0,1.0],"pathX":[0.0,0.0,0.0,0.0,0.00909090909090909,0.12727272727272726,0.38181818181818183,0.5636363636363636,0.8,0.9,0.9272727272727272,1.0,1.0,1.0,1.0,1.0],"rootPixels":[0,0,0,0,1,14,42,62,88,99,102,110,110,110,110,110]},"activity":{"count":9,"w":384,"h":480,"cols":4,"rows":3,"duration":4.2,"holds":[1500,125,125,125,125,125,125,125,1825]}},"tech":{"guard":{"count":43,"duration":2.8,"w":192,"h":240,"cols":8,"rows":6},"route":{"count":116,"duration":4.833333333333333,"path":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0010893246187363833,0.004357298474945533,0.009803921568627453,0.017429193899782133,0.027233115468409584,0.03921568627450981,0.05337690631808279,0.06971677559912853,0.08823529411764706,0.10784313725490195,0.12745098039215685,0.14705882352941177,0.16666666666666666,0.18627450980392157,0.20588235294117646,0.22549019607843135,0.24509803921568626,0.2647058823529412,0.28431372549019607,0.30392156862745096,0.32352941176470584,0.34313725490196073,0.36274509803921573,0.3823529411764706,0.4019607843137255,0.4215686274509804,0.4411764705882353,0.4607843137254902,0.4803921568627451,0.5,0.5196078431372549,0.5392156862745098,0.5588235294117647,0.5784313725490196,0.5980392156862746,0.6176470588235294,0.6372549019607844,0.6568627450980392,0.6764705882352943,0.6960784313725491,0.715686274509804,0.7352941176470589,0.7549019607843138,0.7745098039215687,0.7941176470588236,0.8137254901960785,0.8333333333333334,0.8529411764705883,0.8725490196078431,0.8921568627450982,0.911764705882353,0.9302832244008715,0.9466230936819172,0.9607843137254902,0.9727668845315904,0.9825708061002179,0.9901960784313726,0.9956427015250545,0.9989106753812637,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"turnN":20,"walkN":60,"endN":20,"setupN":16,"w":192,"h":240,"cols":8,"rows":15},"activity":{"count":121,"duration":5.041666666666667,"w":192,"h":240,"cols":8,"rows":16}},"window":{"guard":{"count":43,"duration":2.8,"w":192,"h":240,"cols":8,"rows":6},"route":{"count":90,"duration":3.75,"path":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0019777698666983107,0.007911079466793243,0.0177999288002848,0.03164431786717297,0.04944424666745778,0.07023060796645703,0.09119496855345911,0.1121593291404612,0.1331236897274633,0.15408805031446543,0.17505241090146753,0.1960167714884696,0.2169811320754717,0.2379454926624738,0.2589098532494759,0.279874213836478,0.30083857442348005,0.3218029350104822,0.34276729559748426,0.3637316561844864,0.3846960167714885,0.4056603773584906,0.42662473794549266,0.4475890985324948,0.46855345911949686,0.48951781970649894,0.510482180293501,0.5314465408805031,0.5524109014675053,0.5733752620545073,0.5943396226415093,0.6153039832285114,0.6362683438155136,0.6572327044025156,0.6781970649895177,0.6991614255765198,0.7201257861635219,0.741090146750524,0.7620545073375261,0.7830188679245282,0.8039832285115304,0.8249475890985325,0.8459119496855345,0.8668763102725366,0.8878406708595388,0.9088050314465408,0.9297693920335429,0.9505557533325423,0.9683556821328271,0.9822000711997152,0.9920889205332067,0.9980222301333017,1,1,1,1,1,1,1,1,1,1,1,1,1],"turnN":24,"walkN":54,"endN":12,"setupN":0,"w":192,"h":240,"cols":8,"rows":12},"activity":{"count":97,"duration":4.041666666666667,"w":192,"h":240,"cols":8,"rows":13}},"roof":{"activity":{"count":97,"duration":4.041666666666667,"w":192,"h":240,"cols":8,"rows":13}}};
- const R128={"reader":{"guard":{"count":3,"cols":4,"rows":1,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[51.04,-1.62,40.73],[51.04,-1.62,40.73],[51.04,-1.62,40.73]]},"route":{"count":16,"cols":4,"rows":4,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[51.04,-1.62,40.73],[51.04,-1.62,40.73],[50.91,-1.62,41.51],[48.57,-1.62,31.09],[52.86,-1.62,27.71],[46.48,-1.62,47.24],[46.35,-1.62,63.12],[47.53,-1.62,56.09],[47.66,-1.62,42.29],[47.27,-1.62,35.78],[48.18,-1.62,35.52],[48.31,-1.62,31.61],[50.91,-1.62,41.51],[51.17,-1.62,40.47],[51.17,-1.62,41.51],[51.17,-1.62,40.47]]},"activity":{"count":9,"cols":4,"rows":3,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[51.17,-1.62,40.47],[51.17,-1.62,40.47],[51.04,-1.62,40.73],[50.91,-1.62,40.47],[51.17,-1.62,40.47],[51.04,-1.62,40.73],[50.91,-1.62,40.47],[51.04,-1.62,40.21],[51.04,-1.62,40.73]]}},"tech":{"guard":{"count":43,"cols":8,"rows":6,"x":130,"y":19,"w":124,"h":427,"canvasW":384,"canvasH":480},"route":{"count":116,"cols":8,"rows":15,"x":84,"y":19,"w":172,"h":453,"canvasW":384,"canvasH":480},"activity":{"count":121,"cols":8,"rows":16,"x":69,"y":22,"w":167,"h":427,"canvasW":384,"canvasH":480}},"window":{"guard":{"count":43,"cols":8,"rows":6,"x":111,"y":21,"w":162,"h":440,"canvasW":384,"canvasH":480,"neutralBottom":459,"floorAnchor":443.055},"route":{"count":90,"cols":8,"rows":12,"x":99,"y":21,"w":182,"h":459,"canvasW":384,"canvasH":480,"neutralBottom":459,"floorAnchor":443.055},"activity":{"count":97,"cols":8,"rows":13,"x":69,"y":20,"w":216,"h":435,"canvasW":384,"canvasH":480,"neutralBottom":459,"floorAnchor":443.055}},"roof":{"activity":{"count":97,"cols":8,"rows":13,"x":78,"y":49,"w":196,"h":431,"canvasW":384,"canvasH":480,"neutralBottom":479,"floorAnchor":471.055}}};
+ const R80={"reader":{"guard":{"count":3,"w":384,"h":480,"cols":4,"rows":1,"duration":6.0,"holds":[6000,0,0]},"route":{"count":16,"w":384,"h":480,"cols":4,"rows":4,"duration":1.5,"fps":10,"turnN":3,"walkN":9,"endN":2,"setupN":2,"path":[0.0,0.0,0.0,0.0,0.00909090909090909,0.12727272727272726,0.38181818181818183,0.5636363636363636,0.8,0.9,0.9272727272727272,1.0,1.0,1.0,1.0,1.0],"pathX":[0.0,0.0,0.0,0.0,0.00909090909090909,0.12727272727272726,0.38181818181818183,0.5636363636363636,0.8,0.9,0.9272727272727272,1.0,1.0,1.0,1.0,1.0],"rootPixels":[0,0,0,0,1,14,42,62,88,99,102,110,110,110,110,110]},"activity":{"count":9,"w":384,"h":480,"cols":4,"rows":3,"duration":4.2,"holds":[1500,125,125,125,125,125,125,125,1825]}},"tech":{"guard":{"count":3,"w":384,"h":480,"cols":4,"rows":1,"duration":6,"holds":[6000,0,0]},"route":{"count":10,"w":384,"h":480,"cols":4,"rows":3,"duration":0.9,"fps":10,"turnN":2,"walkN":7,"endN":1,"setupN":0,"path":[0.0,0.0,0.08080808080808081,0.20202020202020202,0.41414141414141414,0.7575757575757576,0.9494949494949495,1.0,1.0,1.0],"pathX":[0.0,0.0,0.08080808080808081,0.20202020202020202,0.41414141414141414,0.7575757575757576,0.9494949494949495,1.0,1.0,1.0],"rootPixels":[0,0,8,20,41,75,94,99,99,99]},"activity":{"count":9,"w":384,"h":480,"cols":4,"rows":3,"duration":3.7,"holds":[900,150,150,150,300,160,590,250,1050]}},"window":{"guard":{"count":3,"w":384,"h":480,"cols":4,"rows":1,"duration":6.0,"holds":[6000,0,0]},"route":{"count":15,"w":384,"h":480,"cols":4,"rows":4,"duration":1.4,"fps":10,"turnN":4,"walkN":9,"endN":2,"setupN":0,"path":[0.0,0.0,0.0,0.0,0.0,0.20689655172413793,0.2413793103448276,0.25862068965517243,0.5517241379310345,0.7327586206896551,0.853448275862069,0.9827586206896551,1.0,1.0,1.0],"pathX":[0.0,0.0,0.0,0.0,0.0,0.20689655172413793,0.2413793103448276,0.25862068965517243,0.5517241379310345,0.7327586206896551,0.853448275862069,0.9827586206896551,1.0,1.0,1.0],"rootPixels":[0,0,0,0,0,24,28,30,64,85,99,114,116,116,116]},"activity":{"count":4,"w":384,"h":480,"cols":4,"rows":1,"duration":6.2,"holds":[2100,700,1400,2000]}},"roof":{"activity":{"count":10,"duration":8.36,"w":384,"h":480,"cols":4,"rows":3,"holds":[2200,200,1000,180,700,220,1000,200,180,2480]}}};
+ const R128={"reader":{"guard":{"count":3,"cols":4,"rows":1,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[51.04,-1.62,40.73],[51.04,-1.62,40.73],[51.04,-1.62,40.73]]},"route":{"count":16,"cols":4,"rows":4,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[51.04,-1.62,40.73],[51.04,-1.62,40.73],[50.91,-1.62,41.51],[48.57,-1.62,31.09],[52.86,-1.62,27.71],[46.48,-1.62,47.24],[46.35,-1.62,63.12],[47.53,-1.62,56.09],[47.66,-1.62,42.29],[47.27,-1.62,35.78],[48.18,-1.62,35.52],[48.31,-1.62,31.61],[50.91,-1.62,41.51],[51.17,-1.62,40.47],[51.17,-1.62,41.51],[51.17,-1.62,40.47]]},"activity":{"count":9,"cols":4,"rows":3,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[51.17,-1.62,40.47],[51.17,-1.62,40.47],[51.04,-1.62,40.73],[50.91,-1.62,40.47],[51.17,-1.62,40.47],[51.04,-1.62,40.73],[50.91,-1.62,40.47],[51.04,-1.62,40.21],[51.04,-1.62,40.73]]}},"tech":{"guard":{"count":3,"cols":4,"rows":1,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[47.79,-1.83,30.57],[47.79,-1.83,30.57],[47.79,-1.83,30.57]]},"route":{"count":10,"cols":4,"rows":3,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[47.79,-1.83,30.57],[48.18,-1.62,30.83],[53.12,-1.62,24.58],[44.66,-1.62,47.76],[45.05,-1.62,58.44],[48.18,-1.42,45.94],[46.09,-1.62,31.88],[48.83,-1.62,32.14],[48.7,-1.62,30.83],[48.83,-1.62,32.14]]},"activity":{"count":9,"cols":4,"rows":3,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[48.83,-1.62,32.14],[49.09,-1.62,32.14],[49.09,-1.62,32.14],[48.96,-1.62,31.88],[48.96,-1.62,31.88],[49.09,-1.62,32.14],[48.83,-1.42,32.14],[49.09,-1.62,32.14],[49.09,-1.62,32.14]]}},"window":{"guard":{"count":3,"cols":4,"rows":1,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[50.91,-1.62,43.07],[50.91,-1.62,43.07],[50.91,-1.62,43.07]]},"route":{"count":15,"cols":4,"rows":4,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[50.91,-1.62,43.07],[50.78,-1.62,42.81],[48.7,-1.62,40.73],[49.09,-1.62,32.14],[48.44,-1.62,30.31],[55.73,-1.62,28.23],[57.16,-1.62,27.45],[41.28,-1.62,60.26],[47.14,-1.62,55.31],[46.35,-1.62,43.33],[45.7,-1.83,33.18],[50.26,-1.62,32.92],[47.92,-1.83,30.31],[48.57,-1.62,40.99],[48.57,-1.83,40.99]]},"activity":{"count":4,"cols":4,"rows":1,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[48.57,-1.83,40.99],[48.7,-1.62,40.73],[48.7,-1.62,40.73],[48.57,-1.83,40.99]]}},"roof":{"activity":{"count":10,"cols":4,"rows":3,"x":0,"y":0,"w":384,"h":480,"canvasW":384,"canvasH":480,"contact":[[48.57,-1.62,37.34],[48.57,-1.62,37.34],[48.57,-1.62,36.82],[48.57,-1.83,37.34],[48.44,-1.83,37.08],[48.57,-1.83,36.82],[48.57,-1.62,36.82],[48.7,-1.62,37.08],[48.7,-1.62,36.56],[48.57,-1.62,37.34]]}}};
  const roles=['reader','tech','window','roof'];
+ const R193_POS={"roof":{"x":32,"y":49.5,"height":24,"stepPixels":0},"window":{"x":65,"y":55.5,"height":25,"stepPixels":-116},"tech":{"x":62.2,"y":60,"height":25.5,"stepPixels":-99}};
  const routes=[
    {from:[56,83,32.8],to:[42,83,32.8]},
    {from:[59,71,27],to:[58.8,55.8,23.5]},
    {from:[64,65,25.8],to:[42,51.8,22]},
    {from:[32,49.5,24],to:[32,49.5,24]}
  ];
- const activityTitles=['Legge il libro, sorregge il dorso e volta le pagine','Misura il condotto elettrico con tester e sonda','Osserva il segnale poggiandosi al corrimano','Osserva il panorama dalla finestra'];
+ const activityTitles=['Legge il libro, sorregge il dorso e volta le pagine','Controlla il condotto elettrico con il tester e regola il selettore','Osserva il panorama e il segnale dalla finestra','Osserva il panorama dalla finestra'];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const cache=new Map();let clockId=0;
  let walking=false,walkRAF=0,victoryTimer=0,activityRAF=0;
@@ -492,6 +493,22 @@ function open({onClose}={}){
      node.dataset.r80FootX=pct.toFixed(3);
      node.dataset.r80FootY='83.000';node.dataset.r80Scale='32.800';
      node.dataset.r192RootPixels=rootPixels.toFixed(3);
+     return;
+   }
+   // R193: all three residents are 2D cels. Their scale and depth are fixed;
+   // any relocation uses the declared signed source-pixel support offsets.
+   const pose=R193_POS[roles[i]];
+   if(pose){
+     const root=(pose.stepPixels||0)*Math.max(0,Math.min(1,qx));
+     const shift=root/480*pose.height;
+     node.style.setProperty('--feet-x','calc('+pose.x+'% '+(shift<0?'-':'+')+' '+Math.abs(shift).toFixed(5)+'cqh)');
+     node.style.setProperty('--feet-y',pose.y+'%');
+     node.style.setProperty('--person-h',pose.height+'cqh');
+     const panel=floors[i];
+     const pct=panel.clientWidth?pose.x+shift*panel.clientHeight/panel.clientWidth:pose.x;
+     node.dataset.r80FootX=pct.toFixed(3);
+     node.dataset.r80FootY=pose.y.toFixed(3);node.dataset.r80Scale=pose.height.toFixed(3);
+     node.dataset.r193RootPixels=root.toFixed(3);
      return;
    }
    const lerp=(i)=>a[i]+(b[i]-a[i])*(i===0?qx:q);
@@ -516,7 +533,7 @@ function open({onClose}={}){
    })}
    value.promise=(async()=>{
      const revised=key==='reader-activity'||key==='reader-route',check=v=>v.naturalWidth===q.cols*q.w&&v.naturalHeight===q.rows*q.h;
-     try{const im=await load((i===0?(mode==='route'?'r192-':'r191-'):'r189-')+key,check);im.__r191=i===0;im.__r189=i!==0;im.__r140=true;im.__r131Book=revised;im.__r128=q;value.im=im;value.done=true;return im}
+     try{const name=(i===0?(mode==='route'?'r192-':'r191-'):'r193-')+key;const im=await load(name,check,12000).catch(()=>load(name,check,12000));im.__r191=true;im.__r193=i!==0;im.__r140=true;im.__r131Book=revised;im.__r128=q;value.im=im;value.done=true;return im}
      catch(e){cache.delete(key);throw e}
    })();
    return value.promise;
@@ -530,7 +547,7 @@ function open({onClose}={}){
    }).catch(()=>{});
  }
  function showPoster(i,mode){
-   const actor=floors[i].querySelector('.tf-presenza');const img=actor.querySelector('.tf-presidio-posa');const key=atlasKey(i,mode);const p=src((i===0?'r191-':'r189-')+key+'-poster');
+   const actor=floors[i].querySelector('.tf-presenza');const img=actor.querySelector('.tf-presidio-posa');const key=atlasKey(i,mode);const p=src((i===0?'r191-':'r193-')+key+'-poster');
    if(img.src!==p)img.src=p;actor.dataset.r80Mode='poster-'+mode;delete actor.dataset.r80Canvas;actor.dataset.frame='0';
  }
  function paintAt(i,mode,im,k){
@@ -544,7 +561,7 @@ function open({onClose}={}){
    g.drawImage(im,(k%q.cols)*q.w,Math.floor(k/q.cols)*q.h,q.w,q.h,q.x,q.y,q.w,q.h);
    actor.dataset.r128Quality=im.__r191?'painted-full-body-2x':'rigged-full-body-2x';
    actor.dataset.r140Quality='contextual-tower-uniform';
-   actor.dataset.r189Quality=im.__r191?'painted-2d-cels':'fixed-length-3d-skeleton-render';if(im.__r191){actor.dataset.r191Quality='original-illustrated-full-cels';const c=q.contact?.[k];if(c){actor.style.setProperty('--r190-shadow-x',c[0]+'%');actor.style.setProperty('--r190-shadow-bottom',c[1]+'%');actor.style.setProperty('--r190-shadow-width',c[2]+'%');}}
+   actor.dataset.r189Quality=im.__r191?'painted-2d-cels':'fixed-length-3d-skeleton-render';if(im.__r191){actor.dataset.r191Quality='original-illustrated-full-cels';if(im.__r193)actor.dataset.r193Quality='original-illustrated-full-cels';const c=q.contact?.[k];if(c){actor.style.setProperty('--r190-shadow-x',c[0]+'%');actor.style.setProperty('--r190-shadow-bottom',c[1]+'%');actor.style.setProperty('--r190-shadow-width',c[2]+'%');}}
    actor.dataset.r131Book=im.__r131Book?(im.__r191?'painted-page-turn':'rigged-contact'):'original';
    actor.dataset.r118Detail='single-frame-2x';
    const rg=ref.getContext('2d',{alpha:true});rg.clearRect(0,0,ref.width,ref.height);rg.drawImage(cvs,0,0);
@@ -588,7 +605,7 @@ function open({onClose}={}){
    }
  }
  function settleGuard(i){
-   if(i===0)return;
+   if(i===0||R193_POS[roles[i]])return;
    // The guard loop starts and ends at precisely the same neutral stance as
    // the route. Return along the shortest half of that captured idle loop
    // while the existing victory caption remains visible.
@@ -613,6 +630,7 @@ function open({onClose}={}){
      // Keep the pivot on the ground until a new full cel is drawn. Moving an
      // old pose between cels would make the planted leg visibly slide.
      if(i===0){positionActor(i,a,x);floors[i].querySelector('.tf-presenza').dataset.r192Route='locked-left-step';}
+     else if(R193_POS[roles[i]]){positionActor(i,a,x);floors[i].querySelector('.tf-presenza').dataset.r193Route='cel-locked-step';}
      else positionActor(i,a+(b-a)*p,x+(z-x)*p);
      paintAt(i,'route',im,k);
      if(f<m.count-1)walkRAF=requestAnimationFrame(step);

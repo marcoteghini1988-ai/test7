@@ -261,3 +261,7 @@
 
 /* R190 prototype: move the contact shadow under the actual low shoe each frame. */
 .tf-room .tf-floor[data-piano="0"] button.tf-presenza::before{left:var(--r190-shadow-x,50%);bottom:var(--r190-shadow-bottom,-1.6%);width:var(--r190-shadow-width,36%);height:5.5%;background:radial-gradient(ellipse,#15110ddd 0%,#15110d88 28%,#15110d44 52%,transparent 73%);}
+
+/* R193: shadows projected under the selected complete 2D cel, never deformed. */
+.tf-room .tf-floor:not([data-piano="0"]) .tf-presenza{--r189-gutter:7.2917%;}
+.tf-room .tf-floor:not([data-piano="0"]) button.tf-presenza::before{left:var(--r190-shadow-x,50%);bottom:var(--r190-shadow-bottom,-1.6%);width:var(--r190-shadow-width,36%);height:5.5%;background:radial-gradient(ellipse,#15110ddd 0%,#15110d88 28%,#15110d44 52%,transparent 73%);}
