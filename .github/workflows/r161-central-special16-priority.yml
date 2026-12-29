@@ -1,0 +1,40 @@
+name: R161 special16 priority-load verification
+on:
+  push:
+    branches: [qa/r161-central-special16-priority]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [acqua,luce]
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/asset-map.json
+            dist-stage/campagna/centrali/r134-crew.mjs
+            dist-stage/campagna/centrali/r161-central-special16/${{ matrix.city }}
+            qa/r161-central-special16/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native HD water/light work and both deposit upgrades
+        env:
+          QA_BASE: 84b74923d3d10e3b14e74d2a8b196b0e65625f14
+          R158_CITY: ${{ matrix.city }}
+          R158_WIDTH: ${{ matrix.width }}
+          R157_WIDTH: ${{ matrix.width }}
+        run: node "qa/r161-central-special16/qa-${{ matrix.city }}.mjs" dist-stage evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r161-special16-priority-${{ matrix.city }}-${{ matrix.width }}
+          path: evidence
