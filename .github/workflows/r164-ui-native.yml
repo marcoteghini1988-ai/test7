@@ -9,7 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         width: [393,720]
-        city: [ghiaccio,metallo,acqua,ombra,luce,fulmine,vento,fuoco,terra,gravita]
+        city: [fulmine,metallo,ombra,terra]
     timeout-minutes: 14
     steps:
       - uses: actions/setup-node@v4

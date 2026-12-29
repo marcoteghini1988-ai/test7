@@ -175,7 +175,7 @@ try{
  async function dismissGuide(){for(let i=0;i<8;i++){const b=await touchRect('[data-vt-resident-dialogue][open] button.jade-key,dialog[open][aria-label*="Arrivo"] button.jade-key');if(!b)break;await tap(b);await sleep(250)}}
  try{await send('Storage.clearDataForOrigin',{origin:baseOrigin,storageTypes:'all'});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:2,mobile:true});await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
  await boot();await ev(`(()=>{const k='eclissi-stage-2040-centrale-v1:'+${JSON.stringify(title)},s=JSON.parse(localStorage.getItem(k)||'null')||{level:0,energy:0,credits:0,last:Date.now()/1000,revision:0,receipt:null};s.level=1;s.luceEnergyLevel=1;s.luceJobs={crediti:null,energia:null};localStorage.setItem(k,JSON.stringify(s));return true})()`);
- await mapToCity(city);await cityBuilding(city,city==='fulmine'?'centrale':'production');await dismissGuide();
+ await mapToCity(city);if(city==='fulmine'){const fixture=await cityCode(city,"(()=>{const v=w.VolteraEconomia;if(!v?.start||!v?.snapshot)return false;if(v.snapshot().restored.includes('centrale'))return true;let q=v.start('centrale');if(!q.ok&&q.reason==='confirm-prisms')q=v.start('centrale',q.prisms);if(q.ok)v.advance(180);return v.snapshot().restored.includes('centrale')})()");assert(fixture,'trial central restored');}await cityBuilding(city,city==='fulmine'?'centrale':'production');await dismissGuide();if(city==='fulmine'){const c=await byText('^Continua$|^Continue$');if(c){await tap(c);await sleep(600)}}
  await wait(()=>rect('dialog.fc-room[open],dialog.cgc-room[open],dialog.cdt-room[open],dialog.luce-plant[open]'),'actual central opened',60000);
  const upgrade=await wait(async()=>await touchRect('button.fc-command.up,button.cdt-button[aria-label*="Miglior"],.luce-upgrade:not([hidden]):not([disabled]),button[aria-label*="Migliora deposito"]')||await byText('^Migliora$|^Upgrade$'),'native upgrade',20000);await tap(upgrade);
  const p=await checkPanel('01-central-quote');const cancel=await wait(()=>byText('^Annulla$|^Cancel$'),'cancel actual quote',15000);await tap(cancel);await sleep(450);assert(!(await byText('^Annulla$|^Cancel$')),'cancel closed quote');
@@ -185,8 +185,8 @@ try{
  // Go back to the city; exercise a real landmark character dialogue.
  const e=await wait(()=>touchRect('button.eclissi-room-return,.cgc-exit,.fc-return,button[data-citta-room-back]'),'central exit',30000);await tap(e);await sleep(600);
  await cityBuilding(city,city==='fulmine'?'torre':'landmark');await sleep(800);
- const selectors={fulmine:'.tf-guard,.tf-listen',luce:'.specchi-touch,.r133-guardian',acqua:'.loggia-custode',ombra:'.castello-custode',metallo:'.term-person',ghiaccio:'.ib-person',vento:'.wl-resident',fuoco:'.braciere-custode',terra:'.tr-resident,.tr-actor button',gravita:'.pendolo-custode'};
- let b=await wait(async()=>await touchRect(selectors[city])||await touchRect('button[aria-label*="Custode"],button[aria-label*="custode"]'),'native guardian '+city,35000);
+ const selectors={fulmine:'.tf-guard,.tf-listen',luce:'.specchi-touch,.r133-guardian',acqua:'.loggia-custode',ombra:'button[aria-label*="Esamina la statua 1"]',metallo:'button[aria-label*="Parla con Branko"]',ghiaccio:'.ib-person',vento:'.wl-resident',fuoco:'.braciere-custode',terra:'button[aria-label*="Parla con Goran"]',gravita:'.pendolo-custode'};
+ let b=await wait(async()=>await touchRect(selectors[city])||await touchRect('button[aria-label*="Custode"],button[aria-label*="custode"]')||await byText('^Parla con|^Esamina la statua 1'),'native guardian '+city,35000);
  await tap(b);await sleep(800);
  // Castello has physical statue emergence; use the actual actor after it appears.
  if(city==='ombra'&&!(await visiblePanel())){const actor=await wait(()=>touchRect('.castello-custode,button[aria-label*="ombra"]'),'castello revealed custodian',12000).catch(()=>null);if(actor)await tap(actor)}
