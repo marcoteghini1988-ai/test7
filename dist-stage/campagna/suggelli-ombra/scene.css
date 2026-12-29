@@ -99,13 +99,13 @@
    side of its arch, standing on the floor beside the rails. Retain the native
    R142 inspection sequence; mirror the second guide to face the lock. */
 #sala-quattro-suggelli .os-frame .r134-custode[data-r134-city="ombra"]{
-  left:18%;
+  left:max(20.5%,calc((100% - 100vw) / 2 + 5.7vh + 7px));
   top:69%;
   height:34%;
   z-index:3;
 }
 #sala-quattro-suggelli .os-frame .r134-custode[data-r134-city="ombra"][data-r134-room="1"]{
-  left:82%;
+  left:min(79.5%,calc(100% - (100% - 100vw) / 2 - 5.7vh - 7px));
 }
 #sala-quattro-suggelli .os-frame .r134-custode[data-r134-city="ombra"][data-r134-room="1"] .r134-figure{
   transform:scaleX(-1);

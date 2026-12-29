@@ -174,7 +174,7 @@ const actorSelector=(city,special)=>city==='fulmine'?'.f1-r132-custode[data-art=
 function assertActor(a,city,special,still){
  assert.ok(a.loaded&&a.natural[1]===650,'native 650px R142 source '+JSON.stringify(a));assert.ok(a.source.includes('/lock-guides/r142/'+city+'-'+(special?'speciale':'comune')+(still?'-still':'-inspect')+'.webp'),'correct native art '+a.source);
  assert.equal(a.pose,still?'study-still':'study-motion');assert.equal(a.fit,'contain');assert.equal(a.pos,'50% 100%');assert.equal(a.transform,special?'matrix(-1, 0, 0, 1, 0, 0)':'none');
- assert.ok(Math.abs((a.image.x+a.image.w/2-a.frame.x)/a.frame.w-(special?.82:.18))<.005,'side of door');
+ assert.ok(Math.abs((a.image.x+a.image.w/2-a.frame.x)/a.frame.w-(special?.795:.205))<.005,'side of door');
  assert.ok(Math.abs((a.image.y+a.image.h-a.frame.y)/a.frame.h-.69)<.005,'grounded near door');
  assert.ok(Math.abs(a.image.h/a.frame.h-.34)<.005,'custodian enlarged');
  assert.ok(Math.abs(a.image.w/a.image.h-a.natural[0]/a.natural[1])<.025,'aspect preserved '+JSON.stringify(a));assert.ok(a.image.x>=-1&&a.image.x+a.image.w<=a.view[0]+1&&a.image.y>=-1&&a.image.y+a.image.h<=a.view[1]+1,'no clipped sprite '+JSON.stringify(a));
