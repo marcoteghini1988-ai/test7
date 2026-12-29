@@ -1,0 +1,113 @@
+name: R161 central final coherent hair and actual game QA
+on:
+  push:
+    branches: [qa/r161-central-detail-candidate-v2]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  prepare:
+    if: github.event.head_commit.message != 'R161 QA-only native central detail atlases and runtime'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      candidate: ${{ steps.commit.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/asset-map.json
+            dist-stage/campagna/centrali/r134-crew.mjs
+            dist-stage/campagna/centrali/r161-central-detail/
+            qa/r161-central-detail-candidate-v2
+          sparse-checkout-cone-mode: false
+      - name: Wait for exact isolated native render runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for run in 52473914755 52474241473 52475782011; do
+            for i in $(seq 1 180); do
+              report=$(gh run view "$run" --repo "$GITHUB_REPOSITORY" --json status,conclusion)
+              status=$(jq -r .status <<<"$report")
+              if [ "$status" = completed ]; then
+                [ "$(jq -r .conclusion <<<"$report")" = success ] || { echo "$report"; exit 1; }
+                break
+              fi
+              sleep 15
+            done
+            [ "$status" = completed ]
+          done
+      - name: Collect native exact rendered artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p downloads/generic downloads/special corrections
+          gh run download 52473914755 --repo "$GITHUB_REPOSITORY" --dir downloads/generic
+          gh run download 52474241473 --repo "$GITHUB_REPOSITORY" --dir downloads/special
+          gh run download 52475782011 --repo "$GITHUB_REPOSITORY" --dir corrections
+          python qa/r161-central-detail-candidate-v2/collect.py downloads merged
+          python qa/r161-central-detail-candidate-v2/collect-corrections.py corrections merged
+          python qa/r161-central-detail-candidate-v2/install.py dist-stage merged
+          node --check dist-stage/campagna/centrali/r134-crew.mjs
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          files=[Path('dist-stage/asset-map.json'),Path('dist-stage/campagna/centrali/r134-crew.mjs'),*Path('dist-stage/campagna/centrali/r161-central-detail').rglob('*')]
+          def git_sha(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          Path('stage-blobs.json').write_text(json.dumps({str(p):git_sha(p.read_bytes()) for p in files if p.is_file()},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r161-central-final-detail-candidate
+          path: |
+            stage-blobs.json
+            dist-stage/asset-map.json
+            dist-stage/campagna/centrali/r134-crew.mjs
+            dist-stage/campagna/centrali/r161-central-detail/
+      - name: Commit only QA candidate assets, never official branches
+        id: commit
+        run: |
+          git add dist-stage/asset-map.json dist-stage/campagna/centrali/r134-crew.mjs dist-stage/campagna/centrali/r161-central-detail/
+          git -c user.email='41898282+github-actions[bot]@users.noreply.github.com' -c user.name='github-actions[bot]' commit -m 'R161 QA-only native central detail atlases and runtime'
+          git push origin HEAD:refs/heads/qa/r161-central-detail-candidate-v2
+          echo "candidate=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  native:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        city: [vento, fuoco, acqua, luce]
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.candidate }}
+          sparse-checkout: |
+            dist-stage/asset-map.json
+            dist-stage/campagna/centrali/r134-crew.mjs
+            dist-stage/campagna/centrali/r161-central-detail/${{ matrix.city }}
+            dist-stage/campagna/centrali/r161-central-detail/manifest.json
+            qa/r161-central-detail-candidate-v2/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Actual game via Home, map, plant and level upgrade
+        env:
+          QA_BASE: 80bcbf792104d3478f67418299f3ccfa50496a36
+          R158_CITY: ${{ matrix.city }}
+          R158_WIDTH: ${{ matrix.width }}
+          R157_WIDTH: ${{ matrix.width }}
+        run: |
+          script=qa-generic.mjs
+          case "$R158_CITY" in acqua) script=qa-acqua.mjs;; luce) script=qa-luce.mjs;; esac
+          node "qa/r161-central-detail-candidate-v2/$script" dist-stage evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r161-central-${{ matrix.city }}-${{ matrix.width }}
+          path: evidence
