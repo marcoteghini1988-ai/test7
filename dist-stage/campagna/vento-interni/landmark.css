@@ -94,3 +94,6 @@ body dialog[data-citta-uniforme] .wl-top{position:static!important}
 .wind-landmark .wl-resident:disabled{opacity:1!important;cursor:default}
 .wind-landmark .wl-resident:focus-visible{outline:2px solid #fff3c7;outline-offset:3px;border-radius:12px}
 .wind-landmark .wl-altar[data-r8-wind-delivery]{z-index:5}
+
+/* R163 authored human keyframes, not sheet scaling or oscillator filtering. */
+.wind-landmark .wl-resident .wl-body{animation:none!important;transform:none!important}

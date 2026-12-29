@@ -1,0 +1,37 @@
+name: R163 Vento Fuoco native guardian motion
+on:
+  push:
+    branches: [qa/r163-landmark-motion]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eux
+          URL=https://raw.githubusercontent.com/marcoteghini1988-ai/test7
+          PIN=0347272d0bd1f6fd1f2d5641f7e759527ae5cc58
+          SHA=${{ github.sha }}
+          for folder in vento-interni braciere; do
+            mkdir -p "candidate/campagna/$folder/arte"
+            file=landmark; if [ "$folder" = braciere ]; then file=braciere; fi
+            for f in "$file.js" "$file.css" arte/r163-custode-1-motion.webp arte/r163-custode-2-motion.webp arte/r163-custode-3-motion.webp; do
+              curl -fsSL --retry 7 --retry-all-errors "$URL/$SHA/dist-stage/campagna/$folder/$f" -o "candidate/campagna/$folder/$f"
+            done
+            node --check "candidate/campagna/$folder/$file.js"
+          done
+          curl -fsSL --retry 7 --retry-all-errors "$URL/$SHA/scripts/staging/r163-landmark-motion/qa.mjs" -o qa.mjs
+          node --check qa.mjs
+          R134_SHA="$PIN" R134_WIDTH=${{ matrix.width }} R134_CITIES=vento,fuoco R163_MODE=candidate node qa.mjs candidate evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r163-vento-fuoco-${{ matrix.width }}
+          path: evidence

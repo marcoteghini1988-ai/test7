@@ -113,3 +113,6 @@ dialog.braciere-scene button.braciere-btn,dialog.ombra-custode .oc-action,dialog
 @keyframes r158-braciere-lamp{0%,100%{filter:drop-shadow(1px 2px 2px #1a0f07a0) brightness(1)}50%{filter:drop-shadow(1px 2px 2px #1a0f07a0) brightness(1.035)}}
 .braciere-scene .braciere-ritratto{object-fit:cover;object-position:50% 0;image-rendering:auto}
 @media(prefers-reduced-motion:reduce){.braciere-scene .braciere-figura{animation:none!important}}
+
+/* R163 authored human keyframes, not sheet scaling or oscillator filtering. */
+.braciere-scene .braciere-custode .braciere-figura{animation:none!important;transform:none!important}
