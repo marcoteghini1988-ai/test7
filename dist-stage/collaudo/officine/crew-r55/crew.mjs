@@ -144,7 +144,7 @@ function make(cell,p){
  btn.tabIndex=-1;btn.disabled=true;node.append(btn);s.btn=btn;
  btn.onclick=()=>maybeGuide(s);
  staff.set(cell,s);
- atlas(s.model,s.node.dataset.city,s.node.dataset.side).then(result=>{if(!result||staff.get(cell)!==s)return;s.image=result.img;s.factor=result.factor;s.packedFrames=result.frames||null;if(result.resolution){s.canvas.width=result.resolution[0];s.canvas.height=result.resolution[1]}s.node.dataset.r128Atlas=result.refined?s.node.dataset.city+'-'+s.node.dataset.side:'fallback';s.node.dataset.r131Art=result.art;s.ready=true;if(s.node.dataset.city==='fulmine'&&result.art==='r158')resize(s);paint(s);wake();});
+ atlas(s.model,s.node.dataset.city,s.node.dataset.side).then(result=>{if(!result||staff.get(cell)!==s)return;s.image=result.img;s.factor=result.factor;s.packedFrames=result.frames||null;if(result.resolution){s.canvas.width=result.resolution[0];s.canvas.height=result.resolution[1]}s.node.dataset.r128Atlas=result.refined?s.node.dataset.city+'-'+s.node.dataset.side:'fallback';s.node.dataset.r131Art=result.art;s.ready=true;if(result.art==='r158')resize(s);paint(s);wake();});
  resize(s);
  return s;
 }
@@ -167,11 +167,24 @@ function fulmineGeometry(s){
  const lerp=(a,b)=>a+(b-a)*folded,mother=s.node.dataset.side==='mother';
  return {lx:lerp(30.2,29.3),ly:lerp(59.4,59.15),rx:lerp(71.3,73.0),ry:lerp(59.2,58.9),bend:.28,h:lerp(mother?146:143,mother?180:176)*s.height/lerp(852,1080)};
 }
+// R158_METALLO_CONTACT: painted left tool table/caged shelves and right
+// forge worktop/orange service station. Grounded stature and hand approach
+// measured on the actual native portrait and unfolded room, not canvas margins.
+function metalloGeometry(s){
+ const folded=clamp(((s.width/s.height)-436.21875/852)/(720/1080-436.21875/852),0,1);
+ const lerp=(a,b)=>a+(b-a)*folded,mother=s.node.dataset.side==='mother';
+ return mother?{lx:lerp(22.4,21.25),ly:lerp(60.4,60.4),rx:lerp(77.6,83.33),ry:lerp(60.4,60.4),bend:.28,h:lerp(155,200)*s.height/lerp(852,1080)}:
+ {lx:lerp(21.9,18.6),ly:lerp(60.7,60.7),rx:lerp(77.4,77.1),ry:lerp(60.7,60.7),bend:.28,h:lerp(156,192)*s.height/lerp(852,1080)};
+}
+function r158WorkshopGeometry(s){
+ if(s.node.dataset.r131Art!=='r158')return null;
+ return s.node.dataset.city==='fulmine'?fulmineGeometry(s):s.node.dataset.city==='metallo'?metalloGeometry(s):null;
+}
 function resize(s){
  const rect=s.cell.getBoundingClientRect();
  if(!rect.width||!rect.height)return;
  s.width=rect.width;s.height=rect.height;
- const aq=s.node.dataset.city==='acqua'?acquaGeometry(s):null,fl=s.node.dataset.city==='fulmine'&&s.node.dataset.r131Art==='r158'?fulmineGeometry(s):null;
+ const aq=s.node.dataset.city==='acqua'?acquaGeometry(s):null,fl=r158WorkshopGeometry(s);
  const h=fl?fl.h:aq?aq.h:clamp(rect.height*(s.p[5]+.8)/100,76,165),w=rect.width*(fl?fl.rx-fl.lx:aq?aq.rx-aq.lx:s.node.dataset.city==='luce'?39.4:(s.p[2]-s.p[0]+14))/100;
  // In the narrow room the native start+stop gait already spans the aisle;
  // don't force another full stride and slide the character's feet.
@@ -193,7 +206,7 @@ function paint(s){
   const fold=clamp(((s.width/s.height)-393/852)/(720/920-393/852),0,1);
   lx=25.3;ly=58.10-.40*fold;rx=64.7;ry=56.45-1.23*fold;bend=.22;
  }
- const aq=s.node.dataset.city==='acqua'?acquaGeometry(s):null,fl=s.node.dataset.city==='fulmine'&&s.node.dataset.r131Art==='r158'?fulmineGeometry(s):null;
+ const aq=s.node.dataset.city==='acqua'?acquaGeometry(s):null,fl=r158WorkshopGeometry(s);
  if(aq){({lx,ly,rx,ry,bend}=aq);}
  if(fl){({lx,ly,rx,ry,bend}=fl);}
  // Same measured bone trajectory as Hangar; coordinates are normalized on the

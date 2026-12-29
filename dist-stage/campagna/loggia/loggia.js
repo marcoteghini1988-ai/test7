@@ -10,7 +10,7 @@ const rooms=[
  {name:'Nerio',role:'Custode della Corrente',line:'Senti il canale sotto i piedi? Il fiume passa anche quando noi non lo vediamo. La seconda cascata si apre soltanto a chi mi supera.'},
  {name:'Selva',role:'Custode dell’Altare',line:'Non proteggo l’oro. Dietro quest’acqua c’è una delle gemme che aprono la porta della Cripta. Se mi superi, sarà la corrente a mostrartela.'}
 ];
-const url=(name)=>new URL('arte/'+name+'.webp',media).href;
+const url=(name)=>new URL('arte/'+(/^(?:custode|ritratto)-[1-3]$/.test(name)?'r158-':'')+name+'.webp',media).href;
 const node=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt)a.textContent=txt;return a;};
 const btn=(cls,name,txt)=>{const a=node('button',cls,txt);a.type='button';a.setAttribute('aria-label',name);return a;};
 const img=(cls,name)=>Object.assign(node('img',cls),{src:url(name),alt:'',decoding:'async',draggable:false});
@@ -128,6 +128,9 @@ function open({onClose}={}){
  const door=node('div','loggia-porta'), water=node('canvas','loggia-acqua');water.setAttribute('aria-hidden','true');door.append(water);
  const fall=makeFall(water);
  const actor=btn('loggia-custode','Parla con il custode'), actorPic=img('loggia-figura','custode-'+(index+1));actor.append(actorPic);
+ // R158: use the native transparent HD cutout at its authored aspect ratio.
+ // Keep the existing floor point, no scaling of body parts or CSS morph.
+ const sizeKeeper=()=>{if(actorPic.naturalWidth&&actorPic.naturalHeight){actor.style.aspectRatio=actorPic.naturalWidth+'/'+actorPic.naturalHeight;actor.dataset.r158Native=actorPic.naturalWidth+'x'+actorPic.naturalHeight;}};actorPic.addEventListener('load',sizeKeeper);sizeKeeper();
  const through=btn('loggia-passo','Attraversa l’arco');
  // R155: the two real objects sit on the now-empty stone altar, independent hit targets.
  const treasure=node('div','loggia-tesori');treasure.setAttribute('aria-label','Gemma Acqua e indizio posati sull’altare');
@@ -169,7 +172,7 @@ function open({onClose}={}){
   const g=rooms[index],openDoor=cleared>index;
   d.dataset.sala=String(index+1);d.dataset.soglia=pending?'drenaggio':openDoor?'aperta':'chiusa';
   actor.hidden=openDoor||story||pending;actor.setAttribute('aria-label','Parla con '+g.name);
-  const residentSprite=(!actor.hidden&&false&&!document.hidden)?new URL('../../npc-custodi-r7/acqua-'+(index+1)+'.webp',url('custode-1')).href:url('custode-'+(index+1));if(actorPic.src!==residentSprite)actorPic.src=residentSprite;
+  const residentSprite=url('custode-'+(index+1));if(actorPic.src!==residentSprite)actorPic.src=residentSprite;
   through.hidden=!openDoor||pending||index===2;through.setAttribute('aria-label','Entra nella sala '+(index+2));
   caption.hidden=story;card.hidden=!story;
   const atAltar=finished&&openDoor&&!pending&&index===2,got=shown(),real=existing(),both=got.gem&&got.clue;
