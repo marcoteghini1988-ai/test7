@@ -1,0 +1,34 @@
+name: R160 native workshop detail isolated test
+on:
+  push:
+    branches: [qa/r160-ghiaccio-baseline]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [ghiaccio]
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/r160-ghiaccio-baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: mkdir -p overlay
+      - name: Actual native Chrome mobile Home-city-workshop route
+        env:
+          R158_CITY: ${{ matrix.city }}
+          R158_WIDTH: ${{ matrix.width }}
+          R158_PIN: 4e7208eb14df6fba2c48695ba621745baf70948f
+        run: node qa/r160-ghiaccio-baseline/qa-all-workshops.mjs overlay evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r160-ghiaccio-baseline-${{ matrix.city }}-${{ matrix.width }}
+          path: evidence
