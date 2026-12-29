@@ -189,7 +189,7 @@ const r158LateWorkshops=Object.freeze({
   support:{left:[120,830],right:[910,810],hand:[.277,-.363],height:[154,192],bend:1.6}},
  terra:{
   mother:{left:[190,800],right:[870,800],hand:[.277,-.363],height:[152,192],bend:1.3},
-  support:{left:[165,850],right:[850,808],hand:[.330,-.332],height:[156,195],bend:1.5}},
+  support:{left:[165,850],right:[850,848],hand:[.330,-.332],height:[156,195],bend:1.5}},
  gravita:{
   mother:{left:[155,780],right:[851,808],hand:[.330,-.332],height:[155,195],bend:1.25},
   support:{left:[160,763],right:[900,800],hand:[.277,-.363],height:[152,192],bend:1.15}}
