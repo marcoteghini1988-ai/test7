@@ -111,6 +111,15 @@ async function nativePager(folder,part,pageCount=6){
 }
 function nextPagedFrames(s,elapsed=s.elapsed){
  const frames=s.packedFrames;
+ // R179 Ombra native gait can briefly visit a page for 5 frames (~208ms).
+ // Sparse time probes can miss that repeated short phase, evict its page and
+ // force a decode at the next footfall. Scan actual upcoming native poses,
+ // retain only the nearest 3 distinct page IDs (current plus next two).
+ if(s.node.dataset.city==='ombra'&&s.canvas.width===672){
+  const dense=new Set();
+  for(let t=0;t<=2300&&dense.size<3;t+=40)dense.add(frames[frameAt(DATA,elapsed+t,s.idx,reduced.matches,s.loops).frame][6]);
+  return dense;
+ }
  // Look ahead through the actual motion ledger; page changes are prefetched
  // before traversal, including wrapped work/walk clips.
  const ids=new Set([0,300,800,1500,2300].map(t=>frames[frameAt(DATA,elapsed+t,s.idx,reduced.matches,s.loops).frame][6]));
