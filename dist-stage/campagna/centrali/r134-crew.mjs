@@ -75,7 +75,7 @@ const luceWarmPages=new Map();
 function makePage(url){
  const img=new Image(),entry={img,ready:false,failed:false,used:performance.now()};
  img.src=url.href;
- entry.done=img.decode().then(()=>{entry.ready=true;return true},()=>{entry.failed=true;return false});
+ entry.done=img.decode().then(()=>{entry.ready=true;return true},error=>{entry.failed=true;entry.reason=String(error);return false});
  return entry;
 }
 export async function prepareLuceCrews(){
@@ -124,6 +124,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
  const rig=RIG[slug]?.[id==='crediti'?0:1],mira2=slug==='luce'&&id==='energia',waterHD=slug==='acqua'&&!!acquaHD?.[rig],luceNativeHD=slug==='luce'&&!!luceHD?.[rig],ennioHD=luceNativeHD&&id==='crediti',regionalHD=!!regionalMotion,nativeWhole=mira2||waterHD||luceNativeHD||regionalHD,motion=regionalHD?{...meta.rigs[rig],clips:meta.rigs.mira.clips,...regionalMotion}:luceNativeHD?{...meta.rigs[rig],...luceHD[rig]}:waterHD?{...meta.rigs[rig],clips:meta.rigs.mira.clips,...acquaHD[rig]}:mira2?{...meta.rigs[rig],...r151Motion}:meta.rigs[rig];
  const detailAtlas=motion?.atlas?.tile?.[0]===480&&motion.atlas.tile[1]===576&&motion.atlas.columns===8&&motion.atlas.rows===4&&motion.atlas.pageFrames===32?motion.atlas:null;
  const iceRoute=slug==='ghiaccio'&&id==='crediti'&&!!detailAtlas;
+ const specialDetail=!!detailAtlas&&(waterHD||luceNativeHD);
  // Native additional 128 stair cels occupy pages 22–25; original 682
  // role cels and contact metadata remain intact. No other chamber changes.
  if(iceRoute){motion.clips={...motion.clips,...Object.fromEntries(['left-up','up-right','right-down','down-left'].map((key,i)=>['ice-'+key,{offset:704+i*16,count:16,duration:.72}])), 'ice-stairs-up':{offset:768,count:32,duration:1.55},'ice-stairs-down':{offset:800,count:32,duration:1.55}};}
@@ -154,18 +155,35 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
  // R143 Luce-only whole-body native material frames, no transferred neutral limb textures.
  const artBase=regionalHD?new URL(slug+'/',r158Base):luceNativeHD?luceHDBase:waterHD?acquaBase:mira2?new URL('../r151-mira/',base):slug==='luce'?new URL('../r143-luce/',base):base;if(slug==='luce')layer.dataset.r143Art='native-whole-pose';if(mira2)layer.dataset.r151Rig='native-whole-rotational-3d';if(luceNativeHD)layer.dataset.r158LuceRig='native-whole-rotational-3d-hd';if(waterHD)layer.dataset.r157Rig='native-whole-rotational-3d-hd';if(regionalHD)layer.dataset.r158Rig='native-whole-rotational-3d-hd';
  let dead=false,raf=0,previous=0,frameDebt=0,route=[],segment=null,mode='deposito',build=null,activeLevel=-1,p=null,facing=3,gaitDistance=0,pendingPhase=0,fromTurn=false,lastClip='',lastFrame=-1,lastActive=false,railKey='',geometryKey='',pendingBuild=null,entryPending=slug==='luce'||waterHD,iceTransitPending=false;
+ const retryAt=new Map();
  function page(n){
   const key=local+'-'+n;let e=pageCache.get(key);
+  if(specialDetail&&e?.failed){
+   // A decode cancelled by pre-warming (or one transient delivery fault)
+   // must not freeze the actor permanently. Retain the last painted cel
+   // while this exact native page is retried.
+   const last=retryAt.get(key)||0;
+   if(performance.now()-last>350){
+    retryAt.set(key,performance.now());pageCache.delete(key);e=null;
+   }
+  }
   if(!e){
    e=slug==='luce'&&n===0?luceWarmPages.get(key):null;
    if(!e||e.failed)e=makePage(new URL('art/'+key+'.webp',artBase));
    pageCache.set(key,e);
-   e.done.then(ok=>{if(!ok)layer.dataset.r134AssetError=key;});
+   e.done.then(ok=>{if(!ok)layer.dataset.r134AssetError=key;else if(layer.dataset.r134AssetError===key){delete layer.dataset.r134AssetError;delete layer.dataset.r161PageError;}if(!ok&&specialDetail)layer.dataset.r161PageError=e.reason||'decode';});
   }
   e.used=performance.now();
-  // The actual scene uses only two people; cache an active and upcoming
-  // page plus one warmed page, and evict decoded inactive atlases.
-  while(pageCache.size>4){const old=[...pageCache.entries()].filter(([k,v])=>k!==key&&(v.ready||v.failed)).sort((a,b)=>a[1].used-b[1].used)[0];if(!old)break;pageCache.delete(old[0]);if(detailAtlas&&!luceWarmPages.has(old[0]))old[1].img.src='';}
+  // Dual rooms prepaint their entrance while off-screen. Pin the actually
+  // painted page of each room; never clear an Image.src that is still in
+  // use by an active draw or pending decoder. Ready pages become GC-eligible
+  // on eviction, with a fixed resident cache budget.
+  while(pageCache.size>4){
+   const pinned=specialDetail?new Set([...dialog.querySelectorAll('.r134-crew-layer[data-r161-page]')].map(x=>x.dataset.r161Page)):null;
+   const old=[...pageCache.entries()].filter(([k,v])=>k!==key&&(!pinned||!pinned.has(k))&&(v.ready||v.failed)).sort((a,b)=>a[1].used-b[1].used)[0];
+   if(!old)break;pageCache.delete(old[0]);if(detailAtlas&&!specialDetail&&!luceWarmPages.has(old[0]))old[1].img.src='';
+  }
+  if(specialDetail)layer.dataset.r161Pager=JSON.stringify([...pageCache].map(([k,v])=>[k,v.ready?'ready':v.failed?'failed':'loading']));
   return e;
  }
  function frameRef(name,i){
@@ -399,7 +417,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
  }
  function paint(name,i,loc,task){
   const r=frameRef(name,i);if(!r?.entry.ready)return false;
-  const im=r.entry.img,k=r.localIndex;
+  const im=r.entry.img,k=r.localIndex;if(specialDetail)layer.dataset.r161Page=local+'-'+r.pageId;
   const backingChanged=fitBacking(loc);
   if(backingChanged||name!==lastClip||i!==lastFrame){
    let dx=0,dy=0;
@@ -454,7 +472,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
    if(mountedLuce&&p&&!lastClip)paint('idle-'+facing,0,p,'idle');
    lastActive=false;previous=0;frameDebt=0;schedule();return;
   }
-  if(!lastActive){lastActive=true;previous=0;frameDebt=0;installRail();if(slug==='luce'){prewarm('stop-'+facing);prewarm('work');}}
+  if(!lastActive){lastActive=true;previous=0;frameDebt=0;installRail();if(slug==='luce'&&!specialDetail){prewarm('stop-'+facing);prewarm('work');}}
   const d=dimensions(),sz=[d.width,d.height,id,slug].join(':');
   if(geometryKey!==sz){
    geometryKey=sz;const keep=geo(p?.slot>=0?p.slot:0,p?.kind||'work');
@@ -491,8 +509,8 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
   if((slug==='luce'||waterHD)&&entryPending&&s.kind==='walk')layer.dataset.r147Entry='approach';
   const stride= s.kind==='walk'?gaitDistance+distance(p,loc)*384/Math.max(1,p.h*d.height):gaitDistance;
   const q=frameFor(s,nextAge,stride);
-  prewarm(s.name,Math.floor(t*motion.clips[s.name].count)+5);
-  const upcoming=route[0];if(upcoming){const clip=upcoming.kind==='walk'?'walk-'+(upcoming.to.x>=b.x?6:2):upcoming.kind==='idle'?'idle-3':upcoming.kind;prewarm(clip)}
+  if(!specialDetail)prewarm(s.name,Math.floor(t*motion.clips[s.name].count)+5);
+  const upcoming=route[0];if(upcoming&&(!specialDetail||t>.84)){const clip=upcoming.kind==='walk'?'walk-'+(upcoming.to.x>=b.x?6:2):upcoming.kind==='idle'?'idle-3':upcoming.kind;prewarm(clip)}
   if(!paint(q.name,q.index,loc,s.kind)){layer.dataset.r134Waiting='true';previous=ts;frameDebt=0;schedule();return;}
   delete layer.dataset.r134Waiting;s.age=nextAge;p=loc;gaitDistance=stride;
   if(t>=1){
@@ -512,7 +530,7 @@ function createCrew(dialog,pane,slug,id,pageCache,disposeList,regionalMotion=nul
   schedule();
  }
  // Prime all clips relevant to the first actual action before movement.
- page(0);if(slug!=='luce'){prewarm('work');prewarm('tool');}if(iceRoute){prewarm('ice-left-up');prewarm('ice-stairs-up');}
+ if(specialDetail){prewarm('idle-'+(id==='crediti'?6:2));}else{page(0);if(slug!=='luce'){prewarm('work');prewarm('tool');}}if(iceRoute){prewarm('ice-left-up');prewarm('ice-stairs-up');}
  installRail();schedule();
  const clean=()=>{dead=true;cancelAnimationFrame(raf);layer.remove();};disposeList.push(clean);
  return {dispose:clean,layer};
