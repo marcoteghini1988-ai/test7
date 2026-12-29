@@ -179,18 +179,23 @@ async function actorFrames(n,check=true){const st=await wait(async()=>{let x=awa
  if(check)assert.ok(frames.size>=3,'real sprite changed on screen '+n);
  return{src:st.npc.src,width:st.npc.w,height:st.npc.h,distinct:frames.size};
 }
+async function traceStart(){await cityCode(city,`(()=>{const c=d.querySelector('.term-rig-r2');w.__termPoseTrace=[];w.__termPoseObserver?.disconnect();if(c){const add=()=>{const p={...c.dataset};const stamp=w.performance.now();if(w.__termPoseTrace.length<1500)w.__termPoseTrace.push({...p,stamp})};w.__termPoseObserver=new w.MutationObserver(add);w.__termPoseObserver.observe(c,{attributes:true,attributeFilter:['data-term-x','data-term-scale','data-term-lift','data-term-door-turn','data-term-door-open','data-term-chest-open']});add();}return true})()`);}
+async function traceEnd(){return cityCode(city,"(()=>{w.__termPoseObserver?.disconnect();return w.__termPoseTrace||[]})()");}
 async function challengeRoom(n){
  await wait(async()=> (await roomState())?.room===String(n),'room '+n,30000);
  const actor=await actorFrames(n);await capture('room-'+n+'-ready');
  await safeTap(selector+' .term-actor',20000);await wait(()=>touchRect(selector+' .term-speech:not([hidden]) button[aria-label*="Sfida"]'),'native guardian dialog',10000);
+ if(n>1)await traceStart();
  await safeTap(selector+' .term-speech:not([hidden]) button[aria-label*="Sfida"]',15000);
  let frames=[];
  for(let j=0;j<35;j++){let st=await roomState();if(st){frames.push(st);if(j%2===0)await capture('room-'+n+'-motion-'+String(j).padStart(2,'0'));if(st.action==='cleared')break;}await sleep(225);}
  const final=await wait(async()=>{let x=await roomState();return x?.action==='cleared'&&x},'cleared room '+n,30000);frames.push(final);await capture('room-'+n+'-cleared');
+ const poseTrace=n>1?await traceEnd():[];
+ rec2.rooms.push({room:n,actor,frames,poseTrace});
  assert.equal(final.npc.visible,true,'guardian stays on scene after victory');
  if(n===1){assert.notEqual(frames[0].leftGate,final.leftGate,'door moves to open');}
  if(n===2){
-  const pos=frames.map(x=>x.pose).filter(Boolean);assert.ok(pos.length>=4,'real moving canvas poses');
+  const pos=poseTrace.length?poseTrace:frames.map(x=>x.pose).filter(Boolean);assert.ok(pos.length>=4,'real moving canvas poses');
   assert.ok(pos.some(x=>Number(x.termScale)<.65&&x.termVisible==='true'),'far bridge initial depth');
   assert.ok(pos.some(x=>x.termAttached==='true'&&Number(x.termLift)>10&&x.termVisible==='true'),'lifted block remains attached');
   assert.ok(pos.some(x=>Number(x.termX)>450&&x.termVisible==='true'),'carried towards exit');
@@ -199,7 +204,6 @@ async function challengeRoom(n){
   assert.equal(final.pose.termVisible,'false');assert.equal(Number(final.pose.termDoorOpen),1);assert.ok(Number(final.pose.termX)>585);
  }
  if(n===3){assert.equal(Number(final.pose.termX),294);assert.ok(Math.abs(Number(final.pose.termMagnetX)-294)>85,'unloaded magnet parks away from chest');assert.ok(frames.some(x=>x.pose?.termAttached==='true'&&Number(x.pose.termLift)>0),'chest delivered while attached');}
- rec2.rooms.push({room:n,actor,frames});
  if(n<3){await safeTap(selector+' .term-forward',12000);await sleep(1700);}
 }
 try{
@@ -208,11 +212,11 @@ try{
  await cityBuilding(city,'landmark');await sleep(1000);await setupFlight();
  assert.deepEqual(await own(),{gem:false,clue:false});
  await challengeRoom(1);await challengeRoom(2);await challengeRoom(3);
- await safeTap(selector+' .term-container',18000);
+ await traceStart();await safeTap(selector+' .term-container',18000);
  let opening=[];
  for(let j=0;j<7;j++){const st=await roomState();opening.push(st);await capture('chest-open-'+j);await sleep(100);}
  const before=await wait(async()=>{const x=await roomState();return x?.reward==='available'&&x},'two real reward items',15000);
- assert.ok(opening.some(x=>x.pose&&Number(x.pose.termChestOpen)>0&&Number(x.pose.termChestOpen)<1),'real hinge interpolation');
+ const hingeTrace=await traceEnd();rec2.reward={opening,hingeTrace,before};assert.ok(hingeTrace.some(x=>Number(x.termChestOpen)>.01&&Number(x.termChestOpen)<.99),'real hinge interpolation '+JSON.stringify(hingeTrace.slice(0,5)));
  assert.equal(before.items.filter(x=>!x.hidden).length,2);assert.equal(Number(before.pose.termChestOpen),1);
  await capture('chest-both-rewards');
  const gemSel=selector+' .term-gem-button',clueSel=selector+' .term-clue-button';
@@ -221,9 +225,9 @@ try{
  await safeTap(clueSel,12000);await wait(async()=> (await arrivals()).length===2,'clue actual inventory flight',10000);
  assert.deepEqual(await own(),{gem:true,clue:true});let empty=await roomState();assert.ok(empty.items.every(x=>x.hidden)&&empty.chest==='open'&&empty.reward==='collected');assert.equal(Number(empty.pose.termChestOpen),1);
  const flights=await arrivals();assert.ok(flights.every(f=>f.kind==='inventory'&&!f.preview&&Math.hypot(f.x-f.targetX,f.y-f.targetY)<3));
- await capture('chest-empty');rec2.reward={opening,before,partial,empty,flights};
+ await capture('chest-empty');rec2.reward={opening,hingeTrace,before,partial,empty,flights};
  // Re-enter the actual building to verify the open empty chest survives.
- await safeTap(selector+' .eclissi-room-return',10000);await cityBuilding(city,'landmark');await sleep(650);
+ await safeTap(selector+' .eclissi-room-return',10000);await sleep(400);if(await touchRect('button.enter'))await safeTap('button.enter',12000);else await cityBuilding(city,'landmark');await sleep(650);
  const reentered=await wait(async()=>{const x=await roomState();return x?.room==='3'&&x.reward==='collected'&&x},'empty chest persists',15000);assert.ok(reentered.items.every(x=>x.hidden));assert.deepEqual(await own(),{gem:true,clue:true});assert.equal((await arrivals()).length,2);
  await capture('chest-empty-reentered');
  rec2.reentry=reentered;
