@@ -117,12 +117,12 @@ function r4Mechanism(el,frame,photo,track,seat,cart,i){
 
 function open({onClose,eco,onUpdate}={}){
  if(session)return false;session=true;let st=read(),index=0,steps=[],busy=false,dead=false,mode='',drag=null,swipe=null,timer,armed=false,watches,rotorWatches;
- const packPreviewOnly=true;const originalPackPhase=st[1];
+ const packPreviewOnly=!['trovato','usato'].includes(localStorage.getItem(Key));const originalPackPhase=st[1];
  const save=()=>{const durable=[...st];if(packPreviewOnly)durable[1]=originalPackPhase;write(durable);};
  let receipts;try{receipts=JSON.parse(localStorage.getItem(RK)||'[]')}catch{receipts=[]}
  if(receipts[0]?.preview||/anteprima|preview/i.test(receipts[0]?.note||''))delete receipts[0];
  // Older preview receipts were limited to six approved cards and a placeholder. Replace them when opened again; they never granted inventory.
- delete receipts[1];
+ if(packPreviewOnly)delete receipts[1];
  const remember=(i,r)=>{receipts[i]=r;const durable=[...receipts];if(packPreviewOnly)delete durable[1];localStorage.setItem(RK,JSON.stringify(durable));};
  const d=n('dialog','cc-scena gv-scena');d.id='cassaforte-gravita';d.setAttribute('aria-label','Cassaforte a blocchi');
  const world=n('div','cc-world'),rail=n('div','cc-rail'),hdr=n('header','cc-top'),exit=b('cgc-exit eclissi-room-return eclissi-room-return-corner','Torna al villaggio');exit.innerHTML=icon;world.append(rail);
@@ -134,9 +134,11 @@ function open({onClose,eco,onUpdate}={}){
  const showPreview=()=>!['trovato','usato'].includes(localStorage.getItem(Key));
  const reward=async i=>{
   if(i===1){
-   const p=await frameElement?.gravitaWallet?.previewPack?.();
-   if(!p?.ok||p.cards?.length!==7)return {ok:false,reason:'catalogo'};
-   return {ok:true,cards:p.cards,note:'Anteprima: nessun accredito. Leggendaria esclusiva da approvare.'};
+   let p;
+   if(packPreviewOnly){p=await frameElement?.gravitaWallet?.previewPack?.();if(!p?.ok||p.cards?.length!==7)return {ok:false,reason:'catalogo'};return {...p,note:'Anteprima: nessun accredito.'};}
+   d.dataset.riscossione='pack';
+   try{p=await frameElement?.gravitaWallet?.claimPack?.();}finally{delete d.dataset.riscossione;}
+   return p?.ok&&p.cards?.length===7?p:{ok:false,reason:p?.reason||'catalogo'};
   }
   if(i===0){d.dataset.r160Claim='single';let r;try{r=await frameElement?.r160SingleReward?.claim();}finally{delete d.dataset.r160Claim;}return r?.ok?{...r,note:r.already?'Carta già riscattata.':'Carta ricevuta.'}:r||{ok:false,reason:'catalogo'};}
   if(i===2){d.dataset.riscossione='true';let w;try{w=await frameElement?.gravitaWallet?.claimCarico?.();}finally{delete d.dataset.riscossione;}return w?.ok?{...w,credit:0,energy:0}:w||{ok:false};}
