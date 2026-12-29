@@ -32,11 +32,13 @@ def rig(i):
  # The old torso/neck connection remains the actual original. At either
  # side of the neck transition sooner, protecting the shoulder silhouettes.
  center=np.exp(-((xx-p['neck'])/p['neckW'])**6);seam=p['seam']-20+20*center
- m=(1-smooth((yy-seam)/p['depth']))[:,:,None];target=target*m+source*(1-m)
+ xmask=smooth((xx-p['xmin'])/7)*smooth((p['xmax']-xx)/7)
+ m=((1-smooth((yy-seam)/p['depth']))*xmask)[:,:,None];target=target*m+source*(1-m)
  A=np.array([(x,y) for x,y,u,v in p['points']],float);B=np.array([(u*s+dx,v*s+dy) for x,y,u,v in p['points']],float)
  # Fixed external and collar anchors. Therefore the shoulders, arms,
  # hands, torso and boots are original pixel-identical in the source frames.
  anchors=np.array([(0,0),(W-1,0),(0,h-1),(W-1,h-1),(0,h//2),(W-1,h//2),(W*.16,0),(W*.84,0),(W*.14,h*.5),(W*.86,h*.5),(W*.16,h-1),(W*.33,h-1),(W*.5,h-1),(W*.67,h-1),(W*.84,h-1)],float)
+ anchors=np.concatenate([anchors,np.array([(x,y) for x in (max(0,p['xmin']-4),min(W-1,p['xmax']+4)) for y in (0,h*.25,h*.5,h*.75,h-1)],float)])
  A=np.concatenate([A,anchors]);B=np.concatenate([B,anchors]);
  # Delaunay of the midpoint landmark topology. For each intermediate pose
  # use exact barycentric correspondence to the two separately authored views.
