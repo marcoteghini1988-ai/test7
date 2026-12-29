@@ -242,7 +242,7 @@ try{
  await safeTap('.fa-boss-hit',30000);
  await wait(()=>code('!d.querySelector(".fa-speech").hidden'),'actual Soreno dialogue');
  await safeTap('.fa-speech-next');await safeTap('.fa-speech-next');
- await wait(()=>ev("document.body.innerText.includes('Boss di campagna')||document.body.innerText.includes('Soreno')&&!document.querySelector('iframe[data-territorio=\"fulmine\"]')"),'real parent boss battle',60000);
+ await wait(()=>ev("/SORENO NERQAVOL/i.test(document.body.innerText)&&/ABBANDONA|ABANDON/i.test(document.body.innerText)&&/End turn|Fine turno/i.test(document.body.innerText)"),'real parent boss battle',60000);
  assert.equal(await ev("document.body.innerText.includes('Prova boss · nessuna spesa o premio')"),false);
  await capture('12-real-parent-boss');
  assert.equal(errors.length,0,JSON.stringify(errors));rec.result='PASS';console.log('R195 ACTUAL PARENT PASS',JSON.stringify(rec));
