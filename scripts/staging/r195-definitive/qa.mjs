@@ -176,7 +176,7 @@ try{
  await boot();await closeMapIfOpen();
  assert.equal(await ev('window.__eclissiDefinitiveCities'),true,'definitive city scope');assert.equal(await ev('window.EclissiShareKeys.snapshot().unlimited'),true);
  // Real inventory UI: keys are visible in the approved Object compartment.
- await safeTap('#filo-inventario',35000);
+ await safeTap('button[aria-label="Inventory"],button[aria-label="Inventario"]',35000);
  await wait(()=>touchRect('.inv53-object-pocket'),'inventory object compartment',20000);
  await capture('01-key-counter-pocket');
  await safeTap('.inv53-object-pocket',20000);
