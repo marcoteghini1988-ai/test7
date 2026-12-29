@@ -1,0 +1,43 @@
+name: R165 Vento workshop final native HD QA
+on:
+  push:
+    branches: [qa/r165-vento-workshop-final-native]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            qa/r165-vento-workshop-final-native
+            dist-stage/collaudo/officine/crew-r55/r158-native/vento
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch candidate from immutable branch
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p overlay/collaudo/officine/crew-r55
+          cp dist-stage/collaudo/officine/crew-r55/crew.mjs overlay/collaudo/officine/crew-r55/
+          mkdir -p overlay/collaudo/officine/crew-r55/r158-native/vento
+          for p in frames.json portrait-mother.webp mother.webp mother-p{1..9}.webp; do cp "dist-stage/collaudo/officine/crew-r55/r158-native/vento/$p" "overlay/collaudo/officine/crew-r55/r158-native/vento/$p"; done
+      - name: Actual native Chrome mobile Home-city-workshop route
+        env:
+          R158_CITY: vento
+          R158_WIDTH: ${{ matrix.width }}
+          R158_PIN: 6847faf50cae29f1a4555fc8fb87b84e2249d77b
+          R165_HD: 1
+        run: node qa/r165-vento-workshop-final-native/qa.mjs overlay evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r165-vento-final-native-${{ matrix.width }}
+          path: evidence
