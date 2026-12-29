@@ -8,7 +8,7 @@ base=D/'base';out=D/'candidate'
 # LEFT-wall keyhole (19/20%), so both residents approach from the right.
 GEOM={
  'luce':[[27,68,31,False],[73,68,31,True]],
- 'acqua':[[29,89,29,False],[71,89,29,True]],
+ 'acqua':[[29,89,29,False],[61,89,29,True]],
  'ombra':[[20.5,69,34,False],[79.5,69,34,True]],
  'metallo':[[21,77,32,False],[79,77,32,True]],
  'ghiaccio':[[25,76,31,False],[76,76,31,True]],

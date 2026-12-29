@@ -1,7 +1,7 @@
-name: R166 V3 stable plate native visual QA
+name: R166 V4 clear fragment native visual QA
 on:
   push:
-    branches: [qa/r166-lock-custodes-v3]
+    branches: [qa/r166-lock-custodes-v4]
 jobs:
   native:
     runs-on: ubuntu-latest
