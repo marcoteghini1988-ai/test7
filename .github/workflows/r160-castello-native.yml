@@ -1,0 +1,30 @@
+name: R160 Castello Ombra native QA
+on:
+  push:
+    branches: [qa/r160-castello-native]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r160-castello
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Native Chrome through original game entry path
+        env:
+          R134_WIDTH: ${{ matrix.width }}
+          R134_SHA: 21a08fa8b1aebb7f17a548396aed66a28a92db81
+        run: node scripts/staging/r160-castello/qa.mjs /tmp/empty-qa-dir qa-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r160-castello-${{ matrix.width }}
+          path: qa-output/
