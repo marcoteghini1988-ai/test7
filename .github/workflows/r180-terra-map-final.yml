@@ -1,0 +1,32 @@
+name: R180 Terra map restored ruin and real routes
+on:
+  push:
+    branches: ['qa/r180-terra-map-final']
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dist-stage/campagna/citta/terra/art/r180-earth
+            dist-stage/campagna/citta/terra/city.json
+            dist-stage/campagna/territorio.js
+            qa-map-final.mjs
+          sparse-checkout-cone-mode: false
+      - run: |
+          mkdir -p overlay/campagna/citta/terra
+          cp -a dist-stage/campagna/citta/terra/art overlay/campagna/citta/terra/
+          cp dist-stage/campagna/citta/terra/city.json overlay/campagna/citta/terra/
+          cp dist-stage/campagna/territorio.js overlay/campagna/
+          R158_PIN=4d4c0c4b636589d373032962acbb1a4c25db8d42 R158_WIDTH=${{matrix.width}} node qa-map-final.mjs overlay evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r180-final-terra-${{matrix.width}}
+          path: evidence
