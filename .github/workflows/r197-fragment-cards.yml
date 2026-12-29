@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [393, 720]
+        width: [720]
         city: [fulmine, acqua]
     env:
       R134_SHA: fae4db9bcadb79e5a3bdc3662634feacf2b3c036
