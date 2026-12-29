@@ -120,10 +120,8 @@
   if(!lockIds.includes(id)||kind!==(id==='quarta'?'speciale':'comune'))return fail('chiave-diversa');
   return transact(s=>{
    if(s.locks[id]===kind)return ok({already:true});
-   if(id==='quarta'){
-    if(!s.restored.includes('centrale'))return fail('centrale');
-    if(storage.getItem('eclissi.collaudo.fulmine.frammento-quarto.v1')!=='trovato')return fail('speciale');
-   }
+   // Only the reserve room depends on the Central: the special pack has its own fragment.
+   if(id==='quarta'&&storage.getItem('eclissi.collaudo.fulmine.frammento-quarto.v1')!=='trovato')return fail('speciale');
    if(id==='destra'&&!s.restored.includes('centrale'))return fail('centrale');
    if(kind==='comune'&&availableFragments(s)<1)return fail('frammento');
    s.locks[id]=kind;return ok({remaining:availableFragments(s)});

@@ -1,0 +1,31 @@
+name: R186 Fulmine special fragment native regression
+on:
+  push:
+    branches: [qa/r186-fulmine-special-key]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393,720]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/staging/r186-key-qa
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/staging/r186-key-qa/qa.mjs /tmp/empty-stage qa-output
+        env:
+          R134_SHA: ${{ github.sha }}
+          R134_WIDTH: ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r186-key-${{ matrix.width }}
+          path: qa-output/
