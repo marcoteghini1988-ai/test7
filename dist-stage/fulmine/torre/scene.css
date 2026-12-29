@@ -246,3 +246,15 @@
 
 /* R187: dynamic exterior weather stays behind actors and stair hit zones, registered to the 2:3 plate. */
 .tf-r187-weather{position:absolute;inset:0 auto auto 0;width:100%;height:44.2708333%;pointer-events:none;user-select:none;z-index:1}
+
+/* R189: align each overscanned rig with the original physical foot anchor. The hit target and shadow remain fixed. */
+.tf-room .tf-floor[data-piano="0"] .tf-presenza{--r189-gutter:7.2917%}
+.tf-room .tf-floor[data-piano="1"] .tf-presenza{--r189-gutter:7.5000%}
+.tf-room .tf-floor[data-piano="2"] .tf-presenza{--r189-gutter:7.6969%}
+.tf-room .tf-floor[data-piano="3"] .tf-presenza{--r189-gutter:1.8635%}
+.tf-room .tf-floor[data-piano] .tf-presenza .tf-r80-frame,.tf-room .tf-floor[data-piano] .tf-presenza img.tf-presidio-posa{transform:translateY(var(--r189-gutter,0%))!important}
+.tf-room .tf-floor[data-piano] .tf-presenza .tf-r80-reflect{transform:scaleY(-.22) translateY(var(--r189-gutter,0%));}
+
+/* Local contact shadow connects the projected soles to the painted floor. */
+.tf-room .tf-floor[data-piano] button.tf-presenza::before{z-index:0;bottom:-1.6%;width:47%;height:6%;opacity:.94;background:radial-gradient(ellipse at 32% 48%,#110f0bdd 0%,#110f0b77 24%,transparent 47%),radial-gradient(ellipse at 68% 48%,#110f0bdd 0%,#110f0b77 24%,transparent 47%),radial-gradient(ellipse,#15120da8 0%,#15120d54 36%,transparent 73%);filter:blur(.55px);transform:translateX(-50%) skewX(-11deg);pointer-events:none}
+.tf-room .tf-floor[data-piano] .tf-presenza .tf-r80-frame,.tf-room .tf-floor[data-piano] .tf-presenza img.tf-presidio-posa{z-index:1;}
