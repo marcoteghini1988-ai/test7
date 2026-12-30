@@ -1,0 +1,318 @@
+{
+  "acqua-01": {
+    "flight": "vfx/acqua-01-flight.webp",
+    "contact": "vfx/acqua-01-contact.webp"
+  },
+  "acqua-02": {
+    "flight": "vfx/acqua-02-flight.webp",
+    "contact": "vfx/acqua-02-contact.webp"
+  },
+  "acqua-02-alternate": {
+    "flight": "vfx/acqua-02-alternate-flight.webp",
+    "contact": "vfx/acqua-02-alternate-contact.webp"
+  },
+  "acqua-03": {
+    "flight": "vfx/acqua-03-flight.webp",
+    "contact": "vfx/acqua-03-contact.webp"
+  },
+  "acqua-05": {
+    "flight": "vfx/acqua-05-flight.webp",
+    "contact": "vfx/acqua-05-contact.webp"
+  },
+  "acqua-07": {
+    "flight": "vfx/acqua-07-flight.webp",
+    "contact": "vfx/acqua-07-contact.webp"
+  },
+  "acqua-09": {
+    "flight": "vfx/acqua-09-flight.webp",
+    "contact": "vfx/acqua-09-contact.webp"
+  },
+  "acqua-10": {
+    "flight": "vfx/acqua-10-flight.webp",
+    "contact": "vfx/acqua-10-contact.webp"
+  },
+  "fulmine-arc": {
+    "flight": "vfx/fulmine-arc-flight.webp",
+    "contact": "vfx/fulmine-arc-contact.webp"
+  },
+  "fulmine-beam": {
+    "flight": "vfx/fulmine-beam-flight.webp",
+    "contact": "vfx/fulmine-beam-contact.webp"
+  },
+  "fulmine-bolt": {
+    "flight": "vfx/fulmine-bolt-flight.webp",
+    "contact": "vfx/fulmine-bolt-contact.webp"
+  },
+  "fulmine-branch": {
+    "flight": "vfx/fulmine-branch-flight.webp",
+    "contact": "vfx/fulmine-branch-contact.webp"
+  },
+  "fulmine-dart": {
+    "flight": "vfx/fulmine-dart-flight.webp",
+    "contact": "vfx/fulmine-dart-contact.webp"
+  },
+  "fulmine-orb": {
+    "flight": "vfx/fulmine-orb-flight.webp",
+    "contact": "vfx/fulmine-orb-contact.webp"
+  },
+  "fulmine-ring": {
+    "flight": "vfx/fulmine-ring-flight.webp",
+    "contact": "vfx/fulmine-ring-contact.webp"
+  },
+  "fulmine-storm": {
+    "flight": "vfx/fulmine-storm-flight.webp",
+    "contact": "vfx/fulmine-storm-contact.webp"
+  },
+  "fulmine-vortex": {
+    "flight": "vfx/fulmine-vortex-flight.webp",
+    "contact": "vfx/fulmine-vortex-contact.webp"
+  },
+  "fulmine-whip": {
+    "flight": "vfx/fulmine-whip-flight.webp",
+    "contact": "vfx/fulmine-whip-contact.webp"
+  },
+  "fuoco-01": {
+    "flight": "vfx/fuoco-01-flight.webp",
+    "contact": "vfx/fuoco-01-contact.webp"
+  },
+  "fuoco-02": {
+    "flight": "vfx/fuoco-02-flight.webp",
+    "contact": "vfx/fuoco-02-contact.webp"
+  },
+  "fuoco-06": {
+    "flight": "vfx/fuoco-06-flight.webp",
+    "contact": "vfx/fuoco-06-contact.webp"
+  },
+  "fuoco-07": {
+    "flight": "vfx/fuoco-07-flight.webp",
+    "contact": "vfx/fuoco-07-contact.webp"
+  },
+  "fuoco-08": {
+    "flight": "vfx/fuoco-08-flight.webp",
+    "contact": "vfx/fuoco-08-contact.webp"
+  },
+  "fuoco-09": {
+    "flight": "vfx/fuoco-09-flight.webp",
+    "contact": "vfx/fuoco-09-contact.webp"
+  },
+  "fuoco-10": {
+    "flight": "vfx/fuoco-10-flight.webp",
+    "contact": "vfx/fuoco-10-contact.webp"
+  },
+  "fuoco-11": {
+    "flight": "vfx/fuoco-11-flight.webp",
+    "contact": "vfx/fuoco-11-contact.webp"
+  },
+  "ghiaccio-03": {
+    "flight": "vfx/ghiaccio-03-flight.webp",
+    "contact": "vfx/ghiaccio-03-contact.webp"
+  },
+  "ghiaccio-05": {
+    "flight": "vfx/ghiaccio-05-flight.webp",
+    "contact": "vfx/ghiaccio-05-contact.webp"
+  },
+  "ghiaccio-06": {
+    "flight": "vfx/ghiaccio-06-flight.webp",
+    "contact": "vfx/ghiaccio-06-contact.webp"
+  },
+  "ghiaccio-07": {
+    "flight": "vfx/ghiaccio-07-flight.webp",
+    "contact": "vfx/ghiaccio-07-contact.webp"
+  },
+  "ghiaccio-08": {
+    "flight": "vfx/ghiaccio-08-flight.webp",
+    "contact": "vfx/ghiaccio-08-contact.webp"
+  },
+  "ghiaccio-09": {
+    "flight": "vfx/ghiaccio-09-flight.webp",
+    "contact": "vfx/ghiaccio-09-contact.webp"
+  },
+  "ghiaccio-10": {
+    "flight": "vfx/ghiaccio-10-flight.webp",
+    "contact": "vfx/ghiaccio-10-contact.webp"
+  },
+  "gravita-01": {
+    "flight": "vfx/gravita-01-flight.webp",
+    "contact": "vfx/gravita-01-contact.webp"
+  },
+  "gravita-02": {
+    "flight": "vfx/gravita-02-flight.webp",
+    "contact": "vfx/gravita-02-contact.webp"
+  },
+  "gravita-03": {
+    "flight": "vfx/gravita-03-flight.webp",
+    "contact": "vfx/gravita-03-contact.webp"
+  },
+  "gravita-04": {
+    "flight": "vfx/gravita-04-flight.webp",
+    "contact": "vfx/gravita-04-contact.webp"
+  },
+  "gravita-05": {
+    "flight": "vfx/gravita-05-flight.webp",
+    "contact": "vfx/gravita-05-contact.webp"
+  },
+  "gravita-06": {
+    "flight": "vfx/gravita-06-flight.webp",
+    "contact": "vfx/gravita-06-contact.webp"
+  },
+  "metallo-01": {
+    "flight": "vfx/metallo-01-flight.webp",
+    "contact": "vfx/metallo-01-contact.webp"
+  },
+  "metallo-02": {
+    "flight": "vfx/metallo-02-flight.webp",
+    "contact": "vfx/metallo-02-contact.webp"
+  },
+  "metallo-03": {
+    "flight": "vfx/metallo-03-flight.webp",
+    "contact": "vfx/metallo-03-contact.webp"
+  },
+  "metallo-04": {
+    "flight": "vfx/metallo-04-flight.webp",
+    "contact": "vfx/metallo-04-contact.webp"
+  },
+  "metallo-05": {
+    "flight": "vfx/metallo-05-flight.webp",
+    "contact": "vfx/metallo-05-contact.webp"
+  },
+  "metallo-06": {
+    "flight": "vfx/metallo-06-flight.webp",
+    "contact": "vfx/metallo-06-contact.webp"
+  },
+  "metallo-07": {
+    "flight": "vfx/metallo-07-flight.webp",
+    "contact": "vfx/metallo-07-contact.webp"
+  },
+  "metallo-09": {
+    "flight": "vfx/metallo-09-flight.webp",
+    "contact": "vfx/metallo-09-contact.webp"
+  },
+  "metallo-10": {
+    "flight": "vfx/metallo-10-flight.webp",
+    "contact": "vfx/metallo-10-contact.webp"
+  },
+  "metallo-11": {
+    "flight": "vfx/metallo-11-flight.webp",
+    "contact": "vfx/metallo-11-contact.webp"
+  },
+  "ombra-01": {
+    "flight": "vfx/ombra-01-flight.webp",
+    "contact": "vfx/ombra-01-contact.webp"
+  },
+  "ombra-02": {
+    "flight": "vfx/ombra-02-flight.webp",
+    "contact": "vfx/ombra-02-contact.webp"
+  },
+  "ombra-03": {
+    "flight": "vfx/ombra-03-flight.webp",
+    "contact": "vfx/ombra-03-contact.webp"
+  },
+  "ombra-04": {
+    "flight": "vfx/ombra-04-flight.webp",
+    "contact": "vfx/ombra-04-contact.webp"
+  },
+  "ombra-06": {
+    "flight": "vfx/ombra-06-flight.webp",
+    "contact": "vfx/ombra-06-contact.webp"
+  },
+  "ombra-08": {
+    "flight": "vfx/ombra-08-flight.webp",
+    "contact": "vfx/ombra-08-contact.webp"
+  },
+  "terra-01": {
+    "flight": "vfx/terra-01-flight.webp",
+    "contact": "vfx/terra-01-contact.webp"
+  },
+  "terra-02": {
+    "flight": "vfx/terra-02-flight.webp",
+    "contact": "vfx/terra-02-contact.webp"
+  },
+  "terra-04": {
+    "flight": "vfx/terra-04-flight.webp",
+    "contact": "vfx/terra-04-contact.webp"
+  },
+  "terra-05": {
+    "flight": "vfx/terra-05-flight.webp",
+    "contact": "vfx/terra-05-contact.webp"
+  },
+  "terra-06": {
+    "flight": "vfx/terra-06-flight.webp",
+    "contact": "vfx/terra-06-contact.webp"
+  },
+  "terra-07": {
+    "flight": "vfx/terra-07-flight.webp",
+    "contact": "vfx/terra-07-contact.webp"
+  },
+  "terra-08": {
+    "flight": "vfx/terra-08-flight.webp",
+    "contact": "vfx/terra-08-contact.webp"
+  },
+  "terra-09": {
+    "flight": "vfx/terra-09-flight.webp",
+    "contact": "vfx/terra-09-contact.webp"
+  },
+  "terra-10": {
+    "flight": "vfx/terra-10-flight.webp",
+    "contact": "vfx/terra-10-contact.webp"
+  },
+  "vento-01": {
+    "flight": "vfx/vento-01-flight.webp",
+    "contact": "vfx/vento-01-contact.webp"
+  },
+  "vento-03": {
+    "flight": "vfx/vento-03-flight.webp",
+    "contact": "vfx/vento-03-contact.webp"
+  },
+  "vento-04": {
+    "flight": "vfx/vento-04-flight.webp",
+    "contact": "vfx/vento-04-contact.webp"
+  },
+  "vento-05": {
+    "flight": "vfx/vento-05-flight.webp",
+    "contact": "vfx/vento-05-contact.webp"
+  },
+  "vento-06": {
+    "flight": "vfx/vento-06-flight.webp",
+    "contact": "vfx/vento-06-contact.webp"
+  },
+  "vento-09": {
+    "flight": "vfx/vento-09-flight.webp",
+    "contact": "vfx/vento-09-contact.webp"
+  },
+  "vento-10": {
+    "flight": "vfx/vento-10-flight.webp",
+    "contact": "vfx/vento-10-contact.webp"
+  },
+  "luce-01": {
+    "flight": "vfx/luce-01-flight.webp",
+    "contact": "vfx/luce-01-contact.webp"
+  },
+  "luce-02": {
+    "flight": "vfx/luce-02-flight.webp",
+    "contact": "vfx/luce-02-contact.webp"
+  },
+  "luce-03": {
+    "flight": "vfx/luce-03-flight.webp",
+    "contact": "vfx/luce-03-contact.webp"
+  },
+  "luce-04": {
+    "flight": "vfx/luce-04-flight.webp",
+    "contact": "vfx/luce-04-contact.webp"
+  },
+  "luce-05": {
+    "flight": "vfx/luce-05-flight.webp",
+    "contact": "vfx/luce-05-contact.webp"
+  },
+  "luce-06": {
+    "flight": "vfx/luce-06-flight.webp",
+    "contact": "vfx/luce-06-contact.webp"
+  },
+  "luce-09": {
+    "flight": "vfx/luce-09-flight.webp",
+    "contact": "vfx/luce-09-contact.webp"
+  },
+  "luce-10": {
+    "flight": "vfx/luce-10-flight.webp",
+    "contact": "vfx/luce-10-contact.webp"
+  }
+}

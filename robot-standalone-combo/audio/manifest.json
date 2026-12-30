@@ -1,0 +1,3182 @@
+[
+  {
+    "id": "standalone-combo-fulmine-01",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 0.425,
+    "end": 0.793,
+    "peak": 0.38981,
+    "sha256": "cdc995a008f96fa29856310fea576debfaa55597511d9ebd994d07a8b5d4f2b3"
+  },
+  {
+    "id": "standalone-combo-fulmine-01",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 0.843,
+    "end": 1.087,
+    "peak": 0.81596,
+    "sha256": "74761da73c68fbfbb58004c60f07226ea36606e33e1e90432f95dff408088c2c"
+  },
+  {
+    "id": "standalone-combo-fulmine-01",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 0.923,
+    "end": 1.067,
+    "peak": 0.62431,
+    "sha256": "bde6d3c82ea67d38285891983557455d5dc4d43968b96aeaec81e6cac0ca1af2"
+  },
+  {
+    "id": "standalone-combo-fulmine-01",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 1.117,
+    "end": 1.557,
+    "peak": 0.83242,
+    "sha256": "c6d112b15b891fa2b3d473297707d2511eaa43ac2c96064a19b84741806b04b0"
+  },
+  {
+    "id": "standalone-combo-fulmine-02",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 0.408,
+    "end": 0.76,
+    "peak": 0.37555,
+    "sha256": "e8c248e2aedfedfa9aecad4b69e3ef87e160d209ed344ab765f018801a6c66e3"
+  },
+  {
+    "id": "standalone-combo-fulmine-02",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 0.81,
+    "end": 1.087,
+    "peak": 0.80828,
+    "sha256": "a54fdad964f2c458c080c916b1fb0df83306efadfa553e08fb9a227b765ae72d"
+  },
+  {
+    "id": "standalone-combo-fulmine-02",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 0.923,
+    "end": 1.067,
+    "peak": 0.71664,
+    "sha256": "37fd4dbf501af496631826e68f5bf94950260cda8b18d17da2b296a42c971dee"
+  },
+  {
+    "id": "standalone-combo-fulmine-02",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 1.117,
+    "end": 1.427,
+    "peak": 0.81791,
+    "sha256": "e562aafffa0341441786014f9e6c95f957028fc0fe97228ba2c0abc64bbf384b"
+  },
+  {
+    "id": "standalone-combo-fulmine-02",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 1.238,
+    "end": 1.407,
+    "peak": 0.56242,
+    "sha256": "10a06aa08e0126521df3d77bab7bc0cf57a2f543e98eb8213940be620ece1e4c"
+  },
+  {
+    "id": "standalone-combo-fulmine-02",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 1.457,
+    "end": 1.897,
+    "peak": 0.69114,
+    "sha256": "3b73d9de7aff39c21af8ea9ec99ae2f01643ea96bde88edfb5101e81f3280943"
+  },
+  {
+    "id": "standalone-combo-fulmine-03",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 0.425,
+    "end": 0.777,
+    "peak": 0.49197,
+    "sha256": "baef29e079acb20ac23d38b2c98240f3685ad408418681e92e7dcd66c33322d3"
+  },
+  {
+    "id": "standalone-combo-fulmine-03",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 0.827,
+    "end": 1.137,
+    "peak": 0.72933,
+    "sha256": "220ec2ef116dea95d3c1313cd887511948ed651495cf905be7fcd8438e9a1005"
+  },
+  {
+    "id": "standalone-combo-fulmine-03",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 0.948,
+    "end": 1.117,
+    "peak": 0.4052,
+    "sha256": "1df3c7bcc2bc4b965be3d9823184bca95b0cf3df67101d427301b042d4372fbc"
+  },
+  {
+    "id": "standalone-combo-fulmine-03",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 1.167,
+    "end": 1.419,
+    "peak": 0.83926,
+    "sha256": "54002c718721649a242aaa1d9f53f0aa87457db3d7c4697bf9bf25c51fcdd6e1"
+  },
+  {
+    "id": "standalone-combo-fulmine-03",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 1.238,
+    "end": 1.399,
+    "peak": 0.69439,
+    "sha256": "a566f40be1b2a33f1374da653933e1851c1d8769fcd932ca728fc46893b2a125"
+  },
+  {
+    "id": "standalone-combo-fulmine-03",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 1.449,
+    "end": 1.889,
+    "peak": 0.71893,
+    "sha256": "d3a8180865bf808ede3b3fba988dbababbd4e331a56d86fb9d38367d7706fbb9"
+  },
+  {
+    "id": "standalone-combo-fulmine-04",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 0.417,
+    "end": 0.802,
+    "peak": 0.51008,
+    "sha256": "7f1770b5ba990109df6caf815b7f1b888873d6af25575d43e363b40fbd4b378f"
+  },
+  {
+    "id": "standalone-combo-fulmine-04",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 0.852,
+    "end": 1.129,
+    "peak": 0.73502,
+    "sha256": "063e31fd50be259a121795528fd197e94f9834e3ff8bac427cc9ef38bfa18d1d"
+  },
+  {
+    "id": "standalone-combo-fulmine-04",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 0.898,
+    "end": 1.109,
+    "peak": 0.73502,
+    "sha256": "03aa534ce21634944eeb9fd7c389931f5157c6bd2dfca0cd2cd7fe44932be541"
+  },
+  {
+    "id": "standalone-combo-fulmine-04",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 1.159,
+    "end": 1.469,
+    "peak": 0.77077,
+    "sha256": "f7a82d048072bc40749302c9d2e5d1ad5311177fdc2e74fda28585aeabf8eaa1"
+  },
+  {
+    "id": "standalone-combo-fulmine-04",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 1.188,
+    "end": 1.449,
+    "peak": 0.77077,
+    "sha256": "815579febaa10fc401f8d178b2c7fbbb3a2fa0ceb4151bb367b3634aff633255"
+  },
+  {
+    "id": "standalone-combo-fulmine-04",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 1.499,
+    "end": 1.939,
+    "peak": 0.89542,
+    "sha256": "bdb81b1a95e1fc771e966074e06b51b37105923240982640ac99ba4854bc4b72"
+  },
+  {
+    "id": "standalone-combo-fulmine-05",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 0.4,
+    "end": 0.768,
+    "peak": 0.06395,
+    "sha256": "cdda711a6872f5cd8282e3be8d18d23079cd39ff8a5b7245ae87746f730f9a08"
+  },
+  {
+    "id": "standalone-combo-fulmine-05",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 0.818,
+    "end": 1.104,
+    "peak": 0.61243,
+    "sha256": "2579253e3041216aa8b95760ed5f2e92fa54a94a2e541b9b3bb151fb3cfa8221"
+  },
+  {
+    "id": "standalone-combo-fulmine-05",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 0.873,
+    "end": 1.084,
+    "peak": 0.53464,
+    "sha256": "8591e7dba68d08a0c98f94bedcdc37e1cfa70e520baf697c597148148735e64d"
+  },
+  {
+    "id": "standalone-combo-fulmine-05",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 1.134,
+    "end": 1.378,
+    "peak": 0.75715,
+    "sha256": "74fe52308815f050c8d16716507907ba25d56bc92932a4c209bdfd05530f6c6e"
+  },
+  {
+    "id": "standalone-combo-fulmine-05",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 1.155,
+    "end": 1.358,
+    "peak": 0.75715,
+    "sha256": "487108254c652303cf46950c5e5863a9cbb4d848d487f0e077bdedadaf72cfdd"
+  },
+  {
+    "id": "standalone-combo-fulmine-05",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 1.408,
+    "end": 1.701,
+    "peak": 0.73651,
+    "sha256": "1ef6196e7649aad468cf39686433ac95ea517f006278db393aedd6baf289f2f1"
+  },
+  {
+    "id": "standalone-combo-fulmine-05",
+    "contributor": 4,
+    "phase": "launch",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 1.429,
+    "end": 1.681,
+    "peak": 0.73651,
+    "sha256": "d604fc383da43548f23a1a92d8ff421323dfd3b127a7f01a2fd5180ffd9a295a"
+  },
+  {
+    "id": "standalone-combo-fulmine-05",
+    "contributor": 4,
+    "phase": "contact",
+    "source": "combo-energy/fulmine/Fulmine - Combo rapide con aure.mp4",
+    "start": 1.731,
+    "end": 2.171,
+    "peak": 0.89789,
+    "sha256": "6bc771210397fce8ce384d87ca17ffd8d600a9026bda3b5497c439218a763c8e"
+  },
+  {
+    "id": "standalone-combo-fuoco-01",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.417,
+    "end": 0.76,
+    "peak": 0.48527,
+    "sha256": "3db854a42b7faf37fe63a0e5b7cb2b456f74aa4fbad1c5380a3f813d3b4f2cbb"
+  },
+  {
+    "id": "standalone-combo-fuoco-01",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.81,
+    "end": 1.245,
+    "peak": 0.74158,
+    "sha256": "4c56aef485aca32f797883641b33d2a18194f777b6682a04c7ec326fb8d24abd"
+  },
+  {
+    "id": "standalone-combo-fuoco-01",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.915,
+    "end": 1.225,
+    "peak": 0.47966,
+    "sha256": "31eacdac42da4841dd0b7947dd9f53020b026ebee1320173a532b6921d0be838"
+  },
+  {
+    "id": "standalone-combo-fuoco-01",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 1.275,
+    "end": 1.715,
+    "peak": 0.72656,
+    "sha256": "5cc653cf2d4d499c74e02eede69da85007708a2d7d0e53fe44d04156b593ac3b"
+  },
+  {
+    "id": "standalone-combo-fuoco-02",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.4,
+    "end": 0.777,
+    "peak": 0.45912,
+    "sha256": "d996136cde38b96757839796c4c3ee0ef6c5a09b54134b2db4d6426d888e1c13"
+  },
+  {
+    "id": "standalone-combo-fuoco-02",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.827,
+    "end": 1.129,
+    "peak": 0.54248,
+    "sha256": "9ff69dd005f5b9a34c30ba9a52f48783e2f5fe697db111ee9916db4a1301cb3a"
+  },
+  {
+    "id": "standalone-combo-fuoco-02",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.873,
+    "end": 1.109,
+    "peak": 0.43473,
+    "sha256": "88cfa4198665adc15878c56f8d4854400ac222267a225fd3a6c1b1b63bea5140"
+  },
+  {
+    "id": "standalone-combo-fuoco-02",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 1.159,
+    "end": 1.477,
+    "peak": 0.73536,
+    "sha256": "599b34254330a5b67d0fd65fffb329fd7604071530afba3e4beb4e44747ccddf"
+  },
+  {
+    "id": "standalone-combo-fuoco-02",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 1.188,
+    "end": 1.457,
+    "peak": 0.68267,
+    "sha256": "1fdb07e23178312943a8e3df4ddc54d50f5f817b610349bfd25330c3772ae9b3"
+  },
+  {
+    "id": "standalone-combo-fuoco-02",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 1.507,
+    "end": 1.947,
+    "peak": 0.42691,
+    "sha256": "7c0942cf0312a69e342aebc5172eb1c0dc23eaccfcf273a09c5955c273e4cc5c"
+  },
+  {
+    "id": "standalone-combo-fuoco-03",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.417,
+    "end": 0.793,
+    "peak": 0.5156,
+    "sha256": "d46d42145e335e76deaad22eda12f4ad56cf094050d7253738ae487e7da3f06e"
+  },
+  {
+    "id": "standalone-combo-fuoco-03",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.843,
+    "end": 1.129,
+    "peak": 0.78355,
+    "sha256": "cc8e9c00ed8fedb27da8c1a5c067380f80fe87d73654758f5db43a3a4aea67a5"
+  },
+  {
+    "id": "standalone-combo-fuoco-03",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.873,
+    "end": 1.109,
+    "peak": 0.78355,
+    "sha256": "a5417e4a5dd1754de83ba69158f91996a23140c31d220b482caf8600ff1eeab1"
+  },
+  {
+    "id": "standalone-combo-fuoco-03",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 1.159,
+    "end": 1.452,
+    "peak": 0.69066,
+    "sha256": "728b0613bcf0a570730402adddc3aea0d04fd58b14a00b0e37dbb042647f16a5"
+  },
+  {
+    "id": "standalone-combo-fuoco-03",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 1.197,
+    "end": 1.432,
+    "peak": 0.58058,
+    "sha256": "bedffc06a10c23e58f70154b2e098c3f83dffb9fe149dd1592b60965e9e1e3f1"
+  },
+  {
+    "id": "standalone-combo-fuoco-03",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 1.482,
+    "end": 1.922,
+    "peak": 0.73795,
+    "sha256": "802998a480b33d50e12b16ffb7d1569f7cb8ee84e6ca870e0c4b2978a6a029bf"
+  },
+  {
+    "id": "standalone-combo-fuoco-04",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.417,
+    "end": 0.793,
+    "peak": 0.45577,
+    "sha256": "4eed496d1ea6d060b2c8816cf3dc1f5905a3c8a369aa2e26c95ebb14afcde51c"
+  },
+  {
+    "id": "standalone-combo-fuoco-04",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.843,
+    "end": 1.129,
+    "peak": 0.81684,
+    "sha256": "fc00827d8ff0dff366c2c62bfa01453424276ed19e74733cf9b681122a3b4d1d"
+  },
+  {
+    "id": "standalone-combo-fuoco-04",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.873,
+    "end": 1.109,
+    "peak": 0.81684,
+    "sha256": "a094835b44645e185eecd59024e0bcd91a432dcf30fccac7e8303f88ce16ed98"
+  },
+  {
+    "id": "standalone-combo-fuoco-04",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 1.159,
+    "end": 1.477,
+    "peak": 0.57034,
+    "sha256": "5d8ca6f36c9a2cdef5d818ff08a0bbae956bf99929ad73a1146a2f5bc7eb18d7"
+  },
+  {
+    "id": "standalone-combo-fuoco-04",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 1.205,
+    "end": 1.457,
+    "peak": 0.47907,
+    "sha256": "87aafcff39dec7e553c4e40279cac8eec62101830a6f578545d95e9f12d3f7bd"
+  },
+  {
+    "id": "standalone-combo-fuoco-04",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 1.507,
+    "end": 1.947,
+    "peak": 0.88164,
+    "sha256": "e32c7b697d27a3ba55c5d6e1e90967de9072f3c09c411ef9895d20646e8860d7"
+  },
+  {
+    "id": "standalone-combo-fuoco-05",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.358,
+    "end": 0.569,
+    "peak": 0.03342,
+    "sha256": "36d9108077c10d101cd9ddd6c76958c1ef0fea79a6cd902a53ee3503489cae15"
+  },
+  {
+    "id": "standalone-combo-fuoco-05",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.619,
+    "end": 0.871,
+    "peak": 0.4522,
+    "sha256": "c62aca69a21818cf5165c2227858fe1359c1c8ca2470bb99cc20c9b70201f2d7"
+  },
+  {
+    "id": "standalone-combo-fuoco-05",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.624,
+    "end": 0.851,
+    "peak": 0.3267,
+    "sha256": "c1d87414dedd344874796d35811328e11251202d61f694ba0879d336dddbf182"
+  },
+  {
+    "id": "standalone-combo-fuoco-05",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.901,
+    "end": 1.187,
+    "peak": 0.59456,
+    "sha256": "8c8667978345317cc74ed4116e46e604f17815b66593aa2333716dc905e286a7"
+  },
+  {
+    "id": "standalone-combo-fuoco-05",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 0.915,
+    "end": 1.167,
+    "peak": 0.59456,
+    "sha256": "9836674217663d196c46eff23d2c196326ea1c2a37bb2699ef0495fbb993dbb4"
+  },
+  {
+    "id": "standalone-combo-fuoco-05",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 1.217,
+    "end": 1.657,
+    "peak": 0.55709,
+    "sha256": "ccaeb4783430fe0ad377191d54251e9977c3f4846adfcdbb765395ad94694b30"
+  },
+  {
+    "id": "standalone-combo-fuoco-05",
+    "contributor": 4,
+    "phase": "launch",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 1.213,
+    "end": 1.698,
+    "peak": 0.56436,
+    "sha256": "5233f57ea0c5a2c4aa1e573e5467812507374d99e442d51f60d20a9a492d7195"
+  },
+  {
+    "id": "standalone-combo-fuoco-05",
+    "contributor": 4,
+    "phase": "contact",
+    "source": "combo-energy/fuoco/Fuoco - Combo rapide con aure.mp4",
+    "start": 1.748,
+    "end": 2.188,
+    "peak": 0.88715,
+    "sha256": "3810fdcfabaebab8d73079e44e047248cd0f9ed78f06a2f7d942518be8469934"
+  },
+  {
+    "id": "standalone-combo-acqua-01",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.574,
+    "end": 0.826,
+    "peak": 0.60779,
+    "sha256": "db38a7807a94f4dd163b2332ccb48b1adee5f5a9dfea6a58724e67d77bae302d"
+  },
+  {
+    "id": "standalone-combo-acqua-01",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.876,
+    "end": 1.303,
+    "peak": 0.91639,
+    "sha256": "1278d334d688fe080efc76480c22471fd862e473aea08d892271562952c23c9a"
+  },
+  {
+    "id": "standalone-combo-acqua-01",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.973,
+    "end": 1.283,
+    "peak": 0.64753,
+    "sha256": "f6585070852e20645a8318882fe8cc60cb9ddcf713210bbcf9eb7679d8023d68"
+  },
+  {
+    "id": "standalone-combo-acqua-01",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 1.333,
+    "end": 1.773,
+    "peak": 0.83219,
+    "sha256": "69e6836e8b0ccb4773e40d24112e39feb06bcbc2f1f36ab7709f7247fd853a99"
+  },
+  {
+    "id": "standalone-combo-acqua-02",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.5,
+    "end": 0.76,
+    "peak": 0.36045,
+    "sha256": "7847914b6108ff630ffe9bbe1bf4b5a425918f4ea355e25e60c2411c5c7e6ac3"
+  },
+  {
+    "id": "standalone-combo-acqua-02",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.81,
+    "end": 1.137,
+    "peak": 0.85021,
+    "sha256": "06d63aeabcfc0d084c0fd737ae3b48869d92a67a8c6648f6e6aeb515d2039614"
+  },
+  {
+    "id": "standalone-combo-acqua-02",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.856,
+    "end": 1.117,
+    "peak": 0.83316,
+    "sha256": "b8946c4130fd70e3437b42f4d85394731ee29f34d0e61079629c7b16a3f67756"
+  },
+  {
+    "id": "standalone-combo-acqua-02",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 1.167,
+    "end": 1.51,
+    "peak": 0.79373,
+    "sha256": "2bc8f46ec0bc8db0a841542aa33f16d20f9319789fcb40620fb7b336adecf1af"
+  },
+  {
+    "id": "standalone-combo-acqua-02",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 1.197,
+    "end": 1.49,
+    "peak": 0.64626,
+    "sha256": "6965355f1560acc878cf1773e36279ed54df19ae48a4ee3e70956da41bdd67ec"
+  },
+  {
+    "id": "standalone-combo-acqua-02",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 1.54,
+    "end": 1.98,
+    "peak": 0.90921,
+    "sha256": "df7b060a333ebb0de6cacc5d031b8442ce6b7f402e9b3e7c2a724b35ce601762"
+  },
+  {
+    "id": "standalone-combo-acqua-03",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.541,
+    "end": 0.802,
+    "peak": 0.5947,
+    "sha256": "29701eae60cc33ff9fbb7de6b0e2c6ec67ef55fa4aa84bfab5b3ec869134ac5e"
+  },
+  {
+    "id": "standalone-combo-acqua-03",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.852,
+    "end": 1.203,
+    "peak": 0.96976,
+    "sha256": "04a9d766b73acb352a21a5e66779c17574d7b4bc05b00e7b43cc0923107b06be"
+  },
+  {
+    "id": "standalone-combo-acqua-03",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.898,
+    "end": 1.183,
+    "peak": 0.8696,
+    "sha256": "a8a1f2a7ae0ce26af5d3e647c46607efaddad85ee26b2fdf0ccde6968b482d31"
+  },
+  {
+    "id": "standalone-combo-acqua-03",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 1.233,
+    "end": 1.535,
+    "peak": 0.94004,
+    "sha256": "155c8c47f0fc919b17f48048033f08c3a6015c3834e59c7e0d2f2af5560f4ff0"
+  },
+  {
+    "id": "standalone-combo-acqua-03",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 1.271,
+    "end": 1.515,
+    "peak": 0.86617,
+    "sha256": "864bb1b7acbc941e535fe5387f39bbee2341a6b5774b9dea3f27b7ed4ce261ca"
+  },
+  {
+    "id": "standalone-combo-acqua-03",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 1.565,
+    "end": 2.005,
+    "peak": 0.3804,
+    "sha256": "2a2ac8af13c96c4e32b3bd5763b1d098b202359ebe79a5b0533fd4a88d11d344"
+  },
+  {
+    "id": "standalone-combo-acqua-04",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.392,
+    "end": 0.677,
+    "peak": 0.15006,
+    "sha256": "15400ab0c4420e3eb8fe1bb748d9d19744835e9cd8b7b2291ef7a5dee3db784f"
+  },
+  {
+    "id": "standalone-combo-acqua-04",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.727,
+    "end": 1.167,
+    "peak": 0.63425,
+    "sha256": "97addd26433679b0c7e7bff36dd2a86fbc60d05419a519143833a49c6bc8adc4"
+  },
+  {
+    "id": "standalone-combo-acqua-04",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.84,
+    "end": 1.167,
+    "peak": 0.63425,
+    "sha256": "d92e21725aa843885d9293c23b71986d3c0fa84ea8272fb0ddb5b22aaa346b60"
+  },
+  {
+    "id": "standalone-combo-acqua-04",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 1.217,
+    "end": 1.643,
+    "peak": 1.04911,
+    "sha256": "1b9bdddb6095bf24dc3637da420097bcd767be379c128167d15c421a1c0000be"
+  },
+  {
+    "id": "standalone-combo-acqua-04",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 1.388,
+    "end": 1.623,
+    "peak": 0.54164,
+    "sha256": "a4f048abd0be203e807be266fb78dabf9db29f16fc544597ddc065299b96d2e2"
+  },
+  {
+    "id": "standalone-combo-acqua-04",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 1.673,
+    "end": 2.113,
+    "peak": 0.62015,
+    "sha256": "b3ffeb3009aa8bf3b043a8c3eabdc9ebf162c93a6c283eea5355cccf1e737fac"
+  },
+  {
+    "id": "standalone-combo-acqua-05",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.334,
+    "end": 0.602,
+    "peak": 0.45079,
+    "sha256": "05998edb94611fa7aff975201cf811f04553d478bac2fb57103808016583922c"
+  },
+  {
+    "id": "standalone-combo-acqua-05",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.652,
+    "end": 0.963,
+    "peak": 0.68998,
+    "sha256": "66c832ba5d7a1cd19c2397db2c26689ce7c61f603ac86c5e1ad09d2d0897c234"
+  },
+  {
+    "id": "standalone-combo-acqua-05",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.699,
+    "end": 0.943,
+    "peak": 0.68998,
+    "sha256": "fac80c97bbfc59d748e3037fe90d0479851e0535748ccbd11c8cb98e223c03e9"
+  },
+  {
+    "id": "standalone-combo-acqua-05",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 0.993,
+    "end": 1.361,
+    "peak": 0.81479,
+    "sha256": "800eecf6681bdfa5be77889812ccdf013c2c54bdbde9dc79a9d5a37fcb9e152b"
+  },
+  {
+    "id": "standalone-combo-acqua-05",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 1.014,
+    "end": 1.341,
+    "peak": 0.81479,
+    "sha256": "a7148b6bc3f8a53c2bfcdbc089ec98d965234832d4f76c1263ab84693d36af48"
+  },
+  {
+    "id": "standalone-combo-acqua-05",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 1.391,
+    "end": 1.735,
+    "peak": 0.96068,
+    "sha256": "96208a6cb5460867e7bde1f09862d368f99aac90eedb9953a139a67602f7dd50"
+  },
+  {
+    "id": "standalone-combo-acqua-05",
+    "contributor": 4,
+    "phase": "launch",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 1.429,
+    "end": 1.715,
+    "peak": 0.85773,
+    "sha256": "317195e45069ff94901e919072192a0b32124b1fbadefb10018a9b78f19c8430"
+  },
+  {
+    "id": "standalone-combo-acqua-05",
+    "contributor": 4,
+    "phase": "contact",
+    "source": "combo-energy/acqua/Acqua - Combo rapide - aura elementale.mp4",
+    "start": 1.765,
+    "end": 2.205,
+    "peak": 0.93296,
+    "sha256": "3356bdd7b7297431eba4342ff7d060d8980d5bb9d239cf17208d7f97fbf27976"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-01",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.358,
+    "end": 0.743,
+    "peak": 0.47501,
+    "sha256": "bf2e9a5e44a95b2a63f5c6f8b6cc82de29487db323e4bdf53791c17f88d01b06"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-01",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.793,
+    "end": 1.195,
+    "peak": 1.0402,
+    "sha256": "48dbb4699f753c11f0298cc7085e186e6c135667efe53101b1579f8125fe3fba"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-01",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.964,
+    "end": 1.175,
+    "peak": 0.46402,
+    "sha256": "140faabda766e63f3eaac769194007821ad0e07ceab28230e37699a657e85e98"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-01",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 1.225,
+    "end": 1.665,
+    "peak": 1.08463,
+    "sha256": "8e1d9beef14b5a0aa8a3e71ee8358bcbca687b80ef513aeb266e9248c54cef46"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-02",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.383,
+    "end": 0.71,
+    "peak": 0.73643,
+    "sha256": "32e5615d1a40a8d6f1fac42b32e986329e2432496f5155394563f30f4340e9d7"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-02",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.76,
+    "end": 1.071,
+    "peak": 1.04394,
+    "sha256": "7d78338892ba25b8fff7650e4c40646c4ac9da608783ed5880d6f2372bf58b68"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-02",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.724,
+    "end": 1.051,
+    "peak": 1.04394,
+    "sha256": "3c314a8e159f41052d671e39e65d2dca08a580a2626c57d9eaf2377235ca695e"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-02",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 1.101,
+    "end": 1.427,
+    "peak": 0.92941,
+    "sha256": "0ccc72da027c1ed8e4c17893788d3a163f98783ef9605934a4cd550e384d131b"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-02",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 1.081,
+    "end": 1.407,
+    "peak": 0.92941,
+    "sha256": "bc795c7b9b1778bed12697c71641525341bdda0b285e8359c98834dcf7fbb13b"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-02",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 1.457,
+    "end": 1.897,
+    "peak": 0.6984,
+    "sha256": "dce2a0012e449ebc7a79ff1cbb85b6a74df253fdd23ac5e57d4adc7c524c8361"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-03",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.275,
+    "end": 0.677,
+    "peak": 0.70913,
+    "sha256": "8a82ef5993afcb31491013e90c3866704b4dc4e52bd45bd7a9e4696f765b5a00"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-03",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.727,
+    "end": 0.946,
+    "peak": 0.49745,
+    "sha256": "99a7c6521093b711e939fd9460ef205fc5eb9a8fd04219ded6f3445bf200b1bf"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-03",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.607,
+    "end": 0.926,
+    "peak": 0.57203,
+    "sha256": "7aaf2b9580ee1cfa59daa414baa2e9fd42feed33bc2d067c7ab000bda1901b87"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-03",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.976,
+    "end": 1.416,
+    "peak": 0.96998,
+    "sha256": "59424d33461cf5166be95868d44d83b734350898fa25d47c587def078180b8c4"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-03",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 1.321,
+    "end": 1.59,
+    "peak": 0.64173,
+    "sha256": "7a8e3649ebb9fd3c95415435c9f10a9d56503e317e7f604c9775459934f16579"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-03",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 1.64,
+    "end": 2.08,
+    "peak": 0.52852,
+    "sha256": "c62933e2893a6f8e1828d2f4dc6beca02502e0d08a7edd4397f4b0a97f40f9ab"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-04",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.408,
+    "end": 0.785,
+    "peak": 0.4452,
+    "sha256": "5ed3aef785c2ca4b82a8628c3d45a31f89f2d7ea5d27b4c990fe5fccf71db52d"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-04",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.835,
+    "end": 1.112,
+    "peak": 0.68713,
+    "sha256": "306ca375c8188489cdb2059eec96ff7e60500fd136e08a05bc0fcbde86996cca"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-04",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.732,
+    "end": 1.092,
+    "peak": 0.68713,
+    "sha256": "d380632824d53fa80f683301845168b45cde9e0ffa772864175fae0ba2601649"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-04",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 1.142,
+    "end": 1.582,
+    "peak": 0.58614,
+    "sha256": "2c2c7f4473968fc2ae4d6c3b6dd3907179c4eb8f587a7a39e40788767d8e644a"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-04",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 1.363,
+    "end": 1.632,
+    "peak": 0.5181,
+    "sha256": "30c78cfad9c17e2b7898b23a7ff02f1f2bb3e59639cb75bea207ca327ba2ace3"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-04",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 1.682,
+    "end": 2.122,
+    "peak": 0.95457,
+    "sha256": "ce544067c8c28b8e73a5a6b382f7c1e249715935ad7084fb5b6b0963976bfd7a"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-05",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.259,
+    "end": 0.544,
+    "peak": 0.48191,
+    "sha256": "59842da7b60d050bc421fbc4c032b120e671db06d852d4c639765db1f7704962"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-05",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.594,
+    "end": 0.88,
+    "peak": 0.44788,
+    "sha256": "21b05c9574de8f136862cfd5c40dd170c7d536cf69d3ddb19ebf98baaa5d748b"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-05",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.574,
+    "end": 0.86,
+    "peak": 0.44788,
+    "sha256": "cc8658b6b6edfa36e59cb5058d6ae99476c55449890a55c795ffcc9a30bec34b"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-05",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.91,
+    "end": 1.195,
+    "peak": 0.43967,
+    "sha256": "230a4a0d12740a5ba908873643948ed3f8cae534a3813d1fb0cde634bc637277"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-05",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 0.89,
+    "end": 1.175,
+    "peak": 0.43967,
+    "sha256": "8bbca78566aa2982a14177f0fb8b04c8a9faabf368637419e2116055c77d5acd"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-05",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 1.225,
+    "end": 1.665,
+    "peak": 0.57529,
+    "sha256": "da378ecaa2500212bf81eebe458c25ed036ae700f4e9116d451cd93824aadf0b"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-05",
+    "contributor": 4,
+    "phase": "launch",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 1.413,
+    "end": 1.673,
+    "peak": 0.42259,
+    "sha256": "1c6bc1681c689af73f1ec01e3a4760d4ca5ca6a0a5e8dea036fa399dff833d33"
+  },
+  {
+    "id": "standalone-combo-ghiaccio-05",
+    "contributor": 4,
+    "phase": "contact",
+    "source": "combo-energy/ghiaccio/Ghiaccio - Combo rapide - aura elementale.mp4",
+    "start": 1.723,
+    "end": 2.163,
+    "peak": 0.94761,
+    "sha256": "773ceb30355c3aaeec421270acc2f50306635f041896db62e780b3b648385861"
+  },
+  {
+    "id": "standalone-combo-vento-01",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.375,
+    "end": 0.777,
+    "peak": 0.68767,
+    "sha256": "6e8d50c4fc62d901f177b7e3cdd3d5f12d87011e35b8d0a728daa6ef40d2388c"
+  },
+  {
+    "id": "standalone-combo-vento-01",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.827,
+    "end": 1.267,
+    "peak": 0.83888,
+    "sha256": "cd7916ac7273ec43736c779058164a469bb61c7b4a10055ee15989af76df3beb"
+  },
+  {
+    "id": "standalone-combo-vento-01",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.873,
+    "end": 1.316,
+    "peak": 0.62267,
+    "sha256": "2e21066b27b2e6be992402fe02ecbd82a507b0929610981313c0b3ed2ad1e931"
+  },
+  {
+    "id": "standalone-combo-vento-01",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 1.366,
+    "end": 1.806,
+    "peak": 0.93985,
+    "sha256": "73fe7828860594b750d85c2467de31f632c0b3f200c1ee70eddcdf815f8094a3"
+  },
+  {
+    "id": "standalone-combo-vento-02",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.425,
+    "end": 0.81,
+    "peak": 0.54026,
+    "sha256": "9bf85b369a853cdb6d6caddccb10ab21f457879655643f92e7a0aebcd62137c1"
+  },
+  {
+    "id": "standalone-combo-vento-02",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.86,
+    "end": 1.154,
+    "peak": 0.87739,
+    "sha256": "7c4f434e0d596a65403610c5799545fc11556e8a6b5c11a0d833c54807f7a0b7"
+  },
+  {
+    "id": "standalone-combo-vento-02",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.591,
+    "end": 1.134,
+    "peak": 0.87739,
+    "sha256": "4f11fb127697e1847cb82edbf99683b959c45eadc7df10a20a37792a952c16b7"
+  },
+  {
+    "id": "standalone-combo-vento-02",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 1.184,
+    "end": 1.394,
+    "peak": 0.89104,
+    "sha256": "7a8ae23a2526cfc00111f1e902f252f653478c5f2f6d572e464835ce937488ff"
+  },
+  {
+    "id": "standalone-combo-vento-02",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.923,
+    "end": 1.374,
+    "peak": 0.89104,
+    "sha256": "02ec3a8f177e0406fa6c4301ab21d52e9fbb03f2dd3bdfca226e95ee47f084c6"
+  },
+  {
+    "id": "standalone-combo-vento-02",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 1.424,
+    "end": 1.864,
+    "peak": 0.3737,
+    "sha256": "92d987cd3bb4a16ed48001fe0bac0682a9b740ef311b5767d5ca1722394191eb"
+  },
+  {
+    "id": "standalone-combo-vento-03",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.392,
+    "end": 0.76,
+    "peak": 0.48323,
+    "sha256": "d44e8271b53ceb287d5dc717ed3e58b9dec42253d7c30ed2e954793df5cfa29c"
+  },
+  {
+    "id": "standalone-combo-vento-03",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.81,
+    "end": 1.137,
+    "peak": 0.92392,
+    "sha256": "761fefe8d08881e1cb49ab4db0f4e61b24c39387c2948be7f728dc8e09a4aeaf"
+  },
+  {
+    "id": "standalone-combo-vento-03",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.749,
+    "end": 1.117,
+    "peak": 0.92392,
+    "sha256": "35884a1e5ec46fb1983d2295f95170e7a5d44c38ff11cf6f6d482390c26acb42"
+  },
+  {
+    "id": "standalone-combo-vento-03",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 1.167,
+    "end": 1.494,
+    "peak": 0.97252,
+    "sha256": "953ed03e25e21a851b9d5ead90ae0a546552fb3d12de7fa9955fbab2557b35c2"
+  },
+  {
+    "id": "standalone-combo-vento-03",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 1.122,
+    "end": 1.474,
+    "peak": 0.97252,
+    "sha256": "5f3f0d75352934309098c23e75b6ca353d9fb18ecbece92e7a21250f35eccdd3"
+  },
+  {
+    "id": "standalone-combo-vento-03",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 1.524,
+    "end": 1.964,
+    "peak": 0.96479,
+    "sha256": "0bfc116e61ea7a9db121e8725e2be15aa36edf99e5675c24e8681d082e0b6993"
+  },
+  {
+    "id": "standalone-combo-vento-04",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.375,
+    "end": 0.76,
+    "peak": 0.38281,
+    "sha256": "f3efad63c637f2924bce040166de25e8e50e78a9909ac1619d62ef39fd5387bd"
+  },
+  {
+    "id": "standalone-combo-vento-04",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.81,
+    "end": 1.25,
+    "peak": 0.64617,
+    "sha256": "7167646b0aa4fad156849c883e75e911febb9d4931c1334e601d73e3d93375f8"
+  },
+  {
+    "id": "standalone-combo-vento-04",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.856,
+    "end": 1.3,
+    "peak": 0.64617,
+    "sha256": "8416f1c57f9c8c8d849e37adbd47785205699d1ebca27bd9a32f47c37951e0e5"
+  },
+  {
+    "id": "standalone-combo-vento-04",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 1.35,
+    "end": 1.668,
+    "peak": 0.98734,
+    "sha256": "b66f1b8ffe6e38375fc7f85d8ec646e3bfd21a5d09ac46ab27be49f6e36d6732"
+  },
+  {
+    "id": "standalone-combo-vento-04",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 1.396,
+    "end": 1.648,
+    "peak": 0.98734,
+    "sha256": "81d9a0fe90b4ff69a0b6568edeeedfb3f7bf39995d74a52310bf4048b966d2dd"
+  },
+  {
+    "id": "standalone-combo-vento-04",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 1.698,
+    "end": 2.138,
+    "peak": 0.50887,
+    "sha256": "8ac20f48e0e51b2c73a9ecc30aabfff20bcc9437165f1ea701298115b7a0117d"
+  },
+  {
+    "id": "standalone-combo-vento-05",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.325,
+    "end": 0.719,
+    "peak": 0.55332,
+    "sha256": "09451c7d27e5c32f319db5cce4f0d8464177ffde940d5ebd602783d69af19304"
+  },
+  {
+    "id": "standalone-combo-vento-05",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.769,
+    "end": 1.037,
+    "peak": 0.48797,
+    "sha256": "4e16c262638f4c789f9f53c982fd8ae03a478a9395246f8aa42a6212fda72128"
+  },
+  {
+    "id": "standalone-combo-vento-05",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.616,
+    "end": 1.017,
+    "peak": 0.55332,
+    "sha256": "87b7dc5fe1d5b9de205617a8d88be4994289f0e03d7c4da82c4cd78f7d3eaa47"
+  },
+  {
+    "id": "standalone-combo-vento-05",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 1.067,
+    "end": 1.328,
+    "peak": 0.63571,
+    "sha256": "be4c7ce41c2f1a8542e2c2ad53762caf502b53403ee4bbbfff23e5b0eafe8f03"
+  },
+  {
+    "id": "standalone-combo-vento-05",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 0.915,
+    "end": 1.308,
+    "peak": 0.63571,
+    "sha256": "a7d2acefcb91d359bb15070d67188fa454c2d621c2ca050fb4e6eea54e8db692"
+  },
+  {
+    "id": "standalone-combo-vento-05",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 1.358,
+    "end": 1.71,
+    "peak": 0.82138,
+    "sha256": "181b744e05376cfc802be595027c0dc546e703c38007223caf0349860cb2d779"
+  },
+  {
+    "id": "standalone-combo-vento-05",
+    "contributor": 4,
+    "phase": "launch",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 1.213,
+    "end": 1.69,
+    "peak": 0.82138,
+    "sha256": "5a0be21637dc02814620a9359229a94d73149add9120232efc3a47f004c081f5"
+  },
+  {
+    "id": "standalone-combo-vento-05",
+    "contributor": 4,
+    "phase": "contact",
+    "source": "combo-energy/vento/Vento - Combo - rapide e luminose.mp4",
+    "start": 1.74,
+    "end": 2.18,
+    "peak": 1.02702,
+    "sha256": "472c3b0df1cf6e29ee6cac44eb72b2319f115d03dec68022b4d3c2a75acbbfc3"
+  },
+  {
+    "id": "standalone-combo-terra-01",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.466,
+    "end": 0.76,
+    "peak": 0.48923,
+    "sha256": "c84370f1ecf9e6e8dab1d4c0d918efd53d7f3b7a77199e3147044c745bc6b4a0"
+  },
+  {
+    "id": "standalone-combo-terra-01",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.81,
+    "end": 1.25,
+    "peak": 0.76263,
+    "sha256": "d3e1fec4b763c1660c516fc91dc5805924ad6e4856447bb9482d5c4dc705f957"
+  },
+  {
+    "id": "standalone-combo-terra-01",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.973,
+    "end": 1.291,
+    "peak": 0.60165,
+    "sha256": "bdef89c8fd8c28db79894e6f44f088bcfdb612d828aacd509c15f590afbd2fbf"
+  },
+  {
+    "id": "standalone-combo-terra-01",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 1.341,
+    "end": 1.781,
+    "peak": 0.91061,
+    "sha256": "ba760e0f22c9073ddee43faa2117d6920875791167d5e41e83ac8772b2367683"
+  },
+  {
+    "id": "standalone-combo-terra-02",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.433,
+    "end": 0.752,
+    "peak": 0.6728,
+    "sha256": "978a58e13d2341d21f114f02a3607259df99aae235921da095852181d0e8e637"
+  },
+  {
+    "id": "standalone-combo-terra-02",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.802,
+    "end": 1.145,
+    "peak": 0.75817,
+    "sha256": "6673341a9acbf4ecf5164187ed880bbc4328e897237e4b93e36a819982f600eb"
+  },
+  {
+    "id": "standalone-combo-terra-02",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.873,
+    "end": 1.125,
+    "peak": 0.75817,
+    "sha256": "6660fa63a1c500dd4e42192d91dca33f3acc73c0319d40b7f643b0454497a261"
+  },
+  {
+    "id": "standalone-combo-terra-02",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 1.175,
+    "end": 1.519,
+    "peak": 0.85799,
+    "sha256": "124b8600b617ee7307380c1c762174e4dd56cd46815e2634382fb2b624e45612"
+  },
+  {
+    "id": "standalone-combo-terra-02",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 1.247,
+    "end": 1.499,
+    "peak": 0.84951,
+    "sha256": "117ce5fd8cd2b3623d03244483cb9c0b04e4535e442548e3cb74e5d85c9475b1"
+  },
+  {
+    "id": "standalone-combo-terra-02",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 1.549,
+    "end": 1.989,
+    "peak": 0.7689,
+    "sha256": "b718d0f6e1c66415c40d7e132a88515bb9c7796afa15b298b1d46f61664fb558"
+  },
+  {
+    "id": "standalone-combo-terra-03",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.408,
+    "end": 0.685,
+    "peak": 0.33535,
+    "sha256": "5a615e158128bc400f76b35dafc4312453f90968160dd67473035011e0852dfa"
+  },
+  {
+    "id": "standalone-combo-terra-03",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.735,
+    "end": 0.929,
+    "peak": 0.72212,
+    "sha256": "393c8b0f535774105b73d43d1ddd938d2e63f288b346fa2cc28f2e7d98864c10"
+  },
+  {
+    "id": "standalone-combo-terra-03",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.74,
+    "end": 0.909,
+    "peak": 0.54805,
+    "sha256": "fcb4a6159340f719f86aabbdf07e9102849acc805ffb6e16dadda7b62e9ed32f"
+  },
+  {
+    "id": "standalone-combo-terra-03",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.959,
+    "end": 1.399,
+    "peak": 0.97147,
+    "sha256": "49a6b5f548b16d62c67a1d58be7e0259f650c2b73b61c288f97372e51d348910"
+  },
+  {
+    "id": "standalone-combo-terra-03",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 1.006,
+    "end": 1.449,
+    "peak": 0.97147,
+    "sha256": "87ad22b62794bf51ccf52f4629d25f3f07f3c590c4e68e53b3d12680c777c96d"
+  },
+  {
+    "id": "standalone-combo-terra-03",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 1.499,
+    "end": 1.939,
+    "peak": 0.90009,
+    "sha256": "183acd5f13c75dd98f837395d227b6eebeef803757fbd387534a3a8e85dfbc7d"
+  },
+  {
+    "id": "standalone-combo-terra-04",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.392,
+    "end": 0.71,
+    "peak": 0.62423,
+    "sha256": "132a52d595463a8d14ccac6bdff1337eb557ab05d01fff4d8f066db47825aa2e"
+  },
+  {
+    "id": "standalone-combo-terra-04",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.76,
+    "end": 1.062,
+    "peak": 0.64465,
+    "sha256": "02ef5949bbc3be599f9b83c95317d8f90b0ad1986e4c5c08cf27b05229917ed5"
+  },
+  {
+    "id": "standalone-combo-terra-04",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.79,
+    "end": 1.042,
+    "peak": 0.64465,
+    "sha256": "9ee6fc44f12ebc32aae0a601454a43357dca8e1091026c0e29b6a81a5a424e9d"
+  },
+  {
+    "id": "standalone-combo-terra-04",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 1.092,
+    "end": 1.532,
+    "peak": 0.9119,
+    "sha256": "81dfc78ab397a0ead8b5ce8023afc2f69fabd4954915437ecd54d7cdba6e2a83"
+  },
+  {
+    "id": "standalone-combo-terra-04",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 1.346,
+    "end": 1.64,
+    "peak": 0.66963,
+    "sha256": "6c69c3db55324143a7b235db225c70c91960842e6e134313cc3c2564166c062c"
+  },
+  {
+    "id": "standalone-combo-terra-04",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 1.69,
+    "end": 2.13,
+    "peak": 0.78917,
+    "sha256": "3000caba0a9163a0e384bc20555274920a2c8c6b2ded2af4ab58a62c48e31411"
+  },
+  {
+    "id": "standalone-combo-terra-05",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.358,
+    "end": 0.544,
+    "peak": 0.46911,
+    "sha256": "ae6403c6c5e09d536821c639a18c93af20788d173ce1e1bdddd9941045f12324"
+  },
+  {
+    "id": "standalone-combo-terra-05",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.594,
+    "end": 0.871,
+    "peak": 0.49073,
+    "sha256": "62bce4498d452c94e68f8e6012f9ae54f66e66e0a81aadd35d66bdd0ffff817b"
+  },
+  {
+    "id": "standalone-combo-terra-05",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.657,
+    "end": 0.851,
+    "peak": 0.41696,
+    "sha256": "3d3a15646b4fa937629709c1e3fb709ccb201c68c081bb5beadce2751951e153"
+  },
+  {
+    "id": "standalone-combo-terra-05",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.901,
+    "end": 1.212,
+    "peak": 0.74786,
+    "sha256": "11b49f0e7901461c0899c02a0c3d28ef9e46d921478f0489b54b93686a4c0698"
+  },
+  {
+    "id": "standalone-combo-terra-05",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 0.948,
+    "end": 1.192,
+    "peak": 0.74786,
+    "sha256": "fbed73f618cb9f5737330b48688f574b90e702fbaef35ba364338fda2e535a04"
+  },
+  {
+    "id": "standalone-combo-terra-05",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 1.242,
+    "end": 1.682,
+    "peak": 0.6142,
+    "sha256": "2b9da8d447f9a6482c39a173b7ab5a3473881f257e4d7e88862bb070e70b86be"
+  },
+  {
+    "id": "standalone-combo-terra-05",
+    "contributor": 4,
+    "phase": "launch",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 1.255,
+    "end": 1.706,
+    "peak": 0.6142,
+    "sha256": "c1b39c684a3ba367d972ae16b516b88ca8ed3a3ae241c6483491400a1443f1a4"
+  },
+  {
+    "id": "standalone-combo-terra-05",
+    "contributor": 4,
+    "phase": "contact",
+    "source": "combo-energy/terra/Terra - cinque Combo - ritmo e aura.mp4",
+    "start": 1.756,
+    "end": 2.196,
+    "peak": 1.02848,
+    "sha256": "63a3bbfb8b22fda5db8b426ab559b5baca2b5144b1c376a6eb7f0dd3fd01d6f1"
+  },
+  {
+    "id": "standalone-combo-metallo-01",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 0.334,
+    "end": 0.802,
+    "peak": 0.54679,
+    "sha256": "32a62960fa87e79d8a0c262fcf407841451c50c3d3576b9491a67e0dc22a49be"
+  },
+  {
+    "id": "standalone-combo-metallo-01",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 0.852,
+    "end": 1.292,
+    "peak": 0.94148,
+    "sha256": "9aac11f87e5c3653d04d39ccb032f7ac6079cafe2af8660379f431c285f60d36"
+  },
+  {
+    "id": "standalone-combo-metallo-01",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 0.898,
+    "end": 1.324,
+    "peak": 0.61071,
+    "sha256": "8856ee6b8bd84237f219ddcebdcc65dd87aebaed47238b720ca990e194c1461c"
+  },
+  {
+    "id": "standalone-combo-metallo-01",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 1.374,
+    "end": 1.814,
+    "peak": 0.97431,
+    "sha256": "969a4e5a6a6b90085b406b2ea17ffc3cbf262a549e032e8278fe739e74a5b1ad"
+  },
+  {
+    "id": "standalone-combo-metallo-02",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 0.375,
+    "end": 0.818,
+    "peak": 0.47462,
+    "sha256": "f661280fb1b2e37b28002aa6f6c0c5c34421029e16a70f47b11be57e787a1f42"
+  },
+  {
+    "id": "standalone-combo-metallo-02",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 0.868,
+    "end": 1.195,
+    "peak": 0.87147,
+    "sha256": "0324b356ec20eb16403c836d247680f86593ecd4222b56fb17001751f0c327c8"
+  },
+  {
+    "id": "standalone-combo-metallo-02",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 0.807,
+    "end": 1.175,
+    "peak": 0.87147,
+    "sha256": "6a208b124748bd3ca32adc4dbee072a6db7451f952dcd66f7c8cacb6dbea25a1"
+  },
+  {
+    "id": "standalone-combo-metallo-02",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 1.225,
+    "end": 1.427,
+    "peak": 0.35607,
+    "sha256": "4e6429fe77140f649bec61bb61be36cc609f7ef7ed92225bed6b424102e0e185"
+  },
+  {
+    "id": "standalone-combo-metallo-02",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 1.114,
+    "end": 1.407,
+    "peak": 0.47617,
+    "sha256": "25550e6b3cc07ee2bc83c0f691e1995fb24d91181a33e261bb689c77680a74e8"
+  },
+  {
+    "id": "standalone-combo-metallo-02",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 1.457,
+    "end": 1.897,
+    "peak": 0.85524,
+    "sha256": "20a38dc31e6b0cc23f912d3df9c191fc9ac54c1b4ef9076bf3e8a14618481142"
+  },
+  {
+    "id": "standalone-combo-metallo-03",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 0.375,
+    "end": 0.719,
+    "peak": 0.46107,
+    "sha256": "ef4a7347d8b2a230ecc7580e9eec96647a43178067198f3c0db8b5b6de83ae3e"
+  },
+  {
+    "id": "standalone-combo-metallo-03",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 0.769,
+    "end": 1.203,
+    "peak": 0.54632,
+    "sha256": "1966adaabc2eb5c9a97d135847bfd3038bd8e65f5e3e574c166e453fe77b23e0"
+  },
+  {
+    "id": "standalone-combo-metallo-03",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 0.807,
+    "end": 1.183,
+    "peak": 0.54632,
+    "sha256": "7932f48bf8e1bc923d903556e17b11c81c079eac46e30546645440b69e18143a"
+  },
+  {
+    "id": "standalone-combo-metallo-03",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 1.233,
+    "end": 1.627,
+    "peak": 0.87655,
+    "sha256": "b41c51d5ec5e322d0e51cf58a60dd8399b40a62a01c5f638dc1139427254b6ee"
+  },
+  {
+    "id": "standalone-combo-metallo-03",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 1.28,
+    "end": 1.607,
+    "peak": 0.87655,
+    "sha256": "0da26f5b70b3ddc5a7b4bc1034fe63d0913d08c58d2bdc876edae62ee0710597"
+  },
+  {
+    "id": "standalone-combo-metallo-03",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 1.657,
+    "end": 2.097,
+    "peak": 0.55349,
+    "sha256": "c4b34f424b7a07a5b56666e8b8a1bfcb394135dce0c3ab4d2655355f03fcb21f"
+  },
+  {
+    "id": "standalone-combo-metallo-04",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 0.375,
+    "end": 0.835,
+    "peak": 0.6426,
+    "sha256": "9e5f2264d75191c181d67712d1614c54a4964bde521a82f77fce5047c27137f8"
+  },
+  {
+    "id": "standalone-combo-metallo-04",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 0.885,
+    "end": 1.154,
+    "peak": 0.61868,
+    "sha256": "dab75a24b5146ad5a3cd70d4afc5eded6d348c3251e3ebcbb96df4b403fb63b5"
+  },
+  {
+    "id": "standalone-combo-metallo-04",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 0.906,
+    "end": 1.134,
+    "peak": 0.58666,
+    "sha256": "691e57b0aa22f76bd3070723b5fb88202956aedc1acaa73a97f0f4fb6f8d1537"
+  },
+  {
+    "id": "standalone-combo-metallo-04",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 1.184,
+    "end": 1.624,
+    "peak": 0.65275,
+    "sha256": "33431e6678a61f57a3e07a65edf0a71a528c9c1c62ecd3c9b5eab46963a5bc46"
+  },
+  {
+    "id": "standalone-combo-metallo-04",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 1.213,
+    "end": 1.615,
+    "peak": 0.65275,
+    "sha256": "886b6657a476b8594e903b995a04f6504a8f90ef2f47b64943407cebb8201075"
+  },
+  {
+    "id": "standalone-combo-metallo-04",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 1.665,
+    "end": 2.105,
+    "peak": 0.95069,
+    "sha256": "b5cff9fad78916257508a54821efdaf13c816f5c72f2afb397ad1d8c8dc8751a"
+  },
+  {
+    "id": "standalone-combo-metallo-05",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 0.367,
+    "end": 0.677,
+    "peak": 0.51457,
+    "sha256": "4cb8cf4f60885518a6a998af3defb21f3ff17375a236c83296e20271be248301"
+  },
+  {
+    "id": "standalone-combo-metallo-05",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 0.727,
+    "end": 0.979,
+    "peak": 0.69521,
+    "sha256": "82ef54eeffd4f5f03ac9eb049411270b04428f8d2cd3189ed4adb4d4968d3549"
+  },
+  {
+    "id": "standalone-combo-metallo-05",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 0.724,
+    "end": 0.959,
+    "peak": 0.69521,
+    "sha256": "8dc5b52c9654a6392f37102679f668b8319ea3596cd0e5a59c5c5bcb51a09ded"
+  },
+  {
+    "id": "standalone-combo-metallo-05",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 1.009,
+    "end": 1.32,
+    "peak": 0.78711,
+    "sha256": "57f10a367cdee5e2ee7b184ce4a90f9d85dbda2d6f5c566783577855c4ac2f9c"
+  },
+  {
+    "id": "standalone-combo-metallo-05",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 1.022,
+    "end": 1.3,
+    "peak": 0.78711,
+    "sha256": "87ea147d145ecc21832262db7371e61f247a4b00c8af3a64ae9e21bb6c03e687"
+  },
+  {
+    "id": "standalone-combo-metallo-05",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 1.35,
+    "end": 1.79,
+    "peak": 0.65965,
+    "sha256": "2df059c52a0311f20b782987a0e23c7ade7b36ea4551ee99e2262da18bbd7cbb"
+  },
+  {
+    "id": "standalone-combo-metallo-05",
+    "contributor": 4,
+    "phase": "launch",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 1.404,
+    "end": 1.822,
+    "peak": 0.65965,
+    "sha256": "3cec5beb467a702daee5586bbe0e7a472890570d4130e8bcb6c33b5a6e6f9270"
+  },
+  {
+    "id": "standalone-combo-metallo-05",
+    "contributor": 4,
+    "phase": "contact",
+    "source": "combo-energy/metallo/Metallo - Combo - energia e impatto.mp4",
+    "start": 1.872,
+    "end": 2.312,
+    "peak": 1.01163,
+    "sha256": "43208aeea7b1d90d31110eac9c824f5b756053a5ef7b8c66103815b8d91e08f3"
+  },
+  {
+    "id": "standalone-combo-luce-01",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.441,
+    "end": 0.694,
+    "peak": 0.52618,
+    "sha256": "cdc08bf96f247c986bc27d5ef9f7073a7df726371266ddf0254ce1401e0578f4"
+  },
+  {
+    "id": "standalone-combo-luce-01",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.744,
+    "end": 1.184,
+    "peak": 0.68397,
+    "sha256": "4c65b630a3e537439569d20ebd3cfc43737039eed2988f69e61bfa8d2efc2c32"
+  },
+  {
+    "id": "standalone-combo-luce-01",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.964,
+    "end": 1.241,
+    "peak": 0.53539,
+    "sha256": "87bfa6e6ba9d6bbd3a7d14a90ea08f1d0627fbf14a385c15aaa5df2e8a3c52bb"
+  },
+  {
+    "id": "standalone-combo-luce-01",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 1.291,
+    "end": 1.731,
+    "peak": 0.88583,
+    "sha256": "1dcd35a6b61bec24cce233f04f9c2f7d2461d7d8563cb0050d1bf4d4ffdf1123"
+  },
+  {
+    "id": "standalone-combo-luce-02",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.4,
+    "end": 0.611,
+    "peak": 0.42017,
+    "sha256": "c2a6f491d05e5befcc4d3bd2638aa69e6a6cd303864967f55e33fd0c74813c09"
+  },
+  {
+    "id": "standalone-combo-luce-02",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.661,
+    "end": 1.062,
+    "peak": 0.56143,
+    "sha256": "67b3aa04141face031e86364b58d20c54596d18ca04b17117f63e958c7b8245b"
+  },
+  {
+    "id": "standalone-combo-luce-02",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.773,
+    "end": 1.042,
+    "peak": 0.56143,
+    "sha256": "72914aa1f3cd4f3dd28be9c524c878b189dd500668c7e4d419fd75ba1c337f7a"
+  },
+  {
+    "id": "standalone-combo-luce-02",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 1.092,
+    "end": 1.419,
+    "peak": 0.95667,
+    "sha256": "2b8e907bbb09416234ba02b6b089ef725cca1d9da01de789119b0a62b71c676c"
+  },
+  {
+    "id": "standalone-combo-luce-02",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 1.114,
+    "end": 1.399,
+    "peak": 0.80165,
+    "sha256": "bb6b61b17b2f8390acf2df769862b1f018b6920894659991c05a26c53fd6a36e"
+  },
+  {
+    "id": "standalone-combo-luce-02",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 1.449,
+    "end": 1.889,
+    "peak": 0.74927,
+    "sha256": "baed17ef6f496125f9e99615dc556e495ee12197821574c070c889add37d0702"
+  },
+  {
+    "id": "standalone-combo-luce-03",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.358,
+    "end": 0.669,
+    "peak": 0.5599,
+    "sha256": "68f95d532f03063108e759a35f60483c4a47d02517c3e93e57fa4af1e986de25"
+  },
+  {
+    "id": "standalone-combo-luce-03",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.719,
+    "end": 1.112,
+    "peak": 0.80146,
+    "sha256": "4fdb944f64606507fa238bfae22cd08a7f5c49aba88a58f308be6d231021c66d"
+  },
+  {
+    "id": "standalone-combo-luce-03",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.79,
+    "end": 1.092,
+    "peak": 0.61844,
+    "sha256": "bdf28228bd36ac10375cdf36387a8325770d1fefd4502c8374405aef3edca59f"
+  },
+  {
+    "id": "standalone-combo-luce-03",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 1.142,
+    "end": 1.494,
+    "peak": 0.75054,
+    "sha256": "2c0fcff0e6974c8c888da0f543fb096a5091be4722815ec4dc73a788bf7308ea"
+  },
+  {
+    "id": "standalone-combo-luce-03",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 1.188,
+    "end": 1.474,
+    "peak": 0.75054,
+    "sha256": "7b2ba7dab0549729e444d3927d2339dffb58c095d95f60cd542e3d9cca21b7ee"
+  },
+  {
+    "id": "standalone-combo-luce-03",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 1.524,
+    "end": 1.964,
+    "peak": 0.49641,
+    "sha256": "1dc5fd67cb45a88b94cb23c001a83db566faea6ffcaeddb47db5be3c5607b269"
+  },
+  {
+    "id": "standalone-combo-luce-04",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.375,
+    "end": 0.619,
+    "peak": 0.22434,
+    "sha256": "3fbb43fa1ece7bb4cc15eac0a3ae3211610e8b12968c21284f8009f6668cd651"
+  },
+  {
+    "id": "standalone-combo-luce-04",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.669,
+    "end": 1.109,
+    "peak": 0.46973,
+    "sha256": "b5f2e598f6c23469e7a30255217578b550adf7d4856bba7d666a8a33c0f2d31e"
+  },
+  {
+    "id": "standalone-combo-luce-04",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.749,
+    "end": 1.117,
+    "peak": 0.46973,
+    "sha256": "b01d4b875b803ffd38b688dc02a3e9710ed5063e4f2fccb345d6f1a4ce4bc719"
+  },
+  {
+    "id": "standalone-combo-luce-04",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 1.167,
+    "end": 1.585,
+    "peak": 1.00924,
+    "sha256": "33047a7432074b3fc0a12edfff2a761cf466ada6cb749bec967c873645345bd1"
+  },
+  {
+    "id": "standalone-combo-luce-04",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 1.247,
+    "end": 1.565,
+    "peak": 0.9427,
+    "sha256": "cbc332a3b6d816d960f1c30afe0aeea8b65887951e680a75eb9b39057a56934f"
+  },
+  {
+    "id": "standalone-combo-luce-04",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 1.615,
+    "end": 2.055,
+    "peak": 0.50079,
+    "sha256": "b6bb1cfc833b19122425dccc414cddd5eda23a048cf10afc568d4e7db442b279"
+  },
+  {
+    "id": "standalone-combo-luce-05",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.317,
+    "end": 0.553,
+    "peak": 0.4129,
+    "sha256": "1ff37f15646a32a6a707f5cfb95e5a6816abed0f8bc805364f6416076df36c00"
+  },
+  {
+    "id": "standalone-combo-luce-05",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.603,
+    "end": 0.838,
+    "peak": 0.40348,
+    "sha256": "d6c567305015dbc1988195988afafcec6a5a2331cb55885b8e159c2d7b5076f9"
+  },
+  {
+    "id": "standalone-combo-luce-05",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.607,
+    "end": 0.818,
+    "peak": 0.40348,
+    "sha256": "4c73212106959fbab3b31262aa70ed9d804ffae25a263e1fc8628780b9afdfff"
+  },
+  {
+    "id": "standalone-combo-luce-05",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.868,
+    "end": 1.112,
+    "peak": 0.37292,
+    "sha256": "37345996eb589497e0ddc7f24f380d8085664a54e77d9aea43a5320a771e27df"
+  },
+  {
+    "id": "standalone-combo-luce-05",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 0.873,
+    "end": 1.092,
+    "peak": 0.37292,
+    "sha256": "f74b9ccda231f987d0a04c008bf755e42b151c332cb8395fc0ea562bc65ed0da"
+  },
+  {
+    "id": "standalone-combo-luce-05",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 1.142,
+    "end": 1.582,
+    "peak": 0.50489,
+    "sha256": "28384f80dd4edef3cbe33ab0e30c8c3de5784790b7ae2b94f301d067357cb851"
+  },
+  {
+    "id": "standalone-combo-luce-05",
+    "contributor": 4,
+    "phase": "launch",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 1.147,
+    "end": 1.64,
+    "peak": 0.50489,
+    "sha256": "a66a4e4c512168080bac36feef0be6b57fca8cedc77b53f565b662f827ca2bdc"
+  },
+  {
+    "id": "standalone-combo-luce-05",
+    "contributor": 4,
+    "phase": "contact",
+    "source": "combo-energy/luce/Luce - Combo rapide e bagliore.mp4",
+    "start": 1.69,
+    "end": 2.13,
+    "peak": 0.82909,
+    "sha256": "902e8bcc213536b06205129474eac5743d59b4040650e2401df7a94942b7d825"
+  },
+  {
+    "id": "standalone-combo-ombra-01",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.417,
+    "end": 0.793,
+    "peak": 0.45944,
+    "sha256": "723004ff9e9b2f8cd97f3b1cdaa49cbae1f1dcfdd67380bea6194da0a7fc52bb"
+  },
+  {
+    "id": "standalone-combo-ombra-01",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.843,
+    "end": 1.187,
+    "peak": 0.83914,
+    "sha256": "6b006675cba0a49862d384986ff505954ee13f2f2f3f5fee3f105969893a0a5a"
+  },
+  {
+    "id": "standalone-combo-ombra-01",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.898,
+    "end": 1.167,
+    "peak": 0.54664,
+    "sha256": "50b3165e48d39595d6cb31035f8f321fd64ba97a108097e953e43bc3fee56605"
+  },
+  {
+    "id": "standalone-combo-ombra-01",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.217,
+    "end": 1.657,
+    "peak": 0.83152,
+    "sha256": "9a687084666f545074074c4b80ada623d80767784220da95c922c1560302d101"
+  },
+  {
+    "id": "standalone-combo-ombra-02",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.425,
+    "end": 0.76,
+    "peak": 0.59673,
+    "sha256": "356c9ad2eff1a7ce167ea7abfc4a61746273451b2cba2f1d54c132bd68dda58d"
+  },
+  {
+    "id": "standalone-combo-ombra-02",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.81,
+    "end": 1.095,
+    "peak": 0.85183,
+    "sha256": "b178c07732918066dade1c75b97c3866ea91ef7cf9b1ae32e45a313a07bb5390"
+  },
+  {
+    "id": "standalone-combo-ombra-02",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.873,
+    "end": 1.075,
+    "peak": 0.82758,
+    "sha256": "c6615e2a0f42b6785edfb27e96f5fdc8f965d56e344d65712bd386f4d4d331c3"
+  },
+  {
+    "id": "standalone-combo-ombra-02",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.125,
+    "end": 1.444,
+    "peak": 0.79619,
+    "sha256": "696c50cb9023d5b5326d9bcd7a5ca7410bc3ee2f1911e380f685734e583418e2"
+  },
+  {
+    "id": "standalone-combo-ombra-02",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.197,
+    "end": 1.424,
+    "peak": 0.61116,
+    "sha256": "799d6f5d4fa3f3d96cb8fcd8d26e37c277e2fc90d8c8cf4cca7fe39e92d43ced"
+  },
+  {
+    "id": "standalone-combo-ombra-02",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.474,
+    "end": 1.914,
+    "peak": 0.86024,
+    "sha256": "ddd233f85989f5b484831a6c471883111cb794e51608b0af1b5092c2a087583b"
+  },
+  {
+    "id": "standalone-combo-ombra-03",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.417,
+    "end": 0.785,
+    "peak": 0.45073,
+    "sha256": "d14d13fa5503e2de9d60ca449938f5690a31e4e94c87d02aa94313609c403b06"
+  },
+  {
+    "id": "standalone-combo-ombra-03",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.835,
+    "end": 1.104,
+    "peak": 0.91888,
+    "sha256": "e92e2694bf1c3bc1a5b61efaa8385d75c110b31746532c29342681e1df312bdd"
+  },
+  {
+    "id": "standalone-combo-ombra-03",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.873,
+    "end": 1.084,
+    "peak": 0.66342,
+    "sha256": "dadf8237743136577c09bc8402d9d1970a38d552fed829b8d26d76299d3e9091"
+  },
+  {
+    "id": "standalone-combo-ombra-03",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.134,
+    "end": 1.436,
+    "peak": 0.92215,
+    "sha256": "2b0faaa2c617cc3bd9e2a9796dd3380b2ac040b4f8248522d8e698440f27f29e"
+  },
+  {
+    "id": "standalone-combo-ombra-03",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.197,
+    "end": 1.416,
+    "peak": 0.64829,
+    "sha256": "485f9e124aee77538e8283bd793ad8927ce2fdeab3765280d9c86482281ef08a"
+  },
+  {
+    "id": "standalone-combo-ombra-03",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.466,
+    "end": 1.906,
+    "peak": 0.81982,
+    "sha256": "157595f6418769dda0b55e550442d3af1ed0596d61df2f038ca43422f391d0b7"
+  },
+  {
+    "id": "standalone-combo-ombra-04",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.408,
+    "end": 0.785,
+    "peak": 0.45616,
+    "sha256": "cd15e22cfb0520856411bd94d064eb8ee4df10e7eb201a06227215f035bb3973"
+  },
+  {
+    "id": "standalone-combo-ombra-04",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.835,
+    "end": 1.275,
+    "peak": 0.74424,
+    "sha256": "b4a0f483f5da708ed597fe8ca3480d04df904b46ceb2e1c07a6e844e5287e808"
+  },
+  {
+    "id": "standalone-combo-ombra-04",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.931,
+    "end": 1.275,
+    "peak": 0.74424,
+    "sha256": "c7e5f59fd463532a50eb804f8c413493aa185ed6fb19d910ddc45144c06586f2"
+  },
+  {
+    "id": "standalone-combo-ombra-04",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.325,
+    "end": 1.652,
+    "peak": 0.8571,
+    "sha256": "c9b6fcaf06cd88472419043b456ac1974ef23406bae8489a3c8f1a1dc89aead6"
+  },
+  {
+    "id": "standalone-combo-ombra-04",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.371,
+    "end": 1.632,
+    "peak": 0.8462,
+    "sha256": "645b5289c058a5029e9727615577c02091998100cb4d4c7a0f99ab7d46669576"
+  },
+  {
+    "id": "standalone-combo-ombra-04",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.682,
+    "end": 2.122,
+    "peak": 0.56561,
+    "sha256": "638d94ff10e55352e839b37c1218d0d9e11c8daf672bb235c45da134f6c83264"
+  },
+  {
+    "id": "standalone-combo-ombra-05",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.392,
+    "end": 0.727,
+    "peak": 0.38217,
+    "sha256": "b199f6e4802756c627d1db9f244a1f45c37204227180a6d3005cea85663373fb"
+  },
+  {
+    "id": "standalone-combo-ombra-05",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.777,
+    "end": 1.012,
+    "peak": 0.53243,
+    "sha256": "26d03e6d185065597711adbf5c078b912890ddc6dbc28a35b69d797ef8660873"
+  },
+  {
+    "id": "standalone-combo-ombra-05",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.624,
+    "end": 0.992,
+    "peak": 0.53243,
+    "sha256": "c8b6208be3dbc4828e66890a766d62c2ea7ef84a71049bbad1a665e390cda9e0"
+  },
+  {
+    "id": "standalone-combo-ombra-05",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.042,
+    "end": 1.295,
+    "peak": 0.51025,
+    "sha256": "c03c98f36e5a6a45252873834ca1c0696c15bd92e76f9608c85c2b8c2868bda3"
+  },
+  {
+    "id": "standalone-combo-ombra-05",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.84,
+    "end": 1.275,
+    "peak": 0.59445,
+    "sha256": "29958e643fccade26ebee36eae8e9c5745b8a4ee7d406241698f7635dbfe7f1c"
+  },
+  {
+    "id": "standalone-combo-ombra-05",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.325,
+    "end": 1.643,
+    "peak": 0.82419,
+    "sha256": "6bf37c7fc56107767c7115a145b2dadef7ebdc26e2fa7ac416d512bd54213a25"
+  },
+  {
+    "id": "standalone-combo-ombra-05",
+    "contributor": 4,
+    "phase": "launch",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.155,
+    "end": 1.623,
+    "peak": 0.82419,
+    "sha256": "1bdb134161f8b9b12e614cde370976dd50cca4185971582b8b386a627097c7ee"
+  },
+  {
+    "id": "standalone-combo-ombra-05",
+    "contributor": 4,
+    "phase": "contact",
+    "source": "combo-energy/ombra/Ombra - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.673,
+    "end": 2.113,
+    "peak": 0.88184,
+    "sha256": "a93d802001bd2b4af96bd38f742a64952b6656552725e0ddf2a7b45005325590"
+  },
+  {
+    "id": "standalone-combo-gravita-01",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.417,
+    "end": 0.793,
+    "peak": 0.57523,
+    "sha256": "8415bd6fdf3b1f3a6c364cd14b5533e21bb276097bf0a1af338bdb66a1aebc82"
+  },
+  {
+    "id": "standalone-combo-gravita-01",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.843,
+    "end": 1.178,
+    "peak": 0.77366,
+    "sha256": "eb3063f3609e30a7993d7594a1e20cd5baa66469146d99c486fa83735da853ed"
+  },
+  {
+    "id": "standalone-combo-gravita-01",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.898,
+    "end": 1.158,
+    "peak": 0.63983,
+    "sha256": "a75a24ca783cbb658f33f85c9be6bdcb27d7afabc4a4a4c32ec3c0a7dd72ecd3"
+  },
+  {
+    "id": "standalone-combo-gravita-01",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.208,
+    "end": 1.648,
+    "peak": 0.76335,
+    "sha256": "f559df58e12c758f027b58f812932d97eb2a40a7197321fa5399b5cef9428cac"
+  },
+  {
+    "id": "standalone-combo-gravita-02",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.358,
+    "end": 0.586,
+    "peak": 0.44458,
+    "sha256": "b27f325f423be08bc31b061490492e6ededabb3a42aec41fec5218501e829c3c"
+  },
+  {
+    "id": "standalone-combo-gravita-02",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.636,
+    "end": 1.029,
+    "peak": 0.66719,
+    "sha256": "66cb040b30b0d83795862f4920c431d1897d3ec695bbe6fcdeb64bfb0ce8418b"
+  },
+  {
+    "id": "standalone-combo-gravita-02",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.624,
+    "end": 1.009,
+    "peak": 0.66719,
+    "sha256": "ca5f9058cd48b75e6d5737af5389f3506856a9488739e927a7c4da5ea5e4e491"
+  },
+  {
+    "id": "standalone-combo-gravita-02",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.059,
+    "end": 1.477,
+    "peak": 0.81588,
+    "sha256": "fdf928bf90bcc70173b8fda543b3edefe6fd704789e17e386bbe825866ba6e0e"
+  },
+  {
+    "id": "standalone-combo-gravita-02",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.014,
+    "end": 1.457,
+    "peak": 0.81588,
+    "sha256": "6fb87edb0eccae4f8940e3b0811329c17c4033089306f839600ebb407d5e1473"
+  },
+  {
+    "id": "standalone-combo-gravita-02",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.507,
+    "end": 1.947,
+    "peak": 0.75774,
+    "sha256": "2c744cd8c9bdd7da717e7ef48fdf0e4f46dd81bca9419c6d76b66d05f0c020b7"
+  },
+  {
+    "id": "standalone-combo-gravita-03",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.367,
+    "end": 0.561,
+    "peak": 0.3317,
+    "sha256": "ee3c1d51d94bea81f482f697f7b576ad9a0b8d037f5c5f14b4bf7f5ee36faf92"
+  },
+  {
+    "id": "standalone-combo-gravita-03",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.611,
+    "end": 1.021,
+    "peak": 0.57923,
+    "sha256": "413cd588da9cfac9b6a1ff373238a0279dffd574e33b9f329c617afa327f3c7f"
+  },
+  {
+    "id": "standalone-combo-gravita-03",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.599,
+    "end": 1.001,
+    "peak": 0.57923,
+    "sha256": "e7500e9a448277543833d04474817a18977dc3a4c1691f09870e7077ce5a604b"
+  },
+  {
+    "id": "standalone-combo-gravita-03",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.051,
+    "end": 1.461,
+    "peak": 0.86687,
+    "sha256": "a78c4f518d8cf98c78bd3f5379596a803f2b3dd94e38b08333df90451c9883ba"
+  },
+  {
+    "id": "standalone-combo-gravita-03",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.114,
+    "end": 1.441,
+    "peak": 0.79703,
+    "sha256": "ec976825307c8c824f3ac4bff8f39250d0fef47cc1a17b4c50dcde9cc7a11de8"
+  },
+  {
+    "id": "standalone-combo-gravita-03",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.491,
+    "end": 1.931,
+    "peak": 0.87442,
+    "sha256": "82c899853d59fc5fc4d9effa0e6409c71e1e1bacf35d7c8f928c568769884aed"
+  },
+  {
+    "id": "standalone-combo-gravita-04",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.408,
+    "end": 0.719,
+    "peak": 0.16103,
+    "sha256": "289c32540ffcc6313f05bb477e14415b016787e929859327ab4ab77db5ad1991"
+  },
+  {
+    "id": "standalone-combo-gravita-04",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.769,
+    "end": 1.209,
+    "peak": 0.64609,
+    "sha256": "83d6e335a1e31d57470f1a8d8e73473ca6249835ab8080f8f89a81f8d818775e"
+  },
+  {
+    "id": "standalone-combo-gravita-04",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.79,
+    "end": 1.266,
+    "peak": 0.73276,
+    "sha256": "5f0c3cdb239b50c244164ca1d8f64da9fce5d9be5992f1744472580b0660a901"
+  },
+  {
+    "id": "standalone-combo-gravita-04",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.316,
+    "end": 1.652,
+    "peak": 0.80957,
+    "sha256": "7cfe9b2305fdbc511f26934f8fe7b58e296340a33fc7f24a0b1e335332c06dc6"
+  },
+  {
+    "id": "standalone-combo-gravita-04",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.346,
+    "end": 1.632,
+    "peak": 0.80957,
+    "sha256": "27f64197c832eeaa3b8acdfb6251238eb512d56cc93cdcaa35551fc5b646be70"
+  },
+  {
+    "id": "standalone-combo-gravita-04",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.682,
+    "end": 2.122,
+    "peak": 0.55931,
+    "sha256": "4d34696e9122cf954a83959210194a64ac196861ca30a9200a91c402af782de6"
+  },
+  {
+    "id": "standalone-combo-gravita-05",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.392,
+    "end": 0.727,
+    "peak": 0.36114,
+    "sha256": "2d509868e7b291ee32b579726d354ce882184039d397522b92765b892bb05ec0"
+  },
+  {
+    "id": "standalone-combo-gravita-05",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.777,
+    "end": 1.012,
+    "peak": 0.52953,
+    "sha256": "a8942d5ff70c9aa90e718589d3d3252bc390cb6c4e8c4083dfb9afd80101e862"
+  },
+  {
+    "id": "standalone-combo-gravita-05",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.624,
+    "end": 0.992,
+    "peak": 0.471,
+    "sha256": "55328f49a88b899763987ada1e313f68ae3b20a4d735cd47be1b89998d5f7cf1"
+  },
+  {
+    "id": "standalone-combo-gravita-05",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.042,
+    "end": 1.295,
+    "peak": 0.64841,
+    "sha256": "662b88103c14cfc72c54a91012d3d0ba2fa1878892c53cfa6643dd3ff01ecd57"
+  },
+  {
+    "id": "standalone-combo-gravita-05",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 0.84,
+    "end": 1.275,
+    "peak": 0.64841,
+    "sha256": "72da9aad3a847c58b00cd9489305fe619d3d6ea85192ce17d005d11494eb7355"
+  },
+  {
+    "id": "standalone-combo-gravita-05",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.325,
+    "end": 1.643,
+    "peak": 0.75288,
+    "sha256": "ca730ed6a15ff66c33c7c7003422ba0d3cca0aaaf59698ba67788658694c1836"
+  },
+  {
+    "id": "standalone-combo-gravita-05",
+    "contributor": 4,
+    "phase": "launch",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.155,
+    "end": 1.623,
+    "peak": 0.75288,
+    "sha256": "94d008f331d720b0ef00b82e5b11e2d3ec32da5700eefee5793a68e2d5c92888"
+  },
+  {
+    "id": "standalone-combo-gravita-05",
+    "contributor": 4,
+    "phase": "contact",
+    "source": "combo-energy/gravita/Gravit\u00e0 - 5 Combo - ritmo e bagliore.mp4",
+    "start": 1.673,
+    "end": 2.113,
+    "peak": 0.80795,
+    "sha256": "457ec42da1406420bcbee491e7803fbddf4cc1b67d72259b0b7b953d72bcbd0b"
+  },
+  {
+    "id": "standalone-combo-miste-01",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 0.433,
+    "end": 0.793,
+    "peak": 0.5854,
+    "sha256": "8f69092756a22766886553e2f27f12ac666fad97323ebd072c84d988c9cdbf0e"
+  },
+  {
+    "id": "standalone-combo-miste-01",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 0.843,
+    "end": 1.283,
+    "peak": 0.71712,
+    "sha256": "5026ed4dcc8a053b5b564eef564a8ec9d439c0820e653198af5a699debb1bfa5"
+  },
+  {
+    "id": "standalone-combo-miste-01",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 0.923,
+    "end": 1.341,
+    "peak": 0.71712,
+    "sha256": "04eeaf0db22dbe6b61f229eb82babfcd1858253d78565c68078fd7ddc84d0026"
+  },
+  {
+    "id": "standalone-combo-miste-01",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 1.391,
+    "end": 1.831,
+    "peak": 0.79243,
+    "sha256": "930eae10b937c56626753ac9f02d6cefabfaf12ebafeb0ca1b7685b8db2f5f75"
+  },
+  {
+    "id": "standalone-combo-miste-02",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 0.375,
+    "end": 0.694,
+    "peak": 0.58618,
+    "sha256": "be6a264ec862e40bb8c06eb609dce3749b3afb82b4211ffd21b22a7eba2738d0"
+  },
+  {
+    "id": "standalone-combo-miste-02",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 0.744,
+    "end": 1.112,
+    "peak": 0.57744,
+    "sha256": "a900327e45c4096dd4cea6382b57d06640350aaaace6b7d46dc01bb3dbdfd519"
+  },
+  {
+    "id": "standalone-combo-miste-02",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 0.74,
+    "end": 1.092,
+    "peak": 0.57744,
+    "sha256": "74384c2fe726ee194b6922fac9cafc26c07278cadf514fad1d660e39011c770a"
+  },
+  {
+    "id": "standalone-combo-miste-02",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 1.142,
+    "end": 1.494,
+    "peak": 0.49488,
+    "sha256": "d843d1a3215baf321708e61b7bc4ebe206b47c03e6aaa9c289bfaa6b89494225"
+  },
+  {
+    "id": "standalone-combo-miste-02",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 1.188,
+    "end": 1.474,
+    "peak": 0.49488,
+    "sha256": "fe959c0477513ec7290bb87ef20b7975cf154a2ff0698238a6450c89db0b4736"
+  },
+  {
+    "id": "standalone-combo-miste-02",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 1.524,
+    "end": 1.964,
+    "peak": 1.0114,
+    "sha256": "579f321d9dc0dfc5fe0d2bd50d004cb8982a48daf0e51cb46a5e094448c40829"
+  },
+  {
+    "id": "standalone-combo-miste-03",
+    "contributor": 1,
+    "phase": "launch",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 0.358,
+    "end": 0.569,
+    "peak": 0.67046,
+    "sha256": "11da99e0d10aea7bf3bc184821243a4744561db15e01a660743b0bad030de2d8"
+  },
+  {
+    "id": "standalone-combo-miste-03",
+    "contributor": 1,
+    "phase": "contact",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 0.619,
+    "end": 0.863,
+    "peak": 0.45655,
+    "sha256": "95be4d6c6f72e9184a2c803267d38ddaca23ff1cc2734f98b4fb461566dd674f"
+  },
+  {
+    "id": "standalone-combo-miste-03",
+    "contributor": 2,
+    "phase": "launch",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 0.599,
+    "end": 0.843,
+    "peak": 0.45132,
+    "sha256": "b1d19330ac1a6fa5f1054b6a88e86ad424e116e30e077921de0e6423788accea"
+  },
+  {
+    "id": "standalone-combo-miste-03",
+    "contributor": 2,
+    "phase": "contact",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 0.893,
+    "end": 1.162,
+    "peak": 0.65873,
+    "sha256": "d2df681891d95baac2fb6fdf8a4a27d0316eafaaef2d132f60e1ef3282c00a51"
+  },
+  {
+    "id": "standalone-combo-miste-03",
+    "contributor": 3,
+    "phase": "launch",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 0.89,
+    "end": 1.142,
+    "peak": 0.59738,
+    "sha256": "ab551c1b9c840eea1e1568399ce9151b37500fc6874848ad4bd43fd0de455846"
+  },
+  {
+    "id": "standalone-combo-miste-03",
+    "contributor": 3,
+    "phase": "contact",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 1.192,
+    "end": 1.632,
+    "peak": 0.63586,
+    "sha256": "b5de382881d63c5582ac2439fddf011595c3f1c7d8ec975e186fcb92cd50ed81"
+  },
+  {
+    "id": "standalone-combo-miste-03",
+    "contributor": 4,
+    "phase": "launch",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 1.18,
+    "end": 1.673,
+    "peak": 0.68069,
+    "sha256": "6701735519750952f191900379f60d4fedda315bc9a1cb1a82873d1e00fc6460"
+  },
+  {
+    "id": "standalone-combo-miste-03",
+    "contributor": 4,
+    "phase": "contact",
+    "source": "combo-energy/miste/Miste - Combo rapide con aure.mp4",
+    "start": 1.723,
+    "end": 2.163,
+    "peak": 1.04404,
+    "sha256": "0ba25327f45d5f3a1d8ebe43aa858615a5726b1ec81f2d6f27641510cbe00216"
+  }
+]
