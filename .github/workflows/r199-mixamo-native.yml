@@ -1,0 +1,32 @@
+name: R199 Mixamo native Tower QA
+on:
+  push:
+    branches: ['qa/r199-mixamo-native']
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+    env:
+      R134_SHA: 61d22b2b602dddf4744ed0b14679b3a00141c66a
+      R134_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/r199-mixamo-native.mjs
+            dist-stage/fulmine/torre/scene.js
+            dist-stage/fulmine/torre/r199-reader-route.webp
+            dist-stage/asset-map.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/r199-mixamo-native.mjs dist-stage qa-r199
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r199-tower-${{ matrix.width }}
+          path: qa-r199
