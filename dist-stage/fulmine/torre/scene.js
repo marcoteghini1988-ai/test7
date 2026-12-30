@@ -238,6 +238,10 @@ const button=(cls,label,text)=>{
 const art=(name,cls,alt='')=>Object.assign(create('img',cls),{src:src(name),alt,decoding:'sync',draggable:false});
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 const towerTrialKey='eclissi.collaudo.fulmine.torre-custodi-v1';
+// R200: visual route replay is separate from victories and chest ownership.
+const readerMotionKey='eclissi.collaudo.fulmine.torre-reader-motion-r200';
+function readerMotionSeen(){if(window.__eclissiStageStorage!==true)return false;try{return localStorage.getItem(readerMotionKey)==='1'}catch{return false}}
+function markReaderMotionSeen(){if(window.__eclissiStageStorage===true)try{localStorage.setItem(readerMotionKey,'1')}catch{}}
 function towerTrialWins(){
  if(window.__eclissiStageStorage!==true)return [];
  try{const raw=JSON.parse(localStorage.getItem(towerTrialKey)||'[]'),wins=[];if(Array.isArray(raw))for(let i=0;i<3&&raw.includes(i);i++)wins.push(i);return wins;}catch{return [];}
@@ -251,6 +255,7 @@ function saveTowerTrialWin(i){
 function open({onClose}={}){
  if(session?.isConnected)return false;
  const approvedTowerTrial=window.__eclissiStageStorage===true,trialWins=towerTrialWins();
+ const readerNeedsReplay=approvedTowerTrial&&trialWins.includes(0)&&!readerMotionSeen();
  const el=create('dialog','tf-room');el.setAttribute('aria-label','Torre d’osservazione di Fulmine');
  session=el;
 
@@ -291,7 +296,7 @@ function open({onClose}={}){
   const panel=create('section','tf-floor');panel.hidden=i!==0;panel.dataset.piano=String(i);
   panel.append(art(room.art,'tf-backdrop'));
   const actor=button('tf-presenza','Parla: '+room.keeper);
-  const fallback=art(poses[i][i===3||trialWins.includes(i)?1:0],'tf-presidio-posa');
+  const fallback=art(poses[i][i===3||(trialWins.includes(i)&&!(i===0&&readerNeedsReplay))?1:0],'tf-presidio-posa');
   const actorCanvas=create('canvas','tf-r80-frame'),reflectCanvas=create('canvas','tf-r80-reflect');actorCanvas.width=reflectCanvas.width=384;actorCanvas.height=reflectCanvas.height=480; // R118 native 2x raster, exact same CSS footprint
   actor.dataset.azione=[
    'Presidia in piedi il passaggio per la scala',
@@ -413,7 +418,9 @@ function open({onClose}={}){
  const portrait=art(rooms[0].portrait,'fa-speech-portrait');
  const copy=create('div','fa-speech-copy'), next=button('fa-speech-next tf-avanti jade-key','Continua','Continua');
  next.addEventListener('click',()=>{if(floor<3&&trialState[floor]==='guard')challengeGuard(floor);else setSpeech(false);});
- copy.append(speaker,quote,next);speech.append(portrait,copy);el.append(speech);
+ const replay=button('fa-speech-next tf-riprova-reader jade-key','Riprova movimento del custode','Riprova movimento');replay.hidden=true;
+ replay.addEventListener('click',()=>{if(!approvedTowerTrial||floor!==0||walking||trialState[0]!=='done')return;setSpeech(false);stopActivity();afterShown.delete(0);trialState[0]='guard';syncCustode();resumeActivity();setSpeech(true);});
+ copy.append(speaker,quote,next,replay);speech.append(portrait,copy);el.append(speech);
  const listen=button('tf-listen jade-key','Mostra o nascondi la vignetta','❞');
  listen.setAttribute('aria-expanded','true');
  const sight=button('tf-sight','Usa il binocolo');
@@ -433,7 +440,7 @@ function open({onClose}={}){
  optic.append(view,caption,plus,minus,backSight);el.append(optic);
  let floor=0,speechOpen=true,inOptic=false,ended=false,x=0,y=0,z=1.12;
  // R198: explicit user-approved local collaudo; guards block the stairs until the visual trial is won. No campaign battle writes.
- const trialState=[0,1,2].map(i=>trialWins.includes(i)?'done':'guard').concat('done');
+ const trialState=[0,1,2].map(i=>trialWins.includes(i)&&!(i===0&&readerNeedsReplay)?'done':'guard').concat('done');
   const afterShown=new Set();let roofDoneTimer=0;
  // R80: purpose-built, true 3D-derived motion, each resident uses a different
  // real rig. All coordinates refer to the unchanged 1024×1536 tower plates.
@@ -598,14 +605,14 @@ function open({onClose}={}){
  }
  async function beginWalk(i){
    if(ended||i!==floor||trialState[i]!=='victory')return;
-   let im,job;try{[im,job]=await Promise.all([ensureAtlas(i,'route'),ensureAtlas(i,'activity')]);}catch{if(!ended&&i===floor){walking=false;trialState[i]='done';syncCustode();resumeActivity();if(!afterShown.has(i)){afterShown.add(i);setSpeech(true);}}return;}
+   let im,job;try{[im,job]=await Promise.all([ensureAtlas(i,'route'),ensureAtlas(i,'activity')]);}catch{if(!ended&&i===floor){walking=false;trialState[i]='guard';syncCustode();resumeActivity();setSpeech(true);quote.textContent='Il movimento non è ancora caricato. Tocca Sfida per riprovare.';}return;}
    if(ended||i!==floor||trialState[i]!=='victory')return;stopActivity();
    const m=R80[roles[i]].route;trialState[i]='walk';syncCustode();
    let elapsed=0,prev=0;paintAt(i,'route',im,0);positionActor(i,0);
    const step=t=>{
      if(ended||i!==floor){walking=false;return;}
      if(prev)elapsed+=Math.min(46,t-prev);prev=t;
-     const f=Math.min(m.count-1,reduced.matches?m.count-1:elapsed/1000*(m.fps||24)),k=Math.floor(f),p=f-k;
+     const f=Math.min(m.count-1,(reduced.matches&&i!==0)?m.count-1:elapsed/1000*(m.fps||24)),k=Math.floor(f),p=f-k;
      const last=Math.min(m.count-1,k+1),a=m.path[k],b=m.path[last],x=m.pathX?.[k]??a,z=m.pathX?.[last]??b;
      // Keep the pivot on the ground until a new full cel is drawn. Moving an
      // old pose between cels would make the planted leg visibly slide.
@@ -614,7 +621,7 @@ function open({onClose}={}){
      else positionActor(i,a+(b-a)*p,x+(z-x)*p);
      paintAt(i,'route',im,k);
      if(f<m.count-1)walkRAF=requestAnimationFrame(step);
-     else{walking=false;trialState[i]='done';positionActor(i,1);paintAt(i,'activity',job,0);syncCustode();resumeActivity();if(!afterShown.has(i)){afterShown.add(i);setSpeech(true);}}
+     else{saveTowerTrialWin(i);if(i===0)markReaderMotionSeen();walking=false;trialState[i]='done';positionActor(i,1);paintAt(i,'activity',job,0);syncCustode();resumeActivity();if(!afterShown.has(i)){afterShown.add(i);setSpeech(true);}}
    };walkRAF=requestAnimationFrame(step);
  }
  function challengeGuard(i=floor){
@@ -622,7 +629,7 @@ function open({onClose}={}){
    if(!approvedTowerTrial){quote.textContent='Il duello del custode non è ancora disponibile.';return;}
    setSpeech(false);stopActivity();walking=true;trialState[i]='victory';listen.hidden=true;syncCustode();settleGuard(i);
    // Approved visual collaudo only: no battle, no campaign stars, no card reward.
-   victoryTimer=setTimeout(()=>{if(ended||i!==floor||trialState[i]!=='victory')return;saveTowerTrialWin(i);beginWalk(i);},760);
+   victoryTimer=setTimeout(()=>{if(ended||i!==floor||trialState[i]!=='victory')return;beginWalk(i);},760);
  }
  let phaseAt=performance.now();
  function syncGuard(){if(document.hidden)stopActivity();else if(!ended&&!inOptic&&!walking)resumeActivity();if(ended||inOptic||document.hidden)weather.stop();else weather.show(floor);}
@@ -668,7 +675,7 @@ function open({onClose}={}){
   app.dispatchEvent(new Event('fulmine:presenza'));
   if(typeof onClose==='function')onClose();
  }
- function refreshSpeech(){const room=rooms[floor],guard=floor<3&&trialState[floor]==='guard',after=floor<3?trialState[floor]==='done':rewardSpecs.every(v=>hasReward(v.kind));quote.textContent=after?room.after:room.lines;const label=guard?'Sfida':'Continua';next.textContent=label;next.setAttribute('aria-label',label);speech.dataset.phase=after?'after':'before';next.disabled=walking;}
+ function refreshSpeech(){const room=rooms[floor],guard=floor<3&&trialState[floor]==='guard',after=floor<3?trialState[floor]==='done':rewardSpecs.every(v=>hasReward(v.kind));quote.textContent=after?room.after:room.lines;const label=guard?'Sfida':'Continua';next.textContent=label;next.setAttribute('aria-label',label);speech.dataset.phase=after?'after':'before';next.disabled=walking;replay.hidden=!(approvedTowerTrial&&floor===0&&after);replay.disabled=walking;}
   function setSpeech(value){if(value&&walking)return;if(value){closeChest();refreshSpeech();}speechOpen=value;speech.hidden=!value;listen.hidden=value||walking||!rooms[floor].keeper;listen.setAttribute('aria-expanded',String(value));floors[floor].querySelector('.tf-presenza')?.setAttribute('aria-expanded',String(value));}
  listen.addEventListener('click',()=>setSpeech(!speechOpen));
  sight.addEventListener('click',()=>setOptic(true));backSight.addEventListener('click',()=>setOptic(false));
