@@ -16,7 +16,7 @@ export function cardVisualFamily(def,legacyRole){
  if(def.kind==='attack'||[def.category,def.categoria].some(c=>c==='Attacco'||c==='Strategia'))return 'strategy';
  return legacyRole||def.kind||'support';
 }
-export const cardCategoryLabel=(def,legacyRole)=>({
+export const cardCategoryLabel=(def,legacyRole)=>def?.standaloneCombo?'ROBOT ATTACK COMBO':({
  weapon:'ROBOT ATTACK',counter:'COUNTER',strategy:'STRATEGIA',attack:'STRATEGIA',defense:'DIFESA',
  trap:'TRAPPOLA',character:'PERSONAGGIO',terrain:'TERRENO',energy:'ENERGIA',
  'fused-support':'MACCHINA FUSA',support:'SUPPORTO',control:'CONTROLLO',combo:'FUSIONE'

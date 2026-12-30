@@ -1,3 +1,4 @@
+import {spendStandalonePhysicalEnergy} from './standaloneComboEngine.js';
 import {reviewedLegacyPlacement} from './robotLegacyEnergy.js';
 import {isExpansionSpec,expansionRecipe,expansionPlacementReason,initExpansionMachine,resolveExpansionWeapons,expansionReady,applyExpansionWeakening} from './robotExpansionEngine.js';
 import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
@@ -749,7 +750,7 @@ export function effectUnavailableReason(def,side,battle=null,{ownPartId,terrainC
   if(payment&&!skipPlacementEnergyCheck){
    const who=battle?.sides?.A===side?'A':battle?.sides?.B===side?'B':null;
    if(side.counterEnergyLocked||who&&energyLocked(battle,who))return 'Energia bloccata dalla Counter avversaria';
-   if(chargedElementalEnergy(side,payment.elementId)<payment.amount)return (payment.amount===1?'Serve ':'Servono ')+payment.amount+' '+(payment.amount===1?'carica':'cariche')+' Energia '+FLEET_ELEMENTS[payment.elementId].name;
+   if(chargedElementalEnergy(side,payment.elementId)<payment.amount||s.weaponProfile?.standaloneCombo&&(side.energyPile||[]).reduce((n,e)=>n+(e?.types?e.types.filter(x=>x===payment.elementId||x==='neutral').length:matchingPhysicalEnergyCharges(e,payment.elementId)),0)<payment.amount)return (payment.amount===1?'Serve ':'Servono ')+payment.amount+' '+(payment.amount===1?'carica':'cariche')+' Energia '+FLEET_ELEMENTS[payment.elementId].name;
   }
   if(pattern==='command-lance'&&!(side.commander?.untilPly>ply&&
     operational(side.ships[0],characterSystem(side)))&&
@@ -824,7 +825,7 @@ export function validateFleetTurn(b,who,order){
    if(c.effectSpec?.type==='energy')chargeElementalEnergy(preview,c.effectSpec.elementId,c.id);
    else if(isExpansionSpec(c.effectSpec)){
     const why=expansionPlacementReason(c,b,who,order,expansionHooks(),{costSide:preview});if(why)return why;
-    if(expansionRecipe(c).placementEnergy>0&&!spendElementalEnergy(preview,c.effectSpec.elementId,expansionRecipe(c).placementEnergy))return 'Energia insufficiente per Robot Attack';
+    if(expansionRecipe(c).placementEnergy>0&&!(c.effectSpec.weaponProfile.standaloneCombo?spendStandalonePhysicalEnergy(preview,c.effectSpec.elementId,expansionRecipe(c).placementEnergy,expansionHooks()):spendElementalEnergy(preview,c.effectSpec.elementId,expansionRecipe(c).placementEnergy)))return 'Energia insufficiente per Robot Attack';
    }else{
     const cost=reviewedLegacyPlacement(c,b);
     if(cost&&(energyLocked(b,who)||!spendElementalEnergy(preview,cost.elementId,cost.amount)))return 'Energia insufficiente per Robot Attack: '+(c.nome||c.name);
@@ -4049,7 +4050,7 @@ function applyCardCore(b,who,id,ctx,events,order){
  if(isExpansionSpec(spec)){
   const why=expansionPlacementReason(def,b,who,order,expansionHooks());
   const cost=expansionRecipe(def).placementEnergy,contributions=[];
-  if(why||cost>0&&!spendElementalEnergy(side,spec.elementId,cost,{contributions})){
+  if(why||cost>0&&!(spec.weaponProfile.standaloneCombo?spendStandalonePhysicalEnergy(side,spec.elementId,cost,expansionHooks(),{contributions}):spendElementalEnergy(side,spec.elementId,cost,{contributions}))){
    side.hand.push(id);events.push(emit(b,who,'card-returned',why||'Energia insufficiente',{cardId:id}));return false;
   }
   if(cost>0)events.push(emit(b,who,'robot-expansion-cost','Energia Robot Attack: '+cost,{cardId:id,amount:cost,energyContributions:contributions}));
@@ -4417,7 +4418,7 @@ function tickElementalComboBurns(b,events){
   return burn.remaining>0;
  });
 }
-function expansionHooks(){return {availableFleetTargets,protectingFleetUnits,selectedEnemyTarget,unitEnabled,unitSilenced,weaponSlotLocked,startNebulaVolley,arsenalBonus,linceHit,spendElementalEnergy,chargedElementalEnergy,matchingPhysicalEnergyCharges,card,emit,energyLocked,
+function expansionHooks(){return {waterHidden,availableFleetTargets,protectingFleetUnits,selectedEnemyTarget,unitEnabled,unitSilenced,weaponSlotLocked,startNebulaVolley,arsenalBonus,linceHit,spendElementalEnergy,chargedElementalEnergy,matchingPhysicalEnergyCharges,card,emit,energyLocked,
  terrainElement:b=>TERRAIN_CATALOG[b.terrain?.id]?.elementId??b.terrain?.elementId,
  activeCharacter:(side,ply)=>!side.counterCharacterSuppressed&&!!side.commander?.id&&side.commander.untilPly>ply&&operational(side.ships[0],characterSystem(side)),
  healUnit:(b,side,unit,amount)=>{if(b.terrain?.id==='T08'&&!terrainImmunity(side,b.ply))return 0;const actual=Math.min(amount,unit.maxHp-unit.hp);unit.hp+=actual;if(actual>0)arkMarkRepair(b,side,unit===side.ships[0]?'mother':'escort',actual);return actual;}
@@ -6748,7 +6749,16 @@ function playImmediateFleetCardOnce(battle,who,index,order={},nowMs=0,peakJourna
  }
  if(robot){
   const machine=side.machines.find(m=>m.sourceCardId===id&&m.source===id+'@'+b.ply+'-'+previous.length);
-  if(!machine)return fail('Robot Attack non schierata',timed.battle,timed.events);
+  if(!machine){
+   // A revealed T14 can remove the newly deployed one-slot Combo before launch.
+   // Preserve the actual played card/physical charge/trap transaction, not a
+   // false rollback merely because this genuine interception removed its unit.
+   if(spec.weaponProfile?.standaloneCombo&&events.some(e=>e.family==='T14'&&e.action==='robot-lock'&&e.triggerCardId===id)){
+    side.sequentialPlayed=[...previous,id];b.lastEvents=events;
+    return {ok:true,battle:b,events,shot:{damage:0,played:[id],cancelled:true}};
+   }
+   return fail('Robot Attack non schierata',timed.battle,timed.events);
+  }
   ctx.cards.push(id);ctx.onlyImmediateMachine=machine.id;
   resolveHydraGuess(b,who,selected,events);
   if(endDependentRobotSlugs.has(spec.weaponProfile?.slug)){

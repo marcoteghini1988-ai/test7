@@ -1,3 +1,4 @@
+import {standaloneComboProfile} from './standaloneComboMedia.js';
 import {expansionProfile,expansionCard,expansionSignature} from './robotExpansionVfx.js';
 import {lightDescriptor} from './lightBattleSequence.js';
 import {lightContactMs} from './lightTimings.js';
@@ -40,7 +41,7 @@ export const maglioVariant=id=>MAGLIO_VARIANTS.find(v=>v.id===id)||null;
 // Volo leggibile dei proiettili approvati; il timer del turno riparte a fine impatto.
 export const MAGLIO_FLIGHT_MS=1400;
 export const MAGLIO_IMPACT_MS=950;
-export const weaponShotStartMs=revealCount=>980+revealCount*520;
+export const weaponShotStartMs=(revealCount,shots=[])=>shots.length&&shots.every(s=>s.standaloneCombo)&&revealCount===1?350:980+revealCount*520;
 export const MAGLIO_FX_MS=weaponShotStartMs(1)+MAGLIO_FLIGHT_MS+MAGLIO_IMPACT_MS+150;
 export const MAGLIO_SHOT_GAP_MS=260;
 const ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
@@ -60,6 +61,7 @@ const MAGLIO_FINISH=Object.freeze([
  {core:'#fff5ff',glow:'#b38aff',secondary:'#7fdfff'}
 ]);
 export function weaponEffectProfile(id,shot){
+ const standalone=standaloneComboProfile(id,shot);if(standalone)return standalone;
  if(expansionCard(id))return expansionProfile(id,shot);
  const definition=WEAPON_NEAR_FINAL_BY_ID[id];
  if(!definition)return null;
@@ -131,7 +133,7 @@ export function maglioShots(events=[]){
 // Ogni bersaglio e ogni danno vengono dagli eventi del motore, mai dal renderer.
 function weaponEventPresentation(events=[]){
  const shots=[],transfers=[];let reservedUntil=0;
- const sequential=events.some(e=>metalRobotKind(e.cardId)||triphaseProfile(e.cardId)||earthEffectProfile(e.cardId)||antilightVariant(e.cardId)||iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId)||windWeaponVariant(e.cardId));
+ const sequential=events.some(e=>e.standaloneCombo||metalRobotKind(e.cardId)||triphaseProfile(e.cardId)||earthEffectProfile(e.cardId)||antilightVariant(e.cardId)||iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId)||windWeaponVariant(e.cardId));
  const nextAction=()=>Math.max(reservedUntil,0,...shots.map(s=>{
   const p=weaponEffectProfile(s.cardId,s);return (s.delayMs||0)+(p?.flightMs||470)+(p?.impactMs||700)+(s.projectileHits?.at(-1)?.delayMs||0)+220;
  }));
@@ -160,6 +162,9 @@ function weaponEventPresentation(events=[]){
     targetKind:hit.targetKind,targetId:hit.targetId,nominalDamage:hit.nominalDamage,
     actualDamage:hit.actualDamage,defenseBlocked:!!hit.defenseBlocked,allyShipId:hit.allyShipId,
     delayMs:groupStart,fires:hit.actualDamage>0&&!!hit.targetKind&&!!hit.targetId});
+  }else if(event.kind==='weapon-designed-shot'&&event.standaloneCombo){
+   const start=nextAction();for(const [impactIndex,h] of (event.impacts||[]).entries()){if(!h.projectileEmitted||!h.targetKind||!h.targetId)continue;shots.push({...event,...h,impactIndex,activationStartMs:start,visualGroupId:event.activationId,delayMs:start+h.launchMs,fires:!h.defenseBlocked,defenseBlocked:!!h.defenseBlocked});}
+   reservedUntil=start+event.durationMs;
   }else if(event.kind==='weapon-designed-shot'&&event.pattern==='robot-expansion-v1'&&expansionCard(event.cardId)){
    // Flatten ONLY engine-emitted actual projectiles. Simultaneous action groups share a clock;
    // sequential contacts get a real distinct time. Zero damage keeps contact, not recoil.
@@ -294,7 +299,7 @@ export function weaponResolutionMs(events=[],selectedCards=[],extraRevealIds=[])
  const transfers=fleetWeaponTransfers(events);
  const windRecoil=events.some(e=>e.kind==='next-weapon-recoil'&&windWeaponVariant(e.cardId)?.slug==='pressure-collision'&&e.selfDamage>0);
  if(!shots.length&&!breaks.length&&!coreExpiry&&!coreFeedback&&!transfers.length&&!windRecoil)return 0;
- const start=weaponShotStartMs(weaponVisualCards(allShots,selectedCards,events,extraRevealIds).length);
+ const start=weaponShotStartMs(weaponVisualCards(allShots,selectedCards,events,extraRevealIds).length,allShots);
  const end=Math.max(0,...shots.map(shot=>{
   const profile=weaponEffectProfile(shot.cardId,shot);
   return start+(shot.delayMs||0)+(profile?.flightMs||470)+(profile?.impactMs||700)+150;
@@ -302,7 +307,8 @@ export function weaponResolutionMs(events=[],selectedCards=[],extraRevealIds=[])
  // Conserva l'attesa precedente degli effetti provvisori delle altre Armi.
  const legacy=shots.some(s=>!weaponEffectProfile(s.cardId)?.approved)?4850+(shots.length-1)*MAGLIO_SHOT_GAP_MS:0;
  // La rimozione di una Difesa è un evento autonomo, anche se lo sparo è bloccato.
- return Math.max(legacy,end,...transfers.map(t=>start+t.delayMs+t.durationMs+150),windRecoil?start+1290+620:0,breaks.length?start+1100:0,coreFeedback?start+150:0,
+ const comboEnd=Math.max(0,...shots.filter(s=>s.standaloneCombo).map(s=>start+s.activationStartMs+s.durationMs));
+ return Math.max(legacy,end,comboEnd,...transfers.map(t=>start+t.delayMs+t.durationMs+150),windRecoil?start+1290+620:0,breaks.length?start+1100:0,coreFeedback?start+150:0,
   coreExpiry?weaponExpiryStartMs(allShots,start)+720:0);
 }
 export function weaponExpiryStartMs(shots=[],start=0){

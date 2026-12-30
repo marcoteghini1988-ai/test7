@@ -14,7 +14,7 @@ const canonical=[...new Map([...NEXT_COMMON_AVAILABLE,...characterList].map(c=>[
  .filter(c=>canSelectNewGeneric(c.id)&&c.playable!==false&&!c.archiveOnly&&cardCopyLimit(c.id)>0);
 const legacyCatalog=Object.freeze(canonical.filter(c=>!c.expansion).sort((a,b)=>a.id.localeCompare(b.id)));
 // Append expansions; never shift legacy album numbers or progression assignments.
-export const OFFICIAL_CARD_CATALOG=Object.freeze([...legacyCatalog,...canonical.filter(c=>c.expansion).sort((a,b)=>a.id.localeCompare(b.id))]);
+export const OFFICIAL_CARD_CATALOG=Object.freeze([...legacyCatalog,...canonical.filter(c=>c.expansion&&!c.standaloneCombo).sort((a,b)=>a.id.localeCompare(b.id)),...canonical.filter(c=>c.standaloneCombo).sort((a,b)=>a.id.localeCompare(b.id))]);
 export const OFFICIAL_CARD_BY_ID=Object.freeze(Object.fromEntries(OFFICIAL_CARD_CATALOG.map(c=>[c.id,c])));
 export function categoryOf(c){const raw=c?.kind==='character'?'Personaggio':c?.category||c?.categoria||'Altro';return ['Difesa','Trappola'].includes(raw)?'Counter':raw;}
 const starterSet=new Set(STARTER_CARD_IDS);

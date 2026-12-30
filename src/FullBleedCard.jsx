@@ -52,7 +52,7 @@ export function CardInk({fields:f,cardId,className='',style}){
   observer.observe(svg);
   return ()=>observer.disconnect();
  },[]);
- const prism=f.tier===3,outline=hasExpansionFront(cardId)||hasEventHorizonFace(cardId)||hasLegendaryFront(cardId)||hasEnergy40Front(cardId)||hasCounter40Front(cardId)||hasD02Front(cardId)||hasTerrainFront(cardId)||hasStrategyFront(cardId);
+ const prism=f.tier===3,outline=f.combo||hasExpansionFront(cardId)||hasEventHorizonFace(cardId)||hasLegendaryFront(cardId)||hasEnergy40Front(cardId)||hasCounter40Front(cardId)||hasD02Front(cardId)||hasTerrainFront(cardId)||hasStrategyFront(cardId);
  const stop=f.tier===1?[0,.47,.64,.8,1]:[0,.35,.60,.81,1];
  const colors={category:f.labelColor||f.accent,title:'#fff5e3',primary:'#fff2dc',cost:'#ffd9a8',duration:'#ffd9a8',rarity:`url(#${prefix}metal)`};
  // Fit only the overflowing line, after font load and every locale change.
@@ -96,12 +96,13 @@ export function CardInk({fields:f,cardId,className='',style}){
   </>}
   {f.glyph&&<Glyph kind={f.glyph} slot="category" accent={f.accent} prefix={prefix}/>}
   {f.elementGlyph&&<Glyph kind={f.elementGlyph} slot="element" accent={f.elementColor||'#ffc075'} prefix={prefix}/>}
+  {f.combo&&f.patch&&<image href={f.patch} x="0" y="0" width="650" height="975"/>}
   <g data-card-translatable-text="true">
-   {cardFrontLayout(f,mini).map(({slot,value,x,y,size,width,anchor})=>
+   {(f.combo?f.locale==='it'?(cardId==='standalone-combo-miste-02'?[{slot:'title',value:f.name.toUpperCase(),x:325,y:98,size:31,width:545,anchor:'middle'}]:cardId==='standalone-combo-ghiaccio-03'?[{slot:'context',value:f.context,x:325,y:637,size:25,width:550,anchor:'middle'}]:[]):cardFrontLayout(f,false).filter(v=>v.slot!=='category'):cardFrontLayout(f,mini)).map(({slot,value,x,y,size,width,anchor})=>
     <text key={slot} data-slot={slot} data-width={width} data-size={size}
      lengthAdjust="spacingAndGlyphs" x={x} y={y} fontSize={size} fill={colors[slot]||'#fff4e5'} textAnchor={anchor}
      dominantBaseline="central">{value}</text>)}
-   {!mini&&f.cost&&f.duration&&<circle cx="325" cy="896" r="2.4" fill="#ffe2b7"/>}
+   {!f.combo&&!mini&&f.cost&&f.duration&&<circle cx="325" cy="896" r="2.4" fill="#ffe2b7"/>}
   </g>
  </svg>;
 }

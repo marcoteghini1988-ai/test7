@@ -16,6 +16,7 @@ const compatibleKinds=new Set([
 ]);
 const isRobotEvent=e=>typeof e?.kind==='string'&&(/^(?:next-)?weapon-/.test(e.kind));
 export function robotAttackPace(events=[],selected=[],flow={},hasCounterPhases=false){
+ if(events.some(e=>e.standaloneCombo))return 1; // already authored at native rapid clock
  if(hasCounterPhases||flow.counterActions?.length||events.some(e=>(!compatibleKinds.has(e.kind)&&!isRobotEvent(e))||preservesOriginalRobotShot(e)||e.weaponContributors?.some(preservesOriginalComboEffect)))return 1;
  const shots=fleetWeaponProjectiles(flow.ordinaryEvents||events);
  const special=[...(flow.lightActions||[]),...(flow.gravityActions||[]),...(flow.shadow||[])];

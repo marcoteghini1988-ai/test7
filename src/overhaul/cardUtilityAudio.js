@@ -146,7 +146,7 @@ export function utilityCuesForEvents(events=[],{viewer='A',directCharacter=false
 }
 export function utilityCuesForFx(fx,options={}){
  if(!fx)return [];const cards=weaponVisualCards(fx.weaponShots||[],fx.ordinaryCards||[],fx.ordinaryEvents||[],fx.extraRevealIds||[]);
- const start=weaponShotStartMs(cards.length),used=new Map();
+ const start=weaponShotStartMs(cards.length,fx.weaponShots||[]),used=new Map();
  return utilityCuesForEvents(fx.events||[],{selectedCards:fx.selectedCards||[],...options}).map(j=>{
   let atMs=120+j.eventIndex*85+j.slot*90;
   if(j.sourceKind==='energy-charge'||j.phase==='activate'){

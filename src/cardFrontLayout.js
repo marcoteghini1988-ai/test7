@@ -34,7 +34,7 @@ export function cardFrontLayout(fields,mini=false){
   duration:fields.duration,rarity:fields.rarity
  };
  const layout=!mini&&fields.lines?.length===5?extendedSlots:slots;
- return Object.entries(fields.fixed?fixedSlots:!mini&&fields.context?{...layout,context:[325,721,584,26,0]}:layout).flatMap(([slot,[x,y,width,normal,small]])=>{
+ return Object.entries(fields.combo?{...fixedSlots,cost:[202,896,280,21,0],duration:[452,896,130,21,0]}:fields.fixed?fixedSlots:!mini&&fields.context?{...layout,context:[325,721,584,26,0]}:layout).flatMap(([slot,[x,y,width,normal,small]])=>{
   const size=mini?small:normal,value=content[slot];
   return size&&value?[{slot,x,y,width,size,value,anchor:slot==='category'?'start':'middle'}]:[];
  });

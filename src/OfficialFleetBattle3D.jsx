@@ -1,3 +1,4 @@
+import {preloadStandaloneCombo} from './standaloneComboMedia.js';
 import RobotExpansionChoices,{hasExpansionDecision,activeExpansionOptional} from './RobotExpansionChoices.jsx';
 import {isIncarnateHeavy} from './overhaul/motherHeavyVfx.js';
 import {createRobotPresentationClock} from './fleetNext/robotPresentationClock.js';
@@ -111,7 +112,7 @@ import MaglioBattleEffects from './MaglioBattleEffects.jsx';
 import {robotAttackPace} from './fleetNext/robotAttackPace.js';
 import {preloadElement} from './namedElementalVfx.js';
 import {preloadFulmine} from './fulmineAuthoredVfx.js';
-import {preloadElementalAudio,preloadFulmineAudio} from './audio.js';
+import {preloadElementalAudio,preloadFulmineAudio,preloadStandaloneAudio} from './audio.js';
 import StrategyBattleEffects from './StrategyBattleEffects.jsx';
 import CounterBattleEffects,{CounterResidue,CounterIceSlot} from './CounterBattleEffects.jsx';
 import {counterContactShots} from './counterBattleVisuals.js';
@@ -703,6 +704,7 @@ export default function OfficialFleetBattle3D({
   ...(side.hand||[]),...(side.machines||[]).map(m=>m.sourceCardId)
  ]).filter(Boolean).join('|');
  useEffect(()=>{
+  for(const [who,side] of Object.entries(battle?.sides||{}))for(const id of new Set([...(side.hand||[]),...(side.machines||[]).map(m=>m.sourceCardId)])){preloadStandaloneCombo(id,who);preloadStandaloneAudio(id);}
   for(const id of new Set(robotPreloadKey.split('|').filter(Boolean))){
    preloadElement(id);preloadFulmine(id);
    preloadElementalAudio(id);preloadFulmineAudio(id);
@@ -795,7 +797,8 @@ export default function OfficialFleetBattle3D({
  const preparedTimeout=useRef(null);
  const resolutionInProgress=useRef(false);
  const resolutionTimeout=useRef(null);
- useEffect(()=>()=>window.clearTimeout(resolutionTimeout.current),[]);
+ const resolutionMediaToken=useRef(null);
+ useEffect(()=>()=>{resolutionMediaToken.current=null;window.clearTimeout(resolutionTimeout.current);},[]);
  useEffect(()=>{
   const resize=()=>{
    const viewport=viewportRef.current;
@@ -843,7 +846,7 @@ export default function OfficialFleetBattle3D({
   if(resolutionInProgress.current)return;
   resolutionInProgress.current=true;
   setResolving(true);
-  const stamp=Date.now();
+  const stamp=Date.now(),mediaToken={stamp};resolutionMediaToken.current=mediaToken;
   const selectedCards=battle.turn==='A'?selectedIndexes.map(index=>({
    index,id:battle.sides.A.hand[index],grade:battle.sides.A.exclusiveUpgrades?.[battle.sides.A.hand[index]]||1
   })).filter(entry=>entry.id):[];
@@ -860,16 +863,27 @@ export default function OfficialFleetBattle3D({
   const revealed=split.ordinary.find(event=>event.kind==='trap-reveal'||isCounter40Reveal(event));
   if(revealed)setTrapReveal({...revealed,nonce:stamp});
   window.clearTimeout(resolutionTimeout.current);
-  function nextPhase(i){
+  function nextPhase(i,decoded=false){
+   if(resolutionMediaToken.current!==mediaToken||!resolutionInProgress.current)return;
    if(i>=phases.length){
     completeResolution(result);setChosenCards([]);setStrategyChoices({});setHydraPending(false);setEclipseDelay('');
     if(result.battle.ply!==battle.ply){setCharacter({});setEclipseGuess('');setElementalPrepared(false);}
     pendingImmediateOrder.current={};return;
    }
-   const item=phases[i],flow=fleetResolutionSequence(item.events,item.selected,battle,result);
+   const item=phases[i];
+   // A selected or AI-triggered standalone Combo starts its clock only after
+   // the particular direction and role sounds are decoded. A missing resource
+   // can never undo the already-authoritative gameplay transaction; after a
+   // bounded wait the available effects play, and controls still release.
+   const media=item.events.filter(e=>e.standaloneCombo&&e.kind==='weapon-designed-shot'&&e.contributions?.length);
+   if(!decoded&&media.length){const waits=media.flatMap(e=>[preloadStandaloneCombo(e.cardId,e.who),preloadStandaloneAudio(e.cardId)]);let finished=false;
+    const resume=()=>{if(finished)return;finished=true;window.clearTimeout(resolutionTimeout.current);if(resolutionMediaToken.current===mediaToken&&resolutionInProgress.current)nextPhase(i,true);};
+    resolutionTimeout.current=window.setTimeout(resume,3000);Promise.allSettled(waits).then(resume);return;
+   }
+   const flow=fleetResolutionSequence(item.events,item.selected,battle,result);
    const shots=counterContactShots(fleetWeaponProjectiles(flow.ordinaryEvents),flow.counterActions);
    const pace=robotAttackPace(item.events,item.selected,flow,phases.length>1);
-   const clock=pace>1?createRobotPresentationClock(pace,performance.now()):null;
+   const clock=pace>1||item.events.some(e=>e.standaloneCombo)?createRobotPresentationClock(pace,performance.now()):null;
    const modelGeneratorSides=item.events.filter(e=>e.kind==='generator-shot').map(e=>e.who).filter(w=>{
     const hull=document.querySelector('[data-fleet-side="'+w+'"] .official-mother');
     if(voltilleryEmitter(hull))return true;
@@ -924,7 +938,7 @@ export default function OfficialFleetBattle3D({
  // Anche dopo la terza carta la preparazione resta aperta:
  // la barra Generatore va prenotata prima di premere ESEGUI.
  function restart(){
-  window.clearTimeout(resolutionTimeout.current);
+  window.clearTimeout(resolutionTimeout.current);resolutionMediaToken.current=null;
   resolutionInProgress.current=false;setResolving(false);
   const next=newSession();
   approvedCommitRef.current=null;escalationCommitRef.current=null;
