@@ -539,9 +539,14 @@ async function open({onClose,onError}={}){
 }
  let liberaHud=()=>{};
   const resize=()=>{const {clientWidth:w,clientHeight:h}=el;const wide=w>h;
-   const scale=wide?Math.min(w/1024,(h*.77)/795):Math.max(w/1024,h/1536);
+   // The original illustrated attendant occupies x=44..200 by the left desk.
+   // Narrow phones must keep both her silhouette and the complete hatch visible.
+   // The plate and every touch target share this single uniform camera scale.
+   const scale=wide?Math.min(w/1024,(h*.77)/795):Math.min(Math.max(w/1024,h/1536),w/900);
    const width=1024*scale,height=1536*scale;
-   world.style.width=width+'px';world.style.height=height+'px';world.style.left=((w-width)/2)+'px';world.style.top=(wide?h*.155-660*scale:h-height)+'px';
+   const left=wide?(w-width)/2:Math.max((w-width)/2,-28*scale);
+   const top=wide?h*.155-660*scale:Math.min(h-height,0)+Math.max(h-height,0)/2;
+   world.style.width=width+'px';world.style.height=height+'px';world.style.left=left+'px';world.style.top=top+'px';
   };
   const measure=new ResizeObserver(resize);
   function ding(file){

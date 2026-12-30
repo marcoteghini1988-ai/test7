@@ -132,7 +132,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  async function tryEncounter(){
   if(figuresLoading||figuresError||ended)return;
   figuresLoading=import(new URL('./encounter3d.js',base).href)
-   .then(({makeEncounter})=>makeEncounter(actors,base,encounterAbort.signal,{models:['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/character-art-compact/boss-character-17.glb',new URL('../../world2475/assets/mother-art-compact/L01-Leggendaria.glb',base).href],airborne:false,bossArt:r147Boss}))
+   .then(({makeEncounter})=>makeEncounter(actors,base,encounterAbort.signal,{models:['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/character-art-compact/boss-character-17.glb',new URL('../../world2475/assets/mother-art-compact/L01-Leggendaria.glb',base).href],airborne:false,bossArt:r147Boss,motherVisual:"L01-official-v1"}))
    .then(model=>{if(ended){model.dispose();return;}figures=model;refresh();resize();})
    .catch(err=>{
     if(ended||err.name==='AbortError')return;

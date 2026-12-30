@@ -62327,7 +62327,8 @@ function installMotherDrag(canvas,signal,getBounds,rotate,isVisible){
 // R147 retry transient fetch failures only for the opted-in authored Luce pair.
 async function r147Load(load,signal,tries=3){let error;for(let i=0;i<tries;i++){if(signal.aborted)throw new DOMException('Arena closed','AbortError');try{return await load();}catch(e){error=e;if(i<tries-1)await new Promise(r=>setTimeout(r,280*(i+1)));}}throw error;}
 async function makeEncounter(canvas,base,signal,localEncounter){
- const regionalHdMother=/(?:\/)(?:C01|C02|C03|R01|E01|E02|L03|L-GRAVITY)-Leggendaria\.glb$/.test(localEncounter?.models?.[1]||'');
+ const r212Luce=localEncounter?.motherVisual==='L01-official-v1';
+ const regionalHdMother=r212Luce||/(?:\/)(?:C01|C02|C03|R01|E01|E02|L03|L-GRAVITY)-Leggendaria\.glb$/.test(localEncounter?.models?.[1]||'');
  let renderer=null,frame=0,running=false,disposed=false,last=0,painted=false;
  const abort=()=>{disposed=true;cancelAnimationFrame(frame);renderer?.dispose();};
  signal.addEventListener('abort',abort,{once:true});
@@ -62354,7 +62355,7 @@ async function makeEncounter(canvas,base,signal,localEncounter){
  const floor=new Mesh(new PlaneGeometry(1.48,.78),new ShadowMaterial({color:new Color('#131521'),opacity:.43,depthWrite:false}));
  floor.rotation.x=-Math.PI/2;floor.position.set(0,.001,-0.73);floor.receiveShadow=true;scene.add(floor);
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
- let mixers=[];
+ let mixers=[],r212Face=null;
  try{
   const results=await Promise.all([
    ['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/character-art-compact/boss-character-17.glb',-.197,0,floorDepth.soreno,.174,.18,false],
@@ -62396,6 +62397,13 @@ async function makeEncounter(canvas,base,signal,localEncounter){
    sceneRoot.traverse(obj=>{
     if(!obj.isMesh)return;
     obj.castShadow=true;obj.receiveShadow=true;obj.frustumCulled=false;
+    if(isMother&&r212Luce){
+      // Original L01 is already painted with baked light. Arena lighting
+      // must not wash out the approved gold/purple/cyan texture at any yaw.
+      const old=Array.isArray(obj.material)?obj.material:[obj.material];
+      const mats=old.map(m=>{const out=new MeshBasicMaterial({map:m.map,color:m.color,side:m.side,toneMapped:false});if(out.map){out.map.anisotropy=Math.min(12,renderer.capabilities.getMaxAnisotropy());out.map.needsUpdate=true;}m.dispose();return out;});
+      obj.material=Array.isArray(obj.material)?mats:mats[0];
+    }
     if(isMother)for(const m of Array.isArray(obj.material)?obj.material:[obj.material]){
       r143Material(file,m);
       if(regionalHdMother&&m){for(const tex of [m.map,m.normalMap,m.emissiveMap,m.roughnessMap,m.metalnessMap])if(tex){tex.anisotropy=Math.min(12,renderer.capabilities.getMaxAnisotropy());tex.needsUpdate=true;}}
@@ -62418,6 +62426,17 @@ async function makeEncounter(canvas,base,signal,localEncounter){
   }));
   if(disposed||signal.aborted)throw new DOMException('Arena closed','AbortError');
   mixers=results.filter(Boolean);
+  if(r212Luce){
+   // Both source renderings come directly from the official battle artwork.
+   // Preload before the room reveals actors: never flash an old image.
+   const faces=await Promise.all(['front','rear'].map(face=>r147Load(()=>new TextureLoader().loadAsync(source(base,'r212-l01-'+face+'.webp')),signal)));
+   if(disposed||signal.aborted){for(const t of faces)t.dispose();throw new DOMException('Arena closed','AbortError');}
+   for(const t of faces){t.colorSpace=SRGBColorSpace;t.anisotropy=Math.min(12,renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true;}
+   const material=new MeshBasicMaterial({map:faces[0],transparent:true,opacity:1,depthWrite:false,depthTest:false,toneMapped:false,side:DoubleSide});
+   const plate=new Mesh(new PlaneGeometry(1,1),material);plate.frustumCulled=false;plate.renderOrder=10;plate.visible=false;scene.add(plate);
+   r212Face={faces,plate,material};
+   canvas.dataset.r212MotherSource='L01 Eclisse Reale · original battle front/rear + original 360 GLB';
+  }
   const human=mixers.find(e=>!e.isMother),machine=mixers.find(e=>e.isMother);
   if(human&&machine){
    // Minimal gap against the full rotation envelope; the pair remains centered.
@@ -62450,9 +62469,33 @@ async function makeEncounter(canvas,base,signal,localEncounter){
   if(regionalHdMother)canvas.dataset.r153MachineGpuHd=JSON.stringify({pixelRatio,resolution:[canvas.width,canvas.height],source:'native-glb-textures',maxAnisotropy:renderer.capabilities.getMaxAnisotropy()});
   draw();
  }
+ function r212SyncFace(){
+   if(!r212Face)return;
+   const e=mixers.find(x=>x.isMother),b=motherBounds();
+   if(!e||!b||!viewW||!viewH)return;
+   const tau=2*Math.PI,yaw=((e.angle-e.signedFront)%tau+tau)%tau;
+   const df=Math.min(yaw,tau-yaw),dr=Math.abs(yaw-Math.PI),which=df<=dr?0:1,d=Math.min(df,dr);
+   const v=Math.max(0,Math.min(1,(.44-d)/(.44-.095))),w=v*v*(3-2*v);
+   const {plate,faces,material}=r212Face;plate.visible=w>.001;material.opacity=w;material.map=faces[which];
+   e.root.traverse(o=>{if(!o.isMesh)return;for(const m of Array.isArray(o.material)?o.material:[o.material]){
+    m.transparent=w>.001&&w<.999;m.opacity=1-w;m.colorWrite=w<.999;m.depthWrite=w<.001;
+   }});
+   if(plate.visible){
+    const t=faces[which],aspect=t.image.width/t.image.height,bw=b.right-b.left,bh=b.bottom-b.top;
+    // Keep the original root, projected rotation envelope and feet. The
+    // approved art is fitted without stretching to those existing bounds.
+    const width=Math.min(bw*.96,bh*.96*aspect),height=width/aspect;
+    const px=(b.left+b.right)/2,py=b.bottom-bh*.035-height/2;
+    const z=e.root.position.z+e.radius+.015;
+    const world=(x,y)=>{const a=new Vector3(x/viewW*2-1,1-y/viewH*2,.25).unproject(camera);const f=(z-camera.position.z)/(a.z-camera.position.z);return a.sub(camera.position).multiplyScalar(f).add(camera.position);};
+    const c=world(px,py),left=world(px-width/2,py),bottom=world(px,py+height/2);
+    plate.position.copy(c);plate.scale.set(Math.abs(c.x-left.x)*2,Math.abs(c.y-bottom.y)*2,1);
+   }
+   canvas.dataset.r212MotherView=which===0?'front':'rear';canvas.dataset.r212MotherBlend=w.toFixed(4);
+ }
  function draw(){
   if(disposed)return;
-  renderer.render(scene,camera);
+  r212SyncFace();renderer.render(scene,camera);
   if(!painted){painted=true;canvas.dataset.rendered='true';}
  }
  let time=0;
@@ -62480,6 +62523,7 @@ async function makeEncounter(canvas,base,signal,localEncounter){
   signal.removeEventListener('abort',abort);
   cancelAnimationFrame(frame);frame=0;running=false;disposed=true;
   for(const e of mixers)e.mixer?.stopAllAction();
+  if(r212Face)for(const t of r212Face.faces)if(t!==r212Face.material.map)t.dispose();
   disposeAsset(scene);key.shadow.dispose();renderer?.dispose();
  }
  function bossTarget(width,height){
