@@ -45,7 +45,7 @@ export function fleetResolutionSequence(events=[],selectedCards=[],battle=null,r
  }
  const baseDuration=Math.max(minimum,otherEnd,prelude,lightOffset+tail);
  const ordinaryShots=fleetWeaponProjectiles(ordinaryEvents);
- const shotPrelude=weaponShotStartMs(weaponVisualCards(ordinaryShots,ordinaryCards,ordinaryEvents,extraRevealIds).length);
+ const shotPrelude=weaponShotStartMs(weaponVisualCards(ordinaryShots,ordinaryCards,ordinaryEvents,extraRevealIds).length,ordinaryShots);
  const contacts=ordinaryShots.map(shot=>({
   cardId:shot.cardId,who:shot.who,at:shotPrelude+(shot.delayMs||0)+(weaponEffectProfile(shot.cardId,shot)?.flightMs||470)
  }));

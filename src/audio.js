@@ -1290,3 +1290,18 @@ export function playElementalCue(id,phase,pan=0,maxSeconds,shot=null,level=null)
   const source=audioCtx.createBufferSource(),stereo=audioCtx.createStereoPanner(),gain=audioCtx.createGain(),t=audioCtx.currentTime;source.buffer=buffer;stereo.pan.value=Math.max(-1,Math.min(1,pan));const vol=level??(a.reviewed?1:.8);gain.gain.setValueAtTime(vol,t);if(a.reviewed)gain.gain.setValueAtTime(vol,t+Math.max(0,duration-.045));gain.gain.linearRampToValueAtTime(0,t+duration);source.connect(stereo);stereo.connect(gain);gain.connect(sfxGainNode||audioCtx.destination);elementalSources.add(source);source.onended=()=>{elementalSources.delete(source);source.disconnect();stereo.disconnect();gain.disconnect();};source.start(0,offset,duration);
  });
 }
+
+// Standalone Combo: per-contributor authored clips, scheduled against the real
+// activation clock. Separate launch/impact/status cues cannot add fictitious hits.
+import {standaloneCueUrl} from './standaloneComboMedia.js';
+import {STANDALONE_COMBO_BY_ID} from './fleetNext/standaloneComboData.js';
+const standaloneSources=new Set();let standaloneGeneration=0;
+export const preloadStandaloneAudio=id=>{const r=STANDALONE_COMBO_BY_ID[id];return r?Promise.all(r.beats.flatMap(b=>['launch','contact'].map(p=>decodedElemental(standaloneCueUrl(r,b.contributor,p))))):Promise.resolve([]);};
+export function cancelStandaloneAudio(){standaloneGeneration++;for(const src of standaloneSources){try{src.stop();}catch{}}standaloneSources.clear();}
+export function playStandaloneCue(id,contributor,phase,pan=0){const r=STANDALONE_COMBO_BY_ID[id];if(!r||isMutedSFX||typeof window==='undefined'||document.hidden)return;
+ const generation=standaloneGeneration,now=performance.now();decodedElemental(standaloneCueUrl(r,contributor,phase)).then(buffer=>{
+  if(!buffer||generation!==standaloneGeneration||isMutedSFX||document.hidden||audioCtx.state!=='running')return;
+  const offset=Math.max(0,(performance.now()-now)/1000),duration=buffer.duration-offset;if(duration<=.02)return;
+  const source=audioCtx.createBufferSource(),stereo=audioCtx.createStereoPanner(),gain=audioCtx.createGain(),t=audioCtx.currentTime;source.buffer=buffer;stereo.pan.value=Math.max(-1,Math.min(1,pan));gain.gain.setValueAtTime(.90,t);gain.gain.setValueAtTime(.90,t+Math.max(0,duration-.035));gain.gain.linearRampToValueAtTime(0,t+duration);source.connect(stereo);stereo.connect(gain);gain.connect(sfxGainNode||audioCtx.destination);standaloneSources.add(source);source.onended=()=>{standaloneSources.delete(source);source.disconnect();stereo.disconnect();gain.disconnect();};source.start(0,offset,duration);
+ });
+}

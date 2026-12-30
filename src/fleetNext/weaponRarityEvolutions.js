@@ -1,3 +1,4 @@
+import {STANDALONE_COMBO_CARD_BY_ID} from './standaloneComboCatalog.js';
 // Evoluzioni delle Carte Arma: stessa identita', stessa meccanica, rarita' crescente.
 // Valori delle evoluzioni consolidati per la nuova battaglia (22 novembre 2026).
 // Non genera immagini, non modifica le armi originali e non allunga i turni.
@@ -94,6 +95,7 @@ export const WEAPON_EVOLUTION_FAMILIES=Object.freeze(Object.fromEntries(
  ])])
 ));
 export const weaponFamily=id=>{
+ if(STANDALONE_COMBO_CARD_BY_ID[id])return [STANDALONE_COMBO_CARD_BY_ID[id]];
  const expansion=EXPANSION_WEAPON_BY_ID[id];if(expansion)return EXPANSION_WEAPON_FAMILIES[expansion.weaponFamilyId];
  const c=CURRENT_WEAPON_BY_ID[id];return c?(WEAPON_EVOLUTION_FAMILIES[c.weaponFamilyId||c.id]||NEXT_BALANCED_FAMILIES[c.weaponFamilyId||c.id]||WIND_SPECIAL_EVOLUTIONS[c.weaponFamilyId||c.id]||EARTH_WEAPON_FAMILIES[c.weaponFamilyId||c.id]||LIGHT_WEAPON_FAMILIES[c.weaponFamilyId||c.id]):null;
 };

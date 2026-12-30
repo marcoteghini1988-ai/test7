@@ -1,3 +1,4 @@
+import {resolveStandaloneCombo,standalonePlacementReason} from './standaloneComboEngine.js';
 // Reviewed expansion only. Explicit recipes, no interpretation of card prose.
 // Engine hooks are the same native legality/defence/energy/HP pipeline as legacy.
 export const isExpansionSpec=s=>s?.weaponProfile?.expansion===true&&s.weaponProfile.pattern==='robot-expansion-v1';
@@ -119,7 +120,12 @@ function placementSelection(recipe,state){
 export function expansionPlacementReason(def,b,who,order,h,{checkCost=true,costSide=null}={}){
  if(!isExpansionSpec(def?.effectSpec))return '';
  if(!b?.robotExpansionReview)return 'Carta Robot Attack in collaudo privato';
- const recipe=expansionRecipe(def);if(!recipe||!Array.isArray(recipe.stages))return 'Ricetta Robot Attack non disponibile';
+ const recipe=expansionRecipe(def);if(def.effectSpec.weaponProfile.standaloneCombo){
+  const side=costSide||b.sides[who];
+  if(checkCost&&recipe.placementEnergy>0&&(h.energyLocked?.(b,who)||h.chargedElementalEnergy(side,def.effectSpec.elementId)<recipe.placementEnergy))return 'Energia insufficiente per Robot Attack Combo';
+  return standalonePlacementReason(def,b,who,order,h,side);
+ }
+ if(!recipe||!Array.isArray(recipe.stages))return 'Ricetta Robot Attack non disponibile';
  const state=targetState(b,who,order||{},h,{}, {cardId:def.id,elementId:def.effectSpec.elementId});
  if(checkCost&&recipe.placementEnergy>0&&(h.energyLocked?.(b,who)||h.chargedElementalEnergy(costSide||state.side,def.effectSpec.elementId)<recipe.placementEnergy))return 'Energia insufficiente per Robot Attack';
  // A required ally-support choice is never silently invented if more than one exists.
@@ -192,6 +198,7 @@ export function resolveExpansionWeapons(b,ctx,events,order,h){
  const shot={damage:0,escortDamage:0,machineDamage:0,moduleDamage:0,targets:[],played:[]};
  for(const m of ready){
   if(!alive(side.ships[0])||!alive(enemy.ships[0]))break;
+  if(m.weaponProfile.standaloneCombo){resolveStandaloneCombo(b,ctx,events,order,h,m,shot);continue;}
   const recipe=recipeFor(m),turn=1+(b.ply-m.deployedPly)/2,stage=recipe?.stages.find(s=>s.turn===turn);if(!stage)continue;
   if(!m.expansionState)initExpansionMachine(m,b,ctx.who,order,h);
   const st=m.expansionState;st.lastStagePly=b.ply;st.lastDamage=0;st.lastKilled=false;

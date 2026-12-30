@@ -1,3 +1,4 @@
+import {STANDALONE_COMBO_CARDS,STANDALONE_COMBO_CARD_BY_ID} from './standaloneComboCatalog.js';
 import {EXPANSION_WEAPON_CARDS,EXPANSION_WEAPON_BY_ID} from './robotExpansionCatalog.js';
 import {approvedVillageView} from '../overhaul/villageProgression.js';
 import {ROBOT_COMBO_CARDS,ROBOT_COMBO_BY_ID} from './robotComboCards.js';
@@ -34,10 +35,11 @@ export const NEXT_NEW_WEAPON_CARDS=Object.freeze([...APPROVED_BASE_WEAPONS,
  ...CONFIRMED_TRANSFER_WEAPONS]);
 // Le Combo sono un catalogo aggiuntivo; nessuna evoluzione o acquisto automatico.
 export const NEXT_WEAPON_COLLECTION_CARDS=Object.freeze([...CURRENT_WEAPON_CARDS,...EXPANSION_WEAPON_CARDS]);
+export const NEXT_STANDALONE_COMBO_COLLECTION_CARDS=STANDALONE_COMBO_CARDS;
 export const NEXT_ROBOT_COMBO_COLLECTION_CARDS=ROBOT_COMBO_CARDS;
 // L'array storico resta di 69 carte per compatibilita' con i salvataggi.
 // Il registro acquistabile comprende 73 originali e 162 evoluzioni.
-export const NEXT_NEW_WEAPON_BY_ID=Object.freeze({...CURRENT_WEAPON_BY_ID,...EXPANSION_WEAPON_BY_ID});
+export const NEXT_NEW_WEAPON_BY_ID=Object.freeze({...CURRENT_WEAPON_BY_ID,...EXPANSION_WEAPON_BY_ID,...STANDALONE_COMBO_CARD_BY_ID});
 export const MAX_WEAPON_INVENTORY_COPIES=12; // distinti dal limite di copie nel mazzo
 if(NEXT_NEW_WEAPON_CARDS.length!==69||WEAPON_BASE_CARDS.length!==73||
  EVOLVED_WEAPON_CARDS.length!==162||Object.keys(ALL_WEAPON_BY_ID).length!==235)
@@ -167,7 +169,7 @@ export function evolveNextCounterWithDuplicates(inventory,id){
 }
 export const NEXT_COMMON_AVAILABLE=Object.freeze([...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,
  ...ENERGY_CARDS,
- ...NEXT_WEAPON_COLLECTION_CARDS,...SIPHON_ATTACKS,...ELEMENTAL_TERRAIN_CARDS,...ALL_COUNTER_CARDS]);
+ ...NEXT_WEAPON_COLLECTION_CARDS,...STANDALONE_COMBO_CARDS,...SIPHON_ATTACKS,...ELEMENTAL_TERRAIN_CARDS,...ALL_COUNTER_CARDS]);
 
 // Exact, user-approved 80 identities excluded from every new premade deck.
 // Acquisition channel assignment is deliberately pending (do not grant them).

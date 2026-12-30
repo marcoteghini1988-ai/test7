@@ -1,3 +1,5 @@
+import StandaloneComboOverlay from './StandaloneComboOverlay.jsx';
+import {standaloneComboOrigin} from './standaloneComboMedia.js';
 import {expansionSignature,expansionSound} from './robotExpansionVfx.js';
 import {reviewedJawActive,jawHapticPhase,jawPhasePlan} from './terraMetalPresentation.js';
 import {reviewedNine,reviewedNineDamage,reviewedNineAudio,preloadReviewedNine} from './robotNineMedia.js';
@@ -124,7 +126,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
  const faceFor=(id,grade)=>reviewCardFacePath?.(id,grade)||cardFacePath(id,grade);
  const reveals=visualCards(shots,selectedCards,events,faceFor,extraRevealIds);
  const figureEntries=useMemo(()=>buildRobotFigureEntries(shots),[shots,nonce]);
- const shotStart=weaponShotStartMs(reveals.length);
+ const shotStart=weaponShotStartMs(reveals.length,shots);
  // Il suono segue l'evento reale e gli stessi tempi della traiettoria visiva.
  // La chiave nonce rimonta il componente a ogni risoluzione: nessun doppio audio
  // durante i ricalcoli delle coordinate del ResizeObserver.
@@ -139,7 +141,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
    if(document.visibilityState!=='visible')return;
    const root=ref.current?.closest('.f3d-approved-layout'),target=root&&combatTargetElement(root,shot);
    const source=shot.cascadeTransfer&&root?combatTargetElement(root,{...shot,targetKind:shot.sourceTargetKind,targetId:shot.sourceTargetId}):null;
-   const origin=source?boardHullPoint(source,root.getBoundingClientRect()):(robotFigureOrigin(shot,figureEntries)||weaponLaunchOrigin(shot));
+   const origin=source?boardHullPoint(source,root.getBoundingClientRect()):(standaloneComboOrigin(shot)||robotFigureOrigin(shot,figureEntries)||weaponLaunchOrigin(shot));
    const nine=reviewedNine(shot);if(phase==='impact'&&target&&nine&&profile.elementId!=='mineral'&&!reviewedJawActive(shot)&&reviewedNineDamage(shot,nine.element))requestRobotFieldImpact(root,shot,nine.element,weaponContactPoint(boardHullPoint(target,root.getBoundingClientRect()),shot),{phase:startedAt,target,pace,age:0});
    if(phase==='impact'&&target&&reviewedFulmineDamage(shot))requestRobotFieldImpact(root,shot,'fulmine',weaponContactPoint(boardHullPoint(target,root.getBoundingClientRect()),shot),{phase:startedAt,target,pace,age:0});
    const pan=target&&['impact','block'].includes(phase)?(boardHullPoint(target,root.getBoundingClientRect()).x-225)/225:
@@ -165,6 +167,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
     ref.current.dataset.hapticPhase=phase;ref.current.dataset.hapticPattern=JSON.stringify(result.pattern);}
   });
   for(const shot of shots){
+   if(shot.standaloneCombo)continue; // per-contributor cues on native clock
    if(!shot.fires&&!shot.defenseBlocked&&!shot.coreChargeLost&&!shot.energySpent)continue;
    const profile=weaponEffectProfile(shot.cardId,shot);
    if(!profile)continue;
@@ -236,7 +239,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
     const source=shot.cascadeTransfer?combatTargetElement(root,{...shot,
      targetKind:shot.sourceTargetKind,targetId:shot.sourceTargetId}):null;
     if(shot.cascadeTransfer&&!source)return [];
-    const from=source?{...boardHullPoint(source,board),edge:'previous-hull'}:(robotFigureOrigin(shot,figureEntries)||weaponLaunchOrigin(shot));
+    const from=source?{...boardHullPoint(source,board),edge:'previous-hull'}:(standaloneComboOrigin(shot)||robotFigureOrigin(shot,figureEntries)||weaponLaunchOrigin(shot));
     if(!from||!profile)return [];
     const start=shotStart+(shot.delayMs||0);
     if(!profile.approved&&!shot.defenseBlocked&&!shot.counterPrevented){
@@ -279,7 +282,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
    </React.Fragment>;
   })}
   {reveals.map(({id,grade},index)=>{
-   if(figureEntries.some(e=>e.ids.has(id)))return null;
+   if(figureEntries.some(e=>e.ids.has(id))||shots.some(s=>s.cardId===id&&s.standaloneCombo))return null;
    const destination=index<selectedCards.length?placements[index]?.to:null;
    const style={'--reveal-delay':(650+index*520)/pace+'ms',
      '--reveal-x':(destination?.x??225)-225+'px',
@@ -289,6 +292,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
     <WeaponSalvoCardMarks cardId={id} className="maglio-card-reveal" style={style}/>
    </React.Fragment>;
   })}
+  <StandaloneComboOverlay {...{events,shots,shotStart,startedAt,pace,clock}}/>
   <RobotAttackFigureOverlay entries={figureEntries} shotStart={shotStart} startedAt={startedAt} pace={pace} clock={clock}/>
   <WeaponCardInteractions events={events} paths={paths} startedAt={startedAt} pace={pace} clock={clock} originalSides={originalSides} resolvedSides={resolvedSides}/>
   <CoreThunderCardState events={events} paths={paths} startedAt={startedAt} pace={pace} clock={clock} expiryAt={weaponExpiryStartMs(shots,shotStart)}/>
@@ -310,7 +314,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
      data-actual-damage={shot.actualDamage} data-expansion-signature={shot.expansion?profile.signatureId:undefined} data-expansion-media-fallback={shot.expansion?String(profile.fixtureMediaFallback):undefined} data-projectiles={profile.kind==='alloy-collision'?0:1}
      data-origin-edge={from.edge} data-flight-ms={profile.flightMs/pace}
      data-impact-at-ms={(start+profile.flightMs)/pace} data-projection={shot.expansion?'approved-raster-fixture':'perspective-3d'}
-     data-visible-end={shot.expansion?'no-directional-figure':shot.who==='A'?'rear':'front'} data-weapon-kind={profile.kind}
+     data-visible-end={shot.standaloneCombo?shot.who==='A'?'rear':'front':shot.expansion?'no-directional-figure':shot.who==='A'?'rear':'front'} data-combo-contributor={shot.standaloneCombo?shot.contributor:undefined} data-weapon-kind={profile.kind}
      data-rarity={profile.rarity} data-sequence={profile.sequence}
      data-triphase-chained={shot.triphaseChained ?? undefined} data-triphase-slot={shot.triphaseFeeds?.length?shot.machineSlot:undefined}
      data-cascade-index={shot.cascadeIndex||0} data-source-target-id={shot.sourceTargetId||''}
