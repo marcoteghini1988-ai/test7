@@ -1,0 +1,8 @@
+Eclissi Stellare — Custode di Fulmine.
+The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217.
+Motion: CMU Graphics Lab Motion Capture Database subjects 82 trial 08
+(stand still, casual walk forward) and 16 trial 33 (slow walk, stop).
+BVH conversion by Bruce Hahne, 2010. Source: https://github.com/una-dinosauria/cmu-mocap
+Only the motions are retargeted to the game's original 2D illustration.
+The book gesture is independently authored. No original dataset is resold.
