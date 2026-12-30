@@ -1,0 +1,32 @@
+name: R200 previous save Tower replay QA
+on:
+  push:
+    branches: ['qa/r200-tower-replay']
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [393, 720]
+    env:
+      R134_SHA: 4a56641a9a3daae0027a2b0938bbe2f46b801cfc
+      R134_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/r200-tower-replay.mjs
+            dist-stage/fulmine/torre/scene.js
+            dist-stage/fulmine/torre/r199-reader-route.webp
+            dist-stage/asset-map.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/r200-tower-replay.mjs dist-stage qa-r200
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r200-tower-${{ matrix.width }}
+          path: qa-r200
