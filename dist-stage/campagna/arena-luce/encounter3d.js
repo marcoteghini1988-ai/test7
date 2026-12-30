@@ -62475,7 +62475,7 @@ async function makeEncounter(canvas,base,signal,localEncounter){
    if(!e||!b||!viewW||!viewH)return;
    const tau=2*Math.PI,yaw=((e.angle-e.signedFront)%tau+tau)%tau;
    const df=Math.min(yaw,tau-yaw),dr=Math.abs(yaw-Math.PI),which=df<=dr?0:1,d=Math.min(df,dr);
-   const v=Math.max(0,Math.min(1,(.44-d)/(.44-.095))),w=v*v*(3-2*v);
+   const v=Math.max(0,Math.min(1,(.27-d)/(.27-.095))),w=v*v*(3-2*v);
    const {plate,faces,material}=r212Face;plate.visible=w>.001;material.opacity=w;material.map=faces[which];
    e.root.traverse(o=>{if(!o.isMesh)return;for(const m of Array.isArray(o.material)?o.material:[o.material]){
     m.transparent=w>.001&&w<.999;m.opacity=1-w;m.colorWrite=w<.999;m.depthWrite=w<.001;
@@ -62484,7 +62484,9 @@ async function makeEncounter(canvas,base,signal,localEncounter){
     const t=faces[which],aspect=t.image.width/t.image.height,bw=b.right-b.left,bh=b.bottom-b.top;
     // Keep the original root, projected rotation envelope and feet. The
     // approved art is fitted without stretching to those existing bounds.
-    const width=Math.min(bw*.96,bh*.96*aspect),height=width/aspect;
+    // Match the actual visible crest and planted paws of the reconstruction.
+    // Bounding boxes contain hidden depth; projected visible height is ~81%.
+    const width=Math.min(bw*1.14,bh*.81*aspect),height=width/aspect;
     const px=(b.left+b.right)/2,py=b.bottom-bh*.035-height/2;
     const z=e.root.position.z+e.radius+.015;
     const world=(x,y)=>{const a=new Vector3(x/viewW*2-1,1-y/viewH*2,.25).unproject(camera);const f=(z-camera.position.z)/(a.z-camera.position.z);return a.sub(camera.position).multiplyScalar(f).add(camera.position);};
