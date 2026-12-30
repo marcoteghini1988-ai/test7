@@ -90,7 +90,10 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  const bossShadow=create('span','fa-r215-shadow'),motherShadow=create('span','fa-r215-shadow');
  for(const im of [bossImage,motherImage]){im.alt='';im.draggable=false;Object.assign(im.style,{position:'absolute',objectFit:'contain',maxWidth:'none',height:'auto',zIndex:'1',pointerEvents:'none'});}
  for(const sh of [bossShadow,motherShadow])Object.assign(sh.style,{position:'absolute',borderRadius:'50%',background:'radial-gradient(ellipse at center,rgba(15,18,24,.35),rgba(15,18,24,0) 72%)',pointerEvents:'none'});
- rest.append(bossShadow,motherShadow,bossImage,motherImage);encounter.append(rest,nativeActors);
+ const spinCanvas=create('canvas','fa-r216-spin');spinCanvas.width=420;spinCanvas.height=420;spinCanvas.hidden=true;
+ spinCanvas.setAttribute('role','slider');spinCanvas.setAttribute('aria-label','Ruota Eclisse Reale a 360 gradi');spinCanvas.setAttribute('aria-valuemin','0');spinCanvas.setAttribute('aria-valuemax','359');spinCanvas.setAttribute('aria-valuenow','0');spinCanvas.tabIndex=0;
+ Object.assign(spinCanvas.style,{position:'absolute',maxWidth:'none',zIndex:'1',pointerEvents:'auto',touchAction:'none',cursor:'grab',outline:'none',WebkitTapHighlightColor:'transparent'});
+ rest.append(bossShadow,motherShadow,bossImage,motherImage,spinCanvas);encounter.append(rest,nativeActors);
  actors.hidden=false;
  viewport.append(encounter);
  const modelStatus=create('p','fa-model-state');modelStatus.hidden=true;modelStatus.setAttribute('role','status');el.append(modelStatus);
@@ -142,6 +145,45 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  let ended=false,drag=null,selected=0,mock=null,notice='',fired=0,paint=null,load=null,point=0,goal=0,raf=0,dragRAF=0,lastPhase=null,lastSwipe=-1000;
  const encounterAbort=new AbortController();
  let figures=null,figuresLoading=null,figuresError=false,figuresLost=false,nativeReady=false,fieldReady=false,staticReady=false,staticTarget=null;
+ // Only a single authored 2.5D turntable is ever presented. Never load the
+ // mismatched reconstructed GLB. The approved front and rear are the anchor frames.
+ const spinContext=spinCanvas.getContext('2d',{alpha:true});let spinAtlases=[],spinExact=[],spinReady=false,spinYaw=0,spinRAF=0,spinDrag=null,spinLoad=null;
+ const SPIN_FRAMES=64,SPIN_PER=8,SPIN_CELL=420,SPIN_COLS=4;
+ function paintSpin(){
+  spinRAF=0;if(!spinReady||ended)return;
+  const yaw=((spinYaw%360)+360)%360,frame=Math.round(yaw*SPIN_FRAMES/360)%SPIN_FRAMES,
+   atlas=spinAtlases[Math.floor(frame/SPIN_PER)],n=frame%SPIN_PER;
+  spinContext.clearRect(0,0,SPIN_CELL,SPIN_CELL);
+  if(frame===0&&spinExact[0])spinContext.drawImage(spinExact[0],3,3,871,701,12,81,396,319);
+  else if(frame===32&&spinExact[1])spinContext.drawImage(spinExact[1],3,4,819,768,40,81,340,319);
+  else spinContext.drawImage(atlas,(n%SPIN_COLS)*SPIN_CELL,Math.floor(n/SPIN_COLS)*SPIN_CELL,SPIN_CELL,SPIN_CELL,0,0,SPIN_CELL,SPIN_CELL);
+  spinCanvas.dataset.officialAngle=frame===0?'front':frame===32?'rear':'turntable';
+  spinCanvas.dataset.frame=String(frame);spinCanvas.dataset.yaw=yaw.toFixed(2);
+  spinCanvas.setAttribute('aria-valuenow',String(Math.round(yaw)%360));
+ }
+ function changeSpin(delta){spinYaw+=delta;if(!spinRAF)spinRAF=requestAnimationFrame(paintSpin);}
+ function startSpin(){
+  if(spinLoad)return spinLoad;
+  const names=[...Array.from({length:8},(_,i)=>'r216-turn-'+i+'.webp'),'r212-l01-front.webp','r212-l01-rear.webp'];
+  spinLoad=Promise.all(names.map(name=>new Promise((resolve,reject)=>{
+   const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=new URL(name,base).href;
+  }))).then(images=>{
+   if(ended)return;
+   spinAtlases=images.slice(0,8);spinExact=images.slice(8);spinReady=true;paintSpin();resize();visibleActors();
+  }).catch(()=>{encounter.dataset.r216Spin='front-only';});
+  return spinLoad;
+ }
+ spinCanvas.addEventListener('pointerdown',e=>{
+  if(!spinReady||phase()!=='prima'||!e.isPrimary||e.button!==0||!speech.hidden)return;
+  spinDrag={id:e.pointerId,x:e.clientX};spinCanvas.setPointerCapture?.(e.pointerId);spinCanvas.style.cursor='grabbing';e.preventDefault();e.stopPropagation();
+ });
+ spinCanvas.addEventListener('pointermove',e=>{
+  if(spinDrag?.id!==e.pointerId)return;const dx=e.clientX-spinDrag.x;spinDrag.x=e.clientX;
+  changeSpin(dx*360/Math.max(120,viewport.clientWidth*.68));e.preventDefault();e.stopPropagation();
+ });
+ function finishSpin(e){if(spinDrag?.id!==e.pointerId)return;spinDrag=null;spinCanvas.style.cursor='grab';e.stopPropagation();}
+ for(const t of ['pointerup','pointercancel','lostpointercapture'])spinCanvas.addEventListener(t,finishSpin);
+ spinCanvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();if(e.key==='Home')changeSpin(-spinYaw);else if(e.key==='End')changeSpin(180-spinYaw);else changeSpin(e.key==='ArrowRight'?360/SPIN_FRAMES:-360/SPIN_FRAMES);});
  const fallbackLayout=(w,h)=>{const scale=Math.max(w/508,h/766),fw=508*scale,fh=766*scale;
   return {x:(w-fw)*.5+.505*fw,y:(h-fh)*.55+.649*fh,height:Math.min(fh*.094*1.78,w*.34,h*.23,206)};
  };
@@ -152,37 +194,26 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   const H=layout.height,bw=H*512/1170,bx=layout.x-H*.657,by=layout.y-H*.014,bottom=layout.y+H*.223,mx=layout.x+H*.211,mw=H*1.204,mh=mw*707/877;
   const place=(node,x,y,width,height)=>{Object.assign(node.style,{left:(x-width/2)+'px',top:(y-height)+'px',width:width+'px',height:height+'px'});};
   place(bossImage,bx,by,bw,H);place(motherImage,mx,bottom,mw,mh);
+  // Atlas front artwork is exactly 396 px wide, anchored at y=400 in its 420px cell.
+  const sw=mw*420/396;place(spinCanvas,mx,bottom+sw*20/420,sw,sw);
+
   place(bossShadow,bx,by+H*.035,bw*.9,H*.075);place(motherShadow,mx,bottom+H*.035,mw*.82,H*.11);
   staticTarget={x:bx,y:by-H*.5,width:Math.max(44,bw+8),height:H+10};
   encounter.dataset.r215StaticBounds=JSON.stringify({boss:[bx-bw/2,by-H,bw,H],mother:[mx-mw/2,bottom-mh,mw,mh]});
  }
  function visibleActors(){
   const intro=phase()==='prima',hasField=!!paint||fieldReady;
-  const useNative=!!figures&&nativeReady&&!figuresLost&&!figuresError;
+  const useNative=false;
   const ready=useNative||staticReady;
   encounter.hidden=!intro||!hasField||!ready||!info.hidden;
   nativeActors.hidden=!useNative;
   rest.hidden=useNative||!staticReady;
   bossTap.hidden=!intro||!hasField||!ready||!speech.hidden||!info.hidden;
-  encounter.dataset.r215Mode=useNative?'native-360':figuresError||figuresLost?'official-fallback':'official-loading';
+  spinCanvas.hidden=!spinReady;motherImage.hidden=spinReady;
+  encounter.dataset.r215Mode=spinReady?'official-turntable':'official-loading';
+  encounter.dataset.r216Spin=spinReady?'64-consistent-views':'front-only';
   fieldFallback.hidden=!!paint||!fieldReady||!intro;
   figures?.visible(useNative&&!encounter.hidden&&!document.hidden);
- }
- async function tryEncounter(){
-  if(figuresLoading||figuresError||ended)return;
-  figuresLoading=import(new URL('./encounter3d.js',base).href)
-   .then(({makeEncounter})=>makeEncounter(actors,base,encounterAbort.signal,{models:['https://raw.githubusercontent.com/marcoteghini1988-ai/test7/834c1bb60e4cf7021c1141795c2d004a572ae709/public/world2475/assets/character-art-compact/boss-character-17.glb',new URL('../../world2475/assets/mother-art-compact/L01-Leggendaria.glb',base).href],airborne:false,bossArt:r147Boss,motherVisual:"L01-official-v1"}))
-   .then(model=>{
-    if(ended){model.dispose();return;}
-    // The CPU-only fallback does not implement the approved Luce front art.
-    // Prefer the exact official 2.5D raster over an inconsistent substitute.
-    if(!actors.dataset.r212MotherSource){model.dispose();figuresError=true;visibleActors();return;}
-    figures=model;resize();refresh();
-   })
-   .catch(err=>{
-    if(ended||err.name==='AbortError')return;
-    figuresError=true;encounter.dataset.error='true';visibleActors();resize();
-   });
  }
  function visibilityChanged(){visibleActors();}
  actors.addEventListener('webglcontextlost',e=>{e.preventDefault();figuresLost=true;nativeReady=false;figures?.visible(false);visibleActors();resize();});
@@ -268,7 +299,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   viewport.inert=talking||!info.hidden;
   roster.hidden=intro;swipeHint.hidden=!rotating;steps.hidden=!rotating;
   jewels.forEach((j,i)=>{j.textContent=i===selected-1?'◆':'◇';j.dataset.lit=String(i===selected-1);});
-  if(intro)void tryEncounter();
+  if(intro)void startSpin();
   visibleActors();
   door.hidden=!rotating||!paint||!info.hidden;
   door.disabled=!can&&!canTry;
@@ -306,7 +337,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   (on?rulesClose:infoBtn).focus({preventScroll:true});
  }
  function close(){
-  if(ended)return;ended=true;cancelAnimationFrame(raf);cancelAnimationFrame(dragRAF);observer.disconnect();
+  if(ended)return;ended=true;cancelAnimationFrame(raf);cancelAnimationFrame(dragRAF);cancelAnimationFrame(spinRAF);observer.disconnect();
   document.removeEventListener('visibilitychange',visibilityChanged);
   encounterAbort.abort();figures?.dispose();paint?.dispose?.();
   stopHUD();el.close();el.remove();dialog=null;app.removeEventListener('fulmine:arena-progress',refresh);
