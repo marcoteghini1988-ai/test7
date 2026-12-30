@@ -279,7 +279,8 @@ function cf75PlantDetail(pane,actor,key,room,placements,pilot210=false,pilot211=
 
 function makeCentraleResident(dialog,pane,conf){
  const [id,room,key,name,line]=conf,doc=pane.ownerDocument,win=doc.defaultView,isCredits=room==='crediti';
- const cf214Mira=isCredits&&key==='mira'&&(()=>{try{return new URLSearchParams(win.top.location.search).get('r214')==='1';}catch{return false;}})();
+ const cf215Mira=isCredits&&key==='mira'&&(()=>{try{return new URLSearchParams(win.top.location.search).get('r215')==='1';}catch{return false;}})();
+ const cf214Mira=cf215Mira||isCredits&&key==='mira'&&(()=>{try{return new URLSearchParams(win.top.location.search).get('r214')==='1';}catch{return false;}})();
  const cf213Mira=cf214Mira||isCredits&&key==='mira'&&(()=>{try{return new URLSearchParams(win.top.location.search).get('r213')==='1';}catch{return false;}})();
  const cf212Mira=cf213Mira||isCredits&&key==='mira'&&(()=>{try{return new URLSearchParams(win.top.location.search).get('r212')==='1';}catch{return false;}})();
  const cf211Mira=cf212Mira||isCredits&&key==='mira'&&(()=>{try{return new URLSearchParams(win.top.location.search).get('r211')==='1';}catch{return false;}})();
@@ -288,7 +289,7 @@ function makeCentraleResident(dialog,pane,conf){
  const reduced=win.matchMedia('(prefers-reduced-motion: reduce)');
  const actor=el(doc,'div','cf68-worker-layer');
  actor.dataset.zone='floor';actor.hidden=true;
- pane.dataset.cf68='1';if(cf211Mira)pane.dataset.cf211='complete-illustrated-native-route';if(cf212Mira)pane.dataset.cf212='synfig-fixed-art-lever-30fps';if(cf213Mira)pane.dataset.cf213='synfig-60-cel-gait-performance';if(cf214Mira)pane.dataset.cf214='synfig-heel-toe-contact';if(cf210Mira)pane.dataset.cf210='drawn-cels-native-deposit';if(cf209Mira)pane.dataset.cf209='rive-illustrated-native';
+ pane.dataset.cf68='1';if(cf211Mira)pane.dataset.cf211='complete-illustrated-native-route';if(cf212Mira)pane.dataset.cf212='synfig-fixed-art-lever-30fps';if(cf213Mira)pane.dataset.cf213='synfig-60-cel-gait-performance';if(cf214Mira)pane.dataset.cf214='synfig-heel-toe-contact';if(cf215Mira)pane.dataset.cf215='synfig-coordinated-transitions';if(cf210Mira)pane.dataset.cf210='drawn-cels-native-deposit';if(cf209Mira)pane.dataset.cf209='rive-illustrated-native';
  const shadow=el(doc,'span','cf68-shadow'),button=el(doc,'button','cf68-worker');
  button.type='button';button.title=name;button.setAttribute('aria-label',name+', addetto ai depositi');button.setAttribute('aria-expanded','false');
  const imgURLs=Array.from({length:9},(_,i)=>(cf210Mira||cf211Mira)?abs('arte/cf210/mira-idle.webp'):cf209Mira?abs('arte/cf209/mira-idle-still.webp'):cf68Asset(key+'-'+i));
@@ -408,8 +409,8 @@ function makeCentraleResident(dialog,pane,conf){
  const pilotAtlas=(cf210Mira||cf211Mira&&!cf212Mira)?new win.Image():null;if(pilotAtlas)pilotAtlas.src=abs('arte/cf210/mira-deposit.webp');
  const pilotOrder=[0,0,0,0,...Array.from({length:13},(_,i)=>i),12,12,12,12,...Array.from({length:9},(_,i)=>13+i),21,21,21,21,...Array.from({length:12},(_,i)=>22+i),33,33,33,0,0];
  const art211Meta={"walk-0":{"count":32,"cols":8,"w":240,"h":288},"walk-1":{"count":32,"cols":8,"w":240,"h":288},"walk-2":{"count":32,"cols":8,"w":256,"h":307},"walk-3":{"count":32,"cols":8,"w":240,"h":288},"walk-4":{"count":32,"cols":8,"w":240,"h":288},"idle":{"count":8,"cols":8,"w":320,"h":384},"stop-0":{"count":32,"cols":8,"w":160,"h":192},"stop-1":{"count":32,"cols":8,"w":160,"h":192},"stop-2":{"count":32,"cols":8,"w":160,"h":192},"stop-3":{"count":32,"cols":8,"w":160,"h":192},"stop-4":{"count":32,"cols":8,"w":160,"h":192},"turn":{"count":24,"cols":8,"w":240,"h":288},"push":{"count":32,"cols":8,"w":256,"h":307},"release":{"count":17,"cols":8,"w":240,"h":288},"cart-stop":{"count":32,"cols":8,"w":160,"h":192},"tool":{"count":49,"cols":8,"w":256,"h":307}};
- const rig213Meta=cf214Mira?{"walk-1":{"count":60,"cols":8,"w":104,"h":213,"x":44,"y":17,"fullW":192,"fullH":230},"stop-1":{"count":96,"cols":8,"w":103,"h":213,"x":45,"y":17,"fullW":192,"fullH":230},"walk-2":{"count":60,"cols":8,"w":131,"h":218,"x":29,"y":12,"fullW":192,"fullH":230},"stop-2":{"count":96,"cols":8,"w":130,"h":218,"x":30,"y":12,"fullW":192,"fullH":230},"walk-3":{"count":60,"cols":8,"w":97,"h":213,"x":41,"y":17,"fullW":192,"fullH":230},"stop-3":{"count":96,"cols":8,"w":96,"h":213,"x":42,"y":17,"fullW":192,"fullH":230}}:{"walk-1":{"count":60,"cols":8,"w":103,"h":213,"x":45,"y":17,"fullW":192,"fullH":230},"stop-1":{"count":96,"cols":8,"w":103,"h":213,"x":45,"y":17,"fullW":192,"fullH":230},"walk-2":{"count":60,"cols":8,"w":129,"h":218,"x":29,"y":12,"fullW":192,"fullH":230},"stop-2":{"count":96,"cols":8,"w":128,"h":218,"x":29,"y":12,"fullW":192,"fullH":230},"walk-3":{"count":60,"cols":8,"w":97,"h":213,"x":41,"y":17,"fullW":192,"fullH":230},"stop-3":{"count":96,"cols":8,"w":97,"h":213,"x":41,"y":17,"fullW":192,"fullH":230}};
- const rig213=cf213Mira?Object.fromEntries(Object.keys(rig213Meta).map(name=>{const im=new win.Image();im.src=abs('arte/'+(cf214Mira?'cf214':'cf213')+'/'+name+'.webp');return [name,im]})):{};
+ const rig213Meta=cf215Mira?{"walk-1":{"count":60,"cols":8,"w":104,"h":213,"x":44,"y":17,"fullW":192,"fullH":230},"stop-1":{"count":96,"cols":8,"w":104,"h":213,"x":44,"y":17,"fullW":192,"fullH":230},"walk-2":{"count":60,"cols":8,"w":131,"h":218,"x":29,"y":12,"fullW":192,"fullH":230},"stop-2":{"count":96,"cols":8,"w":131,"h":218,"x":29,"y":12,"fullW":192,"fullH":230},"walk-3":{"count":60,"cols":8,"w":97,"h":213,"x":41,"y":17,"fullW":192,"fullH":230},"stop-3":{"count":96,"cols":8,"w":97,"h":213,"x":41,"y":17,"fullW":192,"fullH":230},"turn":{"count":24,"cols":8,"w":69,"h":218,"x":62,"y":12,"fullW":192,"fullH":230}}:cf214Mira?{"walk-1":{"count":60,"cols":8,"w":104,"h":213,"x":44,"y":17,"fullW":192,"fullH":230},"stop-1":{"count":96,"cols":8,"w":103,"h":213,"x":45,"y":17,"fullW":192,"fullH":230},"walk-2":{"count":60,"cols":8,"w":131,"h":218,"x":29,"y":12,"fullW":192,"fullH":230},"stop-2":{"count":96,"cols":8,"w":130,"h":218,"x":30,"y":12,"fullW":192,"fullH":230},"walk-3":{"count":60,"cols":8,"w":97,"h":213,"x":41,"y":17,"fullW":192,"fullH":230},"stop-3":{"count":96,"cols":8,"w":96,"h":213,"x":42,"y":17,"fullW":192,"fullH":230}}:{"walk-1":{"count":60,"cols":8,"w":103,"h":213,"x":45,"y":17,"fullW":192,"fullH":230},"stop-1":{"count":96,"cols":8,"w":103,"h":213,"x":45,"y":17,"fullW":192,"fullH":230},"walk-2":{"count":60,"cols":8,"w":129,"h":218,"x":29,"y":12,"fullW":192,"fullH":230},"stop-2":{"count":96,"cols":8,"w":128,"h":218,"x":29,"y":12,"fullW":192,"fullH":230},"walk-3":{"count":60,"cols":8,"w":97,"h":213,"x":41,"y":17,"fullW":192,"fullH":230},"stop-3":{"count":96,"cols":8,"w":97,"h":213,"x":41,"y":17,"fullW":192,"fullH":230}};
+ const rig213=cf213Mira?Object.fromEntries(Object.keys(rig213Meta).map(name=>{const im=new win.Image();im.src=abs('arte/'+(cf215Mira?'cf215':cf214Mira?'cf214':'cf213')+'/'+name+'.webp');return [name,im]})):{};
  const art211=cf211Mira?Object.fromEntries(Object.keys(art211Meta).filter(name=>(!cf212Mira||name!=='tool')&&(!cf213Mira||!Object.hasOwn(rig213Meta,name))).map(name=>{const im=new win.Image();im.src=abs('arte/cf211/'+name+'.webp');return [name,im]})):{};
  const lever212=cf212Mira?['mira-base','mira-lever','mira-tool-lower','mira-tool-upper'].map(name=>{const im=new win.Image();im.src=abs('arte/cf212/'+name+'.webp');return im;}):[];
  const cartTips211=[[37.2,94.92],[37.21,95.0],[37.21,95.11],[37.21,95.2],[37.2,95.23],[37.1,95.27],[37.06,95.28],[36.71,95.28],[36.58,95.3],[36.74,95.32],[37.09,95.29],[37.24,95.27],[37.59,95.33],[37.57,95.27],[37.23,95.49],[37.13,95.43],[37.1,95.4],[37.11,95.48],[37.13,95.48],[37.2,95.4],[37.23,95.43],[37.13,95.29],[37.08,95.25],[36.72,95.18],[36.6,95.09],[37.08,95.28],[37.25,95.45],[37.69,95.71],[38.1,95.89],[38.06,95.55],[37.65,95.42],[37.57,95.1]];
@@ -418,7 +419,12 @@ function makeCentraleResident(dialog,pane,conf){
   if(kind.startsWith('turn-')){const m=r79Motion.types[kind],sign=kind.startsWith('turn-plus')?1:-1;const raw=t*(segment?.cut??m.count-1),lo=Math.floor(raw),hi=Math.min(m.count-1,lo+1),yaw=(m.yaw[lo]??0)+((m.yaw[hi]??0)-(m.yaw[lo]??0))*(raw-lo);const angle=((facing*45+sign*yaw)%360+360)%360;name='turn';i=Math.round(angle/15)%24;face=Math.round(angle/45)%8;}
   else if(kind==='walk'&&cf213Mira&&[1,2,3,5,6,7].includes(facing)){
    const f=facing>4?8-facing:facing;name='walk-'+f;i=Math.min(59,Math.floor(loop*60));flip=facing>4;
-   if(segment?.stopBin80!==undefined){name='stop-'+f;const q=Math.min(.999,Math.max(0,(segment.age-segment.stopStart80)/Math.max(1,segment.duration-segment.stopStart80)));i=(segment.stopBin80%16)*6+Math.floor(q*6);}
+   if(cf215Mira){
+    let settle=0;
+    if(segment?.startBin80!==undefined&&segment.age<=segment.startWindow80)settle=Math.max(settle,1-segment.age/Math.max(1,segment.startWindow80));
+    if(segment?.stopBin80!==undefined)settle=Math.max(settle,(segment.age-segment.stopStart80)/Math.max(1,segment.duration-segment.stopStart80));
+    if(settle>.085){name='stop-'+f;const bin=(Math.round(loop*16)%16+16)%16;i=bin*6+Math.min(5,Math.round(settle*5));}
+   }else if(segment?.stopBin80!==undefined){name='stop-'+f;const q=Math.min(.999,Math.max(0,(segment.age-segment.stopStart80)/Math.max(1,segment.duration-segment.stopStart80)));i=(segment.stopBin80%16)*6+Math.floor(q*6);}
    else if(segment?.startBin80!==undefined&&segment.age<=segment.startWindow80){name='stop-'+f;const q=Math.min(.999,Math.max(0,segment.age/Math.max(1,segment.startWindow80)));i=(segment.startBin80%16)*6+5-Math.floor(q*6);}
   }
   else if(kind==='idle'&&cf213Mira&&[1,2,3,5,6,7].includes(facing)){const f=facing>4?8-facing:facing;name='stop-'+f;i=5;flip=facing>4;}
@@ -457,9 +463,9 @@ function makeCentraleResident(dialog,pane,conf){
     ctx.clearRect(0,0,dense.width,dense.height);ctx.save();if(flip){ctx.translate(dense.width,0);ctx.scale(-1,1);}
     const sx=dense.width/m.fullW,sy=dense.height/m.fullH;
     ctx.drawImage(img,(i%m.cols)*m.w,Math.floor(i/m.cols)*m.h,m.w,m.h,m.x*sx,m.y*sy,m.w*sx,m.h*sy);ctx.restore();
-    for(const q of sprites)if(!q.hidden)q.hidden=true;if(dense.hidden)dense.hidden=false;denseKey=name;denseIndex=i;lastFlip=Number(flip);button.dataset.frame=(cf214Mira?'r214:':'r213:')+kind+':'+name+':'+i;
+    for(const q of sprites)if(!q.hidden)q.hidden=true;if(dense.hidden)dense.hidden=false;denseKey=name;denseIndex=i;lastFlip=Number(flip);button.dataset.frame=(cf215Mira?'r215:':cf214Mira?'r214:':'r213:')+kind+':'+name+':'+i;
    }
-   if(button.style.getPropertyValue('--cf68-flip')!=='1')button.style.setProperty('--cf68-flip','1');setData213(pane,'cf79Facing',String(face));setData213(pane,'cf79Direction',faceName(face));setData213(pane,'cf76Facing',[1,2,3].includes(face)?'l':'r');return true;
+   if(button.style.getPropertyValue('--cf68-flip')!=='1')button.style.setProperty('--cf68-flip','1');setData213(pane,'cf79Facing',String(face));setData213(pane,'cf79Direction',faceName(face));setData213(pane,'cf76Facing',[1,2,3].includes(face)?'l':[5,6,7].includes(face)?'r':face===0?'front':'back');return true;
   }
   const img=name==='work'?pilotAtlas:art211[name],cols=name==='work'?6:8,cw=name==='work'?320:art211Meta[name].w,ch=name==='work'?384:art211Meta[name].h;if(!img||!img.complete||!img.naturalWidth)return false;
   if(denseKey!==name||denseIndex!==i||dense.hidden||lastFlip!==Number(flip)){
@@ -503,7 +509,7 @@ function micro80(kind,phase){
  const newWalk213=()=>cf213Mira&&[1,2,3,5,6,7].includes(facing);
  const stride213=(kind)=>kind==='walk'&&newWalk213()?220:r74Stride;
  function gaitBin80(distance){return (Math.round((((distance/stride213('walk'))%1+1)%1)*16)+16)%16;}
- function prepWalk80(segment){if(segment.kind!=='walk'||!r80Motion.types['stop-'+facing]&&!newWalk213())return;const w=Math.min(145,segment.duration*.27);if(segment.accel&&(!segment.fromTurn80||newWalk213())&&segment.startBin80===undefined){const r=rect213(),a=segment.from,b=segment.to,delta=Math.hypot((a.x-b.x)*r.width,(a.y-b.y)*r.height),f=ease(w/segment.duration,segment),pixels=delta*f*384/Math.max(1,a.h*r.height);segment.startWindow80=w;segment.startBin80=gaitBin80(pixels);}
+ function prepWalk80(segment){if(segment.kind!=='walk'||!r80Motion.types['stop-'+facing]&&!newWalk213())return;const w=cf215Mira&&newWalk213()?Math.min(225,segment.duration*.34):Math.min(145,segment.duration*.27);if(segment.accel&&(!segment.fromTurn80||newWalk213())&&segment.startBin80===undefined){const r=rect213(),a=segment.from,b=segment.to,delta=Math.hypot((a.x-b.x)*r.width,(a.y-b.y)*r.height),f=ease(w/segment.duration,segment),pixels=delta*f*384/Math.max(1,a.h*r.height);segment.startWindow80=w;segment.startBin80=gaitBin80(pixels);}
   if(segment.decel&&segment.stopBin80===undefined&&segment.age>=segment.duration-w){segment.stopStart80=segment.age;segment.stopBin80=gaitBin80(gaitDistance);ensure79('stop-'+facing,segment.stopBin80*4);}
  }
  function preloadMicro80(){if(!segment)return;if(segment.bridge80)ensure79(segment.bridge80);if(segment.kind==='walk')ensure79('stop-'+facing);if(segment.kind==='push'||segment.kind==='cart-release')ensure79('cart-bridge');}
@@ -788,7 +794,7 @@ function micro80(kind,phase){
    // Work and tool animation remains attached to one contact position.
    if(kind.startsWith('turn-')){lastGait='';painted=paint(0,kind,t);}
    else if(kind==='walk'||kind==='push'){
-    if(lastGait!==kind||lastGaitDir!==p.dir){gaitAge=0;gaitDistance=(newWalk213()&&kind==='walk'?0:pendingGaitPhase)*stride213(kind);pendingGaitPhase=0;}
+    if(lastGait!==kind||lastGaitDir!==p.dir){gaitAge=0;gaitDistance=(newWalk213()&&kind==='walk'?(cf215Mira?.15:0):pendingGaitPhase)*stride213(kind);pendingGaitPhase=0;}
     gaitAge+=dt;lastGait=kind;lastGaitDir=p.dir;
     // The cadence is driven by actual distance, not just a timer:
     // native root-motion pixels measured from the recorded cycle = two planted strides.
