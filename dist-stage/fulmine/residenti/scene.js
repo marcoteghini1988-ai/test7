@@ -201,10 +201,10 @@ const cf79Manifest={"mira":{"types":{"idle-1":{"count":16,"duration":2.4},"turn-
 const cf75Tips={"mira-work":[[66.473,114.013],[65.66,113.588],[65.094,113.167],[64.625,112.701],[64.118,112.121],[63.388,111.334],[62.348,110.241],[60.944,108.678],[59.031,106.056],[56.808,101.666],[54.909,95.97],[53.524,89.656],[52.482,83.604],[51.378,77.896],[50.437,72.3],[49.809,67.138],[49.475,62.763],[49.256,59.528],[48.709,57.472],[47.851,56.214],[47.02,55.401],[46.249,55.116],[45.469,55.231],[44.729,55.606],[43.977,56.238],[43.211,57.043],[42.455,57.908],[41.71,58.808],[41.024,59.664],[40.398,60.451],[39.829,61.2],[39.509,62.034],[39.231,62.848],[38.916,63.637],[38.695,64.312],[38.691,64.772],[38.922,64.949],[39.256,65.021],[39.494,65.149],[39.518,65.373],[39.253,65.697],[38.947,65.863],[38.751,65.841],[38.765,65.746],[39.041,65.655],[39.319,65.593],[39.464,65.684],[39.601,65.795],[39.693,65.962],[39.661,66.234],[39.688,66.412],[39.687,66.568],[39.692,66.675],[39.701,66.853],[39.693,67.157],[39.687,67.518],[39.348,67.835],[38.914,67.951],[38.343,67.882],[37.735,67.635],[37.148,67.175],[36.671,66.576],[36.355,65.96],[36.088,65.399],[35.912,65.002],[35.742,64.841],[35.591,64.781],[35.503,64.706],[35.496,64.579],[35.54,64.427],[35.6,64.237],[35.633,64.048],[35.609,63.899],[35.569,63.815],[35.515,63.742],[35.452,63.696],[35.383,63.655],[35.346,63.589],[35.329,63.527],[35.281,63.487],[35.269,63.469],[35.269,63.413],[35.308,63.345],[35.351,63.341],[35.357,63.396],[35.378,63.457],[35.398,63.544],[35.458,63.653],[35.487,63.74],[35.431,63.816],[35.319,63.882],[35.176,63.924],[34.893,64.027],[34.194,64.378],[33.343,65.038],[32.601,65.97],[32.143,67.007],[32.268,67.892],[32.565,68.489],[32.709,68.706],[32.769,68.629],[32.871,68.613],[33.063,68.767],[33.332,69.153],[33.705,70.102],[34.174,71.597],[35.2,73.148],[36.24,75.356],[37.032,75.344],[37.748,74.969],[38.136,74.81],[38.18,74.606],[38.254,74.125],[38.489,73.847],[38.923,73.82],[39.417,74.233],[40.098,75.114],[41.013,76.376],[42.074,78.015],[43.168,80.033],[44.383,82.392],[45.821,84.959],[47.454,87.61],[49.211,90.259],[51.018,92.908],[52.847,95.55],[54.668,98.116],[56.456,100.572],[58.203,102.884],[59.914,105.052],[61.58,107.049],[63.11,108.828],[64.438,110.359],[65.567,111.638],[66.491,112.651],[67.19,113.39],[67.578,113.834],[67.517,113.952],[67.28,113.969],[67.009,113.983],[66.734,113.999],[66.473,114.013]],"mira-tool":[[72.597,127.556],[72.409,127.593],[72.199,127.615],[72.001,127.616],[71.785,127.571],[71.542,127.485],[71.212,127.336],[70.762,127.078],[70.141,126.676],[69.091,126.008],[67.727,125.108],[66.176,124.048],[64.457,122.931],[62.598,121.838],[60.587,120.81],[58.481,119.924],[56.224,119.257],[53.768,118.828],[51.131,118.591],[48.248,118.428],[45.308,117.989],[42.071,115.995],[39.175,113.668],[36.892,111.305],[35.306,109.264],[34.303,107.708],[33.573,106.576],[33.026,105.828],[32.594,105.39],[32.26,105.203],[31.973,105.132],[31.738,105.056],[31.603,104.937],[31.455,104.735],[31.321,104.547],[31.149,104.433],[30.93,104.585],[30.85,104.937],[30.717,105.22],[30.505,105.46],[30.294,105.701],[30.141,105.887],[29.996,106.003],[29.884,106.067],[29.769,106.109],[29.62,106.108],[29.466,106.051],[29.343,105.961],[29.269,105.905],[29.147,105.854],[28.981,105.828],[28.824,105.796],[28.644,105.763],[28.471,105.736],[28.282,105.716],[28.073,105.736],[27.829,105.793],[27.553,105.855],[27.238,105.894],[26.872,105.783],[26.537,105.624],[26.263,105.437],[26.053,105.238],[25.914,105.06],[25.826,104.915],[25.769,104.798],[25.709,104.705],[25.654,104.643],[25.633,104.721],[25.764,104.958],[26.187,105.363],[27.105,105.999],[28.633,107.096],[29.763,107.561],[30.232,107.625],[30.295,107.526],[30.319,107.402],[30.331,107.285],[30.291,107.211],[30.22,107.178],[30.133,107.154],[30.014,107.115],[29.926,107.058],[29.88,107.063],[29.846,107.114],[29.829,107.185],[29.834,107.286],[29.816,107.404],[29.752,107.529],[29.699,107.641],[29.63,107.742],[29.542,107.838],[29.299,107.712],[28.344,107.632],[27.263,107.567],[25.971,106.292],[24.87,105.021],[24.061,103.919],[23.572,103.147],[23.404,102.855],[23.212,102.727],[23.053,102.55],[22.952,102.304],[22.904,101.968],[22.904,101.516],[22.916,101.022],[23.049,100.494],[23.308,99.889],[23.631,99.289],[24.045,98.712],[24.55,98.193],[25.171,97.771],[25.957,97.499],[27.291,97.731],[28.82,97.919],[30.299,98.047],[31.71,98.232],[33.014,98.521],[34.089,98.889],[34.929,99.288],[35.43,99.488],[35.849,99.759],[36.303,100.411],[36.821,101.418],[37.497,102.848],[38.578,104.773],[40.202,107.191],[42.338,110.066],[44.941,113.27],[48.033,116.549],[51.526,119.562],[55.183,122.053],[58.72,123.935],[61.966,125.31],[64.808,126.294],[66.934,126.624],[68.806,126.935],[70.332,127.197],[71.457,127.406],[72.209,127.567],[72.694,127.694],[72.939,127.774],[72.982,127.793],[72.857,127.744],[72.696,127.667],[72.595,127.605],[72.542,127.559],[72.597,127.556]],"ennio-kneel":[[55.723,156.828],[55.651,156.45],[55.206,155.982],[54.559,155.453],[54.173,155.034],[53.722,154.825],[52.931,154.622],[51.493,153.985],[49.564,152.416],[47.694,149.896],[46.345,147.34],[45.433,145.522],[44.798,144.525],[44.45,144.083],[44.371,143.963],[44.467,143.909],[44.427,143.978],[44.318,144.106],[44.08,144.213],[43.566,144.25],[43.075,144.321],[42.769,144.447],[42.663,144.519],[42.684,144.524],[42.748,144.532],[42.918,144.606],[43.255,144.7],[43.666,144.688],[43.992,144.493],[44.148,144.143],[44.351,143.806],[44.706,143.571],[45.049,143.403],[45.273,143.301],[45.376,143.186],[45.517,143.009],[45.775,142.851],[46,142.704],[46.155,142.602],[46.18,142.522],[46.201,142.419],[46.198,142.283],[46.242,142.195],[46.319,142.133],[46.415,142.065],[46.418,142.072],[46.317,142.159],[46.219,142.226],[46.241,142.209],[46.326,142.209],[46.337,142.296],[46.346,142.373],[46.432,142.353],[46.536,142.346],[46.567,142.462],[46.575,142.59],[46.612,142.681],[46.575,142.799],[46.574,142.897],[46.63,142.964],[46.741,143.029],[46.761,143.056],[46.645,143.006],[46.22,142.773],[45.423,142.28],[44.427,141.49],[43.696,140.481],[43.568,139.435],[43.848,138.374],[43.963,137.431],[44.103,136.772],[44.205,136.297],[44.277,136.057],[44.176,136.177],[43.846,136.662],[43.542,137.768],[43.428,138.692],[43.573,139.441],[43.772,140.227],[43.856,141.051],[43.926,141.731],[43.984,142.285],[44.019,142.854],[43.898,143.51],[43.744,144.115],[43.724,144.339],[44.01,144.539],[44.38,145.11],[44.767,146.51],[45.334,148.864],[46.408,151.876],[48.004,154.755],[49.702,156.628],[51.072,157.447],[51.915,157.641],[52.355,157.579],[52.59,157.485],[52.67,157.454],[52.609,157.449],[52.49,157.483]],"ennio-work":[[58.511,116.519],[58.544,116.343],[58.538,116.136],[58.528,115.908],[58.496,115.655],[58.45,115.374],[58.418,115.074],[58.385,114.748],[58.389,114.404],[58.356,113.859],[58.165,113.06],[57.825,111.996],[57.445,110.653],[56.965,108.912],[56.266,106.723],[55.243,104],[53.819,100.622],[52.302,96.671],[51.006,92.508],[50.061,88.261],[49.589,83.995],[49.555,79.868],[49.879,75.904],[50.422,72.129],[50.949,68.78],[51.543,65.898],[52.233,63.549],[52.698,62.002],[52.781,61.305],[52.425,61.336],[52.084,61.861],[52.039,62.466],[52,63.19],[51.75,62.923],[51.521,62.821],[51.844,62.839],[52.285,62.96],[52.74,63.36],[53.165,63.873],[53.503,64.523],[53.692,65.059],[53.664,65.365],[53.367,65.617],[53.025,65.863],[52.704,66.152],[52.425,66.392],[52.199,66.545],[52.069,66.564],[51.936,66.536],[51.804,66.53],[51.671,66.557],[51.52,66.617],[51.386,66.723],[51.32,66.781],[51.319,66.864],[51.412,66.93],[51.527,66.894],[51.589,66.772],[51.56,66.563],[51.516,66.577],[51.706,66.86],[52.36,67.068],[53.197,67.074],[53.745,66.614],[54.716,65.532],[55.813,64.228],[56.811,62.837],[56.927,62.988],[55.551,63.205],[52.94,63.823],[49.886,65.107],[47.55,67.864],[46.955,69.718],[46.736,70.077],[46.15,69.877],[45.681,69.61],[45.379,69.152],[45.307,69.12],[45.308,69.444],[45.353,70.102],[45.356,70.72],[45.38,71.17],[45.408,71.486],[45.42,71.795],[45.494,71.87],[45.561,71.656],[45.586,71.515],[45.643,71.373],[45.716,71.055],[45.745,70.81],[45.758,70.662],[45.779,70.542],[45.85,70.422],[45.943,70.355],[45.964,70.268],[45.914,69.833],[45.759,68.866],[45.579,67.506],[45.398,66.363],[45.699,66.315],[46.062,66.018],[47.112,65.285],[48.784,64.404],[50.886,63.658],[53.076,63.264],[54.439,63.64],[55.316,64.107],[55.639,64.324],[55.813,64.409],[55.9,64.56],[55.924,64.721],[55.926,64.807],[55.548,64.846],[54.762,64.875],[53.802,65.079],[52.628,65.684],[51.307,66.433],[50.025,67.165],[48.658,67.71],[47.409,68.16],[47.037,68.458],[46.651,68.903],[46.282,69.468],[45.852,70.224],[45.363,71.754],[44.974,73.659],[44.714,74.566],[44.508,75.435],[44.251,76.535],[44.155,78.166],[44.122,80.186],[44.061,82.69],[44.183,85.64],[44.438,88.693],[44.897,91.892],[45.647,95.068],[46.492,97.864],[47.5,100.578],[48.676,103.198],[50.016,105.719],[51.482,108.066],[53.02,110.227],[54.52,112.124],[55.877,113.684],[56.927,114.816],[57.616,115.553],[57.961,115.924],[58.029,116.022],[58.051,116.098],[58.134,116.208],[58.303,116.354],[58.511,116.519]],"ennio-tool":[[64.424,129.595],[64.174,129.461],[63.916,129.298],[63.624,129.103],[63.345,128.895],[63.129,128.702],[62.942,128.506],[62.785,128.299],[62.646,128.081],[62.441,127.81],[62.148,127.518],[61.782,127.223],[61.294,126.91],[60.616,126.552],[59.736,126.147],[58.643,125.702],[57.291,125.204],[55.645,124.652],[53.664,123.997],[51.318,123.2],[48.65,122.18],[45.864,120.979],[43.131,118.97],[40.575,116.436],[38.43,113.917],[36.735,111.592],[35.429,109.583],[34.445,107.946],[33.694,106.628],[33.072,105.565],[32.523,104.701],[32.011,103.977],[31.492,103.346],[31.171,102.175],[30.558,101.167],[30.095,100.62],[29.684,100.196],[29.352,99.89],[29.128,99.768],[29.004,99.787],[28.996,99.918],[29.036,100.191],[29.059,100.632],[29.038,101.302],[28.994,102.208],[28.966,103.218],[29.005,104.146],[29.114,104.91],[29.184,105.429],[29.157,105.703],[29.038,105.803],[28.907,105.757],[28.869,105.634],[29.002,105.506],[29.432,105.375],[30.089,105.251],[30.788,105.194],[31.465,105.237],[31.996,105.259],[32.187,105.264],[32.189,105.262],[32.214,105.163],[32.286,104.986],[32.499,104.844],[32.628,104.785],[32.595,104.836],[32.497,104.868],[32.413,104.929],[32.257,105.005],[32.065,105.096],[31.863,105.229],[31.694,105.376],[31.571,105.573],[31.456,105.64],[31.387,105.651],[31.453,105.638],[31.594,105.605],[31.648,105.532],[31.679,105.466],[31.652,105.397],[31.552,105.29],[31.409,105.126],[31.235,104.961],[31.098,104.86],[30.974,104.787],[30.872,104.736],[30.762,104.72],[30.669,104.724],[30.596,104.664],[30.512,104.489],[30.425,104.234],[30.288,103.915],[30.212,103.516],[30.275,102.845],[30.393,101.853],[30.638,101.057],[31.152,100.658],[31.801,100.431],[32.465,100.195],[33.038,100.002],[32.552,100.297],[31.29,101.071],[29.553,102.15],[27.634,103.365],[25.796,104.55],[24.261,105.555],[23.213,106.247],[22.825,106.505],[23.292,106.491],[23.724,106.359],[24.1,106.151],[24.427,105.913],[24.767,105.629],[25.113,105.417],[25.489,105.243],[25.933,105.08],[26.513,104.884],[27.191,104.55],[27.826,104.003],[28.43,103.224],[29.094,102.361],[29.924,101.702],[30.936,101.381],[32.137,101.372],[31.612,101.937],[33.035,103.647],[34.478,105.134],[35.419,106.704],[36.439,108.878],[37.668,111.534],[39.209,114.549],[41.241,117.804],[43.805,121.095],[46.743,123.58],[50.011,125.797],[53.185,127.447],[55.888,128.443],[58.042,128.97],[59.698,129.188],[60.924,129.209],[61.716,129.116],[62.148,128.975],[62.382,128.857],[62.509,128.806],[62.592,128.829],[62.681,128.887],[62.793,128.957],[62.965,129.038],[63.268,129.156],[63.651,129.309],[64.046,129.458],[64.424,129.595]]};
 const cf75ActionKinds=new Set(['work','tool','kneel','reach-work','release-work','reach-tool','release-tool','lower','rise']);
 function cf75PoseTime(kind,age,duration){return kind==='idle'?age/2400:Math.min(.999,Math.max(0,age/Math.max(1,duration)));}
-function cf75PlantDetail(pane,actor,key,room,placements,pilot210=false,pilot211=false,pilot212=false){
+function cf75PlantDetail(pane,actor,key,room,placements,pilot210=false,pilot211=false,pilot212=false,measure213=null){
  const doc=pane.ownerDocument,isCredits=room==='crediti';
  const W=1024,H=1536,F=2/3;
- const mk=(z)=>{const c=doc.createElement('canvas');c.width=768;c.height=1152;c.className='cf75-service-hardware';c.setAttribute('aria-hidden','true');Object.assign(c.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:String(z)});return c;};
+ const mk=(z)=>{const c=doc.createElement('canvas');c.width=measure213?512:768;c.height=measure213?768:1152;c.className='cf75-service-hardware';c.setAttribute('aria-hidden','true');Object.assign(c.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:String(z)});return c;};
  const front=mk(3),rear=mk(0),fctx=front.getContext('2d'),rctx=rear.getContext('2d');
  pane.insertBefore(rear,actor);pane.append(front);
  const stations=placements.map((row,i)=>({id:i,x:Math.min(isCredits?.93:.923,row[0]+(isCredits?.096:.095)),y:isCredits?.758:.676,h:isCredits?.148:.14,zone:'floor',dir:-1,lever:null,checked:false,tight:[0,0],lowerTight:[0,0]}));
@@ -250,7 +250,7 @@ function cf75PlantDetail(pane,actor,key,room,placements,pilot210=false,pilot211=
  }
  function resetCanvas(c){if(!c)return;c.setTransform(c.canvas.width/W,0,0,c.canvas.height/H,0,0);c.clearRect(0,0,W,H);}
  function paint(p,kind,atlasKind,index,build){
-  const rect=pane.getBoundingClientRect();aspect=rect.width>0?W/H*rect.height/rect.width:1;
+  const rect=measure213?measure213():pane.getBoundingClientRect();aspect=rect.width>0?W/H*rect.height/rect.width:1;
   const s=target(p,build),valid=s&&atlasKind===kind&&['work','tool','kneel'].includes(kind),keyframe=valid?tip(kind,index):null;
   const contact=valid&&keyframe?s.id+':'+kind:'',first=lastContact!==contact;
   if(first)lastFrame=-1;
@@ -279,20 +279,24 @@ function cf75PlantDetail(pane,actor,key,room,placements,pilot210=false,pilot211=
 
 function makeCentraleResident(dialog,pane,conf){
  const [id,room,key,name,line]=conf,doc=pane.ownerDocument,win=doc.defaultView,isCredits=room==='crediti';
- const cf212Mira=isCredits&&key==='mira'&&(()=>{try{return new URLSearchParams(win.top.location.search).get('r212')==='1';}catch{return false;}})();
+ const cf213Mira=isCredits&&key==='mira'&&(()=>{try{return new URLSearchParams(win.top.location.search).get('r213')==='1';}catch{return false;}})();
+ const cf212Mira=cf213Mira||isCredits&&key==='mira'&&(()=>{try{return new URLSearchParams(win.top.location.search).get('r212')==='1';}catch{return false;}})();
  const cf211Mira=cf212Mira||isCredits&&key==='mira'&&(()=>{try{return new URLSearchParams(win.top.location.search).get('r211')==='1';}catch{return false;}})();
  const cf210Mira=!cf211Mira&&isCredits&&key==='mira'&&(()=>{try{return new URLSearchParams(win.top.location.search).get('r210')==='1';}catch{return false;}})();
  const cf209Mira=!cf211Mira&&!cf210Mira&&key==='mira'&&(()=>{try{return new URLSearchParams(win.top.location.search).get('r209')==='1';}catch{return false;}})();
  const reduced=win.matchMedia('(prefers-reduced-motion: reduce)');
  const actor=el(doc,'div','cf68-worker-layer');
  actor.dataset.zone='floor';actor.hidden=true;
- pane.dataset.cf68='1';if(cf211Mira)pane.dataset.cf211='complete-illustrated-native-route';if(cf212Mira)pane.dataset.cf212='synfig-fixed-art-lever-30fps';if(cf210Mira)pane.dataset.cf210='drawn-cels-native-deposit';if(cf209Mira)pane.dataset.cf209='rive-illustrated-native';
+ pane.dataset.cf68='1';if(cf211Mira)pane.dataset.cf211='complete-illustrated-native-route';if(cf212Mira)pane.dataset.cf212='synfig-fixed-art-lever-30fps';if(cf213Mira)pane.dataset.cf213='synfig-60-cel-gait-performance';if(cf210Mira)pane.dataset.cf210='drawn-cels-native-deposit';if(cf209Mira)pane.dataset.cf209='rive-illustrated-native';
  const shadow=el(doc,'span','cf68-shadow'),button=el(doc,'button','cf68-worker');
  button.type='button';button.title=name;button.setAttribute('aria-label',name+', addetto ai depositi');button.setAttribute('aria-expanded','false');
  const imgURLs=Array.from({length:9},(_,i)=>(cf210Mira||cf211Mira)?abs('arte/cf210/mira-idle.webp'):cf209Mira?abs('arte/cf209/mira-idle-still.webp'):cf68Asset(key+'-'+i));
  const sprites=imgURLs.map(src=>{const im=el(doc,'img','cf68-worker-frame');im.src=src;im.alt='';im.draggable=false;im.hidden=true;return im;});
  button.append(...sprites);actor.append(shadow,button);pane.insertBefore(actor,pane.querySelector('.fc-prop')||null);
- const detail=cf75PlantDetail(pane,actor,key,room,cf68Placements[room],cf210Mira,cf211Mira,cf212Mira);
+ let cachedRect213=null;
+ const rect213=()=>{if(!cf213Mira)return pane.getBoundingClientRect();if(!cachedRect213?.width||!cachedRect213?.height)cachedRect213=pane.getBoundingClientRect();return cachedRect213;};
+ const ro213=cf213Mira&&win.ResizeObserver?new win.ResizeObserver(()=>{cachedRect213=pane.getBoundingClientRect();}):null;if(ro213)ro213.observe(pane);
+ const detail=cf75PlantDetail(pane,actor,key,room,cf68Placements[room],cf210Mira,cf211Mira,cf212Mira,cf213Mira?rect213:null);
  // Each of the original painted props remains the real production module.
  // The lower section of the *next* module is visible only while its native
  // construction timer is running; it has no state/economy of its own.
@@ -330,7 +334,7 @@ function makeCentraleResident(dialog,pane,conf){
  const r74Motion=r74Manifest[key],r74Stride=r74Motion.walkCyclePixels;
  const atlas=new Map(),types=Object.keys(r74Motion.types);
  const dense=el(doc,'canvas','cf68-worker-frame cf71-dense');
- dense.width=480;dense.height=576;dense.hidden=true;dense.setAttribute('aria-hidden','true');
+ dense.width=cf213Mira?320:480;dense.height=cf213Mira?384:576;dense.hidden=true;dense.setAttribute('aria-hidden','true');
  button.append(dense);const ctx=dense.getContext('2d',{alpha:true});
  let denseKey='',denseIndex=-1,gaitDistance=0,motionKind='',lastNormalIndex=0,change=null;
  for(const type of types)atlas.set(type,null);const atlasImages=[];function legacy(name){if(!atlas.has(name))return null;let im=atlas.get(name);if(!im){im=new win.Image();im.src=abs('arte/cf74/'+key+'-'+name+'.webp');atlas.set(name,im);}return im;}
@@ -403,12 +407,20 @@ function makeCentraleResident(dialog,pane,conf){
  const pilotAtlas=(cf210Mira||cf211Mira&&!cf212Mira)?new win.Image():null;if(pilotAtlas)pilotAtlas.src=abs('arte/cf210/mira-deposit.webp');
  const pilotOrder=[0,0,0,0,...Array.from({length:13},(_,i)=>i),12,12,12,12,...Array.from({length:9},(_,i)=>13+i),21,21,21,21,...Array.from({length:12},(_,i)=>22+i),33,33,33,0,0];
  const art211Meta={"walk-0":{"count":32,"cols":8,"w":240,"h":288},"walk-1":{"count":32,"cols":8,"w":240,"h":288},"walk-2":{"count":32,"cols":8,"w":256,"h":307},"walk-3":{"count":32,"cols":8,"w":240,"h":288},"walk-4":{"count":32,"cols":8,"w":240,"h":288},"idle":{"count":8,"cols":8,"w":320,"h":384},"stop-0":{"count":32,"cols":8,"w":160,"h":192},"stop-1":{"count":32,"cols":8,"w":160,"h":192},"stop-2":{"count":32,"cols":8,"w":160,"h":192},"stop-3":{"count":32,"cols":8,"w":160,"h":192},"stop-4":{"count":32,"cols":8,"w":160,"h":192},"turn":{"count":24,"cols":8,"w":240,"h":288},"push":{"count":32,"cols":8,"w":256,"h":307},"release":{"count":17,"cols":8,"w":240,"h":288},"cart-stop":{"count":32,"cols":8,"w":160,"h":192},"tool":{"count":49,"cols":8,"w":256,"h":307}};
- const art211=cf211Mira?Object.fromEntries(Object.keys(art211Meta).filter(name=>!cf212Mira||name!=='tool').map(name=>{const im=new win.Image();im.src=abs('arte/cf211/'+name+'.webp');return [name,im]})):{};
+ const rig213Meta={"walk-1":{"count":60,"cols":8,"w":103,"h":213,"x":45,"y":17,"fullW":192,"fullH":230},"stop-1":{"count":96,"cols":8,"w":103,"h":213,"x":45,"y":17,"fullW":192,"fullH":230},"walk-2":{"count":60,"cols":8,"w":129,"h":218,"x":29,"y":12,"fullW":192,"fullH":230},"stop-2":{"count":96,"cols":8,"w":128,"h":218,"x":29,"y":12,"fullW":192,"fullH":230},"walk-3":{"count":60,"cols":8,"w":97,"h":213,"x":41,"y":17,"fullW":192,"fullH":230},"stop-3":{"count":96,"cols":8,"w":97,"h":213,"x":41,"y":17,"fullW":192,"fullH":230}};
+ const rig213=cf213Mira?Object.fromEntries(Object.keys(rig213Meta).map(name=>{const im=new win.Image();im.src=abs('arte/cf213/'+name+'.webp');return [name,im]})):{};
+ const art211=cf211Mira?Object.fromEntries(Object.keys(art211Meta).filter(name=>(!cf212Mira||name!=='tool')&&(!cf213Mira||!Object.hasOwn(rig213Meta,name))).map(name=>{const im=new win.Image();im.src=abs('arte/cf211/'+name+'.webp');return [name,im]})):{};
  const lever212=cf212Mira?['mira-base','mira-lever','mira-tool-lower','mira-tool-upper'].map(name=>{const im=new win.Image();im.src=abs('arte/cf212/'+name+'.webp');return im;}):[];
  const cartTips211=[[37.2,94.92],[37.21,95.0],[37.21,95.11],[37.21,95.2],[37.2,95.23],[37.1,95.27],[37.06,95.28],[36.71,95.28],[36.58,95.3],[36.74,95.32],[37.09,95.29],[37.24,95.27],[37.59,95.33],[37.57,95.27],[37.23,95.49],[37.13,95.43],[37.1,95.4],[37.11,95.48],[37.13,95.48],[37.2,95.4],[37.23,95.43],[37.13,95.29],[37.08,95.25],[36.72,95.18],[36.6,95.09],[37.08,95.28],[37.25,95.45],[37.69,95.71],[38.1,95.89],[38.06,95.55],[37.65,95.42],[37.57,95.1]];
  function illustrated211(kind,phase){
   const loop=((phase%1+1)%1),t=Math.max(0,Math.min(.999999,phase));let name='idle',i=facing,flip=false,logical=kind,face=facing;
   if(kind.startsWith('turn-')){const m=r79Motion.types[kind],sign=kind.startsWith('turn-plus')?1:-1;const raw=t*(segment?.cut??m.count-1),lo=Math.floor(raw),hi=Math.min(m.count-1,lo+1),yaw=(m.yaw[lo]??0)+((m.yaw[hi]??0)-(m.yaw[lo]??0))*(raw-lo);const angle=((facing*45+sign*yaw)%360+360)%360;name='turn';i=Math.round(angle/15)%24;face=Math.round(angle/45)%8;}
+  else if(kind==='walk'&&cf213Mira&&[1,2,3,5,6,7].includes(facing)){
+   const f=facing>4?8-facing:facing;name='walk-'+f;i=Math.min(59,Math.floor(loop*60));flip=facing>4;
+   if(segment?.stopBin80!==undefined){name='stop-'+f;const q=Math.min(.999,Math.max(0,(segment.age-segment.stopStart80)/Math.max(1,segment.duration-segment.stopStart80)));i=(segment.stopBin80%16)*6+Math.floor(q*6);}
+   else if(segment?.startBin80!==undefined&&segment.age<=segment.startWindow80){name='stop-'+f;const q=Math.min(.999,Math.max(0,segment.age/Math.max(1,segment.startWindow80)));i=(segment.startBin80%16)*6+5-Math.floor(q*6);}
+  }
+  else if(kind==='idle'&&cf213Mira&&[1,2,3,5,6,7].includes(facing)){const f=facing>4?8-facing:facing;name='stop-'+f;i=5;flip=facing>4;}
   else if(kind==='walk') {const f=facing>4?8-facing:facing;name='walk-'+f;i=Math.min(31,Math.floor(loop*32));flip=facing>4; if(segment?.stopBin80!==undefined){name='stop-'+f;const q=Math.min(.999,Math.max(0,(segment.age-segment.stopStart80)/Math.max(1,segment.duration-segment.stopStart80)));i=(Math.round(segment.stopBin80/2)%8)*4+Math.floor(q*4);}else if(segment?.startBin80!==undefined&&segment.age<=segment.startWindow80){name='stop-'+f;const q=Math.min(.999,Math.max(0,segment.age/Math.max(1,segment.startWindow80)));i=(Math.round(segment.startBin80/2)%8)*4+3-Math.floor(q*4);}}
   else if(kind==='push'){name='push';i=Math.min(31,Math.floor(loop*32));flip=facing===6;}
   else if(kind==='cart-release'){name='release';flip=facing===6;if(segment?.releaseFrame80!==undefined&&t<.30){name='cart-stop';i=(Math.round(segment.releaseFrame80/4)%8)*4+Math.min(3,Math.floor(t/.30*4));}else{i=Math.min(art211Meta.release.count-1,Math.floor(Math.max(0,(t-.30)/.70)*art211Meta.release.count));}}
@@ -438,6 +450,16 @@ function makeCentraleResident(dialog,pane,conf){
    button.style.setProperty('--cf68-flip','1');pane.dataset.cf79Facing='3';pane.dataset.cf79Direction=faceName(3);pane.dataset.cf76Facing='l';return true;
   }
   else if(kind==='tool'){name='tool';i=Math.min(art211Meta.tool.count-1,Math.floor(t*art211Meta.tool.count));face=3;}
+  if(cf213Mira&&rig213Meta[name]){
+   const img=rig213[name],m=rig213Meta[name];if(!img?.complete||!img.naturalWidth)return false;
+   if(denseKey!==name||denseIndex!==i||dense.hidden||lastFlip!==Number(flip)){
+    ctx.clearRect(0,0,dense.width,dense.height);ctx.save();if(flip){ctx.translate(dense.width,0);ctx.scale(-1,1);}
+    const sx=dense.width/m.fullW,sy=dense.height/m.fullH;
+    ctx.drawImage(img,(i%m.cols)*m.w,Math.floor(i/m.cols)*m.h,m.w,m.h,m.x*sx,m.y*sy,m.w*sx,m.h*sy);ctx.restore();
+    for(const q of sprites)if(!q.hidden)q.hidden=true;if(dense.hidden)dense.hidden=false;denseKey=name;denseIndex=i;lastFlip=Number(flip);button.dataset.frame='r213:'+kind+':'+name+':'+i;
+   }
+   if(button.style.getPropertyValue('--cf68-flip')!=='1')button.style.setProperty('--cf68-flip','1');setData213(pane,'cf79Facing',String(face));setData213(pane,'cf79Direction',faceName(face));setData213(pane,'cf76Facing',[1,2,3].includes(face)?'l':'r');return true;
+  }
   const img=name==='work'?pilotAtlas:art211[name],cols=name==='work'?6:8,cw=name==='work'?320:art211Meta[name].w,ch=name==='work'?384:art211Meta[name].h;if(!img||!img.complete||!img.naturalWidth)return false;
   if(denseKey!==name||denseIndex!==i||dense.hidden||lastFlip!==Number(flip)){
    ctx.clearRect(0,0,dense.width,dense.height);ctx.save();if(flip){ctx.translate(dense.width,0);ctx.scale(-1,1);}ctx.drawImage(img,(i%cols)*cw,Math.floor(i/cols)*ch,cw,ch,0,0,dense.width,dense.height);ctx.restore();for(const q of sprites)q.hidden=true;dense.hidden=false;denseKey=name;denseIndex=i;lastFlip=Number(flip);button.dataset.frame='r211:'+kind+':'+name+':'+i;
@@ -461,7 +483,7 @@ function makeCentraleResident(dialog,pane,conf){
  if(segment.kind==='push'&&n.kind==='cart-release'){prefetchCartRelease79(p,segment.to,gaitDistance);return;}const from=segment.to,face=segment.desired??facing,motion=n.kind==='walk'||n.kind==='push',to=n.to||from,desired=motion?heading(from,to,n.kind):cf75ActionKinds.has(n.kind)?3:face;if(segment.bridge80)ensure79(segment.bridge80);if(desired!==face){let d=((desired-face+12)%8)-4;if(d===-4)d=4;const turn='turn-'+(d>0?'plus':'minus')+'-'+face;ensure79(turn);const bridge='bridge-'+turn+'-'+desired+'-'+(motion?'walk':'idle');if(motionMeta80(bridge))ensure79(bridge,0,false,true);const nextClip=atlasName79(n.kind,desired);if(nextClip)ensure79(nextClip,0,false,true);}else ensure79(atlasName79(n.kind,desired));}
  const faceName=i=>['front','front-left','left','back-left','back','back-right','right','front-right'][i];
  function heading(from,to,kind){
-  const r=pane.getBoundingClientRect(),dx=(to.x-from.x)*r.width,dy=(to.y-from.y)*r.height;
+  const r=rect213(),dx=(to.x-from.x)*r.width,dy=(to.y-from.y)*r.height;
   if(kind==='push')return dx>0?6:2;
   if(Math.abs(dx)+Math.abs(dy)<.7)return facing;
   return (Math.round(Math.atan2(-dx,dy*1.35)*4/Math.PI)+8)%8;
@@ -477,8 +499,10 @@ function micro80(kind,phase){
   }
   return null;
  }
- function gaitBin80(distance){return (Math.round((((distance/r74Stride)%1+1)%1)*16)+16)%16;}
- function prepWalk80(segment){if(segment.kind!=='walk'||!r80Motion.types['stop-'+facing])return;const w=Math.min(145,segment.duration*.27);if(segment.accel&&!segment.fromTurn80&&segment.startBin80===undefined){const r=pane.getBoundingClientRect(),a=segment.from,b=segment.to,delta=Math.hypot((a.x-b.x)*r.width,(a.y-b.y)*r.height),f=ease(w/segment.duration,segment),pixels=delta*f*384/Math.max(1,a.h*r.height);segment.startWindow80=w;segment.startBin80=gaitBin80(pixels);}
+ const newWalk213=()=>cf213Mira&&[1,2,3,5,6,7].includes(facing);
+ const stride213=(kind)=>kind==='walk'&&newWalk213()?220:r74Stride;
+ function gaitBin80(distance){return (Math.round((((distance/stride213('walk'))%1+1)%1)*16)+16)%16;}
+ function prepWalk80(segment){if(segment.kind!=='walk'||!r80Motion.types['stop-'+facing]&&!newWalk213())return;const w=Math.min(145,segment.duration*.27);if(segment.accel&&(!segment.fromTurn80||newWalk213())&&segment.startBin80===undefined){const r=rect213(),a=segment.from,b=segment.to,delta=Math.hypot((a.x-b.x)*r.width,(a.y-b.y)*r.height),f=ease(w/segment.duration,segment),pixels=delta*f*384/Math.max(1,a.h*r.height);segment.startWindow80=w;segment.startBin80=gaitBin80(pixels);}
   if(segment.decel&&segment.stopBin80===undefined&&segment.age>=segment.duration-w){segment.stopStart80=segment.age;segment.stopBin80=gaitBin80(gaitDistance);ensure79('stop-'+facing,segment.stopBin80*4);}
  }
  function preloadMicro80(){if(!segment)return;if(segment.bridge80)ensure79(segment.bridge80);if(segment.kind==='walk')ensure79('stop-'+facing);if(segment.kind==='push'||segment.kind==='cart-release')ensure79('cart-bridge');}
@@ -562,7 +586,10 @@ function micro80(kind,phase){
   }
   if(dir!==lastFlip){button.style.setProperty('--cf68-flip',dir===1?'-1':'1');lastFlip=dir;}
  }
+ const lastAt213=new WeakMap();let lastDetail213='';
+ function setData213(node,key,val){if(node.dataset[key]!==val)node.dataset[key]=val;}
  const at=(node,loc)=>{
+  if(cf213Mira){const vals=[loc.x,loc.y,loc.h],old=lastAt213.get(node)||[];['x','y','h'].forEach((k,i)=>{if(vals[i]!==old[i])node.style.setProperty('--cf68-'+k,vals[i]*100+'%');});lastAt213.set(node,vals);return;}
   node.style.setProperty('--cf68-x',loc.x*100+'%');node.style.setProperty('--cf68-y',loc.y*100+'%');
   node.style.setProperty('--cf68-h',loc.h*100+'%');
  };
@@ -572,22 +599,24 @@ function micro80(kind,phase){
   if(show&&cf212Mira&&!illustrated211(kind,phase??0)){pageWait=true;return false;}
   if(show&&!cf210Mira&&!cf211Mira){const selected=selection79(kind,phase??0);if(selected&&!ensure79(selected.name,selected.i,true)?.ready){pageWait=true;return false;}}
   pageWait=false;
-  actor.hidden=!show;actor.dataset.zone=p.zone;actor.dataset.action=kind;
-  actor.style.zIndex=p.zone==='upper'?'3':p.zone==='rear'?'0':kind==='push'?'5':'4';
+  if(!cf213Mira||actor.hidden===show)actor.hidden=!show;
+  if(cf213Mira){setData213(actor,'zone',p.zone);setData213(actor,'action',kind);const z=p.zone==='upper'?'3':p.zone==='rear'?'0':kind==='push'?'5':'4';if(actor.style.zIndex!==z)actor.style.zIndex=z;}
+  else{actor.dataset.zone=p.zone;actor.dataset.action=kind;actor.style.zIndex=p.zone==='upper'?'3':p.zone==='rear'?'0':kind==='push'?'5':'4';}
   if(show){at(actor,p);if(cf212Mira)lastPose=frame;else displayPose(frame,p.dir,kind,phase);}
-  detail.paint(p,show?kind:'idle',denseKey,denseIndex,build);
-  button.tabIndex=show?0:-1;
+  const sig213=cf213Mira?[show,kind,denseKey,denseIndex,build,p.x.toFixed(3),p.y.toFixed(3),p.zone,rect213().width,rect213().height,pane.dataset.miglioramento,pane.hasAttribute('data-in-lavorazione'),pane.hasAttribute('data-caricamento')].join('|'):'';
+  if(!cf213Mira||sig213!==lastDetail213){detail.paint(p,show?kind:'idle',denseKey,denseIndex,build);lastDetail213=sig213;}
+  if(!cf213Mira||button.tabIndex!==(show?0:-1))button.tabIndex=show?0:-1;
   if(cartLayer){
    if(kind==='push'){
     // Sprite sheet poses have hands extended at waist height. Cart width,
     // height and horizontal anchor put its actual painted handle at the hands.
-    const grip=cf211Mira?cartTips211[denseIndex]:r79Motion.tips.cart?.[denseIndex];if(grip&&(denseKey==='push-3'||cf211Mira&&denseKey==='push')){const r=pane.getBoundingClientRect(),hh=p.h*.55,aw=p.h*r.height*160/192/r.width,cw=hh*r.height*(cartImg.naturalWidth/cartImg.naturalHeight)/r.width;cart={x:p.x+(grip[0]/160-.5)*aw-(.88-.5)*cw,y:p.y,h:hh,dir:-1};pane.dataset.cf79CartGap=String(Math.abs((1-grip[1]/192)-.55*(1-.06))*p.h*r.height);}else cart={x:p.x+p.dir*.141,y:p.y,h:p.h*.55,dir:p.dir};
+    const grip=cf211Mira?cartTips211[denseIndex]:r79Motion.tips.cart?.[denseIndex];if(grip&&(denseKey==='push-3'||cf211Mira&&denseKey==='push')){const r=rect213(),hh=p.h*.55,aw=p.h*r.height*160/192/r.width,cw=hh*r.height*(cartImg.naturalWidth/cartImg.naturalHeight)/r.width;cart={x:p.x+(grip[0]/160-.5)*aw-(.88-.5)*cw,y:p.y,h:hh,dir:-1};pane.dataset.cf79CartGap=String(Math.abs((1-grip[1]/192)-.55*(1-.06))*p.h*r.height);}else cart={x:p.x+p.dir*.141,y:p.y,h:p.h*.55,dir:p.dir};
    }
    at(cartLayer,cart);cartLayer.style.setProperty('--cf68-cart-flip',cart.dir===1?'-1':'1');
    cartLayer.hidden=!active;cartLayer.style.zIndex=kind==='push'?'4':'5';
   }
-  pane.dataset.cf68Mode=mode;pane.dataset.cf68Zone=p.zone;pane.dataset.cf68Action=kind;
-  pane.dataset.cf68X=p.x.toFixed(3);pane.dataset.cf68Y=p.y.toFixed(3);return true;
+  if(cf213Mira){setData213(pane,'cf68Mode',mode);setData213(pane,'cf68Zone',p.zone);setData213(pane,'cf68Action',kind);setData213(pane,'cf68X',p.x.toFixed(3));setData213(pane,'cf68Y',p.y.toFixed(3));}
+  else {pane.dataset.cf68Mode=mode;pane.dataset.cf68Zone=p.zone;pane.dataset.cf68Action=kind;pane.dataset.cf68X=p.x.toFixed(3);pane.dataset.cf68Y=p.y.toFixed(3);}return true;
  }
  // The native .fc-pane attributes are the only authoritative construction
  // state. While its completion art is visible, retain the same work target.
@@ -734,7 +763,7 @@ function micro80(kind,phase){
   raf=0;if(dead||!active||!ready)return;
   const target=buildTarget();syncPartial(target);
   if(target!==build){if(!segment||segment.kind==='idle'||segment.age>=segment.duration){delete pane.dataset.cf80PendingBuild;if(target===null)beginRoutine();else construct(target);}else{pane.dataset.cf80PendingBuild=target===null?'completed':String(target);}}
-  const raw=previous?Math.max(0,ts-previous):0;previous=ts;let dt=Math.min(42,raw);if(raw>42)frameDebt=Math.min(96,frameDebt+raw-42);else if(raw<=25&&frameDebt>0){const repay=Math.min(5,frameDebt);dt+=repay;frameDebt-=repay;}pane.dataset.cf80FrameDebt=String(Math.round(frameDebt));
+  const raw=previous?Math.max(0,ts-previous):0;previous=ts;let dt=Math.min(cf213Mira?64:42,raw);if(cf213Mira){frameDebt=0;}else if(raw>42)frameDebt=Math.min(96,frameDebt+raw-42);else if(raw<=25&&frameDebt>0){const repay=Math.min(5,frameDebt);dt+=repay;frameDebt-=repay;}pane.dataset.cf80FrameDebt=String(Math.round(frameDebt));
   if(doc.hidden||speaking){
    frameDebt=0;paint(lastPose<0?0:lastPose,'idle');raf=win.requestAnimationFrame(tick);return;
   }
@@ -758,14 +787,14 @@ function micro80(kind,phase){
    // Work and tool animation remains attached to one contact position.
    if(kind.startsWith('turn-')){lastGait='';painted=paint(0,kind,t);}
    else if(kind==='walk'||kind==='push'){
-    if(lastGait!==kind||lastGaitDir!==p.dir){gaitAge=0;gaitDistance=pendingGaitPhase*r74Stride;pendingGaitPhase=0;}
+    if(lastGait!==kind||lastGaitDir!==p.dir){gaitAge=0;gaitDistance=(newWalk213()&&kind==='walk'?0:pendingGaitPhase)*stride213(kind);pendingGaitPhase=0;}
     gaitAge+=dt;lastGait=kind;lastGaitDir=p.dir;
     // The cadence is driven by actual distance, not just a timer:
     // native root-motion pixels measured from the recorded cycle = two planted strides.
-    const rect=pane.getBoundingClientRect();
+    const rect=rect213();
     const length=Math.hypot((p.x-before.x)*rect.width,(p.y-before.y)*rect.height);
     gaitDistance+=length*384/Math.max(1,p.h*rect.height);prepWalk80(segment);
-    painted=paint(frameFor(kind,gaitAge),kind,gaitDistance/r74Stride);
+    painted=paint(frameFor(kind,gaitAge),kind,gaitDistance/stride213(kind));
    }else{lastGait='';
     painted=paint(frameFor(kind,segment.age),kind,cf75PoseTime(kind,segment.age,segment.duration));}
    if(!painted){({segment,p,workAge,gaitAge,gaitDistance,lastGait,lastGaitDir,pendingGaitPhase}=snapshot);previous=ts;frameDebt=0;pane.dataset.cf80Waiting='true';raf=win.requestAnimationFrame(tick);return;}delete pane.dataset.cf80Waiting;if(!cf210Mira&&!cf211Mira)warmNext79();
@@ -783,19 +812,19 @@ function micro80(kind,phase){
  done.addEventListener('click',()=>{markSeen(id);setSpeech(false);button.focus({preventScroll:true});});
  function update(on){
   if(dead||active===on)return;
-  active=on;previous=0;
+  active=on;previous=0;if(cf213Mira){cachedRect213=null;lastDetail213='';}
   if(!active){win.cancelAnimationFrame(raf);raf=0;actor.hidden=true;if(cartLayer)cartLayer.hidden=true;bubble.hidden=true;clear79();for(const t of types)atlas.set(t,null);return;}
   if(speaking)bubble.hidden=false;
   if(ready){if(!started){started=true;setupEntry();}paint(lastPose<0?0:lastPose,'idle');raf=win.requestAnimationFrame(tick);}
  }
- Promise.all([...images,...(pilotAtlas?[pilotAtlas]:[]),...Object.values(art211),...lever212].map(im=>im.decode())).then(()=>{
+ Promise.all([...images,...(pilotAtlas?[pilotAtlas]:[]),...Object.values(art211),...Object.values(rig213),...lever212].map(im=>im.decode())).then(()=>{
   if(dead)return;ready=true;
   if(active){started=true;setupEntry();paint(0,'idle');raf=win.requestAnimationFrame(tick);}
  }).catch(()=>{
   // Preserve the resident and native controls if an image fails to decode.
   if(dead)return;if(cf212Mira){ready=true;if(active){started=true;setupEntry();paint(0,'idle');raf=win.requestAnimationFrame(tick);}return;}ready=true;started=true;p={...main};beginRoutine();paint(0,'idle');if(active)raf=win.requestAnimationFrame(tick);
  });
- return {update,dispose(){dead=true;clear79();win.cancelAnimationFrame(raf);bubble.remove();detail.dispose();actor.remove();cartLayer?.remove();partial.remove();for(const n of pane.querySelectorAll('.cf68-rail'))n.remove();delete pane.dataset.cf68;}};
+ return {update,dispose(){dead=true;ro213?.disconnect();clear79();win.cancelAnimationFrame(raf);bubble.remove();detail.dispose();actor.remove();cartLayer?.remove();partial.remove();for(const n of pane.querySelectorAll('.cf68-rail'))n.remove();delete pane.dataset.cf68;}};
 }
 function syncCentraleResidents(){
  const dialog=document.querySelector('.fc-room[open]');
