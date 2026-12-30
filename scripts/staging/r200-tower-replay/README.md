@@ -1,0 +1,7 @@
+# R200 — Riproduzione custode su un salvataggio già avanzato
+
+Il precedente collaudo conservava la sconfitta dei custodi su localStorage: chi aveva già sconfitto il primo lo ritrovava direttamente a leggere, senza vedere il percorso R199. Inoltre una richiesta di riduzione delle animazioni saltava il movimento, e una mancata decodifica poteva segnare la prova come completata.
+
+R200 lascia intatte vittorie locali, esiti campagna, carte, macchine e ricompense. La prima visita con un salvataggio precedente riporta soltanto la posa del custode del piano terra davanti alla scala. Il nuovo indicatore della riproduzione è scritto solo dopo i cels effettivi. Nel solo collaudo il dialogo successivo offre “Riprova movimento”, che ripristina la posa e riapre la simulazione, senza ricompense aggiuntive. Un errore di caricamento permette di riprovare, anziché far sparire la sequenza. L'azione esplicita di prova del primo custode non salta i cels quando l'ambiente ha riduzione movimento.
+
+Stage: 4a56641a9a3daae0027a2b0938bbe2f46b801cfc. Collaudo nativo [Android 393 e Fold 720](https://github.com/marcoteghini1988-ai/test7/actions/runs/52700928852): entrambi superati con un salvataggio che possedeva già le tre vittorie, inclusa la riduzione movimento sul profilo Android, e ripetizione dopo la nuova raccolta del baule senza duplicazioni. Screenshot del pulsante e del ripristino ispezionati. Nessun altro edificio o personaggio modificato.
