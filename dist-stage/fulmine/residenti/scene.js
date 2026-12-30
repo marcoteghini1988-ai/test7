@@ -201,7 +201,7 @@ const cf79Manifest={"mira":{"types":{"idle-1":{"count":16,"duration":2.4},"turn-
 const cf75Tips={"mira-work":[[66.473,114.013],[65.66,113.588],[65.094,113.167],[64.625,112.701],[64.118,112.121],[63.388,111.334],[62.348,110.241],[60.944,108.678],[59.031,106.056],[56.808,101.666],[54.909,95.97],[53.524,89.656],[52.482,83.604],[51.378,77.896],[50.437,72.3],[49.809,67.138],[49.475,62.763],[49.256,59.528],[48.709,57.472],[47.851,56.214],[47.02,55.401],[46.249,55.116],[45.469,55.231],[44.729,55.606],[43.977,56.238],[43.211,57.043],[42.455,57.908],[41.71,58.808],[41.024,59.664],[40.398,60.451],[39.829,61.2],[39.509,62.034],[39.231,62.848],[38.916,63.637],[38.695,64.312],[38.691,64.772],[38.922,64.949],[39.256,65.021],[39.494,65.149],[39.518,65.373],[39.253,65.697],[38.947,65.863],[38.751,65.841],[38.765,65.746],[39.041,65.655],[39.319,65.593],[39.464,65.684],[39.601,65.795],[39.693,65.962],[39.661,66.234],[39.688,66.412],[39.687,66.568],[39.692,66.675],[39.701,66.853],[39.693,67.157],[39.687,67.518],[39.348,67.835],[38.914,67.951],[38.343,67.882],[37.735,67.635],[37.148,67.175],[36.671,66.576],[36.355,65.96],[36.088,65.399],[35.912,65.002],[35.742,64.841],[35.591,64.781],[35.503,64.706],[35.496,64.579],[35.54,64.427],[35.6,64.237],[35.633,64.048],[35.609,63.899],[35.569,63.815],[35.515,63.742],[35.452,63.696],[35.383,63.655],[35.346,63.589],[35.329,63.527],[35.281,63.487],[35.269,63.469],[35.269,63.413],[35.308,63.345],[35.351,63.341],[35.357,63.396],[35.378,63.457],[35.398,63.544],[35.458,63.653],[35.487,63.74],[35.431,63.816],[35.319,63.882],[35.176,63.924],[34.893,64.027],[34.194,64.378],[33.343,65.038],[32.601,65.97],[32.143,67.007],[32.268,67.892],[32.565,68.489],[32.709,68.706],[32.769,68.629],[32.871,68.613],[33.063,68.767],[33.332,69.153],[33.705,70.102],[34.174,71.597],[35.2,73.148],[36.24,75.356],[37.032,75.344],[37.748,74.969],[38.136,74.81],[38.18,74.606],[38.254,74.125],[38.489,73.847],[38.923,73.82],[39.417,74.233],[40.098,75.114],[41.013,76.376],[42.074,78.015],[43.168,80.033],[44.383,82.392],[45.821,84.959],[47.454,87.61],[49.211,90.259],[51.018,92.908],[52.847,95.55],[54.668,98.116],[56.456,100.572],[58.203,102.884],[59.914,105.052],[61.58,107.049],[63.11,108.828],[64.438,110.359],[65.567,111.638],[66.491,112.651],[67.19,113.39],[67.578,113.834],[67.517,113.952],[67.28,113.969],[67.009,113.983],[66.734,113.999],[66.473,114.013]],"mira-tool":[[72.597,127.556],[72.409,127.593],[72.199,127.615],[72.001,127.616],[71.785,127.571],[71.542,127.485],[71.212,127.336],[70.762,127.078],[70.141,126.676],[69.091,126.008],[67.727,125.108],[66.176,124.048],[64.457,122.931],[62.598,121.838],[60.587,120.81],[58.481,119.924],[56.224,119.257],[53.768,118.828],[51.131,118.591],[48.248,118.428],[45.308,117.989],[42.071,115.995],[39.175,113.668],[36.892,111.305],[35.306,109.264],[34.303,107.708],[33.573,106.576],[33.026,105.828],[32.594,105.39],[32.26,105.203],[31.973,105.132],[31.738,105.056],[31.603,104.937],[31.455,104.735],[31.321,104.547],[31.149,104.433],[30.93,104.585],[30.85,104.937],[30.717,105.22],[30.505,105.46],[30.294,105.701],[30.141,105.887],[29.996,106.003],[29.884,106.067],[29.769,106.109],[29.62,106.108],[29.466,106.051],[29.343,105.961],[29.269,105.905],[29.147,105.854],[28.981,105.828],[28.824,105.796],[28.644,105.763],[28.471,105.736],[28.282,105.716],[28.073,105.736],[27.829,105.793],[27.553,105.855],[27.238,105.894],[26.872,105.783],[26.537,105.624],[26.263,105.437],[26.053,105.238],[25.914,105.06],[25.826,104.915],[25.769,104.798],[25.709,104.705],[25.654,104.643],[25.633,104.721],[25.764,104.958],[26.187,105.363],[27.105,105.999],[28.633,107.096],[29.763,107.561],[30.232,107.625],[30.295,107.526],[30.319,107.402],[30.331,107.285],[30.291,107.211],[30.22,107.178],[30.133,107.154],[30.014,107.115],[29.926,107.058],[29.88,107.063],[29.846,107.114],[29.829,107.185],[29.834,107.286],[29.816,107.404],[29.752,107.529],[29.699,107.641],[29.63,107.742],[29.542,107.838],[29.299,107.712],[28.344,107.632],[27.263,107.567],[25.971,106.292],[24.87,105.021],[24.061,103.919],[23.572,103.147],[23.404,102.855],[23.212,102.727],[23.053,102.55],[22.952,102.304],[22.904,101.968],[22.904,101.516],[22.916,101.022],[23.049,100.494],[23.308,99.889],[23.631,99.289],[24.045,98.712],[24.55,98.193],[25.171,97.771],[25.957,97.499],[27.291,97.731],[28.82,97.919],[30.299,98.047],[31.71,98.232],[33.014,98.521],[34.089,98.889],[34.929,99.288],[35.43,99.488],[35.849,99.759],[36.303,100.411],[36.821,101.418],[37.497,102.848],[38.578,104.773],[40.202,107.191],[42.338,110.066],[44.941,113.27],[48.033,116.549],[51.526,119.562],[55.183,122.053],[58.72,123.935],[61.966,125.31],[64.808,126.294],[66.934,126.624],[68.806,126.935],[70.332,127.197],[71.457,127.406],[72.209,127.567],[72.694,127.694],[72.939,127.774],[72.982,127.793],[72.857,127.744],[72.696,127.667],[72.595,127.605],[72.542,127.559],[72.597,127.556]],"ennio-kneel":[[55.723,156.828],[55.651,156.45],[55.206,155.982],[54.559,155.453],[54.173,155.034],[53.722,154.825],[52.931,154.622],[51.493,153.985],[49.564,152.416],[47.694,149.896],[46.345,147.34],[45.433,145.522],[44.798,144.525],[44.45,144.083],[44.371,143.963],[44.467,143.909],[44.427,143.978],[44.318,144.106],[44.08,144.213],[43.566,144.25],[43.075,144.321],[42.769,144.447],[42.663,144.519],[42.684,144.524],[42.748,144.532],[42.918,144.606],[43.255,144.7],[43.666,144.688],[43.992,144.493],[44.148,144.143],[44.351,143.806],[44.706,143.571],[45.049,143.403],[45.273,143.301],[45.376,143.186],[45.517,143.009],[45.775,142.851],[46,142.704],[46.155,142.602],[46.18,142.522],[46.201,142.419],[46.198,142.283],[46.242,142.195],[46.319,142.133],[46.415,142.065],[46.418,142.072],[46.317,142.159],[46.219,142.226],[46.241,142.209],[46.326,142.209],[46.337,142.296],[46.346,142.373],[46.432,142.353],[46.536,142.346],[46.567,142.462],[46.575,142.59],[46.612,142.681],[46.575,142.799],[46.574,142.897],[46.63,142.964],[46.741,143.029],[46.761,143.056],[46.645,143.006],[46.22,142.773],[45.423,142.28],[44.427,141.49],[43.696,140.481],[43.568,139.435],[43.848,138.374],[43.963,137.431],[44.103,136.772],[44.205,136.297],[44.277,136.057],[44.176,136.177],[43.846,136.662],[43.542,137.768],[43.428,138.692],[43.573,139.441],[43.772,140.227],[43.856,141.051],[43.926,141.731],[43.984,142.285],[44.019,142.854],[43.898,143.51],[43.744,144.115],[43.724,144.339],[44.01,144.539],[44.38,145.11],[44.767,146.51],[45.334,148.864],[46.408,151.876],[48.004,154.755],[49.702,156.628],[51.072,157.447],[51.915,157.641],[52.355,157.579],[52.59,157.485],[52.67,157.454],[52.609,157.449],[52.49,157.483]],"ennio-work":[[58.511,116.519],[58.544,116.343],[58.538,116.136],[58.528,115.908],[58.496,115.655],[58.45,115.374],[58.418,115.074],[58.385,114.748],[58.389,114.404],[58.356,113.859],[58.165,113.06],[57.825,111.996],[57.445,110.653],[56.965,108.912],[56.266,106.723],[55.243,104],[53.819,100.622],[52.302,96.671],[51.006,92.508],[50.061,88.261],[49.589,83.995],[49.555,79.868],[49.879,75.904],[50.422,72.129],[50.949,68.78],[51.543,65.898],[52.233,63.549],[52.698,62.002],[52.781,61.305],[52.425,61.336],[52.084,61.861],[52.039,62.466],[52,63.19],[51.75,62.923],[51.521,62.821],[51.844,62.839],[52.285,62.96],[52.74,63.36],[53.165,63.873],[53.503,64.523],[53.692,65.059],[53.664,65.365],[53.367,65.617],[53.025,65.863],[52.704,66.152],[52.425,66.392],[52.199,66.545],[52.069,66.564],[51.936,66.536],[51.804,66.53],[51.671,66.557],[51.52,66.617],[51.386,66.723],[51.32,66.781],[51.319,66.864],[51.412,66.93],[51.527,66.894],[51.589,66.772],[51.56,66.563],[51.516,66.577],[51.706,66.86],[52.36,67.068],[53.197,67.074],[53.745,66.614],[54.716,65.532],[55.813,64.228],[56.811,62.837],[56.927,62.988],[55.551,63.205],[52.94,63.823],[49.886,65.107],[47.55,67.864],[46.955,69.718],[46.736,70.077],[46.15,69.877],[45.681,69.61],[45.379,69.152],[45.307,69.12],[45.308,69.444],[45.353,70.102],[45.356,70.72],[45.38,71.17],[45.408,71.486],[45.42,71.795],[45.494,71.87],[45.561,71.656],[45.586,71.515],[45.643,71.373],[45.716,71.055],[45.745,70.81],[45.758,70.662],[45.779,70.542],[45.85,70.422],[45.943,70.355],[45.964,70.268],[45.914,69.833],[45.759,68.866],[45.579,67.506],[45.398,66.363],[45.699,66.315],[46.062,66.018],[47.112,65.285],[48.784,64.404],[50.886,63.658],[53.076,63.264],[54.439,63.64],[55.316,64.107],[55.639,64.324],[55.813,64.409],[55.9,64.56],[55.924,64.721],[55.926,64.807],[55.548,64.846],[54.762,64.875],[53.802,65.079],[52.628,65.684],[51.307,66.433],[50.025,67.165],[48.658,67.71],[47.409,68.16],[47.037,68.458],[46.651,68.903],[46.282,69.468],[45.852,70.224],[45.363,71.754],[44.974,73.659],[44.714,74.566],[44.508,75.435],[44.251,76.535],[44.155,78.166],[44.122,80.186],[44.061,82.69],[44.183,85.64],[44.438,88.693],[44.897,91.892],[45.647,95.068],[46.492,97.864],[47.5,100.578],[48.676,103.198],[50.016,105.719],[51.482,108.066],[53.02,110.227],[54.52,112.124],[55.877,113.684],[56.927,114.816],[57.616,115.553],[57.961,115.924],[58.029,116.022],[58.051,116.098],[58.134,116.208],[58.303,116.354],[58.511,116.519]],"ennio-tool":[[64.424,129.595],[64.174,129.461],[63.916,129.298],[63.624,129.103],[63.345,128.895],[63.129,128.702],[62.942,128.506],[62.785,128.299],[62.646,128.081],[62.441,127.81],[62.148,127.518],[61.782,127.223],[61.294,126.91],[60.616,126.552],[59.736,126.147],[58.643,125.702],[57.291,125.204],[55.645,124.652],[53.664,123.997],[51.318,123.2],[48.65,122.18],[45.864,120.979],[43.131,118.97],[40.575,116.436],[38.43,113.917],[36.735,111.592],[35.429,109.583],[34.445,107.946],[33.694,106.628],[33.072,105.565],[32.523,104.701],[32.011,103.977],[31.492,103.346],[31.171,102.175],[30.558,101.167],[30.095,100.62],[29.684,100.196],[29.352,99.89],[29.128,99.768],[29.004,99.787],[28.996,99.918],[29.036,100.191],[29.059,100.632],[29.038,101.302],[28.994,102.208],[28.966,103.218],[29.005,104.146],[29.114,104.91],[29.184,105.429],[29.157,105.703],[29.038,105.803],[28.907,105.757],[28.869,105.634],[29.002,105.506],[29.432,105.375],[30.089,105.251],[30.788,105.194],[31.465,105.237],[31.996,105.259],[32.187,105.264],[32.189,105.262],[32.214,105.163],[32.286,104.986],[32.499,104.844],[32.628,104.785],[32.595,104.836],[32.497,104.868],[32.413,104.929],[32.257,105.005],[32.065,105.096],[31.863,105.229],[31.694,105.376],[31.571,105.573],[31.456,105.64],[31.387,105.651],[31.453,105.638],[31.594,105.605],[31.648,105.532],[31.679,105.466],[31.652,105.397],[31.552,105.29],[31.409,105.126],[31.235,104.961],[31.098,104.86],[30.974,104.787],[30.872,104.736],[30.762,104.72],[30.669,104.724],[30.596,104.664],[30.512,104.489],[30.425,104.234],[30.288,103.915],[30.212,103.516],[30.275,102.845],[30.393,101.853],[30.638,101.057],[31.152,100.658],[31.801,100.431],[32.465,100.195],[33.038,100.002],[32.552,100.297],[31.29,101.071],[29.553,102.15],[27.634,103.365],[25.796,104.55],[24.261,105.555],[23.213,106.247],[22.825,106.505],[23.292,106.491],[23.724,106.359],[24.1,106.151],[24.427,105.913],[24.767,105.629],[25.113,105.417],[25.489,105.243],[25.933,105.08],[26.513,104.884],[27.191,104.55],[27.826,104.003],[28.43,103.224],[29.094,102.361],[29.924,101.702],[30.936,101.381],[32.137,101.372],[31.612,101.937],[33.035,103.647],[34.478,105.134],[35.419,106.704],[36.439,108.878],[37.668,111.534],[39.209,114.549],[41.241,117.804],[43.805,121.095],[46.743,123.58],[50.011,125.797],[53.185,127.447],[55.888,128.443],[58.042,128.97],[59.698,129.188],[60.924,129.209],[61.716,129.116],[62.148,128.975],[62.382,128.857],[62.509,128.806],[62.592,128.829],[62.681,128.887],[62.793,128.957],[62.965,129.038],[63.268,129.156],[63.651,129.309],[64.046,129.458],[64.424,129.595]]};
 const cf75ActionKinds=new Set(['work','tool','kneel','reach-work','release-work','reach-tool','release-tool','lower','rise']);
 function cf75PoseTime(kind,age,duration){return kind==='idle'?age/2400:Math.min(.999,Math.max(0,age/Math.max(1,duration)));}
-function cf75PlantDetail(pane,actor,key,room,placements){
+function cf75PlantDetail(pane,actor,key,room,placements,pilot210=false){
  const doc=pane.ownerDocument,isCredits=room==='crediti';
  const W=1024,H=1536,F=2/3;
  const mk=(z)=>{const c=doc.createElement('canvas');c.width=768;c.height=1152;c.className='cf75-service-hardware';c.setAttribute('aria-hidden','true');Object.assign(c.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:String(z)});return c;};
@@ -212,7 +212,8 @@ function cf75PlantDetail(pane,actor,key,room,placements){
  let lastSignature='',lastContact='',lastFrame=-1,aspect=1;
  function active(s,build){const cells=pane.querySelectorAll('.fc-prop');return s.id==='rear'?!!pane.querySelector('.fc-prop[data-attiva]'):cells[s.id]?.hasAttribute('data-attiva')||build===s.id&&pane.hasAttribute('data-in-lavorazione');}
  function target(p,build){if(!p.visible)return null;if(p.zone==='rear'&&!isCredits&&Math.abs(p.x-rearStation.x)<.018&&Math.abs(p.y-rearStation.y)<.018&&active(rearStation,build))return rearStation;return stations.find(s=>active(s,build)&&p.zone==='floor'&&Math.abs(p.x-s.x)<.012&&Math.abs(p.y-s.y)<.013)||null;}
- function tip(kind,index){const a=cf75Tips[key+'-'+kind];return a?.[Math.max(0,Math.min(a.length-1,index))]||null;}
+ const tips210=[[65.68,98.86],[63.32,100.94],[60.95,103.02],[58.59,105.1],[54.6,101.81],[50.6,98.52],[46.6,95.23],[42.87,85.87],[39.14,76.51],[35.41,67.16],[36.2,66.31],[37.0,65.46],[37.8,64.61],[37.22,63.93],[36.64,63.25],[36.06,62.57],[36.16,61.84],[36.27,61.11],[36.37,60.38],[37.77,59.13],[39.17,57.88],[40.58,56.63],[42.12,59.49],[43.66,62.35],[45.19,65.2],[45.57,69.41],[45.95,73.62],[46.33,77.84],[48.35,85.66],[50.37,93.48],[52.38,101.31],[56.2,101.4],[60.01,101.5],[63.83,101.59]];
+ function tip(kind,index){const a=pilot210&&kind==='work'?tips210:cf75Tips[key+'-'+kind];return a?.[Math.max(0,Math.min(a.length-1,index))]||null;}
  function metal(c,x,y,w,h){const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#846146');g.addColorStop(.14,'#c49056');g.addColorStop(.32,'#332821');g.addColorStop(.72,'#745032');g.addColorStop(1,'#b27b42');return g;}
  function line(c,x,y,x2,y2,stroke,n=1){c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.strokeStyle=stroke;c.lineWidth=n;c.stroke();}
  function box(c,x,y,w,h,r=2){c.beginPath();c.roundRect(x,y,w,h,r);}
@@ -230,7 +231,7 @@ function cf75PlantDetail(pane,actor,key,room,placements){
  function fitting(c,x,y,w,h){
   c.shadowColor='#080a0990';c.shadowBlur=1.5;c.shadowOffsetX=1;c.shadowOffsetY=1.4;box(c,x,y,w,h,2);c.fillStyle=metal(c,x,y,w,h);c.fill();c.shadowBlur=0;c.shadowOffsetX=0;c.shadowOffsetY=0;box(c,x+2,y+2,w-4,h-4,1);c.fillStyle='#192121';c.fill();c.strokeStyle='#a4774d';c.lineWidth=.85;c.stroke();line(c,x+3,y+3,x+w-3,y+3,'#d4a36a',.6);
  }
- const spec=cf79Manifest[key].contacts;
+ const nativeSpec=cf79Manifest[key].contacts;const spec=pilot210?{...nativeSpec,work:{...nativeSpec.work,first:9,last:21,check:16,track:tips210.slice(9,22),brace:[]}}:nativeSpec;
  function bounds(points,pad=5){let xs=points.map(t=>t[0]),ys=points.map(t=>t[1]),x=Math.min(...xs)-pad,y=Math.min(...ys)-pad;return[x,y,Math.max(14,Math.max(...xs)-x+pad),Math.max(14,Math.max(...ys)-y+pad)];}
  function groove(c,track){c.beginPath();for(let i=0;i<track.length;i++){let p=track[i];i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]);}c.lineCap='round';c.lineJoin='round';c.strokeStyle='#7a5a38';c.lineWidth=7;c.stroke();c.strokeStyle='#131b1c';c.lineWidth=4.4;c.stroke();c.strokeStyle='#b88d55';c.lineWidth=.65;c.stroke();}
  function brace(c,pts){if(!pts?.length)return;const x=pts.reduce((a,t)=>a+t[0],0)/pts.length,lo=Math.min(...pts.map(t=>t[1])),hi=Math.max(...pts.map(t=>t[1]));c.lineCap='round';line(c,x,lo-3,x,hi+3,'#24190f',5.5);line(c,x-.7,lo-3,x-.7,hi+3,'#b18550',3);line(c,x-1.6,lo-2,x-1.6,hi+2,'#d4a971',.7);screw(c,x,lo-3,1.4);screw(c,x,hi+3,1.4);}
@@ -275,17 +276,18 @@ function cf75PlantDetail(pane,actor,key,room,placements){
 
 function makeCentraleResident(dialog,pane,conf){
  const [id,room,key,name,line]=conf,doc=pane.ownerDocument,win=doc.defaultView,isCredits=room==='crediti';
- const cf209Mira=key==='mira'&&(()=>{try{return new URLSearchParams(win.top.location.search).get('r209')==='1';}catch{return false;}})();
+ const cf210Mira=isCredits&&key==='mira'&&(()=>{try{return new URLSearchParams(win.top.location.search).get('r210')==='1';}catch{return false;}})();
+ const cf209Mira=!cf210Mira&&key==='mira'&&(()=>{try{return new URLSearchParams(win.top.location.search).get('r209')==='1';}catch{return false;}})();
  const reduced=win.matchMedia('(prefers-reduced-motion: reduce)');
  const actor=el(doc,'div','cf68-worker-layer');
  actor.dataset.zone='floor';actor.hidden=true;
- pane.dataset.cf68='1';if(cf209Mira)pane.dataset.cf209='rive-illustrated-native';
+ pane.dataset.cf68='1';if(cf210Mira)pane.dataset.cf210='drawn-cels-native-deposit';if(cf209Mira)pane.dataset.cf209='rive-illustrated-native';
  const shadow=el(doc,'span','cf68-shadow'),button=el(doc,'button','cf68-worker');
  button.type='button';button.title=name;button.setAttribute('aria-label',name+', addetto ai depositi');button.setAttribute('aria-expanded','false');
- const imgURLs=Array.from({length:9},(_,i)=>cf209Mira?abs('arte/cf209/mira-idle-still.webp'):cf68Asset(key+'-'+i));
+ const imgURLs=Array.from({length:9},(_,i)=>cf210Mira?abs('arte/cf210/mira-idle.webp'):cf209Mira?abs('arte/cf209/mira-idle-still.webp'):cf68Asset(key+'-'+i));
  const sprites=imgURLs.map(src=>{const im=el(doc,'img','cf68-worker-frame');im.src=src;im.alt='';im.draggable=false;im.hidden=true;return im;});
  button.append(...sprites);actor.append(shadow,button);pane.insertBefore(actor,pane.querySelector('.fc-prop')||null);
- const detail=cf75PlantDetail(pane,actor,key,room,cf68Placements[room]);
+ const detail=cf75PlantDetail(pane,actor,key,room,cf68Placements[room],cf210Mira);
  // Each of the original painted props remains the real production module.
  // The lower section of the *next* module is visible only while its native
  // construction timer is running; it has no state/economy of its own.
@@ -307,7 +309,7 @@ function makeCentraleResident(dialog,pane,conf){
  }
  const bubble=el(doc,'section','vt-resident-layer vt-centrale-dialogue');bubble.hidden=true;bubble.dataset.crew=id;bubble.setAttribute('aria-label','Dialogo con '+name);
  const sheet=el(doc,'div','vt-resident-speech'),copy=el(doc,'div','vt-resident-copy'),quote=el(doc,'p','',line),done=el(doc,'button','vt-resident-next jade-key','Continua');
- const portrait=el(doc,'img','vt-resident-portrait');portrait.src=cf209Mira?abs('arte/cf209/mira-portrait.webp'):cf68Asset(key+'-portrait');portrait.alt='';
+ const portrait=el(doc,'img','vt-resident-portrait');portrait.src=cf210Mira?abs('arte/cf209/mira-portrait.webp'):cf209Mira?abs('arte/cf209/mira-portrait.webp'):cf68Asset(key+'-portrait');portrait.alt='';
  quote.setAttribute('aria-live','polite');done.type='button';copy.append(el(doc,'h3','',name),quote,done);sheet.append(portrait,copy);bubble.append(sheet);dialog.append(bubble);
 
  const px=(x,y,h,zone='floor',dir=-1,visible=true)=>({x,y,h,zone,dir,visible});
@@ -392,7 +394,9 @@ function makeCentraleResident(dialog,pane,conf){
   if(required){e.required=true;e.used=++atlasUse;}else if(e.bytesOnly&&!bytesOnly)e.used=++atlasUse;if(required||!bytesOnly)e.bytesOnly=false;
   trim79(tag);pump79();return e;
  }
- const frames79=[];ensure79('idle-2',0,true);
+ const frames79=[];if(!cf210Mira)ensure79('idle-2',0,true);
+ const pilotAtlas=cf210Mira?new win.Image():null;if(pilotAtlas)pilotAtlas.src=abs('arte/cf210/mira-deposit.webp');
+ const pilotOrder=[0,0,0,0,...Array.from({length:13},(_,i)=>i),12,12,12,12,...Array.from({length:9},(_,i)=>13+i),21,21,21,21,...Array.from({length:12},(_,i)=>22+i),33,33,33,0,0];
  function atlasName79(kind,face=facing){if(kind.startsWith('turn-'))return kind;if(kind==='walk')return 'walk-'+face;if(kind==='push'&&face===2)return 'push-3';if(kind==='cart-release')return 'cart-release';if(['work','tool','kneel','lower','rise'].includes(kind))return kind;if(kind==='idle'||kind.startsWith('reach-')||kind.startsWith('release-'))return 'idle-'+face;return null;}
  function prefetchCartRelease79(from,to,distance,bytesOnly=false){
   const r=pane.getBoundingClientRect(),steps=r79Motion.types['push-3']?.count||48;
@@ -497,6 +501,11 @@ function micro80(kind,phase){
    return true;
  }
  function displayPose(frame,dir,kind,phase){
+  if(cf210Mira&&pilotAtlas?.complete&&pilotAtlas.naturalWidth){
+   const idx=kind==='work'?pilotOrder[Math.min(pilotOrder.length-1,Math.floor(Math.min(.999,Math.max(0,phase??0))*pilotOrder.length))]:0;
+   if(denseKey!==kind||denseIndex!==idx||dense.hidden){ctx.clearRect(0,0,dense.width,dense.height);ctx.drawImage(pilotAtlas,(idx%6)*320,Math.floor(idx/6)*384,320,384,0,0,dense.width,dense.height);for(const q of sprites)q.hidden=true;dense.hidden=false;denseKey=kind||'idle';denseIndex=idx;button.dataset.frame='r210:'+kind+':'+idx;}
+   button.style.setProperty('--cf68-flip','1');lastPose=frame;pane.dataset.cf79Facing='3';pane.dataset.cf79Direction='back-left';return;
+  }
   if(render79(kind||'idle',phase??0)){lastPose=frame;return;}
   if(renderDense(kind||"idle",phase===undefined?0:phase,phase===undefined)){lastPose=frame;}
   else {
@@ -512,7 +521,7 @@ function micro80(kind,phase){
  function paint(frame,kind,phase){
   if(cf75ActionKinds.has(kind)&&!detail.target(p,build)){kind='idle';frame=0;phase=0;}
   const show=p.visible&&active;
-  if(show){const selected=selection79(kind,phase??0);if(selected&&!ensure79(selected.name,selected.i,true)?.ready){pageWait=true;return false;}}
+  if(show&&!cf210Mira){const selected=selection79(kind,phase??0);if(selected&&!ensure79(selected.name,selected.i,true)?.ready){pageWait=true;return false;}}
   pageWait=false;
   actor.hidden=!show;actor.dataset.zone=p.zone;actor.dataset.action=kind;
   actor.style.zIndex=p.zone==='upper'?'3':p.zone==='rear'?'0':kind==='push'?'5':'4';
@@ -618,11 +627,13 @@ function micro80(kind,phase){
  function installRoute(steps,nextMode){route=steps;segment=null;previous=0;mode=nextMode;workAge=0;}
  function beginRoutine(){
   build=null;main=primary();delete pane.dataset.cf68BuildSlot;
+  if(cf210Mira){p={...main};facing=3;installRoute([hold(2200,'work'),hold(1550,'idle')],'deposito');return;}
   const rise=!isCredits&&['kneel','lower'].includes(pane.dataset.cf68Action)?[hold(workTime('rise'),'rise')]:[];
   installRoute([...rise,...(isCredits?normalCredit():normalEnergy())],'deposito');
  }
  function construct(slot){
   build=slot;pane.dataset.cf68BuildSlot=String(slot);
+  if(cf210Mira){p=px(cf68Placements[room][slot][0]+.096,.758,.148,'floor',-1);facing=3;installRoute([hold(2200,'work'),hold(1550,'idle')],'costruzione');return;}
   const x=cf68Placements[room][slot][0];
   const target=isCredits?px(Math.min(.930,x+.096),.758,.148,'floor',-1):px(Math.min(.923,x+.095),.676,.140,'floor',-1);
   const rise=!isCredits&&['kneel','lower'].includes(pane.dataset.cf68Action)?[hold(workTime('rise'),'rise')]:[];
@@ -630,6 +641,7 @@ function micro80(kind,phase){
  }
  function setupEntry(){
   main=primary();facing=2;
+  if(cf210Mira){p={...main};facing=3;cart={x:.626,y:.790,h:.082,dir:-1};beginRoutine();if(!modeSeen(id))setSpeech(true);return;}
   if(isCredits){ensure79('push-3',0);ensure79('push-3',16);ensure79('push-3',32,false,true);ensure79('turn-minus-2',0);}
   else{ensure79('work',0);ensure79('work',16);ensure79('turn-plus-2',0);}
 
@@ -650,7 +662,7 @@ function micro80(kind,phase){
  }
  const ease=(t,s)=>{if(!s||s.kind!=='walk'&&s.kind!=='push')return t;const a=s.accel?.12:0,b=s.decel?.12:0,v=1/(1-(a+b)/2);if(a&&t<a)return v*t*t/(2*a);if(b&&t>1-b)return 1-v*(1-t)*(1-t)/(2*b);return v*(t-a/2);};
  function startNext(){
-  if(!route.length){if(build!==null){route=buildCycle();}else{beginRoutine();}}
+  if(!route.length){if(build!==null){route=cf210Mira?[hold(2200,'work'),hold(1550,'idle')]:buildCycle();}else{beginRoutine();}}
   const n=route.shift();if(n.snap){p={...n.snap};if(!p.visible)facing=p.dir===1?6:2;}
   const to=n.to?{...n.to}:{...p},motion=n.kind==='walk'||n.kind==='push';const desired=motion?heading(p,to,n.kind):cf75ActionKinds.has(n.kind)?3:facing;
   if(desired!==facing&&p.visible&&n.kind!=='transit'){
@@ -707,7 +719,7 @@ function micro80(kind,phase){
     painted=paint(frameFor(kind,gaitAge),kind,gaitDistance/r74Stride);
    }else{lastGait='';
     painted=paint(frameFor(kind,segment.age),kind,cf75PoseTime(kind,segment.age,segment.duration));}
-   if(!painted){({segment,p,workAge,gaitAge,gaitDistance,lastGait,lastGaitDir,pendingGaitPhase}=snapshot);previous=ts;frameDebt=0;pane.dataset.cf80Waiting='true';raf=win.requestAnimationFrame(tick);return;}delete pane.dataset.cf80Waiting;warmNext79();
+   if(!painted){({segment,p,workAge,gaitAge,gaitDistance,lastGait,lastGaitDir,pendingGaitPhase}=snapshot);previous=ts;frameDebt=0;pane.dataset.cf80Waiting='true';raf=win.requestAnimationFrame(tick);return;}delete pane.dataset.cf80Waiting;if(!cf210Mira)warmNext79();
    if(t>=1){p={...b};if(segment.desired!==undefined){facing=segment.desired;pendingGaitPhase=segment.startPhase||0;nextAfterTurn=true;p.dir=[5,6,7].includes(facing)?1:-1;}segment=null;}
   }
   raf=win.requestAnimationFrame(tick);
@@ -727,7 +739,7 @@ function micro80(kind,phase){
   if(speaking)bubble.hidden=false;
   if(ready){if(!started){started=true;setupEntry();}paint(lastPose<0?0:lastPose,'idle');raf=win.requestAnimationFrame(tick);}
  }
- Promise.all(images.map(im=>im.decode())).then(()=>{
+ Promise.all([...images,...(pilotAtlas?[pilotAtlas]:[])].map(im=>im.decode())).then(()=>{
   if(dead)return;ready=true;
   if(active){started=true;setupEntry();paint(0,'idle');raf=win.requestAnimationFrame(tick);}
  }).catch(()=>{
