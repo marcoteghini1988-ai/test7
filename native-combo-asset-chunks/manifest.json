@@ -1,0 +1,237 @@
+{
+  "archive_sha256": "abc093c24a00b57c6859f5acd943bcffd4431926c0013cad21789204ab054025",
+  "archive_bytes": 48171315,
+  "asset_bytes": 47995797,
+  "chunks": [
+    {
+      "file": "chunk-000.b64",
+      "bytes": 1048576,
+      "sha256": "eaf2a6ca98c3eb56fa2c502aca2f53b9f723175194be206fe347af9a2b37feb2"
+    },
+    {
+      "file": "chunk-001.b64",
+      "bytes": 1048576,
+      "sha256": "b1fc23cec22a173536dc68136be686ede3caa30199229f7da1eabc85ffa8850c"
+    },
+    {
+      "file": "chunk-002.b64",
+      "bytes": 1048576,
+      "sha256": "d17a7c1ca07460b95dca0f608f3c2ccd4a49b94ba5f0d0d66b0156e121c7d906"
+    },
+    {
+      "file": "chunk-003.b64",
+      "bytes": 1048576,
+      "sha256": "ed83c98f672915cc53b2756d8135ab566fe7ef07134a9cc944abf87ba9e68e98"
+    },
+    {
+      "file": "chunk-004.b64",
+      "bytes": 1048576,
+      "sha256": "1e4c9bbdc75c32f909eced4ea0a45ddd843453c0a6d4c63769e6d016ab71e6d7"
+    },
+    {
+      "file": "chunk-005.b64",
+      "bytes": 1048576,
+      "sha256": "fa96c38c9a60fd978bc23e70cdcea4a7907a8091cb098be05e228612ae250a54"
+    },
+    {
+      "file": "chunk-006.b64",
+      "bytes": 1048576,
+      "sha256": "3fe0aa867acf92acef163ec8e74a2334078b74e53752d72607f00652ed3b1f61"
+    },
+    {
+      "file": "chunk-007.b64",
+      "bytes": 1048576,
+      "sha256": "c6dbfe1741ab3ecf654f513dbd171b24695f9eda912767ba1b9a9c6f88407ec8"
+    },
+    {
+      "file": "chunk-008.b64",
+      "bytes": 1048576,
+      "sha256": "b86e93916d036cf990c2e3309313fa8ddf3e1e464f3b7e09a90a6c299e66ca8a"
+    },
+    {
+      "file": "chunk-009.b64",
+      "bytes": 1048576,
+      "sha256": "ecfc9ba2efd19fe98390342cc42a4bd4362c0c196aad39813da3d22546cd9dab"
+    },
+    {
+      "file": "chunk-010.b64",
+      "bytes": 1048576,
+      "sha256": "82a917661c4b7b1eceab57446b3b5662595e67e98f055bcf1d00984a04dc3493"
+    },
+    {
+      "file": "chunk-011.b64",
+      "bytes": 1048576,
+      "sha256": "dbaf78cbdda9558708ed01c7b00cbd8f2283067e8d03d4d8b201bcf5b82aa29f"
+    },
+    {
+      "file": "chunk-012.b64",
+      "bytes": 1048576,
+      "sha256": "2f95d3d16842538ba96538e50d2b6b0b6b7f60eda0b8d7aee43a807d0e0f2204"
+    },
+    {
+      "file": "chunk-013.b64",
+      "bytes": 1048576,
+      "sha256": "dd4225e86195cd4c3669d8f25a503195d9c0e68f66b0157ce47f5cd73f0c1306"
+    },
+    {
+      "file": "chunk-014.b64",
+      "bytes": 1048576,
+      "sha256": "72ac989631d5bb2e4376fdac3a554d1f63ff9705dc215d69c28b7e2e4daef4d5"
+    },
+    {
+      "file": "chunk-015.b64",
+      "bytes": 1048576,
+      "sha256": "818f89fa33f75480d66c2efa66f664d49c0251ec4ed43e3143c1c4b424fe6caf"
+    },
+    {
+      "file": "chunk-016.b64",
+      "bytes": 1048576,
+      "sha256": "e07a088824601ba284d182c12ca78d93ed01ffd0d3b4922124867bf6e04e307c"
+    },
+    {
+      "file": "chunk-017.b64",
+      "bytes": 1048576,
+      "sha256": "04366eb4197aa837a634f338fc39bee9842acc9e97ca38fbb5037b11fdb4d961"
+    },
+    {
+      "file": "chunk-018.b64",
+      "bytes": 1048576,
+      "sha256": "ee1917221469c05b780f456972cf164a1d72f1dc06dee3c0d9e7fc65a1be1a60"
+    },
+    {
+      "file": "chunk-019.b64",
+      "bytes": 1048576,
+      "sha256": "7e121c8a3a89a52c4aefed8bf1a8ce99911aa11c5dda92963f1f58659ca90a1c"
+    },
+    {
+      "file": "chunk-020.b64",
+      "bytes": 1048576,
+      "sha256": "2b08a87f6c9ebd740f3e4ef0ba50f7ae1cfd8e65201c2add4fd611bcadb61089"
+    },
+    {
+      "file": "chunk-021.b64",
+      "bytes": 1048576,
+      "sha256": "de382ab14f3a5a42faaec98d45c36834ff683d64b34471b03463278e0327bead"
+    },
+    {
+      "file": "chunk-022.b64",
+      "bytes": 1048576,
+      "sha256": "ed1550eab3807607e7c90d7d29cd58dd88b6d170ae03fa30e75342381df5964c"
+    },
+    {
+      "file": "chunk-023.b64",
+      "bytes": 1048576,
+      "sha256": "4260fe9e65530b65070dc84c033b9af47598543380b6aeb6e342f19887be09bd"
+    },
+    {
+      "file": "chunk-024.b64",
+      "bytes": 1048576,
+      "sha256": "da24fcf5f9cb9d17eaaf5200243c75aa35a65aa2a39c39c5a3629b4cb65503fb"
+    },
+    {
+      "file": "chunk-025.b64",
+      "bytes": 1048576,
+      "sha256": "3e89d1f542e6f07934672ac911765087a8a621f49d49bdfb5a93f3beddce9fab"
+    },
+    {
+      "file": "chunk-026.b64",
+      "bytes": 1048576,
+      "sha256": "54fa650c009ab9afb0d885bf142213aa8f9c69c27814dd2ea469daea87182e2a"
+    },
+    {
+      "file": "chunk-027.b64",
+      "bytes": 1048576,
+      "sha256": "8533a7d1f578018aba1248da6f9790fc6945d8e22b66b7e27f49a3d2088d1c47"
+    },
+    {
+      "file": "chunk-028.b64",
+      "bytes": 1048576,
+      "sha256": "5559ae5fc606b259437f4a3e8621eb3179f1491fe06969d427f878dbc55c3566"
+    },
+    {
+      "file": "chunk-029.b64",
+      "bytes": 1048576,
+      "sha256": "fcbe082cd496378ec7192ce8db2df24b1e297b1706f8fe4c33aa8fb85da610d5"
+    },
+    {
+      "file": "chunk-030.b64",
+      "bytes": 1048576,
+      "sha256": "d42740368e243d31fbed8138ba895005fe21959376cda57a11c85de420b0218a"
+    },
+    {
+      "file": "chunk-031.b64",
+      "bytes": 1048576,
+      "sha256": "7af5a51d6f8128a41b7154ae7f14a4c6ff7eb4a775d3ec982376c39d4cf81d54"
+    },
+    {
+      "file": "chunk-032.b64",
+      "bytes": 1048576,
+      "sha256": "f3761ace621c3686925393efc3c1f792770202c607cc4b74e4776e6d63714e7b"
+    },
+    {
+      "file": "chunk-033.b64",
+      "bytes": 1048576,
+      "sha256": "ab7e175bc14dc63e52626146be3a7ffbd9fc1e2157413179ff9d0df748caaaf1"
+    },
+    {
+      "file": "chunk-034.b64",
+      "bytes": 1048576,
+      "sha256": "5854f0e6a6eb9e64de1936ef22285024878b9a81de55bf4db5dae723e6cc8b50"
+    },
+    {
+      "file": "chunk-035.b64",
+      "bytes": 1048576,
+      "sha256": "cd50d2c6605880c895979357630b25a21caea1d3605e8f79112432b333f50eeb"
+    },
+    {
+      "file": "chunk-036.b64",
+      "bytes": 1048576,
+      "sha256": "d9cd919436c4b5f22d9ec00862f6bcdd3a0c056ec05bf863a30c64cf7bd45aba"
+    },
+    {
+      "file": "chunk-037.b64",
+      "bytes": 1048576,
+      "sha256": "7cd6b7032d78012c14fb5241c49df264cb005e380e62f26cb5a09ba998b4d4d1"
+    },
+    {
+      "file": "chunk-038.b64",
+      "bytes": 1048576,
+      "sha256": "d88aa1c50fe85a21515f230ec95a0070ac537ce01911a6c3b0bf495f59e49797"
+    },
+    {
+      "file": "chunk-039.b64",
+      "bytes": 1048576,
+      "sha256": "38564154c21e7b09f90d37e1f2758fa370e8b876ca84e098aa1f9fe81095b7c2"
+    },
+    {
+      "file": "chunk-040.b64",
+      "bytes": 1048576,
+      "sha256": "0d54c0dd702c841da8ba316fba082aa100e2382acf93e6056eba72a06619b785"
+    },
+    {
+      "file": "chunk-041.b64",
+      "bytes": 1048576,
+      "sha256": "28a3694ef67cb52035ecc462f80b4d7e41d0c38a270b6559ff95ae592e3675a5"
+    },
+    {
+      "file": "chunk-042.b64",
+      "bytes": 1048576,
+      "sha256": "ed842e05ea4fa677de29c58fdaec3059fa5b652ed84b069356da6254ab56fb0d"
+    },
+    {
+      "file": "chunk-043.b64",
+      "bytes": 1048576,
+      "sha256": "e222aad2bfa3a4f714be81909c93fc84c6ecca2ec5070cb3758e896a9cb829c8"
+    },
+    {
+      "file": "chunk-044.b64",
+      "bytes": 1048576,
+      "sha256": "30dec430d5fb9a2c002f81b6c1888b0132c40b3579fa21bd3f7127ef8bbe40a0"
+    },
+    {
+      "file": "chunk-045.b64",
+      "bytes": 985395,
+      "sha256": "d041aa6ef9b20079d6892ae095a6bc8e0996ad46f134c3f79b2628167bd9f7b7"
+    }
+  ]
+}
