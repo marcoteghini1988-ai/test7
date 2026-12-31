@@ -473,12 +473,12 @@
     {
       "id": "production",
       "name": "Centrale di sottosuolo",
-      "x": 82.0,
-      "y": 40.8,
+      "x": 83.0,
+      "y": 41.05,
       "w": 37.09756097560975,
       "h": 15.113300492610836,
-      "art": "art/r180-earth/grounded-r223/production-ruin.webp",
-      "restoredArt": "art/r180-earth/grounded-r223/production-1.webp",
+      "art": "art/r180-earth/grounded-r226-central/production-ruin.webp",
+      "restoredArt": "art/r180-earth/grounded-r226-central/production-1.webp",
       "description": "I tre scambiatori seguono la vena calda. La centrale produce energia e crediti Terra.",
       "volume": {
         "w": 819,
@@ -486,17 +486,17 @@
         "states": {
           "1": [
             {
-              "src": "art/r180-earth/grounded-r223/production-1-contact.webp",
-              "x": 32,
-              "y": 627,
-              "w": 578,
-              "h": 52,
+              "src": "art/r180-earth/grounded-r226-central/production-1-contact.webp",
+              "x": 65,
+              "y": 585,
+              "w": 662,
+              "h": 102,
               "z": 0,
               "ground": true
             },
             {
               "src": "art/r180-earth/grounded-r223/production-1-upper.webp",
-              "x": 145,
+              "x": 185,
               "y": 189,
               "w": 420,
               "h": 220,
@@ -504,7 +504,7 @@
             },
             {
               "src": "art/r180-earth/grounded-r223/production-1-entry.webp",
-              "x": 51,
+              "x": 91,
               "y": 409,
               "w": 603,
               "h": 239,
@@ -513,17 +513,17 @@
           ],
           "2": [
             {
-              "src": "art/r180-earth/grounded-r223/production-2-contact.webp",
-              "x": 32,
-              "y": 627,
-              "w": 603,
-              "h": 52,
+              "src": "art/r180-earth/grounded-r226-central/production-2-contact.webp",
+              "x": 41,
+              "y": 579,
+              "w": 742,
+              "h": 108,
               "z": 0,
               "ground": true
             },
             {
               "src": "art/r180-earth/grounded-r223/production-2-upper.webp",
-              "x": 143,
+              "x": 159,
               "y": 190,
               "w": 565,
               "h": 220,
@@ -531,7 +531,7 @@
             },
             {
               "src": "art/r180-earth/grounded-r223/production-2-entry.webp",
-              "x": 51,
+              "x": 67,
               "y": 410,
               "w": 683,
               "h": 238,
@@ -540,11 +540,11 @@
           ],
           "3": [
             {
-              "src": "art/r180-earth/grounded-r223/production-3-contact.webp",
-              "x": 32,
-              "y": 627,
-              "w": 601,
-              "h": 52,
+              "src": "art/r180-earth/grounded-r226-central/production-3-contact.webp",
+              "x": 25,
+              "y": 577,
+              "w": 774,
+              "h": 110,
               "z": 0,
               "ground": true
             },
@@ -567,11 +567,11 @@
           ],
           "4": [
             {
-              "src": "art/r180-earth/grounded-r223/production-4-contact.webp",
-              "x": 32,
-              "y": 627,
-              "w": 623,
-              "h": 52,
+              "src": "art/r180-earth/grounded-r226-central/production-4-contact.webp",
+              "x": 25,
+              "y": 579,
+              "w": 776,
+              "h": 109,
               "z": 0,
               "ground": true
             },
@@ -594,17 +594,17 @@
           ],
           "ruin": [
             {
-              "src": "art/r180-earth/grounded-r223/production-ruin-contact.webp",
-              "x": 33,
-              "y": 627,
-              "w": 603,
-              "h": 52,
+              "src": "art/r180-earth/grounded-r226-central/production-ruin-contact.webp",
+              "x": 15,
+              "y": 576,
+              "w": 780,
+              "h": 111,
               "z": 0,
               "ground": true
             },
             {
               "src": "art/r180-earth/grounded-r223/production-ruin-upper.webp",
-              "x": 269,
+              "x": 259,
               "y": 53,
               "w": 490,
               "h": 286,
@@ -612,7 +612,7 @@
             },
             {
               "src": "art/r180-earth/grounded-r223/production-ruin-entry.webp",
-              "x": 51,
+              "x": 41,
               "y": 339,
               "w": 740,
               "h": 309,
