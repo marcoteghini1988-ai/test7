@@ -8,7 +8,7 @@ export async function makeMira(doc){
  // No per-frame generative pictures, deformation scaling, or old sprite fallback.
  const canvas=doc.createElement('canvas'),renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:false,powerPreference:'high-performance'});
  renderer.setPixelRatio(1);renderer.setSize(320,384,false);renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
- const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-.84,.84,1.008,-1.008,.1,20);camera.position.set(0,1.84,6);camera.lookAt(0,.97,0);camera.updateProjectionMatrix();
+ const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-.84,.84,1.008,-1.008,.1,20);camera.position.set(0,1.84,6);camera.lookAt(0,.97,0);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
  const hemi=new THREE.HemisphereLight(0xffead5,0x737882,2.1);scene.add(hemi);const key=new THREE.DirectionalLight(0xffede0,3.0);key.position.set(-2.2,3.8,4);scene.add(key);const fill=new THREE.DirectionalLight(0xd0e9fb,.95);fill.position.set(3.2,1.8,1.5);scene.add(fill);const rim=new THREE.DirectionalLight(0xffdba7,1.2);rim.position.set(2.4,4,-3);scene.add(rim);
  const parts=await Promise.all(Array.from({length:12},async(_,i)=>{const u=new URL('mira-hd9-'+String(i).padStart(2,'0')+'.bin',import.meta.url);const r=await fetch(u,{cache:'force-cache'});if(!r.ok)throw Error('Mira asset '+i+': '+r.status);return r.arrayBuffer()}));
  const unpacked=await new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
