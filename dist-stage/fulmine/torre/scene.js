@@ -254,6 +254,22 @@ function saveTowerTrialWin(i){
 
 function open({onClose}={}){
  if(session?.isConnected)return false;
+// Insert immediately after if(session?.isConnected)return false; in FulmineTorre.open({onClose}={}).
+// Opt-in only: normal tower (and all reward logic) remains unchanged.
+if(window.__eclissiStageStorage===true && [location.search,(()=>{try{return window.top.location.search}catch{return ''}})()].some(q=>new URLSearchParams(q).get('towerPOV')==='1')){
+ const layer=document.createElement('dialog');
+ Object.assign(layer.style,{position:'fixed',width:'100vw',height:'100dvh',maxWidth:'none',maxHeight:'none',inset:'0',padding:'0',border:'0',margin:'0',background:'#17120f',overflow:'hidden',zIndex:'12000'});
+ const frame=document.createElement('iframe');
+ frame.title="Torre d'osservazione, collaudo salita in prima persona";
+ frame.src=new URL('pov-r243/index.html',base);
+ frame.style.cssText='display:block;width:100%;height:100%;border:0';
+ const x=document.createElement('button');x.textContent=String.fromCodePoint(0x2190);x.id='tower-pov-close';x.setAttribute('aria-label','Torna alla citt'+String.fromCodePoint(0xe0));x.style.cssText='position:absolute;left:8px;top:8px;z-index:5;width:34px;height:34px;border:1px solid #97734a;color:#fff4d6;background:#17120dcc;border-radius:4px';
+ session=layer;app.dataset.torreInterno='aperto';app.dispatchEvent(new Event('fulmine:presenza'));
+ const close=()=>{if(!layer.isConnected)return;layer.close();layer.remove();if(session===layer)session=null;delete app.dataset.torreInterno;app.dispatchEvent(new Event('fulmine:presenza'));onClose?.()};
+ layer.addEventListener('cancel',e=>{e.preventDefault();close()});x.addEventListener('click',close);
+ layer.append(frame,x);document.body.append(layer);layer.showModal();return true;
+}
+
  const approvedTowerTrial=window.__eclissiStageStorage===true,trialWins=towerTrialWins();
  const readerNeedsReplay=approvedTowerTrial&&trialWins.includes(0)&&!readerMotionSeen();
  const el=create('dialog','tf-room');el.setAttribute('aria-label','Torre d’osservazione di Fulmine');
