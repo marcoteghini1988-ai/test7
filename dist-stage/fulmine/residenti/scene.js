@@ -290,7 +290,7 @@ function makeCentraleResident(dialog,pane,conf){
  const reduced=win.matchMedia('(prefers-reduced-motion: reduce)');
  const actor=el(doc,'div','cf68-worker-layer');
  actor.dataset.zone='floor';actor.hidden=true;
- pane.dataset.cf68='1';if(cf225Mira)pane.dataset.cf225='hd-anatomical-mobile-lod',pane.dataset.cf228='measured-stride-gpu-compositor',pane.dataset.cf229='actual-sole-heel-ball-footplant-depth-cadence',pane.dataset.cf231='rokoko-capture-phase-matched-inertial-graph';if(cf211Mira)pane.dataset.cf211='complete-illustrated-native-route';if(cf212Mira)pane.dataset.cf212='synfig-fixed-art-lever-30fps';if(cf213Mira)pane.dataset.cf213='synfig-60-cel-gait-performance';if(cf214Mira)pane.dataset.cf214='synfig-heel-toe-contact';if(cf215Mira)pane.dataset.cf215='synfig-coordinated-transitions';if(cf210Mira)pane.dataset.cf210='drawn-cels-native-deposit';if(cf209Mira)pane.dataset.cf209='rive-illustrated-native';
+ pane.dataset.cf68='1';if(cf225Mira)pane.dataset.cf225='hd-anatomical-mobile-lod',pane.dataset.cf228='measured-stride-gpu-compositor',pane.dataset.cf229='actual-sole-heel-ball-footplant-depth-cadence',pane.dataset.cf231='rokoko-capture-phase-matched-inertial-graph',pane.dataset.cf233='native-continuous-floor-path-recorded-walkspline';if(cf211Mira)pane.dataset.cf211='complete-illustrated-native-route';if(cf212Mira)pane.dataset.cf212='synfig-fixed-art-lever-30fps';if(cf213Mira)pane.dataset.cf213='synfig-60-cel-gait-performance';if(cf214Mira)pane.dataset.cf214='synfig-heel-toe-contact';if(cf215Mira)pane.dataset.cf215='synfig-coordinated-transitions';if(cf210Mira)pane.dataset.cf210='drawn-cels-native-deposit';if(cf209Mira)pane.dataset.cf209='rive-illustrated-native';
  const shadow=el(doc,'span','cf68-shadow'),button=el(doc,'button','cf68-worker');
  button.type='button';button.title=name;button.setAttribute('aria-label',name+', addetto ai depositi');button.setAttribute('aria-expanded','false');
  const imgURLs=Array.from({length:9},(_,i)=>cf225Mira?abs('arte/cf225/mira-portrait.webp'):(cf210Mira||cf211Mira)?abs('arte/cf210/mira-idle.webp'):cf209Mira?abs('arte/cf209/mira-idle-still.webp'):cf68Asset(key+'-'+i));
@@ -339,7 +339,7 @@ function makeCentraleResident(dialog,pane,conf){
  let dense=el(doc,'canvas','cf68-worker-frame cf71-dense');
  dense.width=cf213Mira?320:480;dense.height=cf213Mira?384:576;dense.hidden=true;dense.setAttribute('aria-hidden','true');
  button.append(dense);const ctx=dense.getContext('2d',{alpha:true});
- let denseKey='',denseIndex=-1,gaitDistance=0,motionKind='',lastNormalIndex=0,change=null;
+ let denseKey='',denseIndex=-1,gaitDistance=0,nativeWalkPhase=0,motionKind='',lastNormalIndex=0,change=null;
  for(const type of types)atlas.set(type,null);const atlasImages=[];function legacy(name){if(!atlas.has(name))return null;let im=atlas.get(name);if(!im){im=new win.Image();im.src=abs('arte/cf74/'+key+'-'+name+'.webp');atlas.set(name,im);}return im;}
 
  // R79: complete real work capture; eight true directions; captured pivot before movement.
@@ -429,7 +429,7 @@ function makeCentraleResident(dialog,pane,conf){
    // Small heading corrections use continuous path yaw; the larger changes
    // use the actual mocap pivot clip before any forward displacement.
    const last=Number.isFinite(live225.yaw)?live225.yaw:facing*Math.PI/4,delta=signedAngle(target-last);const blend=Math.min(1,(segment?.age??150)/150);
-   const val=last+delta*blend;theta=signedAngle(val-facing*Math.PI/4);live225.yaw=val;face=((Math.round(val*4/Math.PI)%8)+8)%8;
+   const val=segment?.nativePath?target:last+delta*blend;theta=signedAngle(val-facing*Math.PI/4);live225.yaw=val;face=((Math.round(val*4/Math.PI)%8)+8)%8;
   }else if(kind==='work'||kind==='tool'){face=3;live225.yaw=3*Math.PI/4;}
   else if(kind==='idle'){const val=Number.isFinite(live225.yaw)?live225.yaw:facing*Math.PI/4;theta=signedAngle(val-facing*Math.PI/4);q=((phase*.53%1)+1)%1;}
   const count=kind==='work'?151:kind==='tool'?181:kind.startsWith('turn-')?79:kind==='cart-release'?34:61;
@@ -532,7 +532,7 @@ function micro80(kind,phase){
   return null;
  }
  const newWalk213=()=>cf225Mira||cf213Mira&&[1,2,3,5,6,7].includes(facing);
- const stride213=(kind)=>cf225Mira&&['walk','push'].includes(kind)?(1.18*384/2.016)*Math.hypot(Math.sin(segment?.travelYaw??facing*Math.PI/4),.1435*Math.cos(segment?.travelYaw??facing*Math.PI/4)):kind==='walk'&&newWalk213()?220:r74Stride;
+ const stride213=(kind)=>cf225Mira&&['walk','push'].includes(kind)?((kind==='walk'?nativeWalkStride:1.18)*384/2.016)*Math.hypot(Math.sin(segment?.travelYaw??facing*Math.PI/4),.1435*Math.cos(segment?.travelYaw??facing*Math.PI/4)):kind==='walk'&&newWalk213()?220:r74Stride;
  function gaitBin80(distance){return (Math.round((((distance/stride213('walk'))%1+1)%1)*16)+16)%16;}
  function prepWalk80(segment){if(segment.kind!=='walk'||!r80Motion.types['stop-'+facing]&&!newWalk213())return;const w=cf215Mira&&newWalk213()?Math.min(225,segment.duration*.34):Math.min(145,segment.duration*.27);if(segment.accel&&(!segment.fromTurn80||newWalk213())&&segment.startBin80===undefined){const r=rect213(),a=segment.from,b=segment.to,delta=Math.hypot((a.x-b.x)*r.width,(a.y-b.y)*r.height),f=ease(w/segment.duration,segment),pixels=delta*f*384/Math.max(1,a.h*r.height);segment.startWindow80=w;segment.startBin80=gaitBin80(pixels);}
   if(segment.decel&&segment.stopBin80===undefined&&segment.age>=segment.duration-w){segment.stopStart80=segment.age;segment.stopBin80=gaitBin80(gaitDistance);ensure79('stop-'+facing,segment.stopBin80*4);}
@@ -780,13 +780,34 @@ function micro80(kind,phase){
   }
   if(isCredits&&route[0]?.kind==='push')prefetchCartRelease79(p,route[0].to,(pendingGaitPhase||0)*r74Stride,true);
  }
+ const nativeGroundDepth=.1435,nativeWalkStride=1.296465678571003,nativeWalkSeconds=1.4;
+ function floorMeters(a,b){const r=rect213(),h=Math.max(1,(a.h+b.h)*.5*r.height);return Math.hypot((b.x-a.x)*r.width,(b.y-a.y)*r.height/nativeGroundDepth)*2.016/h;}
+ const lerpPath=(a,b,t)=>({...b,x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,h:a.h+(b.h-a.h)*t});
+ function smoothNativePath(points){
+  const clean=[points[0]];for(let i=1;i<points.length;i++)if(floorMeters(clean.at(-1),points[i])>.001)clean.push(points[i]);
+  if(clean.length<2)return null;const arr=[clean[0]],append=q=>{if(floorMeters(arr.at(-1),q)>.00001)arr.push(q)};
+  for(let i=1;i<clean.length-1;i++){
+   const a=clean[i-1],b=clean[i],c=clean[i+1],d1=floorMeters(a,b),d2=floorMeters(b,c);const trim=Math.min(.57,d1*.42,d2*.42);
+   // Quadratic Bezier inside the two incoming/outgoing path segments. No
+   // corner teleport, no path through a wall, no artificial hard stop.
+   const entry=lerpPath(b,a,trim/d1),exit=lerpPath(b,c,trim/d2);append(entry);
+   for(let j=1;j<=16;j++){const t=j/16,l=lerpPath(entry,b,t),r=lerpPath(b,exit,t);append(lerpPath(l,r,t));}
+  }append(clean.at(-1));let length=0;const rows=arr.map((v,i)=>{if(i)length+=floorMeters(arr[i-1],v);return {v,s:length}});
+  return {rows,length};
+ }
+ function sampleNativePath(path,f){const s=Math.max(0,Math.min(path.length,f*path.length));const a=path.rows;let i=1;while(i<a.length-1&&a[i].s<s)i++;const d=a[i],c=a[i-1],p=lerpPath(c.v,d.v,(s-c.s)/Math.max(.000001,d.s-c.s));const r=rect213();
+  // Centered tangent smooths the tiny polygon sampling approximation. Actual
+  // yaw is the tangent in the physical floor plane, projected once by camera.
+  const get=v=>{let k=1;while(k<a.length-1&&a[k].s<v)k++;return lerpPath(a[k-1].v,a[k].v,(v-a[k-1].s)/Math.max(.000001,a[k].s-a[k-1].s));};const l=get(Math.max(0,s-.045)),h=get(Math.min(path.length,s+.045));const yaw=Math.atan2(-(h.x-l.x)*r.width,(h.y-l.y)*r.height/nativeGroundDepth);return {p,yaw,s};
+ }
  const ease=(t,s)=>{if(!s||s.kind!=='walk'&&s.kind!=='push')return t;const a=s.accel?.12:0,b=s.decel?.12:0,v=1/(1-(a+b)/2);if(a&&t<a)return v*t*t/(2*a);if(b&&t>1-b)return 1-v*(1-t)*(1-t)/(2*b);return v*(t-a/2);};
  function startNext(){
   if(!route.length){if(build!==null){route=cf210Mira?[hold(2200,'work'),hold(1550,'idle')]:buildCycle();}else{beginRoutine();}}
-  const n=route.shift();if(n.snap){p={...n.snap};if(!p.visible){facing=p.dir===1?6:2;if(cf225Mira)live225.yaw=facing*Math.PI/4;}}
-  const to=n.to?{...n.to}:{...p},motion=n.kind==='walk'||n.kind==='push';const desired=motion?heading(p,to,n.kind):cf75ActionKinds.has(n.kind)?3:facing;
+  let n=route.shift();if(n.snap){p={...n.snap};if(!p.visible){facing=p.dir===1?6:2;if(cf225Mira)live225.yaw=facing*Math.PI/4;}}
+  if(cf225Mira&&n.kind==='walk'&&n.to&&p.visible&&n.to.visible&&p.zone===n.to.zone&&!n.nativePath){const points=[{...p},{...n.to}];let duration=n.duration;while(route[0]?.kind==='walk'&&route[0].to?.zone===n.to.zone&&route[0].to?.visible&&!route[0].snap){const next=route.shift();points.push({...next.to});duration+=next.duration;}const path=smoothNativePath(points);if(path)n={...n,to:points.at(-1),duration,nativePath:path};}
+  const to=n.to?{...n.to}:{...p},motion=n.kind==='walk'||n.kind==='push';const firstYaw=n.nativePath?sampleNativePath(n.nativePath,0).yaw:undefined;const desired=motion?(Number.isFinite(firstYaw)?((Math.round(firstYaw*4/Math.PI)%8)+8)%8:heading(p,to,n.kind)):cf75ActionKinds.has(n.kind)?3:facing;
   if(cf225Mira&&p.visible&&n.kind!=='transit'&&(motion||cf75ActionKinds.has(n.kind))){
-   const rr=rect213(),targetYaw=motion?(n.kind==='push'?desired*Math.PI/4:Math.atan2(-(to.x-p.x)*rr.width,(to.y-p.y)*rr.height/.1435)):3*Math.PI/4;
+   const rr=rect213(),targetYaw=motion?(Number.isFinite(firstYaw)?firstYaw:n.kind==='push'?desired*Math.PI/4:Math.atan2(-(to.x-p.x)*rr.width,(to.y-p.y)*rr.height/.1435)):3*Math.PI/4;
    const startYaw=Number.isFinite(live225.yaw)?live225.yaw:facing*Math.PI/4,delta=signedAngle(targetYaw-startYaw),goal=Math.abs(delta)*180/Math.PI;
    if(goal>14){const sign=delta>0?'plus':'minus',curve=nativeTurnYaw[sign];let cut=curve.findIndex(a=>a>=goal-.05);if(cut<0)cut=curve.length-1;cut=Math.max(2,cut);
     // Fractional last recorded sample preserves the exact requested heading.
@@ -801,15 +822,15 @@ function micro80(kind,phase){
   }
   const dx=to.x-p.x;if(motion&&Math.abs(dx)>.001)to.dir=dx>0?1:-1;if(!motion)pendingGaitPhase=0;
   const upcoming=route[0];const continuous=upcoming?.kind===n.kind&&upcoming.to&&heading(to,upcoming.to,n.kind)===desired;
-  const rr=rect213();const travelYaw=cf225Mira&&motion?(n.kind==='push'?desired*Math.PI/4:Math.atan2(-(to.x-p.x)*rr.width,(to.y-p.y)*rr.height/.1435)):undefined;
+  const rr=rect213();const travelYaw=cf225Mira&&motion?(Number.isFinite(firstYaw)?firstYaw:n.kind==='push'?desired*Math.PI/4:Math.atan2(-(to.x-p.x)*rr.width,(to.y-p.y)*rr.height/.1435)):undefined;
   let duration=n.duration;
   if(cf225Mira&&motion&&Number.isFinite(travelYaw)&&rr.height>0){
    // Depth motion is foreshortened. Match the planted-foot cycle to actual projected distance, not a short fixed timer.
-   const projectedStride=(1.18*384/2.016)*Math.hypot(Math.sin(travelYaw),.1435*Math.cos(travelYaw));
+   const projectedStride=((n.kind==='walk'?nativeWalkStride:1.18)*384/2.016)*Math.hypot(Math.sin(travelYaw),.1435*Math.cos(travelYaw));
    const pixels=Math.hypot((to.x-p.x)*rr.width,(to.y-p.y)*rr.height)*384/Math.max(1,(p.h+to.h)*.5*rr.height);
-   const cycles=pixels/Math.max(1,projectedStride);
+   const cycles=n.nativePath?n.nativePath.length/nativeWalkStride:pixels/Math.max(1,projectedStride);
    // The acceleration peak is at most 1.14× average; 1.25s/cycle caps the peak at about 110 steps/min.
-   duration=Math.max(duration,Math.ceil(cycles*(n.kind==='push'?1350:1250)));
+   duration=Math.max(duration,Math.ceil(cycles*(n.kind==='push'?1350:nativeWalkSeconds*1000*1.14)));
    pane.dataset.cf229CycleHz=(cycles*1000/Math.max(1,duration)).toFixed(3);
    pane.dataset.cf229SegmentMs=String(Math.round(duration));
   }
@@ -840,29 +861,31 @@ function micro80(kind,phase){
   if(wasReduced){wasReduced=false;if(target===null)beginRoutine();else construct(target);}
   if(!segment)startNext();
   if(segment){
-   const snapshot={segment:{...segment},p:{...p},workAge,gaitAge,gaitDistance,lastGait,lastGaitDir,pendingGaitPhase};
+   const snapshot={segment:{...segment},p:{...p},workAge,gaitAge,gaitDistance,nativeWalkPhase,lastGait,lastGaitDir,pendingGaitPhase};
    let painted=true;
    segment.age+=dt;workAge+=dt;
    const before={...p};
    const t=Math.min(1,segment.age/segment.duration),f=ease(t,segment),a=segment.from,b=segment.to;
-   p={x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,h:a.h+(b.h-a.h)*(t*t*(3-2*t)),zone:t<.55?a.zone:b.zone,
+   const pathSample=segment.nativePath?sampleNativePath(segment.nativePath,f):null;
+   if(pathSample){p={...pathSample.p,zone:b.zone,dir:Math.sin(pathSample.yaw)<0?1:-1,visible:true};segment.travelYaw=pathSample.yaw;}else p={x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,h:a.h+(b.h-a.h)*(t*t*(3-2*t)),zone:t<.55?a.zone:b.zone,
       dir:b.dir,visible:segment.kind==='transit'?false:b.visible};
    const kind=segment.kind;
    // Work and tool animation remains attached to one contact position.
    if(kind.startsWith('turn-')){lastGait='';painted=paint(0,kind,t);}
    else if(kind==='walk'||kind==='push'){
-    if(lastGait!==kind||lastGaitDir!==p.dir){if(cf225Mira)live225.reset=true;gaitAge=0;gaitDistance=(cf225Mira?pendingGaitPhase:newWalk213()&&kind==='walk'?(cf215Mira?.15:0):pendingGaitPhase)*stride213(kind);pendingGaitPhase=0;}
+    if(lastGait!==kind||lastGaitDir!==p.dir&&!(cf225Mira&&kind==='walk')){if(cf225Mira)live225.reset=true;gaitAge=0;gaitDistance=(cf225Mira?pendingGaitPhase:newWalk213()&&kind==='walk'?(cf215Mira?.15:0):pendingGaitPhase)*stride213(kind);nativeWalkPhase=pendingGaitPhase;pendingGaitPhase=0;}
     gaitAge+=dt;lastGait=kind;lastGaitDir=p.dir;
     // The cadence is driven by actual distance, not just a timer:
     // native root-motion pixels measured from the recorded cycle = two planted strides.
     const rect=rect213();
     const length=Math.hypot((p.x-before.x)*rect.width,(p.y-before.y)*rect.height);
     gaitDistance+=length*384/Math.max(1,p.h*rect.height);prepWalk80(segment);
-    painted=paint(frameFor(kind,gaitAge),kind,gaitDistance/stride213(kind));
+    if(cf225Mira&&kind==='walk')nativeWalkPhase+=floorMeters(before,p)/nativeWalkStride;
+    painted=paint(frameFor(kind,gaitAge),kind,cf225Mira&&kind==='walk'?nativeWalkPhase:gaitDistance/stride213(kind));
    }else{lastGait='';
     painted=paint(frameFor(kind,segment.age),kind,cf75PoseTime(kind,segment.age,segment.duration));}
-   if(!painted){({segment,p,workAge,gaitAge,gaitDistance,lastGait,lastGaitDir,pendingGaitPhase}=snapshot);previous=ts;frameDebt=0;pane.dataset.cf80Waiting='true';raf=win.requestAnimationFrame(tick);return;}delete pane.dataset.cf80Waiting;if(!cf210Mira&&!cf211Mira)warmNext79();
-   if(t>=1){p={...b};if(segment.desired!==undefined){if(cf225Mira&&segment.nativeTurn)live225.yaw=segment.nativeTurn.start+segment.nativeTurn.delta;facing=segment.desired;pendingGaitPhase=segment.startPhase||0;nextAfterTurn=true;p.dir=[5,6,7].includes(facing)?1:-1;}segment=null;}
+   if(!painted){({segment,p,workAge,gaitAge,gaitDistance,nativeWalkPhase,lastGait,lastGaitDir,pendingGaitPhase}=snapshot);previous=ts;frameDebt=0;pane.dataset.cf80Waiting='true';raf=win.requestAnimationFrame(tick);return;}delete pane.dataset.cf80Waiting;if(!cf210Mira&&!cf211Mira)warmNext79();
+   if(t>=1){p={...b};if(segment.nativePath){facing=((Math.round(segment.travelYaw*4/Math.PI)%8)+8)%8;live225.yaw=segment.travelYaw;}if(segment.desired!==undefined){if(cf225Mira&&segment.nativeTurn)live225.yaw=segment.nativeTurn.start+segment.nativeTurn.delta;facing=segment.desired;pendingGaitPhase=segment.startPhase||0;nextAfterTurn=true;p.dir=[5,6,7].includes(facing)?1:-1;}segment=null;}
   }
   raf=win.requestAnimationFrame(tick);
  }
@@ -881,7 +904,7 @@ function micro80(kind,phase){
   if(speaking)bubble.hidden=false;
   if(ready){if(!started){started=true;setupEntry();}paint(lastPose<0?0:lastPose,'idle');raf=win.requestAnimationFrame(tick);}
  }
- (cf225Mira?import(abs('arte/cf231/mira-3d.js')).then(mod=>mod.makeMira(doc)).then(model=>{if(dead){model.dispose();return;}native225=model;model.canvas.className=dense.className;model.canvas.setAttribute('aria-hidden','true');model.canvas.hidden=true;dense.replaceWith(model.canvas);dense=model.canvas;detail.setNative(model.contacts);pane.dataset.cf225Ready='true';pane.dataset.cf228Triangles=String(Math.round(model.geometry.triangles));}):Promise.all([...images,...(pilotAtlas?[pilotAtlas]:[]),...Object.values(art211),...Object.values(rig213),...lever212].map(im=>im.decode()))).then(()=>{
+ (cf225Mira?import(abs('arte/cf233/mira-3d.js')).then(mod=>mod.makeMira(doc)).then(model=>{if(dead){model.dispose();return;}native225=model;model.canvas.className=dense.className;model.canvas.setAttribute('aria-hidden','true');model.canvas.hidden=true;dense.replaceWith(model.canvas);dense=model.canvas;detail.setNative(model.contacts);pane.dataset.cf225Ready='true';pane.dataset.cf228Triangles=String(Math.round(model.geometry.triangles));}):Promise.all([...images,...(pilotAtlas?[pilotAtlas]:[]),...Object.values(art211),...Object.values(rig213),...lever212].map(im=>im.decode()))).then(()=>{
   if(dead)return;ready=true;
   if(active){started=true;setupEntry();paint(0,'idle');raf=win.requestAnimationFrame(tick);}
  }).catch(err=>{

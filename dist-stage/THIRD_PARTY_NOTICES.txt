@@ -90,9 +90,10 @@ SOFTWARE.
 
 ========================================================================
 
-Motion capture — Mira (R232)
+Motion capture — Mira (R232/R233)
 Rokoko, 16 free walk/run cycles; performance by Sam Lazarus. Used clip
-10-WalkCycle_01_MIXAMO_769, retargeted to the game character. Commercial game
+10-WalkCycle_01_MIXAMO_769 (push) and 03-walkspline.fbx (walking),
+retargeted to the game character. Commercial game
 use permitted by the provider:
 https://www.rokoko.com/resources/rokoko-mocap-16-free-walk-and-run-cycle-animations
 
