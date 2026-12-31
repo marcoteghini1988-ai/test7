@@ -145,44 +145,41 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  let ended=false,drag=null,selected=0,mock=null,notice='',fired=0,paint=null,load=null,point=0,goal=0,raf=0,dragRAF=0,lastPhase=null,lastSwipe=-1000;
  const encounterAbort=new AbortController();
  let figures=null,figuresLoading=null,figuresError=false,figuresLost=false,nativeReady=false,fieldReady=false,staticReady=false,staticTarget=null;
- // Only a single authored 2.5D turntable is ever presented. Never load the
- // mismatched reconstructed GLB. The approved front and rear are the anchor frames.
- const spinContext=spinCanvas.getContext('2d',{alpha:true});let spinAtlases=[],spinExact=[],spinReady=false,spinYaw=0,spinTarget=0,spinRAF=0,spinDrag=null,spinLoad=null;
- const SPIN_FRAMES=36,SPIN_PER=9,SPIN_CELL=420,SPIN_COLS=3;
+ // R236: the local Codex GLB is the only rotating model. Static fallback is explicit.
+ let spinModel=null,spinReady=false,spinYaw=0,spinTarget=0,spinRAF=0,spinDrag=null,spinLoad=null,spinFailed=false;
+ const SPIN_FRAMES=72;
  function paintSpin(){
   spinRAF=0;if(!spinReady||ended)return;
-  const yaw=((spinYaw%360)+360)%360,frame=Math.round(yaw*SPIN_FRAMES/360)%SPIN_FRAMES,
-   atlas=spinAtlases[Math.floor(frame/SPIN_PER)],n=frame%SPIN_PER;
-  spinContext.clearRect(0,0,SPIN_CELL,SPIN_CELL);
-  if(frame===0&&spinExact[0])spinContext.drawImage(spinExact[0],3,3,871,701,12,81,396,319);
-  else if(frame===18&&spinExact[1])spinContext.drawImage(spinExact[1],3,4,819,768,40,81,340,319);
-  else spinContext.drawImage(atlas,(n%SPIN_COLS)*SPIN_CELL,Math.floor(n/SPIN_COLS)*SPIN_CELL,SPIN_CELL,SPIN_CELL,0,0,SPIN_CELL,SPIN_CELL);
-  spinCanvas.dataset.officialAngle=frame===0?'front':frame===18?'rear':'turntable';
-  spinCanvas.dataset.frame=String(frame);spinCanvas.dataset.yaw=yaw.toFixed(2);
-  spinCanvas.setAttribute('aria-valuenow',String(Math.round(yaw)%360));
+  const yaw=((spinYaw%360)+360)%360;spinModel.paint(yaw);
+  spinCanvas.dataset.officialAngle=yaw<.01?'front':Math.abs(yaw-180)<.01?'rear':'turntable';
+  spinCanvas.dataset.yaw=yaw.toFixed(2);spinCanvas.setAttribute('aria-valuenow',String(Math.round(yaw)%360));
  }
  function stepSpin(){
-  spinRAF=0; if(ended||!spinReady)return;
-  const diff=spinTarget-spinYaw;
-  spinYaw=Math.abs(diff)<1?spinTarget:spinYaw+diff*.58;
-  paintSpin();
-  if(Math.abs(spinTarget-spinYaw)>.1)spinRAF=requestAnimationFrame(stepSpin);
+  spinRAF=0;if(ended||!spinReady)return;
+  const diff=spinTarget-spinYaw;spinYaw=Math.abs(diff)<1?spinTarget:spinYaw+diff*.58;
+  paintSpin();if(Math.abs(spinTarget-spinYaw)>.1)spinRAF=requestAnimationFrame(stepSpin);
  }
- function changeSpin(delta,immediate=false){spinTarget+=delta;
+ function changeSpin(delta,immediate=false){
+  if(!spinReady)return;spinTarget+=delta;
   if(immediate){cancelAnimationFrame(spinRAF);spinRAF=0;spinYaw=spinTarget;paintSpin();return;}
   if(!spinRAF)spinRAF=requestAnimationFrame(stepSpin);
  }
+ function showCodexFallback(){
+  if(ended)return;spinFailed=true;spinReady=false;spinCanvas.hidden=true;
+  notice='Visuale 3D non disponibile su questo dispositivo: anteprima frontale fissa.';
+  motherImage.src=new URL('eclisse-codex-front.webp',base).href;
+  visibleActors();refresh();
+ }
  function startSpin(){
   if(spinLoad)return spinLoad;
-  const names=[...Array.from({length:4},(_,i)=>'r224-eclisse-turn-'+i+'.webp'),'r212-l01-front.webp','r212-l01-rear.webp'];
-  spinLoad=Promise.all(names.map(name=>new Promise((resolve,reject)=>{
-   const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=new URL(name,base).href;
-  }))).then(images=>{
-   if(ended)return;
-   spinAtlases=images.slice(0,4);spinExact=images.slice(4);spinReady=true;paintSpin();resize();visibleActors();
-  }).catch(()=>{encounter.dataset.r216Spin='front-only';});
+  // Load the model directly, keeping the already-authored Vamor and the Arena environment.
+  spinLoad=import(new URL('eclisse-codex-3d.js',base).href).then(({makeEclisse})=>makeEclisse(spinCanvas,encounterAbort.signal)).then(result=>{
+   if(ended){result.dispose();return;}
+   spinModel=result;spinReady=true;resize();visibleActors();paintSpin();
+  }).catch(()=>showCodexFallback());
   return spinLoad;
  }
+ spinCanvas.addEventListener('webglcontextlost',e=>{e.preventDefault();spinModel?.dispose();showCodexFallback();});
  spinCanvas.addEventListener('pointerdown',e=>{
   if(!spinReady||phase()!=='prima'||!e.isPrimary||e.button!==0||!speech.hidden)return;
   spinDrag={id:e.pointerId,x:e.clientX};spinCanvas.setPointerCapture?.(e.pointerId);spinCanvas.style.cursor='grabbing';e.preventDefault();e.stopPropagation();
@@ -204,8 +201,8 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   const H=layout.height,bw=H*512/1170,bx=layout.x-H*.657,by=layout.y-H*.014,bottom=layout.y+H*.223,mx=layout.x+H*.211,mw=H*1.204,mh=mw*707/877;
   const place=(node,x,y,width,height)=>{Object.assign(node.style,{left:(x-width/2)+'px',top:(y-height)+'px',width:width+'px',height:height+'px'});};
   place(bossImage,bx,by,bw,H);place(motherImage,mx,bottom,mw,mh);
-  // Atlas front artwork is exactly 396 px wide, anchored at y=400 in its 420px cell.
-  const sw=mw*420/396;place(spinCanvas,mx,bottom+sw*20/420,sw,sw);
+  const sw=Math.min(mw*1.60,w*.70);place(spinCanvas,mx,bottom+sw*.075,sw,sw);
+  if(spinReady)spinModel?.paint(spinYaw);
 
   place(bossShadow,bx,by+H*.035,bw*.9,H*.075);place(motherShadow,mx,bottom+H*.035,mw*.82,H*.11);
   staticTarget={x:bx,y:by-H*.5,width:Math.max(44,bw+8),height:H+10};
@@ -220,8 +217,8 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   rest.hidden=useNative||!staticReady;
   bossTap.hidden=!intro||!hasField||!ready||!speech.hidden||!info.hidden;
   spinCanvas.hidden=!spinReady;motherImage.hidden=spinReady;
-  encounter.dataset.r215Mode=spinReady?'official-turntable':'official-loading';
-  encounter.dataset.r216Spin=spinReady?'36-authored-views':'front-only';
+  encounter.dataset.r215Mode=spinReady?'codex-native-glb':spinFailed?'codex-static-fallback':'official-loading';
+  encounter.dataset.r216Spin=spinReady?'codex-real-3d':spinFailed?'codex-front-only':'loading';
   fieldFallback.hidden=!!paint||!fieldReady||!intro;
   figures?.visible(useNative&&!encounter.hidden&&!document.hidden);
  }
@@ -233,7 +230,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  // Fallback is immediately decoded from embedded approved assets, even if the
  // worker rejects the high-resolution GLB or the whole network goes offline.
  const prepared=(img,src)=>new Promise((resolve,reject)=>{img.onload=()=>resolve();img.onerror=reject;img.src=src;if(img.complete&&img.naturalWidth)resolve();});
- Promise.all([prepared(bossImage,r215Static.boss),prepared(motherImage,r215Static.mother)]).then(()=>{if(!ended){staticReady=true;resize();refresh();}}).catch(()=>{});
+ Promise.all([prepared(bossImage,r215Static.boss),prepared(motherImage,new URL('eclisse-codex-front.webp',base).href)]).then(()=>{if(!ended){staticReady=true;resize();refresh();}}).catch(()=>{});
  prepared(fieldFallback,r215FallbackField).then(()=>{if(!ended){fieldReady=true;resize();refresh();}}).catch(()=>{});
  document.addEventListener('visibilitychange',visibilityChanged);
  const observer=new ResizeObserver(resize);observer.observe(viewport);
@@ -349,7 +346,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  function close(){
   if(ended)return;ended=true;cancelAnimationFrame(raf);cancelAnimationFrame(dragRAF);cancelAnimationFrame(spinRAF);observer.disconnect();
   document.removeEventListener('visibilitychange',visibilityChanged);
-  encounterAbort.abort();figures?.dispose();paint?.dispose?.();
+  encounterAbort.abort();spinModel?.dispose();figures?.dispose();paint?.dispose?.();
   stopHUD();el.close();el.remove();dialog=null;app.removeEventListener('fulmine:arena-progress',refresh);
   delete app.dataset.arenaInterno;app.dispatchEvent(new Event('fulmine:presenza'));onClose?.();
  }
