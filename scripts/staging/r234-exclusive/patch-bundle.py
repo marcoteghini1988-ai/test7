@@ -19,7 +19,7 @@ one('const R230ID="weapon-cassaforte-faultheart-l"',card+'const R230ID="weapon-c
 one('[R230ID]:R230CARD}),$me=', '[R230ID]:R230CARD,[R234ID]:R234CARD}),$me=')
 one('xm=e=>e===R230ID||','xm=e=>e===R234ID||e===R230ID||')
 one('function Td(e,t){if(e===R230ID)','function Td(e,t){if(e===R234ID)return R234_ART();if(e===R230ID)')
-one('function mc(e,t){return e===R230ID?','function mc(e,t){return e===R234ID?R234FIELDS(_a(t??bi()),VE("plasma")):e===R230ID?')
+one('function mc(e,t){return e===R230ID?','function mc(e,t){return e===R234ID?R234FIELDS(_a(t??bi()),"fire"):e===R230ID?')
 one('return(e===R230ID?R230CARD:null)||','return(e===R234ID?R234CARD:null)||(e===R230ID?R230CARD:null)||')
 one('if(e===R230ID)return R230_FACE();','if(e===R234ID)return R234_FACE();if(e===R230ID)return R230_FACE();')
 one('return t?e===R230ID||','return t?e===R234ID||e===R230ID||')
