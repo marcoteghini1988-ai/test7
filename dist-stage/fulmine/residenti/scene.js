@@ -645,7 +645,7 @@ function micro80(kind,phase){
    if(kind==='push'){
     // Sprite sheet poses have hands extended at waist height. Cart width,
     // height and horizontal anchor put its actual painted handle at the hands.
-    const grip=cf225Mira?live225.current?.grip:cf211Mira?cartTips211[denseIndex]:r79Motion.tips.cart?.[denseIndex];if(grip&&(denseKey==='push-3'||cf211Mira&&denseKey==='push')){const r=rect213(),hh=cf225Mira?p.h*.58:p.h*.55,aw=p.h*r.height*160/192/r.width,cw=hh*r.height*(cartImg.naturalWidth/cartImg.naturalHeight)/r.width;cart={x:p.x+(grip[0]/160-.5)*aw-(.88-.5)*cw,y:p.y,h:hh,dir:-1};pane.dataset.cf79CartGap=String(Math.abs((1-grip[1]/192)-(hh/p.h)*(1-.06))*p.h*r.height);}else cart={x:p.x+p.dir*.141,y:p.y,h:p.h*.55,dir:p.dir};
+    const grip=cf225Mira?live225.current?.grip:cf211Mira?cartTips211[denseIndex]:r79Motion.tips.cart?.[denseIndex];if(grip&&(denseKey==='push-3'||cf211Mira&&denseKey==='push')){const r=rect213(),hh=cf225Mira?p.h*Math.max(.47,Math.min(.68,(1-grip[1]/192)/.94)):p.h*.55,aw=p.h*r.height*160/192/r.width,cw=hh*r.height*(cartImg.naturalWidth/cartImg.naturalHeight)/r.width;cart={x:p.x+(grip[0]/160-.5)*aw-(.88-.5)*cw,y:p.y,h:hh,dir:-1};pane.dataset.cf79CartGap=String(Math.abs((1-grip[1]/192)-(hh/p.h)*(1-.06))*p.h*r.height);}else cart={x:p.x+p.dir*.141,y:p.y,h:p.h*.55,dir:p.dir};
    }
    at(cartLayer,cart);if(!cf225Mira)cartLayer.style.setProperty('--cf68-cart-flip',cart.dir===1?'-1':'1');
    cartLayer.hidden=!active;cartLayer.style.zIndex=kind==='push'?'4':'5';
