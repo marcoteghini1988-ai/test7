@@ -290,7 +290,7 @@ function makeCentraleResident(dialog,pane,conf){
  const reduced=win.matchMedia('(prefers-reduced-motion: reduce)');
  const actor=el(doc,'div','cf68-worker-layer');
  actor.dataset.zone='floor';actor.hidden=true;
- pane.dataset.cf68='1';if(cf225Mira)pane.dataset.cf225='hd-anatomical-mobile-lod',pane.dataset.cf228='measured-stride-gpu-compositor';if(cf211Mira)pane.dataset.cf211='complete-illustrated-native-route';if(cf212Mira)pane.dataset.cf212='synfig-fixed-art-lever-30fps';if(cf213Mira)pane.dataset.cf213='synfig-60-cel-gait-performance';if(cf214Mira)pane.dataset.cf214='synfig-heel-toe-contact';if(cf215Mira)pane.dataset.cf215='synfig-coordinated-transitions';if(cf210Mira)pane.dataset.cf210='drawn-cels-native-deposit';if(cf209Mira)pane.dataset.cf209='rive-illustrated-native';
+ pane.dataset.cf68='1';if(cf225Mira)pane.dataset.cf225='hd-anatomical-mobile-lod',pane.dataset.cf228='measured-stride-gpu-compositor',pane.dataset.cf229='actual-sole-heel-ball-footplant-depth-cadence';if(cf211Mira)pane.dataset.cf211='complete-illustrated-native-route';if(cf212Mira)pane.dataset.cf212='synfig-fixed-art-lever-30fps';if(cf213Mira)pane.dataset.cf213='synfig-60-cel-gait-performance';if(cf214Mira)pane.dataset.cf214='synfig-heel-toe-contact';if(cf215Mira)pane.dataset.cf215='synfig-coordinated-transitions';if(cf210Mira)pane.dataset.cf210='drawn-cels-native-deposit';if(cf209Mira)pane.dataset.cf209='rive-illustrated-native';
  const shadow=el(doc,'span','cf68-shadow'),button=el(doc,'button','cf68-worker');
  button.type='button';button.title=name;button.setAttribute('aria-label',name+', addetto ai depositi');button.setAttribute('aria-expanded','false');
  const imgURLs=Array.from({length:9},(_,i)=>cf225Mira?abs('arte/cf225/mira-portrait.webp'):(cf210Mira||cf211Mira)?abs('arte/cf210/mira-idle.webp'):cf209Mira?abs('arte/cf209/mira-idle-still.webp'):cf68Asset(key+'-'+i));
@@ -421,7 +421,7 @@ function makeCentraleResident(dialog,pane,conf){
   const loop=((phase%1+1)%1),t=Math.max(0,Math.min(.999999,phase));let q=kind==='walk'||kind==='push'||kind==='idle'?loop:t,face=facing,theta=0,settle=0;
   if(kind.startsWith('turn-')){const m=r79Motion.types[kind],sign=kind.startsWith('turn-plus')?1:-1;const raw=t*(segment?.cut??m.count-1),lo=Math.floor(raw),hi=Math.min(m.count-1,lo+1),yaw=(m.yaw[lo]??0)+((m.yaw[hi]??0)-(m.yaw[lo]??0))*(raw-lo);theta=sign*yaw*Math.PI/180;q=raw/Math.max(1,m.count-1);face=(Math.round(facing+sign*yaw/45)+8)%8;settle=Math.max(0,(t-.82)/.18);}
   else if(kind==='walk'){
-   if(Number.isFinite(segment?.travelYaw)){const rawTheta=segment.travelYaw-facing*Math.PI/4;const offset=Math.atan2(Math.sin(rawTheta),Math.cos(rawTheta));const a=Math.min(1,segment.age/170);const b=Math.min(1,(segment.duration-segment.age)/170);theta=offset*Math.max(0,Math.min(a,b));}
+   if(Number.isFinite(segment?.travelYaw)){const rawTheta=segment.travelYaw-facing*Math.PI/4;const offset=Math.atan2(Math.sin(rawTheta),Math.cos(rawTheta));const a=Math.min(1,segment.age/170);const b=Math.min(1,(segment.duration-segment.age)/170);const u=Math.max(0,Math.min(a,b));theta=offset*u*u*(3-2*u);}
    if(segment?.startBin80!==undefined&&segment.age<=segment.startWindow80)settle=Math.max(settle,1-segment.age/Math.max(1,segment.startWindow80));
    if(segment?.stopBin80!==undefined)settle=Math.max(settle,(segment.age-segment.stopStart80)/Math.max(1,segment.duration-segment.stopStart80));
   }else if(kind==='work'||kind==='tool'){face=3;}
@@ -429,7 +429,7 @@ function makeCentraleResident(dialog,pane,conf){
   const index=Math.max(0,Math.min(count-1,Math.floor(q*count)));
   live225.current=native225.paint(kind,q,kind.startsWith('turn-')?facing:face,theta,settle);live225.kind=kind;
   // WebGL renders directly into the displayed canvas: avoid per-frame GPU readback through Canvas2D.
-  for(const a of sprites)a.hidden=true;dense.hidden=false;denseKey=kind;denseIndex=index;lastFlip=0;setData213(button,'frame','r228:3d:'+kind+':'+index);
+  for(const a of sprites)a.hidden=true;dense.hidden=false;denseKey=kind;denseIndex=index;lastFlip=0;setData213(button,'frame','r229:3d:'+kind+':'+index);
   if(button.style.getPropertyValue('--cf68-flip')!=='1')button.style.setProperty('--cf68-flip','1');setData213(pane,'cf79Facing',String(face));setData213(pane,'cf79Direction',faceName(face));setData213(pane,'cf76Facing',[1,2,3].includes(face)?'l':[5,6,7].includes(face)?'r':face===0?'front':'back');return true;
  }
  function illustrated211(kind,phase){if(cf225Mira)return illustrated225(kind,phase);
@@ -525,7 +525,7 @@ function micro80(kind,phase){
   return null;
  }
  const newWalk213=()=>cf225Mira||cf213Mira&&[1,2,3,5,6,7].includes(facing);
- const stride213=(kind)=>cf225Mira&&['walk','push'].includes(kind)?(1.48*384/2.016)*Math.hypot(Math.sin(segment?.travelYaw??facing*Math.PI/4),.1435*Math.cos(segment?.travelYaw??facing*Math.PI/4)):kind==='walk'&&newWalk213()?220:r74Stride;
+ const stride213=(kind)=>cf225Mira&&['walk','push'].includes(kind)?(1.18*384/2.016)*Math.hypot(Math.sin(segment?.travelYaw??facing*Math.PI/4),.1435*Math.cos(segment?.travelYaw??facing*Math.PI/4)):kind==='walk'&&newWalk213()?220:r74Stride;
  function gaitBin80(distance){return (Math.round((((distance/stride213('walk'))%1+1)%1)*16)+16)%16;}
  function prepWalk80(segment){if(segment.kind!=='walk'||!r80Motion.types['stop-'+facing]&&!newWalk213())return;const w=cf215Mira&&newWalk213()?Math.min(225,segment.duration*.34):Math.min(145,segment.duration*.27);if(segment.accel&&(!segment.fromTurn80||newWalk213())&&segment.startBin80===undefined){const r=rect213(),a=segment.from,b=segment.to,delta=Math.hypot((a.x-b.x)*r.width,(a.y-b.y)*r.height),f=ease(w/segment.duration,segment),pixels=delta*f*384/Math.max(1,a.h*r.height);segment.startWindow80=w;segment.startBin80=gaitBin80(pixels);}
   if(segment.decel&&segment.stopBin80===undefined&&segment.age>=segment.duration-w){segment.stopStart80=segment.age;segment.stopBin80=gaitBin80(gaitDistance);ensure79('stop-'+facing,segment.stopBin80*4);}
@@ -785,7 +785,18 @@ function micro80(kind,phase){
   const dx=to.x-p.x;if(motion&&Math.abs(dx)>.001)to.dir=dx>0?1:-1;if(!motion)pendingGaitPhase=0;
   const upcoming=route[0];const continuous=upcoming?.kind===n.kind&&upcoming.to&&heading(to,upcoming.to,n.kind)===desired;
   const rr=rect213();const travelYaw=cf225Mira&&motion?(n.kind==='push'?desired*Math.PI/4:Math.atan2(-(to.x-p.x)*rr.width,(to.y-p.y)*rr.height/.1435)):undefined;
-  segment={...n,from:{...p},to,travelYaw,age:0,fromTurn80:nextAfterTurn,releaseFrame80:n.kind==='cart-release'?Math.max(0,denseIndex)%48:undefined,releaseBin:n.kind==='cart-release'?Math.round(Math.max(0,denseIndex)/6)%8:undefined,accel:motion&&lastGait!==n.kind,decel:motion&&!continuous};nextAfterTurn=false;
+  let duration=n.duration;
+  if(cf225Mira&&motion&&Number.isFinite(travelYaw)&&rr.height>0){
+   // Depth motion is foreshortened. Match the planted-foot cycle to actual projected distance, not a short fixed timer.
+   const projectedStride=(1.18*384/2.016)*Math.hypot(Math.sin(travelYaw),.1435*Math.cos(travelYaw));
+   const pixels=Math.hypot((to.x-p.x)*rr.width,(to.y-p.y)*rr.height)*384/Math.max(1,(p.h+to.h)*.5*rr.height);
+   const cycles=pixels/Math.max(1,projectedStride);
+   // The acceleration peak is at most 1.14× average; 1.25s/cycle caps the peak at about 110 steps/min.
+   duration=Math.max(duration,Math.ceil(cycles*(n.kind==='push'?1350:1250)));
+   pane.dataset.cf229CycleHz=(cycles*1000/Math.max(1,duration)).toFixed(3);
+   pane.dataset.cf229SegmentMs=String(Math.round(duration));
+  }
+  segment={...n,duration,from:{...p},to,travelYaw,age:0,fromTurn80:nextAfterTurn,releaseFrame80:n.kind==='cart-release'?Math.max(0,denseIndex)%48:undefined,releaseBin:n.kind==='cart-release'?Math.round(Math.max(0,denseIndex)/6)%8:undefined,accel:motion&&lastGait!==n.kind,decel:motion&&!continuous};nextAfterTurn=false;
  }
  function frameFor(kind,age){
   if(kind==='walk')return [3,4,5,4][Math.floor(age/150)%4];
@@ -853,7 +864,7 @@ function micro80(kind,phase){
   if(speaking)bubble.hidden=false;
   if(ready){if(!started){started=true;setupEntry();}paint(lastPose<0?0:lastPose,'idle');raf=win.requestAnimationFrame(tick);}
  }
- (cf225Mira?import(abs('arte/cf228/mira-3d.js')).then(mod=>mod.makeMira(doc)).then(model=>{if(dead){model.dispose();return;}native225=model;model.canvas.className=dense.className;model.canvas.setAttribute('aria-hidden','true');model.canvas.hidden=true;dense.replaceWith(model.canvas);dense=model.canvas;detail.setNative(model.contacts);pane.dataset.cf225Ready='true';pane.dataset.cf228Triangles=String(Math.round(model.geometry.triangles));}):Promise.all([...images,...(pilotAtlas?[pilotAtlas]:[]),...Object.values(art211),...Object.values(rig213),...lever212].map(im=>im.decode()))).then(()=>{
+ (cf225Mira?import(abs('arte/cf229/mira-3d.js')).then(mod=>mod.makeMira(doc)).then(model=>{if(dead){model.dispose();return;}native225=model;model.canvas.className=dense.className;model.canvas.setAttribute('aria-hidden','true');model.canvas.hidden=true;dense.replaceWith(model.canvas);dense=model.canvas;detail.setNative(model.contacts);pane.dataset.cf225Ready='true';pane.dataset.cf228Triangles=String(Math.round(model.geometry.triangles));}):Promise.all([...images,...(pilotAtlas?[pilotAtlas]:[]),...Object.values(art211),...Object.values(rig213),...lever212].map(im=>im.decode()))).then(()=>{
   if(dead)return;ready=true;
   if(active){started=true;setupEntry();paint(0,'idle');raf=win.requestAnimationFrame(tick);}
  }).catch(err=>{

@@ -33,7 +33,7 @@ const button=(txt,fn,cls='jade-key tr-btn',label=txt)=>{const a=mk('button',cls,
 const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const exitIcon='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-11 9 11-11 12 11M13 4H3m4-3L3 4l4 4"/></svg>';
-const warm=[];if(new URLSearchParams(location.search).get('c')==='terra')for(const name of ['gallery1','gallery2','gallery3','r184-gallery3-clear','r184-gallery-recess','r184-plinth','gallery1-open','gallery2-open','custode-1','custode-2','custode-3','gemma-terra','r163-salvageTop','r184-upper-open','r184-lower-cage','r184-upper-cage-open','r184-upper-grille-left','r184-upper-grille-right','r184-lower-cage-open','r184-lower-grille-left','r184-lower-grille-right','shaft','gabbia','baule','baule-aperto','frammento-speciale']){let i=art(name);i.fetchPriority=['gallery1','r163-salvageTop','r184-upper-open'].includes(name)?'high':'low';warm.push(i);void i.decode().catch(()=>{});}
+const warm=[];if(new URLSearchParams(location.search).get('c')==='terra')for(const name of ['gallery1','gallery2','gallery3','r184-gallery3-clear','r184-gallery-recess','r184-plinth','gallery1-open','gallery2-open','r229-gallery-corridor-1','r229-gallery-corridor-2','custode-1','custode-2','custode-3','gemma-terra','r163-salvageTop','r184-upper-open','r229-upper-open-with-bases','r184-lower-cage','r184-upper-cage-open','r184-upper-grille-left','r184-upper-grille-right','r184-lower-cage-open','r184-lower-grille-left','r184-lower-grille-right','shaft','gabbia','baule','baule-aperto','frammento-speciale']){let i=art(name);i.fetchPriority=['gallery1','r163-salvageTop','r184-upper-open'].includes(name)?'high':'low';warm.push(i);void i.decode().catch(()=>{});}
 let openRoom=false;function shell(id,title,onClose){
  if(openRoom)return null;openRoom=true;
  const d=mk('dialog','terra-room');d.id=id;d.setAttribute('aria-label',title);
@@ -111,11 +111,66 @@ function landmark({onClose}={}){
   finalScene={bg,recess,aperture,shutter,leaf,carriage,plinth};
   if(cleared===3)pair.refresh();
  }
- function render(){d.dataset.room=String(room+1);d.dataset.cleared=String(cleared);status.hidden=false;delete frame.dataset.r184Stage;finalScene=null;
-  const bg=art(room===2?'r184-gallery3-clear':'gallery'+(room+1)+(cleared>room&&room<2?'-open':''),'tr-bg');frame.replaceChildren(bg);let g=guards[room];if(room===2)buildFinal(bg);
+ function render(decodedArrival=null){d.dataset.room=String(room+1);d.dataset.cleared=String(cleared);status.hidden=false;delete frame.dataset.r184Stage;finalScene=null;
+  const bg=decodedArrival||art(room===2?'r184-gallery3-clear':'gallery'+(room+1)+(cleared>room&&room<2?'-open':''),'tr-bg');bg.className='tr-bg';frame.replaceChildren(bg);let g=guards[room];if(room===2)buildFinal(bg);
   if(cleared<=room){status.textContent='Il passaggio si libera…';const activeRoom=room;bg.decode().then(()=>{if(!d.isConnected||room!==activeRoom||cleared>room||busy)return;void releasePassage();}).catch(()=>{if(d.isConnected)status.textContent='La sala non è pronta. Rientra.';});}
-  else if(room<2){const next=button('',()=>{room++;render()},'tr-passage','Entra nella galleria successiva');frame.append(next);status.textContent='Il passaggio è libero. Tocca il varco.';}
+  else if(room<2){const next=button('',()=>{void traverseGallery()},'tr-passage','Entra nella galleria successiva');frame.append(next);status.textContent='Il passaggio è libero. Tocca il varco.';}
   else {pair.refresh();}
+ }
+ // R229: genuine walk from the real open threshold along one uninterrupted
+ // mineral tunnel. All three plates are registered to the central track and
+ // uniformly projected; no anisotropic scaling, blank interval, or instant
+ // scene substitution. The next gate exists at its true distance in the
+ // authored connector and converges on the exact next official scene.
+ async function traverseGallery(){
+  if(busy||room>=2||cleared<=room||!panel.hidden)return;
+  const from=room,paths=[
+   {corridor:'r229-gallery-corridor-1',destination:'gallery2',gate:[[.356,.633],[.356,.513],[.38,.482],[.42,.455],[.50,.447],[.58,.455],[.62,.482],[.644,.513],[.644,.633]],approach:4.7,origin:.56,far:2.86,farOrigin:.525},
+   {corridor:'r229-gallery-corridor-2',destination:'r184-gallery3-clear',gate:[[.31,.662],[.31,.455],[.38,.43],[.62,.43],[.69,.455],[.69,.662]],approach:4.0,origin:.56,far:4.12,farOrigin:.562}
+  ],path=paths[from],source=frame.querySelector('.tr-bg');
+  const get=name=>warm.find(i=>i.src.endsWith('/'+name+'.webp'))||art(name);
+  const passage=get(path.corridor),arrival=get(path.destination);
+  busy=true;lock(true);frame.inert=true;status.textContent='Attraversi la galleria…';
+  try{await Promise.all([source,passage,arrival].map(i=>i.decode()));}
+  catch{if(d.isConnected){busy=false;frame.inert=false;lock(false);status.textContent='Il passaggio non è pronto. Riprova.';}return;}
+  if(!d.isConnected||room!==from)return;
+  function finish(){if(!d.isConnected)return;window.__eclissiR82Local.stop(d,'stairs');delete d.dataset.galleryWalkProgress;delete d.dataset.galleryWalkPhase;delete d.dataset.motion;room=from+1;busy=false;frame.inert=false;lock(false);render(arrival);}
+  if(reduced.matches){finish();return;}
+  const cv=mk('canvas','tr-gallery-walk');cv.setAttribute('aria-hidden','true');
+  frame.append(cv);d.dataset.motion='passaggio';const ctx=cv.getContext('2d',{alpha:false});
+  if(!ctx){cv.remove();finish();return;}
+  let first=null;const duration=3500,clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x);},range=(x,a,b)=>smooth((x-a)/(b-a));
+  function size(){const r=cv.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2.1,1200/Math.max(1,r.width),1900/Math.max(1,r.height));const w=Math.round(r.width*ratio),h=Math.round(r.height*ratio);if(w!==cv.width||h!==cv.height){cv.width=w;cv.height=h;}}
+  function projection(scale,origin){const W=cv.width,H=cv.height;return {x:(1-scale)*W*.5,y:(1-scale)*H*origin,w:W*scale,h:H*scale};}
+  function draw(image,scale=1,origin=.5,alpha=1){const p=projection(scale,origin);ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(image,p.x,p.y,p.w,p.h);ctx.restore();}
+  function paint(t){
+   size();if(!cv.width||!cv.height)return;
+   const W=cv.width,H=cv.height;
+   if(t<.44){
+    const q=smooth(t/.44),zoom=1+(path.approach-1)*q,place=projection(zoom,path.origin),connectorZoom=1+range(t,.22,.44)*.12;
+    draw(source,zoom,path.origin);
+    // Reveal the actual corridor only inside the open physical doorway. Its
+    // polygon grows with the old scene's optical projection as we cross it.
+    ctx.save();ctx.beginPath();
+    path.gate.forEach(([x,y],i)=>{const a=place.x+x*place.w,b=place.y+y*place.h;i?ctx.lineTo(a,b):ctx.moveTo(a,b);});
+    ctx.closePath();ctx.clip();draw(passage,connectorZoom,path.farOrigin,range(t,.15,.37));ctx.restore();
+    // At the last instant the nearby jambs and rails slide outside the frame;
+    // the same corridor is then the full viewport.
+    draw(passage,connectorZoom,path.farOrigin,range(t,.34,.44));
+    d.dataset.galleryWalkPhase='threshold';
+   }else{
+    const q=smooth((t-.44)/.56),zoom=1.12+(path.far-1.12)*q;
+    draw(passage,zoom,path.farOrigin);
+    // The distant end gate has the predicted size and horizon of the official
+    // arrival plate. Blend only over the final aligned physical approach.
+    draw(arrival,1,.5,range(t,.82,1));
+    d.dataset.galleryWalkPhase=t<.82?'tunnel':'arrival';
+   }
+   d.dataset.galleryWalkProgress=String(Math.round(t*100));
+  }
+  paint(0);window.__eclissiR82Local.play(d,'stairs',duration/1000,.37);
+  function step(now){if(!d.isConnected||room!==from)return;if(first===null)first=now;const t=clamp((now-first)/duration);paint(t);if(t<1)requestAnimationFrame(step);else finish();}
+  requestAnimationFrame(step);
  }
  async function openFinal(){
   if(!finalScene||busy||room!==2||cleared>=3)return;
@@ -143,19 +198,19 @@ function landmark({onClose}={}){
 let r163SalvageOpening=false;
 function salvage({onClose}={}){
  if(openRoom||r163SalvageOpening)return false;
- const saved=read('eclissi.collaudo.terra.pozzo.v1',null),name=saved?.count===5&&saved?.open?'r184-upper-open':'r163-salvageTop';
+ const saved=read('eclissi.collaudo.terra.pozzo.v1',null),name=saved?.count===5&&saved?.open?'r229-upper-open-with-bases':'r163-salvageTop';
  const pre=warm.find(x=>x.src.endsWith('/'+name+'.webp'));
  if(pre&&(!pre.complete||!pre.naturalWidth)){
   r163SalvageOpening=true;pre.decode().then(()=>{r163SalvageOpening=false;if(!document.hidden&&window.frameElement?.isConnected!==false)salvage({onClose})}).catch(error=>{r163SalvageOpening=false;console.warn('Terra: fondale non disponibile',error);onClose?.()});return true;
  }
  const ui=shell('pozzo-recuperi','Pozzo dei recuperi',onClose);if(!ui)return false;
  const {d,frame,panel,show,hide,lock,timeout,fx,status}=ui,K='eclissi.collaudo.terra.pozzo.v1';
- let s=read(K,null),floor='upper',moving=false,rewards=null,mountGeneration=0,upperLanding=null;const prizePositions=[[29,85.5,25],[65,85.5,25]],gemPoint=[21.7,63.7],approachName='r184-upper-open',lowerName='r184-lower-cage';const rewardsActive=()=>floor==='lower'&&!moving&&panel.hidden;
+ let s=read(K,null),floor='upper',moving=false,rewards=null,mountGeneration=0,upperLanding=null;const prizePositions=[[29,85.5,25],[65,85.5,25]],gemPoint=[21.7,63.7],approachName='r229-upper-open-with-bases',lowerName='r184-lower-cage';const rewardsActive=()=>floor==='lower'&&!moving&&panel.hidden;
  if(!s||!/^[A-Z]{3}$/.test(s.code)||new Set(s.code).size!==3){let pool=[...alphabet],code='';const vals=crypto.getRandomValues(new Uint32Array(3));for(const v of vals)code+=pool.splice(v%pool.length,1)[0];s={code,count:0,open:false};save(K,s)}
  s.count=Math.max(0,Math.min(5,Number(s.count)||0));s.open=!!s.open&&s.count===5;
  function render(arrivalPlate=null){const generation=++mountGeneration;const previous=Array.from(frame.querySelectorAll('.tr-chest')).map(e=>Number(e.querySelector('canvas')?.dataset.progress??(e.dataset.aperto==='true'?1:0)));d.dataset.floor=floor;if(floor==='upper')rewards?.reset();rewards?.refresh();const bgName=floor==='upper'?(s.open?approachName:'r163-salvageTop'):lowerName,bg=warm.find(x=>x.src.endsWith('/'+bgName+'.webp')&&x.complete&&x.naturalWidth)||art(bgName);bg.className='tr-bg';frame.replaceChildren(bg);lock(floor!=='upper'||moving);
-  if(floor==='upper'){if(!s.open){for(const [i,n] of max.entries()){const chest=button('',()=>chestInfo(i),'tr-chest','Baule '+(i+1));chest.dataset.chest=i;chest.dataset.aperto=String(s.count>=n);const closed=art('baule'),opened=art('baule-aperto');opened.hidden=s.count<n;closed.hidden=s.count>=n;chest.append(closed,opened);if(s.count>=n)chest.append(mk('strong','tr-letter',s.code[i]));frame.append(chest);window.EclissiRigidChests.attach(chest,'terra',closed.src,opened.src,s.count>=n,chest.querySelector('.tr-letter'),previous[i]);shareLetterBadge(chest,s.count>=n);chest.setAttribute('aria-label','Baule '+(i+1)+(s.count>=n?' · lettera '+s.code[i]:' · 10 chiavi della condivisione'));}
-   }const gate=button('',()=>s.open?ride('lower'):combination(),'tr-salvagegate',s.open?'Entra nel montacarichi':'Esamina il lucchetto del pozzo');if(!s.open){const pic=mk('img','r163-scene-lock');pic.src=new URL('../campagna/r163-lock-art/closed.webp',document.baseURI).href;pic.alt='';pic.draggable=false;pic.style.cssText='position:absolute;width:37%;height:85%;max-width:none;object-fit:contain;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%)';gate.append(pic)}frame.append(gate);
+  if(floor==='upper'){for(const [i,n] of max.entries()){const chest=button('',()=>chestInfo(i),'tr-chest','Baule '+(i+1));chest.dataset.chest=i;chest.dataset.aperto=String(s.count>=n);const closed=art('baule'),opened=art('baule-aperto');opened.hidden=s.count<n;closed.hidden=s.count>=n;chest.append(closed,opened);if(s.count>=n)chest.append(mk('strong','tr-letter',s.code[i]));frame.append(chest);window.EclissiRigidChests.attach(chest,'terra',closed.src,opened.src,s.count>=n,chest.querySelector('.tr-letter'),previous[i]);shareLetterBadge(chest,s.count>=n);chest.setAttribute('aria-label','Baule '+(i+1)+(s.count>=n?' · lettera '+s.code[i]:' · 10 chiavi della condivisione'));}
+   const gate=button('',()=>s.open?ride('lower'):combination(),'tr-salvagegate',s.open?'Entra nel montacarichi':'Esamina il lucchetto del pozzo');if(!s.open){const pic=mk('img','r163-scene-lock');pic.src=new URL('../campagna/r163-lock-art/closed.webp',document.baseURI).href;pic.alt='';pic.draggable=false;pic.style.cssText='position:absolute;width:37%;height:85%;max-width:none;object-fit:contain;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%)';gate.append(pic)}frame.append(gate);
    if(s.open)gate.classList.add('tr-cage-entry');
    status.textContent=s.open?'Il montacarichi ti aspetta.':'Lettere raccolte: '+max.filter(t=>s.count>=t).length+' / 3';
   }else{
@@ -163,7 +218,7 @@ function salvage({onClose}={}){
    const lift=button('',()=>ride('upper'),'tr-returnlift','Torna in superficie con il montacarichi');lift.classList.add('tr-cage-entry');frame.append(gem,lift);import(new URL('../r156-fragment-rewards.mjs',base)).then(({mountFragmentRewards})=>{if(!d.isConnected||generation!==mountGeneration||floor!=='lower')return;rewards=mountFragmentRewards({city:'terra',dialog:d,host:frame,positions:prizePositions,active:rewardsActive});rewards.refresh();}).catch(error=>console.error('R156 terra',error));status.textContent=claimed?'Apri i forzieri oppure risali con il montacarichi.':'Raccogli il frammento e apri i due forzieri.';
   }
   if(arrivalPlate){arrivalPlate.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:12;pointer-events:auto!important;transform:none;opacity:1';arrivalPlate.className='tr-bg tr-r176-arrived';arrivalPlate.setAttribute('aria-hidden','true');frame.append(arrivalPlate);let attempts=0,stable=0;
-   const uncover=()=>{if(!d.isConnected||generation!==mountGeneration){arrivalPlate.remove();return;}const actual=floor==='upper'?[...frame.querySelectorAll('.tr-chest canvas[data-frame]')]:[...frame.querySelectorAll('.r156-fragment-chest canvas[data-frame]')];const ready=actual.length===(floor==='upper'?(s.open?0:3):2)&&actual.every(c=>c.width>0&&c.height>0&&!c.closest('[hidden]'));if(ready)stable++;else stable=0;if(stable>=2||++attempts>200){arrivalPlate.remove();return;}requestAnimationFrame(uncover);};requestAnimationFrame(uncover);
+   const uncover=()=>{if(!d.isConnected||generation!==mountGeneration){arrivalPlate.remove();return;}const actual=floor==='upper'?[...frame.querySelectorAll('.tr-chest canvas[data-frame]')]:[...frame.querySelectorAll('.r156-fragment-chest canvas[data-frame]')];const ready=actual.length===(floor==='upper'?3:2)&&actual.every(c=>c.width>0&&c.height>0&&!c.closest('[hidden]'));if(ready)stable++;else stable=0;if(stable>=2||++attempts>200){arrivalPlate.remove();return;}requestAnimationFrame(uncover);};requestAnimationFrame(uncover);
   }
  }
  function closePanel(){hide();render();}
@@ -196,21 +251,19 @@ function salvage({onClose}={}){
   moving=true;lock(true);
   const old=frame.querySelector('.tr-bg'),next=warm.find(x=>x.src.endsWith('/'+approachName+'.webp'))||art(approachName);
   try{
-   const m=await import(new URL('../r156-fragment-rewards.mjs',base));await Promise.all([old.decode(),next.decode()]);
+   await Promise.all([old.decode(),next.decode()]);
    if(!d.isConnected)return;
-   // A shallow camera move keeps the real doorway centered. The true foreground
-   // chests move out of sight with parallax before the clean cage approach appears.
-   const plate=m.captureRegisteredLanding(old,frame,'.tr-r184-never',true),foreground=[...frame.querySelectorAll('.tr-chest')],h=frame.clientHeight;
-   plate.className='tr-bg tr-r184-approach-depart';plate.style.cssText='z-index:8;transform-origin:47.5% 52%';
+   // The foreground is the same room, not an expendable camera plate. The
+   // opened chests and letters stay registered on the three original bases
+   // while the actual lift approach is revealed behind them.
+   const foreground=[...frame.querySelectorAll('.tr-chest')];
    for(const e of foreground)e.style.zIndex='9';
-   next.className='tr-bg tr-r184-approach-arrive';next.style.cssText='z-index:10;opacity:0';
-   hide();frame.inert=true;s.open=true;save(K,s);d.dataset.motion='approach';status.textContent='Il passaggio si apre.';frame.append(plate,next);
+   next.className='tr-bg tr-r184-approach-arrive';next.style.cssText='z-index:8;opacity:0';
+   hide();frame.inert=true;s.open=true;save(K,s);d.dataset.motion='approach';status.textContent='Il passaggio si apre.';frame.append(next);
    const duration=reduced.matches?40:1700,start=performance.now();
    function advance(now){
     if(!d.isConnected)return;const t=Math.min(1,(now-start)/duration),ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
-    const p=ease(t/.72);plate.style.transform='scale('+(1+.48*p)+')';
-    for(const e of foreground)e.style.transform='translate(-50%,-100%) translateY('+(h*.55*p)+'px) scale('+(1+.32*p)+')';
-    next.style.opacity=String(ease((t-.72)/.28));
+    next.style.opacity=String(ease(t));
     if(t<1){requestAnimationFrame(advance);return;}
     next.removeAttribute('style');moving=false;frame.inert=false;delete d.dataset.motion;render();
    }
@@ -235,7 +288,7 @@ function salvage({onClose}={}){
   const module=import(new URL('../r156-fragment-rewards.mjs',base));moving=true;lock(true);frame.inert=true;
   let departing,incoming;
   try{const m=await module;await Promise.all([sourceArt.decode(),shaft.decode(),rail.decode(),incomingArt.decode(),sourceDoor.ready,destDoor.ready]);
-   departing=m.captureRegisteredLanding(sourceArt,frame,down?'.tr-r184-never':'.r156-fragment-chest canvas,.r156-fragment-pack img,.tr-gem img',true);
+   departing=m.captureRegisteredLanding(sourceArt,frame,down?'.tr-chest canvas,.tr-chest .tr-letter':'.r156-fragment-chest canvas,.r156-fragment-pack img,.tr-gem img',true);
    if(down){upperLanding=departing;const atlases=await m.prepareFragmentRewardArt('terra');const bg=incomingArt,W=bg.naturalWidth,H=bg.naturalHeight,rect=frame.getBoundingClientRect(),cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.drawImage(bg,0,0);
     for(const [i,[x,y,w]] of prizePositions.entries()){const artCanvas=document.createElement('canvas');m.paintFragmentChest(artCanvas,atlases[i],0);const sw=W*w/100,sh=rect.width*w/100*artCanvas.height/artCanvas.width*H/rect.height;g.save();g.shadowColor='#17121388';g.shadowBlur=W*.004;g.shadowOffsetY=H*.002;g.drawImage(artCanvas,W*x/100-sw/2,H*y/100-sh,sw,sh);g.restore();}
     if(!['trovato','usato'].includes(localStorage.getItem(key))){const gemArt=art('frammento-speciale');await gemArt.decode();const r=rect,bw=Math.max(44,r.width*.13),bh=Math.max(44,r.height*.10),sc=Math.min(bw/gemArt.naturalWidth,bh/gemArt.naturalHeight),gw=gemArt.naturalWidth*sc*W/r.width,gh=gemArt.naturalHeight*sc*H/r.height;g.drawImage(gemArt,W*gemPoint[0]/100-gw/2,H*gemPoint[1]/100-gh,gw,gh);}
