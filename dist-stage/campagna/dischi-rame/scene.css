@@ -225,7 +225,7 @@
  * keyframes and flame transforms are removed. */
 .fd-flame-wall{position:absolute;left:15.5%;top:10.4%;width:69%;height:42.6%;z-index:5;pointer-events:none;isolation:isolate;visibility:hidden;opacity:0}
 .fd-pane[data-phase="0"] .fd-flame-wall,.fd-pane[data-phase="1"]:not([data-motion=turn]) .fd-flame-wall{visibility:visible;opacity:1}
-.fd-flame-wall:not([data-r233-ready])::after{content:'';position:absolute;inset:0;background:url(art/r233-flame-first.webp) center/100% 100% no-repeat;pointer-events:none}
+.fd-flame-wall:not([data-r233-ready])::after{content:'';position:absolute;inset:0;background:url(art/r234-flame-first.webp) center/100% 100% no-repeat;pointer-events:none}
 .fd-flame-glow{position:absolute;inset:-9% -16% -9%;border-radius:50%;background:radial-gradient(ellipse at 50% 69%,#ffb14740 5%,#f7551740 42%,transparent 73%);mix-blend-mode:screen;opacity:var(--fd-fire-radiance,.62);pointer-events:none}
 .fd-flame-sim{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
 .fd-flame-reflection{position:absolute;left:13%;top:48.6%;width:74%;height:15.5%;z-index:4;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 5%,#fca03b55 0%,#ed64142a 30%,transparent 72%);opacity:0}

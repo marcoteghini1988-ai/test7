@@ -1,12 +1,13 @@
-/* R233 — one connected foundry / lower chamber, using the original art as
+/* R234 — hatch in the foreground, three chests on the rear apron.
+ * R233 — one connected foundry / lower chamber, using the original art as
  * material reference. No photo backdrop, fake zoom or reverse video.
  * Camera, hatch, railings, both floors and all five rigid chests share units. */
 import * as T from '../../valigia3d/three/build/three.module.js';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
-const CY=4.2, EYE=1.64, FIRST=-.25, STEPS=18, RUN=.43, RISE=CY/STEPS, END=FIRST-RUN*STEPS, OPEN_REAR=-5.28;
-const TOP_Z=8.35, TOP_EYE=2.38, CHEST_Z=2.75, BOT_Z=END-.95;
+const CY=4.2, EYE=1.64, FIRST=-.25, STEPS=18, RUN=.43, RISE=CY/STEPS, END=FIRST-RUN*STEPS, OPEN_REAR=-4.25;
+const TOP_Z=3.45, TOP_EYE=2.38, CHEST_Z=-5.44, BOT_Z=END-.95;
 export function makeFoundry({host,upper,lower,shaft,chest,openChest,hatch,fragment,materials}){
  const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));
@@ -294,7 +295,7 @@ export function makeFoundry({host,upper,lower,shaft,chest,openChest,hatch,fragme
  const gemMat=track(new T.SpriteMaterial({map:gemTexture,transparent:true,depthWrite:false}));let gemSprite=new T.Sprite(gemMat);gemSprite.position.set(0,.83,prizeZ);gemSprite.scale.set(.74,.58,1);scene.add(gemSprite);
  // Localised warm lights, one in each room; cheap ambient/fill do not flatten the texture.
  scene.add(new T.HemisphereLight(0xf5f2ee,0xc0b8ab,1.9));scene.add(new T.AmbientLight(0xffffff,1.05));
- const lightTop=new T.PointLight(0xffc48f,17,10,1.6);lightTop.position.set(0,upperY+3.3,2.1);scene.add(lightTop);
+ const lightTop=new T.PointLight(0xffc48f,17,10,1.6);lightTop.position.set(0,upperY+3.3,-4.65);scene.add(lightTop);
  const lightBot=new T.PointLight(0xffc58a,16,11,1.75);lightBot.position.set(0,3.0,END-5.2);scene.add(lightBot);
  const fill=new T.DirectionalLight(0xe4ddcf,.82);fill.position.set(-2,8,5);scene.add(fill);
  // Geometry batching for mobile: combine fixed meshes with the same
@@ -319,22 +320,19 @@ export function makeFoundry({host,upper,lower,shaft,chest,openChest,hatch,fragme
  batchStatic();
  let disposed=false,mode='upper',cameraState=null,opened=0;
  const vec=(x,y,z)=>new T.Vector3(x,y,z);
- const topPose={p:vec(0,CY+TOP_EYE,TOP_Z),yaw:0,pitch:-.10};
+ const topPose={p:vec(0,CY+EYE,TOP_Z),yaw:0,pitch:-.16};
  const bottomPose={p:vec(0,EYE,BOT_Z),yaw:0,pitch:-.075};
  function position(p,yaw,pitch){camera.position.copy(p);camera.rotation.order='YXZ';camera.rotation.set(pitch,-yaw,0,'YXZ');camera.updateMatrixWorld(true);cameraState={x:p.x,y:p.y,z:p.z,yaw,pitch}}
  function resize(){let w=host.clientWidth||host.parentElement.clientWidth||393,h=host.clientHeight||host.parentElement.clientHeight||852;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();return [w,h]}
  resize();position(topPose.p,topPose.yaw,topPose.pitch);
  function setDoor(fraction){opened=clamp(fraction);hinge.rotation.x=-opened*1.83;}
- const path=(arr)=>new T.CatmullRomCurve3(arr.map(v=>vec(...v)),false,'centripetal',.5);
- const approach=path([[0,CY+TOP_EYE,TOP_Z],[.90,CY+EYE,5.15],[2.23,CY+EYE,3.14],[2.23,CY+EYE,1.92],[0,CY+EYE,.30]]);
- const departure=path([[0,CY+EYE,.30],[1.75,CY+EYE,1.62],[2.22,CY+EYE,3.18],[1.95,CY+EYE,5.0],[1.42,CY+EYE+.30,7.25],[.72,CY+TOP_EYE,9.05],[-.10,CY+TOP_EYE,9.12],[0,CY+TOP_EYE,TOP_Z]]);
- function yawFrom(v){return Math.atan2(v.x,-v.z)}
- function blendAngle(a,b,t){let d=((b-a+Math.PI*3)%(Math.PI*2))-Math.PI;return a+d*t}
- function curveCam(curve,p,from,to,pitch=-.12){
-  let v=curve.getPointAt(clamp(p)),tangent=curve.getTangentAt(clamp(p)),yaw=yawFrom(tangent);
-  yaw=blendAngle(from,yaw,ease(p/.16));yaw=blendAngle(yaw,to,ease((p-.81)/.19));
-  const dist=p*curve.getLength();v.y+=Math.sin(dist*14)*.017*Math.sin(Math.PI*p);
-  position(v,yaw,pitch);
+ // The new upper aisle is clear from the player to the front edge of the
+ // hatch. The chests are all beyond the rear hinge. No detour/crossing needed.
+ function aisle(p,down){
+  p=clamp(p);const z=down?TOP_Z+(.30-TOP_Z)*p:.30+(TOP_Z-.30)*p;
+  const dist=p*(TOP_Z-.30),bob=Math.sin(dist*14)*.017*Math.sin(Math.PI*p);
+  const pitch=down?topPose.pitch+(-.12-topPose.pitch)*ease(p):.12*(1-ease(p));
+  position(vec(Math.sin(dist*7)*.012*Math.sin(Math.PI*p),CY+EYE+bob,z),down?0:Math.PI,pitch);
  }
  function stair(p,down){
   const q=clamp(p),z=down?.30+(BOT_Z-.30)*q:BOT_Z+(.30-BOT_Z)*q;
@@ -345,25 +343,14 @@ export function makeFoundry({host,upper,lower,shaft,chest,openChest,hatch,fragme
  function travel(t,down){
   t=clamp(t);if(down){
    setDoor(ease(t/.11));if(t<.11)position(topPose.p,0,topPose.pitch);
-   else if(t<.49)curveCam(approach,(t-.11)/.38,0,0,-.16);
-   else stair((t-.49)/.51,true);
+   else if(t<.38)aisle((t-.11)/.27,true);
+   else stair((t-.38)/.62,true);
    if(t>=1)position(bottomPose.p,0,bottomPose.pitch);
   }else{
    setDoor(1);if(t<.15){let p=ease(t/.15);position(bottomPose.p,Math.PI*p,-.075+.195*p)}
-   else if(t<.59)stair((t-.15)/.44,false);
-   else if(t<.65){
-    // Physically hold the view of rear chest faces upon emerging, from the
-    // top of the staircase. The camera has not jumped to the old front image.
-    position(vec(0,CY+EYE,.30),Math.PI,.05);
-   }else if(t<.98){let p=(t-.65)/.33,v=departure.getPointAt(p),tangent=departure.getTangentAt(p),yaw=yawFrom(tangent);
-    if(p<.45){let a=yaw<0?yaw+Math.PI*2:yaw;yaw=clamp(a,Math.PI-.45,Math.PI+.45);}
-    else yaw=Math.PI+Math.PI*ease((p-.45)/.55);
-    // The rotation takes place while the player has crossed the chest row
-    // and is stepping round its front in the free entrance aisle. It never
-    // turns toward a nearby column or requires a reversed staircase camera.
-    v.y+=Math.sin(p*departure.getLength()*14)*.017*Math.sin(Math.PI*p);
-    position(v,yaw,.025+(topPose.pitch-.025)*ease((p-.82)/.18));setDoor(1-ease(p/.38));}
-   else{position(topPose.p,0,topPose.pitch);setDoor(0)}
+   else if(t<.69)stair((t-.15)/.54,false);
+   else if(t<.89){let p=(t-.69)/.20;aisle(p,false);setDoor(1-ease((p-.30)/.62));}
+   else{let p=ease((t-.89)/.11);position(topPose.p,Math.PI+Math.PI*p,topPose.pitch*p);setDoor(0);}
    if(t>=1)position(topPose.p,0,topPose.pitch);
   }
   return cameraState;

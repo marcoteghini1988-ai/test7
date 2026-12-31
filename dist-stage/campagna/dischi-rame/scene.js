@@ -36,7 +36,7 @@ const b=(c,label,v)=>{const a=n('button',c,v);a.type='button';a.setAttribute('ar
 const im=(c,src)=>Object.assign(n('img',c),{src,alt:'',decoding:'async',draggable:false});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let session=false, ac;
 const icon='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h4v7h7V19l-9-8Zm-11 9 11-11 12 11M13 4H3m4-3L3 4l4 4"/></svg>';
-const legendary={id:'reserved-fire-legendary',name:'Robot Attack Fuoco — da approvare',rarity:'Leggendaria',reserved:true};
+const legendary={id:'weapon-dischi-last-ember-l',name:'Ultima Brace',rarity:'Leggendaria',path:art('cards/weapon-dischi-last-ember-l')};
 const packet=()=>'/test7/collaudo-gioco/r134-pack-art/fuoco-special.webp';
 function sound(action){
  try{
@@ -65,12 +65,12 @@ function sound(action){
 /* R233: original physically simulated fire (fuel, buoyancy, pressure,
  * turbulence, heat, separate banks, emission cutoff). The WebP sheets
  * contain distinct radiated gas frames, not a deformed still. */
-const r233Meta={"flame":{"w":300,"h":354,"columns":4,"rows":4,"loopCount":70,"outCount":30,"loopSheets":5,"outSheets":2,"intensityLoop":[0.4225,0.4252,0.4277,0.4301,0.432,0.4336,0.4352,0.4364,0.4374,0.4382,0.4396,0.441,0.4423,0.4437,0.4451,0.4464,0.4478,0.4491,0.4503,0.4516,0.453,0.4546,0.457,0.4593,0.4614,0.4635,0.4655,0.4673,0.469,0.4708,0.4724,0.4738,0.4754,0.477,0.4791,0.4809,0.4827,0.4846,0.4864,0.4881,0.4899,0.4917,0.4933,0.4946,0.4958,0.4969,0.4988,0.5005,0.502,0.5033,0.5044,0.505,0.5058,0.5067,0.5077,0.5087,0.5099,0.511,0.5124,0.5139,0.4964,0.4828,0.47,0.4591,0.4498,0.4406,0.4328,0.4262,0.4214,0.4199],"intensityOut":[0.5073,0.4711,0.4529,0.4095,0.3623,0.337,0.2849,0.2319,0.18,0.1557,0.1101,0.0723,0.0576,0.0357,0.0215,0.0166,0.0098,0.0058,0.0045,0.0028,0.0017,0.0013,0.0007,0.0004,0.0003,0.0002,0.0001,0.0,0.0,0.0]},"chest":{"w":313,"h":302}};
+const r233Meta={"flame":{"w":300,"h":354,"columns":4,"rows":4,"loopCount":112,"outCount":30,"loopSheets":7,"outSheets":2,"intensityLoop":[0.49651,0.49612,0.49602,0.49596,0.49639,0.49675,0.49708,0.49742,0.49749,0.49746,0.49728,0.49718,0.49695,0.49661,0.49616,0.49585,0.49639,0.49673,0.49688,0.49697,0.4971,0.49704,0.49682,0.49657,0.49627,0.49598,0.49563,0.49516,0.49553,0.49585,0.49601,0.496,0.49569,0.49517,0.49464,0.49411,0.49372,0.49348,0.493,0.49262,0.49296,0.4934,0.49373,0.49412,0.49434,0.49479,0.49502,0.4952,0.49537,0.49545,0.49538,0.49519,0.49555,0.49579,0.49588,0.49602,0.49607,0.49594,0.49566,0.49533,0.49483,0.49439,0.49431,0.49423,0.49462,0.49483,0.49499,0.49517,0.49537,0.49551,0.49569,0.49604,0.49625,0.49635,0.49616,0.49604,0.49634,0.49643,0.49634,0.49611,0.49618,0.49622,0.4961,0.49592,0.49563,0.49503,0.49442,0.49393,0.49412,0.49429,0.49451,0.49467,0.49503,0.49534,0.49561,0.49589,0.49609,0.49643,0.49674,0.49695,0.49705,0.49708,0.49699,0.49679,0.49697,0.49715,0.49745,0.49774,0.49774,0.49758,0.49732,0.49693],"intensityOut":[0.47745,0.44537,0.42945,0.39034,0.34671,0.32235,0.27209,0.22006,0.16889,0.14496,0.10089,0.06553,0.05197,0.03213,0.01937,0.01493,0.0088,0.0051,0.00389,0.00229,0.00149,0.00118,0.00068,0.00041,0.00023,0.00016,7e-05,0.0,0.0,0.0]},"chest":{"w":313,"h":302}};
 const r233Image=url=>{const img=new Image();img.decoding='async';img.src=url;return img.decode().then(()=>img)};
 let r233AtlasPromise,r233ChestPromise;
 const r233Atlas=()=>r233AtlasPromise||(r233AtlasPromise=Promise.all([
- Promise.all(Array.from({length:r233Meta.flame.loopSheets},(_,i)=>r233Image(art('r233-flame-loop-'+i)))),
- Promise.all(Array.from({length:r233Meta.flame.outSheets},(_,i)=>r233Image(art('r233-flame-out-'+i))))
+ Promise.all(Array.from({length:r233Meta.flame.loopSheets},(_,i)=>r233Image(art('r234-flame-loop-'+i)))),
+ Promise.all(Array.from({length:r233Meta.flame.outSheets},(_,i)=>r233Image(art('r234-flame-out-'+i))))
 ]).then(([loop,out])=>({loop,out})).catch(e=>{r233AtlasPromise=null;throw e;}));
 const r182Chest=()=>r233ChestPromise||(r233ChestPromise=Promise.all([
  import(new URL('../r156-fragment-rewards.mjs',base).href),
@@ -79,34 +79,55 @@ const r182Chest=()=>r233ChestPromise||(r233ChestPromise=Promise.all([
 // Warm the shared atlases while the player is still in the city; the first
 // simulated frame is also available immediately as a tiny initial asset.
 const r233Warm=()=>{r233Atlas().catch(()=>{});r182Chest().catch(()=>{});};
-if('requestIdleCallback' in window)requestIdleCallback(r233Warm,{timeout:1600});else setTimeout(r233Warm,250);
+const warmCity=new URL(location.href).searchParams.get('c');if(!warmCity||warmCity==='fuoco'){if('requestIdleCallback' in window)requestIdleCallback(r233Warm,{timeout:1600});else setTimeout(r233Warm,250);}
+/* R234 continuous long cycle: actual successive gas frames, a raised-cosine
+ * overlap matching the end of one physical solve interval to the next,
+ * and premultiplied subframe sampling. No pause, duplicate terminal frame,
+ * hard reset or global luminosity lurch. */
 function r233Combustion(frame,wall,canvas){
  const M=r233Meta.flame,context=canvas.getContext('2d',{alpha:true}),fps=30,per=M.columns*M.rows;
  canvas.width=M.w;canvas.height=M.h;
- let atlas=null,mode='idle',raf=0,start=0,lastLoop=0,lastDraw=-1,quenchStart=0,settle=null,closed=false;
+ let atlas=null,mode='idle',raf=0,start=null,lastLoop=0,lastDraw=-1,quenchStart=0,settle=null,closed=false;
+ const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+ const modulo=(n,m)=>((n%m)+m)%m;
  const setLight=(intensity)=>frame.style.setProperty('--fd-fire-radiance',String(Math.min(1,Math.max(0,intensity*2.35))));
- const blit=(bank,num,alpha=1)=>{const index=num%per,im=bank[Math.floor(num/per)];if(!im)return;context.globalAlpha=alpha;context.drawImage(im,(index%M.columns)*M.w,Math.floor(index/M.columns)*M.h,M.w,M.h,0,0,M.w,M.h);context.globalAlpha=1};
+ const blit=(bank,num,alpha=1)=>{const index=num%per,im=bank[Math.floor(num/per)];if(!im||alpha<=0)return;context.globalAlpha=alpha;context.drawImage(im,(index%M.columns)*M.w,Math.floor(index/M.columns)*M.h,M.w,M.h,0,0,M.w,M.h);context.globalAlpha=1};
+ // Lighter on a transparent target computes a weighted PREMULTIPLIED sum.
+ // Normal source-over darkens the halfway sample even when both frames are
+ // identical. Sample weights always sum to 1; colour/exposure stays steady.
+ const sample=(bank,phase,count,repeat,weight=1)=>{const a=repeat?modulo(Math.floor(phase),count):clamp(Math.floor(phase),0,count-1),b=repeat?(a+1)%count:Math.min(count-1,a+1),f=phase-Math.floor(phase);blit(bank,a,weight*(1-f));if(f>0)blit(bank,b,weight*f)};
+ const lightAt=(arr,phase,repeat)=>{const a=repeat?modulo(Math.floor(phase),arr.length):clamp(Math.floor(phase),0,arr.length-1),b=repeat?(a+1)%arr.length:Math.min(arr.length-1,a+1),f=phase-Math.floor(phase);return arr[a]*(1-f)+arr[b]*f};
+ const begin=()=>{context.clearRect(0,0,M.w,M.h);context.globalCompositeOperation='lighter'};
+ const finish=()=>{context.globalCompositeOperation='source-over'};
  const clear=()=>{context.clearRect(0,0,M.w,M.h);setLight(0);wall.dataset.r233Frame='out-final';wall.dataset.r233Extinguished='true';};
- const loopDraw=num=>{context.clearRect(0,0,M.w,M.h);blit(atlas.loop,num);lastLoop=num;wall.dataset.r233Frame='loop-'+num;setLight(M.intensityLoop[num]);};
+ const loopDraw=phase=>{phase=modulo(phase,M.loopCount);begin();sample(atlas.loop,phase,M.loopCount,true);finish();lastLoop=phase;wall.dataset.r233Frame='loop-'+Math.floor(phase);setLight(lightAt(M.intensityLoop,phase,true));};
  const tick=(now)=>{
   raf=0;if(closed||!frame.isConnected||mode==='idle')return;
   if(!atlas){raf=requestAnimationFrame(tick);return}
-  if(mode==='loop'){const i=reduced.matches?0:Math.floor((now-start)*fps/1000)%M.loopCount;if(i!==lastDraw){loopDraw(i);lastDraw=i;}}
-  else if(mode==='out'){
-   const n=reduced.matches?M.outCount:Math.floor((now-quenchStart)*fps/1000);
+  if(mode==='loop'){
+   if(start===null)start=now-lastLoop*1000/fps;
+   const i=reduced.matches?0:modulo((now-start)*fps/1000,M.loopCount);
+   // Render at each display refresh from the same clock, including across
+   // the modulo seam. 30 genuine simulated samples, smooth 60Hz display.
+   if(i!==lastDraw){loopDraw(i);lastDraw=i;}
+  }else if(mode==='out'){
+   const n=reduced.matches?M.outCount:Math.max(0,(now-quenchStart)*fps/1000);
    if(n>=M.outCount){clear();mode='idle';settle?.(true);settle=null;return}
-   if(n!==lastDraw){context.clearRect(0,0,M.w,M.h);
-    // Blend the first five independently simulated extinction frames against
-    // the still-running gas field, so inserting the key never causes a pop.
-    if(n<5){const mix=(n+1)/5,old=(lastLoop+n)%M.loopCount;blit(atlas.loop,old,1-mix);blit(atlas.out,n,mix);setLight(M.intensityLoop[old]*(1-mix)+M.intensityOut[n]*mix);}
-    else{blit(atlas.out,n);setLight(M.intensityOut[n]);}
-    wall.dataset.r233Frame='out-'+n;lastDraw=n;
+   if(n!==lastDraw){
+    begin();
+    // Smoothly hand the moving gas to the actually simulated cut-off. At
+    // t=0 the rendered field is precisely the one already on the canvas.
+    const u=clamp(n/8,0,1),mix=u*u*(3-2*u),old=lastLoop+n;
+    if(mix<1)sample(atlas.loop,old,M.loopCount,true,1-mix);
+    if(mix>0)sample(atlas.out,n,M.outCount,false,mix);
+    finish();setLight(lightAt(M.intensityLoop,old,true)*(1-mix)+lightAt(M.intensityOut,n,false)*mix);
+    wall.dataset.r233Frame='out-'+Math.floor(n);lastDraw=n;
    }
   }
   raf=requestAnimationFrame(tick);
  };
- const prepare=()=>r233Atlas().then(a=>{if(closed)return a;atlas=a;wall.dataset.r233Ready='true';if(mode==='loop')loopDraw(lastLoop);return a});
- const activate=on=>{if(closed||mode==='out')return;if(!on){cancelAnimationFrame(raf);raf=0;mode='idle';setLight(0);return}if(mode==='loop')return;mode='loop';delete wall.dataset.r233Extinguished;start=performance.now();lastDraw=-1;prepare().catch(()=>{});if(!raf)raf=requestAnimationFrame(tick);};
+ const prepare=()=>r233Atlas().then(a=>{if(closed)return a;atlas=a;if(mode==='loop'){loopDraw(lastLoop);if(start===null)start=performance.now()-lastLoop*1000/fps;}wall.dataset.r233Ready='true';return a});
+ const activate=on=>{if(closed||mode==='out')return;if(!on){cancelAnimationFrame(raf);raf=0;mode='idle';start=null;setLight(0);return}if(mode==='loop')return;mode='loop';delete wall.dataset.r233Extinguished;start=null;lastDraw=-1;prepare().catch(()=>{});if(!raf)raf=requestAnimationFrame(tick);};
  const extinguish=async()=>{await prepare();if(closed||!frame.isConnected)return false;cancelAnimationFrame(raf);mode='out';lastDraw=-1;quenchStart=performance.now();return new Promise(resolve=>{settle=resolve;if(reduced.matches){clear();mode='idle';settle=null;resolve(true)}else raf=requestAnimationFrame(tick);});};
  const dispose=()=>{closed=true;cancelAnimationFrame(raf);raf=0;mode='idle';settle?.(false);settle=null;};
  return {prepare,activate,extinguish,dispose};
@@ -125,7 +146,7 @@ function r4Mechanism(el,frame,photo,track,seat,cart,i){
  const glow=node('fd-flame-glow'),fire=n('canvas','fd-flame-sim'),reflection=node('fd-flame-reflection');
  fire.setAttribute('aria-hidden','true');wall.append(glow,fire);
  frame.append(cavity,delivery,shutter,reflection,wall,pedestal,seat);
- frame.dataset.r182FireMechanism='recessed-copper-furnace';frame.dataset.r233FireMechanism='simulated-combustion-rigid-chest';frame.dataset.r231FireMechanism='pedestal-flame-gate-static-chest';
+ frame.dataset.r182FireMechanism='recessed-copper-furnace';frame.dataset.r233FireMechanism='simulated-combustion-rigid-chest';frame.dataset.r234Flame='continuous-raised-cosine-premultiplied';frame.dataset.r231FireMechanism='pedestal-flame-gate-static-chest';
  const flames=r233Combustion(frame,wall,fire);
  return {furnace,pedestal,fire,wall,flames};
 }
@@ -142,6 +163,7 @@ function open({onClose,eco,onUpdate}={}){
  // Older preview receipts were limited to six approved cards and a placeholder. Replace them when opened again; they never granted inventory.
 
  if(!['trovato','usato'].includes(localStorage.getItem(Key))||receipts[1]?.preview||/anteprima|preview|nessun accredito/i.test(receipts[1]?.note||'')||receipts[1]?.cards?.some(c=>!c.id||c.reserved))delete receipts[1];
+ if(receipts[1]&&(receipts[1].cards?.length!==7||receipts[1].cards[6]?.id!==legendary.id))delete receipts[1];
  const settled=i=>receipts[i]?.ok===true&&!receipts[i].preview&&!/anteprima|preview|nessun accredito/i.test(String(receipts[i].note||''))&&!receipts[i].cards?.some(c=>!c.id||c.reserved);
  const remember=(i,r)=>{receipts[i]=r;localStorage.setItem(RK,JSON.stringify(receipts));};
  for(let i=0;i<4;i++){if(settled(i))st[i]=3;}
@@ -152,7 +174,7 @@ function open({onClose,eco,onUpdate}={}){
  const nav=n('nav','cc-nav'),overlay=n('section','cc-overlay');overlay.hidden=true;
  const say=t=>status.textContent=t;const central=()=>eco?.plantDeposits?.snapshot()?.active===true;
  const reward=async i=>{
-  if(i===1)return {ok:false,reason:'legendary_pending'};
+  if(i===1){d.dataset.riscossione='pack';let r;try{r=await frameElement?.fuocoWallet?.claimPack?.();}finally{delete d.dataset.riscossione;}return r?.ok&&r.cards?.length===7&&r.cards[6]?.id===legendary.id?r:{ok:false,reason:r?.reason||'catalogo'};}
   if(i===0){d.dataset.r160Claim='single';let r;try{r=await frameElement?.r160SingleReward?.claim();}finally{delete d.dataset.r160Claim;}return r?.ok?{...r,note:r.already?'Carta già riscattata.':'Carta ricevuta.'}:r||{ok:false,reason:'catalogo'};}
   if(i===2){d.dataset.riscossione='true';let w;try{w=await frameElement?.fuocoWallet?.claimCarico?.();}finally{delete d.dataset.riscossione;}return w?.ok?{...w,credit:0,energy:0}:w||{ok:false};}
   return eco?.market?.creditFuocoDischi?.('riserva')||{ok:false};
@@ -285,7 +307,7 @@ function open({onClose,eco,onUpdate}={}){
    display.append(caption,grid,guide,create('p','cc-native-note',result.note||''),footer);host.append(display);if(single){const one=grid.querySelector('button');setTimeout(()=>{if(one?.isConnected){one.disabled=false;one.focus({preventScroll:true});}},reduced.matches?30:580);}else grid.querySelector('button')?.focus({preventScroll:true});
  }
  function openPack(){
-   if(mode||busy||st[1]<2||settled(1))return;if(!receipts[1]){say('La ricompensa esclusiva è in preparazione. Il baule resta disponibile.');return;}mode='pack';const host=nativeHost();host.dataset.presentation='unbox';
+   if(mode||busy||index!==1||st[1]<3||settled(1))return;if(localStorage.getItem(Key)!=='usato')return;if(!frameElement?.fuocoWallet?.packAvailable?.()){say('La ricompensa esclusiva è in preparazione. Il baule resta disponibile.');return;}mode='pack';const host=nativeHost();host.dataset.presentation='unbox';
    const box=label(create('section','f1-unbox unboxing'),'Apertura pacchetto Fuoco');box.dataset.stage='sealed';
    box.style.setProperty('--back','url("'+publicArt('deck-backs/neutral_starter.png')+'")');
    const pack=create('div','slipcase'),skin=im('foil',packet()),tray=create('div','inner-tray'),hint=create('footer');
