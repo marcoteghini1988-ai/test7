@@ -160,3 +160,10 @@ dialog.castello-scene button.castello-btn,dialog.fuoco-cantiere .fc-action,dialo
    physical chest. Those pixels must not steal touches intended for the lock
    or the hatch (both genuinely lie above the plinth). */
 .fuoco-cantiere .fc-lock,.fuoco-cantiere[data-mode=upper][data-unlocked=true] .fc-lift{z-index:8}
+/* On a wider Fold the art itself stretches horizontally. Keep the chests
+   scaled to the visible height and leave the centre hatch handle in view,
+   even when the central lid is fully open; never mask/crop the lid. */
+@media(min-aspect-ratio:3/4){
+ .fuoco-cantiere .fc-chest[data-chest]{width:min(21%,12.5vh)}
+ .fuoco-cantiere .fc-chest[data-chest="1"]{width:min(21%,9.7vh)}
+}
