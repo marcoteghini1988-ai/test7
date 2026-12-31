@@ -75,6 +75,10 @@ function open({onClose}={}){
    chests.forEach((b,i)=>{const a=p.top[i];setHit(b,a.box);const letter=b.querySelector('.fc-letter');let r=b.getBoundingClientRect(),hr=worldHost.getBoundingClientRect();if(letter&&r.width){letter.style.left=(a.letter.x+hr.x-r.x)+'px';letter.style.top=(a.letter.y+hr.y-r.y)+'px'}});
    setHit(lock,p.lock);setHit(lift,p.hatch);
   }else{
+   // In the lower room the original return button is a HUD action at the
+   // bottom, not the physical hatch hotspot from the upper room. Clear its
+   // stale projected rectangle so it never sits on top of the prize.
+   delete lift.dataset.r233Hit;for(const k of ['--r233-x','--r233-y','--r233-w','--r233-h'])lift.style.removeProperty(k);
    const buttons=[...lowerScene.querySelectorAll('.r156-fragment-chest')];buttons.forEach((b,i)=>setHit(b,p.bottom[i]?.box));setHit(gem,p.gem);
    const pack=lowerScene.querySelector('.r156-fragment-pack');if(pack&&!pack.hidden){const a=p.bottom[1].box,w=Math.max(34,a.w*.45);setHit(pack,{x:a.x+(a.w-w)/2,y:a.y+a.h*.14,w,h:w*1.50});}
   }
