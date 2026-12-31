@@ -104,7 +104,10 @@ function open({onClose,eco,onUpdate}={}){
  const say=t=>status.textContent=t;const central=()=>eco?.plantDeposits?.snapshot()?.active===true;
  const reward=async i=>{
   const w=bridge();if(!w)return{ok:false,reason:'portafoglio'};
-  if(i===1)return {ok:false,reason:'legendary_pending'};
+  if(i===1){
+   d.dataset.riscossione='pack';let r;try{r=await w.claimPack?.();}finally{delete d.dataset.riscossione;}
+   return r?.ok&&r.cards?.length===7?r:{ok:false,reason:r?.reason||'catalogo'};
+  }
   if(i===0){d.dataset.r160Claim='single';let r;try{r=await frameElement?.r160SingleReward?.claim();}finally{delete d.dataset.r160Claim;}return r?.ok?{...r,note:r.already?'Carta già riscattata.':'Carta ricevuta.'}:r||{ok:false,reason:'catalogo'};}
   if(i===2){d.dataset.riscossione='true';let r;try{r=await w.claimCarico?.();}finally{delete d.dataset.riscossione}if(!r?.ok)return r||{ok:false};return{...r,normal:r.normal??r.credits??0,repairs:r.repairs??2};}
   if(i===3){const r=eco?.market?.creditTerraCassaforte?.('riserva');if(!r?.ok)return r||{ok:false};return{...r,credit:r.credit??r.credits??30,energy:r.energy??30};}
@@ -222,7 +225,7 @@ function open({onClose,eco,onUpdate}={}){
    display.append(caption,grid,guide,create('p','cc-native-note',result.note||''),footer);host.append(display);if(single){const one=grid.querySelector('button');setTimeout(()=>{if(one?.isConnected){one.disabled=false;one.focus({preventScroll:true});}},reduced.matches?30:580);}else grid.querySelector('button')?.focus({preventScroll:true});
  }
  function openPack(){
-   if(mode||busy||st[1]<2||settled(1))return;if(!receipts[1]){say('La ricompensa esclusiva è in preparazione. Il baule resta disponibile.');return;}mode='pack';const host=nativeHost();host.dataset.presentation='unbox';
+   if(mode||busy||index!==1||st[1]<3||settled(1))return;if(localStorage.getItem(Key)!=='usato')return;if(!bridge()?.packAvailable?.()){say('La ricompensa esclusiva è in preparazione. Il baule resta disponibile.');return;}mode='pack';const host=nativeHost();host.dataset.presentation='unbox';
    const box=label(create('section','f1-unbox unboxing'),'Apertura pacchetto Terra');box.dataset.stage='sealed';
    box.style.setProperty('--back','url("'+publicArt('deck-backs/neutral_starter.png')+'")');
    const pack=create('div','slipcase'),skin=im('foil',packetArt()),tray=create('div','inner-tray'),hint=create('footer');
@@ -259,7 +262,7 @@ function open({onClose,eco,onUpdate}={}){
       const pull=control(false,()=>{pack.dataset.away='true';pull.disabled=true;hint.textContent='Preparazione delle sette carte…';cancel.disabled=true;
        setTimeout(async()=>{if(dead||packHost!==host)return;
         d.dataset.r160Settling='true';let r;try{r=await reward(1);}catch{r={ok:false};}finally{delete d.dataset.r160Settling;}if(dead||packHost!==host)return;
-        if(!r?.ok){cancel.disabled=false;hint.textContent=r?.reason==='legendary_pending'?'La ricompensa esclusiva è in preparazione. Il baule resta disponibile.':'Le carte non sono disponibili; chiudi e riprova.';return;}
+        if(!r?.ok){cancel.disabled=false;hint.textContent=r?.reason==='legendary_pending'?'La ricompensa esclusiva è in preparazione. Il baule resta disponibile.':r?.reason==='inventory_limit'?'Hai raggiunto il limite di copie della Leggendaria Terra. Il baule non è stato riscattato.':r?.reason==='catalogo'?'Non ci sono abbastanza carte Terra disponibili entro i limiti di copie. Il baule non è stato riscattato.':'Le carte non sono disponibili; chiudi e riprova.';return;}
         remember(1,r);st[1]=3;save();refresh();if(r.already){hide();return;}nativeCards(r);
        },reduced.matches?30:450);
       });
