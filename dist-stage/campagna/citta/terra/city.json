@@ -11,71 +11,55 @@
     {
       "id": "arena",
       "name": "Arena delle Bancate",
-      "x": 30,
-      "y": 24.56140350877193,
-      "w": 27.82671428571428,
-      "h": 11.781259968102074,
-      "art": "art/r180-earth/arena-ruin.webp",
-      "restoredArt": "art/r180-earth/arena-1.webp",
+      "x": 32.462253193960514,
+      "y": 25.94417077175698,
+      "w": 45.18002322880372,
+      "h": 11.43951833607006,
+      "art": "art/r180-earth/grounded-r223/arena-ruin.webp",
+      "restoredArt": "art/r180-earth/grounded-r223/arena-1.webp",
       "description": "L’anello delle gradinate domina il passo. Il portone si apre dopo nove vittorie distinte.",
       "interior": "art/arena-mappa-interno.webp",
       "restoredInterior": "art/arena-mappa-interno-restauro.webp",
       "volume": {
-        "w": 1400,
-        "h": 1256,
+        "w": 1167,
+        "h": 627,
         "states": {
           "1": [
             {
-              "src": "art/r180-earth/arena-1-contact.webp",
-              "x": 360,
-              "y": 1150,
-              "w": 784,
-              "h": 83,
+              "src": "art/r180-earth/grounded-r223/arena-1-terrain.webp",
+              "x": 0,
+              "y": 230,
+              "w": 1167,
+              "h": 396,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/arena-1-upper.webp",
-              "x": 355,
-              "y": 663,
-              "w": 790,
-              "h": 232,
-              "z": -0.42
-            },
-            {
-              "src": "art/r180-earth/arena-1-entry.webp",
-              "x": 344,
-              "y": 895,
-              "w": 807,
-              "h": 297,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/arena-1-focus.webp",
+              "x": 57,
+              "y": 331,
+              "w": 1013,
+              "h": 194,
+              "z": 0.0
             }
           ],
           "ruin": [
             {
-              "src": "art/r180-earth/arena-ruin-contact.webp",
-              "x": 354,
-              "y": 1150,
-              "w": 789,
-              "h": 83,
+              "src": "art/r180-earth/grounded-r223/arena-ruin-terrain.webp",
+              "x": 0,
+              "y": 230,
+              "w": 1167,
+              "h": 396,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/arena-ruin-upper.webp",
-              "x": 350,
-              "y": 660,
-              "w": 796,
-              "h": 234,
-              "z": -0.42
-            },
-            {
-              "src": "art/r180-earth/arena-ruin-entry.webp",
-              "x": 339,
-              "y": 894,
-              "w": 815,
-              "h": 298,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/arena-ruin-focus.webp",
+              "x": 57,
+              "y": 331,
+              "w": 1013,
+              "h": 194,
+              "z": 0.0
             }
           ]
         }
@@ -84,70 +68,54 @@
     {
       "id": "landmark",
       "name": "Gallerie della vena nera",
-      "x": 85.14285714285714,
-      "y": 77.03349282296651,
-      "w": 28.234285714285715,
-      "h": 16.535885167464116,
-      "art": "art/r180-earth/landmark-ruin.webp",
-      "restoredArt": "art/r180-earth/landmark-1.webp",
+      "x": 81.93960511033683,
+      "y": 77.44937055281883,
+      "w": 36.120789779326365,
+      "h": 16.420361247947454,
+      "art": "art/r180-earth/grounded-r223/landmark-ruin.webp",
+      "restoredArt": "art/r180-earth/grounded-r223/landmark-1.webp",
       "description": "Il binario entra nella vena di ossidiana. Il sentiero delle sfide resta in superficie.",
       "interior": "art/interno-landmark.webp",
       "volume": {
-        "w": 928,
-        "h": 1152,
+        "w": 933,
+        "h": 900,
         "states": {
           "1": [
             {
-              "src": "art/r180-earth/landmark-1-contact.webp",
-              "x": 80,
-              "y": 998,
-              "w": 579,
-              "h": 63,
+              "src": "art/r180-earth/grounded-r223/landmark-1-terrain.webp",
+              "x": 32,
+              "y": 0,
+              "w": 901,
+              "h": 900,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/landmark-1-upper.webp",
-              "x": 136,
-              "y": 515,
-              "w": 470,
-              "h": 227,
-              "z": -0.42
-            },
-            {
-              "src": "art/r180-earth/landmark-1-entry.webp",
-              "x": 94,
-              "y": 742,
-              "w": 551,
-              "h": 288,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/landmark-1-focus.webp",
+              "x": 212,
+              "y": 158,
+              "w": 584,
+              "h": 381,
+              "z": 0.0
             }
           ],
           "ruin": [
             {
-              "src": "art/r180-earth/landmark-ruin-contact.webp",
-              "x": 70,
-              "y": 998,
-              "w": 600,
-              "h": 63,
+              "src": "art/r180-earth/grounded-r223/landmark-ruin-terrain.webp",
+              "x": 32,
+              "y": 0,
+              "w": 901,
+              "h": 900,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/landmark-ruin-upper.webp",
-              "x": 115,
-              "y": 518,
-              "w": 498,
-              "h": 225,
-              "z": -0.42
-            },
-            {
-              "src": "art/r180-earth/landmark-ruin-entry.webp",
-              "x": 84,
-              "y": 743,
-              "w": 571,
-              "h": 287,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/landmark-ruin-focus.webp",
+              "x": 212,
+              "y": 158,
+              "w": 584,
+              "h": 381,
+              "z": 0.0
             }
           ]
         }
@@ -156,69 +124,53 @@
     {
       "id": "locks",
       "name": "Cassaforte di faglia",
-      "x": 14.857142857142858,
-      "y": 67.30462519936205,
-      "w": 25.22142857142857,
-      "h": 11.433811802232855,
-      "art": "art/r180-earth/locks-ruin.webp",
-      "restoredArt": "art/r180-earth/locks-1.webp",
+      "x": 17.13124274099884,
+      "y": 69.6223316912972,
+      "w": 34.26248548199768,
+      "h": 14.614121510673234,
+      "art": "art/r180-earth/grounded-r223/locks-ruin.webp",
+      "restoredArt": "art/r180-earth/grounded-r223/locks-1.webp",
       "description": "La ruota di bronzo comanda la serratura scavata nella faglia.",
       "volume": {
-        "w": 838,
-        "h": 804,
+        "w": 885,
+        "h": 801,
         "states": {
           "1": [
             {
-              "src": "art/r180-earth/locks-1-contact.webp",
-              "x": 33,
-              "y": 742,
-              "w": 765,
-              "h": 53,
+              "src": "art/r180-earth/grounded-r223/locks-1-terrain.webp",
+              "x": 0,
+              "y": 0,
+              "w": 842,
+              "h": 662,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/locks-1-upper.webp",
-              "x": 46,
-              "y": 10,
-              "w": 745,
-              "h": 334,
-              "z": -0.42
-            },
-            {
-              "src": "art/r180-earth/locks-1-entry.webp",
-              "x": 36,
-              "y": 344,
-              "w": 765,
-              "h": 425,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/locks-1-focus.webp",
+              "x": 122,
+              "y": 140,
+              "w": 563,
+              "h": 370,
+              "z": 0.0
             }
           ],
           "ruin": [
             {
-              "src": "art/r180-earth/locks-ruin-contact.webp",
-              "x": 33,
-              "y": 742,
-              "w": 765,
-              "h": 53,
+              "src": "art/r180-earth/grounded-r223/locks-ruin-terrain.webp",
+              "x": 0,
+              "y": 0,
+              "w": 842,
+              "h": 662,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/locks-ruin-upper.webp",
-              "x": 46,
-              "y": 10,
-              "w": 745,
-              "h": 334,
-              "z": -0.42
-            },
-            {
-              "src": "art/r180-earth/locks-ruin-entry.webp",
-              "x": 36,
-              "y": 344,
-              "w": 766,
-              "h": 425,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/locks-ruin-focus.webp",
+              "x": 122,
+              "y": 140,
+              "w": 563,
+              "h": 370,
+              "z": 0.0
             }
           ]
         }
@@ -227,69 +179,69 @@
     {
       "id": "salvage",
       "name": "Pozzo dei recuperi",
-      "x": 15,
-      "y": 48.56459330143541,
-      "w": 27.094285714285718,
-      "h": 11.039074960127593,
-      "art": "art/r180-earth/salvage-ruin.webp",
-      "restoredArt": "art/r180-earth/salvage-1.webp",
+      "x": 14.518002322880372,
+      "y": 49.42528735632184,
+      "w": 28.80371660859466,
+      "h": 13.355227148330599,
+      "art": "art/r180-earth/grounded-r223/salvage-ruin.webp",
+      "restoredArt": "art/r180-earth/grounded-r223/salvage-1.webp",
       "description": "Il braccio del verricello riporta i materiali in superficie dal pozzo.",
       "volume": {
-        "w": 882,
-        "h": 762,
+        "w": 744,
+        "h": 732,
         "states": {
           "1": [
             {
-              "src": "art/r180-earth/salvage-1-contact.webp",
-              "x": 123,
-              "y": 702,
-              "w": 565,
-              "h": 51,
+              "src": "art/r180-earth/grounded-r223/salvage-1-contact.webp",
+              "x": 111,
+              "y": 648,
+              "w": 420,
+              "h": 52,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/salvage-1-upper.webp",
-              "x": 84,
-              "y": 9,
-              "w": 700,
-              "h": 316,
-              "z": -0.42
+              "src": "art/r180-earth/grounded-r223/salvage-1-upper.webp",
+              "x": 43,
+              "y": 18,
+              "w": 635,
+              "h": 312,
+              "z": -0.27
             },
             {
-              "src": "art/r180-earth/salvage-1-entry.webp",
-              "x": 84,
-              "y": 325,
-              "w": 713,
-              "h": 403,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/salvage-1-entry.webp",
+              "x": 43,
+              "y": 330,
+              "w": 646,
+              "h": 339,
+              "z": 0.35
             }
           ],
           "ruin": [
             {
-              "src": "art/r180-earth/salvage-ruin-contact.webp",
-              "x": 89,
-              "y": 702,
-              "w": 718,
-              "h": 51,
+              "src": "art/r180-earth/grounded-r223/salvage-ruin-contact.webp",
+              "x": 84,
+              "y": 648,
+              "w": 476,
+              "h": 52,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/salvage-ruin-upper.webp",
-              "x": 77,
-              "y": 43,
-              "w": 708,
-              "h": 301,
-              "z": -0.42
+              "src": "art/r180-earth/grounded-r223/salvage-ruin-upper.webp",
+              "x": 35,
+              "y": 49,
+              "w": 644,
+              "h": 298,
+              "z": -0.27
             },
             {
-              "src": "art/r180-earth/salvage-ruin-entry.webp",
-              "x": 76,
-              "y": 344,
-              "w": 731,
-              "h": 384,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/salvage-ruin-entry.webp",
+              "x": 35,
+              "y": 347,
+              "w": 662,
+              "h": 322,
+              "z": 0.35
             }
           ]
         }
@@ -298,150 +250,150 @@
     {
       "id": "shop",
       "name": "Mercato dei cavatori",
-      "x": 15,
-      "y": 33.173843700159495,
-      "w": 23.648571428571433,
-      "h": 8.677033492822968,
-      "art": "art/r180-earth/shop-ruin.webp",
-      "restoredArt": "art/r180-earth/shop-1.webp",
+      "x": 15.098722415795587,
+      "y": 33.22386425834702,
+      "w": 25.551684088269454,
+      "h": 9.35960591133005,
+      "art": "art/r180-earth/grounded-r223/shop-ruin.webp",
+      "restoredArt": "art/r180-earth/grounded-r223/shop-1.webp",
       "description": "Le tende proteggono i banchi dei cristalli, i pacchetti Terra e l’Emendatore.",
       "volume": {
-        "w": 904,
-        "h": 702,
+        "w": 660,
+        "h": 513,
         "states": {
           "1": [
             {
-              "src": "art/r180-earth/shop-1-contact.webp",
-              "x": 131,
-              "y": 614,
-              "w": 568,
-              "h": 51,
+              "src": "art/r180-earth/grounded-r223/shop-1-contact.webp",
+              "x": 50,
+              "y": 447,
+              "w": 489,
+              "h": 52,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/shop-1-upper.webp",
-              "x": 138,
-              "y": 208,
-              "w": 525,
-              "h": 190,
-              "z": -0.42
+              "src": "art/r180-earth/grounded-r223/shop-1-upper.webp",
+              "x": 45,
+              "y": 77,
+              "w": 477,
+              "h": 188,
+              "z": -0.27
             },
             {
-              "src": "art/r180-earth/shop-1-entry.webp",
-              "x": 138,
-              "y": 398,
-              "w": 548,
-              "h": 242,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/shop-1-entry.webp",
+              "x": 46,
+              "y": 265,
+              "w": 496,
+              "h": 203,
+              "z": 0.35
             }
           ],
           "2": [
             {
-              "src": "art/r180-earth/shop-2-contact.webp",
-              "x": 132,
-              "y": 614,
-              "w": 611,
-              "h": 51,
+              "src": "art/r180-earth/grounded-r223/shop-2-contact.webp",
+              "x": 81,
+              "y": 447,
+              "w": 472,
+              "h": 52,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/shop-2-upper.webp",
-              "x": 138,
-              "y": 204,
-              "w": 628,
-              "h": 192,
-              "z": -0.42
+              "src": "art/r180-earth/grounded-r223/shop-2-upper.webp",
+              "x": 45,
+              "y": 73,
+              "w": 570,
+              "h": 190,
+              "z": -0.27
             },
             {
-              "src": "art/r180-earth/shop-2-entry.webp",
-              "x": 138,
-              "y": 396,
-              "w": 628,
-              "h": 244,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/shop-2-entry.webp",
+              "x": 45,
+              "y": 263,
+              "w": 566,
+              "h": 205,
+              "z": 0.35
             }
           ],
           "3": [
             {
-              "src": "art/r180-earth/shop-3-contact.webp",
-              "x": 130,
-              "y": 614,
-              "w": 615,
-              "h": 51,
+              "src": "art/r180-earth/grounded-r223/shop-3-contact.webp",
+              "x": 108,
+              "y": 447,
+              "w": 442,
+              "h": 52,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/shop-3-upper.webp",
-              "x": 138,
-              "y": 182,
-              "w": 607,
-              "h": 202,
-              "z": -0.42
+              "src": "art/r180-earth/grounded-r223/shop-3-upper.webp",
+              "x": 45,
+              "y": 55,
+              "w": 551,
+              "h": 198,
+              "z": -0.27
             },
             {
-              "src": "art/r180-earth/shop-3-entry.webp",
-              "x": 138,
-              "y": 384,
-              "w": 602,
-              "h": 256,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/shop-3-entry.webp",
+              "x": 45,
+              "y": 253,
+              "w": 548,
+              "h": 215,
+              "z": 0.35
             }
           ],
           "4": [
             {
-              "src": "art/r180-earth/shop-4-contact.webp",
-              "x": 135,
-              "y": 614,
-              "w": 632,
-              "h": 51,
+              "src": "art/r180-earth/grounded-r223/shop-4-contact.webp",
+              "x": 103,
+              "y": 447,
+              "w": 465,
+              "h": 52,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/shop-4-upper.webp",
-              "x": 148,
-              "y": 140,
-              "w": 608,
-              "h": 220,
-              "z": -0.42
+              "src": "art/r180-earth/grounded-r223/shop-4-upper.webp",
+              "x": 52,
+              "y": 15,
+              "w": 556,
+              "h": 217,
+              "z": -0.27
             },
             {
-              "src": "art/r180-earth/shop-4-entry.webp",
-              "x": 138,
-              "y": 360,
-              "w": 621,
-              "h": 280,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/shop-4-entry.webp",
+              "x": 45,
+              "y": 232,
+              "w": 562,
+              "h": 236,
+              "z": 0.35
             }
           ],
           "ruin": [
             {
-              "src": "art/r180-earth/shop-ruin-contact.webp",
-              "x": 127,
-              "y": 614,
-              "w": 622,
-              "h": 51,
+              "src": "art/r180-earth/grounded-r223/shop-ruin-contact.webp",
+              "x": 65,
+              "y": 447,
+              "w": 492,
+              "h": 52,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/shop-ruin-upper.webp",
-              "x": 147,
-              "y": 169,
-              "w": 599,
-              "h": 207,
-              "z": -0.42
+              "src": "art/r180-earth/grounded-r223/shop-ruin-upper.webp",
+              "x": 45,
+              "y": 42,
+              "w": 555,
+              "h": 204,
+              "z": -0.27
             },
             {
-              "src": "art/r180-earth/shop-ruin-entry.webp",
-              "x": 138,
-              "y": 376,
-              "w": 612,
-              "h": 264,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/shop-ruin-entry.webp",
+              "x": 45,
+              "y": 246,
+              "w": 555,
+              "h": 222,
+              "z": 0.35
             }
           ]
         }
@@ -450,69 +402,69 @@
     {
       "id": "workshop",
       "name": "Segheria del basalto",
-      "x": 84.14285714285714,
-      "y": 57.89473684210527,
-      "w": 30.60571428571429,
-      "h": 12.320574162679426,
-      "art": "art/r180-earth/workshop-ruin.webp",
-      "restoredArt": "art/r180-earth/workshop-1.webp",
+      "x": 82.86875725900116,
+      "y": 58.23754789272031,
+      "w": 34.26248548199768,
+      "h": 12.370005473453748,
+      "art": "art/r180-earth/grounded-r223/workshop-ruin.webp",
+      "restoredArt": "art/r180-earth/grounded-r223/workshop-1.webp",
       "description": "La sega a disco e le travi di carico servono la lavorazione del basalto.",
       "volume": {
-        "w": 1056,
-        "h": 900,
+        "w": 885,
+        "h": 678,
         "states": {
           "1": [
             {
-              "src": "art/r180-earth/workshop-1-contact.webp",
-              "x": 39,
-              "y": 849,
-              "w": 1005,
-              "h": 51,
+              "src": "art/r180-earth/grounded-r223/workshop-1-contact.webp",
+              "x": 70,
+              "y": 609,
+              "w": 741,
+              "h": 52,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/workshop-1-upper.webp",
-              "x": 28,
-              "y": 136,
-              "w": 995,
-              "h": 327,
-              "z": -0.42
+              "src": "art/r180-earth/grounded-r223/workshop-1-upper.webp",
+              "x": 67,
+              "y": 38,
+              "w": 792,
+              "h": 284,
+              "z": -0.27
             },
             {
-              "src": "art/r180-earth/workshop-1-entry.webp",
-              "x": 53,
-              "y": 463,
-              "w": 975,
-              "h": 416,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/workshop-1-entry.webp",
+              "x": 87,
+              "y": 322,
+              "w": 776,
+              "h": 308,
+              "z": 0.35
             }
           ],
           "ruin": [
             {
-              "src": "art/r180-earth/workshop-ruin-contact.webp",
-              "x": 40,
-              "y": 849,
-              "w": 1000,
-              "h": 51,
+              "src": "art/r180-earth/grounded-r223/workshop-ruin-contact.webp",
+              "x": 71,
+              "y": 609,
+              "w": 742,
+              "h": 52,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/workshop-ruin-upper.webp",
-              "x": 26,
-              "y": 130,
-              "w": 1003,
-              "h": 330,
-              "z": -0.42
+              "src": "art/r180-earth/grounded-r223/workshop-ruin-upper.webp",
+              "x": 66,
+              "y": 34,
+              "w": 798,
+              "h": 286,
+              "z": -0.27
             },
             {
-              "src": "art/r180-earth/workshop-ruin-entry.webp",
-              "x": 55,
-              "y": 460,
-              "w": 973,
-              "h": 420,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/workshop-ruin-entry.webp",
+              "x": 88,
+              "y": 320,
+              "w": 776,
+              "h": 310,
+              "z": 0.35
             }
           ]
         }
@@ -521,150 +473,150 @@
     {
       "id": "production",
       "name": "Centrale di sottosuolo",
-      "x": 83.42857142857143,
-      "y": 40.111642743221694,
-      "w": 27.6,
-      "h": 13.564593301435407,
-      "art": "art/r180-earth/production-ruin.webp",
-      "restoredArt": "art/r180-earth/production-1.webp",
+      "x": 84.14634146341463,
+      "y": 40.66776135741653,
+      "w": 31.70731707317073,
+      "h": 12.91735084838533,
+      "art": "art/r180-earth/grounded-r223/production-ruin.webp",
+      "restoredArt": "art/r180-earth/grounded-r223/production-1.webp",
       "description": "I tre scambiatori seguono la vena calda. La centrale produce energia e crediti Terra.",
       "volume": {
-        "w": 934,
-        "h": 972,
+        "w": 819,
+        "h": 708,
         "states": {
           "1": [
             {
-              "src": "art/r180-earth/production-1-contact.webp",
-              "x": 31,
-              "y": 875,
-              "w": 718,
-              "h": 59,
+              "src": "art/r180-earth/grounded-r223/production-1-contact.webp",
+              "x": 32,
+              "y": 627,
+              "w": 578,
+              "h": 52,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/production-1-upper.webp",
-              "x": 184,
-              "y": 377,
-              "w": 448,
-              "h": 232,
-              "z": -0.42
+              "src": "art/r180-earth/grounded-r223/production-1-upper.webp",
+              "x": 145,
+              "y": 189,
+              "w": 420,
+              "h": 220,
+              "z": -0.27
             },
             {
-              "src": "art/r180-earth/production-1-entry.webp",
-              "x": 43,
-              "y": 609,
-              "w": 693,
-              "h": 296,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/production-1-entry.webp",
+              "x": 51,
+              "y": 409,
+              "w": 603,
+              "h": 239,
+              "z": 0.35
             }
           ],
           "2": [
             {
-              "src": "art/r180-earth/production-2-contact.webp",
-              "x": 31,
-              "y": 875,
-              "w": 808,
-              "h": 59,
+              "src": "art/r180-earth/grounded-r223/production-2-contact.webp",
+              "x": 32,
+              "y": 627,
+              "w": 603,
+              "h": 52,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/production-2-upper.webp",
-              "x": 186,
-              "y": 379,
-              "w": 609,
-              "h": 231,
-              "z": -0.42
+              "src": "art/r180-earth/grounded-r223/production-2-upper.webp",
+              "x": 143,
+              "y": 190,
+              "w": 565,
+              "h": 220,
+              "z": -0.27
             },
             {
-              "src": "art/r180-earth/production-2-entry.webp",
-              "x": 43,
-              "y": 610,
-              "w": 783,
-              "h": 295,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/production-2-entry.webp",
+              "x": 51,
+              "y": 410,
+              "w": 683,
+              "h": 238,
+              "z": 0.35
             }
           ],
           "3": [
             {
-              "src": "art/r180-earth/production-3-contact.webp",
-              "x": 30,
-              "y": 875,
-              "w": 845,
-              "h": 59,
+              "src": "art/r180-earth/grounded-r223/production-3-contact.webp",
+              "x": 32,
+              "y": 627,
+              "w": 601,
+              "h": 52,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/production-3-upper.webp",
-              "x": 305,
-              "y": 191,
-              "w": 531,
-              "h": 314,
-              "z": -0.42
+              "src": "art/r180-earth/grounded-r223/production-3-upper.webp",
+              "x": 277,
+              "y": 24,
+              "w": 468,
+              "h": 300,
+              "z": -0.27
             },
             {
-              "src": "art/r180-earth/production-3-entry.webp",
-              "x": 43,
-              "y": 505,
-              "w": 819,
-              "h": 400,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/production-3-entry.webp",
+              "x": 51,
+              "y": 324,
+              "w": 715,
+              "h": 324,
+              "z": 0.35
             }
           ],
           "4": [
             {
-              "src": "art/r180-earth/production-4-contact.webp",
-              "x": 29,
-              "y": 875,
-              "w": 848,
-              "h": 59,
+              "src": "art/r180-earth/grounded-r223/production-4-contact.webp",
+              "x": 32,
+              "y": 627,
+              "w": 623,
+              "h": 52,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/production-4-upper.webp",
-              "x": 293,
-              "y": 193,
-              "w": 546,
-              "h": 313,
-              "z": -0.42
+              "src": "art/r180-earth/grounded-r223/production-4-upper.webp",
+              "x": 269,
+              "y": 24,
+              "w": 479,
+              "h": 300,
+              "z": -0.27
             },
             {
-              "src": "art/r180-earth/production-4-entry.webp",
-              "x": 43,
-              "y": 506,
-              "w": 819,
-              "h": 399,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/production-4-entry.webp",
+              "x": 51,
+              "y": 324,
+              "w": 717,
+              "h": 324,
+              "z": 0.35
             }
           ],
           "ruin": [
             {
-              "src": "art/r180-earth/production-ruin-contact.webp",
-              "x": 31,
-              "y": 875,
-              "w": 851,
-              "h": 59,
+              "src": "art/r180-earth/grounded-r223/production-ruin-contact.webp",
+              "x": 33,
+              "y": 627,
+              "w": 603,
+              "h": 52,
               "z": 0,
               "ground": true
             },
             {
-              "src": "art/r180-earth/production-ruin-upper.webp",
-              "x": 295,
-              "y": 224,
-              "w": 558,
-              "h": 300,
-              "z": -0.42
+              "src": "art/r180-earth/grounded-r223/production-ruin-upper.webp",
+              "x": 269,
+              "y": 53,
+              "w": 490,
+              "h": 286,
+              "z": -0.27
             },
             {
-              "src": "art/r180-earth/production-ruin-entry.webp",
-              "x": 44,
-              "y": 524,
-              "w": 848,
-              "h": 381,
-              "z": 0.45
+              "src": "art/r180-earth/grounded-r223/production-ruin-entry.webp",
+              "x": 51,
+              "y": 339,
+              "w": 740,
+              "h": 309,
+              "z": 0.35
             }
           ]
         }
@@ -729,5 +681,6 @@
   ],
   "background": "art/r180-earth/terrain.webp",
   "wideBackground": "art/r180-earth/wide.webp",
-  "exteriorRevision": "R180-earth-native-v1"
+  "exteriorRevision": "R180-earth-native-v1",
+  "terrainIntegrationRevision": "R223-terra-grounded-v1"
 }
