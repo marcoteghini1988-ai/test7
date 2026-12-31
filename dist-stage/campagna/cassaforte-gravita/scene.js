@@ -28,24 +28,32 @@ new MutationObserver(sweep).observe(document.documentElement,{subtree:true,child
 if(window.__eclissiStageStorage!==true)return;
 const base=new URL('./',document.currentScript.src),art=p=>new URL('art/'+p+'.webp',base).href;
 
-/* R174: rigid original painted chest, 36 pre-rendered physical hinge poses.
-   The same 422x429 canvas and lower edge stay fixed throughout delivery/opening.
-   Both banks are shared per room script; source chest/rewards remain untouched. */
-const r174Banks=[0,1].map(i=>{const im=new Image();im.src=new URL('../r134-chests/atlas/gravita-'+i+'.webp',base).href;return im});
-const r174Ready=Promise.all(r174Banks.map(im=>im.decode())).then(()=>true).catch(()=>false);
+/* R250: Cassaforte only — one immutable painted body and a separately projected
+   3-D barrel lid. 48 poses of the real hinge, three lossless banks, no morph,
+   no double silhouette and no change of the shared regional chest atlases. */
+const r250Image=name=>{const im=new Image();im.src=art('r250-'+name);return im};
+const r250Body=r250Image('body'),r250Banks=[0,1,2].map(i=>r250Image('lid-'+i));
+const r174Ready=Promise.all([r250Body,...r250Banks].map(im=>im.decode())).then(()=>true).catch(()=>false);
 function r174Draw(cart,i){
  const cv=cart.querySelector('.gv-r174-chest');if(!cv)return false;
- const k=i%18,im=r174Banks[Math.floor(i/18)];if(!im?.naturalWidth)return false;
+ i=Math.max(0,Math.min(47,i));const k=i%16,im=r250Banks[Math.floor(i/16)];if(!im?.naturalWidth||!r250Body.naturalWidth)return false;
  const g=cv.getContext('2d');g.clearRect(0,0,422,429);g.imageSmoothingQuality='high';
- g.drawImage(im,(k%6)*266,Math.floor(k/6)*270,266,270,0,0,422,429);
+ // The identical body pixels, chest footprint and bronze hinges are drawn first.
+ g.drawImage(r250Body,0,0);g.drawImage(im,(k%4)*422,Math.floor(k/4)*265,422,265,0,0,422,265);
  cv.dataset.frame=String(i);cart.dataset.r174Ready='true';return true;
 }
 async function r174Open(cart,reduced,alive){
  if(!await r174Ready||!alive())return false;
- if(reduced){r174Draw(cart,35);return true;}
- return new Promise(resolve=>{let start,current=0;function step(now){if(!alive()||!cart.isConnected){resolve(false);return}start??=now;const p=Math.min(1,(now-start)/1100),target=Math.min(35,Math.floor(p*36)),next=Math.min(35,target,current+2);if(next!==current||now===start){r174Draw(cart,next);current=next;}if(current<35)requestAnimationFrame(step);else resolve(true);}requestAnimationFrame(step);});
+ if(reduced){r174Draw(cart,47);return true;}
+ return new Promise(resolve=>{let elapsed=0,last=null,current=0;function step(now){
+  if(!alive()||!cart.isConnected){resolve(false);return;}
+  if(last===null){last=now;r174Draw(cart,0);}else{elapsed+=Math.min(34,Math.max(0,now-last));last=now;}
+  const t=Math.min(1,elapsed/1320),p=t*t*(3-2*t),target=Math.min(47,Math.floor(p*47+1e-8)),next=Math.min(47,target,current+2);
+  if(next!==current){r174Draw(cart,next);current=next;}
+  if(current<47)requestAnimationFrame(step);else resolve(true);
+ }requestAnimationFrame(step);});
 }
-function r174Sync(cart,opened){const stamp=String(opened);if(cart.dataset.r174Sync===stamp)return;cart.dataset.r174Sync=stamp;r174Ready.then(ok=>{if(ok&&cart.isConnected&&cart.dataset.r174Sync===stamp&&!cart.closest('[data-motion="open"]'))r174Draw(cart,opened?35:0);});}
+function r174Sync(cart,opened){const stamp=String(opened);if(cart.dataset.r174Sync===stamp)return;cart.dataset.r174Sync=stamp;r174Ready.then(ok=>{if(ok&&cart.isConnected&&cart.dataset.r174Sync===stamp&&!cart.closest('[data-motion="open"]'))r174Draw(cart,opened?47:0);});}
 
 const K='eclissi.collaudo.gravita.cassaforte.v1', Key='eclissi.collaudo.gravita.frammento-quarto.v1',RK=K+'.ricevute',
 rooms=['Sala della Carta','Sala del Volantino Segreto','Sala del Carico','Sala della Riserva'];
@@ -347,7 +355,7 @@ function open({onClose,eco,onUpdate}={}){
   socket.style.setProperty('--gv-r10-mask','url("'+fragment+'")');
   recess.append(socket);
   rotor.append(door,recess,im('gv-r10-installed',fragment));plane.append(rotor);
-  key.append(im('gv-gem',fragment));cart.append(im('gv-cart-img',art('baule')),im('gv-cart-open',art('baule-aperto')));const chestCanvas=n('canvas','gv-r174-chest');chestCanvas.width=422;chestCanvas.height=429;chestCanvas.setAttribute('aria-hidden','true');cart.append(chestCanvas);foil.append(im('gv-pack',packet()));
+  key.append(im('gv-gem',fragment));cart.append(im('gv-cart-img',art('r250-closed')),im('gv-cart-open',art('r250-opened')));const chestCanvas=n('canvas','gv-r174-chest');chestCanvas.width=422;chestCanvas.height=429;chestCanvas.setAttribute('aria-hidden','true');cart.append(chestCanvas);foil.append(im('gv-pack',packet()));
   track.append(plane);frame.append(photo,track,seat,key,cart,foil);r4Mechanism(el,frame,photo,track,seat,cart,i);el.append(frame);rail.append(el);const s={el,seat,track,key,cart,foil};steps.push(s);bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
  const filters=document.createElementNS('http://www.w3.org/2000/svg','svg');filters.setAttribute('aria-hidden','true');filters.setAttribute('width','0');filters.setAttribute('height','0');filters.classList.add('gv-filters');filters.innerHTML=`<defs><filter id="gv-gravita-module-filter" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" result="chroma" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 1 1 0 -0.12"/><feComponentTransfer in="chroma" result="mask"><feFuncA type="linear" slope="2.4" intercept="-0.10"/></feComponentTransfer><feColorMatrix in="SourceGraphic" result="violet" type="matrix" values=".14 .76 .12 0 0   .08 .36 .15 0 0   .12 .44 .67 0 0   0 0 0 1 0"/><feComposite in="violet" in2="mask" operator="in" result="tinted"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tinted"/></feMerge></filter></defs>`;
  d.append(world,hdr,status,nav,overlay,filters);document.body.append(d);
