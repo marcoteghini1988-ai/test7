@@ -87,3 +87,21 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+========================================================================
+
+Motion capture — Mira (R232)
+Rokoko, 16 free walk/run cycles; performance by Sam Lazarus. Used clip
+10-WalkCycle_01_MIXAMO_769, retargeted to the game character. Commercial game
+use permitted by the provider:
+https://www.rokoko.com/resources/rokoko-mocap-16-free-walk-and-run-cycle-animations
+
+CMU Graphics Lab Motion Capture Database, subject 62 trial 02, wrench-tightening
+action, adapted to the character using the CGSpeed BVH conversion.
+Source: https://mocap.cs.cmu.edu/
+Use in products permitted; do not resell the motion data itself, even in converted form.
+The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217.
+
+Earlier Rocketbox credits remain with the character assets:
+fulmine/residenti/arte/cf225/CREDITI.txt and ROCKETBOX-LICENSE.md.

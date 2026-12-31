@@ -62,7 +62,55 @@ function sound(action){
 
 /* R231: one solid pedestal closes the floor recess. A live fire curtain
  * stands in front of the copper gate; no cart ever emerges. */
-const r182Chest=()=>import(new URL('../r156-fragment-rewards.mjs',base).href).then(async m=>({m,a:await m.fragmentChestAtlas('fuoco')}));
+/* R233: original physically simulated fire (fuel, buoyancy, pressure,
+ * turbulence, heat, separate banks, emission cutoff). The WebP sheets
+ * contain distinct radiated gas frames, not a deformed still. */
+const r233Meta={"flame":{"w":300,"h":354,"columns":4,"rows":4,"loopCount":70,"outCount":30,"loopSheets":5,"outSheets":2,"intensityLoop":[0.4225,0.4252,0.4277,0.4301,0.432,0.4336,0.4352,0.4364,0.4374,0.4382,0.4396,0.441,0.4423,0.4437,0.4451,0.4464,0.4478,0.4491,0.4503,0.4516,0.453,0.4546,0.457,0.4593,0.4614,0.4635,0.4655,0.4673,0.469,0.4708,0.4724,0.4738,0.4754,0.477,0.4791,0.4809,0.4827,0.4846,0.4864,0.4881,0.4899,0.4917,0.4933,0.4946,0.4958,0.4969,0.4988,0.5005,0.502,0.5033,0.5044,0.505,0.5058,0.5067,0.5077,0.5087,0.5099,0.511,0.5124,0.5139,0.4964,0.4828,0.47,0.4591,0.4498,0.4406,0.4328,0.4262,0.4214,0.4199],"intensityOut":[0.5073,0.4711,0.4529,0.4095,0.3623,0.337,0.2849,0.2319,0.18,0.1557,0.1101,0.0723,0.0576,0.0357,0.0215,0.0166,0.0098,0.0058,0.0045,0.0028,0.0017,0.0013,0.0007,0.0004,0.0003,0.0002,0.0001,0.0,0.0,0.0]},"chest":{"w":313,"h":302}};
+const r233Image=url=>{const img=new Image();img.decoding='async';img.src=url;return img.decode().then(()=>img)};
+let r233AtlasPromise,r233ChestPromise;
+const r233Atlas=()=>r233AtlasPromise||(r233AtlasPromise=Promise.all([
+ Promise.all(Array.from({length:r233Meta.flame.loopSheets},(_,i)=>r233Image(art('r233-flame-loop-'+i)))),
+ Promise.all(Array.from({length:r233Meta.flame.outSheets},(_,i)=>r233Image(art('r233-flame-out-'+i))))
+]).then(([loop,out])=>({loop,out})).catch(e=>{r233AtlasPromise=null;throw e;}));
+const r182Chest=()=>r233ChestPromise||(r233ChestPromise=Promise.all([
+ import(new URL('../r156-fragment-rewards.mjs',base).href),
+ Promise.all([0,1].map(i=>r233Image(art('r233-chest-'+i))))
+]).then(([m,imgs])=>({m,a:{imgs,fw:r233Meta.chest.w,fh:r233Meta.chest.h,L:0,T:0,W:r233Meta.chest.w,H:r233Meta.chest.h}})).catch(e=>{r233ChestPromise=null;throw e;}));
+// Warm the shared atlases while the player is still in the city; the first
+// simulated frame is also available immediately as a tiny initial asset.
+const r233Warm=()=>{r233Atlas().catch(()=>{});r182Chest().catch(()=>{});};
+if('requestIdleCallback' in window)requestIdleCallback(r233Warm,{timeout:1600});else setTimeout(r233Warm,250);
+function r233Combustion(frame,wall,canvas){
+ const M=r233Meta.flame,context=canvas.getContext('2d',{alpha:true}),fps=30,per=M.columns*M.rows;
+ canvas.width=M.w;canvas.height=M.h;
+ let atlas=null,mode='idle',raf=0,start=0,lastLoop=0,lastDraw=-1,quenchStart=0,settle=null,closed=false;
+ const setLight=(intensity)=>frame.style.setProperty('--fd-fire-radiance',String(Math.min(1,Math.max(0,intensity*2.35))));
+ const blit=(bank,num,alpha=1)=>{const index=num%per,im=bank[Math.floor(num/per)];if(!im)return;context.globalAlpha=alpha;context.drawImage(im,(index%M.columns)*M.w,Math.floor(index/M.columns)*M.h,M.w,M.h,0,0,M.w,M.h);context.globalAlpha=1};
+ const clear=()=>{context.clearRect(0,0,M.w,M.h);setLight(0);wall.dataset.r233Frame='out-final';wall.dataset.r233Extinguished='true';};
+ const loopDraw=num=>{context.clearRect(0,0,M.w,M.h);blit(atlas.loop,num);lastLoop=num;wall.dataset.r233Frame='loop-'+num;setLight(M.intensityLoop[num]);};
+ const tick=(now)=>{
+  raf=0;if(closed||!frame.isConnected||mode==='idle')return;
+  if(!atlas){raf=requestAnimationFrame(tick);return}
+  if(mode==='loop'){const i=reduced.matches?0:Math.floor((now-start)*fps/1000)%M.loopCount;if(i!==lastDraw){loopDraw(i);lastDraw=i;}}
+  else if(mode==='out'){
+   const n=reduced.matches?M.outCount:Math.floor((now-quenchStart)*fps/1000);
+   if(n>=M.outCount){clear();mode='idle';settle?.(true);settle=null;return}
+   if(n!==lastDraw){context.clearRect(0,0,M.w,M.h);
+    // Blend the first five independently simulated extinction frames against
+    // the still-running gas field, so inserting the key never causes a pop.
+    if(n<5){const mix=(n+1)/5,old=(lastLoop+n)%M.loopCount;blit(atlas.loop,old,1-mix);blit(atlas.out,n,mix);setLight(M.intensityLoop[old]*(1-mix)+M.intensityOut[n]*mix);}
+    else{blit(atlas.out,n);setLight(M.intensityOut[n]);}
+    wall.dataset.r233Frame='out-'+n;lastDraw=n;
+   }
+  }
+  raf=requestAnimationFrame(tick);
+ };
+ const prepare=()=>r233Atlas().then(a=>{if(closed)return a;atlas=a;wall.dataset.r233Ready='true';if(mode==='loop')loopDraw(lastLoop);return a});
+ const activate=on=>{if(closed||mode==='out')return;if(!on){cancelAnimationFrame(raf);raf=0;mode='idle';setLight(0);return}if(mode==='loop')return;mode='loop';delete wall.dataset.r233Extinguished;start=performance.now();lastDraw=-1;prepare().catch(()=>{});if(!raf)raf=requestAnimationFrame(tick);};
+ const extinguish=async()=>{await prepare();if(closed||!frame.isConnected)return false;cancelAnimationFrame(raf);mode='out';lastDraw=-1;quenchStart=performance.now();return new Promise(resolve=>{settle=resolve;if(reduced.matches){clear();mode='idle';settle=null;resolve(true)}else raf=requestAnimationFrame(tick);});};
+ const dispose=()=>{closed=true;cancelAnimationFrame(raf);raf=0;mode='idle';settle?.(false);settle=null;};
+ return {prepare,activate,extinguish,dispose};
+}
 function r4Mechanism(el,frame,photo,track,seat,cart,i){
  const node=cls=>n('div',cls),pos=(obj,x,y,w,h)=>Object.assign(obj.style,{left:100*x+'%',top:100*y+'%',width:100*w+'%',height:100*h+'%'});
  const crop=(obj,x,y,w,h)=>{obj.style.backgroundImage='url("'+photo.src+'")';obj.style.backgroundSize=100/w+'% '+100/h+'%';obj.style.backgroundPosition=100*x/(1-w)+'% '+100*y/(1-h)+'%';};
@@ -74,12 +122,12 @@ function r4Mechanism(el,frame,photo,track,seat,cart,i){
  const delivery=node('fd-fire-delivery');delivery.append(cart);
  const pedestal=im('fd-fire-pedestal',art('r231-pedestal'));
  const wall=node('fd-flame-wall');wall.setAttribute('aria-hidden','true');
- const glow=node('fd-flame-glow'),fire=im('fd-flame-sheet fd-flame-first',art('r231-flame-wall')),fire2=im('fd-flame-sheet fd-flame-second',art('r231-flame-wall'));
- const sparks=node('fd-flame-sparks');for(let j=0;j<12;j++){const spark=n('i','');spark.style.cssText='--x:'+((j*37+7)%96)+'%;--delay:'+(-.31*j)+'s;--duration:'+(1.6+(j%4)*.33)+'s;--drift:'+((j%5)-2)*8+'px';sparks.append(spark);}
- wall.append(glow,fire,fire2,sparks);
- frame.append(cavity,delivery,shutter,wall,pedestal,seat);
- frame.dataset.r182FireMechanism='recessed-copper-furnace';frame.dataset.r231FireMechanism='pedestal-flame-gate-static-chest';
- return {furnace,pedestal,fire,fire2,wall};
+ const glow=node('fd-flame-glow'),fire=n('canvas','fd-flame-sim'),reflection=node('fd-flame-reflection');
+ fire.setAttribute('aria-hidden','true');wall.append(glow,fire);
+ frame.append(cavity,delivery,shutter,reflection,wall,pedestal,seat);
+ frame.dataset.r182FireMechanism='recessed-copper-furnace';frame.dataset.r233FireMechanism='simulated-combustion-rigid-chest';frame.dataset.r231FireMechanism='pedestal-flame-gate-static-chest';
+ const flames=r233Combustion(frame,wall,fire);
+ return {furnace,pedestal,fire,wall,flames};
 }
 
 function open({onClose,eco,onUpdate}={}){
@@ -111,7 +159,7 @@ function open({onClose,eco,onUpdate}={}){
  };
  function refresh(){
   window.__eclissiR134Guides?.enter(d,'fuoco',index,steps[index]?.el.querySelector('.fd-frame'));d.dataset.room=String(index+1);subtitle.textContent=rooms[index];rail.style.setProperty('--shift',(-100*index)+'%');for(const [i,s] of steps.entries()){
-  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0||(i===1&&!specialAvailable());s.seat.disabled=busy||st[i]>=1||(i===1&&!specialAvailable());s.seat.hidden=false;s.cart.hidden=st[i]===0;s.cart.disabled=busy||st[i]<2||settled(i); if(s.chestVisual&&s.el.dataset.motion!=='open')s.chestVisual.m.paintFragmentChest(s.canvas,s.chestVisual.a,st[i]>=3?1:0);s.foil.hidden=i!==1||st[i]<3||settled(i);s.foil.disabled=busy||settled(i);
+  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.flames.activate(i===index&&st[i]<2&&s.el.dataset.motion!=='turn');s.key.hidden=st[i]!==0||(i===1&&!specialAvailable());s.seat.disabled=busy||st[i]>=1||(i===1&&!specialAvailable());s.seat.hidden=false;s.cart.hidden=st[i]===0;s.cart.disabled=busy||st[i]<2||settled(i); if(s.chestVisual&&s.el.dataset.motion!=='open')s.chestVisual.m.paintFragmentChest(s.canvas,s.chestVisual.a,st[i]>=3?1:0);s.foil.hidden=i!==1||st[i]<3||settled(i);s.foil.disabled=busy||settled(i);
   s.seat.setAttribute('aria-label',st[i]>=1?'Frammento inserito nel piedistallo':'Inserisci il frammento nel piedistallo');s.cart.setAttribute('aria-label',settled(i)?'Baule vuoto':st[i]>=3?'Completa la consegna':'Apri il baule');s.el.dataset.r196Settled=String(settled(i));
   }
   [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;});
@@ -126,15 +174,16 @@ function open({onClose,eco,onUpdate}={}){
  busy=true;refresh();const s=steps[i],el=s.el;
  // Decode the original door/cavity, new pedestal and fire, and the same
  // immutable chest atlas before any visual phase begins.
- try {const [a]=await Promise.all([chestArtPromise,s.furnace.decode(),s.pedestal.decode(),s.fire.decode(),s.fire2.decode()]);if(dead)return;s.chestVisual=a;a.m.paintFragmentChest(s.canvas,a.a,0);}
+ try {const [a]=await Promise.all([chestArtPromise,s.furnace.decode(),s.pedestal.decode(),s.flames.prepare()]);if(dead)return;s.chestVisual=a;a.m.paintFragmentChest(s.canvas,a.a,0);}
  catch{if(!dead){busy=false;say('Meccanismo non disponibile. Riapri la camera per riprovare.');}return;}
  // The copper shutter cannot move while the flames are present.
  el.dataset.motion='quench';say('La barriera di fuoco si spegne.');
- window.__eclissiR82Local.play(d,'flame',reduced.matches?.12:1,.29);
- timer=setTimeout(()=>{if(dead)return;el.dataset.motion='turn';say('La porta di rame si apre.');
+ window.__eclissiR82Local.play(d,'flame',reduced.matches?.12:r233Meta.flame.outCount/30,.29);
+ // Wait for the final extinguished gas frame, not a CSS animation timer.
+ const extinguished=await s.flames.extinguish();if(dead||!extinguished)return;
+ el.dataset.motion='turn';say('La porta di rame si apre.');
  window.__eclissiR82Local.play(d,'copper',reduced.matches?.12:1.75,.62);
  timer=setTimeout(()=>{if(dead)return;st[i]=2;save();busy=false;delete el.dataset.motion;refresh();s.cart.focus({preventScroll:true});},reduced.matches?30:1750);
- },reduced.matches?30:1000);
  }
  function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom,short=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i);else if(short){armed=true;key.setAttribute('aria-pressed','true');}});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo sul piedistallo.')}};seat.onclick=()=>{if(!st[i]&&armed)insert(i)};}
  const hide=()=>{if(d.dataset.r160Settling)return;removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
@@ -306,7 +355,7 @@ function open({onClose,eco,onUpdate}={}){
  const filters=document.createElementNS('http://www.w3.org/2000/svg','svg');filters.setAttribute('aria-hidden','true');filters.setAttribute('width','0');filters.setAttribute('height','0');filters.classList.add('fd-filters');filters.innerHTML=`<defs><filter id="fd-fuoco-module-filter" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" result="chroma" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 1 1 0 -0.12"/><feComponentTransfer in="chroma" result="mask"><feFuncA type="linear" slope="2.4" intercept="-0.10"/></feComponentTransfer><feColorMatrix in="SourceGraphic" result="violet" type="matrix" values=".14 .76 .12 0 0   .08 .36 .15 0 0   .12 .44 .67 0 0   0 0 0 1 0"/><feComposite in="violet" in2="mask" operator="in" result="tinted"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tinted"/></feMerge></filter></defs>`;
  d.append(world,hdr,status,nav,overlay,filters);document.body.append(d);
  world.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button!==0||busy||mode)return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};world.setPointerCapture(e.pointerId)});world.addEventListener('pointerup',e=>{if(swipe?.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3)go(index+(dx<0?1:-1))});world.addEventListener('pointercancel',()=>{swipe=null});
- function close(){if(dead||busy||d.dataset.r160Settling)return;dead=true;session=false;clearTimeout(timer);watches?.disconnect();if(ac){void ac.close().catch(()=>{});ac=null;}d.close();d.remove();onClose?.();}
+ function close(){if(dead||busy||d.dataset.r160Settling)return;dead=true;session=false;clearTimeout(timer);for(const step of steps)step.flames.dispose();watches?.disconnect();if(ac){void ac.close().catch(()=>{});ac=null;}d.close();d.remove();onClose?.();}
  exit.onclick=close;d.oncancel=e=>{e.preventDefault();if(packInspect)closePackInspect();else if(mode)hide();else close()};
  try{const p=parent.document.querySelector('.pull-home-hud .helios-thread'),f=frameElement;if(p&&f){const update=()=>d.style.setProperty('--cc-hud',Math.max(0,p.getBoundingClientRect().bottom-f.getBoundingClientRect().top)+'px');watches=new ResizeObserver(update);watches.observe(p);watches.observe(f);update()}}catch{}
  d.showModal();refresh();exit.focus({preventScroll:true});return true;

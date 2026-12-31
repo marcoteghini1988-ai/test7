@@ -110,9 +110,11 @@
    aspect ratio. On a narrow phone the camera sees the central crop of the
    mine (doors, rails, and objects), not a stretched image. Other rooms keep
    their existing physical projection. */
-#gallerie-vena-nera .tr-frame{width:56.2799dvh;height:100dvh;max-width:none}
-#gallerie-vena-nera .tr-gallery-real3d{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;display:block;opacity:0}
-#gallerie-vena-nera .tr-gallery-visible,#gallerie-vena-nera[data-r232-chamber=true] .tr-gallery-real3d{opacity:1}
+#gallerie-vena-nera .tr-frame{width:100%;height:100dvh;max-width:none}
+#gallerie-vena-nera .tr-gallery-r233{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block;opacity:0}
+#gallerie-vena-nera .tr-gallery-r233[data-engine]{opacity:1}
+#gallerie-vena-nera .tr-passage{z-index:4}
+#gallerie-vena-nera .tr-gallery-retry{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);z-index:8}
 #gallerie-vena-nera .tr-gallery-prizes{z-index:7}
 /* The retained middle chest is foreground of the shaft. Its visible body/letter
    owns touch hits; the clear area above still belongs to the physical lock/cage. */

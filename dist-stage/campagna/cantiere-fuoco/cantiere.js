@@ -42,10 +42,10 @@ function gemState(){try{return localStorage.getItem(GEM)}catch{return null}}
 const isClaimed=()=>['trovato','usato'].includes(gemState());
 function open({onClose}={}){
  if(opened||window.__eclissiStageStorage!==true)return false;
- opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null;
+ opened=true;let s=state();persist(s);let mode='upper',panelMode='',timer=0,rideFrame=0,activeAudio=null,worldScene=null,worldFrame=0,worldReady=null,worldResize=null;
  const d=mk('dialog','fuoco-cantiere');d.setAttribute('aria-label','Cantiere degli Archi Bruciati');const view=mk('div','fc-view'),world=mk('div','fc-world'),upper=art('r183-sala-closed','fc-bg fc-upper'),lower=art('r183-segreta-floor','fc-bg fc-lower'),shaft=art('segreta','fc-shaft'),platform=art('r183-hatch','fc-hatch'),aperture=art('r183-hatch-aperture','fc-aperture'),shaftView=mk('div','fc-ride-space'),fog=mk('div','fc-ride-fog');
  // A real vertical camera path in a full-height shaft, independent cabin in the foreground.
- const shaftStage=mk('div','fc-r183-shaft-stage'),shaftProps=mk('div','fc-r183-shaft-props');const stairSupportL=art('r183-stair-support-left','fc-r183-stair-support fc-r183-left'),stairSupportR=art('r183-stair-support-right','fc-r183-stair-support fc-r183-right');shaftStage.append(shaft,stairSupportL,stairSupportR,shaftProps);shaftView.append(shaftStage);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','fc-landing fc-upper-scene'),lowerScene=mk('div','fc-landing fc-lower-scene');upperScene.append(upper,aperture,platform);lowerScene.append(lower);for(const host of [upperScene,lowerScene]){const e=mk('div','fc-r183-atmosphere');e.setAttribute('aria-hidden','true');for(let i=0;i<7;i++){const spark=mk('i');spark.style.setProperty('--i',i);spark.style.top=(66-(i%3)*6)+'%';e.append(spark)}host.append(e)}world.append(upperScene,lowerScene,shaftView);
+ const shaftStage=mk('div','fc-r183-shaft-stage'),shaftProps=mk('div','fc-r183-shaft-props');const stairSupportL=art('r183-stair-support-left','fc-r183-stair-support fc-r183-left'),stairSupportR=art('r183-stair-support-right','fc-r183-stair-support fc-r183-right');shaftStage.append(shaft,stairSupportL,stairSupportR,shaftProps);shaftView.append(shaftStage);shaftView.setAttribute('aria-hidden','true');shaftView.hidden=true;const upperScene=mk('div','fc-landing fc-upper-scene'),lowerScene=mk('div','fc-landing fc-lower-scene');upperScene.append(upper,aperture,platform);lowerScene.append(lower);for(const host of [upperScene,lowerScene]){const e=mk('div','fc-r183-atmosphere');e.setAttribute('aria-hidden','true');for(let i=0;i<7;i++){const spark=mk('i');spark.style.setProperty('--i',i);spark.style.top=(66-(i%3)*6)+'%';e.append(spark)}host.append(e)}world.append(upperScene,lowerScene,shaftView);const worldHost=mk('div','fc-r233-space');worldHost.setAttribute('aria-hidden','true');world.prepend(worldHost);
  for(const a of [shaft,platform]){a.fetchPriority='high';a.loading='eager';}
  const lockArt=()=>{let el=mk('span','fc-lock-art');const pic=mk('img','r163-scene-lock');pic.src=new URL('../campagna/r163-lock-art/closed.webp',document.baseURI).href;pic.alt='';pic.draggable=false;pic.style.setProperty('object-fit','contain','important');el.append(pic);return el};
  const lock=btn('',showLock,'fc-object fc-lock','Esamina il lucchetto della botola');lock.append(lockArt());
@@ -59,6 +59,54 @@ function open({onClose}={}){
  const panel=mk('section','fc-panel');panel.hidden=true;panel.setAttribute('aria-label','Interazione');d.append(view,header,footer,cue,panel);document.body.append(d);
  let rewards;const activeRewards=()=>mode==='lower'&&!d.dataset.boarding&&!panelMode;
  const r176RewardReady=import(new URL('../../r156-fragment-rewards.mjs',base)).then(({mountFragmentRewards})=>{if(!d.isConnected)return;rewards=mountFragmentRewards({city:'fuoco',dialog:d,host:lowerScene,positions:[[14.4,51.25,18.5],[86,51.25,18.5]],active:activeRewards,retainDuringTravel:()=>mode==='moving'||!!d.dataset.boarding});rewards.refresh();return rewards.whenReady();}).catch(error=>{console.error('R156 fuoco',error);return false;});
+ // The original native chest canvases keep controlling their existing reward
+ // and opening states. They are rendered as three-dimensional lid angles in
+ // the connected geometry; the clickable DOM controls are projected to it.
+ const bodyArt=art('baule-chiuso'),openChestArt=art('baule-aperto'),hatchArt=art('r183-hatch'),fragmentArt=art('gemma-speciale'),materialsArt=art('r233-material-atlas');
+ const progress=e=>Number(e?.querySelector('canvas')?.dataset.progress??(e?.dataset.open==='true'||e?.dataset.aperto==='true'?1:0))||0;
+ function setHit(e,b){
+  if(!e||!b||!Number.isFinite(b.x+b.y+b.w+b.h))return;
+  const w=Math.max(42,b.w),h=Math.max(42,b.h);
+  e.style.setProperty('--r233-x',(b.x+(b.w-w)/2)+'px');e.style.setProperty('--r233-y',(b.y+(b.h-h)/2)+'px');e.style.setProperty('--r233-w',w+'px');e.style.setProperty('--r233-h',h+'px');e.dataset.r233Hit='true';
+ }
+ function projectHits(){
+  if(!worldScene||mode==='moving')return;let p=worldScene.hotspots();
+  if(mode==='upper'){
+   chests.forEach((b,i)=>{const a=p.top[i];setHit(b,a.box);const letter=b.querySelector('.fc-letter');let r=b.getBoundingClientRect(),hr=worldHost.getBoundingClientRect();if(letter&&r.width){letter.style.left=(a.letter.x+hr.x-r.x)+'px';letter.style.top=(a.letter.y+hr.y-r.y)+'px'}});
+   setHit(lock,p.lock);setHit(lift,p.hatch);
+  }else{
+   const buttons=[...lowerScene.querySelectorAll('.r156-fragment-chest')];buttons.forEach((b,i)=>setHit(b,p.bottom[i]?.box));setHit(gem,p.gem);
+   const pack=lowerScene.querySelector('.r156-fragment-pack');if(pack&&!pack.hidden){const a=p.bottom[1].box,w=Math.max(34,a.w*.45);setHit(pack,{x:a.x+(a.w-w)/2,y:a.y+a.h*.14,w,h:w*1.50});}
+  }
+ }
+ function updateWorld(){
+  if(!worldScene)return;
+  const lowerButtons=[...lowerScene.querySelectorAll('.r156-fragment-chest')];
+  worldScene.sync({top:chests.map(progress),bottom:lowerButtons.map(progress),unlocked:s.unlocked,claimed:isClaimed()});
+ }
+ function startWorldLoop(){
+  if(worldFrame||!worldScene)return;let lastState='',lastDraw=0;
+  function tick(now){
+   worldFrame=0;if(!d.isConnected||!worldScene)return;
+   if(mode!=='moving'){
+    const state=[...chests.map(progress),...Array.from(lowerScene.querySelectorAll('.r156-fragment-chest')).map(progress),s.unlocked,isClaimed(),mode].join('|');
+    if(state!==lastState||now-lastDraw>450){updateWorld();projectHits();worldScene.draw();lastState=state;lastDraw=now;}
+   }
+   worldFrame=requestAnimationFrame(tick);
+  }worldFrame=requestAnimationFrame(tick);
+ }
+ async function prepareWorld(){
+  if(worldReady)return worldReady;
+  d.dataset.r233Loading='true';
+  worldReady=Promise.all([upper.decode(),lower.decode(),shaft.decode(),bodyArt.decode(),openChestArt.decode(),hatchArt.decode(),fragmentArt.decode(),materialsArt.decode(),import(new URL('../r233-world.mjs',base))]).then((values)=>{
+   if(!d.isConnected)return false;const module=values[values.length-1];
+   worldScene=module.makeFoundry({host:worldHost,upper,lower,shaft,chest:bodyArt,openChest:openChestArt,hatch:hatchArt,fragment:fragmentArt,materials:materialsArt});
+   worldScene.settle(mode==='lower'?'lower':'upper');updateWorld();d.dataset.r233World='true';delete d.dataset.r233Loading;projectHits();worldScene.draw();startWorldLoop();
+   if(window.ResizeObserver){worldResize=new ResizeObserver(()=>{if(!worldScene)return;worldScene.resize();projectHits();worldScene.draw()});worldResize.observe(worldHost);}
+   return true;
+  }).catch(err=>{console.warn('Cantiere: renderer non disponibile',err);delete d.dataset.r233Loading;delete d.dataset.r233World;return false;});
+  return worldReady;
+ }
  let hudResize;try{const hdr=window.parent.document.querySelector('.pull-home-hud .helios-thread'),frame=window.frameElement;if(hdr&&frame){const resize=()=>d.style.setProperty('--fc-hud',Math.max(0,hdr.getBoundingClientRect().bottom-frame.getBoundingClientRect().top)+'px');hudResize=new ResizeObserver(resize);hudResize.observe(hdr);hudResize.observe(frame);resize()}}catch{}
  function play(name,v=.35,loop=false){try{if(localStorage.getItem('eclissi_muted_sfx')==='true'||document.hidden)return;activeAudio?.pause();activeAudio=new Audio(new URL('../../../fulmine/frammento/'+name+'.ogg',base));activeAudio.volume=v;activeAudio.loop=loop;void activeAudio.play().catch(()=>{})}catch{}}
  function message(t){cue.textContent=t}
@@ -74,7 +122,7 @@ function open({onClose}={}){
   lift.hidden=mode==='moving';lift.disabled=!can||!s.unlocked;platform.style.visibility=mode==='moving'?'visible':'hidden';aperture.style.visibility=mode==='moving'?'visible':'hidden';
   lift.setAttribute('aria-label',upstairs?'Scendi dalla botola':'Risali le scale');
   gem.hidden=(mode!=='lower'&&mode!=='moving')||isClaimed();gem.disabled=!can;
-  if(panelMode)message('');else if(mode==='upper')message(s.unlocked?'La botola è libera. Tocca per scendere.':'Le lettere dei tre bauli aprono il lucchetto.');else if(mode==='lower')message(isClaimed()?'Apri i forzieri oppure risali le scale.':'Raccogli il frammento e apri i due forzieri.');
+  if(panelMode)message('');else if(mode==='upper')message(s.unlocked?'La botola è libera. Tocca per scendere.':'Le lettere dei tre bauli aprono il lucchetto.');else if(mode==='lower')message(isClaimed()?'Apri i forzieri oppure risali le scale.':'Raccogli il frammento e apri i due forzieri.');updateWorld();projectHits();
  }
  function shareLetterSpend(city,i){
   try{return window.EclissiShareKeys?.spend('letter:'+city+':'+(i+1),10)||{ok:false,reason:'unavailable'};}catch{return {ok:false,reason:'unavailable'};}
@@ -109,46 +157,30 @@ function open({onClose}={}){
  async function travel(target){
   if(rewards?.busy()||panelMode||!s.unlocked||mode==='moving'||target===mode||d.dataset.boarding)return;
   d.dataset.boarding='true';update();if(!await r176RewardReady||!d.isConnected){delete d.dataset.boarding;if(d.isConnected){update();message('I forzieri non sono ancora pronti. Riprova.');}return;}
-  const down=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},ramp=(t,a,b)=>smooth((t-a)/(b-a));
-  await Promise.allSettled([shaft.decode(),platform.decode(),aperture.decode(),upper.decode(),lower.decode(),nativeChestReady]);
+  const down=target==='lower',clamp=x=>Math.max(0,Math.min(1,x));
+  const physical=await prepareWorld();
   if(!d.isConnected){delete d.dataset.boarding;return}
-  let stairs=null;
-  if(!reduce.matches)try{const m=await import(new URL('../r231-stairs.mjs',base));stairs=m.makeStairs({host:shaftView,upper,lower,shaft,upperScene,lowerScene});}catch(err){console.warn('Cantiere: scala 3D non disponibile, passaggio essenziale',err)}
-  if(!d.isConnected){stairs?.dispose();return}
-  d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;shaftView.dataset.physical=stairs?'true':'false';shaftView.style.opacity='0';message(down?'Scendi nella gola':'Risali al Cantiere degli Archi Bruciati');
-  // Keep the landing illustrations at their exact original scale; only the
-  // true perspective camera moves. Salita begins with an explicit turn.
-  const duration=reduce.matches?250:stairs?7400:800;let start=null,elapsed=0,foley=false;
-  const originalStyles=[upper.style.cssText,lower.style.cssText,upperScene.style.cssText,lowerScene.style.cssText,platform.style.cssText];
-  upper.style.opacity=lower.style.opacity='1';
-  const origin=down?upperScene:lowerScene,destination=down?lowerScene:upperScene;
-  origin.style.opacity='1';destination.style.opacity='0';origin.style.zIndex='2';destination.style.zIndex='1';
+  d.dataset.direction=down?'down':'up';mode='moving';update();message(down?'Scendi nella gola':'Risali al Cantiere degli Archi Bruciati');
+  // One persistent camera, one persistent geometry. No background crossfade,
+  // no frame substitution and no reversed video on return.
+  const duration=reduce.matches?250:physical?(down?9900:11200):800;
+  let previous=null,elapsed=0,foley=false;
+  const end=()=>{window.__eclissiR82Local.stop(d,'stairs');activeAudio?.pause();for(const k of ['rideProgress','boarding','hatchAngle','cameraX','cameraZ','cameraY','cameraYaw'])delete d.dataset[k];mode=target;
+   if(worldScene)worldScene.settle(target);if(mode==='upper')rewards?.reset();update();worldScene?.draw();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});};
   function tick(now){
-   if(!d.isConnected){stairs?.dispose();return}
-   if(start!==null)elapsed+=Math.min(stairs?50:Infinity,Math.max(0,now-start));start=now;const t=clamp(elapsed/duration);
-   const opening=down?ramp(t,0,.13):1-ramp(t,.87,1);
-   platform.style.transform='perspective(46vh) rotateX('+(80+95*opening)+'deg)';
-   platform.style.visibility=aperture.style.visibility=down&&t<.22||!down&&t>.82?'visible':'hidden';
-   const overlap=down?ramp(t,.10,.24):ramp(t,0,.10),arrival=ramp(t,.86,1);
-   origin.style.opacity=String(1-overlap);destination.style.opacity=String(arrival);
-   if(stairs){
-    const p=down?clamp((t-.1)/.9):t,pose=stairs.draw(p,down);
-    d.dataset.cameraZ=pose.z.toFixed(3);d.dataset.cameraY=pose.y.toFixed(3);d.dataset.cameraYaw=pose.yaw.toFixed(3);
-   }
-   shaftView.style.opacity=String(overlap*(1-arrival));
-   d.dataset.rideProgress=String(Math.round(t*100));d.dataset.hatchAngle=String(Math.round(95*opening));
-   if(!foley&&t>(down?.22:.25)&&!reduce.matches&&stairs){foley=true;window.__eclissiR82Local.play(d,'stairs',5.1,.45);}
-   if(t<1){rideFrame=requestAnimationFrame(tick);return}
-   window.__eclissiR82Local.stop(d,'stairs');activeAudio?.pause();stairs?.dispose();shaftView.hidden=true;shaftView.style.opacity='';delete shaftView.dataset.physical;
-   [upper,lower,upperScene,lowerScene,platform].forEach((el,i)=>el.style.cssText=originalStyles[i]);for(const k of ['rideProgress','boarding','hatchAngle','cameraZ','cameraY','cameraYaw'])delete d.dataset[k];mode=target;
-   if(mode==='upper')rewards?.reset();update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
+   if(!d.isConnected)return;
+   if(previous!==null)elapsed+=Math.min(physical?65:Infinity,Math.max(0,now-previous));previous=now;let t=clamp(elapsed/duration);
+   if(worldScene){updateWorld();let p=worldScene.travel(t,down);worldScene.draw();d.dataset.cameraX=p.x.toFixed(3);d.dataset.cameraZ=p.z.toFixed(3);d.dataset.cameraY=p.y.toFixed(3);d.dataset.cameraYaw=p.yaw.toFixed(3);}
+   d.dataset.rideProgress=String(Math.round(t*100));
+   if(!foley&&t>(down?.11:.15)&&!reduce.matches&&physical){foley=true;window.__eclissiR82Local.play(d,'stairs',7.0,.38);}
+   if(t<1){rideFrame=requestAnimationFrame(tick);return}end();
   }
   play('incastro',.17);rideFrame=requestAnimationFrame(tick);
  }
 
  function takeGem(){if(d.dataset.boarding||rewards?.busy()||mode!=='lower'||panelMode||isClaimed())return;play('incastro');localStorage.setItem(GEM,'trovato');window.EclissiRewardFx?.landmark(gem,'img');update();}
- function close(){if(mode!=='upper'||panelMode||d.dataset.boarding||d.dataset.letterOpening)return;rewards?.dispose();clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();d.remove();opened=false;onClose?.()}
- d.addEventListener('cancel',e=>{e.preventDefault();if(rewards?.busy())return;if(panelMode)panelClose();else close()});d.showModal();update();return true;
+ function close(){if(mode!=='upper'||panelMode||d.dataset.boarding||d.dataset.letterOpening)return;rewards?.dispose();clearTimeout(timer);cancelAnimationFrame(rideFrame);activeAudio?.pause();hudResize?.disconnect();worldResize?.disconnect();cancelAnimationFrame(worldFrame);worldScene?.dispose();worldScene=null;d.remove();opened=false;onClose?.()}
+ d.addEventListener('cancel',e=>{e.preventDefault();if(rewards?.busy())return;if(panelMode)panelClose();else close()});d.showModal();update();void prepareWorld();return true;
 }
 window.FuocoCantiere=Object.freeze({open,get opened(){return opened}});
 })();

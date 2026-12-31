@@ -167,3 +167,19 @@ dialog.castello-scene button.castello-btn,dialog.fuoco-cantiere .fc-action,dialo
  .fuoco-cantiere .fc-chest[data-chest]{width:min(21%,12.5vh)}
  .fuoco-cantiere .fc-chest[data-chest="1"]{width:min(21%,9.7vh)}
 }
+
+/* R233 — the connected WebGL world is persistent; these original DOM
+   controls retain their native handlers, but move onto real world objects. */
+.fc-r233-space{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#1d1714;display:none}
+.fc-r233-world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;pointer-events:none}
+.fuoco-cantiere[data-r233-loading=true] .fc-world{visibility:hidden}
+.fuoco-cantiere[data-r233-world=true] .fc-r233-space{display:block}
+.fuoco-cantiere[data-r233-world=true] .fc-landing{z-index:3;transform:none!important}
+.fuoco-cantiere[data-r233-world=true] .fc-bg,.fuoco-cantiere[data-r233-world=true] .fc-aperture,.fuoco-cantiere[data-r233-world=true] .fc-hatch,.fuoco-cantiere[data-r233-world=true] .fc-r183-atmosphere,.fuoco-cantiere[data-r233-world=true] .fc-ride-space{display:none!important}
+.fuoco-cantiere[data-r233-world=true][data-mode=moving] .fc-landing{visibility:hidden}
+.fuoco-cantiere[data-r233-world=true] [data-r233-hit=true]:not([hidden]){left:var(--r233-x)!important;top:var(--r233-y)!important;bottom:auto!important;right:auto!important;width:var(--r233-w)!important;height:var(--r233-h)!important;min-width:0!important;min-height:0!important;max-width:none!important;aspect-ratio:auto!important;transform:none!important;transform-origin:center!important}
+.fuoco-cantiere[data-r233-world=true] .fc-r183-chest,.fuoco-cantiere[data-r233-world=true] .fc-lock-art,.fuoco-cantiere[data-r233-world=true] .fc-gem>img,.fuoco-cantiere[data-r233-world=true] .r156-fragment-chest canvas{opacity:0!important}
+.fuoco-cantiere[data-r233-world=true] .r156-fragment-chest::before{display:none!important}
+.fuoco-cantiere[data-r233-world=true] .fc-letter{z-index:2;transform:translate(-50%,-50%);font-size:clamp(.65rem,2.6vmin,1.05rem);color:#fff3b1}
+.fuoco-cantiere[data-r233-world=true] .fc-chest .eclissi-share-key-cost{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);z-index:3}
+.fuoco-cantiere[data-r233-world=true] [data-r233-hit=true]:focus-visible{outline:none!important;filter:drop-shadow(0 0 3px #ffd78b)}

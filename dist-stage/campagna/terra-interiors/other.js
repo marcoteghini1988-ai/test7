@@ -33,7 +33,7 @@ const button=(txt,fn,cls='jade-key tr-btn',label=txt)=>{const a=mk('button',cls,
 const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const exitIcon='<svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 11 6 19v10h7v-7h5v7h7V19l-10-8Zm-11 9 11-11 12 11M13 4H3m4-3L3 4l4 4"/></svg>';
-const warm=[];if(new URLSearchParams(location.search).get('c')==='terra')for(const name of ['gallery1','gallery2','gallery3','r184-gallery3-clear','r184-gallery-recess','r184-plinth','gallery1-open','gallery2-open','r229-gallery-corridor-1','r229-gallery-corridor-2','custode-1','custode-2','custode-3','gemma-terra','r163-salvageTop','r184-upper-open','r229-upper-open-with-bases','r184-lower-cage','r184-upper-cage-open','r184-upper-grille-left','r184-upper-grille-right','r184-lower-cage-open','r184-lower-grille-left','r184-lower-grille-right','shaft','gabbia','baule','baule-aperto','frammento-speciale']){let i=art(name);i.fetchPriority=['gallery1','r163-salvageTop','r184-upper-open'].includes(name)?'high':'low';warm.push(i);void i.decode().catch(()=>{});}
+const warm=[];if(new URLSearchParams(location.search).get('c')==='terra')for(const name of ['r163-salvageTop','r184-upper-open','r229-upper-open-with-bases','r184-lower-cage','r184-upper-cage-open','r184-upper-grille-left','r184-upper-grille-right','r184-lower-cage-open','r184-lower-grille-left','r184-lower-grille-right','shaft','gabbia','baule','baule-aperto','frammento-speciale']){let i=art(name);i.fetchPriority=['r163-salvageTop','r184-upper-open'].includes(name)?'high':'low';warm.push(i);void i.decode().catch(()=>{});}
 let openRoom=false;function shell(id,title,onClose){
  if(openRoom)return null;openRoom=true;
  const d=mk('dialog','terra-room');d.id=id;d.setAttribute('aria-label',title);
@@ -93,118 +93,93 @@ function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,pre
  return {group,refresh,resetPreview,reveal,focus};
 }
 function landmark({onClose}={}){
- let view=null,ob=null;
- const cleanView=()=>{ob?.disconnect();ob=null;view?.dispose();view=null;};
+ let view=null,cv=null,ob=null,disposed=false,cameraPos=0;
+ const cleanView=()=>{disposed=true;ob?.disconnect();ob=null;view?.dispose();view=null;};
  const ui=shell('gallerie-vena-nera','Gallerie della vena nera',()=>{cleanView();onClose?.()});if(!ui)return false;
  const {d,frame,status,panel,show,hide,lock,timeout,fx}=ui,K='eclissi.collaudo.terra.galleria.v1';
- let cleared=Math.max(0,Math.min(3,Number(read(K,0))||0)),room=Math.min(cleared,2),busy=false;
+ let cleared=Math.max(0,Math.min(3,Number(read(K,0))||0)),room=Math.min(cleared,2),busy=true;
  const pair=r170Pair({city:'terra',gemTitle:'Gemma Terra',clueTitle:'Indizio 9 · Gravità',media:base,dialog:d,status,visible:()=>room===2&&cleared===3&&!busy,ready:()=>room===2&&cleared===3&&!busy&&panel.hidden,fx:()=>fx('gem'),review:false});
- const get=name=>warm.find(i=>i.src.endsWith('/'+name+'.webp'))||art(name);
- const module=import(new URL('gallery-r232.mjs',base)).catch(error=>({error}));
- // Only textures from the native game: the original three stations and
- // their existing rock, stone, timber, iron, lamp, and plinth art.
- async function prepare(kind){
-  const files={station0:'gallery1-open',station1:kind===0?'gallery2':'gallery2-open',station2:'r184-gallery3-clear',corridor:'r229-gallery-corridor-1',corridor2:'r229-gallery-corridor-2',recess:'r184-gallery-recess',plinth:'r184-plinth'};
-  const skins=Object.fromEntries(Object.entries(files).map(([k,v])=>[k,get(v)]));
-  const [m]=await Promise.all([module,...Object.values(skins).map(i=>i.decode())]);
-  if(!d.isConnected)return null;if(m.error)throw m.error;
-  const cv=mk('canvas','tr-gallery-real3d');cv.setAttribute('aria-hidden','true');
-  frame.append(cv);
-  try{
-   cleanView();view=m.createGalleryView(cv,skins,kind);return{cv,view};
-  }catch(error){cv.remove();cleanView();throw error}
- }
+ const module=import(new URL('gallery-r233.mjs',base)).catch(error=>({error}));
+ let generation=0,retryControl=null,gateControl=null;
  function failure(error,retry){
-  if(!d.isConnected)return;cleanView();frame.querySelector('.tr-gallery-real3d')?.remove();frame.inert=false;busy=false;lock(false);
-  delete d.dataset.motion;delete d.dataset.galleryWalkProgress;delete d.dataset.galleryWalkPhase;
-  status.hidden=false;status.textContent='Il passaggio non è pronto. Riprova.';
-  if(retry){const old=frame.querySelector('.tr-passage');if(!old)frame.append(button('',retry,'tr-passage','Riprova il passaggio'));}
-  console.warn('Galleria: rendering 3D',error);
+  if(!d.isConnected)return;busy=false;frame.inert=false;lock(false);delete d.dataset.motion;
+  status.hidden=false;status.textContent='La galleria non è pronta. Riprova.';
+  retryControl?.remove();retryControl=button('Riprova',retry,'jade-key tr-btn tr-gallery-retry','Riprova il passaggio');frame.append(retryControl);console.warn('Galleria: rendering 3D',error);
  }
- function animate(duration,onFrame,done){
+ function animate(duration,onFrame,done,retry){
   let last=null,elapsed=0,quality=1,average=16.7,frames=0;
-  // A slow frame must not teleport the player's viewpoint through a door.
-  // Normal 60 Hz keeps the authored duration; a temporarily busy phone
-  // advances a bounded physical distance on the next decoded frame.
-  const step=now=>{if(!d.isConnected)return;if(last===null)last=now;
-   const dt=Math.max(0,now-last);last=now;elapsed+=Math.min(110,dt);let t=Math.min(1,elapsed/duration);
-   // Dynamic backing resolution affects only the transient render, never
-   // the geometry, texture coordinates, camera optics, or static reward view.
-   // Preserve detail on normal GPU phones; recover motion on slow GPUs.
-   if(dt>0){average=.83*average+.17*dt;if(++frames%6===0){const target=average>65?.52:average>40?.68:average>27?.82:1;quality=target<quality?target:Math.min(target,quality+.08);}}
-   try{onFrame(t,quality);if(t<1)requestAnimationFrame(step);else done();}catch(err){failure(err,room===2?()=>void openFinal():null)}
-  };requestAnimationFrame(step);
+  const tick=now=>{if(!d.isConnected||disposed||!d.open)return;if(document.hidden){last=null;requestAnimationFrame(tick);return;}if(last===null)last=now;
+   const dt=Math.max(0,now-last);last=now;elapsed+=Math.min(100,dt);let t=Math.min(1,elapsed/duration);
+   // One physically continuous camera, with bounded steps if rendering slows.
+   // Dynamic resolution preserves movement on slower GPUs, but static room
+   // views are always redrawn in full detail.
+   if(dt>0){average=.83*average+.17*dt;if(++frames%6===0){const target=average>62?.54:average>40?.68:average>28?.83:1;quality=target<quality?target:Math.min(target,quality+.08);}}
+   try{onFrame(t,quality);if(t<1)requestAnimationFrame(tick);else done();}catch(err){failure(err,retry)}
+  };requestAnimationFrame(tick);
  }
  const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
- // Rounded speed ramp at the physical start/end, near constant in the walk.
- function pace(t){const a=.13,den=1-a;if(t<a)return t*t/(2*a*den);if(t>1-a){const q=1-t;return 1-q*q/(2*a*den)}return(t-a*.5)/den}
- function land(result){
+ function pace(t){const a=.15,den=1-a;if(t<a)return t*t/(2*a*den);if(t>1-a){const q=1-t;return 1-q*q/(2*a*den)}return(t-a*.5)/den}
+ function draw(z=cameraPos,quality=1,bob=0){cameraPos=z;view.draw(z,quality,bob);if(gateControl?.isConnected)view.gateHotspot(room,gateControl);if(pair.group.isConnected)view.rewards(pair.group)}
+ function resetMotion(){delete d.dataset.motion;delete d.dataset.galleryWalkProgress;delete d.dataset.galleryDoorProgress;}
+ function land(){
+  if(!d.isConnected)return;resetMotion();room=2;cleared=3;d.dataset.room='3';d.dataset.cleared='3';d.dataset.galleryWalkPhase='chamber';d.dataset.r232Chamber='true';d.dataset.r233Chamber='true';
+  gateControl?.remove();gateControl=null;frame.append(pair.group);pair.group.classList.add('tr-gallery-prizes');
+  draw(view.end);busy=false;frame.inert=false;lock(false);pair.refresh();
+ }
+ function exposeGate(){
+  gateControl?.remove();gateControl=button('',()=>void traverse(),'tr-passage','Entra nella galleria successiva');frame.append(gateControl);draw(view.stops[room]);
+  busy=false;frame.inert=false;lock(false);status.hidden=false;status.textContent='Il passaggio è libero. Tocca il varco.';
+ }
+ function openRoom(){
   if(!d.isConnected)return;
-  const {cv,view:native}=result;native.draw(native.end,1);frame.replaceChildren(cv,pair.group);native.rewards(pair.group);pair.group.classList.add('tr-gallery-prizes');
-  d.dataset.room='3';d.dataset.cleared='3';d.dataset.galleryWalkPhase='chamber';d.dataset.r232Chamber='true';
-  busy=false;frame.inert=false;lock(false);pair.refresh();
-  ob=new ResizeObserver(()=>{if(d.isConnected&&view===native){native.draw(native.end,1);native.rewards(pair.group)}});ob.observe(frame);
+  d.dataset.room=String(room+1);d.dataset.cleared=String(cleared);status.hidden=false;
+  delete d.dataset.r232Chamber;delete d.dataset.r233Chamber;delete d.dataset.galleryWalkPhase;
+  gateControl?.remove();gateControl=null;view.gateState(cleared);draw(view.stops[room]);
+  if(cleared<=room){void releasePassage();}else if(room<2){exposeGate();}else land();
  }
- async function restoreChamber(){
-  busy=true;lock(true);frame.inert=true;status.textContent='Il passaggio è libero…';
-  try{const result=await prepare('chamber');if(!result)return;land(result);}
-  catch(err){failure(err,()=>void restoreChamber())}
+ function releasePassage(){
+  if(!d.isConnected||!view)return;busy=true;lock(true);frame.inert=true;status.textContent='La porta si apre…';
+  d.dataset.motion='apertura';d.dataset.galleryWalkPhase='door';
+  const i=room,start=view.stops[i],duration=i===2?1900:1550;
+  function opened(){
+   if(!d.isConnected)return;view.setGate(i,1);draw(start);
+   if(i===2){void finalWalk();return;}
+   cleared=Math.max(cleared,i+1);save(K,cleared);d.dataset.cleared=String(cleared);resetMotion();exposeGate();
+  }
+  if(reduced.matches){opened();return}
+  window.__eclissiR82Local.play(d,'rock',duration/1000,.56);
+  animate(duration,(t,q)=>{view.setGate(i,smooth(t));draw(start,q);d.dataset.galleryDoorProgress=String(Math.round(t*100));},opened,releasePassage);
  }
- function render(decodedArrival=null){
-  cleanView();d.dataset.room=String(room+1);d.dataset.cleared=String(cleared);status.hidden=false;
-  delete d.dataset.r232Chamber;delete d.dataset.galleryWalkPhase;
-  if(room===2&&cleared===3){frame.replaceChildren();void restoreChamber();return;}
-  const bg=decodedArrival||get(room===2?'r184-gallery3-clear':'gallery'+(room+1)+(cleared>room&&room<2?'-open':''));bg.className='tr-bg';frame.replaceChildren(bg);
-  if(cleared<=room){status.textContent='Il passaggio si libera…';const activeRoom=room;bg.decode().then(()=>{if(!d.isConnected||room!==activeRoom||cleared>room||busy)return;void releasePassage();}).catch(()=>{if(d.isConnected)status.textContent='La sala non è pronta. Rientra.';});}
-  else if(room<2){frame.append(button('',()=>void traverseGallery(),'tr-passage','Entra nella galleria successiva'));status.textContent='Il passaggio è libero. Tocca il varco.';}
+ function traverse(){
+  if(busy||room>=2||cleared<=room||!panel.hidden||!view)return;
+  const from=room,start=view.stops[from],end=view.stops[from+1],gate=view.thresholds[from];busy=true;lock(true);frame.inert=true;
+  gateControl?.remove();gateControl=null;status.textContent='Attraversi la galleria…';d.dataset.motion='passaggio';let step=-1;
+  function arrive(){if(!d.isConnected)return;window.__eclissiR82Local.stop(d,'stairs');resetMotion();room=from+1;openRoom();}
+  if(reduced.matches){draw(end);arrive();return}
+  animate(6300,(t,q)=>{const z=start+(end-start)*pace(t);draw(z,q,t);const n=Math.floor((z-start)/.73);if(n>step){step=n;window.__eclissiR82Local.play(d,'stairs',.41,.33)}
+   d.dataset.galleryWalkProgress=String(Math.round(t*100));d.dataset.galleryWalkPhase=z<gate?'approach':z<gate+1.0?'threshold':z<end-1?'tunnel':'arrival';
+  },arrive,()=>{draw(start);exposeGate()});
  }
- async function traverseGallery(){
-  if(busy||room>=2||cleared<=room||!panel.hidden)return;
-  const from=room,arrive=get(from===0?'gallery2':'r184-gallery3-clear');busy=true;lock(true);frame.inert=true;
-  status.textContent='Attraversi la galleria…';d.dataset.motion='passaggio';
-  function finish(){if(!d.isConnected)return;window.__eclissiR82Local.stop(d,'stairs');delete d.dataset.galleryWalkProgress;delete d.dataset.galleryWalkPhase;delete d.dataset.motion;cleanView();room=from+1;busy=false;frame.inert=false;lock(false);render(arrive)}
+ function finalWalk(){
+  const start=view.stops[2],end=view.end,gate=view.thresholds[2];busy=true;lock(true);frame.inert=true;status.textContent='Attraversi la porta…';d.dataset.motion='passaggio';let step=-1;
+  function complete(){if(!d.isConnected)return;window.__eclissiR82Local.stop(d,'stairs');draw(end);cleared=3;save(K,cleared);land();window.EclissiRewardFx?.play('reveal');pair.focus();}
+  if(reduced.matches){complete();return}
+  animate(5900,(t,q)=>{const z=start+(end-start)*pace(t);draw(z,q,t);const n=Math.floor((z-start)/.73);if(n>step){step=n;window.__eclissiR82Local.play(d,'stairs',.41,.33)}
+   d.dataset.galleryWalkProgress=String(Math.round(t*100));d.dataset.galleryWalkPhase=z<gate?'approach':z<gate+1?'threshold':'chamber';
+  },complete,()=>{draw(start);void finalWalk()});
+ }
+ async function start(){
+  const gen=++generation;busy=true;lock(true);frame.inert=true;retryControl?.remove();status.textContent='La galleria si prepara…';
   try{
-   await arrive.decode();if(reduced.matches){finish();return}
-   const result=await prepare(from);if(!result)return;const {cv,view:native}=result;
-   native.draw(0,0);cv.classList.add('tr-gallery-visible');
-   const duration=8000;let foot=-1;
-   animate(duration,(t,q)=>{
-    const z=native.end*pace(t);
-    native.draw(z,0,t,q);
-    const n=Math.floor(z/.78);if(n>foot){foot=n;window.__eclissiR82Local.play(d,'stairs',.43,.37)}
-    d.dataset.galleryWalkProgress=String(Math.round(t*100));d.dataset.galleryWalkPhase=z<native.gate?'approach':z<native.gate+1?'threshold':z<native.end-1?'tunnel':'arrival';
-   },finish);
-  }catch(err){failure(err)}
+   const m=await module;if(m.error)throw m.error;if(!d.isConnected||gen!==generation)return;
+   cv=mk('canvas','tr-gallery-r233');cv.setAttribute('aria-hidden','true');frame.replaceChildren(cv);
+   const v=await m.createMineView(cv);if(!d.isConnected||gen!==generation){v.dispose();return;}
+   view=v;view.gateState(cleared);d.dataset.room=String(room+1);d.dataset.cleared=String(cleared);
+   if(cleared===3){draw(view.end);land();}else openRoom();
+   ob=new ResizeObserver(()=>{if(d.isConnected&&view===v&&!busy&&!document.hidden)draw()});ob.observe(frame);
+  }catch(err){failure(err,start)}
  }
- async function openFinal(){
-  if(busy||room!==2||cleared>=3)return;
-  busy=true;lock(true);frame.inert=true;status.hidden=false;status.textContent='La porta si apre…';
-  try{
-   const result=await prepare(2);if(!result)return;const {cv,view:native}=result;
-   frame.querySelector('.tr-actor')?.remove();
-   native.draw(0,0);cv.classList.add('tr-gallery-visible');d.dataset.motion='porta';d.dataset.galleryWalkPhase='door';
-   function complete(){
-    if(!d.isConnected)return;
-    window.__eclissiR82Local.stop(d,'stairs');
-    // Commit exactly once after the actual player camera reaches the far
-    // side. Rewards retain the existing per-part ledger/pickup animation.
-    cleared=3;save(K,cleared);delete d.dataset.motion;delete d.dataset.galleryWalkProgress;land(result);
-    window.EclissiRewardFx?.play('reveal');pair.focus();
-   }
-   if(reduced.matches){complete();return}
-   window.__eclissiR82Local.play(d,'rock',1.8,.66);
-   animate(1800,(t,q)=>{native.draw(0,smooth(t),0,q);d.dataset.galleryDoorProgress=String(Math.round(t*100))},()=>{
-    d.dataset.motion='passaggio';status.textContent='Attraversi la porta…';let foot=-1;
-    animate(8000,(t,q)=>{
-      const z=native.end*pace(t);native.draw(z,1,t,q);
-      const n=Math.floor(z/.78);if(n>foot){foot=n;window.__eclissiR82Local.play(d,'stairs',.43,.37)}
-      d.dataset.galleryWalkProgress=String(Math.round(t*100));d.dataset.galleryWalkPhase=z<native.gate?'approach':z<native.gate+1?'threshold':'chamber';
-    },complete)
-   });
-  }catch(err){failure(err,()=>void openFinal())}
- }
- function releasePassage(){if(busy)return;if(room===2){void openFinal();return;}busy=true;d.dataset.motion='apertura';window.__eclissiR82Local.play(d,"rock",reduced.matches?.12:1.6);const open=art('gallery'+(room+1)+'-open','tr-bg tr-opened');frame.append(open);status.textContent='La porta si apre…';timeout(()=>{cleared=Math.max(cleared,room+1);save(K,cleared);delete d.dataset.motion;busy=false;render();},1450);}
- render();return true;
+ void start();return true;
 }
 let r163SalvageOpening=false;
 function salvage({onClose}={}){
