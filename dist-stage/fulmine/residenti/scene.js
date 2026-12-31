@@ -290,10 +290,10 @@ function makeCentraleResident(dialog,pane,conf){
  const reduced=win.matchMedia('(prefers-reduced-motion: reduce)');
  const actor=el(doc,'div','cf68-worker-layer');
  actor.dataset.zone='floor';actor.hidden=true;
- pane.dataset.cf68='1';if(cf225Mira)pane.dataset.cf225='hd-anatomical-mobile-lod',pane.dataset.cf228='measured-stride-gpu-compositor',pane.dataset.cf229='actual-sole-heel-ball-footplant-depth-cadence',pane.dataset.cf231='rokoko-capture-phase-matched-inertial-graph',pane.dataset.cf233='native-continuous-floor-path-recorded-walkspline';if(cf211Mira)pane.dataset.cf211='complete-illustrated-native-route';if(cf212Mira)pane.dataset.cf212='synfig-fixed-art-lever-30fps';if(cf213Mira)pane.dataset.cf213='synfig-60-cel-gait-performance';if(cf214Mira)pane.dataset.cf214='synfig-heel-toe-contact';if(cf215Mira)pane.dataset.cf215='synfig-coordinated-transitions';if(cf210Mira)pane.dataset.cf210='drawn-cels-native-deposit';if(cf209Mira)pane.dataset.cf209='rive-illustrated-native';
+ pane.dataset.cf68='1';if(cf225Mira)pane.dataset.cf225='hd-anatomical-mobile-lod',pane.dataset.cf228='measured-stride-gpu-compositor',pane.dataset.cf229='actual-sole-heel-ball-footplant-depth-cadence',pane.dataset.cf231='rokoko-capture-phase-matched-inertial-graph',pane.dataset.cf233='native-continuous-floor-path-recorded-walkspline',pane.dataset.cf234='original-codex-blender-rig-8-actions';if(cf211Mira)pane.dataset.cf211='complete-illustrated-native-route';if(cf212Mira)pane.dataset.cf212='synfig-fixed-art-lever-30fps';if(cf213Mira)pane.dataset.cf213='synfig-60-cel-gait-performance';if(cf214Mira)pane.dataset.cf214='synfig-heel-toe-contact';if(cf215Mira)pane.dataset.cf215='synfig-coordinated-transitions';if(cf210Mira)pane.dataset.cf210='drawn-cels-native-deposit';if(cf209Mira)pane.dataset.cf209='rive-illustrated-native';
  const shadow=el(doc,'span','cf68-shadow'),button=el(doc,'button','cf68-worker');
  button.type='button';button.title=name;button.setAttribute('aria-label',name+', addetto ai depositi');button.setAttribute('aria-expanded','false');
- const imgURLs=Array.from({length:9},(_,i)=>cf225Mira?abs('arte/cf225/mira-portrait.webp'):(cf210Mira||cf211Mira)?abs('arte/cf210/mira-idle.webp'):cf209Mira?abs('arte/cf209/mira-idle-still.webp'):cf68Asset(key+'-'+i));
+ const imgURLs=Array.from({length:9},(_,i)=>cf225Mira?abs('arte/cf234/mira-portrait.webp'):(cf210Mira||cf211Mira)?abs('arte/cf210/mira-idle.webp'):cf209Mira?abs('arte/cf209/mira-idle-still.webp'):cf68Asset(key+'-'+i));
  const sprites=imgURLs.map(src=>{const im=el(doc,'img','cf68-worker-frame');im.src=src;im.alt='';im.draggable=false;im.hidden=true;return im;});
  button.append(...sprites);actor.append(shadow,button);pane.insertBefore(actor,pane.querySelector('.fc-prop')||null);
  let cachedRect213=null;
@@ -309,7 +309,7 @@ function makeCentraleResident(dialog,pane,conf){
  const cartLayer=isCredits?el(doc,'div','cf68-cart-layer'):null;
  let cartImg,cartShadow;
  if(cartLayer){
-  cartImg=el(doc,'img','cf68-cart');cartImg.src=cf68Asset('cart');cartImg.alt='';cartImg.draggable=false;
+  cartImg=el(doc,'img','cf68-cart');cartImg.src=cf225Mira?abs('arte/cf234/cart.webp'):cf68Asset('cart');cartImg.alt='';cartImg.draggable=false;
   cartShadow=el(doc,'span','cf68-cart-shadow');cartLayer.append(cartShadow,cartImg);cartLayer.hidden=true;pane.append(cartLayer);
  }
  // The painted metal rail remains in front of the smaller upper-floor worker.
@@ -321,7 +321,7 @@ function makeCentraleResident(dialog,pane,conf){
  }
  const bubble=el(doc,'section','vt-resident-layer vt-centrale-dialogue');bubble.hidden=true;bubble.dataset.crew=id;bubble.setAttribute('aria-label','Dialogo con '+name);
  const sheet=el(doc,'div','vt-resident-speech'),copy=el(doc,'div','vt-resident-copy'),quote=el(doc,'p','',line),done=el(doc,'button','vt-resident-next jade-key','Continua');
- const portrait=el(doc,'img','vt-resident-portrait');portrait.src=cf225Mira?abs('arte/cf225/mira-portrait.webp'):(cf210Mira||cf211Mira)?abs('arte/cf209/mira-portrait.webp'):cf209Mira?abs('arte/cf209/mira-portrait.webp'):cf68Asset(key+'-portrait');portrait.alt='';
+ const portrait=el(doc,'img','vt-resident-portrait');portrait.src=cf225Mira?abs('arte/cf234/mira-portrait.webp'):(cf210Mira||cf211Mira)?abs('arte/cf209/mira-portrait.webp'):cf209Mira?abs('arte/cf209/mira-portrait.webp'):cf68Asset(key+'-portrait');portrait.alt='';
  quote.setAttribute('aria-live','polite');done.type='button';copy.append(el(doc,'h3','',name),quote,done);sheet.append(portrait,copy);bubble.append(sheet);dialog.append(bubble);
 
  const px=(x,y,h,zone='floor',dir=-1,visible=true)=>({x,y,h,zone,dir,visible});
@@ -436,7 +436,7 @@ function makeCentraleResident(dialog,pane,conf){
   const index=Math.max(0,Math.min(count-1,Math.floor(q*count)));
   live225.current=native225.paint(kind,q,kind==='work'||kind==='tool'?face:facing,theta,0,live225.dt,live225.reset);live225.reset=false;live225.kind=kind;
   // WebGL renders directly into the displayed canvas: avoid per-frame GPU readback through Canvas2D.
-  for(const a of sprites)a.hidden=true;dense.hidden=false;denseKey=kind;denseIndex=index;lastFlip=0;setData213(button,'frame','r231:3d:'+kind+':'+Math.max(0,Math.min(count-1,Math.floor((Number.isFinite(live225.current?.phase)?live225.current.phase:q)*count))));
+  for(const a of sprites)a.hidden=true;dense.hidden=false;denseKey=kind;denseIndex=index;lastFlip=0;setData213(button,'frame','r234:3d:'+kind+':'+Math.max(0,Math.min(count-1,Math.floor((Number.isFinite(live225.current?.phase)?live225.current.phase:q)*count))));
   if(button.style.getPropertyValue('--cf68-flip')!=='1')button.style.setProperty('--cf68-flip','1');setData213(pane,'cf79Facing',String(face));setData213(pane,'cf79Direction',faceName(face));setData213(pane,'cf76Facing',[1,2,3].includes(face)?'l':[5,6,7].includes(face)?'r':face===0?'front':'back');return true;
  }
  function illustrated211(kind,phase){if(cf225Mira)return illustrated225(kind,phase);
@@ -780,7 +780,7 @@ function micro80(kind,phase){
   }
   if(isCredits&&route[0]?.kind==='push')prefetchCartRelease79(p,route[0].to,(pendingGaitPhase||0)*r74Stride,true);
  }
- const nativeGroundDepth=.1435,nativeWalkStride=1.296465678571003,nativeWalkSeconds=1.4;
+ const nativeGroundDepth=.1435,nativeWalkStride=1.10,nativeWalkSeconds=1.4;
  function floorMeters(a,b){const r=rect213(),h=Math.max(1,(a.h+b.h)*.5*r.height);return Math.hypot((b.x-a.x)*r.width,(b.y-a.y)*r.height/nativeGroundDepth)*2.016/h;}
  const lerpPath=(a,b,t)=>({...b,x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,h:a.h+(b.h-a.h)*t});
  function smoothNativePath(points){
@@ -904,7 +904,8 @@ function micro80(kind,phase){
   if(speaking)bubble.hidden=false;
   if(ready){if(!started){started=true;setupEntry();}paint(lastPose<0?0:lastPose,'idle');raf=win.requestAnimationFrame(tick);}
  }
- (cf225Mira?import(abs('arte/cf233/mira-3d.js')).then(mod=>mod.makeMira(doc)).then(model=>{if(dead){model.dispose();return;}native225=model;model.canvas.className=dense.className;model.canvas.setAttribute('aria-hidden','true');model.canvas.hidden=true;dense.replaceWith(model.canvas);dense=model.canvas;detail.setNative(model.contacts);pane.dataset.cf225Ready='true';pane.dataset.cf228Triangles=String(Math.round(model.geometry.triangles));}):Promise.all([...images,...(pilotAtlas?[pilotAtlas]:[]),...Object.values(art211),...Object.values(rig213),...lever212].map(im=>im.decode()))).then(()=>{
+  const decodeMiraAsset=async(im,label)=>{if(!im)return;im.loading='eager';im.fetchPriority='high';for(let i=0;i<2;i++){try{await im.decode();if(im.naturalWidth>0&&im.naturalHeight>0)return;}catch{}if(i===0){const u=new URL(im.src);u.searchParams.set('retry','1');im.src=u.href;}}throw Error('Asset Mira non decodificato: '+label);};
+ (cf225Mira?Promise.all([import(abs('arte/cf234/mira-3d.js')).then(mod=>mod.makeMira(doc)),decodeMiraAsset(cartImg,'carrello'),decodeMiraAsset(portrait,'ritratto')]).then(([model])=>{if(dead){model.dispose();return;}native225=model;model.canvas.className=dense.className;model.canvas.setAttribute('aria-hidden','true');model.canvas.hidden=true;dense.replaceWith(model.canvas);dense=model.canvas;detail.setNative(model.contacts);pane.dataset.cf225Ready='true';pane.dataset.cf228Triangles=String(Math.round(model.geometry.triangles));}):Promise.all([...images,...(pilotAtlas?[pilotAtlas]:[]),...Object.values(art211),...Object.values(rig213),...lever212].map(im=>im.decode()))).then(()=>{
   if(dead)return;ready=true;
   if(active){started=true;setupEntry();paint(0,'idle');raf=win.requestAnimationFrame(tick);}
  }).catch(err=>{
