@@ -182,7 +182,7 @@ function setUp(host,doc,conf){
 }
 /* R68: Voltera power plant, two physical civilian workers, no economy changes. */
 const centralPeople=[
- ['centrale','crediti','mira','Mira Valli','Controllo e preparo i depositi dei Crediti Fulmine: porto gli attrezzi con il carrello e verifico anche i condotti sul pianerottolo.'],
+ ['centrale','crediti','elia','Elia Ferran','Controllo i depositi dei Crediti Fulmine e i condotti sul pianerottolo superiore.'],
  ['centrale-energia','risorsa','ennio','Ennio Serra','Controllo le celle di Energia Fulmine e il macchinario che le alimenta; quando aggiungi una cella nuova mi occupo del montaggio.']
 ];
 let centralDialog;
@@ -922,7 +922,13 @@ function syncCentraleResidents(){
  for(const conf of centralPeople){
   const [id,room]=conf,pane=dialog.querySelector('.fc-pane[data-room="'+room+'"]');
   if(!pane)continue;
-  if(!centralActors.has(id))centralActors.set(id,makeCentraleResident(dialog,pane,conf));
+  if(!centralActors.has(id)){
+    if(room==='crediti'){
+      let real=null,dead=false,active=false;
+      import(abs('arte/cf236/technician.mjs')).then(m=>{if(dead)return;real=m.mountTechnician({dialog,pane,name:conf[3],description:conf[4],seen:()=>modeSeen(id),markSeen:()=>markSeen(id)});real.update(active);}).catch(e=>{pane.dataset.r236Error=String(e);console.error('Tecnico R236',e)});
+      centralActors.set(id,{update(on){active=on;real?.update(on)},dispose(){dead=true;real?.dispose()}});
+    }else centralActors.set(id,makeCentraleResident(dialog,pane,conf));
+  }
   centralActors.get(id).update(pane.getAttribute('aria-hidden')==='false');
  }
 }
