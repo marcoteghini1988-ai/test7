@@ -1,0 +1,7 @@
+# R251 V11 — Rimessa delle Pale, viaggio in funivia
+
+Percorso di collaudo nella scena ufficiale: la visuale compie un tragitto tridimensionale continuo a focale fissa, imbarco, cabina solidale al giocatore, attraversamento nello stesso mondo, frenata/attracco e uscita dalla soglia. Ritorno con rotazione fisica e ingresso in avanti, non retromarcia. Geometria 2,5D/3D e texturing originale; non zoom, non dissolvenza tra immagini. Meccaniche di tre lettere, lucchetto, frammento, due forzieri, salvataggi e hook audio invariati.
+
+QA V11: Android 393×852 e Fold 720×920 emulati, 6/6 tratte native (202/249/171, 226/255/197 campioni), fasi board/ride/dock/exit monotone. Frammento raccolto e conservato nel rientro, nessuna duplicazione, tre lettere e due bauli conservati, zero errore JavaScript/proxy. Fixture isolata del salvataggio, nessun dispositivo fisico; FPS su smartphone e resa audio da verificare. Restano alcuni bordi laterali della pedana e porzioni durante rotazione di ritorno da rifinire visivamente. Inserimento in collaudo per valutazione manuale, non dichiarato approvazione definitiva.
+
+Stage R251 `027cbea6952dc24104112870ad459ba17c0207d2`, basato su R250 `01b6c2e0c057c9405a70704fefcd34f1301b767a`. Dieci file del solo edificio e nove registrazioni MIME aggiunte senza rimuoverne altre; tutte le sei registrazioni R250 Gravità conservate. Moduli: `dist-stage/campagna/vento-interni/salvage.js` e `r251-wind-cable.mjs` (SHA256 4e4bd8f083739c993276e8438d97382313627cf3ac6bf49af444c5fd3b6114e1).
