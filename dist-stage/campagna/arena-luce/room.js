@@ -91,7 +91,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  for(const im of [bossImage,motherImage]){im.alt='';im.draggable=false;Object.assign(im.style,{position:'absolute',objectFit:'contain',maxWidth:'none',height:'auto',zIndex:'1',pointerEvents:'none'});}
  for(const sh of [bossShadow,motherShadow])Object.assign(sh.style,{position:'absolute',borderRadius:'50%',background:'radial-gradient(ellipse at center,rgba(15,18,24,.35),rgba(15,18,24,0) 72%)',pointerEvents:'none'});
  const spinCanvas=create('canvas','fa-r216-spin');spinCanvas.width=420;spinCanvas.height=420;spinCanvas.hidden=true;
- spinCanvas.setAttribute('role','slider');spinCanvas.setAttribute('aria-label','Ruota Eclisse Reale a 360 gradi');spinCanvas.setAttribute('aria-valuemin','0');spinCanvas.setAttribute('aria-valuemax','359');spinCanvas.setAttribute('aria-valuenow','0');spinCanvas.tabIndex=0;
+ spinCanvas.setAttribute('role','slider');spinCanvas.setAttribute('aria-label','Ruota Eclisse Reale di lato a 360 gradi, trascina sulla macchina');spinCanvas.setAttribute('aria-valuemin','0');spinCanvas.setAttribute('aria-valuemax','359');spinCanvas.setAttribute('aria-valuenow','0');spinCanvas.tabIndex=0;
  Object.assign(spinCanvas.style,{position:'absolute',maxWidth:'none',zIndex:'1',pointerEvents:'auto',touchAction:'none',cursor:'grab',outline:'none',WebkitTapHighlightColor:'transparent'});
  rest.append(bossShadow,motherShadow,bossImage,motherImage,spinCanvas);encounter.append(rest,nativeActors);
  actors.hidden=false;
@@ -147,29 +147,39 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  let figures=null,figuresLoading=null,figuresError=false,figuresLost=false,nativeReady=false,fieldReady=false,staticReady=false,staticTarget=null;
  // Only a single authored 2.5D turntable is ever presented. Never load the
  // mismatched reconstructed GLB. The approved front and rear are the anchor frames.
- const spinContext=spinCanvas.getContext('2d',{alpha:true});let spinAtlases=[],spinExact=[],spinReady=false,spinYaw=0,spinRAF=0,spinDrag=null,spinLoad=null;
- const SPIN_FRAMES=64,SPIN_PER=8,SPIN_CELL=420,SPIN_COLS=4;
+ const spinContext=spinCanvas.getContext('2d',{alpha:true});let spinAtlases=[],spinExact=[],spinReady=false,spinYaw=0,spinTarget=0,spinRAF=0,spinDrag=null,spinLoad=null;
+ const SPIN_FRAMES=36,SPIN_PER=9,SPIN_CELL=420,SPIN_COLS=3;
  function paintSpin(){
   spinRAF=0;if(!spinReady||ended)return;
   const yaw=((spinYaw%360)+360)%360,frame=Math.round(yaw*SPIN_FRAMES/360)%SPIN_FRAMES,
    atlas=spinAtlases[Math.floor(frame/SPIN_PER)],n=frame%SPIN_PER;
   spinContext.clearRect(0,0,SPIN_CELL,SPIN_CELL);
   if(frame===0&&spinExact[0])spinContext.drawImage(spinExact[0],3,3,871,701,12,81,396,319);
-  else if(frame===32&&spinExact[1])spinContext.drawImage(spinExact[1],3,4,819,768,40,81,340,319);
+  else if(frame===18&&spinExact[1])spinContext.drawImage(spinExact[1],3,4,819,768,40,81,340,319);
   else spinContext.drawImage(atlas,(n%SPIN_COLS)*SPIN_CELL,Math.floor(n/SPIN_COLS)*SPIN_CELL,SPIN_CELL,SPIN_CELL,0,0,SPIN_CELL,SPIN_CELL);
-  spinCanvas.dataset.officialAngle=frame===0?'front':frame===32?'rear':'turntable';
+  spinCanvas.dataset.officialAngle=frame===0?'front':frame===18?'rear':'turntable';
   spinCanvas.dataset.frame=String(frame);spinCanvas.dataset.yaw=yaw.toFixed(2);
   spinCanvas.setAttribute('aria-valuenow',String(Math.round(yaw)%360));
  }
- function changeSpin(delta){spinYaw+=delta;if(!spinRAF)spinRAF=requestAnimationFrame(paintSpin);}
+ function stepSpin(){
+  spinRAF=0; if(ended||!spinReady)return;
+  const diff=spinTarget-spinYaw;
+  spinYaw=Math.abs(diff)<1?spinTarget:spinYaw+diff*.58;
+  paintSpin();
+  if(Math.abs(spinTarget-spinYaw)>.1)spinRAF=requestAnimationFrame(stepSpin);
+ }
+ function changeSpin(delta,immediate=false){spinTarget+=delta;
+  if(immediate){cancelAnimationFrame(spinRAF);spinRAF=0;spinYaw=spinTarget;paintSpin();return;}
+  if(!spinRAF)spinRAF=requestAnimationFrame(stepSpin);
+ }
  function startSpin(){
   if(spinLoad)return spinLoad;
-  const names=[...Array.from({length:8},(_,i)=>'r216-turn-'+i+'.webp'),'r212-l01-front.webp','r212-l01-rear.webp'];
+  const names=[...Array.from({length:4},(_,i)=>'r224-eclisse-turn-'+i+'.webp'),'r212-l01-front.webp','r212-l01-rear.webp'];
   spinLoad=Promise.all(names.map(name=>new Promise((resolve,reject)=>{
    const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=new URL(name,base).href;
   }))).then(images=>{
    if(ended)return;
-   spinAtlases=images.slice(0,8);spinExact=images.slice(8);spinReady=true;paintSpin();resize();visibleActors();
+   spinAtlases=images.slice(0,4);spinExact=images.slice(4);spinReady=true;paintSpin();resize();visibleActors();
   }).catch(()=>{encounter.dataset.r216Spin='front-only';});
   return spinLoad;
  }
@@ -183,7 +193,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  });
  function finishSpin(e){if(spinDrag?.id!==e.pointerId)return;spinDrag=null;spinCanvas.style.cursor='grab';e.stopPropagation();}
  for(const t of ['pointerup','pointercancel','lostpointercapture'])spinCanvas.addEventListener(t,finishSpin);
- spinCanvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();if(e.key==='Home')changeSpin(-spinYaw);else if(e.key==='End')changeSpin(180-spinYaw);else changeSpin(e.key==='ArrowRight'?360/SPIN_FRAMES:-360/SPIN_FRAMES);});
+ spinCanvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();if(e.key==='Home')changeSpin(-spinTarget,true);else if(e.key==='End')changeSpin(180-spinTarget,true);else changeSpin(e.key==='ArrowRight'?360/SPIN_FRAMES:-360/SPIN_FRAMES,true);});
  const fallbackLayout=(w,h)=>{const scale=Math.max(w/508,h/766),fw=508*scale,fh=766*scale;
   return {x:(w-fw)*.5+.505*fw,y:(h-fh)*.55+.649*fh,height:Math.min(fh*.094*1.78,w*.34,h*.23,206)};
  };
@@ -211,7 +221,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
   bossTap.hidden=!intro||!hasField||!ready||!speech.hidden||!info.hidden;
   spinCanvas.hidden=!spinReady;motherImage.hidden=spinReady;
   encounter.dataset.r215Mode=spinReady?'official-turntable':'official-loading';
-  encounter.dataset.r216Spin=spinReady?'64-consistent-views':'front-only';
+  encounter.dataset.r216Spin=spinReady?'36-authored-views':'front-only';
   fieldFallback.hidden=!!paint||!fieldReady||!intro;
   figures?.visible(useNative&&!encounter.hidden&&!document.hidden);
  }
