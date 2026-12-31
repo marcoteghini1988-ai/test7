@@ -1,0 +1,7 @@
+# R240 — Ombra, volumi 2,5D realmente isolati
+
+Correzione richiesta dopo il collaudo di R238: il rilievo non deve spostare ritagli del fondale. Ogni edificio ora ha una sagoma trasparente, segmentata semanticamente in tetto/retro, lato e facciata, più una porzione statica di contatto; il terreno e i lampioni restano fissi. Le varianti rovine/ricostruito e livelli della centrale/mercato sono tratte da tavole illustrate originali coordinate, non da forme disegnate dal codice. I contorni sono rifiniti con maschere di sagoma e segmentazione guidata dalla tavola del terreno vuota. Nessuna fotografia rettangolare si solleva. Si usa il breve rilievo nativo già applicato alla Home, con ritorno alla posizione normale; preservati camera Fold, posizione degli accessi e logica di gioco.
+
+Native browser QA da Home → mappa → Città Ombra; emulazioni 393×852 e 720×920. Testati 7 edifici in rovina e 7 ricostruiti per ciascuna dimensione, 28 tap reali in totale: l'animazione nativa è stata campionata al picco, con traduzione negativa 3–6px del solo corpo, contatto fisso con coordinate identiche, ritorno neutro. Tutti gli asset dei livelli caricati e 0 errori JavaScript, in profilo di test con fixture di ricostruzione/miglioramento. Controllo visivo dei layer isolati e della vera mappa. Non prova fisica su smartphone.
+
+Preserva integralmente R239 Fulmine e gli interni di Ombra. Solo versione di collaudo, giudizio manuale ancora richiesto.
