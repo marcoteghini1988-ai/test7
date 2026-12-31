@@ -1,0 +1,77 @@
+[
+  {
+    "id": "nadia",
+    "body": "nadia-body.webp",
+    "rear": "nadia-rear.webp",
+    "portrait": "nadia-portrait.webp",
+    "arms": [
+      {
+        "file": "nadia-arm-1.webp",
+        "x": 70,
+        "y": 109,
+        "px": 143.3138,
+        "py": 135.4995,
+        "angle": 5.8,
+        "secondary": 1.6
+      },
+      {
+        "file": "nadia-arm-2.webp",
+        "x": 41,
+        "y": 129,
+        "px": 109.6347,
+        "py": 192.6337,
+        "angle": 2.9,
+        "secondary": 0.5
+      }
+    ],
+    "tempo": 3.0,
+    "phase": 0.17
+  },
+  {
+    "id": "dario",
+    "body": "dario-body.webp",
+    "rear": "dario-rear.webp",
+    "portrait": "dario-portrait.webp",
+    "arms": [
+      {
+        "file": "dario-arm-1.webp",
+        "x": 45,
+        "y": 102,
+        "px": 144.538,
+        "py": 123.028,
+        "angle": 4.2,
+        "secondary": 0.8
+      },
+      {
+        "file": "dario-arm-2.webp",
+        "x": 20,
+        "y": 130,
+        "px": 95.07,
+        "py": 198.72,
+        "angle": -2.9,
+        "secondary": 0.4
+      }
+    ],
+    "tempo": 3.4,
+    "phase": 1.29
+  },
+  {
+    "id": "rhea",
+    "body": "rhea-body.webp",
+    "rear": null,
+    "portrait": "rhea-portrait.webp",
+    "arms": [
+      {
+        "file": "rhea-arm-1.webp",
+        "x": 45,
+        "y": 145,
+        "px": 147.931,
+        "py": 211.9107,
+        "angle": 3.8,
+        "secondary": 0.8
+      }
+    ],
+    "tempo": 4.1,
+    "phase": 0.72
+  }
+]
