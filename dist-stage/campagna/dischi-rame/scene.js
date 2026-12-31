@@ -60,26 +60,26 @@ function sound(action){
 }
 
 
-/* R182: original copper door, authentic recessed furnace, rigid tray along
- * the real floor recess. Only this building's presentation changes. */
+/* R231: one solid pedestal closes the floor recess. A live fire curtain
+ * stands in front of the copper gate; no cart ever emerges. */
 const r182Chest=()=>import(new URL('../r156-fragment-rewards.mjs',base).href).then(async m=>({m,a:await m.fragmentChestAtlas('fuoco')}));
 function r4Mechanism(el,frame,photo,track,seat,cart,i){
  const node=cls=>n('div',cls),pos=(obj,x,y,w,h)=>Object.assign(obj.style,{left:100*x+'%',top:100*y+'%',width:100*w+'%',height:100*h+'%'});
  const crop=(obj,x,y,w,h)=>{obj.style.backgroundImage='url("'+photo.src+'")';obj.style.backgroundSize=100/w+'% '+100/h+'%';obj.style.backgroundPosition=100*x/(1-w)+'% '+100*y/(1-h)+'%';};
- // The existing round copper plate is physically withdrawn into its arch.
- // Retain its exact original textures and leave the architectural rim fixed.
- const x=.238,y=.217,w=.524,h=.29475,cavity=node('fd-fire-cavity'), shutter=node('fd-fire-shutter'),leaf=node('fd-fire-leaf');
+ // Reuse the exact original door texture and recessed room, not an approximation.
+ const x=.238,y=.217,w=.524,h=.29475,cavity=node('fd-fire-cavity'),shutter=node('fd-fire-shutter'),leaf=node('fd-fire-leaf');
  pos(cavity,x,y,w,h);pos(shutter,x,y,w,h);crop(leaf,x,y,w,h);
- const furnace=im('fd-fire-core',art('r183-furnace-recess')),heat=node('fd-fire-heat');cavity.append(furnace,heat);
- const hub=im('fd-fire-hub',art('disco')),installed=im('fd-fire-installed',art(i===1?'frammento-speciale':'frammento-comune'));
- leaf.append(hub,installed);shutter.append(leaf);
- // A tray remains captive in the shaft; the visible lip is the authentic
- // foreground stone/copper strip of this very room, never a fake dark plane.
- const delivery=node('fd-fire-delivery'),lip=node('fd-fire-lip');
- pos(lip,.083,.632,.834,.015);crop(lip,.083,.632,.834,.015);
- delivery.append(cart);frame.append(cavity,delivery,shutter,lip);
- frame.dataset.r182FireMechanism='recessed-copper-furnace';
- return {furnace};
+ const furnace=im('fd-fire-core',art('r183-furnace-recess'));cavity.append(furnace);shutter.append(leaf);
+ // Static chest, behind the threshold. Only its lid animates when touched.
+ const delivery=node('fd-fire-delivery');delivery.append(cart);
+ const pedestal=im('fd-fire-pedestal',art('r231-pedestal'));
+ const wall=node('fd-flame-wall');wall.setAttribute('aria-hidden','true');
+ const glow=node('fd-flame-glow'),fire=im('fd-flame-sheet fd-flame-first',art('r231-flame-wall')),fire2=im('fd-flame-sheet fd-flame-second',art('r231-flame-wall'));
+ const sparks=node('fd-flame-sparks');for(let j=0;j<12;j++){const spark=n('i','');spark.style.cssText='--x:'+((j*37+7)%96)+'%;--delay:'+(-.31*j)+'s;--duration:'+(1.6+(j%4)*.33)+'s;--drift:'+((j%5)-2)*8+'px';sparks.append(spark);}
+ wall.append(glow,fire,fire2,sparks);
+ frame.append(cavity,delivery,shutter,wall,pedestal,seat);
+ frame.dataset.r182FireMechanism='recessed-copper-furnace';frame.dataset.r231FireMechanism='pedestal-flame-gate-static-chest';
+ return {furnace,pedestal,fire,fire2,wall};
 }
 
 function open({onClose,eco,onUpdate}={}){
@@ -111,11 +111,11 @@ function open({onClose,eco,onUpdate}={}){
  };
  function refresh(){
   window.__eclissiR134Guides?.enter(d,'fuoco',index,steps[index]?.el.querySelector('.fd-frame'));d.dataset.room=String(index+1);subtitle.textContent=rooms[index];rail.style.setProperty('--shift',(-100*index)+'%');for(const [i,s] of steps.entries()){
-  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0||(i===1&&!specialAvailable());s.seat.disabled=busy||st[i]>=1||(i===1&&!specialAvailable());s.seat.hidden=st[i]>=2;s.cart.hidden=st[i]===0;s.cart.disabled=busy||st[i]<2||settled(i); if(s.chestVisual&&s.el.dataset.motion!=='open')s.chestVisual.m.paintFragmentChest(s.canvas,s.chestVisual.a,st[i]>=3?1:0);s.foil.hidden=i!==1||st[i]<3||settled(i);s.foil.disabled=busy||settled(i);
-  s.seat.setAttribute('aria-label',st[i]===1?'Meccanismo in movimento':'Inserisci il frammento');s.cart.setAttribute('aria-label',settled(i)?'Baule vuoto':st[i]>=3?'Completa la consegna':'Apri il baule');s.el.dataset.r196Settled=String(settled(i));
+  s.el.inert=i!==index;s.el.dataset.phase=st[i];s.key.hidden=st[i]!==0||(i===1&&!specialAvailable());s.seat.disabled=busy||st[i]>=1||(i===1&&!specialAvailable());s.seat.hidden=false;s.cart.hidden=st[i]===0;s.cart.disabled=busy||st[i]<2||settled(i); if(s.chestVisual&&s.el.dataset.motion!=='open')s.chestVisual.m.paintFragmentChest(s.canvas,s.chestVisual.a,st[i]>=3?1:0);s.foil.hidden=i!==1||st[i]<3||settled(i);s.foil.disabled=busy||settled(i);
+  s.seat.setAttribute('aria-label',st[i]>=1?'Frammento inserito nel piedistallo':'Inserisci il frammento nel piedistallo');s.cart.setAttribute('aria-label',settled(i)?'Baule vuoto':st[i]>=3?'Completa la consegna':'Apri il baule');s.el.dataset.r196Settled=String(settled(i));
   }
   [...nav.children].forEach((a,i)=>{a.toggleAttribute('aria-current',i===index);a.disabled=i===index||busy;});
-  say(settled(index)?'Baule vuoto. Premio ricevuto.':busy?'Meccanismo in movimento.':st[index]===0?(index===1?(!specialAvailable()?'Recupera il frammento speciale in Cantiere degli Archi Bruciati.':'Trascina il frammento speciale fuoco nel disco di rame.'):'Trascina un frammento fuoco nel disco di rame.') :st[index]===1?'Il frammento è inserito. Il meccanismo si avvia.':st[index]===2?'Tocca il baule per aprirlo.':index===1?'Tocca il pacchetto per aprirlo.':'Tocca il baule per completare la consegna.');
+  say(settled(index)?'Baule vuoto. Premio ricevuto.':busy?'Meccanismo in movimento.':st[index]===0?(index===1?(!specialAvailable()?'Recupera il frammento speciale in Cantiere degli Archi Bruciati.':'Inserisci il frammento speciale Fuoco nel piedistallo.'):'Inserisci il frammento Fuoco nel piedistallo.') :st[index]===1?'Il frammento è inserito. La barriera si spegne.':st[index]===2?'Tocca il baule per aprirlo.':index===1?'Tocca il pacchetto per aprirlo.':'Tocca il baule per completare la consegna.');
   // R3: avvio automatico dopo innesto (anche per un salvataggio precedente).
   if(!dead&&!busy&&st[index]===1&&(index!==3||central()))turn(index);
  }
@@ -124,16 +124,19 @@ function open({onClose,eco,onUpdate}={}){
  async function turn(i){
  if(dead||i!==index||busy||st[i]!==1||i===3&&!central())return;
  busy=true;refresh();const s=steps[i],el=s.el;
- // Do not uncover the actual cavity until the original shutter, furnace and
- // whole immutable atlas have decoded. Never substitute the legacy flat lid.
- try {const [a]=await Promise.all([chestArtPromise,s.furnace.decode(),s.platform.decode()]);if(dead)return;s.chestVisual=a;a.m.paintFragmentChest(s.canvas,a.a,0);}
+ // Decode the original door/cavity, new pedestal and fire, and the same
+ // immutable chest atlas before any visual phase begins.
+ try {const [a]=await Promise.all([chestArtPromise,s.furnace.decode(),s.pedestal.decode(),s.fire.decode(),s.fire2.decode()]);if(dead)return;s.chestVisual=a;a.m.paintFragmentChest(s.canvas,a.a,0);}
  catch{if(!dead){busy=false;say('Meccanismo non disponibile. Riapri la camera per riprovare.');}return;}
- el.dataset.motion='turn';window.__eclissiR82Local.play(d,'flame',reduced.matches?.12:1.55,.29);
- window.__eclissiR82Local.play(d,'copper',reduced.matches?.12:4.15,.62);
- timer=setTimeout(()=>{if(dead)return;st[i]=2;el.dataset.motion='arrive';save();refresh();
- timer=setTimeout(()=>{if(!reduced.matches)window.__eclissiR82Local.play(d,'brake',.35,.39);busy=false;delete el.dataset.motion;refresh();s.cart.focus({preventScroll:true});},reduced.matches?30:2400)},reduced.matches?30:1750);
+ // The copper shutter cannot move while the flames are present.
+ el.dataset.motion='quench';say('La barriera di fuoco si spegne.');
+ window.__eclissiR82Local.play(d,'flame',reduced.matches?.12:1,.29);
+ timer=setTimeout(()=>{if(dead)return;el.dataset.motion='turn';say('La porta di rame si apre.');
+ window.__eclissiR82Local.play(d,'copper',reduced.matches?.12:1.75,.62);
+ timer=setTimeout(()=>{if(dead)return;st[i]=2;save();busy=false;delete el.dataset.motion;refresh();s.cart.focus({preventScroll:true});},reduced.matches?30:1750);
+ },reduced.matches?30:1000);
  }
- function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom,short=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i);else if(short){armed=true;key.setAttribute('aria-pressed','true');}});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo del disco di rame.')}};seat.onclick=()=>{if(!st[i]&&armed)insert(i)};}
+ function bind(s,i){const {key,seat}=s;key.addEventListener('pointerdown',e=>{if(st[i]||busy)return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY};key.setPointerCapture(e.pointerId)});key.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){key.style.setProperty('--dx',(e.clientX-drag.x)+'px');key.style.setProperty('--dy',(e.clientY-drag.y)+'px')}});key.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=seat.getBoundingClientRect();const hit=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom,short=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8;drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy');if(hit)insert(i);else if(short){armed=true;key.setAttribute('aria-pressed','true');}});key.addEventListener('pointercancel',()=>{drag=null;key.style.removeProperty('--dx');key.style.removeProperty('--dy')});key.onclick=()=>{if(!st[i]){armed=true;key.setAttribute('aria-pressed','true');say('Tocca l’incavo sul piedistallo.')}};seat.onclick=()=>{if(!st[i]&&armed)insert(i)};}
  const hide=()=>{if(d.dataset.r160Settling)return;removePack();mode='';overlay.hidden=true;overlay.replaceChildren();if(!dead)refresh();};
  // The exact receipt presentation of Camera dei Quattro Riflessi: real
  // collectibles eject in the room and the single card is already face up.
@@ -298,8 +301,8 @@ function open({onClose,eco,onUpdate}={}){
    key.style.setProperty('--r112-frag-scale',String(1+(fit-1)*a*a*(3-2*a)));
  });
  for(const evt of ['pointerup','pointercancel','lostpointercapture'])key.addEventListener(evt,()=>key.style.removeProperty('--r112-frag-scale'));
- const platform=im('fd-cart-platform',art('pedana')),canvas=n('canvas','fd-fire-chest');canvas.setAttribute('aria-hidden','true');canvas.dataset.frame='0';cart.append(platform,canvas);foil.append(im('fd-pack',packet()));
-  track.append(door);frame.append(photo,track,seat,key,cart,foil);const mechanism=r4Mechanism(el,frame,photo,track,seat,cart,i);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil,platform,canvas,...mechanism,chestVisual:null};steps.push(s);chestArtPromise.then(a=>{s.chestVisual=a;a.m.paintFragmentChest(canvas,a.a,st[i]>=3?1:0);canvas.style.setProperty('--fd-fire-chest-ratio',a.a.W+'/'+a.a.H);cart.dataset.r182Atlas='ready';}).catch(()=>{});bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
+ const canvas=n('canvas','fd-fire-chest');canvas.setAttribute('aria-hidden','true');canvas.dataset.frame='0';cart.append(canvas);foil.append(im('fd-pack',packet()));
+  track.append(door);frame.append(photo,track,seat,key,cart,foil);const mechanism=r4Mechanism(el,frame,photo,track,seat,cart,i);el.append(frame);rail.append(el);const s={el,seat,key,cart,foil,canvas,...mechanism,chestVisual:null};steps.push(s);chestArtPromise.then(a=>{s.chestVisual=a;a.m.paintFragmentChest(canvas,a.a,st[i]>=3?1:0);canvas.style.setProperty('--fd-fire-chest-ratio',a.a.W+'/'+a.a.H);cart.dataset.r182Atlas='ready';}).catch(()=>{});bind(s,i);cart.onclick=()=>claim(i);foil.onclick=openPack;const ctl=b('cc-step','Vai a '+rooms[i],String(i+1));ctl.onclick=()=>go(i);nav.append(ctl);}
  const filters=document.createElementNS('http://www.w3.org/2000/svg','svg');filters.setAttribute('aria-hidden','true');filters.setAttribute('width','0');filters.setAttribute('height','0');filters.classList.add('fd-filters');filters.innerHTML=`<defs><filter id="fd-fuoco-module-filter" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" result="chroma" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 1 1 0 -0.12"/><feComponentTransfer in="chroma" result="mask"><feFuncA type="linear" slope="2.4" intercept="-0.10"/></feComponentTransfer><feColorMatrix in="SourceGraphic" result="violet" type="matrix" values=".14 .76 .12 0 0   .08 .36 .15 0 0   .12 .44 .67 0 0   0 0 0 1 0"/><feComposite in="violet" in2="mask" operator="in" result="tinted"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tinted"/></feMerge></filter></defs>`;
  d.append(world,hdr,status,nav,overlay,filters);document.body.append(d);
  world.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button!==0||busy||mode)return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};world.setPointerCapture(e.pointerId)});world.addEventListener('pointerup',e=>{if(swipe?.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3)go(index+(dx<0?1:-1))});world.addEventListener('pointercancel',()=>{swipe=null});
@@ -315,7 +318,7 @@ window.FuocoQuattroDischi=Object.freeze({open});})();
 /* R134: scene-specific civilian custodians. Presentation-only, no reward state. */
 ;(()=>{'use strict';if(window.__eclissiStageStorage!==true||window.__eclissiR134Guides)return;
 const script=document.currentScript?.src;if(!script)return;const base=new URL(script.slice(0,script.indexOf('/campagna/')+10)+'lock-guides/');
-const guides={"luce":{"0":["Alba","Il riflesso si risveglia soltanto quando il frammento combacia con il suo incavo.",25,75,25],"2":["Elian","Questo specchio ha un cuore insolito. Il frammento che gli manca non somiglia agli altri.",25,75,25]},"acqua":{"0":["Marino","La roccia riconosce il suo frammento. Solo allora la corrente può riportare il baule a galla.",39,90,19],"1":["Lidia","Guarda l’incavo nella pietra: ha una forma che non avevo mai visto. Il frammento dev’essere speciale.",39,90,19]},"ombra":{"0":["Mara","Il suggello riconosce il frammento e libera il carretto. Senza quello adatto il binario resta vuoto.",22,78,24],"1":["Dario","Questo suggello ha un disegno diverso. Il suo frammento è sfuggito anche alle mie ricerche.",22,78,24]},"metallo":{"0":["Gilda","L’argano si avvia quando l’incastro in acciaio riconosce il frammento corretto.",23,82,24],"1":["Ruben","Questa serratura è lavorata in modo insolito. Le sue tacche non appartengono ai frammenti comuni.",23,82,24]},"ghiaccio":{"0":["Ivar","Il gelo è ostinato: serve il frammento che combacia con la frattura per liberare il baule.",22,86,22],"1":["Agata","La frattura di questo blocco è differente. Nessun frammento comune è riuscito a scioglierne il segreto.",22,86,22]},"vento":{"0":["Arianna","Con il frammento adatto il mozzo richiama la corrente e la vela accompagna il baule.",22,78,24],"1":["Nadir","Questa rosa ascolta una forma di frammento che non conosco. Il vento non me ne ha ancora svelato il luogo.",22,78,24]},"fuoco":{"0":["Selma","Il disco di rame conduce il calore solo con il frammento che si adatta al suo incavo.",22,77,24],"1":["Bruno","Le incisioni di questo disco non sono comuni. Il frammento che lo risveglia è altrettanto raro.",22,77,24]},"terra":{"0":["Rosa","La ruota di pietra custodisce il baule. Bisogna accordare l’incavo al frammento adatto.",23,78,24],"1":["Silvano","Questa pietra è scolpita diversamente dalle altre. Non ho ancora scoperto quale frammento le appartenga.",23,78,24]},"gravita":{"0":["Nova","Il volantino in bronzo risponde al frammento giusto e cambia il peso del baule.",22,85,22],"1":["Orion","Quell’incastro appartiene a un altro equilibrio. Il frammento che cerca non è uno di quelli comuni.",22,85,22]}};
+const guides={"luce":{"0":["Alba","Il riflesso si risveglia soltanto quando il frammento combacia con il suo incavo.",25,75,25],"2":["Elian","Questo specchio ha un cuore insolito. Il frammento che gli manca non somiglia agli altri.",25,75,25]},"acqua":{"0":["Marino","La roccia riconosce il suo frammento. Solo allora la corrente può riportare il baule a galla.",39,90,19],"1":["Lidia","Guarda l’incavo nella pietra: ha una forma che non avevo mai visto. Il frammento dev’essere speciale.",39,90,19]},"ombra":{"0":["Mara","Il suggello riconosce il frammento e libera il carretto. Senza quello adatto il binario resta vuoto.",22,78,24],"1":["Dario","Questo suggello ha un disegno diverso. Il suo frammento è sfuggito anche alle mie ricerche.",22,78,24]},"metallo":{"0":["Gilda","L’argano si avvia quando l’incastro in acciaio riconosce il frammento corretto.",23,82,24],"1":["Ruben","Questa serratura è lavorata in modo insolito. Le sue tacche non appartengono ai frammenti comuni.",23,82,24]},"ghiaccio":{"0":["Ivar","Il gelo è ostinato: serve il frammento che combacia con la frattura per liberare il baule.",22,86,22],"1":["Agata","La frattura di questo blocco è differente. Nessun frammento comune è riuscito a scioglierne il segreto.",22,86,22]},"vento":{"0":["Arianna","Con il frammento adatto il mozzo richiama la corrente e la vela accompagna il baule.",22,78,24],"1":["Nadir","Questa rosa ascolta una forma di frammento che non conosco. Il vento non me ne ha ancora svelato il luogo.",22,78,24]},"fuoco":{"0":["Selma","La barriera di fuoco si spegne soltanto se inserisci il frammento che combacia con il piedistallo.",22,77,24],"1":["Bruno","Il piedistallo della sala custodisce un incavo particolare. Soltanto il frammento speciale può spegnere la barriera.",22,77,24]},"terra":{"0":["Rosa","La ruota di pietra custodisce il baule. Bisogna accordare l’incavo al frammento adatto.",23,78,24],"1":["Silvano","Questa pietra è scolpita diversamente dalle altre. Non ho ancora scoperto quale frammento le appartenga.",23,78,24]},"gravita":{"0":["Nova","Il volantino in bronzo risponde al frammento giusto e cambia il peso del baule.",22,85,22],"1":["Orion","Quell’incastro appartiene a un altro equilibrio. Il frammento che cerca non è uno di quelli comuni.",22,85,22]}};
 const sessions=new WeakMap();
 const key=(city,index)=>'eclissi.collaudo.'+city+'.guide-serrature.v1.'+index;
 const seenMemory=new Set();function wasSeen(k){if(seenMemory.has(k))return true;try{return localStorage.getItem(k)==='1'}catch{return false;}}

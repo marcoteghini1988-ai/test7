@@ -197,3 +197,47 @@
 .fd-frame .fd-fire-delivery button.fd-cart[disabled]{cursor:default;opacity:1!important}
 .fd-scena .r134-custode{z-index:6!important}
 @media(prefers-reduced-motion:reduce){.fd-pane[data-motion=turn] .fd-fire-leaf{animation:none;transform:translateY(-131%) rotate(32deg)}.fd-pane[data-motion=arrive] .fd-fire-delivery button.fd-cart,.fd-fire-heat,.fd-pane[data-motion=arrive] .fd-cart-platform{animation:none!important}}
+
+
+/* R231 Fire gate: the generated physical prop occupies the former shaft
+ * footprint in the same scene perspective. The lock target stays on its top. */
+.fd-frame .fd-door-track{visibility:hidden!important}
+.fd-fire-pedestal{position:absolute;left:5%;top:48.2%;width:90%;height:16.5%;object-fit:fill;z-index:6;pointer-events:none;filter:drop-shadow(0 3px 4px #180a06af)}
+.fd-scena .fd-frame button.fd-seat{left:50%;top:50.4%;width:15%;height:5.7%;z-index:8;visibility:visible!important}
+.fd-scena .fd-seat .fd-socket{width:63%;height:75%;aspect-ratio:auto;background:#29110a;opacity:.72;filter:drop-shadow(0 1px 2px #0f0604);transform:scaleY(.63)}
+.fd-scena .fd-seat .fd-socket.special{background:#251310}
+.fd-scena .fd-pane:is([data-phase="1"],[data-phase="2"],[data-phase="3"]) .fd-seat .fd-socket{opacity:0}
+.fd-scena .fd-pane:is([data-phase="1"],[data-phase="2"],[data-phase="3"]) .fd-seat .fd-installed-gem{display:block;width:60%;height:75%;object-fit:contain;filter:drop-shadow(0 1px 4px #f07b43)}
+.fd-scena .fd-pane[data-phase="0"] .fd-seat .fd-installed-gem{display:none}
+.fd-scena .fd-seat:disabled{opacity:1!important;cursor:default}
+.fd-scena .fd-frame button.fd-key{z-index:9}
+.fd-fire-delivery{clip-path:none}
+.fd-frame .fd-fire-delivery button.fd-cart{left:50%;top:46.5%;width:34%;aspect-ratio:1.2;transform:translate(-50%,-100%);animation:none!important;visibility:hidden;filter:brightness(.88) saturate(.91)}
+.fd-frame .fd-fire-delivery .fd-cart::before{inset:auto 10% -1% 10%;height:4%;opacity:1;filter:blur(1.7px)}
+.fd-frame .fd-fire-delivery .fd-cart .fd-fire-chest{bottom:0;width:94%;filter:drop-shadow(0 2px 2px #160904)}
+.fd-pane[data-phase="1"] .fd-fire-delivery button.fd-cart{top:46.5%;transform:translate(-50%,-100%)}
+.fd-pane[data-motion=turn] .fd-fire-delivery button.fd-cart,.fd-pane:is([data-phase="2"],[data-phase="3"]) .fd-fire-delivery button.fd-cart{visibility:visible}
+.fd-frame .fd-foil{top:39%;width:17%;z-index:6}
+.fd-pane[data-motion=pack] .fd-foil{animation:fd-fire-reveal-pack .85s cubic-bezier(.15,.83,.3,1) both}
+@keyframes fd-fire-reveal-pack{0%{top:45%;transform:translate(-50%,-50%) scale(.3);opacity:0}30%{opacity:1}100%{top:39%;transform:translate(-50%,-50%) scale(1);opacity:1}}
+/* Authored flame texture, two continuously moving semitransparent layers,
+ * turbulent strips and sparks. The flame is not baked into any background.
+ * Its last frame reaches zero opacity before the real gate begins opening. */
+.fd-flame-wall{position:absolute;left:18%;top:16.6%;width:64%;height:36.4%;z-index:5;pointer-events:none;isolation:isolate;transform-origin:50% 100%;visibility:hidden;opacity:0}
+.fd-pane[data-phase="0"] .fd-flame-wall,.fd-pane[data-phase="1"]:not([data-motion=turn]) .fd-flame-wall{visibility:visible;opacity:1}
+.fd-flame-glow{position:absolute;left:-18%;right:-18%;top:-9%;bottom:-12%;border-radius:50%;background:radial-gradient(ellipse at 50% 61%,#ffb2412a 3%,#fa4e1532 45%,transparent 73%);mix-blend-mode:screen;animation:fd-flame-glow 2.1s ease-in-out infinite alternate}
+.fd-flame-sheet{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform-origin:50% 100%;mask-image:linear-gradient(to top,transparent,#000 6%,#000 85%,transparent);pointer-events:none}
+.fd-flame-first{opacity:.94;filter:drop-shadow(0 0 8px #f46b15aa);animation:fd-flame-rise 1.18s ease-in-out infinite alternate}
+.fd-flame-second{opacity:.47;mix-blend-mode:screen;transform:scaleX(-1);filter:saturate(1.12);animation:fd-flame-tongues .83s ease-in-out infinite alternate}
+@keyframes fd-flame-rise{0%{transform:translateX(-1.5%) scale(1,1.015);filter:brightness(.97) drop-shadow(0 0 6px #f46b1599)}48%{transform:translateX(1.2%) scale(1.015,.96)}100%{transform:translateX(-.6%) scale(.975,1.055);filter:brightness(1.11) drop-shadow(0 0 9px #f46b15aa)}}
+@keyframes fd-flame-tongues{0%{transform:translate(-1%,2%) scale(-.95,.93);opacity:.28}55%{transform:translate(1.4%,-1%) scale(-1.05,1.01);opacity:.49}100%{transform:translate(-.6%,-3%) scale(-.99,1.08);opacity:.35}}
+@keyframes fd-flame-glow{0%{opacity:.52}100%{opacity:.88}}
+.fd-flame-sparks{position:absolute;inset:0;overflow:hidden}
+.fd-flame-sparks i{position:absolute;left:var(--x);bottom:5%;width:2px;height:4px;border-radius:70%;background:#ffdf8d;opacity:0;box-shadow:0 0 3px #ff940a;transform:translateY(0);animation:fd-ember-rise var(--duration) linear var(--delay) infinite}
+@keyframes fd-ember-rise{0%{opacity:0;transform:translate(0,0) scale(.8)}17%{opacity:.8}75%{opacity:.5}100%{opacity:0;transform:translate(var(--drift),-220px) scale(.2)}}
+.fd-pane[data-motion=quench] .fd-flame-wall{animation:fd-flame-extinguish 950ms cubic-bezier(.36,.1,.48,1) both}
+@keyframes fd-flame-extinguish{0%{transform:scaleY(1);opacity:1}40%{transform:scaleY(.73);opacity:.63}75%{transform:scaleY(.23);opacity:.21}100%{transform:scaleY(.025);opacity:0;visibility:hidden}}
+.fd-pane[data-motion=turn] .fd-flame-wall,.fd-pane:is([data-phase="2"],[data-phase="3"]) .fd-flame-wall{visibility:hidden!important;opacity:0!important;animation:none!important}
+.fd-pane[inert] .fd-flame-wall *,.fd-pane:is([data-phase="2"],[data-phase="3"]) .fd-flame-wall *,.fd-pane[data-motion=turn] .fd-flame-wall *{animation-play-state:paused!important}
+.fd-scena .fd-frame .r134-custode{z-index:7!important}
+@media(prefers-reduced-motion:reduce){.fd-flame-wall,.fd-flame-wall *{animation:none!important}.fd-pane[data-motion=quench] .fd-flame-wall{opacity:0;visibility:hidden}}

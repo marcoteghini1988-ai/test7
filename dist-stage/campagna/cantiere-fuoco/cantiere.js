@@ -110,26 +110,37 @@ function open({onClose}={}){
   if(rewards?.busy()||panelMode||!s.unlocked||mode==='moving'||target===mode||d.dataset.boarding)return;
   d.dataset.boarding='true';update();if(!await r176RewardReady||!d.isConnected){delete d.dataset.boarding;if(d.isConnected){update();message('I forzieri non sono ancora pronti. Riprova.');}return;}
   const down=target==='lower',clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},ramp=(t,a,b)=>smooth((t-a)/(b-a));
-  await Promise.allSettled([shaft.decode(),stairSupportL.decode(),stairSupportR.decode(),platform.decode(),aperture.decode(),upper.decode(),lower.decode(),nativeChestReady]);
+  await Promise.allSettled([shaft.decode(),platform.decode(),aperture.decode(),upper.decode(),lower.decode(),nativeChestReady]);
   if(!d.isConnected){delete d.dataset.boarding;return}
-  shaftProps.replaceChildren();const sourceChests=[...lowerScene.querySelectorAll('.r156-fragment-chest canvas')];sourceChests.forEach((c,i)=>{const copy=mk('canvas','fc-r183-shaft-chest');copy.width=c.width;copy.height=c.height;copy.dataset.frame=c.dataset.frame||'0';copy.getContext('2d').drawImage(c,0,0);copy.style.left=(i===0?35.5:64.7)+'%';copy.style.top='52.55%';shaftProps.append(copy)});const livePack=lowerScene.querySelector('.r156-fragment-pack');if(livePack&&!livePack.hidden){const clone=livePack.cloneNode(true);clone.disabled=true;clone.classList.add('fc-r183-shaft-pack');clone.style.setProperty('--x','64.7%');clone.style.setProperty('--y','50.6%');clone.style.setProperty('--w','4.5%');shaftProps.append(clone)}if(!isClaimed()){const g=art('gemma-speciale','fc-r183-shaft-gem');shaftProps.append(g)}d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;message(down?'Scendi nella gola':'Risali al Cantiere degli Archi Bruciati');
-  const duration=reduce.matches?250:6800;let start=null,foley=false;
+  let stairs=null;
+  if(!reduce.matches)try{const m=await import(new URL('../r231-stairs.mjs',base));stairs=m.makeStairs({host:shaftView,upper,lower,shaft,upperScene,lowerScene});}catch(err){console.warn('Cantiere: scala 3D non disponibile, passaggio essenziale',err)}
+  if(!d.isConnected){stairs?.dispose();return}
+  d.dataset.direction=down?'down':'up';mode='moving';update();shaftView.hidden=false;shaftView.dataset.physical=stairs?'true':'false';shaftView.style.opacity='0';message(down?'Scendi nella gola':'Risali al Cantiere degli Archi Bruciati');
+  // Keep the landing illustrations at their exact original scale; only the
+  // true perspective camera moves. Salita begins with an explicit turn.
+  const duration=reduce.matches?250:stairs?7400:800;let start=null,elapsed=0,foley=false;
   const originalStyles=[upper.style.cssText,lower.style.cssText,upperScene.style.cssText,lowerScene.style.cssText,platform.style.cssText];
-  upper.style.opacity=lower.style.opacity='1';upperScene.style.opacity='1';lowerScene.style.opacity='1';shaftView.style.opacity='0';upperScene.style.transformOrigin='50% 61.5%';lowerScene.style.transformOrigin='50% 50%';
+  upper.style.opacity=lower.style.opacity='1';
+  const origin=down?upperScene:lowerScene,destination=down?lowerScene:upperScene;
+  origin.style.opacity='1';destination.style.opacity='0';origin.style.zIndex='2';destination.style.zIndex='1';
   function tick(now){
-   if(!d.isConnected)return;if(start===null)start=now;const t=clamp((now-start)/duration),p=down?t:1-t;
-   const hinge=ramp(p,0,.16),approach=ramp(p,.15,.37),stairs=ramp(p,.34,.76),land=ramp(p,.73,.97);
-   platform.style.transform='perspective(46vh) rotateX('+(80+95*hinge)+'deg)';platform.style.visibility=hinge>.018&&p<.43?'visible':'hidden';aperture.style.visibility=hinge>.018&&p<.43?'visible':'hidden';
-   upperScene.style.transform='scale('+(1+1.6*approach)+')';
-   upperScene.style.opacity=String(1-ramp(p,.30,.42));upperScene.style.zIndex=p<.41?'2':'1';
-   shaftView.style.opacity=String(ramp(p,.30,.42)*(1-ramp(p,.73,.88)));
-   shaftStage.style.transform='scale('+(1+1.45*stairs)+') translateY('+(-1.5*stairs)+'%)';
-   lowerScene.style.opacity=String(ramp(p,.73,.88));lowerScene.style.zIndex='2';lowerScene.style.transform='scale('+(1.12-.12*land)+')';
-   d.dataset.rideProgress=String(Math.round(t*100));d.dataset.hatchAngle=String(Math.round(95*hinge));
-   if(!foley&&t>.16&&!reduce.matches){foley=true;window.__eclissiR82Local.play(d,'stairs',5.1,.45);}
+   if(!d.isConnected){stairs?.dispose();return}
+   if(start!==null)elapsed+=Math.min(stairs?50:Infinity,Math.max(0,now-start));start=now;const t=clamp(elapsed/duration);
+   const opening=down?ramp(t,0,.13):1-ramp(t,.87,1);
+   platform.style.transform='perspective(46vh) rotateX('+(80+95*opening)+'deg)';
+   platform.style.visibility=aperture.style.visibility=down&&t<.22||!down&&t>.82?'visible':'hidden';
+   const overlap=down?ramp(t,.10,.24):ramp(t,0,.10),arrival=ramp(t,.86,1);
+   origin.style.opacity=String(1-overlap);destination.style.opacity=String(arrival);
+   if(stairs){
+    const p=down?clamp((t-.1)/.9):t,pose=stairs.draw(p,down);
+    d.dataset.cameraZ=pose.z.toFixed(3);d.dataset.cameraY=pose.y.toFixed(3);d.dataset.cameraYaw=pose.yaw.toFixed(3);
+   }
+   shaftView.style.opacity=String(overlap*(1-arrival));
+   d.dataset.rideProgress=String(Math.round(t*100));d.dataset.hatchAngle=String(Math.round(95*opening));
+   if(!foley&&t>(down?.22:.25)&&!reduce.matches&&stairs){foley=true;window.__eclissiR82Local.play(d,'stairs',5.1,.45);}
    if(t<1){rideFrame=requestAnimationFrame(tick);return}
-   window.__eclissiR82Local.stop(d,'stairs');activeAudio?.pause();shaftView.hidden=true;shaftView.style.opacity='';shaftProps.replaceChildren();shaftStage.style.transform='';
-   [upper,lower,upperScene,lowerScene,platform].forEach((el,i)=>el.style.cssText=originalStyles[i]);delete d.dataset.rideProgress;delete d.dataset.boarding;delete d.dataset.hatchAngle;mode=target;
+   window.__eclissiR82Local.stop(d,'stairs');activeAudio?.pause();stairs?.dispose();shaftView.hidden=true;shaftView.style.opacity='';delete shaftView.dataset.physical;
+   [upper,lower,upperScene,lowerScene,platform].forEach((el,i)=>el.style.cssText=originalStyles[i]);for(const k of ['rideProgress','boarding','hatchAngle','cameraZ','cameraY','cameraYaw'])delete d.dataset[k];mode=target;
    if(mode==='upper')rewards?.reset();update();(down&&!gem.hidden?gem:lift).focus({preventScroll:true});
   }
   play('incastro',.17);rideFrame=requestAnimationFrame(tick);

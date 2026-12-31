@@ -93,106 +93,117 @@ function r170Pair({city,gemTitle,clueTitle,media,dialog,status,visible,ready,pre
  return {group,refresh,resetPreview,reveal,focus};
 }
 function landmark({onClose}={}){
- const ui=shell('gallerie-vena-nera','Gallerie della vena nera',onClose);if(!ui)return false;
+ let view=null,ob=null;
+ const cleanView=()=>{ob?.disconnect();ob=null;view?.dispose();view=null;};
+ const ui=shell('gallerie-vena-nera','Gallerie della vena nera',()=>{cleanView();onClose?.()});if(!ui)return false;
  const {d,frame,status,panel,show,hide,lock,timeout,fx}=ui,K='eclissi.collaudo.terra.galleria.v1';
- const actorDimensions=[[390,870],[342,868],[357,868]];
- let cleared=Math.max(0,Math.min(3,Number(read(K,0))||0)),room=Math.min(cleared,2),busy=false,finalScene=null,finalMoving=false;
- const pair=r170Pair({city:'terra',gemTitle:'Gemma Terra',clueTitle:'Indizio 9 · Gravità',media:base,dialog:d,status,visible:()=>room===2&&(cleared===3||finalMoving),ready:()=>room===2&&cleared===3&&!busy&&panel.hidden,fx:()=>fx('gem'),review:false});
- // R184: the original vault door rolls aside within its actual circular rim;
- // the original plinth is a separate fixed-proportion piece and carries the
- // real reward buttons while moving along the authored rails.
- function buildFinal(bg){
-  const recess=mk('div','tr-final-recess'),aperture=art('r184-gallery-recess','tr-final-aperture'),shutter=mk('div','tr-final-shutter'),leaf=mk('div','tr-final-door-leaf'),carriage=mk('div','tr-final-carriage'),plinth=art('r184-plinth','tr-final-plinth');
-  const x=.257,y=.352,w=.486,h=.273375;
-  const place=(el)=>Object.assign(el.style,{left:100*x+'%',top:100*y+'%',width:100*w+'%',height:100*h+'%'});
-  place(recess);place(shutter);leaf.style.backgroundImage='url("'+bg.src+'")';leaf.style.backgroundSize=100/w+'% '+100/h+'%';leaf.style.backgroundPosition=100*x/(1-w)+'% '+100*y/(1-h)+'%';
-  recess.append(aperture);shutter.append(leaf);carriage.append(plinth,pair.group);frame.append(recess,carriage,shutter);
-  frame.dataset.r184Stage=cleared===3?'open':'locked';pair.group.hidden=cleared!==3;
-  finalScene={bg,recess,aperture,shutter,leaf,carriage,plinth};
-  if(cleared===3)pair.refresh();
+ let cleared=Math.max(0,Math.min(3,Number(read(K,0))||0)),room=Math.min(cleared,2),busy=false;
+ const pair=r170Pair({city:'terra',gemTitle:'Gemma Terra',clueTitle:'Indizio 9 · Gravità',media:base,dialog:d,status,visible:()=>room===2&&cleared===3&&!busy,ready:()=>room===2&&cleared===3&&!busy&&panel.hidden,fx:()=>fx('gem'),review:false});
+ const get=name=>warm.find(i=>i.src.endsWith('/'+name+'.webp'))||art(name);
+ const module=import(new URL('gallery-r232.mjs',base)).catch(error=>({error}));
+ // Only textures from the native game: the original three stations and
+ // their existing rock, stone, timber, iron, lamp, and plinth art.
+ async function prepare(kind){
+  const files={station0:'gallery1-open',station1:kind===0?'gallery2':'gallery2-open',station2:'r184-gallery3-clear',corridor:'r229-gallery-corridor-1',corridor2:'r229-gallery-corridor-2',recess:'r184-gallery-recess',plinth:'r184-plinth'};
+  const skins=Object.fromEntries(Object.entries(files).map(([k,v])=>[k,get(v)]));
+  const [m]=await Promise.all([module,...Object.values(skins).map(i=>i.decode())]);
+  if(!d.isConnected)return null;if(m.error)throw m.error;
+  const cv=mk('canvas','tr-gallery-real3d');cv.setAttribute('aria-hidden','true');
+  frame.append(cv);
+  try{
+   cleanView();view=m.createGalleryView(cv,skins,kind);return{cv,view};
+  }catch(error){cv.remove();cleanView();throw error}
  }
- function render(decodedArrival=null){d.dataset.room=String(room+1);d.dataset.cleared=String(cleared);status.hidden=false;delete frame.dataset.r184Stage;finalScene=null;
-  const bg=decodedArrival||art(room===2?'r184-gallery3-clear':'gallery'+(room+1)+(cleared>room&&room<2?'-open':''),'tr-bg');bg.className='tr-bg';frame.replaceChildren(bg);let g=guards[room];if(room===2)buildFinal(bg);
+ function failure(error,retry){
+  if(!d.isConnected)return;cleanView();frame.querySelector('.tr-gallery-real3d')?.remove();frame.inert=false;busy=false;lock(false);
+  delete d.dataset.motion;delete d.dataset.galleryWalkProgress;delete d.dataset.galleryWalkPhase;
+  status.hidden=false;status.textContent='Il passaggio non è pronto. Riprova.';
+  if(retry){const old=frame.querySelector('.tr-passage');if(!old)frame.append(button('',retry,'tr-passage','Riprova il passaggio'));}
+  console.warn('Galleria: rendering 3D',error);
+ }
+ function animate(duration,onFrame,done){
+  let last=null,elapsed=0,quality=1,average=16.7,frames=0;
+  // A slow frame must not teleport the player's viewpoint through a door.
+  // Normal 60 Hz keeps the authored duration; a temporarily busy phone
+  // advances a bounded physical distance on the next decoded frame.
+  const step=now=>{if(!d.isConnected)return;if(last===null)last=now;
+   const dt=Math.max(0,now-last);last=now;elapsed+=Math.min(110,dt);let t=Math.min(1,elapsed/duration);
+   // Dynamic backing resolution affects only the transient render, never
+   // the geometry, texture coordinates, camera optics, or static reward view.
+   // Preserve detail on normal GPU phones; recover motion on slow GPUs.
+   if(dt>0){average=.83*average+.17*dt;if(++frames%6===0){const target=average>65?.52:average>40?.68:average>27?.82:1;quality=target<quality?target:Math.min(target,quality+.08);}}
+   try{onFrame(t,quality);if(t<1)requestAnimationFrame(step);else done();}catch(err){failure(err,room===2?()=>void openFinal():null)}
+  };requestAnimationFrame(step);
+ }
+ const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+ // Rounded speed ramp at the physical start/end, near constant in the walk.
+ function pace(t){const a=.13,den=1-a;if(t<a)return t*t/(2*a*den);if(t>1-a){const q=1-t;return 1-q*q/(2*a*den)}return(t-a*.5)/den}
+ function land(result){
+  if(!d.isConnected)return;
+  const {cv,view:native}=result;native.draw(native.end,1);frame.replaceChildren(cv,pair.group);native.rewards(pair.group);pair.group.classList.add('tr-gallery-prizes');
+  d.dataset.room='3';d.dataset.cleared='3';d.dataset.galleryWalkPhase='chamber';d.dataset.r232Chamber='true';
+  busy=false;frame.inert=false;lock(false);pair.refresh();
+  ob=new ResizeObserver(()=>{if(d.isConnected&&view===native){native.draw(native.end,1);native.rewards(pair.group)}});ob.observe(frame);
+ }
+ async function restoreChamber(){
+  busy=true;lock(true);frame.inert=true;status.textContent='Il passaggio è libero…';
+  try{const result=await prepare('chamber');if(!result)return;land(result);}
+  catch(err){failure(err,()=>void restoreChamber())}
+ }
+ function render(decodedArrival=null){
+  cleanView();d.dataset.room=String(room+1);d.dataset.cleared=String(cleared);status.hidden=false;
+  delete d.dataset.r232Chamber;delete d.dataset.galleryWalkPhase;
+  if(room===2&&cleared===3){frame.replaceChildren();void restoreChamber();return;}
+  const bg=decodedArrival||get(room===2?'r184-gallery3-clear':'gallery'+(room+1)+(cleared>room&&room<2?'-open':''));bg.className='tr-bg';frame.replaceChildren(bg);
   if(cleared<=room){status.textContent='Il passaggio si libera…';const activeRoom=room;bg.decode().then(()=>{if(!d.isConnected||room!==activeRoom||cleared>room||busy)return;void releasePassage();}).catch(()=>{if(d.isConnected)status.textContent='La sala non è pronta. Rientra.';});}
-  else if(room<2){const next=button('',()=>{void traverseGallery()},'tr-passage','Entra nella galleria successiva');frame.append(next);status.textContent='Il passaggio è libero. Tocca il varco.';}
-  else {pair.refresh();}
+  else if(room<2){frame.append(button('',()=>void traverseGallery(),'tr-passage','Entra nella galleria successiva'));status.textContent='Il passaggio è libero. Tocca il varco.';}
  }
- // R229: genuine walk from the real open threshold along one uninterrupted
- // mineral tunnel. All three plates are registered to the central track and
- // uniformly projected; no anisotropic scaling, blank interval, or instant
- // scene substitution. The next gate exists at its true distance in the
- // authored connector and converges on the exact next official scene.
  async function traverseGallery(){
   if(busy||room>=2||cleared<=room||!panel.hidden)return;
-  const from=room,paths=[
-   {corridor:'r229-gallery-corridor-1',destination:'gallery2',gate:[[.356,.633],[.356,.513],[.38,.482],[.42,.455],[.50,.447],[.58,.455],[.62,.482],[.644,.513],[.644,.633]],approach:4.7,origin:.56,far:2.86,farOrigin:.525},
-   {corridor:'r229-gallery-corridor-2',destination:'r184-gallery3-clear',gate:[[.31,.662],[.31,.455],[.38,.43],[.62,.43],[.69,.455],[.69,.662]],approach:4.0,origin:.56,far:4.12,farOrigin:.562}
-  ],path=paths[from],source=frame.querySelector('.tr-bg');
-  const get=name=>warm.find(i=>i.src.endsWith('/'+name+'.webp'))||art(name);
-  const passage=get(path.corridor),arrival=get(path.destination);
-  busy=true;lock(true);frame.inert=true;status.textContent='Attraversi la galleria…';
-  try{await Promise.all([source,passage,arrival].map(i=>i.decode()));}
-  catch{if(d.isConnected){busy=false;frame.inert=false;lock(false);status.textContent='Il passaggio non è pronto. Riprova.';}return;}
-  if(!d.isConnected||room!==from)return;
-  function finish(){if(!d.isConnected)return;window.__eclissiR82Local.stop(d,'stairs');delete d.dataset.galleryWalkProgress;delete d.dataset.galleryWalkPhase;delete d.dataset.motion;room=from+1;busy=false;frame.inert=false;lock(false);render(arrival);}
-  if(reduced.matches){finish();return;}
-  const cv=mk('canvas','tr-gallery-walk');cv.setAttribute('aria-hidden','true');
-  frame.append(cv);d.dataset.motion='passaggio';const ctx=cv.getContext('2d',{alpha:false});
-  if(!ctx){cv.remove();finish();return;}
-  let first=null;const duration=3500,clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x);},range=(x,a,b)=>smooth((x-a)/(b-a));
-  function size(){const r=cv.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2.1,1200/Math.max(1,r.width),1900/Math.max(1,r.height));const w=Math.round(r.width*ratio),h=Math.round(r.height*ratio);if(w!==cv.width||h!==cv.height){cv.width=w;cv.height=h;}}
-  function projection(scale,origin){const W=cv.width,H=cv.height;return {x:(1-scale)*W*.5,y:(1-scale)*H*origin,w:W*scale,h:H*scale};}
-  function draw(image,scale=1,origin=.5,alpha=1){const p=projection(scale,origin);ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(image,p.x,p.y,p.w,p.h);ctx.restore();}
-  function paint(t){
-   size();if(!cv.width||!cv.height)return;
-   const W=cv.width,H=cv.height;
-   if(t<.44){
-    const q=smooth(t/.44),zoom=1+(path.approach-1)*q,place=projection(zoom,path.origin),connectorZoom=1+range(t,.22,.44)*.12;
-    draw(source,zoom,path.origin);
-    // Reveal the actual corridor only inside the open physical doorway. Its
-    // polygon grows with the old scene's optical projection as we cross it.
-    ctx.save();ctx.beginPath();
-    path.gate.forEach(([x,y],i)=>{const a=place.x+x*place.w,b=place.y+y*place.h;i?ctx.lineTo(a,b):ctx.moveTo(a,b);});
-    ctx.closePath();ctx.clip();draw(passage,connectorZoom,path.farOrigin,range(t,.15,.37));ctx.restore();
-    // At the last instant the nearby jambs and rails slide outside the frame;
-    // the same corridor is then the full viewport.
-    draw(passage,connectorZoom,path.farOrigin,range(t,.34,.44));
-    d.dataset.galleryWalkPhase='threshold';
-   }else{
-    const q=smooth((t-.44)/.56),zoom=1.12+(path.far-1.12)*q;
-    draw(passage,zoom,path.farOrigin);
-    // The distant end gate has the predicted size and horizon of the official
-    // arrival plate. Blend only over the final aligned physical approach.
-    draw(arrival,1,.5,range(t,.82,1));
-    d.dataset.galleryWalkPhase=t<.82?'tunnel':'arrival';
-   }
-   d.dataset.galleryWalkProgress=String(Math.round(t*100));
-  }
-  paint(0);window.__eclissiR82Local.play(d,'stairs',duration/1000,.37);
-  function step(now){if(!d.isConnected||room!==from)return;if(first===null)first=now;const t=clamp((now-first)/duration);paint(t);if(t<1)requestAnimationFrame(step);else finish();}
-  requestAnimationFrame(step);
+  const from=room,arrive=get(from===0?'gallery2':'r184-gallery3-clear');busy=true;lock(true);frame.inert=true;
+  status.textContent='Attraversi la galleria…';d.dataset.motion='passaggio';
+  function finish(){if(!d.isConnected)return;window.__eclissiR82Local.stop(d,'stairs');delete d.dataset.galleryWalkProgress;delete d.dataset.galleryWalkPhase;delete d.dataset.motion;cleanView();room=from+1;busy=false;frame.inert=false;lock(false);render(arrive)}
+  try{
+   await arrive.decode();if(reduced.matches){finish();return}
+   const result=await prepare(from);if(!result)return;const {cv,view:native}=result;
+   native.draw(0,0);cv.classList.add('tr-gallery-visible');
+   const duration=8000;let foot=-1;
+   animate(duration,(t,q)=>{
+    const z=native.end*pace(t);
+    native.draw(z,0,t,q);
+    const n=Math.floor(z/.78);if(n>foot){foot=n;window.__eclissiR82Local.play(d,'stairs',.43,.37)}
+    d.dataset.galleryWalkProgress=String(Math.round(t*100));d.dataset.galleryWalkPhase=z<native.gate?'approach':z<native.gate+1?'threshold':z<native.end-1?'tunnel':'arrival';
+   },finish);
+  }catch(err){failure(err)}
  }
  async function openFinal(){
-  if(!finalScene||busy||room!==2||cleared>=3)return;
-  busy=true;lock(true);status.textContent='La porta si prepara ad aprirsi…';
-  // Decode the exact empty room, real door recess, original pedestal and
-  // both physical reward icons before uncovering anything.
-  try{await Promise.all([finalScene.bg,finalScene.aperture,finalScene.plinth,...pair.group.querySelectorAll('img')].map(img=>img.decode()));}
-  catch{busy=false;lock(false);status.textContent='Il passaggio non è pronto. Riprova.';return;}
-  if(!d.isConnected)return;
-  frame.querySelector('.tr-actor')?.remove();finalMoving=true;pair.refresh();status.hidden=false;status.textContent='La porta si apre…';
-  frame.dataset.r184Stage='opening';window.__eclissiR82Local.play(d,'rock',reduced.matches?.12:1.8,.66);
-  timeout(()=>{
-   frame.dataset.r184Stage='advance';status.textContent='L’altare avanza lungo le rotaie…';window.__eclissiR82Local.play(d,'trolley',reduced.matches?.12:2.55,.57);
-   timeout(()=>{
-    cleared=3;save(K,cleared);d.dataset.cleared='3';frame.dataset.r184Stage='open';finalMoving=false;busy=false;lock(false);
-    if(!reduced.matches)window.__eclissiR82Local.play(d,'brake',.40,.43);
-    pair.refresh();window.EclissiRewardFx?.play('reveal');pair.focus();
-   },2450);
-  },1800);
+  if(busy||room!==2||cleared>=3)return;
+  busy=true;lock(true);frame.inert=true;status.hidden=false;status.textContent='La porta si apre…';
+  try{
+   const result=await prepare(2);if(!result)return;const {cv,view:native}=result;
+   frame.querySelector('.tr-actor')?.remove();
+   native.draw(0,0);cv.classList.add('tr-gallery-visible');d.dataset.motion='porta';d.dataset.galleryWalkPhase='door';
+   function complete(){
+    if(!d.isConnected)return;
+    window.__eclissiR82Local.stop(d,'stairs');
+    // Commit exactly once after the actual player camera reaches the far
+    // side. Rewards retain the existing per-part ledger/pickup animation.
+    cleared=3;save(K,cleared);delete d.dataset.motion;delete d.dataset.galleryWalkProgress;land(result);
+    window.EclissiRewardFx?.play('reveal');pair.focus();
+   }
+   if(reduced.matches){complete();return}
+   window.__eclissiR82Local.play(d,'rock',1.8,.66);
+   animate(1800,(t,q)=>{native.draw(0,smooth(t),0,q);d.dataset.galleryDoorProgress=String(Math.round(t*100))},()=>{
+    d.dataset.motion='passaggio';status.textContent='Attraversi la porta…';let foot=-1;
+    animate(8000,(t,q)=>{
+      const z=native.end*pace(t);native.draw(z,1,t,q);
+      const n=Math.floor(z/.78);if(n>foot){foot=n;window.__eclissiR82Local.play(d,'stairs',.43,.37)}
+      d.dataset.galleryWalkProgress=String(Math.round(t*100));d.dataset.galleryWalkPhase=z<native.gate?'approach':z<native.gate+1?'threshold':'chamber';
+    },complete)
+   });
+  }catch(err){failure(err,()=>void openFinal())}
  }
  function releasePassage(){if(busy)return;if(room===2){void openFinal();return;}busy=true;d.dataset.motion='apertura';window.__eclissiR82Local.play(d,"rock",reduced.matches?.12:1.6);const open=art('gallery'+(room+1)+'-open','tr-bg tr-opened');frame.append(open);status.textContent='La porta si apre…';timeout(()=>{cleared=Math.max(cleared,room+1);save(K,cleared);delete d.dataset.motion;busy=false;render();},1450);}
-
  render();return true;
 }
 let r163SalvageOpening=false;

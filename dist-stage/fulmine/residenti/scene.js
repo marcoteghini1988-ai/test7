@@ -290,7 +290,7 @@ function makeCentraleResident(dialog,pane,conf){
  const reduced=win.matchMedia('(prefers-reduced-motion: reduce)');
  const actor=el(doc,'div','cf68-worker-layer');
  actor.dataset.zone='floor';actor.hidden=true;
- pane.dataset.cf68='1';if(cf225Mira)pane.dataset.cf225='hd-anatomical-mobile-lod',pane.dataset.cf228='measured-stride-gpu-compositor',pane.dataset.cf229='actual-sole-heel-ball-footplant-depth-cadence';if(cf211Mira)pane.dataset.cf211='complete-illustrated-native-route';if(cf212Mira)pane.dataset.cf212='synfig-fixed-art-lever-30fps';if(cf213Mira)pane.dataset.cf213='synfig-60-cel-gait-performance';if(cf214Mira)pane.dataset.cf214='synfig-heel-toe-contact';if(cf215Mira)pane.dataset.cf215='synfig-coordinated-transitions';if(cf210Mira)pane.dataset.cf210='drawn-cels-native-deposit';if(cf209Mira)pane.dataset.cf209='rive-illustrated-native';
+ pane.dataset.cf68='1';if(cf225Mira)pane.dataset.cf225='hd-anatomical-mobile-lod',pane.dataset.cf228='measured-stride-gpu-compositor',pane.dataset.cf229='actual-sole-heel-ball-footplant-depth-cadence',pane.dataset.cf231='rokoko-capture-phase-matched-inertial-graph';if(cf211Mira)pane.dataset.cf211='complete-illustrated-native-route';if(cf212Mira)pane.dataset.cf212='synfig-fixed-art-lever-30fps';if(cf213Mira)pane.dataset.cf213='synfig-60-cel-gait-performance';if(cf214Mira)pane.dataset.cf214='synfig-heel-toe-contact';if(cf215Mira)pane.dataset.cf215='synfig-coordinated-transitions';if(cf210Mira)pane.dataset.cf210='drawn-cels-native-deposit';if(cf209Mira)pane.dataset.cf209='rive-illustrated-native';
  const shadow=el(doc,'span','cf68-shadow'),button=el(doc,'button','cf68-worker');
  button.type='button';button.title=name;button.setAttribute('aria-label',name+', addetto ai depositi');button.setAttribute('aria-expanded','false');
  const imgURLs=Array.from({length:9},(_,i)=>cf225Mira?abs('arte/cf225/mira-portrait.webp'):(cf210Mira||cf211Mira)?abs('arte/cf210/mira-idle.webp'):cf209Mira?abs('arte/cf209/mira-idle-still.webp'):cf68Asset(key+'-'+i));
@@ -415,21 +415,28 @@ function makeCentraleResident(dialog,pane,conf){
  const art211=cf211Mira&&!cf225Mira?Object.fromEntries(Object.keys(art211Meta).filter(name=>(!cf212Mira||name!=='tool')&&(!cf213Mira||!Object.hasOwn(rig213Meta,name))).map(name=>{const im=new win.Image();im.src=abs('arte/cf211/'+name+'.webp');return [name,im]})):{};
  const lever212=cf212Mira&&!cf225Mira?['mira-base','mira-lever','mira-tool-lower','mira-tool-upper'].map(name=>{const im=new win.Image();im.src=abs('arte/cf212/'+name+'.webp');return im;}):[];
  const cartTips211=[[37.2,94.92],[37.21,95.0],[37.21,95.11],[37.21,95.2],[37.2,95.23],[37.1,95.27],[37.06,95.28],[36.71,95.28],[36.58,95.3],[36.74,95.32],[37.09,95.29],[37.24,95.27],[37.59,95.33],[37.57,95.27],[37.23,95.49],[37.13,95.43],[37.1,95.4],[37.11,95.48],[37.13,95.48],[37.2,95.4],[37.23,95.43],[37.13,95.29],[37.08,95.25],[36.72,95.18],[36.6,95.09],[37.08,95.28],[37.25,95.45],[37.69,95.71],[38.1,95.89],[38.06,95.55],[37.65,95.42],[37.57,95.1]];
+ const nativeTurnYaw={"plus":[0.0,1.705,3.776,6.223,9.021,11.805,14.575,17.672,20.956,24.419,27.5,30.691,33.991,37.756,41.65,45.676,50.213,55.075,60.258,65.661,71.199,76.88,81.441,86.182,91.097,94.686,98.037,101.161,105.036,109.352,114.108,119.184,124.097,128.851,133.1,137.167,141.046,144.804,148.539,152.252,155.752,158.957,161.869,164.144,166.173,167.957,169.235,170.394,171.433,172.411,173.154,173.661,174.277,174.909,175.558,176.201,176.947,177.794,178.629,179.413,180.147,180.829,181.466,182.059,182.479,183.001,183.625,183.528,183.545,183.675,183.482,183.124,182.606,182.087,181.536,180.954,180.479,180.16,180.0],"minus":[0.0,2.734,5.961,9.65,13.864,17.76,21.557,25.32,29.143,32.676,36.091,39.643,43.422,47.206,50.976,55.017,59.207,63.411,67.473,71.493,75.609,79.831,84.093,88.26,92.319,96.228,99.877,103.755,108.013,113.264,118.827,124.307,129.461,133.932,138.251,142.388,146.144,149.443,152.393,154.995,156.941,158.505,159.846,161.266,162.379,163.339,164.163,164.387,164.458,164.551,164.947,165.808,166.852,168.0,168.931,169.943,170.985,172.008,172.928,173.824,174.694,175.438,176.115,176.711,177.195,177.624,178.0,178.334,178.678,179.03,179.391,179.761,179.887,179.927,179.917,179.944,179.95,179.964,180.0]};
+ const signedAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
  function illustrated225(kind,phase){
   if(!native225)return false;
   if(kind==='transit')return true;
   const loop=((phase%1+1)%1),t=Math.max(0,Math.min(.999999,phase));let q=kind==='walk'||kind==='push'||kind==='idle'?loop:t,face=facing,theta=0,settle=0;
-  if(kind.startsWith('turn-')){const m=r79Motion.types[kind],sign=kind.startsWith('turn-plus')?1:-1;const raw=t*(segment?.cut??m.count-1),lo=Math.floor(raw),hi=Math.min(m.count-1,lo+1),yaw=(m.yaw[lo]??0)+((m.yaw[hi]??0)-(m.yaw[lo]??0))*(raw-lo);theta=sign*yaw*Math.PI/180;q=raw/Math.max(1,m.count-1);face=(Math.round(facing+sign*yaw/45)+8)%8;settle=Math.max(0,(t-.82)/.18);}
-  else if(kind==='walk'){
-   if(Number.isFinite(segment?.travelYaw)){const rawTheta=segment.travelYaw-facing*Math.PI/4;const offset=Math.atan2(Math.sin(rawTheta),Math.cos(rawTheta));const a=Math.min(1,segment.age/170);const b=Math.min(1,(segment.duration-segment.age)/170);const u=Math.max(0,Math.min(a,b));theta=offset*u*u*(3-2*u);}
-   if(segment?.startBin80!==undefined&&segment.age<=segment.startWindow80)settle=Math.max(settle,1-segment.age/Math.max(1,segment.startWindow80));
-   if(segment?.stopBin80!==undefined)settle=Math.max(settle,(segment.age-segment.stopStart80)/Math.max(1,segment.duration-segment.stopStart80));
-  }else if(kind==='work'||kind==='tool'){face=3;}
+  if(kind.startsWith('turn-')){
+   if(segment?.nativeTurn){const c=segment.nativeTurn,raw=Math.max(0,Math.min(c.curve.length-1,t*(segment.cut??c.curve.length-1))),lo=Math.floor(raw),hi=Math.min(c.curve.length-1,lo+1),angle=c.curve[lo]+(c.curve[hi]-c.curve[lo])*(raw-lo);const val=c.start+Math.sign(c.delta)*Math.min(Math.abs(c.delta),angle*Math.PI/180);theta=signedAngle(val-facing*Math.PI/4);q=raw/(c.curve.length-1);face=((Math.round(val*4/Math.PI)%8)+8)%8;live225.yaw=val;}
+   else {const m=r79Motion.types[kind],sign=kind.startsWith('turn-plus')?1:-1;const raw=t*(segment?.cut??m.count-1),lo=Math.floor(raw),hi=Math.min(m.count-1,lo+1),yaw=(m.yaw[lo]??0)+((m.yaw[hi]??0)-(m.yaw[lo]??0))*(raw-lo);theta=sign*yaw*Math.PI/180;q=raw/Math.max(1,m.count-1);face=(Math.round(facing+sign*yaw/45)+8)%8;live225.yaw=facing*Math.PI/4+theta;}
+  }else if(kind==='walk'||kind==='push'){
+   const target=Number.isFinite(segment?.travelYaw)?segment.travelYaw:facing*Math.PI/4;
+   // Small heading corrections use continuous path yaw; the larger changes
+   // use the actual mocap pivot clip before any forward displacement.
+   const last=Number.isFinite(live225.yaw)?live225.yaw:facing*Math.PI/4,delta=signedAngle(target-last);const blend=Math.min(1,(segment?.age??150)/150);
+   const val=last+delta*blend;theta=signedAngle(val-facing*Math.PI/4);live225.yaw=val;face=((Math.round(val*4/Math.PI)%8)+8)%8;
+  }else if(kind==='work'||kind==='tool'){face=3;live225.yaw=3*Math.PI/4;}
+  else if(kind==='idle'){const val=Number.isFinite(live225.yaw)?live225.yaw:facing*Math.PI/4;theta=signedAngle(val-facing*Math.PI/4);q=((phase*.53%1)+1)%1;}
   const count=kind==='work'?151:kind==='tool'?181:kind.startsWith('turn-')?79:kind==='cart-release'?34:61;
   const index=Math.max(0,Math.min(count-1,Math.floor(q*count)));
-  live225.current=native225.paint(kind,q,kind.startsWith('turn-')?facing:face,theta,settle);live225.kind=kind;
+  live225.current=native225.paint(kind,q,kind==='work'||kind==='tool'?face:facing,theta,0,live225.dt,live225.reset);live225.reset=false;live225.kind=kind;
   // WebGL renders directly into the displayed canvas: avoid per-frame GPU readback through Canvas2D.
-  for(const a of sprites)a.hidden=true;dense.hidden=false;denseKey=kind;denseIndex=index;lastFlip=0;setData213(button,'frame','r229:3d:'+kind+':'+index);
+  for(const a of sprites)a.hidden=true;dense.hidden=false;denseKey=kind;denseIndex=index;lastFlip=0;setData213(button,'frame','r231:3d:'+kind+':'+Math.max(0,Math.min(count-1,Math.floor((Number.isFinite(live225.current?.phase)?live225.current.phase:q)*count))));
   if(button.style.getPropertyValue('--cf68-flip')!=='1')button.style.setProperty('--cf68-flip','1');setData213(pane,'cf79Facing',String(face));setData213(pane,'cf79Direction',faceName(face));setData213(pane,'cf76Facing',[1,2,3].includes(face)?'l':[5,6,7].includes(face)?'r':face===0?'front':'back');return true;
  }
  function illustrated211(kind,phase){if(cf225Mira)return illustrated225(kind,phase);
@@ -776,9 +783,19 @@ function micro80(kind,phase){
  const ease=(t,s)=>{if(!s||s.kind!=='walk'&&s.kind!=='push')return t;const a=s.accel?.12:0,b=s.decel?.12:0,v=1/(1-(a+b)/2);if(a&&t<a)return v*t*t/(2*a);if(b&&t>1-b)return 1-v*(1-t)*(1-t)/(2*b);return v*(t-a/2);};
  function startNext(){
   if(!route.length){if(build!==null){route=cf210Mira?[hold(2200,'work'),hold(1550,'idle')]:buildCycle();}else{beginRoutine();}}
-  const n=route.shift();if(n.snap){p={...n.snap};if(!p.visible)facing=p.dir===1?6:2;}
+  const n=route.shift();if(n.snap){p={...n.snap};if(!p.visible){facing=p.dir===1?6:2;if(cf225Mira)live225.yaw=facing*Math.PI/4;}}
   const to=n.to?{...n.to}:{...p},motion=n.kind==='walk'||n.kind==='push';const desired=motion?heading(p,to,n.kind):cf75ActionKinds.has(n.kind)?3:facing;
-  if(desired!==facing&&p.visible&&n.kind!=='transit'){
+  if(cf225Mira&&p.visible&&n.kind!=='transit'&&(motion||cf75ActionKinds.has(n.kind))){
+   const rr=rect213(),targetYaw=motion?(n.kind==='push'?desired*Math.PI/4:Math.atan2(-(to.x-p.x)*rr.width,(to.y-p.y)*rr.height/.1435)):3*Math.PI/4;
+   const startYaw=Number.isFinite(live225.yaw)?live225.yaw:facing*Math.PI/4,delta=signedAngle(targetYaw-startYaw),goal=Math.abs(delta)*180/Math.PI;
+   if(goal>14){const sign=delta>0?'plus':'minus',curve=nativeTurnYaw[sign];let cut=curve.findIndex(a=>a>=goal-.05);if(cut<0)cut=curve.length-1;cut=Math.max(2,cut);
+    // Fractional last recorded sample preserves the exact requested heading.
+    if(cut>0&&curve[cut]>curve[cut-1])cut=cut-1+Math.max(0,Math.min(1,(goal-curve[cut-1])/(curve[cut]-curve[cut-1])));
+    route.unshift(n);segment={kind:'turn-'+sign+'-'+facing,from:{...p},to:{...p},desired,cut,nativeTurn:{curve,start:startYaw,delta},duration:Math.max(280,Math.round((sign==='plus'?1530:1640)*cut/(curve.length-1))),age:0};return;
+   }
+   facing=desired;
+  }
+  if(!cf225Mira&&desired!==facing&&p.visible&&n.kind!=='transit'){
    let delta=((desired-facing+12)%8)-4;if(delta===-4)delta=4;const turn='turn-'+(delta>0?'plus':'minus')+'-'+facing,meta=r79Motion.types[turn];
    if(meta){const goal=Math.abs(delta)*45;let cut=meta.yaw.findIndex(y=>y>=goal-1.8);if(cut<0)cut=meta.count-1;cut=Math.max(3,cut);const bridge='bridge-'+turn+'-'+desired+'-'+(motion?'walk':'idle');route.unshift(n);segment={kind:turn,from:{...p},to:{...p},desired,cut,bridge80:r80Motion.types[bridge]?bridge:null,startPhase:meta.startPhase?.[cut]||0,duration:Math.max(300,Math.round(meta.duration*1000*cut/(meta.count-1))),age:0};return;}facing=desired;
   }
@@ -810,7 +827,7 @@ function micro80(kind,phase){
   raf=0;if(dead||!active||!ready)return;
   const target=buildTarget();syncPartial(target);
   if(target!==build){if(!segment||segment.kind==='idle'||segment.age>=segment.duration){delete pane.dataset.cf80PendingBuild;if(target===null)beginRoutine();else construct(target);}else{pane.dataset.cf80PendingBuild=target===null?'completed':String(target);}}
-  const raw=previous?Math.max(0,ts-previous):0;previous=ts;let dt=Math.min(cf225Mira?50:cf213Mira?64:42,raw);if(cf213Mira){frameDebt=0;}else if(raw>42)frameDebt=Math.min(96,frameDebt+raw-42);else if(raw<=25&&frameDebt>0){const repay=Math.min(5,frameDebt);dt+=repay;frameDebt-=repay;}if(cf225Mira)setData213(pane,'cf80FrameDebt',String(Math.round(frameDebt)));else pane.dataset.cf80FrameDebt=String(Math.round(frameDebt));
+  const raw=previous?Math.max(0,ts-previous):0;previous=ts;let dt=Math.min(cf225Mira?120:cf213Mira?64:42,raw);if(cf225Mira)live225.dt=dt;if(cf213Mira){frameDebt=0;}else if(raw>42)frameDebt=Math.min(96,frameDebt+raw-42);else if(raw<=25&&frameDebt>0){const repay=Math.min(5,frameDebt);dt+=repay;frameDebt-=repay;}if(cf225Mira)setData213(pane,'cf80FrameDebt',String(Math.round(frameDebt)));else pane.dataset.cf80FrameDebt=String(Math.round(frameDebt));
   if(doc.hidden||speaking){
    frameDebt=0;paint(lastPose<0?0:lastPose,'idle');raf=win.requestAnimationFrame(tick);return;
   }
@@ -834,7 +851,7 @@ function micro80(kind,phase){
    // Work and tool animation remains attached to one contact position.
    if(kind.startsWith('turn-')){lastGait='';painted=paint(0,kind,t);}
    else if(kind==='walk'||kind==='push'){
-    if(lastGait!==kind||lastGaitDir!==p.dir){gaitAge=0;gaitDistance=(cf225Mira&&kind==='walk'?0.0:newWalk213()&&kind==='walk'?(cf215Mira?.15:0):pendingGaitPhase)*stride213(kind);pendingGaitPhase=0;}
+    if(lastGait!==kind||lastGaitDir!==p.dir){if(cf225Mira)live225.reset=true;gaitAge=0;gaitDistance=(cf225Mira?pendingGaitPhase:newWalk213()&&kind==='walk'?(cf215Mira?.15:0):pendingGaitPhase)*stride213(kind);pendingGaitPhase=0;}
     gaitAge+=dt;lastGait=kind;lastGaitDir=p.dir;
     // The cadence is driven by actual distance, not just a timer:
     // native root-motion pixels measured from the recorded cycle = two planted strides.
@@ -845,7 +862,7 @@ function micro80(kind,phase){
    }else{lastGait='';
     painted=paint(frameFor(kind,segment.age),kind,cf75PoseTime(kind,segment.age,segment.duration));}
    if(!painted){({segment,p,workAge,gaitAge,gaitDistance,lastGait,lastGaitDir,pendingGaitPhase}=snapshot);previous=ts;frameDebt=0;pane.dataset.cf80Waiting='true';raf=win.requestAnimationFrame(tick);return;}delete pane.dataset.cf80Waiting;if(!cf210Mira&&!cf211Mira)warmNext79();
-   if(t>=1){p={...b};if(segment.desired!==undefined){facing=segment.desired;pendingGaitPhase=segment.startPhase||0;nextAfterTurn=true;p.dir=[5,6,7].includes(facing)?1:-1;}segment=null;}
+   if(t>=1){p={...b};if(segment.desired!==undefined){if(cf225Mira&&segment.nativeTurn)live225.yaw=segment.nativeTurn.start+segment.nativeTurn.delta;facing=segment.desired;pendingGaitPhase=segment.startPhase||0;nextAfterTurn=true;p.dir=[5,6,7].includes(facing)?1:-1;}segment=null;}
   }
   raf=win.requestAnimationFrame(tick);
  }
@@ -864,7 +881,7 @@ function micro80(kind,phase){
   if(speaking)bubble.hidden=false;
   if(ready){if(!started){started=true;setupEntry();}paint(lastPose<0?0:lastPose,'idle');raf=win.requestAnimationFrame(tick);}
  }
- (cf225Mira?import(abs('arte/cf229/mira-3d.js')).then(mod=>mod.makeMira(doc)).then(model=>{if(dead){model.dispose();return;}native225=model;model.canvas.className=dense.className;model.canvas.setAttribute('aria-hidden','true');model.canvas.hidden=true;dense.replaceWith(model.canvas);dense=model.canvas;detail.setNative(model.contacts);pane.dataset.cf225Ready='true';pane.dataset.cf228Triangles=String(Math.round(model.geometry.triangles));}):Promise.all([...images,...(pilotAtlas?[pilotAtlas]:[]),...Object.values(art211),...Object.values(rig213),...lever212].map(im=>im.decode()))).then(()=>{
+ (cf225Mira?import(abs('arte/cf231/mira-3d.js')).then(mod=>mod.makeMira(doc)).then(model=>{if(dead){model.dispose();return;}native225=model;model.canvas.className=dense.className;model.canvas.setAttribute('aria-hidden','true');model.canvas.hidden=true;dense.replaceWith(model.canvas);dense=model.canvas;detail.setNative(model.contacts);pane.dataset.cf225Ready='true';pane.dataset.cf228Triangles=String(Math.round(model.geometry.triangles));}):Promise.all([...images,...(pilotAtlas?[pilotAtlas]:[]),...Object.values(art211),...Object.values(rig213),...lever212].map(im=>im.decode()))).then(()=>{
   if(dead)return;ready=true;
   if(active){started=true;setupEntry();paint(0,'idle');raf=win.requestAnimationFrame(tick);}
  }).catch(err=>{

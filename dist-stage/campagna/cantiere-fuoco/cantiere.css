@@ -142,3 +142,21 @@ dialog.castello-scene button.castello-btn,dialog.fuoco-cantiere .fc-action,dialo
 .fc-r183-stair-support{position:absolute;width:9.5%;height:3.8%;top:51.7%;object-fit:fill;transform:translateX(-50%);z-index:2;pointer-events:none}
 .fc-r183-stair-support.fc-r183-left{left:35.5%}.fc-r183-stair-support.fc-r183-right{left:64.7%}
 .fc-r183-shaft-props{z-index:3}
+
+/* R231: three chests aligned with their perspective supports. The complete
+   native atlas is mounted as one rigid assembly, including its lid. */
+.fuoco-cantiere .fc-chest[data-chest]{bottom:28.2%;width:21%;max-width:none;transform-origin:50% 87%}
+.fuoco-cantiere .fc-chest[data-chest="0"]{left:18.2%;transform:translateX(-50%)}
+.fuoco-cantiere .fc-chest[data-chest="1"]{left:50%;transform:translateX(-50%)}
+.fuoco-cantiere .fc-chest[data-chest="2"]{left:81.8%;transform:translateX(-50%)}
+/* The old photographic ride is never used as a moving surface. */
+.fuoco-cantiere .fc-ride-space .fc-r183-shaft-stage{display:none!important}
+.fuoco-cantiere .fc-ride-space{background:#21150e;pointer-events:none;z-index:6}
+.fc-r231-stairs{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none;object-fit:fill}
+
+/* Near left pedestal exposes its right side; near right exposes its left. Mirror only the intact authored chest, not letter or interaction. */
+.fuoco-cantiere .fc-chest[data-chest="0"] .fc-r183-chest{transform:scaleX(-1)}
+/* Fold: the open-lid atlas has transparent pixels extending behind the
+   physical chest. Those pixels must not steal touches intended for the lock
+   or the hatch (both genuinely lie above the plinth). */
+.fuoco-cantiere .fc-lock,.fuoco-cantiere[data-mode=upper][data-unlocked=true] .fc-lift{z-index:8}
