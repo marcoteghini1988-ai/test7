@@ -75,7 +75,7 @@
      if(['vento','metallo'].includes(id)&&slug===id&&file.startsWith('art/citta-r3-22/'))return u.href;
      if(id==='ghiaccio'&&slug===id&&file.startsWith('art/volumi-ghiaccio-r3/'))return u.href;
      if(id==='metallo'&&slug===id&&file.startsWith('art/volumi-metallo-r4/'))return u.href;
-     if(id==='gravita'&&slug===id&&file.startsWith('art/pendolo-r10/'))return u.href;
+     if(id==='gravita'&&slug===id&&(file.startsWith('art/pendolo-r10/')||file.startsWith('art/r242/')))return u.href;
      if(id===slug&&/^art\/[a-zA-Z0-9_/-]+\.webp$/.test(file))return new URL(id+'/'+file,artRoot).href;
    }
    return u.href;
@@ -163,7 +163,7 @@
      const size=n=>Number.isInteger(n)&&n>0&&n<=8192;
      if(!v||!size(v.w)||!size(v.h)||!v.states)return null;
      const states={};
-     for(const key of (slug==='terra'?['ruin','1','2','3','4']:['ruin','1','2','3'])){
+     for(const key of ((['terra','gravita','ombra'].includes(slug))?['ruin','1','2','3','4']:['ruin','1','2','3'])){
        const parts=v.states[key];
        if(!Array.isArray(parts)||parts.length<2||parts.length>16)continue;
        const clean=parts.map(p=>{
@@ -181,6 +181,7 @@
  const R141_SHOP_MOUNTS={"acqua":{"h":276,"parts":[{"h":115,"level":2,"src":"acqua-l2.webp","w":208,"x":86,"y":-37,"z":0.48},{"h":178,"level":3,"src":"acqua-l3.webp","w":213,"x":48,"y":84,"z":0.92},{"h":136,"level":4,"src":"acqua-l4.webp","w":102,"x":379,"y":-60,"z":0.57}],"w":552},"fuoco":{"h":251,"parts":[{"h":94,"level":2,"src":"fuoco-l2.webp","w":121,"x":222,"y":132,"z":0.48},{"h":118,"level":3,"src":"fuoco-l3.webp","w":125,"x":76,"y":112,"z":0.92},{"h":96,"level":4,"src":"fuoco-l4.webp","w":76,"x":240,"y":47,"z":0.57}],"w":347},"ghiaccio":{"h":498,"parts":[{"h":156,"level":2,"src":"ghiaccio-l2.webp","w":174,"x":111,"y":68,"z":0.48},{"h":166,"level":3,"src":"ghiaccio-l3.webp","w":157,"x":126,"y":308,"z":0.92},{"h":112,"level":4,"src":"ghiaccio-l4.webp","w":72,"x":376,"y":-21,"z":0.57}],"w":544},"gravita":{"h":258,"parts":[{"h":129,"level":2,"src":"gravita-l2.webp","w":180,"x":70,"y":-40,"z":0.48},{"h":138,"level":3,"src":"gravita-l3.webp","w":147,"x":270,"y":108,"z":0.92},{"h":119,"level":4,"src":"gravita-l4.webp","w":110,"x":339,"y":-34,"z":0.57}],"w":486},"luce":{"h":313,"parts":[{"h":74,"level":2,"src":"luce-l2.webp","w":185,"x":74,"y":-12,"z":0.48},{"h":153,"level":3,"src":"luce-l3.webp","w":142,"x":107,"y":154,"z":0.92},{"h":121,"level":4,"src":"luce-l4.webp","w":95,"x":310,"y":-41,"z":0.57}],"w":440},"metallo":{"h":253,"parts":[{"h":101,"level":2,"src":"metallo-l2.webp","w":154,"x":24,"y":-34,"z":0.48},{"h":107,"level":3,"src":"metallo-l3.webp","w":114,"x":114,"y":140,"z":0.92},{"h":86,"level":4,"src":"metallo-l4.webp","w":83,"x":226,"y":-25,"z":0.57}],"w":341},"ombra":{"h":880,"parts":[{"h":192,"level":2,"src":"ombra-l2.webp","w":192,"x":670,"y":530,"z":0.48},{"h":336,"level":3,"src":"ombra-r160-l3.webp","w":295,"x":246,"y":489,"z":0.92},{"h":182,"level":4,"src":"ombra-l4.webp","w":124,"x":572,"y":35,"z":0.57}],"w":900},"terra":{"h":351,"parts":[{"h":115,"level":2,"src":"terra-l2.webp","w":196,"x":71,"y":-16,"z":0.48},{"h":145,"level":3,"src":"terra-l3.webp","w":146,"x":251,"y":172,"z":0.92},{"h":105,"level":4,"src":"terra-l4.webp","w":105,"x":296,"y":-11,"z":0.57}],"w":452},"vento":{"h":348,"parts":[{"h":100,"level":2,"src":"vento-l2.webp","w":161,"x":152,"y":32,"z":0.48},{"h":136,"level":3,"src":"vento-l3.webp","w":147,"x":48,"y":194,"z":0.92},{"h":116,"level":4,"src":"vento-l4.webp","w":80,"x":296,"y":-28,"z":0.57}],"w":435}};
  function shopParts(record,key){
    const city=R141_SHOP_MOUNTS[slug];if(record.item.role!=='shop'||!city||Number(key)<2||
+     (slug==='gravita'&&cfg?.exteriorRevision==='R242-gravita-isolated-volumes')||
      (slug==='terra'&&cfg?.exteriorRevision==='R180-earth-native-v1')||(slug==='ombra'&&['R238-ombra-common-plane','R240-ombra-isolated-volumes'].includes(cfg?.exteriorRevision)))return [];
    return city.parts.filter(p=>p.level<=Number(key)).map(p=>({...p,src:new URL('./shop-livelli-r141/'+p.src,location.href).href}));
  }
@@ -211,12 +212,23 @@
    Promise.all(ready).then(()=>replace(frame)).catch(()=>replace(null));
  }
 
+ // R242 Gravità: hit area is actual alpha silhouette, not the padded sprite rectangle.
+ function gravitaHit(record,key){
+   if(slug!=='gravita'||cfg?.exteriorRevision!=='R242-gravita-isolated-volumes'||record.hitKey===key)return;
+   const shapes=record.item.hitContours?.[key];if(!Array.isArray(shapes)||!shapes.length)return;
+   const hit=[];for(const coords of shapes){
+     if(!Array.isArray(coords)||coords.length<3||coords.length>180||!coords.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isFinite(n)&&n>=0&&n<=100)))continue;
+     const span=document.createElement('span');span.className='gravita-hit';span.setAttribute('aria-hidden','true');span.style.clipPath='polygon('+coords.map(p=>p[0]+'% '+p[1]+'%').join(',')+')';hit.push(span);
+   }
+   if(!hit.length)return;record.hitKey=key;record.node.querySelectorAll(':scope>.gravita-hit').forEach(n=>n.remove());record.node.append(...hit);record.node.dataset.r242Hit='true';
+ }
  function buildingImage(record){
    const {item,node,art}=record;
    const shop=item.role==='shop',shopLevel=shop?Math.max(0,Math.min(4,Number(eco.market.level?.()??(eco.market.isRestored()?1:0)))):0;
    const ok=shop?shopLevel>0:restored.has(item.id),key=ok?(shop?String(shopLevel):item.role==='production'?String(eco.status().level):'1'):'ruin',src=ok?(item.stateArt?.[key]||((slug==='ombra'&&item.role==='production'&&key==='4')?item.stateArt?.['3']:null)||item.restoredArt):item.art;
    if(shop)node.dataset.r141ShopLevel=String(shopLevel);
    node.dataset.stato=ok?'restaurato':'rovina';
+   gravitaHit(record,key);
    if(art.getAttribute('src')!==src)setArt(art,src);
    if(item.volume){
      node.classList.add('con-volume');

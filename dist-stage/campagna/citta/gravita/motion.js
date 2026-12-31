@@ -1,5 +1,5 @@
-// Ponte dei due cieli. Coordinate della tavola centrale, 549 × 1163.
-// La sfera è a (291,869) in rovina e a (291,861) dopo il restauro.
+// R242: Pendolo dei due cieli. Local effect retains its original orbital coordinates,
+// remapped to the left terrace on the 862 × 1825 terrain, never onto the avenue.
 export function mount({app,stage,plane,weather}) {
   const field = plane('ambiente')
   const canvas = document.createElement('canvas')
@@ -7,8 +7,8 @@ export function mount({app,stage,plane,weather}) {
   canvas.height = 228
   canvas.setAttribute('aria-hidden','true')
   Object.assign(canvas.style, {
-    position:'absolute', left: 225/549*100+'%', top: 833/1163*100+'%',
-    width:132/549*100+'%', height:114/1163*100+'%', pointerEvents:'none'
+    position:'absolute', left: 16/862*100+'%', top: 976/1825*100+'%',
+    width:276/862*100+'%', height:192/1825*100+'%', pointerEvents:'none'
   })
   const ctx = canvas.getContext('2d')
   if (!ctx) return
@@ -55,7 +55,7 @@ export function mount({app,stage,plane,weather}) {
       if(nz<=0)continue
       const lit=max(0,(-.46*nx-.8*ny+.39*nz)/hypot(nx,ny,nz))
       const tint=lit*(.93+.07*cos(i+b))
-      ctx.fillStyle='rgb('+[36+167*tint,29+139*tint,39+98*tint].map(Math.round).join(',')+')'
+      ctx.fillStyle='rgb('+[30+120*tint,32+128*tint,48+148*tint].map(Math.round).join(',')+')'
       ctx.beginPath()
       ctx.moveTo(x+r*A[0],y+r*A[1])
       ctx.lineTo(x+r*B[0],y+r*B[1])
@@ -69,7 +69,7 @@ export function mount({app,stage,plane,weather}) {
         ctx.beginPath()
         ctx.moveTo(x+r*B[0],y+r*B[1])
         ctx.lineTo(x+r*C[0],y+r*C[1])
-        ctx.strokeStyle='rgba(255,221,162,.85)'
+        ctx.strokeStyle='rgba(211,192,255,.85)'
         ctx.lineWidth=.86
         ctx.stroke()
       }
@@ -108,7 +108,7 @@ export function mount({app,stage,plane,weather}) {
       if(i<3&&h>.04){
         for(let j=0;j<2;j++){
           const a=(i+j)*3+p*5
-          ctx.fillStyle=j?'rgba(53,38,36,.85)':'rgba(226,186,128,.87)'
+          ctx.fillStyle=j?'rgba(53,38,36,.85)':'rgba(198,180,255,.87)'
           ctx.beginPath()
           ctx.ellipse(x+dx*.75+(r+4)*cos(a),y-dy*(.62+.22*j)+2*sin(a),1.65,1.08,a,0,tau)
           ctx.fill()

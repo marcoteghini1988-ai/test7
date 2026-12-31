@@ -600,3 +600,24 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
 @media (min-aspect-ratio:2/3){
  #app[data-ombra-r238][data-scena=citta] #stage {width:min(100%,67.5654dvh);height:146.3918dvh;top:-33.7034dvh;}
 }
+
+/* R242 Gravità: every structure is alpha-isolated on fixed stone terraces. Only body receives the Home relief pulse. */
+#app[data-citta=gravita][data-scena=citta] #strutture .edificio[data-volume] .volume {width:100%;height:100%;aspect-ratio:auto;filter:none;}
+#app[data-citta=gravita][data-scena=citta] #strutture .edificio[data-volume] .volume-corpo {transform:none;transform-origin:50% 93%;filter:none;}
+#app[data-citta=gravita][data-scena=citta] #strutture .edificio[data-r125-persistent-selection=true] :is(.volume,.volume-corpo,.edificio-foto) {transform:none;filter:none;}
+#app[data-citta=gravita][data-scena=citta] #strutture .edificio[data-volume] .volume-corpo img {transform:none;}
+@media (prefers-reduced-motion:reduce){#app[data-citta=gravita] #strutture .edificio .volume-corpo {transition:none!important;}}
+/* Fold: keep original plate projection; crop only approaching lower roadway. All seven plots remain inside the viewport. */
+@media (min-aspect-ratio:2/3){
+ #app[data-citta=gravita][data-scena=citta] #stage {width:min(100%,64dvh);height:135.4988dvh;top:0;}
+}
+/* The ambient side plate is intentionally non-interactive and soft in both boss states;
+   R86 landscape grading must not reveal a second set of terraces beyond the actual map. */
+#app[data-citta=gravita] #sfondo-largo {filter:blur(20px) brightness(.66) saturate(.83);transform:scale(1.10);}
+#app[data-citta=gravita][data-r86-weather=stabile] #sfondo-largo {filter:blur(20px) brightness(.69) saturate(.82);transform:scale(1.10);}
+/* Pendolo foreground: original terrace rail stays physically in front of the building and matches boss-state terrain grading. */
+#app[data-citta=gravita] #occlusione-primo-piano {z-index:2;pointer-events:none;transition:filter 2s ease-out;}
+#app[data-citta=gravita][data-r86-weather=stabile] #occlusione-primo-piano {filter:brightness(1.045) saturate(.96);}
+/* Precise transparent click areas for the seven Gravità bodies, not their padded rectangular bounds. */
+#app[data-citta=gravita][data-scena=citta] #strutture .edificio[data-r242-hit=true]{pointer-events:none;}
+#app[data-citta=gravita][data-scena=citta] #strutture .edificio[data-r242-hit=true]>.gravita-hit{position:absolute;inset:0;display:block;background:transparent;pointer-events:auto;z-index:5;}
