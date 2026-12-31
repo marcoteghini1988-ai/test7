@@ -582,13 +582,13 @@ dialog::backdrop{background:#061421bc;backdrop-filter:blur(3px)}
 }
 @media (prefers-reduced-motion:reduce){#app[data-citta="terra"][data-scena="citta"] #strutture .edificio .volume-corpo{transition:none!important}}
 
-/* R238 Ombra: all projections are crops from one physically coherent artwork.
+/* R240 Ombra: physically isolated roof, side and facade silhouettes share one projection.
  * The retaining terraces and stairs stay fixed on the terrain; body selection
  * must never tilt or lift the architecture away from its resting plane. */
 #app[data-ombra-r238][data-scena=citta] #strutture .edificio[data-volume] .volume {width:100%;height:100%;aspect-ratio:auto;filter:none;}
 #app[data-ombra-r238][data-scena=citta] #strutture .edificio[data-volume] .volume-corpo {transform:none;transform-origin:50% 91%;filter:none;}
 #app[data-ombra-r238][data-scena=citta] #strutture .edificio[data-r125-persistent-selection=true] :is(.volume,.volume-corpo,.edificio-foto) {filter:none;}
-#app[data-ombra-r238][data-scena=citta] #strutture .edificio[data-r125-persistent-selection=true] :is(.volume-corpo,.edificio-foto) {transform:scale(1.008);filter:brightness(1.09) drop-shadow(0 1px 1.4px #0e0b1c66);}
+#app[data-ombra-r238][data-scena=citta] #strutture .edificio[data-r125-persistent-selection=true] :is(.volume-corpo,.edificio-foto) {transform:none;filter:none;}
 #app[data-ombra-r238][data-scena=citta] #strutture .edificio[data-volume] .volume-corpo img {transform:none;}
 #app[data-ombra-r238] #sfondo,#app[data-ombra-r238] #strutture {transition:filter 2s ease-out;}
 #app[data-ombra-r238][data-r86-weather=stabile] :is(#sfondo,#strutture) {filter:brightness(1.095) saturate(1.015);}

@@ -3,7 +3,7 @@
   "name": "Città Ombra",
   "element": "Ombra",
   "accent": "#bc9bff",
-  "background": "art/r238/terrain.webp",
+  "background": "art/r240/terrain.webp",
   "boss": {
     "name": "Tavren Qordelis",
     "machine": "Corvo a Impulsi"
@@ -13,669 +13,848 @@
       "id": "workshop",
       "name": "Officina delle Lanterne",
       "description": "La ruota aziona il mantice del forno delle macchine Ombra.",
-      "x": 20.305164,
-      "y": 54.225352,
-      "w": 32.159624,
-      "h": 9.534128,
-      "art": "art/r238/workshop-ruin-complete.webp",
-      "restoredArt": "art/r238/workshop-1-complete.webp",
+      "x": 19.600939,
+      "y": 53.358613,
+      "w": 27.934272,
+      "h": 8.667389,
+      "art": "art/r240/workshop-ruin-complete.webp",
+      "restoredArt": "art/r240/workshop-1-complete.webp",
       "volume": {
-        "w": 274,
-        "h": 176,
+        "w": 238,
+        "h": 160,
         "states": {
           "ruin": [
             {
-              "src": "art/r238/workshop-ruin-ground.webp",
-              "x": 0,
-              "y": 149,
-              "w": 274,
-              "h": 27,
+              "src": "art/r240/workshop-ruin-ground.webp",
+              "x": 7,
+              "y": 142,
+              "w": 224,
+              "h": 18,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/workshop-ruin-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 274,
-              "h": 59,
-              "z": -0.4
+              "src": "art/r240/workshop-ruin-roof.webp",
+              "x": 18,
+              "y": 15,
+              "w": 203,
+              "h": 75,
+              "z": -0.45
             },
             {
-              "src": "art/r238/workshop-ruin-body.webp",
-              "x": 0,
-              "y": 59,
-              "w": 274,
-              "h": 90,
-              "z": 0.2
+              "src": "art/r240/workshop-ruin-side.webp",
+              "x": 162,
+              "y": 67,
+              "w": 62,
+              "h": 83,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/workshop-ruin-front.webp",
+              "x": 26,
+              "y": 80,
+              "w": 136,
+              "h": 79,
+              "z": 0.45
             }
           ],
           "1": [
             {
-              "src": "art/r238/workshop-1-ground.webp",
-              "x": 0,
-              "y": 149,
-              "w": 274,
-              "h": 27,
+              "src": "art/r240/workshop-1-ground.webp",
+              "x": 7,
+              "y": 142,
+              "w": 224,
+              "h": 18,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/workshop-1-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 274,
-              "h": 59,
-              "z": -0.4
+              "src": "art/r240/workshop-1-roof.webp",
+              "x": 19,
+              "y": 14,
+              "w": 193,
+              "h": 76,
+              "z": -0.45
             },
             {
-              "src": "art/r238/workshop-1-body.webp",
-              "x": 0,
-              "y": 59,
-              "w": 274,
-              "h": 90,
-              "z": 0.2
+              "src": "art/r240/workshop-1-side.webp",
+              "x": 162,
+              "y": 67,
+              "w": 52,
+              "h": 79,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/workshop-1-front.webp",
+              "x": 24,
+              "y": 80,
+              "w": 138,
+              "h": 67,
+              "z": 0.45
             }
           ]
         }
       },
       "stateArt": {
-        "ruin": "art/r238/workshop-ruin-complete.webp",
-        "1": "art/r238/workshop-1-complete.webp"
+        "ruin": "art/r240/workshop-ruin-complete.webp",
+        "1": "art/r240/workshop-1-complete.webp"
       }
     },
     {
       "id": "production",
       "name": "Centrale della Penombra",
       "description": "I condensatori producono energia e crediti Ombra dopo il restauro.",
-      "x": 27.758216,
-      "y": 46.153846,
-      "w": 29.694836,
-      "h": 12.080173,
-      "art": "art/r238/production-ruin-complete.webp",
-      "restoredArt": "art/r238/production-1-complete.webp",
+      "x": 27.288732,
+      "y": 45.39545,
+      "w": 28.755869,
+      "h": 11.375948,
+      "art": "art/r240/production-ruin-complete.webp",
+      "restoredArt": "art/r240/production-1-complete.webp",
       "volume": {
-        "w": 253,
-        "h": 223,
+        "w": 245,
+        "h": 210,
         "states": {
           "ruin": [
             {
-              "src": "art/r238/production-ruin-ground.webp",
-              "x": 0,
-              "y": 195,
-              "w": 253,
-              "h": 28,
+              "src": "art/r240/production-ruin-ground.webp",
+              "x": 7,
+              "y": 188,
+              "w": 231,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/production-ruin-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 253,
-              "h": 78,
-              "z": -0.4
+              "src": "art/r240/production-ruin-roof.webp",
+              "x": 75,
+              "y": 66,
+              "w": 139,
+              "h": 65,
+              "z": -0.45
             },
             {
-              "src": "art/r238/production-ruin-body.webp",
-              "x": 0,
-              "y": 78,
-              "w": 253,
-              "h": 117,
-              "z": 0.2
+              "src": "art/r240/production-ruin-side.webp",
+              "x": 58,
+              "y": 124,
+              "w": 167,
+              "h": 81,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/production-ruin-front.webp",
+              "x": 85,
+              "y": 110,
+              "w": 105,
+              "h": 97,
+              "z": 0.45
             }
           ],
           "1": [
             {
-              "src": "art/r238/production-1-ground.webp",
-              "x": 0,
-              "y": 195,
-              "w": 253,
-              "h": 28,
+              "src": "art/r240/production-1-ground.webp",
+              "x": 7,
+              "y": 188,
+              "w": 231,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/production-1-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 253,
-              "h": 78,
-              "z": -0.4
+              "src": "art/r240/production-1-smoke.webp",
+              "x": 41,
+              "y": 3,
+              "w": 132,
+              "h": 119,
+              "z": -0.8,
+              "ground": true
             },
             {
-              "src": "art/r238/production-1-body.webp",
-              "x": 0,
-              "y": 78,
-              "w": 253,
-              "h": 117,
-              "z": 0.2
+              "src": "art/r240/production-1-roof.webp",
+              "x": 74,
+              "y": 68,
+              "w": 138,
+              "h": 63,
+              "z": -0.45
+            },
+            {
+              "src": "art/r240/production-1-side.webp",
+              "x": 63,
+              "y": 124,
+              "w": 163,
+              "h": 69,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/production-1-front.webp",
+              "x": 102,
+              "y": 110,
+              "w": 88,
+              "h": 85,
+              "z": 0.45
             }
           ],
           "2": [
             {
-              "src": "art/r238/production-2-ground.webp",
-              "x": 0,
-              "y": 195,
-              "w": 253,
-              "h": 28,
+              "src": "art/r240/production-2-ground.webp",
+              "x": 7,
+              "y": 188,
+              "w": 231,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/production-2-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 253,
-              "h": 78,
-              "z": -0.4
+              "src": "art/r240/production-2-smoke.webp",
+              "x": 41,
+              "y": 3,
+              "w": 132,
+              "h": 120,
+              "z": -0.8,
+              "ground": true
             },
             {
-              "src": "art/r238/production-2-body.webp",
-              "x": 0,
-              "y": 78,
-              "w": 253,
-              "h": 117,
-              "z": 0.2
+              "src": "art/r240/production-2-roof.webp",
+              "x": 65,
+              "y": 68,
+              "w": 151,
+              "h": 66,
+              "z": -0.45
+            },
+            {
+              "src": "art/r240/production-2-side.webp",
+              "x": 62,
+              "y": 124,
+              "w": 164,
+              "h": 69,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/production-2-front.webp",
+              "x": 102,
+              "y": 110,
+              "w": 88,
+              "h": 85,
+              "z": 0.45
             }
           ],
           "3": [
             {
-              "src": "art/r238/production-3-ground.webp",
-              "x": 0,
-              "y": 195,
-              "w": 253,
-              "h": 28,
+              "src": "art/r240/production-3-ground.webp",
+              "x": 7,
+              "y": 188,
+              "w": 231,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/production-3-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 253,
-              "h": 78,
-              "z": -0.4
+              "src": "art/r240/production-3-smoke.webp",
+              "x": 41,
+              "y": 3,
+              "w": 132,
+              "h": 120,
+              "z": -0.8,
+              "ground": true
             },
             {
-              "src": "art/r238/production-3-body.webp",
-              "x": 0,
-              "y": 78,
-              "w": 253,
-              "h": 117,
-              "z": 0.2
+              "src": "art/r240/production-3-roof.webp",
+              "x": 65,
+              "y": 68,
+              "w": 158,
+              "h": 66,
+              "z": -0.45
+            },
+            {
+              "src": "art/r240/production-3-side.webp",
+              "x": 62,
+              "y": 124,
+              "w": 173,
+              "h": 70,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/production-3-front.webp",
+              "x": 102,
+              "y": 110,
+              "w": 88,
+              "h": 85,
+              "z": 0.45
             }
           ]
         }
       },
       "stateArt": {
-        "ruin": "art/r238/production-ruin-complete.webp",
-        "1": "art/r238/production-1-complete.webp",
-        "2": "art/r238/production-2-complete.webp",
-        "3": "art/r238/production-3-complete.webp"
+        "ruin": "art/r240/production-ruin-complete.webp",
+        "1": "art/r240/production-1-complete.webp",
+        "2": "art/r240/production-2-complete.webp",
+        "3": "art/r240/production-3-complete.webp"
       }
     },
     {
       "id": "shop",
       "name": "Mercato delle Candele",
       "description": "I ceri illuminano i banchi delle carte e dei pacchetti Ombra.",
-      "x": 20.129108,
-      "y": 66.52221,
-      "w": 32.511737,
-      "h": 13.921993,
-      "art": "art/r238/shop-ruin-complete.webp",
-      "restoredArt": "art/r238/shop-1-complete.webp",
+      "x": 19.600939,
+      "y": 65.438787,
+      "w": 29.342723,
+      "h": 12.83857,
+      "art": "art/r240/shop-ruin-complete.webp",
+      "restoredArt": "art/r240/shop-1-complete.webp",
       "volume": {
-        "w": 277,
-        "h": 257,
+        "w": 250,
+        "h": 237,
         "states": {
           "ruin": [
             {
-              "src": "art/r238/shop-ruin-ground.webp",
-              "x": 0,
-              "y": 228,
-              "w": 277,
-              "h": 29,
+              "src": "art/r240/shop-ruin-ground.webp",
+              "x": 7,
+              "y": 216,
+              "w": 236,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/shop-ruin-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 277,
-              "h": 91,
-              "z": -0.4
+              "src": "art/r240/shop-ruin-roof.webp",
+              "x": 44,
+              "y": 36,
+              "w": 162,
+              "h": 95,
+              "z": -0.45
             },
             {
-              "src": "art/r238/shop-ruin-body.webp",
-              "x": 0,
-              "y": 91,
-              "w": 277,
-              "h": 137,
-              "z": 0.2
+              "src": "art/r240/shop-ruin-side.webp",
+              "x": 182,
+              "y": 124,
+              "w": 57,
+              "h": 97,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/shop-ruin-front.webp",
+              "x": 8,
+              "y": 124,
+              "w": 175,
+              "h": 110,
+              "z": 0.45
             }
           ],
           "1": [
             {
-              "src": "art/r238/shop-1-ground.webp",
-              "x": 0,
-              "y": 228,
-              "w": 277,
-              "h": 29,
+              "src": "art/r240/shop-1-ground.webp",
+              "x": 7,
+              "y": 216,
+              "w": 236,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/shop-1-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 277,
-              "h": 91,
-              "z": -0.4
+              "src": "art/r240/shop-1-roof.webp",
+              "x": 40,
+              "y": 35,
+              "w": 164,
+              "h": 96,
+              "z": -0.45
             },
             {
-              "src": "art/r238/shop-1-body.webp",
-              "x": 0,
-              "y": 91,
-              "w": 277,
-              "h": 137,
-              "z": 0.2
+              "src": "art/r240/shop-1-side.webp",
+              "x": 182,
+              "y": 123,
+              "w": 47,
+              "h": 98,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/shop-1-front.webp",
+              "x": 15,
+              "y": 123,
+              "w": 185,
+              "h": 105,
+              "z": 0.45
             }
           ],
           "2": [
             {
-              "src": "art/r238/shop-2-ground.webp",
-              "x": 0,
-              "y": 228,
-              "w": 277,
-              "h": 29,
+              "src": "art/r240/shop-2-ground.webp",
+              "x": 7,
+              "y": 216,
+              "w": 236,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/shop-2-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 277,
-              "h": 91,
-              "z": -0.4
+              "src": "art/r240/shop-2-roof.webp",
+              "x": 40,
+              "y": 35,
+              "w": 164,
+              "h": 96,
+              "z": -0.45
             },
             {
-              "src": "art/r238/shop-2-body.webp",
-              "x": 0,
-              "y": 91,
-              "w": 277,
-              "h": 137,
-              "z": 0.2
+              "src": "art/r240/shop-2-side.webp",
+              "x": 182,
+              "y": 123,
+              "w": 47,
+              "h": 97,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/shop-2-front.webp",
+              "x": 9,
+              "y": 123,
+              "w": 191,
+              "h": 105,
+              "z": 0.45
             }
           ],
           "3": [
             {
-              "src": "art/r238/shop-3-ground.webp",
-              "x": 0,
-              "y": 228,
-              "w": 277,
-              "h": 29,
+              "src": "art/r240/shop-3-ground.webp",
+              "x": 7,
+              "y": 216,
+              "w": 236,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/shop-3-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 277,
-              "h": 91,
-              "z": -0.4
+              "src": "art/r240/shop-3-roof.webp",
+              "x": 40,
+              "y": 35,
+              "w": 164,
+              "h": 96,
+              "z": -0.45
             },
             {
-              "src": "art/r238/shop-3-body.webp",
-              "x": 0,
-              "y": 91,
-              "w": 277,
-              "h": 137,
-              "z": 0.2
+              "src": "art/r240/shop-3-side.webp",
+              "x": 182,
+              "y": 123,
+              "w": 47,
+              "h": 98,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/shop-3-front.webp",
+              "x": 14,
+              "y": 123,
+              "w": 186,
+              "h": 105,
+              "z": 0.45
             }
           ],
           "4": [
             {
-              "src": "art/r238/shop-4-ground.webp",
-              "x": 0,
-              "y": 228,
-              "w": 277,
-              "h": 29,
+              "src": "art/r240/shop-4-ground.webp",
+              "x": 7,
+              "y": 216,
+              "w": 236,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/shop-4-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 277,
-              "h": 91,
-              "z": -0.4
+              "src": "art/r240/shop-4-roof.webp",
+              "x": 40,
+              "y": 13,
+              "w": 164,
+              "h": 118,
+              "z": -0.45
             },
             {
-              "src": "art/r238/shop-4-body.webp",
-              "x": 0,
-              "y": 91,
-              "w": 277,
-              "h": 137,
-              "z": 0.2
+              "src": "art/r240/shop-4-side.webp",
+              "x": 182,
+              "y": 123,
+              "w": 47,
+              "h": 97,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/shop-4-front.webp",
+              "x": 14,
+              "y": 123,
+              "w": 186,
+              "h": 105,
+              "z": 0.45
             }
           ]
         }
       },
       "stateArt": {
-        "ruin": "art/r238/shop-ruin-complete.webp",
-        "1": "art/r238/shop-1-complete.webp",
-        "2": "art/r238/shop-2-complete.webp",
-        "3": "art/r238/shop-3-complete.webp",
-        "4": "art/r238/shop-4-complete.webp"
+        "ruin": "art/r240/shop-ruin-complete.webp",
+        "1": "art/r240/shop-1-complete.webp",
+        "2": "art/r240/shop-2-complete.webp",
+        "3": "art/r240/shop-3-complete.webp",
+        "4": "art/r240/shop-4-complete.webp"
       }
     },
     {
       "id": "locks",
       "name": "Sala dei Quattro Suggelli",
       "description": "Quattro suggelli monumentali proteggono i premi. Inserisci il frammento Ombra, ruotalo e apri il baule.",
-      "x": 78.110329,
-      "y": 56.771398,
-      "w": 34.15493,
-      "h": 12.188516,
-      "art": "art/r238/locks-ruin-complete.webp",
-      "restoredArt": "art/r238/locks-1-complete.webp",
+      "x": 78.34507,
+      "y": 55.471289,
+      "w": 29.225352,
+      "h": 10.509209,
+      "art": "art/r240/locks-ruin-complete.webp",
+      "restoredArt": "art/r240/locks-1-complete.webp",
       "volume": {
-        "w": 291,
-        "h": 225,
+        "w": 249,
+        "h": 194,
         "states": {
           "ruin": [
             {
-              "src": "art/r238/locks-ruin-ground.webp",
-              "x": 0,
-              "y": 187,
-              "w": 291,
-              "h": 38,
+              "src": "art/r240/locks-ruin-ground.webp",
+              "x": 7,
+              "y": 173,
+              "w": 235,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/locks-ruin-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 291,
-              "h": 74,
-              "z": -0.4
+              "src": "art/r240/locks-ruin-roof.webp",
+              "x": 19,
+              "y": 16,
+              "w": 206,
+              "h": 57,
+              "z": -0.45
             },
             {
-              "src": "art/r238/locks-ruin-body.webp",
-              "x": 0,
-              "y": 74,
-              "w": 291,
-              "h": 113,
-              "z": 0.2
+              "src": "art/r240/locks-ruin-side.webp",
+              "x": 169,
+              "y": 70,
+              "w": 67,
+              "h": 119,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/locks-ruin-front.webp",
+              "x": 16,
+              "y": 71,
+              "w": 196,
+              "h": 123,
+              "z": 0.45
             }
           ],
           "1": [
             {
-              "src": "art/r238/locks-1-ground.webp",
-              "x": 0,
-              "y": 187,
-              "w": 291,
-              "h": 38,
+              "src": "art/r240/locks-1-ground.webp",
+              "x": 7,
+              "y": 173,
+              "w": 235,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/locks-1-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 291,
-              "h": 74,
-              "z": -0.4
+              "src": "art/r240/locks-1-roof.webp",
+              "x": 19,
+              "y": 20,
+              "w": 203,
+              "h": 53,
+              "z": -0.45
             },
             {
-              "src": "art/r238/locks-1-body.webp",
-              "x": 0,
-              "y": 74,
-              "w": 291,
-              "h": 113,
-              "z": 0.2
+              "src": "art/r240/locks-1-side.webp",
+              "x": 169,
+              "y": 70,
+              "w": 59,
+              "h": 105,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/locks-1-front.webp",
+              "x": 19,
+              "y": 71,
+              "w": 152,
+              "h": 110,
+              "z": 0.45
             }
           ]
         }
       },
       "stateArt": {
-        "ruin": "art/r238/locks-ruin-complete.webp",
-        "1": "art/r238/locks-1-complete.webp"
+        "ruin": "art/r240/locks-ruin-complete.webp",
+        "1": "art/r240/locks-1-complete.webp"
       }
     },
     {
       "id": "arena",
       "name": "Arena del Corvo",
       "description": "Il corvo di bronzo sovrasta la porta della sala dei duelli.",
-      "x": 69.248826,
-      "y": 77.735645,
-      "w": 60.328638,
-      "h": 18.418202,
-      "art": "art/r238/arena-ruin-complete.webp",
-      "restoredArt": "art/r238/arena-1-complete.webp",
+      "x": 69.190141,
+      "y": 75.352113,
+      "w": 58.098592,
+      "h": 15.6013,
+      "art": "art/r240/arena-ruin-complete.webp",
+      "restoredArt": "art/r240/arena-1-complete.webp",
       "interior": "art/arena-mappa-interno.webp",
       "restoredInterior": "art/arena-mappa-interno-restauro.webp",
       "volume": {
-        "w": 514,
-        "h": 340,
+        "w": 495,
+        "h": 288,
         "states": {
           "ruin": [
             {
-              "src": "art/r238/arena-ruin-ground.webp",
-              "x": 0,
-              "y": 274,
-              "w": 514,
-              "h": 66,
+              "src": "art/r240/arena-ruin-ground.webp",
+              "x": 7,
+              "y": 253,
+              "w": 481,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/arena-ruin-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 514,
-              "h": 109,
-              "z": -0.4
+              "src": "art/r240/arena-ruin-roof.webp",
+              "x": 27,
+              "y": 13,
+              "w": 443,
+              "h": 152,
+              "z": -0.45
             },
             {
-              "src": "art/r238/arena-ruin-body.webp",
-              "x": 0,
-              "y": 109,
-              "w": 514,
-              "h": 165,
-              "z": 0.2
+              "src": "art/r240/arena-ruin-side.webp",
+              "x": 24,
+              "y": 112,
+              "w": 445,
+              "h": 139,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/arena-ruin-front.webp",
+              "x": 25,
+              "y": 106,
+              "w": 441,
+              "h": 159,
+              "z": 0.45
             }
           ],
           "1": [
             {
-              "src": "art/r238/arena-1-ground.webp",
-              "x": 0,
-              "y": 274,
-              "w": 514,
-              "h": 66,
+              "src": "art/r240/arena-1-ground.webp",
+              "x": 7,
+              "y": 253,
+              "w": 481,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/arena-1-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 514,
-              "h": 109,
-              "z": -0.4
+              "src": "art/r240/arena-1-roof.webp",
+              "x": 26,
+              "y": 21,
+              "w": 438,
+              "h": 144,
+              "z": -0.45
             },
             {
-              "src": "art/r238/arena-1-body.webp",
-              "x": 0,
-              "y": 109,
-              "w": 514,
-              "h": 165,
-              "z": 0.2
+              "src": "art/r240/arena-1-side.webp",
+              "x": 22,
+              "y": 114,
+              "w": 446,
+              "h": 130,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/arena-1-front.webp",
+              "x": 25,
+              "y": 106,
+              "w": 439,
+              "h": 159,
+              "z": 0.45
             }
           ]
         }
       },
       "stateArt": {
-        "ruin": "art/r238/arena-ruin-complete.webp",
-        "1": "art/r238/arena-1-complete.webp"
+        "ruin": "art/r240/arena-ruin-complete.webp",
+        "1": "art/r240/arena-1-complete.webp"
       }
     },
     {
       "id": "salvage",
       "name": "Casa del Custode",
       "description": "Il paranco solleva le casse del deposito dal fondo della gola.",
-      "x": 18.779343,
-      "y": 84.3987,
-      "w": 34.741784,
-      "h": 11.159263,
-      "art": "art/r238/salvage-ruin-complete.webp",
-      "restoredArt": "art/r238/salvage-1-complete.webp",
+      "x": 18.544601,
+      "y": 82.773564,
+      "w": 30.046948,
+      "h": 8.829902,
+      "art": "art/r240/salvage-ruin-complete.webp",
+      "restoredArt": "art/r240/salvage-1-complete.webp",
       "volume": {
-        "w": 296,
-        "h": 206,
+        "w": 256,
+        "h": 163,
         "states": {
           "ruin": [
             {
-              "src": "art/r238/salvage-ruin-ground.webp",
-              "x": 0,
-              "y": 164,
-              "w": 296,
-              "h": 42,
+              "src": "art/r240/salvage-ruin-ground.webp",
+              "x": 7,
+              "y": 142,
+              "w": 242,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/salvage-ruin-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 296,
-              "h": 65,
-              "z": -0.4
+              "src": "art/r240/salvage-ruin-roof.webp",
+              "x": 9,
+              "y": 9,
+              "w": 229,
+              "h": 74,
+              "z": -0.45
             },
             {
-              "src": "art/r238/salvage-ruin-body.webp",
-              "x": 0,
-              "y": 65,
-              "w": 296,
-              "h": 99,
-              "z": 0.2
+              "src": "art/r240/salvage-ruin-side.webp",
+              "x": 179,
+              "y": 67,
+              "w": 68,
+              "h": 82,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/salvage-ruin-front.webp",
+              "x": 9,
+              "y": 66,
+              "w": 172,
+              "h": 89,
+              "z": 0.45
             }
           ],
           "1": [
             {
-              "src": "art/r238/salvage-1-ground.webp",
-              "x": 0,
-              "y": 164,
-              "w": 296,
-              "h": 42,
+              "src": "art/r240/salvage-1-ground.webp",
+              "x": 7,
+              "y": 142,
+              "w": 242,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/salvage-1-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 296,
-              "h": 65,
-              "z": -0.4
+              "src": "art/r240/salvage-1-roof.webp",
+              "x": 17,
+              "y": 7,
+              "w": 221,
+              "h": 76,
+              "z": -0.45
             },
             {
-              "src": "art/r238/salvage-1-body.webp",
-              "x": 0,
-              "y": 65,
-              "w": 296,
-              "h": 99,
-              "z": 0.2
+              "src": "art/r240/salvage-1-side.webp",
+              "x": 179,
+              "y": 67,
+              "w": 54,
+              "h": 73,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/salvage-1-front.webp",
+              "x": 7,
+              "y": 66,
+              "w": 174,
+              "h": 81,
+              "z": 0.45
             }
           ]
         }
       },
       "stateArt": {
-        "ruin": "art/r238/salvage-ruin-complete.webp",
-        "1": "art/r238/salvage-1-complete.webp"
+        "ruin": "art/r240/salvage-ruin-complete.webp",
+        "1": "art/r240/salvage-1-complete.webp"
       }
     },
     {
       "id": "landmark",
       "name": "Castello della Soglia",
       "description": "La galleria del castello si affaccia sulla gola.",
-      "x": 71.185446,
-      "y": 41.820152,
-      "w": 49.178404,
-      "h": 12.026002,
-      "art": "art/r238/landmark-ruin-complete.webp",
-      "restoredArt": "art/r238/landmark-1-complete.webp",
+      "x": 74.178404,
+      "y": 40.682557,
+      "w": 38.497653,
+      "h": 10.725894,
+      "art": "art/r240/landmark-ruin-complete.webp",
+      "restoredArt": "art/r240/landmark-1-complete.webp",
       "interior": "art/landmark-sala0.webp",
       "restoredInterior": "art/landmark-sala1.webp",
       "volume": {
-        "w": 419,
-        "h": 222,
+        "w": 328,
+        "h": 198,
         "states": {
           "ruin": [
             {
-              "src": "art/r238/landmark-ruin-ground.webp",
-              "x": 0,
-              "y": 185,
-              "w": 419,
-              "h": 37,
+              "src": "art/r240/landmark-ruin-ground.webp",
+              "x": 7,
+              "y": 174,
+              "w": 314,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/landmark-ruin-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 419,
-              "h": 74,
-              "z": -0.4
+              "src": "art/r240/landmark-ruin-roof.webp",
+              "x": 14,
+              "y": 27,
+              "w": 294,
+              "h": 63,
+              "z": -0.45
             },
             {
-              "src": "art/r238/landmark-ruin-body.webp",
-              "x": 0,
-              "y": 74,
-              "w": 419,
-              "h": 111,
-              "z": 0.2
+              "src": "art/r240/landmark-ruin-side.webp",
+              "x": 15,
+              "y": 79,
+              "w": 293,
+              "h": 107,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/landmark-ruin-front.webp",
+              "x": 49,
+              "y": 76,
+              "w": 222,
+              "h": 114,
+              "z": 0.45
             }
           ],
           "1": [
             {
-              "src": "art/r238/landmark-1-ground.webp",
-              "x": 0,
-              "y": 185,
-              "w": 419,
-              "h": 37,
+              "src": "art/r240/landmark-1-ground.webp",
+              "x": 7,
+              "y": 174,
+              "w": 314,
+              "h": 21,
               "z": 0.0,
               "ground": true
             },
             {
-              "src": "art/r238/landmark-1-roof.webp",
-              "x": 0,
-              "y": 0,
-              "w": 419,
-              "h": 74,
-              "z": -0.4
+              "src": "art/r240/landmark-1-roof.webp",
+              "x": 17,
+              "y": 23,
+              "w": 292,
+              "h": 67,
+              "z": -0.45
             },
             {
-              "src": "art/r238/landmark-1-body.webp",
-              "x": 0,
-              "y": 74,
-              "w": 419,
-              "h": 111,
-              "z": 0.2
+              "src": "art/r240/landmark-1-side.webp",
+              "x": 16,
+              "y": 79,
+              "w": 293,
+              "h": 104,
+              "z": -0.2
+            },
+            {
+              "src": "art/r240/landmark-1-front.webp",
+              "x": 54,
+              "y": 76,
+              "w": 206,
+              "h": 109,
+              "z": 0.45
             }
           ]
         }
       },
       "stateArt": {
-        "ruin": "art/r238/landmark-ruin-complete.webp",
-        "1": "art/r238/landmark-1-complete.webp"
+        "ruin": "art/r240/landmark-ruin-complete.webp",
+        "1": "art/r240/landmark-1-complete.webp"
       }
     }
   ],
@@ -735,6 +914,6 @@
       "description": "A destra del portone."
     }
   ],
-  "wideBackground": "art/r238/wide.webp",
-  "exteriorRevision": "R238-ombra-common-plane"
+  "wideBackground": "art/r240/wide.webp",
+  "exteriorRevision": "R240-ombra-isolated-volumes"
 }
