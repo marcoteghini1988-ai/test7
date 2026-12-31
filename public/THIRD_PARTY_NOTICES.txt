@@ -106,3 +106,15 @@ The database was created with funding from NSF EIA-0196217.
 
 Earlier Rocketbox credits remain with the character assets:
 fulmine/residenti/arte/cf225/CREDITI.txt and ROCKETBOX-LICENSE.md.
+
+========================================================================
+
+Mira Valli — custom Blender 3D character and authored rig (R235 trial)
+The anatomical mesh was derived from the Blender Studio / community Human Base
+Meshes bundle 1.2.0 (September 2024), released under CC0 1.0 Universal.
+Source:
+https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.2.0.zip
+https://creativecommons.org/publicdomain/zero/1.0/
+The character customization, garments, hair, textures, rig, and eight action
+cycles were authored for Eclissi Stellare. Earlier asset notices remain because
+those assets may still be present elsewhere in the game bundle.
