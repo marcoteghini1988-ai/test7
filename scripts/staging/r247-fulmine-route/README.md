@@ -1,0 +1,7 @@
+# R247 — Centrale Fulmine, Deposito dei crediti
+
+Collaudo del percorso originale del tecnico. La stanza, i depositi, la grafica e le regole del gioco restano quelli esistenti. Le cinque clip fornite dall'autore servono soltanto come sorgente dei movimenti, a 24 fotogrammi/s; non si riproduce il video della stanza intera, non si usano i suoi zoom o oggetti inventati. Personaggio e carrello sono compositati e scalati nel mondo nativo. Il ciclo standard entra da destra con il carrello, lo parcheggia, lavora, esce da destra, passa sul pianerottolo, rientra da sinistra e torna ai depositi. I miglioramenti interrompono il ciclo al termine del segmento naturale e reindirizzano il tecnico al deposito interessato.
+
+Test: Android 393×852 e Fold 720×920 emulati, ingresso nella scena nativa, dialogo dopo entrata, deposito, rotazione del percorso, upgrade effettivo durante il passaggio superiore, posa nuovo modulo, seconda stanza e reingresso. Verifiche finali separatamente sulla corsia dietro carrello (livelli di profondità). Non è un test su un telefono fisico; le differenze residue tra le clip generate restano da valutare visivamente con l'autore. Nessuna modifica alle meccaniche di altri edifici o alle città, nessun selettore o parametro di prova. Rimane il precedente materiale inutilizzato, non invocato dal nuovo componente.
+
+Snapshot collaudo: `795ff91ca82e021990076c914910314bd27c36d4`. Modulo `dist-stage/fulmine/residenti/arte/cf239/crew.mjs`, movimento in `motion/`.
