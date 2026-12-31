@@ -1,0 +1,210 @@
+{
+  "push": {
+    "width": 180,
+    "height": 240,
+    "cols": 5,
+    "rows": 4,
+    "count": 17,
+    "fps": 24,
+    "pages": [
+      "push-0.webp"
+    ],
+    "source": "01-composite",
+    "sourceFrames": [
+      72,
+      88
+    ],
+    "nextPhaseOverlap": 0.759
+  },
+  "pushFinish": {
+    "width": 180,
+    "height": 240,
+    "cols": 5,
+    "rows": 4,
+    "count": 15,
+    "fps": 24,
+    "pages": [
+      "pushFinish-0.webp"
+    ],
+    "source": "01",
+    "sourceFrames": [
+      15,
+      29
+    ]
+  },
+  "release": {
+    "width": 180,
+    "height": 240,
+    "cols": 5,
+    "rows": 4,
+    "count": 19,
+    "fps": 24,
+    "pages": [
+      "release-0.webp"
+    ],
+    "source": "01",
+    "sourceFrames": [
+      30,
+      48
+    ]
+  },
+  "west": {
+    "width": 180,
+    "height": 240,
+    "cols": 5,
+    "rows": 4,
+    "count": 17,
+    "fps": 24,
+    "pages": [
+      "west-0.webp"
+    ],
+    "source": "01refined",
+    "sourceFrames": [
+      72,
+      88
+    ],
+    "nextPhaseOverlap": 0.6
+  },
+  "approach": {
+    "width": 180,
+    "height": 240,
+    "cols": 5,
+    "rows": 4,
+    "count": 27,
+    "fps": 24,
+    "pages": [
+      "approach-0.webp",
+      "approach-1.webp"
+    ],
+    "source": "01",
+    "sourceFrames": [
+      117,
+      143
+    ]
+  },
+  "idle": {
+    "width": 180,
+    "height": 240,
+    "cols": 5,
+    "rows": 4,
+    "count": 24,
+    "fps": 24,
+    "pages": [
+      "idle-0.webp",
+      "idle-1.webp"
+    ],
+    "source": "01",
+    "sourceFrames": [
+      156,
+      179
+    ]
+  },
+  "work": {
+    "width": 180,
+    "height": 240,
+    "cols": 5,
+    "rows": 4,
+    "count": 111,
+    "fps": 24,
+    "pages": [
+      "work-0.webp",
+      "work-1.webp",
+      "work-2.webp",
+      "work-3.webp",
+      "work-4.webp",
+      "work-5.webp"
+    ],
+    "source": "05",
+    "sourceFrames": [
+      13,
+      123
+    ]
+  },
+  "pivot": {
+    "width": 180,
+    "height": 240,
+    "cols": 5,
+    "rows": 4,
+    "count": 22,
+    "fps": 24,
+    "pages": [
+      "pivot-0.webp",
+      "pivot-1.webp"
+    ],
+    "source": "02",
+    "sourceFrames": [
+      48,
+      69
+    ]
+  },
+  "east": {
+    "width": 180,
+    "height": 240,
+    "cols": 5,
+    "rows": 4,
+    "count": 24,
+    "fps": 24,
+    "pages": [
+      "east-0.webp",
+      "east-1.webp"
+    ],
+    "source": "02",
+    "sourceFrames": [
+      122,
+      145
+    ],
+    "nextPhaseOverlap": 0.926
+  },
+  "upper": {
+    "width": 180,
+    "height": 240,
+    "cols": 5,
+    "rows": 4,
+    "count": 16,
+    "fps": 24,
+    "pages": [
+      "upper-0.webp"
+    ],
+    "source": "03refined",
+    "sourceFrames": [
+      89,
+      104
+    ],
+    "nextPhaseOverlap": 0.758
+  },
+  "return": {
+    "width": 180,
+    "height": 240,
+    "cols": 5,
+    "rows": 4,
+    "count": 24,
+    "fps": 24,
+    "pages": [
+      "return-0.webp",
+      "return-1.webp"
+    ],
+    "source": "04refined",
+    "sourceFrames": [
+      62,
+      85
+    ],
+    "nextPhaseOverlap": 0.735
+  },
+  "returnStop": {
+    "width": 180,
+    "height": 240,
+    "cols": 5,
+    "rows": 4,
+    "count": 16,
+    "fps": 24,
+    "pages": [
+      "returnStop-0.webp"
+    ],
+    "source": "04",
+    "sourceFrames": [
+      84,
+      99
+    ]
+  },
+  "cart": "cart.webp"
+}

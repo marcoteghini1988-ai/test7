@@ -1,97 +1,118 @@
-/* R239 — technicians in the credit-deposit room. All figure pixels derive from
- * newly drawn 2.5D RGBA illustrations; no model, animation rig, WebGL or prior
- * character art. The room/economy own every state. The foot anchors never move. */
+/** Full native credit room route from CF234. Motion samples are actual
+ * user-supplied Gemini video pixels stripped of scenery, not whole-room
+ * video, generated limbs or a 3D rig. The game owns location and economy. */
 const base=new URL('./',import.meta.url),clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
-const ease=t=>{t=clamp(t);return t*t*(3-2*t)};
-const W=360,H=620,AX=180,AY=604;
-function make(doc,tag,cls){return Object.assign(doc.createElement(tag),{className:cls});}
-function style(o,args){Object.assign(o.style,args);}
-async function picture(file){const i=new Image();i.decoding='async';i.src=new URL(file,base).href;await i.decode();return i;}
-const geminiRequested=win=>{try{return new URLSearchParams(win.top.location.search).get('geminiTrial')==='1'||new URLSearchParams(win.location.search).get('geminiTrial')==='1';}catch{return new URLSearchParams(win.location.search).get('geminiTrial')==='1';}};
-let geminiTextures;
-function geminiAssets(){return geminiTextures||(geminiTextures=(async()=>{const r=await fetch(new URL('gemini/trial.json',base));if(!r.ok)throw Error('Prova Gemini non disponibile');const m=await r.json();for(const key of ['ground','upper'])m[key].images=await Promise.all(m[key].pages.map(n=>picture('gemini/'+n)));return m;})());}
-function geminiFrame(ctx,track,index,x,y,w,h){const n=clamp(index,0,track.count-1),per=track.cols*track.rows,slot=n%per;ctx.drawImage(track.images[Math.floor(n/per)],slot%track.cols*track.width,Math.floor(slot/track.cols)*track.height,track.width,track.height,x,y,w,h);}
+const W=240,H=320,AX=120,AY=308,FLOOR=.148,UPPER=.074;
+const make=(d,t,c)=>Object.assign(d.createElement(t),{className:c});
+const style=(n,o)=>Object.assign(n.style,o);
 let textures;
-function loadCrew(){return textures||(textures=(async()=>{const res=await fetch(new URL('sprites.json',base));if(!res.ok)throw Error('Atlante dei tecnici non disponibile');const meta=await res.json();const parts=await Promise.all(meta.map(async a=>({...a,bodyImage:await picture(a.body),rearImage:a.rear?await picture(a.rear):null,armImages:await Promise.all(a.arms.map(async v=>({...v,image:await picture(v.file)})))})));return parts;})());}
+async function img(url){let i=new Image();i.decoding='async';i.src=url.href;await i.decode();return i;}
+function assets(){return textures||(textures=(async()=>{let r=await fetch(new URL('motion/motion.json',base));if(!r.ok)throw Error('Motion assets unavailable');let a=await r.json();await Promise.all(Object.keys(a).filter(k=>k!=='cart').map(async key=>{a[key].images=await Promise.all(a[key].pages.map(p=>img(new URL('motion/'+p,base))));}));return a;})());}
+const pos=(x,y=.783,zone='floor',dir=-1,visible=true)=>({x,y,zone,dir,visible});
+const floor=(x,y=.783,dir=-1,visible=true)=>pos(x,y,'floor',dir,visible);
+const upper=(x,visible=true)=>pos(x,.474,'upper',-1,visible);
+const slotCenters=[.199,.402,.602,.806];const target=slot=>floor(Math.min(.930,slotCenters[clamp(slot|0,0,3)]+.096),.758,-1);
+const same=(a,b)=>a.zone===b.zone&&Math.abs(a.x-b.x)<.006&&Math.abs(a.y-b.y)<.006;
+const sample=(ctx,track,idx,mirror=false)=>{idx=clamp(Math.floor(idx),0,track.count-1);let n=track.cols*track.rows,s=idx%n;ctx.clearRect(0,0,W,H);ctx.save();if(mirror){ctx.translate(W,0);ctx.scale(-1,1);}ctx.drawImage(track.images[Math.floor(idx/n)],(s%track.cols)*track.width,Math.floor(s/track.cols)*track.height,track.width,track.height,0,0,W,H);ctx.restore();};
 export function mountCrew({dialog,pane,seen,markSeen}){
  const doc=pane.ownerDocument,win=doc.defaultView,reduced=win.matchMedia('(prefers-reduced-motion: reduce)');
- let active=false,dead=false,ready=false,raf=0,elapsed=0,last=0,openOnce=false,introTimer=0,clock=0,observer;
- const geminiOn=geminiRequested(win);let trial=null,trialStart=null,trialCanvas=null,trialCtx=null;
- const positions=[{id:'uno',x:.3005,y:.772,h:.172,label:'Nadia Vale, tecnico dei depositi 1 e 2',name:'Nadia Vale',line:'Controllo il primo deposito. Quando avvii il miglioramento del secondo, lavoro dall’altro lato senza abbandonare questa postazione.'},{id:'due',x:.704,y:.772,h:.172,label:'Dario Venn, tecnico dei depositi 3 e 4',name:'Dario Venn',line:'Mi occupo del terzo e del quarto deposito quando vengono aggiunti.'},{id:'alto',x:.515,y:.473,h:.093,label:'Rhea Calder, controllo del reattore dal pianerottolo',name:'Rhea Calder',line:'Verifico i valori del reattore sul terminale diagnostico dal pianerottolo.'}];
- const host=make(doc,'div','fc239-crew');style(host,{position:'absolute',inset:'0',pointerEvents:'none',overflow:'hidden',zIndex:'9'});host.setAttribute('aria-label','Tecnici della centrale');host.hidden=true;pane.append(host);
- const crew=positions.map(cfg=>{const btn=make(doc,'button','fc239-tech');btn.type='button';btn.dataset.crew=cfg.id;btn.setAttribute('aria-label',cfg.label);style(btn,{position:'absolute',left:cfg.x*100+'%',top:cfg.y*100+'%',padding:'0',margin:'0',border:'0',background:'transparent',boxShadow:'none',borderRadius:'0',outline:'none',overflow:'visible',transform:`translate(-50%,-${AY/H*100}%)`,width:'0px',height:'0px',pointerEvents:'auto'});const c=make(doc,'canvas','fc239-figure');c.width=W;c.height=H;c.setAttribute('aria-hidden','true');style(c,{width:'100%',height:'100%',display:'block',pointerEvents:'none'});
- const shadow=make(doc,'span','fc239-shadow');style(shadow,{position:'absolute',left:'50%',top:AY/H*100+'%',width:'48%',height:'4.9%',transform:'translate(-50%,-45%)',borderRadius:'50%',background:'radial-gradient(ellipse,#17120f93 0%,#1b140c44 43%,transparent 73%)',pointerEvents:'none'});btn.append(shadow,c);host.append(btn);return {cfg,btn,canvas:c,ctx:c.getContext('2d',{alpha:true}),direction:-1,target:-1,turn:null,visible:true,lastDraw:-1,asset:null};});
+ const host=make(doc,'div','fc239-crew');style(host,{position:'absolute',inset:'0',pointerEvents:'none',overflow:'hidden',zIndex:'9'});host.setAttribute('aria-label','Tecnico della centrale');host.hidden=true;pane.append(host);
+ const cart=make(doc,'img','fc247-cart');cart.src=new URL('motion/cart.webp',base).href;cart.alt='Carrello tecnico';cart.draggable=false;style(cart,{position:'absolute',objectFit:'contain',pointerEvents:'none',transform:'translate(-50%,-100%)',zIndex:'1'});host.append(cart);
+ const actor=make(doc,'button','fc239-tech');actor.type='button';actor.dataset.crew='uno';actor.setAttribute('aria-label','Nadia Vale, tecnico dei depositi');style(actor,{position:'absolute',zIndex:'2',padding:'0',margin:'0',border:'0',boxShadow:'none',background:'transparent',borderRadius:'0',outline:'none',overflow:'visible',transform:`translate(-50%,-${AY/H*100}%)`,pointerEvents:'auto'});let c=make(doc,'canvas','fc239-figure');c.width=W;c.height=H;c.setAttribute('aria-hidden','true');style(c,{width:'100%',height:'100%',display:'block',pointerEvents:'none'});
+ const shadow=make(doc,'span','fc239-shadow');style(shadow,{position:'absolute',left:'50%',top:AY/H*100+'%',width:'48%',height:'4.9%',transform:'translate(-50%,-45%)',borderRadius:'50%',background:'radial-gradient(ellipse,#17120f93 0%,#1b140c44 43%,transparent 73%)',pointerEvents:'none'});actor.append(shadow,c);host.append(actor);
  const rail=make(doc,'img','fc239-rail');rail.src=new URL('rail-mask.webp',base).href;rail.alt='';rail.draggable=false;style(rail,{position:'absolute',left:'26.953125%',top:'45.1822916667%',width:'46.58203125%',height:'3.3203125%',objectFit:'fill',pointerEvents:'none',zIndex:'10'});pane.append(rail);rail.hidden=true;
- // Two genuinely recovered excerpts (not a fabricated complete route). The
- // ground clip contains original static feet; upper clip uses original scene
- // geometry and is behind the native rail. No whole-room video assets.
- if(geminiOn){
-  trialCanvas=make(doc,'canvas','fc246-upper-trial');trialCanvas.setAttribute('aria-hidden','true');style(trialCanvas,{position:'absolute',pointerEvents:'none',zIndex:'9',display:'none'});pane.insertBefore(trialCanvas,rail);
-  geminiAssets().then(m=>{if(dead)return;trial=m;const [x,y,w,h]=m.upper.rectPx;trialCanvas.width=m.upper.width;trialCanvas.height=m.upper.height;style(trialCanvas,{left:x/m.sceneWidth*100+'%',top:y/m.sceneHeight*100+'%',width:w/m.sceneWidth*100+'%',height:h/m.sceneHeight*100+'%'});trialCtx=trialCanvas.getContext('2d',{alpha:true});pane.dataset.geminiReady='true';}).catch(e=>{pane.dataset.geminiError=String(e);console.error('Prova Gemini',e);});
- }
- function resetGemini(){trialStart=null;for(const a of [crew[0],crew[2]]){a.btn.style.visibility='';a.btn.style.opacity='';a.btn.style.pointerEvents='auto';}if(trialCanvas)trialCanvas.style.display='none';delete pane.dataset.geminiPhase;delete pane.dataset.geminiFrame;}
- function drawGemini(){
-  if(!trial||!trialCtx||!active||!ready||dead||reduced.matches){if(trialStart!==null)resetGemini();return;}
-  if(trialStart===null)trialStart=clock;
-  // A 0.667-second gesture, a brief distinct transition, and a 1.75-second
-  // continuous upper-level excerpt. Hold endpoints, fade only between clips;
-  // no invented displacement/cross-room walk, never draw Nadia twice.
-  const t=(clock-trialStart)%4.8,g=crew[0],r=crew[2];let phase='pausa',idx=0;
-  let groundOpacity=0,upperOpacity=0;
-  if(t<1.45){
-   phase='deposito';idx=Math.floor(Math.max(0,t-.17)*24);
-   groundOpacity=t<.17?t/.17:t>1.17?(1.45-t)/.28:1;
-   g.ctx.clearRect(0,0,W,H);geminiFrame(g.ctx,trial.ground,idx,0,0,W,H);
-  }else if(t>=1.8&&t<4.2){
-   phase='pianerottolo';let u=t-1.8;idx=Math.floor(Math.max(0,u-.15)*24);
-   upperOpacity=u<.15?u/.15:u>1.97?(2.4-u)/.43:1;
-   trialCtx.clearRect(0,0,trialCanvas.width,trialCanvas.height);geminiFrame(trialCtx,trial.upper,idx,0,0,trialCanvas.width,trialCanvas.height);
-  }
-  g.btn.style.opacity=String(clamp(groundOpacity));g.btn.style.visibility=groundOpacity>0?'visible':'hidden';g.btn.style.pointerEvents=groundOpacity>.6?'auto':'none';
-  r.btn.style.visibility='hidden';r.btn.style.pointerEvents='none';
-  trialCanvas.style.display=upperOpacity>0?'block':'none';trialCanvas.style.opacity=String(clamp(upperOpacity));
-  pane.dataset.geminiPhase=phase;pane.dataset.geminiFrame=String(clamp(idx,0,phase==='pianerottolo'?trial.upper.count-1:trial.ground.count-1));
-  g.btn.dataset.orientation='sinistra';pane.dataset.geminiSource='video-utente-24fps';
- }
-
- // A partly installed module comes from actual central art (not a generated prop).
- // It follows the real pending level/progress and never changes the economic state.
  const partial=make(doc,'img','fc239-pending-module');partial.src=new URL('../../../centrale/modulo-crediti.webp',base).href;partial.alt='';partial.draggable=false;style(partial,{position:'absolute',zIndex:'2',pointerEvents:'none',objectFit:'fill',display:'none',transform:'translate(-50%,-100%)'});pane.append(partial);
  const bubble=make(doc,'section','vt-resident-layer vt-centrale-dialogue');bubble.hidden=true;bubble.setAttribute('aria-label','Dialogo con un tecnico della centrale');
- const sheet=make(doc,'div','vt-resident-speech'),portrait=make(doc,'img','vt-resident-portrait'),copy=make(doc,'div','vt-resident-copy'),title=make(doc,'h3',''),line=make(doc,'p',''),close=make(doc,'button','vt-resident-next jade-key');portrait.alt='';close.type='button';close.textContent='Continua';copy.append(title,line,close);sheet.append(portrait,copy);bubble.append(sheet);dialog.append(bubble);
- function speak(a){if(!active||!ready||!a.visible)return;clearTimeout(introTimer);title.textContent=a.cfg.name;line.textContent=a.cfg.line;portrait.src=new URL(a.asset.portrait,base).href;bubble.setAttribute('aria-label','Dialogo con '+a.cfg.name);bubble.hidden=false;markSeen?.();}
- function silence(){bubble.hidden=true;}
- close.addEventListener('click',silence);crew.forEach(a=>a.btn.addEventListener('click',()=>speak(a)));
- function resize(){const b=pane.getBoundingClientRect();for(const a of crew){const hh=b.height*a.cfg.h;const ww=hh*W/H;style(a.btn,{width:ww+'px',height:hh+'px'});}}
+ const sheet=make(doc,'div','vt-resident-speech'),portrait=make(doc,'img','vt-resident-portrait'),copy=make(doc,'div','vt-resident-copy'),title=make(doc,'h3',''),line=make(doc,'p',''),close=make(doc,'button','vt-resident-next jade-key');portrait.alt='';portrait.src=new URL('nadia-portrait.webp',base).href;close.type='button';close.textContent='Continua';copy.append(title,line,close);sheet.append(portrait,copy);bubble.append(sheet);dialog.append(bubble);
+ const ctx=c.getContext('2d',{alpha:true});let active=false,dead=false,ready=false,raf=0,last=null,elapsed=0,motion=null,queue=[],current=null,age=0,p=floor(1.15,.790,-1),cx=1.009,openOnce=false,introPending=false,buildTarget=null,stage='ingresso',lastFrame=null;
+ const speak=()=>{if(!active||!ready||!p.visible)return;title.textContent='Nadia Vale';line.textContent='Controllo i depositi dei Crediti Fulmine. Quando aggiungi un deposito nuovo mi occupo del montaggio.';bubble.hidden=false;markSeen?.();introPending=false;};
+ const silence=()=>{bubble.hidden=true;last=null;};
+ close.addEventListener('click',silence);actor.addEventListener('click',speak);
+ const state=()=>{let level=clamp(Number(pane.dataset.miglioramento)||0,0,3),building=pane.hasAttribute('data-in-lavorazione'),loading=pane.hasAttribute('data-caricamento');return{level,building,loading,slot:building?Math.min(3,level+1):loading?level:null}};
+ function syncPartial(s){let props=[...pane.querySelectorAll('.fc-prop')],n=props[Math.min(3,s.level+1)];if(s.building&&n&&s.level<3){let progress=clamp(Number(pane.dataset.cf75Progress)||0);for(let[k,v]of[['left','--x'],['top','--y'],['width','--w'],['height','--h']])partial.style[k]=n.style.getPropertyValue(v);partial.style.clipPath=`inset(${Math.round((1-(.34+.63*progress))*100)}% 0 0 0)`;partial.style.display='block';}else partial.style.display='none';}
+ function resize(){let b=pane.getBoundingClientRect(),hh=b.height*(p.zone==='upper'?UPPER:FLOOR)*H/293;style(actor,{width:hh*W/H+'px',height:hh+'px'});const ch=.0814*b.height;style(cart,{height:ch+'px',width:ch*450/308+'px'});}
  const ro=typeof ResizeObserver==='function'?new ResizeObserver(resize):null;ro?.observe(pane);
- function state(){const level=clamp(Number(pane.dataset.miglioramento)||0,0,3),building=pane.hasAttribute('data-in-lavorazione'),target=building?Math.min(3,level+1):level;return {level,building,target};}
- function changeFace(a,direction,initial){a.target=direction;if(initial||reduced.matches){a.direction=direction;a.turn=null;}else if(a.direction!==direction){a.turn={start:elapsed,from:a.direction,to:direction};}else a.turn=null;}
- function syncPartial(s){const props=[...pane.querySelectorAll('.fc-prop')],n=props[s.target];if(s.building&&n&&s.level<3){const progress=clamp(Number(pane.dataset.cf75Progress)||0);for(const [k,v] of [['left','--x'],['top','--y'],['width','--w'],['height','--h']])partial.style[k]=n.style.getPropertyValue(v);partial.style.clipPath=`inset(${Math.round((1-(.34+.63*progress))*100)}% 0 0 0)`;partial.style.display='block';}else partial.style.display='none';}
- function sync(initial=false){if(!active||!ready||dead)return;const s=state();const second=s.level>=2||(s.level===1&&s.building);const desired=[s.target>=1?1:-1,s.target>=3?1:-1,-1];for(let i=0;i<crew.length;i++){const a=crew[i],show=i!==1||second; if(a.visible!==show){a.visible=show;a.btn.hidden=!show;changeFace(a,desired[i],true);}else if(initial||a.target!==desired[i])changeFace(a,desired[i],initial);a.btn.dataset.target=desired[i]<0?'sinistra':'destra';a.btn.dataset.deposit=i===0?(desired[i]<0?'1':'2'):i===1?(desired[i]<0?'3':'4'):'reattore';a.btn.dataset.visible=String(show);}
- pane.dataset.r239Level=String(s.level);pane.dataset.r239Building=String(s.building);pane.dataset.r239Second=String(second);pane.dataset.r239FirstTarget=String(desired[0]<0?1:2);pane.dataset.r239SecondTarget=String(desired[1]<0?3:4);syncPartial(s);}
- // The entire lower body remains bit-identical during work. The articulated
- // hands/tool are original rigid raster segments; only their elbow angles vary.
- function draw(a,t){const ctx=a.ctx,asset=a.asset;if(!a.visible||!asset)return;ctx.clearRect(0,0,W,H);let rear=false,dir=a.direction,turning=false,task=1;
- if(a.turn){const f=clamp((elapsed-a.turn.start)/.64);turning=true;
-  if(f<.25){dir=a.turn.from;task=1-ease(f/.25);}
-  else if(f<.68&&asset.rearImage){rear=true;task=0;}
-  else{dir=a.turn.to;task=ease((f-.68)/.32);}
-  if(f>=1){a.direction=a.turn.to;a.turn=null;turning=false;task=1;dir=a.direction;}
+ const add=(to,clip,ms,extra={})=>queue.push({to,clip,ms,...extra});
+ const idle=(ms,clip='idle',extra={})=>add(null,clip,ms,extra);
+ const snap=(to,ms)=>add(to,null,ms,{snap:true});
+ // Whole-body loops are sampled at a cadence derived from source stride at
+ // native scale. Horizontal travel is continuous and never taken from the
+ // generator's increasing character size or invented scenery.
+ const stride={west:.08014,east:.06491,upper:.03479,return:.06209};
+ function walk(to,clip,from=p){let dist=Math.abs(to.x-from.x),track=motion[clip],cycles=Math.max(1,Math.round(dist/stride[clip]));let ms=cycles*track.count/24*1000;add(to,clip,ms,{cycles,mirror:false});}
+ function approach(to,from=p){if(!same(to,from))add(to,'approach',motion.approach.count/24*1000,{mirror:false});}
+ function departDepth(to){add(to,'pivot',900,{mirror:false});}
+ function work(slot,construction=false){stage=construction?'costruzione':'deposito';buildTarget=construction?slot:null;let q=target(slot);if(!same(p,q))goWork(q);add(q,'work',motion.work.count/24*1000,{work:true,slot});}
+ function goWork(q){
+  if(p.zone==='upper'){let edge=.19;if(p.x>edge+.003)walk(upper(edge), 'upper',p);snap(upper(edge,false),2600);snap(floor(-.15,.783,1),1);let from=floor(-.15,.783,1);walk(floor(q.x,.783,1),'return',from);approach(q,floor(q.x,.783,from.dir));return;}
+  let from={...p};if(!p.visible){from=floor(p.x<.5?-.15:1.15,.783,p.x<.5?1:-1);snap(from,1);}
+  let dir=q.x>=from.x?1:-1;let y=(Math.min(from.x,q.x)<.726&&Math.max(from.x,q.x)>.526)?.772:.783;let lane=floor(from.x,y,dir);if(Math.abs(from.y-y)>.010)add(lane,'pivot',850,{mirror:dir<0});
+  if(Math.abs(q.x-lane.x)>.015)walk(floor(q.x,y,dir),dir>0?'return':'west',lane);
+  approach(q,floor(q.x,y,dir));
  }
- a.btn.dataset.orientation=rear?'retro':dir<0?'sinistra':'destra';a.btn.dataset.turning=String(turning);a.btn.dataset.anchor=a.cfg.x.toFixed(4)+','+a.cfg.y.toFixed(4);
- if(rear){ctx.drawImage(asset.rearImage,0,0);return;}
- ctx.save();if(dir===1){ctx.translate(2*AX,0);ctx.scale(-1,1);}
- ctx.drawImage(asset.bodyImage,0,0);
- const perform=reduced.matches?0:task;const phase=(t+asset.phase)%asset.tempo/asset.tempo;
- // Two brief tightening strokes followed by a rest; nothing changes the torso,
- // clothing color, legs, foot contact or character's location.
- const pulse=(phase<.51?Math.sin(phase/.51*Math.PI*2)*.72:Math.sin((phase-.51)/.49*Math.PI)*.17)*perform;
- const lift=Math.sin(phase*Math.PI*2+.4)*.26*perform;
- for(const arm of asset.armImages){ctx.save();ctx.translate(arm.px,arm.py);ctx.rotate((arm.angle*pulse+arm.secondary*lift)*Math.PI/180);ctx.drawImage(arm.image,arm.x-arm.px,arm.y-arm.py);ctx.restore();}
- ctx.restore();}
- function step(now){raf=0;if(!active||!ready||dead)return;if(doc.hidden){last=0;raf=win.requestAnimationFrame(step);return;}const dt=last?Math.min(.075,Math.max(0,(now-last)/1000)):0;last=now;elapsed+=dt;clock+=dt;for(const a of crew){if(a.visible){draw(a,clock);}}if(geminiOn)drawGemini();raf=win.requestAnimationFrame(step);}
- function start(){if(!active||!ready||dead)return;host.hidden=false;rail.hidden=false;trialStart=null;resize();sync(true);for(const a of crew){a.btn.hidden=!a.visible;draw(a,clock);}last=0;if(!raf)raf=win.requestAnimationFrame(step);if(!openOnce){openOnce=true;if(!seen?.())introTimer=win.setTimeout(()=>speak(crew[0]),450);}}
- observer=new MutationObserver(()=>sync(false));observer.observe(pane,{attributes:true,attributeFilter:['data-miglioramento','data-in-lavorazione','data-cf75-progress']});
- const assets=Promise.all([loadCrew(),rail.decode(),partial.decode()]).then(([a])=>{if(dead)return;for(let i=0;i<crew.length;i++)crew[i].asset=a[i];ready=true;pane.dataset.r239Ready='true';pane.dataset.r239Model='original-raster-2.5d';start();}).catch(e=>{if(!dead){pane.dataset.r239Error=String(e);console.error('Tecnici 2.5D R239',e);}});
- return {update(on){if(dead||active===on)return;active=on;if(on)start();else{clearTimeout(introTimer);silence();host.hidden=true;rail.hidden=true;if(geminiOn)resetGemini();partial.style.display='none';win.cancelAnimationFrame(raf);raf=0;last=0;}},dispose(){dead=true;clearTimeout(introTimer);win.cancelAnimationFrame(raf);observer.disconnect();ro?.disconnect();host.remove();trialCanvas?.remove();rail.remove();partial.remove();bubble.remove();delete pane.dataset.r239Ready;},whenReady:()=>assets};
+ function entrance(){
+  stage='ingresso';queue=[];current=null;age=0;p=floor(1.15,.790,-1);cx=1.009;
+  // Same-source torso and actual step pixels, separated below the hands;
+  // repeated complete step phase, then original push/release frames.
+  // No drawn limb or generated foot pose.
+  add(floor(.790,.790,-1),'push',4*motion.push.count/24*1000,{push:true,cycles:4});
+  add(floor(.767,.790,-1),'pushFinish',motion.pushFinish.count/24*1000,{push:true});
+  idle(790,'release',{release:true});idle(260,'idle',{intro:true});
+  let q=target(state().slot??state().level),dir=q.x>=.767?1:-1;
+  // First make a small step into the lane behind the parked cart. Only
+  // afterwards traverse horizontally, with the cart in front of the feet.
+  add(floor(.767,.772,dir),'pivot',750,{mirror:dir<0});
+  if(Math.abs(.767-q.x)>.015)walk(floor(q.x,.772,dir),dir>0?'return':'west',floor(.767,.772,dir));
+  approach(q,floor(q.x,.772,dir));add(q,'work',motion.work.count/24*1000,{work:true,slot:state().level});
+ }
+ function routine(){
+  let s=state(),q=target(s.level);stage='turno';buildTarget=null;
+  if(!same(p,q)){goWork(q);add(q,'work',motion.work.count/24*1000,{work:true,slot:s.level});return;}
+  // Work, exit through the right passage, transit unseen, visible upper
+  // right-to-left traversal, transit unseen, enter through the left passage.
+  departDepth(floor(q.x,.772,1));
+  let lane=floor(q.x,.772,1);if(Math.abs(.774-q.x)>.012)walk(floor(.774,.772,.774>=q.x?1:-1),.774>=q.x?'east':'west',lane);
+  idle(500,'returnStop');
+  walk(floor(1.15,.783,1),'east',floor(.774,.772,1));
+  snap(floor(1.15,.783,1,false),2300);
+  snap(upper(.81,false),1);snap(upper(.81,true),1);
+  walk(upper(.19,true),'upper',upper(.81,true));snap(upper(.19,false),2600);
+  snap(floor(-.15,.783,1,true),1);walk(floor(.295,.783,1),'return',floor(-.15,.783,1,true));
+  add(floor(.295,.783,-1),'pivot',900,{reverse:true});
+  approach(target(0),floor(.295,.783,-1));add(target(0),'work',motion.work.count/24*1000,{work:true,slot:0});
+  if(!same(target(0),q)){
+    departDepth(floor(.295,.785,1));walk(floor(q.x,.785,1),'return',floor(.295,.785,1));approach(q,floor(q.x,.785,1));add(q,'work',motion.work.count/24*1000,{work:true,slot:s.level});
+  }
+ }
+ function paint(step,t){
+  const show=p.visible&&active;actor.style.visibility=show?'visible':'hidden';actor.style.pointerEvents=show?'auto':'none';style(actor,{left:p.x*100+'%',top:p.y*100+'%'});actor.dataset.anchor=p.x.toFixed(5)+','+p.y.toFixed(5);actor.dataset.orientation=p.dir<0?'sinistra':'destra';actor.dataset.visible=String(show);actor.dataset.zone=p.zone;actor.dataset.deposit=step?.slot!==undefined?String(step.slot+1):'';style(cart,{left:cx*100+'%',top:'79%',zIndex:p.zone==='floor'&&p.y<.782?'3':'1'});cart.dataset.x=cx.toFixed(5);rail.hidden=!active;resize();
+  let idx=0,key=step?.clip||'idle';const track=motion[key]||motion.idle;
+  if(step?.cycles)idx=Math.floor(t*step.cycles*track.count)%track.count;else idx=Math.min(track.count-1,Math.floor(t*track.count));
+  if(step?.reverse)idx=track.count-1-idx;
+  const mirror=step?.mirror===true;
+  let tag=key+'-'+idx+'-'+mirror;if(show&&tag!==lastFrame){sample(ctx,track,idx,mirror);lastFrame=tag;}
+  pane.dataset.r247Phase=key;pane.dataset.r247Stage=stage;pane.dataset.r247Frame=String(idx);pane.dataset.r247Source=track.source;pane.dataset.r247Zone=p.zone;pane.dataset.r247Shown=String(show);pane.dataset.r247Building=String(state().building);pane.dataset.r247Level=String(state().level);pane.dataset.r247Target=String(buildTarget===null?'':buildTarget+1);
+ }
+ function tick(now){
+  raf=0;if(!active||!ready||dead)return;
+  if(doc.hidden||!bubble.hidden){last=null;raf=win.requestAnimationFrame(tick);return;}
+  const dt=last===null?0:Math.min(100,Math.max(0,now-last));last=now;
+  let s=state();syncPartial(s);
+  // Finish current segment safely. Reroute at its next natural boundary
+  // instead of teleporting or changing feet while the user upgrades.
+  if(!current){
+   if(stage!=='ingresso'&&s.slot!==null&&s.slot!==buildTarget){queue=[];work(s.slot,true);}
+   else if(stage==='costruzione'&&s.slot===null){queue=[];buildTarget=null;work(s.level,false);}
+   else if(!queue.length){if(s.slot!==null){queue=[];work(s.slot,true);}else if(stage==='ingresso'){stage='deposito';routine();}else routine();}
+   if(queue.length){current={...queue.shift(),from:{...p}};age=0;if(current.snap)p={...current.to};if(current.intro&&introPending){paint(current,0);speak();raf=win.requestAnimationFrame(tick);return;}}
+  }
+  if(current){age+=dt;const t=clamp(age/Math.max(1,current.ms));let a=current.from,b=current.to||a;if(!current.snap)p={...b,x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};if(current.push)cx=p.x-.141;else if(current.release)cx=.626;
+   paint(current,reduced.matches?0:t);if(t>=1){p={...b};if(current.work&&stage==='ingresso')stage='deposito';current=null;}
+  }else paint(null,0);
+  raf=win.requestAnimationFrame(tick);
+ }
+ function start(){if(!active||!ready||dead)return;host.hidden=false;rail.hidden=false;introPending=!seen?.();openOnce=true;entrance();syncPartial(state());paint({clip:'push'},0);last=null;if(!raf)raf=win.requestAnimationFrame(tick);}
+ let observer=new MutationObserver(()=>{if(active&&ready)syncPartial(state());});observer.observe(pane,{attributes:true,attributeFilter:['data-miglioramento','data-in-lavorazione','data-caricamento','data-cf75-progress']});
+ const loaded=Promise.all([assets(),cart.decode(),rail.decode(),partial.decode()]).then(([a])=>{if(dead)return;motion=a;ready=true;pane.dataset.r239Ready='true';pane.dataset.r247Ready='true';pane.dataset.r239Model='gemini-five-source-24fps';start();}).catch(e=>{pane.dataset.r247Error=String(e);console.error('Tecnico video R247',e);});
+ return{update(on){if(dead||active===on)return;active=on;if(on)start();else{silence();host.hidden=true;rail.hidden=true;partial.style.display='none';win.cancelAnimationFrame(raf);raf=0;last=null;}},dispose(){dead=true;win.cancelAnimationFrame(raf);observer.disconnect();ro?.disconnect();host.remove();rail.remove();partial.remove();bubble.remove();delete pane.dataset.r247Ready;delete pane.dataset.r239Ready;},whenReady:()=>loaded};
 }
