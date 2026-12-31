@@ -1,0 +1,46 @@
+{
+  "source": "User-supplied Gemini video, true frames only",
+  "ground": {
+    "pages": [
+      "deposito-0.webp"
+    ],
+    "width": 180,
+    "height": 310,
+    "cols": 4,
+    "rows": 4,
+    "count": 16,
+    "fps": 24,
+    "duration": 0.6666666666666666
+  },
+  "upper": {
+    "pages": [
+      "pianerottolo-0.webp",
+      "pianerottolo-1.webp",
+      "pianerottolo-2.webp",
+      "pianerottolo-3.webp"
+    ],
+    "width": 368,
+    "height": 200,
+    "cols": 4,
+    "rows": 3,
+    "count": 42,
+    "fps": 24,
+    "duration": 1.75,
+    "rectPx": [
+      265.4867749472443,
+      579.93451859524,
+      294.43533284895074,
+      159.9992501660795
+    ]
+  },
+  "sceneWidth": 1024,
+  "sceneHeight": 1536,
+  "originalClipGround": [
+    0,
+    15
+  ],
+  "originalClipUpper": [
+    69,
+    110
+  ]
+}
