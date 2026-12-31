@@ -1,0 +1,10 @@
+ECLISSI STELLARE - Mira, prova 3D con volto HD
+Modello Blender: Mira_Centrale_3D_volto_HD4.blend. Modello volumetrico anatomico con scheletro umano Mixamo-compatibile, articolazioni, mesh dell'abbigliamento, degli occhi e dei capelli, texture UV e proiezioni ancorate ai vertici. Non contiene un'animazione ancora approvata. Il corpo e l'abbigliamento sono quelli della prima prova (conservati); il volto è stato scolpito con una variazione anatomica controllata dei landmark e texture a risoluzione superiore.
+Il volto di riferimento è un'immagine originale creata con ImageGen in base all'illustrazione ufficiale di Mira. L'intero risultato presentato da fronte, tre quarti e profilo è renderizzato in Blender dalla stessa geometria, non rigenerato come immagini distinte.
+Asset core: MakeHuman System Assets e MPFB2 (CC0 per asset grafici), https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html.
+Capelli: Elvaerwyn, "elvs_50s_updo", CC-BY, https://www.makehumancommunity.org/node/2001 , distribuito anche nel pacchetto ufficiale Hair 02 https://static.makehumancommunity.org/assets/assetpacks/hair02.html. Adattato a Mira: specchiatura, sagoma, tinta, shader e texture, proiezione di dettaglio. Conservare attribuzione se integrato nel gioco.
+Asset originali esclusivi di Eclissi Stellare conservati localmente; nessuna modifica al gioco pubblicato.
+
+Rifinitura finale: 2132 fibre volumetriche sulla testa, sopracciglia individuali in geometria, micro-rilievo cutaneo, iridi personalizzate ed espressione neutra. Chignon 3D isolato da RehmanPolanski Hair Bun Brown (asset CC0 da Hair 01). Il render ambientato usa lo stesso modello con luci adattate alla Centrale e asset ufficiali già esistenti, è una prova statica e non una modifica nel gioco.
+
+Animazioni R226: Microsoft Rocketbox, motion captures copyright Microsoft, da https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9 ; adattamento originale dello scheletro e IK specifica per levetta, bulloni, carrello.
