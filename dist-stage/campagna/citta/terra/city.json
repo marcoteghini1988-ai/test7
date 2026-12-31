@@ -250,10 +250,10 @@
     {
       "id": "shop",
       "name": "Mercato dei cavatori",
-      "x": 15.098722415795587,
-      "y": 33.22386425834702,
-      "w": 25.551684088269454,
-      "h": 9.35960591133005,
+      "x": 17.5,
+      "y": 32.7,
+      "w": 28.61788617886179,
+      "h": 10.482758620689657,
       "art": "art/r180-earth/grounded-r223/shop-ruin.webp",
       "restoredArt": "art/r180-earth/grounded-r223/shop-1.webp",
       "description": "Le tende proteggono i banchi dei cristalli, i pacchetti Terra e l’Emendatore.",
@@ -473,10 +473,10 @@
     {
       "id": "production",
       "name": "Centrale di sottosuolo",
-      "x": 84.14634146341463,
-      "y": 40.66776135741653,
-      "w": 31.70731707317073,
-      "h": 12.91735084838533,
+      "x": 82.0,
+      "y": 40.8,
+      "w": 37.09756097560975,
+      "h": 15.113300492610836,
       "art": "art/r180-earth/grounded-r223/production-ruin.webp",
       "restoredArt": "art/r180-earth/grounded-r223/production-1.webp",
       "description": "I tre scambiatori seguono la vena calda. La centrale produce energia e crediti Terra.",
@@ -679,8 +679,8 @@
       "description": "Si trova sotto il passo dell’arena."
     }
   ],
-  "background": "art/r180-earth/terrain.webp",
+  "background": "art/r180-earth/terrain-r224-raccordi.webp",
   "wideBackground": "art/r180-earth/wide.webp",
   "exteriorRevision": "R180-earth-native-v1",
-  "terrainIntegrationRevision": "R223-terra-grounded-v1"
+  "terrainIntegrationRevision": "R224-terra-grounded-raccordi-v2"
 }
