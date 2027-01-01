@@ -1,6 +1,8 @@
 /** Authored Meshy 3D rig, original baked motion, native deposit paths. No cart. */
 const base=new URL('./',import.meta.url),clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 const W=240,H=320,AX=120,AY=300,FLOOR=.148,UPPER=.074;
+// R253: walk at 70% speed; feet and translation use the same normalized time.
+const WALK_SPEED=.70;
 const make=(d,t,c)=>Object.assign(d.createElement(t),{className:c});
 const style=(n,o)=>Object.assign(n.style,o);
 let textures;
@@ -53,8 +55,8 @@ export function mountCrew({dialog,pane,seen,markSeen}){
      if(!best||error<best.error-1e-8)best={n,suffix,distance,error};
    }
    let ratio=dist/best.distance,part=best.n*full/best.distance;
-   if(best.n){let end=best.suffix?{...to,x:from.x+(to.x-from.x)*part,y:from.y+(to.y-from.y)*part}:to;add(end,clip,best.n*dur(clip),{cycles:best.n,pose:clip,groundRatio:ratio});}
-   if(best.suffix)add(to,clip+best.suffix,dur(clip+best.suffix),{cycles:1,pose:clip,groundRatio:ratio});
+   if(best.n){let end=best.suffix?{...to,x:from.x+(to.x-from.x)*part,y:from.y+(to.y-from.y)*part}:to;add(end,clip,best.n*dur(clip)/WALK_SPEED,{cycles:best.n,pose:clip,groundRatio:ratio});}
+   if(best.suffix)add(to,clip+best.suffix,dur(clip+best.suffix)/WALK_SPEED,{cycles:1,pose:clip,groundRatio:ratio});
    return best.suffix==='Short'?'Half':best.suffix;
  }
  function walkingProgress(step,t){
