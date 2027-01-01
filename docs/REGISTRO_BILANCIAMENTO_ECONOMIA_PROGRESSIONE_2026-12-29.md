@@ -307,3 +307,8 @@ L'autore respinge la proposta di subordinare i depositi alla sconfitta di custod
 ## 27. Pacchetti degli Shop elementali — proposta del 1° gennaio, 23:19
 
 Proposta di prezzo in crediti del rispettivo elemento: Comune 10, Raro 20, Epico 40, Leggendario 70. Pacchetti misti con prezzi intermedi secondo quantità e rarità garantite, composizione e prezzi esatti da definire. Gli esclusivi ottenuti durante l'esplorazione restano fuori dai pacchetti venduti negli Shop. Prezzi da confermare e validare in relazione al numero di carte effettivamente contenute; non applicare ancora.
+
+
+## 28. Offerte di carte singole negli Shop — decisione del 1° gennaio, 23:22
+
+L'autore decide di sostituire la vendita ordinaria delle singole con offerte di carte specifiche, acquistabili direttamente usando esclusivamente Prismi. Lo Shop Home offre elementi misti; gli Shop delle città offrono solo carte del rispettivo elemento. Le carte in offerta sono quelle normalmente ottenibili nei pacchetti: il giocatore può ottenere la carta con la normale apertura oppure pagarla in Prismi per averla immediatamente, vedendo la carta prima dell'acquisto. Le esclusive dell'esplorazione restano escluse. Proposta coerente con i prerequisiti precedenti: offerte di rarità già sbloccate nello Shop; numero di offerte, periodicità di rotazione e prezzi in Prismi da definire. Non applicare ancora.
