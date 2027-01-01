@@ -233,3 +233,10 @@ Il livello 1 dell'Arena consente subito l'intero PvP e le 10 leghe, dopo la rico
 **Tempi confermati per la Home:** criterio di raddoppio dei tempi dopo il livello 1, uguale per Arena, Hangar e Shop. Hangar L2 1 giorno e L3 2 giorni; Shop L2 1 giorno, L3 2 giorni, L4 4 giorni, L5 8 giorni (raddoppio). Arena L2 1 giorno, L3 2 giorni, L4 4 giorni. Le funzioni del livello 1 sono disponibili appena completata la ricostruzione iniziale già stabilita a 500 crediti / 10 secondi. I tempi brevi proposti in precedenza per le modalità PvP non si applicano.
 
 Proposta da confermare: durante ogni miglioramento mantenere accessibili le funzioni già sbloccate. Da definire i dettagli e i premi delle nuove prove PvE, le condizioni di sblocco e gli importi dei miglioramenti Arena dopo il cambio delle funzioni. I costi precedentemente confermati dello Shop e dell'Hangar restano invariati. Solo registro, nessuna implementazione.
+
+
+## 20. Villaggi elementali — ricostruzione delle centrali (1° gennaio, 22:50)
+
+**Confermato dall'autore:** la ricostruzione iniziale della centrale di ciascuna delle dieci città usa esclusivamente crediti normali, non crediti dell'elemento. La centrale avvia la produzione della valuta locale, distinta dai crediti normali. Proposta da confermare: costo uniforme di 2.000 crediti normali per la ricostruzione di ogni centrale; durata da definire. Prezzi e valuta dei successivi miglioramenti della centrale, costi degli altri edifici, capacità e produzione dei depositi da decidere separatamente.
+
+Non applicare ancora al gioco.
