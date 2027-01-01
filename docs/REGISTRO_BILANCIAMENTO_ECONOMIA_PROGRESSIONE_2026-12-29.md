@@ -426,3 +426,18 @@ L'autore decide di accantonare per il momento il criterio delle tre stelle per v
 ## 35. Limite dei cantieri per città — decisione del 1° gennaio alle 23:56
 
 **Confermato dall'autore:** un solo edificio in miglioramento contemporaneamente per ciascuna città; città differenti hanno lavori indipendenti. Proposta di applicazione coerente da confermare: il medesimo slot di cantiere comprende ricostruzioni, miglioramenti e aggiunte dei depositi interni della centrale, così da impedire lavori edilizi paralleli nella stessa città. Anche Home dispone di uno slot separato. Non estendere il limite alle evoluzioni/miglioramenti delle macchine nell'officina prima di stabilire il relativo sistema. Non applicare ancora.
+
+
+## 36. Simulazione dei costi e dei tempi complessivi — 1° gennaio, 23:58
+
+Stima teorica di progettazione, non promessa sulla durata effettiva. Se lo slot di cantiere per città include ricostruzioni e depositi, la sequenza edilizia completa di una città richiede 27 giorni (centrale 0,5 + depositi crediti e energia 14 + Shop 7,5 + cinque edifici 5). Home 25 giorni più 40 secondi delle quattro ricostruzioni iniziali. Con città indipendenti e avvio di una nuova città ogni tre giorni il limite temporale illustrativo è 54 giorni (27 + 9×3), prima di considerare i tempi di approvvigionamento e gli sblocchi; non sommare automaticamente giorni di lavoro e giorni di gioco perché possono sovrapporsi.
+
+| Voce | Crediti normali |
+| --- | ---: |
+| Home: 4 ricostruzioni, Shop, Hangar, Arena | 214.000 |
+| Dieci città: edifici, depositi e Shop completi | 2.762.500 |
+| Totale | 2.976.500 |
+| Premi campagna ipotizzati (9 sfidanti unici + 1 boss per ciascuna città, importi sezione 33) | 620.000 |
+| Residuo da finanziare prima di altri premi/saldi/spese | 2.356.500 |
+
+Il costo normale per città equivale a 26 volte l'importo del Deposito 2 nella tabella fissa (Fulmine 130.000, Gravità 422.500). Fabbisogno totale per ogni città: 725 crediti elementali e 175 energie elementali. Soltanto come scenario, con ricompensa media di 4.500 crediti per vittoria PvP occorrono 524 vittorie per il residuo normale (53 giorni a 10 vittorie/giorno); a 2.000 o 7.000 per vittoria sono rispettivamente 1.179 o 337 vittorie. Le entrate da bauli e altri premi, le perdite PvP, la produzione, le spese per carte, macchine, evoluzioni e Cripta, il saldo iniziale e le tempistiche delle leghe si devono conteggiare successivamente. I numeri non introducono nuove regole di gioco.
