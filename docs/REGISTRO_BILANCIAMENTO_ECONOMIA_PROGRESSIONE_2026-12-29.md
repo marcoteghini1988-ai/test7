@@ -178,3 +178,20 @@ Questa tabella è una registrazione di design, non un'implementazione automatica
 | 10 | 70.000 | 7.000 |
 
 Proposta separata, non confermata: premi normali delle sfide IA ripetibili facile 7%, media 8,5%, difficile 10% della capacità; 15, 12 e 10 vittorie circa. Da definire se e come queste percentuali si collegano ai crediti elementali nelle arene locali, ai premi campagna alla prima vittoria, alla ripetizione per stelle, agli importi del boss, alle sconfitte, alle altre modalità e alla prevenzione degli abusi nel PvP reale. Nessuna modifica runtime: attendere decisioni definitive e richiesta di integrazione.
+
+**Aggiornamento dell'autore alle 22:16 del 1° gennaio:** approvato il criterio uniforme del premio base di vittoria (10% della capienza) per tutte le modalità PvP, comprese normale, classificate ed Elite. Le ricompense competitive specifiche e le classifiche sono separate; importi ulteriori da definire. Non applicare ancora il criterio al gioco.
+
+## 16. Ulteriore bilanciamento Home — proposte, da confermare
+
+- Saldo iniziale proposto: 1.500 crediti per tre ricostruzioni obbligatorie da 500 (Shop, Hangar, Arena); prima vittoria guidata 2.000 crediti; Monitor altre 500, restano 1.500. Non ancora confermato esplicitamente; verificare disponibilità della prima sfida IA prima di collegare il PvP reale.
+- 1 gennaio: nuova proposta per Shop, costo pari al 60% della capienza al traguardo, quindi sei vittorie standard per livello. È alternativa alla proposta 20.000/25.000/30.000/35.000, non l'ha ancora sostituita.
+
+| Livello Shop Home | Dopo il boss | Capienza | Costo proposto (60%) |
+| --- | --- | ---: | ---: |
+| 2 | Fulmine | 25.000 | 15.000 |
+| 3 | Luce | 30.000 | 18.000 |
+| 4 | Metallo | 45.000 | 27.000 |
+| 5 | Fuoco | 60.000 | 36.000 |
+
+- L'autore vuole decidere i costi ora; i tempi dei miglioramenti verranno stabiliti in un secondo momento. Manteniamo i dieci secondi già confermati delle ricostruzioni iniziali.
+- Biblioteca: proposta già integra e gratuita, accessibile appena completata la scelta del primo mazzo, senza miglioramenti. Cripta con accesso per le 10 gemme rimane separata.
