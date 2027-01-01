@@ -237,6 +237,6 @@ Proposta da confermare: durante ogni miglioramento mantenere accessibili le funz
 
 ## 20. Villaggi elementali — ricostruzione delle centrali (1° gennaio, 22:50)
 
-**Confermato dall'autore:** la ricostruzione iniziale della centrale di ciascuna delle dieci città usa esclusivamente crediti normali, non crediti dell'elemento. La centrale avvia la produzione della valuta locale, distinta dai crediti normali. Proposta da confermare: costo uniforme di 2.000 crediti normali per la ricostruzione di ogni centrale; durata da definire. Prezzi e valuta dei successivi miglioramenti della centrale, costi degli altri edifici, capacità e produzione dei depositi da decidere separatamente.
+**Confermato dall'autore:** la ricostruzione iniziale della centrale di ciascuna delle dieci città usa esclusivamente crediti normali, non crediti dell'elemento. La centrale avvia la produzione della valuta locale, distinta dai crediti normali. Alle 22:51 l'autore ha fissato il costo uniforme di **20.000 crediti normali per la ricostruzione di ogni centrale**, sostituendo la proposta di 2.000. Questo equivale all'intera capienza iniziale e richiede gioco attivo per finanziare la prima centrale. Durata da definire. Prezzi e valuta dei successivi miglioramenti della centrale, costi degli altri edifici, capacità e produzione dei depositi da decidere separatamente.
 
 Non applicare ancora al gioco.
