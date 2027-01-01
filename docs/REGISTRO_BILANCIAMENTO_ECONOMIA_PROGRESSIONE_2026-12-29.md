@@ -459,3 +459,10 @@ Confermato dall'autore alle 00:06: evoluzioni sequenziali della macchina madre o
 | Epica → Leggendaria | 15.000 + 350 | 4 giorni | 7.500 + 175 | 2 giorni |
 
 Per i crediti normali delle altre città usare importi fissi delle colonne Deposito 2/3/4 (sezione 22) per la madre, dimezzarli per il supporto. Energia e tempi uniformi; ultimo miglioramento madre richiederebbe la quarta capienza energia. Mantenere la macchina utilizzabile nella rarità precedente durante il lavoro. **Prerequisiti confermati dall'autore alle 00:07:** Rara dopo il boss Luce, Epica dopo il boss Metallo, Leggendaria dopo il boss Fuoco e il boss dell'elemento della macchina, sempre con rarità immediatamente precedente posseduta e officina ricostruita. Criterio di un lavoro per officina, possesso/acquisizione e compatibilità con il cantiere edilizio da decidere. Non applicare ancora.
+
+
+## 38. Prismi — accelerazione e conversione (2 gennaio alle 00:19)
+
+Proposta dell'autore per la riduzione del tempo residuo di lavori: 20 Prismi per ora; equivalente un Prisma ogni 3 minuti. Esempi: 12 ore 240, 1 giorno 480, 2 giorni 960, 4 giorni 1.920, 8 giorni 3.840. Metodo di arrotondamento al Prisma intero sul tempo residuo da confermare.
+
+Proposta di conversione, da discutere: 1 Prisma ogni 100 crediti normali mancanti e 10 Prismi per unità mancante di credito elementale o energia elementale. Usare soltanto per coprire la parte mancante dell'acquisto/lavoro, mostrare preventivo e richiedere conferma esplicita, senza spese in caso di annullamento; non aggirare prerequisiti di sblocco o limiti del cantiere. Guadagni Prismi, offerte singole, premi boss/Elite e prezzi definitivi di conversione da decidere. In collaudo disponibilità Prismi illimitata resta distinta da risorse normali ed elementali reali. Non applicare ancora.
