@@ -418,9 +418,9 @@ Dare 10 crediti elementali alla prima vittoria contro uno sfidante o custode loc
 Solo registro: nessuna implementazione senza autorizzazione.
 
 
-## 34. Valutazione delle vittorie — decisione del 1° gennaio alle 23:54
+## 34. Valutazione delle vittorie — decisione aggiornata il 2 gennaio alle 00:30
 
-L'autore decide di accantonare per il momento il criterio delle tre stelle per vittoria. La sfida di campagna ha esito vinta/persa; la prima vittoria valida il completamento e assegna il premio completo definito nella sezione 33, senza alcun requisito di stelle. Non introdurre nuovi premi, ripetizioni o blocchi basati sulle stelle; eventuale nuovo sistema di valutazione da progettare in futuro. Non rimuovere o alterare adesso salvataggi o codice: decisione da integrare insieme alle altre quando autorizzato.
+L'autore aveva temporaneamente accantonato le tre stelle alle 23:54, ma alle 00:30 ha deciso il nuovo criterio: {0 stelle = sconfitta; 1 stella = qualsiasi vittoria con vita residua della madre inferiore al 25%; 2 stelle = vittoria con madre almeno al 25% e inferiore al 50%; 3 stelle = vittoria con madre almeno al 50%}. Usare la percentuale di HP residui della sola macchina madre rispetto ai propri HP massimi. La prima vittoria valida il completamento e assegna il premio completo definito nella sezione 33, senza requisito di raggiungere 2 o 3 stelle. Non introdurre nuovi premi, ripetizioni o blocchi basati sulle stelle senza decidere ulteriori criteri con l'autore. Non rimuovere o alterare adesso salvataggi o codice: decisione da integrare insieme alle altre quando autorizzato.
 
 
 ## 35. Limite dei cantieri per città — decisione del 1° gennaio alle 23:56
