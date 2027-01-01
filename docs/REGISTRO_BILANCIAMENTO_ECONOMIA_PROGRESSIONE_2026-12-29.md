@@ -244,9 +244,9 @@ Non applicare ancora al gioco.
 
 ## 21. Centrali — depositi interni e miglioramenti (1° gennaio, 22:56–22:59)
 
-**Confermato dall'autore:** aggiungere ciascuno dei depositi successivi richiede entrambe le valute: crediti normali e crediti del proprio elemento. Il primo deposito della centrale ricostruita ha capienza 100; ciascun nuovo deposito incrementa di 100 la capienza totale. Il costo elementale è pari al 25% della capienza precedente; il costo normale cresce di 5.000 per ogni aggiunta successiva. Questo è il criterio di riferimento delle centrali elementali.
+**Confermato dall'autore:** aggiungere ciascuno dei depositi successivi richiede entrambe le valute: crediti normali e risorsa del proprio elemento. Il primo deposito ha capienza 100; ciascun nuovo deposito incrementa di 100 la capienza totale della rispettiva risorsa. **Precisazione dell'autore alle 23:01:** questo stesso schema di costi e tempi va applicato a entrambe le serie di depositi di ogni centrale, quella dei crediti elementali e quella dell'energia elementale. Per ciascuna serie si impiegano i crediti normali più la risorsa locale corrispondente al deposito (crediti elementali oppure energia elementale). Il costo elementale è pari al 25% della capienza precedente; il costo normale cresce di 5.000 per ogni aggiunta successiva. Questo è il criterio di riferimento delle centrali elementali.
 
-| Deposito nuovo | Capienza totale prima → dopo | Crediti normali | Crediti dell'elemento | Durata |
+| Deposito nuovo (ciascuna serie) | Capienza della rispettiva risorsa prima → dopo | Crediti normali | Crediti o energia dell'elemento | Durata |
 | --- | --- | ---: | ---: | --- |
 | 2 | 100 → 200 | 5.000 | 25 | 1 giorno |
 | 3 | 200 → 300 | 10.000 | 50 | 2 giorni |
