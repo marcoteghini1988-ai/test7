@@ -340,3 +340,19 @@ Alle 23:29 l'autore ha confermato esplicitamente l'ultima fascia da cinque carte
 | Leggendaria | 300 |
 
 Proposta: mostrare il mirato Comune solo dopo lo sblocco delle rare, poiché prima il pacchetto standard contiene già cinque comuni. Gli altri mirati disponibili al corrispondente traguardo di rarità. **Decisione alle 23:33:** il pacchetto progressivo costa la metà del mirato della rarità massima sbloccata, tranne la fascia Comune che rimane 50. Prezzi fissi confermati in crediti elementali: Comune 50 (5 C), Rara 50 (3 C + 2 R), Epica 100 (1 C + 2 R + 2 E), Leggendaria 150 (1 R + 2 E + 2 L). Prezzi e applicazione Home ancora da definire. Non applicare ancora.
+
+
+## 31. Shop Home — carte di elementi misti (1° gennaio, 23:34–23:35)
+
+**Confermato dall'autore:** lo Shop Home vende carte di elementi misti (non vincolate all'elemento di una città), utilizzando crediti normali per pacchetti e mazzi. Negli Shop dei villaggi si usano crediti elementali per carte dell'elemento locale. Le offerte di singole Epiche/Leggendarie si acquistano in Prismi in entrambi i tipi di Shop. Lo sblocco delle rarità resta legato al livello corrispondente; escludere sempre le carte esclusive dell'esplorazione.
+
+Proposta di prezzi Home, non ancora confermata: applicare la stessa composizione progressiva da cinque carte della sezione 29 e affiancare pacchetti mirati per rarità, ma in entrambi gli elementi possono essere misti.
+
+| Rarità massima o mirata | Progressivo (crediti normali) | Mirato (crediti normali) |
+| --- | ---: | ---: |
+| Comune | 500 | 500 |
+| Rara | 500 | 1.000 |
+| Epica | 1.250 | 2.500 |
+| Leggendaria | 2.500 | 5.000 |
+
+Prezzi dei mazzi Home ancora da decidere; un primo mazzo è ottenuto nella guida iniziale. Nessuna modifica runtime.
