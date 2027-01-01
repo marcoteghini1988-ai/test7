@@ -118,3 +118,14 @@ https://creativecommons.org/publicdomain/zero/1.0/
 The character customization, garments, hair, textures, rig, and eight action
 cycles were authored for Eclissi Stellare. Earlier asset notices remain because
 those assets may still be present elsewhere in the game bundle.
+
+========================================================================
+
+ACCAD / The Ohio State University — Open Motion Project
+Source: https://accad.osu.edu/research/motion-lab/mocap-system-and-data
+Motion: Female1_B02_WalkToStand.bvh, frames 25–65.
+Licensed under Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+Adaptation: retargeted to the original game character, trimmed to a walk
+cycle, interpolated and rendered as game sprites. Root movement retained
+from the performer; small contact corrections compensate rig proportions.

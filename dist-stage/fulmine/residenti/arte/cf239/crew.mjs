@@ -1,7 +1,7 @@
 /** Authored Meshy 3D rig, original baked motion, native deposit paths. No cart. */
 const base=new URL('./',import.meta.url),clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 const W=240,H=320,AX=120,AY=300,FLOOR=.148,UPPER=.074;
-const WALK_SPEED=.70;
+const WALK_SPEED=1;
 const make=(d,t,c)=>Object.assign(d.createElement(t),{className:c});
 const style=(n,o)=>Object.assign(n.style,o);
 let textures;
@@ -69,7 +69,7 @@ export function mountCrew({dialog,pane,seen,markSeen}){
  function spriteUnit(zone){let b=pane.getBoundingClientRect();return b.height/b.width*(zone==='upper'?UPPER:FLOOR)*H/(293*240);}
  function walk(to,clip,from=p){
    let dist=Math.abs(to.x-from.x),track=motion[clip],unit=spriteUnit(from.zone),full=track.stridePx*unit,best=null;
-   const suffixes=['','Quarter','Short','55','62','68','75','88'];
+   const suffixes=['','Quarter','37','Short','55','62','68','75','88','94'];
    for(let n=0;n<=Math.ceil(dist/full)+1;n++)for(const suffix of suffixes){
      if(!n&&!suffix)continue;let partial=suffix?motion[clip+suffix].stridePx*unit:0;
      let distance=n*full+partial,error=Math.abs(dist/distance-1);
@@ -156,7 +156,7 @@ export function mountCrew({dialog,pane,seen,markSeen}){
  }
  function start(){if(!active||!ready||dead)return;host.hidden=false;rail.hidden=false;introPending=!seen?.();openOnce=true;entrance();prepare({clip:'west'});syncPartial(state());paint({clip:'west'},0);last=null;if(!raf)raf=win.requestAnimationFrame(tick);}
  let observer=new MutationObserver(()=>{if(active&&ready)syncPartial(state());});observer.observe(pane,{attributes:true,attributeFilter:['data-miglioramento','data-in-lavorazione','data-caricamento','data-cf75-progress']});
- const loaded=Promise.all([assets().then(async a=>{await Promise.all(['west','idleBack'].map(k=>loadTrack(a,k)));return a;}),rail.decode(),partial.decode()]).then(([a])=>{if(dead)return;motion=a;ready=true;pane.dataset.r239Ready='true';pane.dataset.r247Ready='true';pane.dataset.r239Model='Meshy-7.5-rig-78-bones-weight-transfer-72fps';start();}).catch(e=>{pane.dataset.r247Error=String(e);console.error('Tecnico Meshy',e);});
+ const loaded=Promise.all([assets().then(async a=>{await Promise.all(['west','idleBack'].map(k=>loadTrack(a,k)));return a;}),rail.decode(),partial.decode()]).then(([a])=>{if(dead)return;motion=a;ready=true;pane.dataset.r239Ready='true';pane.dataset.r247Ready='true';pane.dataset.r239Model='ACCAD-female-mocap-native-72fps';start();}).catch(e=>{pane.dataset.r247Error=String(e);console.error('Tecnico Meshy',e);});
  return{update(on){if(dead||active===on)return;active=on;if(on)start();else{silence();host.hidden=true;rail.hidden=true;partial.style.display='none';win.cancelAnimationFrame(raf);raf=0;last=null;}},dispose(){dead=true;win.cancelAnimationFrame(raf);observer.disconnect();ro?.disconnect();host.remove();rail.remove();partial.remove();bubble.remove();if(motion){trimTracks(motion,[]);imgCache.clear();}delete pane.dataset.r247Ready;delete pane.dataset.r239Ready;},whenReady:()=>loaded};
 }
 
