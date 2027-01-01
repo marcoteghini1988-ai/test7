@@ -257,7 +257,7 @@ Ogni miglioramento richiede il deposito precedente già completato. **Decisione 
 
 ## 22. Centrali elementali — prezzi fissi per città (1° gennaio, 23:04)
 
-L'autore chiede esplicitamente valori fissi, non percentuali ricalcolate in gioco. Calcolati rispetto alla capienza prevista all'ingresso nella città lungo il percorso canonico; il giocatore può visitarne altre prima ma ciò non cambia il prezzo e non introduce blocchi sulla mappa. Per ogni città si applica ai depositi di crediti elementali e ai depositi di energia elementale la stessa riga.
+L'autore chiede esplicitamente valori fissi, non percentuali ricalcolate in gioco. Gli importi della tabella sono stati approvati alle 23:05. Calcolati rispetto alla capienza prevista all'ingresso nella città lungo il percorso canonico; il giocatore può visitarne altre prima ma ciò non cambia il prezzo e non introduce blocchi sulla mappa. Per ogni città si applica ai depositi di crediti elementali e ai depositi di energia elementale la stessa riga.
 
 | Città | Capienza di riferimento (solo riferimento di design) | Ricostruzione centrale (12 h) | Deposito 2 (1 g) | Deposito 3 (2 g) | Deposito 4 (4 g) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -273,3 +273,8 @@ L'autore chiede esplicitamente valori fissi, non percentuali ricalcolate in gioc
 | Gravità | 65.000 | 16.250 | 16.250 | 32.500 | 48.750 |
 
 Gli importi sono in crediti normali. La ricostruzione richiede soltanto crediti normali; ai depositi 2, 3 e 4 si aggiungono rispettivamente 25, 50, 75 della risorsa propria del deposito. Rimangono capienza +100 per deposito, entrambe le categorie, un tecnico e un solo miglioramento in corso per centrale. Tempi identici in tutte le città. Nessun parametro è stato applicato al gioco.
+
+
+## 23. Edifici dei custodi — ricostruzione (1° gennaio, 23:07–23:09)
+
+Costo di ricostruzione uniforme in tutte le dieci città: **25 crediti del proprio elemento e 1 giorno di lavoro**. Non richiede crediti normali né energia dell'elemento. È una tappa obbligatoria di campagna, pertanto l'autore vuole mantenere un tempo significativo ma non eccessivo. Il costo è un quarto della capacità del primo deposito dei crediti elementali. Accesso dopo completamento della ricostruzione; eventuali ulteriori criteri di campagna da definire. Non modificare ancora il gioco.
