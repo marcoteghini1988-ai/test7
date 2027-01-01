@@ -484,3 +484,8 @@ Esempio aggiornato alle 00:24 con la correzione a 3 Prismi per unità locale: Sh
 | 7.000 | 49,99 € |
 
 **Approvato dall'autore come listino futuro da conservare alle 00:25, non da implementare ora.** Nessun acquisto in denaro reale al lancio: i Prismi si guadagnano gratuitamente giocando. Convenienza crescente per quantità acquistate quando e se l'autore richiederà la monetizzazione. Verificare in futuro tutti i criteri economici, regole store, prezzi e ricompense prima dell'eventuale implementazione commerciale.
+
+
+## 40. Bauli con crediti normali — proposta del 2 gennaio alle 00:26
+
+Premio fisso una tantum per ciascun baule esplicitamente destinato ai crediti normali, proposto pari al premio di prima vittoria di uno sfidante della città (sezione 33): Fulmine 2.000, Luce 2.500, Acqua 3.000, Ombra 3.500, Metallo 4.000, Ghiaccio 4.500, Vento 5.000, Fuoco 5.500, Terra 6.000, Gravità 6.500. Non sostituire i bauli a lettere, frammenti, pacchetti o Prismi già decisi; nessuna duplicazione del premio al ritorno nel luogo. Importi da confermare e quantità/posizioni dei bauli da verificare prima dell'integrazione. Non applicare ancora.
