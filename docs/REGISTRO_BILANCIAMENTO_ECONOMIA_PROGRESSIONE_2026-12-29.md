@@ -325,7 +325,7 @@ L'autore decide di sostituire la vendita ordinaria delle singole con offerte di 
 | Epica | 1 | 2 | 2 | 0 | 5 |
 | Leggendaria | 0 | 1 | 2 | 2 | 5 |
 
-Alle 23:29 l'autore ha confermato esplicitamente l'ultima fascia da cinque carte: 1 rara, 2 epiche, 2 leggendarie. La precedente composizione a sei carte è scartata. Esatti costi e applicazione alla Home da definire; al pacchetto standard si affiancano i pacchetti mirati più costosi della sezione 30; non vendere le esclusive dell'esplorazione nei pacchetti. Nessuna modifica runtime.
+Alle 23:29 l'autore ha confermato esplicitamente l'ultima fascia da cinque carte: 1 rara, 2 epiche, 2 leggendarie. La precedente composizione a sei carte è scartata. Costi elementali stabiliti nella sezione 30; applicazione e prezzi Home da definire. Al pacchetto standard si affiancano i pacchetti mirati più costosi della sezione 30; non vendere le esclusive dell'esplorazione nei pacchetti. Nessuna modifica runtime.
 
 
 ## 30. Pacchetti mirati per rarità — Shop elementali (1° gennaio alle 23:32)
@@ -339,4 +339,4 @@ Alle 23:29 l'autore ha confermato esplicitamente l'ultima fascia da cinque carte
 | Epica | 200 |
 | Leggendaria | 300 |
 
-Proposta: mostrare il mirato Comune solo dopo lo sblocco delle rare, poiché prima il pacchetto standard contiene già cinque comuni. Gli altri mirati disponibili al corrispondente traguardo di rarità. Prezzi Home e costo del pacchetto progressivo non ancora decisi. Non applicare ancora.
+Proposta: mostrare il mirato Comune solo dopo lo sblocco delle rare, poiché prima il pacchetto standard contiene già cinque comuni. Gli altri mirati disponibili al corrispondente traguardo di rarità. **Decisione alle 23:33:** il pacchetto progressivo costa la metà del mirato della rarità massima sbloccata, tranne la fascia Comune che rimane 50. Prezzi fissi confermati in crediti elementali: Comune 50 (5 C), Rara 50 (3 C + 2 R), Epica 100 (1 C + 2 R + 2 E), Leggendaria 150 (1 R + 2 E + 2 L). Prezzi e applicazione Home ancora da definire. Non applicare ancora.
