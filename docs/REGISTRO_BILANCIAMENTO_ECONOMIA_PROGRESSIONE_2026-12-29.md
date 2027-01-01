@@ -297,3 +297,8 @@ I costi confermati di L3 e L4 richiedono rispettivamente almeno 200 e 300 di cap
 ## 25. Prerequisiti dei depositi — decisione confermata il 1° gennaio alle 23:17
 
 L'autore respinge la proposta di subordinare i depositi alla sconfitta di custodi o boss. **Tutti i miglioramenti dei depositi sono disponibili fin dalla ricostruzione della centrale**, rispettando solo il completamento del deposito precedente della stessa serie, i costi e tempi fissi delle sezioni 21–22 e il limite di un solo tecnico/lavoro per centrale. Vale sia per crediti elementali sia per energia elementale, in tutte le dieci città. Nessun requisito di sconfitta degli sfidanti, del boss locale o di livello giocatore per i depositi; nessun blocco di navigazione mappa. Motivazione: permettere al giocatore di preparare la capienza e accumulare le risorse prima degli sblocchi di rarità dello Shop. Non applicare ancora al gioco.
+
+
+## 26. Mazzi degli Shop elementali — valuta confermata, prezzi proposti (1° gennaio, 23:18)
+
+**Valuta confermata dall'autore:** i mazzi venduti nei villaggi si acquistano con crediti del rispettivo elemento, non crediti normali. Proposta da confermare: Comune 50, Raro 100, Epico 200, Leggendario 350 crediti elementali. La fascia leggendaria richiede almeno la capienza del quarto deposito (400). Proposta di design: mazzi giocabili e bilanciati per fascia di rarità, non 40 carte della stessa rarità; composizione, prezzi dei pacchetti e delle singole da definire. Non applicare ancora.
