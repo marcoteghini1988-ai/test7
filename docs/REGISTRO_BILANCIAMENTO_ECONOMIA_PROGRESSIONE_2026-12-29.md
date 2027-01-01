@@ -358,9 +358,9 @@ Applicare la stessa composizione progressiva da cinque carte della sezione 29 e 
 Verifica del criterio: 30.000 + 30.000 + 10.000 = 70.000. Prezzi dei mazzi Home ancora da decidere; un primo mazzo è ottenuto nella guida iniziale. Nessuna modifica runtime.
 
 
-## 32. Restanti edifici dei villaggi — proposta del 1° gennaio, 23:40
+## 32. Restanti edifici dei villaggi — confermati il 1° gennaio, 23:42
 
-Proposta da confermare (costi elementali e normali distinti, importi normali fissi per città dalla tabella sezione 22, non variazioni runtime):
+**Confermato dall'autore alle 23:42:** applicare costi e tempi della tabella a tutte e dieci le città. Costi elementali e normali distinti, importi normali fissi per città dalla tabella sezione 22 (colonne Deposito 2 e Deposito 3 secondo edificio), senza variazioni runtime:
 
 | Edificio | Crediti normali (riferimento) | Risorsa locale | Tempo |
 | --- | --- | --- | --- |
@@ -369,4 +369,4 @@ Proposta da confermare (costi elementali e normali distinti, importi normali fis
 | Officina delle macchine | Colonna Deposito 2 (Fulmine 5.000) | 25 energia elementale | 1 giorno |
 | Arena locale, ricostruzione dopo il boss | Colonna Deposito 3 (Fulmine 10.000) | 50 crediti elementali | 1 giorno |
 
-Shop locali: proposta tempi 12 ore alla ricostruzione L1 e 1/2/4 giorni per L2/L3/L4. Non ancora confermati; costi e prerequisiti Shop già approvati nella sezione 24. Non applicare ancora al gioco.
+Shop locali: tempi 12 ore alla ricostruzione L1 e 1/2/4 giorni per L2/L3/L4, confermati insieme agli altri tempi alle 23:42; costi e prerequisiti Shop già approvati nella sezione 24. Non applicare ancora al gioco.
