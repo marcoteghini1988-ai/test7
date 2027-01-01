@@ -421,3 +421,8 @@ Solo registro: nessuna implementazione senza autorizzazione.
 ## 34. Valutazione delle vittorie — decisione del 1° gennaio alle 23:54
 
 L'autore decide di accantonare per il momento il criterio delle tre stelle per vittoria. La sfida di campagna ha esito vinta/persa; la prima vittoria valida il completamento e assegna il premio completo definito nella sezione 33, senza alcun requisito di stelle. Non introdurre nuovi premi, ripetizioni o blocchi basati sulle stelle; eventuale nuovo sistema di valutazione da progettare in futuro. Non rimuovere o alterare adesso salvataggi o codice: decisione da integrare insieme alle altre quando autorizzato.
+
+
+## 35. Limite dei cantieri per città — decisione del 1° gennaio alle 23:56
+
+**Confermato dall'autore:** un solo edificio in miglioramento contemporaneamente per ciascuna città; città differenti hanno lavori indipendenti. Proposta di applicazione coerente da confermare: il medesimo slot di cantiere comprende ricostruzioni, miglioramenti e aggiunte dei depositi interni della centrale, così da impedire lavori edilizi paralleli nella stessa città. Anche Home dispone di uno slot separato. Non estendere il limite alle evoluzioni/miglioramenti delle macchine nell'officina prima di stabilire il relativo sistema. Non applicare ancora.
