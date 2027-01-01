@@ -284,11 +284,16 @@ Gli importi sono in crediti normali. La ricostruzione richiede soltanto crediti 
 
 **Progressione confermata dall'autore:** quattro livelli, sblocchi di rarità in base ai traguardi della campagna e al completamento del livello precedente; non serve migliorare preventivamente lo Shop Home. Le carte vendute appartengono all'elemento della città.
 
-| Livello | Prerequisito | Rarità sbloccata | Costi proposti (NON ancora confermati) |
+| Livello | Prerequisito | Rarità sbloccata | Costi confermati il 1° gennaio alle 23:14 |
 | --- | --- | --- | --- |
 | 1 | Ricostruzione dello Shop locale | Comune | 25 crediti elementali + importo fisso normale della ricostruzione/Deposito 2, tabella sezione 22 |
 | 2 | L1 completato e boss Luce sconfitto | Rara | 50 crediti elementali + importo fisso normale Deposito 2 |
 | 3 | L2 completato e boss Metallo sconfitto | Epica | 125 crediti elementali + importo fisso normale Deposito 3 |
 | 4 | L3 completato, boss Fuoco e boss della città dello Shop sconfitti | Leggendaria | 250 crediti elementali + importo fisso normale Deposito 4 |
 
-I costi proposti di L3 e L4 richiedono rispettivamente almeno 200 e 300 di capacità dei crediti elementali. Esempio Fulmine: costi normali 5.000 / 5.000 / 10.000 / 15.000, oltre ai crediti elementali sopra; per le altre città utilizzare l'importo fisso corrispondente della tabella precedente. Ogni miglioramento aggiunge un dettaglio strutturale visibile allo Shop. Durate, costi dei pacchetti e prezzi singole/mazzi da definire; non applicare al gioco.
+I costi confermati di L3 e L4 richiedono rispettivamente almeno 200 e 300 di capacità dei crediti elementali. Esempio Fulmine: costi normali 5.000 / 5.000 / 10.000 / 15.000, oltre ai crediti elementali sopra; per le altre città utilizzare l'importo fisso corrispondente della tabella precedente. Ogni miglioramento aggiunge un dettaglio strutturale visibile allo Shop. Durate, costi dei pacchetti e prezzi singole/mazzi da definire; non applicare al gioco.
+
+
+## 25. Prerequisiti dei depositi — proposta del 1° gennaio alle 23:14
+
+Proposta non ancora approvata: deposito 1 al completamento della ricostruzione centrale; deposito 2 dopo tre sfidanti locali unici sconfitti; deposito 3 dopo sei; deposito 4 dopo il boss della relativa città sconfitto. Stesso criterio per entrambe le categorie di risorse, mantenendo ordine di costruzione, costi e tempi delle sezioni 21–22 e il solo tecnico per centrale. Non aggiungere blocchi di navigazione della mappa. Attendere la conferma prima di trasformare in requisito definitivo.
