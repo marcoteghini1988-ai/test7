@@ -146,7 +146,7 @@ L'autore chiede di conservare, oltre ai costi, **tutti i prerequisiti** per cias
 | Arena 3 | Boss Acqua sconfitto, Arena 2 completata | 17.500 crediti / durata da definire | PvP Arene + Sfida del Giorno | Confermato |
 | Arena 4 | Boss Fuoco sconfitto, Arena 3 completata, tutte le meccaniche necessarie introdotte | 30.000 crediti / durata da definire | PvP Elite | Criterio confermato |
 | Shop 2–5 | Boss specifici indicati nella sezione 2 e livello precedente completato | 15.000 / 18.000 / 27.000 / 36.000 crediti; durate da definire | Banco scambi e rarità secondo sequenza da definire definitivamente | Costi e criterio confermati, non applicare |
-| Biblioteca | Proposta: accessibile dopo scelta del primo mazzo, già integra | Da confermare | Scoperta della collezione | Proposta |
+| Biblioteca | Proposta: accessibile dopo scelta del primo mazzo, già integra; singoli album sbloccati inserendo le conoscenze donate dai collezionisti | Nessun prezzo per le conoscenze; costo edificio da confermare | Scoperta progressiva delle categorie di carte | Meccanica album confermata; accesso iniziale e collocazioni da definire |
 | Cripta | Porta accessibile solo con 10 gemme; ordine 1–10 delle macchine determinato da indizi | Costi/tempi di eventuali interventi da definire | Porta nascosta dopo sequenza corretta | Requisito gemme e sequenza confermati |
 
 ### Città degli elementi
@@ -197,3 +197,10 @@ Proposta separata, non confermata: premi normali delle sfide IA ripetibili facil
 
 - L'autore vuole decidere i costi ora; i tempi dei miglioramenti verranno stabiliti in un secondo momento. Manteniamo i dieci secondi già confermati delle ricostruzioni iniziali.
 - Biblioteca: proposta già integra e gratuita, accessibile appena completata la scelta del primo mazzo, senza miglioramenti. Cripta con accesso per le 10 gemme rimane separata.
+
+
+## 17. Biblioteca — scoperta degli album attraverso i collezionisti (1° gennaio, 22:24)
+
+**Criterio confermato dall'autore:** sostituire l'idea delle chiavi degli album con personaggi collezionisti incontrati durante la campagna. Ognuno condivide la conoscenza di una categoria di carte. Esempio di dialogo stabilito dall'autore: «Questa è la mia conoscenza delle carte Robot Attack. Inseriscila nella Biblioteca per conoscerle tutte.» La stessa meccanica vale per le altre categorie di album.
+
+Il giocatore porta la conoscenza ricevuta in Biblioteca e la inserisce per aprire definitivamente il rispettivo album. Il catalogo permette di conoscere anche le carte non possedute, ma non le assegna al giocatore. La scoperta degli album è distinta dal possesso e dall'utilizzo delle carte, e dalle chiavi della condivisione dei bauli. Da definire: esatta distribuzione dei collezionisti fra le città e i traguardi, rappresentazione dell'oggetto/conoscenza e presentazione degli album prima dello sblocco. Non implementare ancora; registrazione di design per la futura integrazione.
