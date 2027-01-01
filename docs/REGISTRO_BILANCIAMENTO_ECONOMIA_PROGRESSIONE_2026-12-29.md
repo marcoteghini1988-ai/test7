@@ -278,3 +278,17 @@ Gli importi sono in crediti normali. La ricostruzione richiede soltanto crediti 
 ## 23. Edifici dei custodi — ricostruzione (1° gennaio, 23:07–23:09)
 
 **Correzione dell'autore alle 23:10:** costo di ricostruzione composto da **25 crediti del proprio elemento + crediti normali fissi della città (colonna Deposito 2 della sezione 22)**, calcolati come riferimento di progettazione al 25% della capienza prevista, non percentuale dinamica. Quindi Fulmine 5.000, Luce 6.250, Acqua 7.500, Ombra 8.750, Metallo 10.000, Ghiaccio 11.250, Vento 12.500, Fuoco 13.750, Terra 15.000, Gravità 16.250, sempre più 25 crediti del rispettivo elemento. Tempo uniforme 1 giorno. Nessuna energia richiesta. La proposta precedente di soli crediti elementali è superata. È una tappa obbligatoria di campagna, pertanto l'autore vuole mantenere un tempo significativo ma non eccessivo. Il costo è un quarto della capacità del primo deposito dei crediti elementali. Accesso dopo completamento della ricostruzione; eventuali ulteriori criteri di campagna da definire. Non modificare ancora il gioco.
+
+
+## 24. Shop dei villaggi elementali — livelli e prerequisiti (1° gennaio, 23:11–23:13)
+
+**Progressione confermata dall'autore:** quattro livelli, sblocchi di rarità in base ai traguardi della campagna e al completamento del livello precedente; non serve migliorare preventivamente lo Shop Home. Le carte vendute appartengono all'elemento della città.
+
+| Livello | Prerequisito | Rarità sbloccata | Costi proposti (NON ancora confermati) |
+| --- | --- | --- | --- |
+| 1 | Ricostruzione dello Shop locale | Comune | 25 crediti elementali + importo fisso normale della ricostruzione/Deposito 2, tabella sezione 22 |
+| 2 | L1 completato e boss Luce sconfitto | Rara | 50 crediti elementali + importo fisso normale Deposito 2 |
+| 3 | L2 completato e boss Metallo sconfitto | Epica | 125 crediti elementali + importo fisso normale Deposito 3 |
+| 4 | L3 completato, boss Fuoco e boss della città dello Shop sconfitti | Leggendaria | 250 crediti elementali + importo fisso normale Deposito 4 |
+
+I costi proposti di L3 e L4 richiedono rispettivamente almeno 200 e 300 di capacità dei crediti elementali. Esempio Fulmine: costi normali 5.000 / 5.000 / 10.000 / 15.000, oltre ai crediti elementali sopra; per le altre città utilizzare l'importo fisso corrispondente della tabella precedente. Ogni miglioramento aggiunge un dettaglio strutturale visibile allo Shop. Durate, costi dei pacchetti e prezzi singole/mazzi da definire; non applicare al gioco.
