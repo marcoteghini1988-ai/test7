@@ -463,9 +463,24 @@ Per i crediti normali delle altre città usare importi fissi delle colonne Depos
 
 ## 38. Prismi — accelerazione e conversione (2 gennaio alle 00:19)
 
-Proposta dell'autore per la riduzione del tempo residuo di lavori: 20 Prismi per ora; equivalente un Prisma ogni 3 minuti. Esempi: 12 ore 240, 1 giorno 480, 2 giorni 960, 4 giorni 1.920, 8 giorni 3.840. Metodo di arrotondamento al Prisma intero sul tempo residuo da confermare.
+Criterio dell'autore per la riduzione del tempo residuo di lavori: 20 Prismi per ora; equivalente un Prisma ogni 3 minuti. Esempi: 12 ore 240, 1 giorno 480, 2 giorni 960, 4 giorni 1.920, 8 giorni 3.840. Metodo di arrotondamento al Prisma intero sul tempo residuo da confermare.
 
-Proposta di conversione, da discutere: 1 Prisma ogni 100 crediti normali mancanti e 10 Prismi per unità mancante di credito elementale o energia elementale. Usare soltanto per coprire la parte mancante dell'acquisto/lavoro, mostrare preventivo e richiedere conferma esplicita, senza spese in caso di annullamento; non aggirare prerequisiti di sblocco o limiti del cantiere. Guadagni Prismi, offerte singole, premi boss/Elite e prezzi definitivi di conversione da decidere. In collaudo disponibilità Prismi illimitata resta distinta da risorse normali ed elementali reali. Non applicare ancora.
+Conversione in discussione: 1 Prisma ogni 100 crediti normali mancanti. **Correzione confermata dall'autore alle 00:24:** 3 Prismi per unità mancante di credito elementale o energia elementale; le proposte precedenti di 10 e 2 sono superate. Usare soltanto per coprire la parte mancante dell'acquisto/lavoro, mostrare preventivo e richiedere conferma esplicita, senza spese in caso di annullamento; non aggirare prerequisiti di sblocco o limiti del cantiere. Guadagni Prismi, offerte singole, premi boss/Elite e prezzi definitivi di conversione da decidere. In collaudo disponibilità Prismi illimitata resta distinta da risorse normali ed elementali reali. Non applicare ancora.
 
 
-Esempio richiesto alle 00:21, con i tassi ancora in valutazione: Shop Fulmine L3→L4, risorse entrambe a zero. 15.000 crediti normali = 150 Prismi; 250 crediti Fulmine = 2.500 Prismi; tempo di 4 giorni = 1.920 Prismi. Totale solo risorse 2.650, totale con completamento immediato 4.570 Prismi. L1→L4 già ricostruito, coprendo tutte le risorse mancanti a ogni miglioramento e accelerando l'intero tempo, costo ipotetico 7.910 Prismi (300 per crediti normali, 4.250 per crediti Fulmine, 3.360 per 7 giorni di lavori). Esempi di verifica, non decisione definitiva dei tassi.
+Esempio storico richiesto alle 00:21, con il tasso elementale precedente di 10 (superato): Shop Fulmine L3→L4, risorse entrambe a zero. 15.000 crediti normali = 150 Prismi; 250 crediti Fulmine = 2.500 Prismi; tempo di 4 giorni = 1.920 Prismi. Totale solo risorse 2.650, totale con completamento immediato 4.570 Prismi. L1→L4 già ricostruito, coprendo tutte le risorse mancanti a ogni miglioramento e accelerando l'intero tempo, costo ipotetico 7.910 Prismi (300 per crediti normali, 4.250 per crediti Fulmine, 3.360 per 7 giorni di lavori). Esempi di verifica, non decisione definitiva dei tassi.
+
+
+Esempio aggiornato alle 00:24 con la correzione a 3 Prismi per unità locale: Shop Fulmine L3→L4, tutti i crediti normali e Fulmine mancanti: 150 + 750 = 900 Prismi di risorse; 1.920 per saltare 4 giorni; totale 2.820. L1→L4 già ricostruito: 300 + 1.275 + 3.360 = 4.935 Prismi. L'eventuale monetizzazione in euro resta una discussione futura, non un'attivazione.
+
+## 39. Pacchetti Prismi in euro — proposta ipotetica del 2 gennaio alle 00:24
+
+| Quantità Prismi | Prezzo proposto EUR |
+| ---: | ---: |
+| 100 | 0,99 € |
+| 550 | 4,99 € |
+| 1.200 | 9,99 € |
+| 2.600 | 19,99 € |
+| 7.000 | 49,99 € |
+
+Proposta non ancora approvata. Convenienza crescente per quantità acquistate; conservare una via di guadagno dei Prismi con gioco gratuito e non attivare pagamenti/monetizzazione adesso. Verificare in futuro tutti i criteri economici, regole store, prezzi e ricompense prima dell'eventuale implementazione commerciale.
