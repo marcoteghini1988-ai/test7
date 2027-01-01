@@ -446,3 +446,16 @@ Il costo normale per città equivale a 26 volte l'importo del Deposito 2 nella t
 ### Stima temporale combinata del 2 gennaio, 00:00
 
 Scenario illustrativo con una promozione ogni sette giorni, ricompense delle leghe della sezione 33, ritmi di vittorie costanti, nessuna ulteriore spesa o eccedenza perduta. Le entrate PvP crescono per lega; i cantieri si sovrappongono fra città. Calcolo esatto dei soli giorni per finanziare il residuo edilizio di 2.356.500: 92,33 giorni a 5 vittorie/giorno (arrotondato 93), 58,26 a 10 (59), 44,70 a 15 (45). Ipotesi illustrativa di affrontare/avviare una nuova città circa ogni 3–4 giorni mantenendo lavori sulle precedenti; intervalli di pianificazione (non simulazione di ogni singola ricostruzione e non durata garantita): circa 100–110 giorni con 5 vittorie/giorno, 65–80 con 10, 60–70 con 15. Il completamento degli edifici di un giocatore attivo potrebbe ricadere intorno a 2–3 mesi; da verificare poi con una simulazione reale che includa budget, sblocchi, consumi, produzione, sconfitte, promozioni non garantite, premio/capienza, macchine e collezione di carte. Non applicare come parametro del gioco.
+
+
+## 37. Miglioramento delle macchine — proposta iniziale, 2 gennaio alle 00:04
+
+Proposta da discutere: evoluzioni sequenziali della macchina madre o del supporto presso l'officina del proprio elemento, costi in crediti normali fissi più energia elementale. Madre più costosa del supporto. Esempio Fulmine:
+
+| Evoluzione | Madre: crediti normali + energia | Tempo Madre | Supporto: crediti normali + energia | Tempo Supporto |
+| --- | --- | --- | --- | --- |
+| Comune → Rara | 5.000 + 50 | 1 giorno | 2.500 + 25 | 12 ore |
+| Rara → Epica | 10.000 + 150 | 2 giorni | 5.000 + 75 | 1 giorno |
+| Epica → Leggendaria | 15.000 + 350 | 4 giorni | 7.500 + 175 | 2 giorni |
+
+Proposta di proporzione dei crediti normali per altre città: usare importi fissi delle colonne Deposito 2/3/4 (sezione 22) per la madre, dimezzarli per il supporto. Energia e tempi uniformi; ultimo miglioramento madre richiederebbe la quarta capienza energia. Proposta: la macchina rimane utilizzabile nella rarità precedente durante il lavoro. Prerequisiti, possesso, criterio di un lavoro per officina e compatibilità con il cantiere edilizio da decidere; valori non confermati e non applicati.
