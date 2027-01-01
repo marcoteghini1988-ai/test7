@@ -346,7 +346,7 @@ Proposta: mostrare il mirato Comune solo dopo lo sblocco delle rare, poiché pri
 
 **Confermato dall'autore:** lo Shop Home vende carte di elementi misti (non vincolate all'elemento di una città), utilizzando crediti normali per pacchetti e mazzi. Negli Shop dei villaggi si usano crediti elementali per carte dell'elemento locale. Le offerte di singole Epiche/Leggendarie si acquistano in Prismi in entrambi i tipi di Shop. Lo sblocco delle rarità resta legato al livello corrispondente; escludere sempre le carte esclusive dell'esplorazione.
 
-Applicare la stessa composizione progressiva da cinque carte della sezione 29 e affiancare pacchetti mirati per rarità, entrambi con elementi misti. **Criterio dell'autore alle 23:39:** con la capienza finale di 70.000 crediti, il giocatore deve poter acquistare due pacchetti mirati Leggendari e uno Comune. I prezzi precedenti (500–5.000) risultano troppo convenienti e sono superati. Nuova proposta fissa, da confermare:
+Applicare la stessa composizione progressiva da cinque carte della sezione 29 e affiancare pacchetti mirati per rarità, entrambi con elementi misti. **Criterio dell'autore alle 23:39:** con la capienza finale di 70.000 crediti, il giocatore deve poter acquistare due pacchetti mirati Leggendari e uno Comune. I prezzi precedenti (500–5.000) risultano troppo convenienti e sono superati. Importi fissi confermati dall'autore alle 23:40:
 
 | Rarità massima o mirata | Progressivo (crediti normali) | Mirato (crediti normali) |
 | --- | ---: | ---: |
@@ -356,3 +356,17 @@ Applicare la stessa composizione progressiva da cinque carte della sezione 29 e 
 | Leggendaria | 15.000 | 30.000 |
 
 Verifica del criterio: 30.000 + 30.000 + 10.000 = 70.000. Prezzi dei mazzi Home ancora da decidere; un primo mazzo è ottenuto nella guida iniziale. Nessuna modifica runtime.
+
+
+## 32. Restanti edifici dei villaggi — proposta del 1° gennaio, 23:40
+
+Proposta da confermare (costi elementali e normali distinti, importi normali fissi per città dalla tabella sezione 22, non variazioni runtime):
+
+| Edificio | Crediti normali (riferimento) | Risorsa locale | Tempo |
+| --- | --- | --- | --- |
+| Quattro serrature | Colonna Deposito 2 (Fulmine 5.000) | 25 crediti elementali | 1 giorno |
+| Bauli e frammento | Colonna Deposito 2 (Fulmine 5.000) | 25 crediti elementali | 1 giorno |
+| Officina delle macchine | Colonna Deposito 2 (Fulmine 5.000) | 25 energia elementale | 1 giorno |
+| Arena locale, ricostruzione dopo il boss | Colonna Deposito 3 (Fulmine 10.000) | 50 crediti elementali | 1 giorno |
+
+Shop locali: proposta tempi 12 ore alla ricostruzione L1 e 1/2/4 giorni per L2/L3/L4. Non ancora confermati; costi e prerequisiti Shop già approvati nella sezione 24. Non applicare ancora al gioco.
