@@ -416,3 +416,8 @@ Prima del premio boss aumentare la capienza di 5.000 (una sola volta). Oltre ai 
 Dare 10 crediti elementali alla prima vittoria contro uno sfidante o custode locale e 50 alla prima vittoria contro il boss. Consentire accumulo anche prima della centrale ricostruita, fino a 100 (capienza del primo deposito), ma nessuna spesa elementale finché la centrale della città non è operativa. Non perdere o duplicare il premio al completamento della centrale; i crediti elementali sono distinti dall'energia. Guadagni delle sfide IA ripetibili nelle arene locali e gestione eventuale eccedenza da definire.
 
 Solo registro: nessuna implementazione senza autorizzazione.
+
+
+## 34. Valutazione delle vittorie — decisione del 1° gennaio alle 23:54
+
+L'autore decide di accantonare per il momento il criterio delle tre stelle per vittoria. La sfida di campagna ha esito vinta/persa; la prima vittoria valida il completamento e assegna il premio completo definito nella sezione 33, senza alcun requisito di stelle. Non introdurre nuovi premi, ripetizioni o blocchi basati sulle stelle; eventuale nuovo sistema di valutazione da progettare in futuro. Non rimuovere o alterare adesso salvataggi o codice: decisione da integrare insieme alle altre quando autorizzato.
