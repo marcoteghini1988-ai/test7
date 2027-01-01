@@ -1,15 +1,36 @@
 /** Authored Meshy 3D rig, original baked motion, native deposit paths. No cart. */
 const base=new URL('./',import.meta.url),clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 const W=240,H=320,AX=120,AY=300,FLOOR=.148,UPPER=.074;
-// R253: walk at 70% speed; feet and translation use the same normalized time.
 const WALK_SPEED=.70;
 const make=(d,t,c)=>Object.assign(d.createElement(t),{className:c});
 const style=(n,o)=>Object.assign(n.style,o);
 let textures;
-const imgCache=new Map();async function img(url){const key=url.href||url;if(!imgCache.has(key))imgCache.set(key,(async()=>{let i=new Image();i.decoding='async';i.src=key;await i.decode();return i;})());return imgCache.get(key);}
+const imgCache=new Map();
+const pageURL=p=>new URL('motion/'+p,base);
+function img(url){
+ const key=url.href||url;
+ if(!imgCache.has(key)){
+  let pending=(async()=>{let i=new Image();i.decoding='async';i.src=key;await i.decode();return i;})();
+  imgCache.set(key,pending);pending.catch(()=>{if(imgCache.get(key)===pending)imgCache.delete(key);});
+ }
+ return imgCache.get(key);
+}
 function assets(){return textures||(textures=(async()=>{let r=await fetch(new URL('motion/motion.json',base));if(!r.ok)throw Error('Motion assets unavailable');return r.json();})());}
-function loadTrack(a,k){let t=a[k];if(t.images)return Promise.resolve(t);return t.loading||(t.loading=Promise.all(t.pages.map(p=>img(new URL('motion/'+p,base)))).then(images=>{t.images=images;return t;}));}
-function prewarm(a,keys){for(let k of keys)loadTrack(a,k).catch(e=>console.warn('Motion decode',k,e));}
+function loadTrack(a,k){
+ let t=a[k];if(!t)return Promise.resolve(null);if(t.images)return Promise.resolve(t);
+ if(!t.loading)t.loading=Promise.all(t.pages.map(p=>img(pageURL(p)))).then(images=>{t.images=images;return t;}).catch(e=>{delete t.loading;throw e;});
+ return t.loading;
+}
+function prewarm(a,keys){for(let k of new Set(keys.filter(Boolean)))loadTrack(a,k).catch(e=>console.warn('Motion decode',k,e));}
+// Keep current/next motion atlases and maintenance, not all 85 decoded sheets.
+function trimTracks(a,keys){
+ const keep=new Set(keys.filter(Boolean)),urls=new Set();
+ for(const [k,t] of Object.entries(a)){
+  if(keep.has(k)||(t.loading&&!t.images)){for(const p of t.pages){const u=pageURL(p);urls.add(u.href||u);}}
+  else {delete t.images;delete t.loading;}
+ }
+ for(const k of imgCache.keys())if(!urls.has(k))imgCache.delete(k);
+}
 const pos=(x,y=.770,zone='floor',dir=-1,visible=true)=>({x,y,zone,dir,visible});
 const floor=(x,y=.770,dir=-1,visible=true)=>pos(x,y,'floor',dir,visible);
 const upper=(x,visible=true)=>pos(x,.474,'upper',-1,visible);
@@ -48,12 +69,15 @@ export function mountCrew({dialog,pane,seen,markSeen}){
  function spriteUnit(zone){let b=pane.getBoundingClientRect();return b.height/b.width*(zone==='upper'?UPPER:FLOOR)*H/(293*240);}
  function walk(to,clip,from=p){
    let dist=Math.abs(to.x-from.x),track=motion[clip],unit=spriteUnit(from.zone),full=track.stridePx*unit,best=null;
-   const suffixes=['','Quarter','Short','62','75'];
+   const suffixes=['','Quarter','Short','55','62','68','75','88'];
    for(let n=0;n<=Math.ceil(dist/full)+1;n++)for(const suffix of suffixes){
      if(!n&&!suffix)continue;let partial=suffix?motion[clip+suffix].stridePx*unit:0;
      let distance=n*full+partial,error=Math.abs(dist/distance-1);
      if(!best||error<best.error-1e-8)best={n,suffix,distance,error};
    }
+   // An unseen exit can finish at the natural footfall rather than stretching
+   // the entire last stride. Any subsequent reposition happens offscreen.
+   if(to.zone==='floor'&&to.x>=1.15&&from.x<to.x){const naturalX=from.x+best.distance;if(naturalX>=1.10&&naturalX<=1.28){to={...to,x:naturalX};dist=best.distance;}}
    let ratio=dist/best.distance,part=best.n*full/best.distance;
    if(best.n){let end=best.suffix?{...to,x:from.x+(to.x-from.x)*part,y:from.y+(to.y-from.y)*part}:to;add(end,clip,best.n*dur(clip)/WALK_SPEED,{cycles:best.n,pose:clip,groundRatio:ratio});}
    if(best.suffix)add(to,clip+best.suffix,dur(clip+best.suffix)/WALK_SPEED,{cycles:1,pose:clip,groundRatio:ratio});
@@ -100,6 +124,11 @@ export function mountCrew({dialog,pane,seen,markSeen}){
   snap(floor(-.15,.770,1,true),1);let half=walk(floor(q.x,.770,1),'east',floor(-.15,.770,1));turnBack(q,1,half);
   add(q,'work',dur('work'),{work:true,slot:s.level,pose:'back'});
  }
+ function prepare(currentStep=null){
+  const wanted=['idleBack','work',currentStep?.clip,...queue.slice(0,3).map(s=>s.clip)];
+  if(currentStep?.work&&!queue.length)wanted.push('backEast','backWest','east','west');
+  prewarm(motion,wanted);trimTracks(motion,wanted);pane.dataset.meshyAtlasHeld=String(imgCache.size);
+ }
  function paint(step,t){
   const show=p.visible&&active;actor.style.visibility=show?'visible':'hidden';actor.style.pointerEvents=show?'auto':'none';style(actor,{left:p.x*100+'%',top:p.y*100+'%'});actor.dataset.anchor=p.x.toFixed(5)+','+p.y.toFixed(5);actor.dataset.orientation=p.dir<0?'sinistra':'destra';actor.dataset.visible=String(show);actor.dataset.zone=p.zone;actor.dataset.deposit=step?.slot!==undefined?String(step.slot+1):'';rail.hidden=!active;resize();
   let idx=0,key=step?.clip||'idleBack';const track=motion[key]||motion.idleBack;if(!track.images)return;
@@ -118,16 +147,16 @@ export function mountCrew({dialog,pane,seen,markSeen}){
   if(!current){
    if(p.visible&&p.zone==='floor'&&poseKind==='back'&&s.slot!==null&&s.slot!==buildTarget&&stage!=='ingresso'){queue=[];work(s.slot,true);}
    else if(!queue.length){if(s.slot!==null){work(s.slot,true);}else if(stage==='costruzione'||stage==='ingresso'){buildTarget=null;work(s.level,false);}else routine();}
-   if(queue.length){let next=queue[0];if(next.clip&&!motion[next.clip].images){loadTrack(motion,next.clip).then(()=>{last=null;}).catch(e=>{pane.dataset.r247Error=String(e)});raf=win.requestAnimationFrame(tick);return;}current={...queue.shift(),from:{...p},entryLock:lastFootLock};age=0;if(current.snap)p={...current.to};if(current.intro&&introPending){paint(current,0);speak();raf=win.requestAnimationFrame(tick);return;}}
+   if(queue.length){let next=queue[0];if(next.clip&&!motion[next.clip].images){loadTrack(motion,next.clip).then(()=>{last=null;}).catch(e=>{pane.dataset.r247Error=String(e)});raf=win.requestAnimationFrame(tick);return;}current={...queue.shift(),from:{...p},entryLock:lastFootLock};age=0;prepare(current);if(current.snap)p={...current.to};if(current.intro&&introPending){paint(current,0);speak();raf=win.requestAnimationFrame(tick);return;}}
   }
   if(current){age+=dt;const t=clamp(age/Math.max(1,current.ms));let a=current.from,b=current.to||a;if(!current.snap){if(current.stationaryPivot){p={...b,x:a.x,y:a.y};}else{let u=walkingProgress(current,t);p={...b,x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*t};}}
    paint(current,reduced.matches?0:t);if(t>=1){p={...b};if(current.pose)poseKind=current.pose;if(current.work&&stage==='ingresso')stage='deposito';current=null;}
   }else paint(null,0);
   raf=win.requestAnimationFrame(tick);
  }
- function start(){if(!active||!ready||dead)return;host.hidden=false;rail.hidden=false;introPending=!seen?.();openOnce=true;entrance();syncPartial(state());paint({clip:'west'},0);last=null;if(!raf)raf=win.requestAnimationFrame(tick);}
+ function start(){if(!active||!ready||dead)return;host.hidden=false;rail.hidden=false;introPending=!seen?.();openOnce=true;entrance();prepare({clip:'west'});syncPartial(state());paint({clip:'west'},0);last=null;if(!raf)raf=win.requestAnimationFrame(tick);}
  let observer=new MutationObserver(()=>{if(active&&ready)syncPartial(state());});observer.observe(pane,{attributes:true,attributeFilter:['data-miglioramento','data-in-lavorazione','data-caricamento','data-cf75-progress']});
- const loaded=Promise.all([assets().then(async a=>{await Promise.all(Object.keys(a).map(k=>loadTrack(a,k)));return a;}),rail.decode(),partial.decode()]).then(([a])=>{if(dead)return;motion=a;ready=true;pane.dataset.r239Ready='true';pane.dataset.r247Ready='true';pane.dataset.r239Model='Meshy-7.5-rig-78-bones-baked-48fps';start();}).catch(e=>{pane.dataset.r247Error=String(e);console.error('Tecnico Meshy',e);});
- return{update(on){if(dead||active===on)return;active=on;if(on)start();else{silence();host.hidden=true;rail.hidden=true;partial.style.display='none';win.cancelAnimationFrame(raf);raf=0;last=null;}},dispose(){dead=true;win.cancelAnimationFrame(raf);observer.disconnect();ro?.disconnect();host.remove();rail.remove();partial.remove();bubble.remove();delete pane.dataset.r247Ready;delete pane.dataset.r239Ready;},whenReady:()=>loaded};
+ const loaded=Promise.all([assets().then(async a=>{await Promise.all(['west','idleBack'].map(k=>loadTrack(a,k)));return a;}),rail.decode(),partial.decode()]).then(([a])=>{if(dead)return;motion=a;ready=true;pane.dataset.r239Ready='true';pane.dataset.r247Ready='true';pane.dataset.r239Model='Meshy-7.5-rig-78-bones-natural-72fps';start();}).catch(e=>{pane.dataset.r247Error=String(e);console.error('Tecnico Meshy',e);});
+ return{update(on){if(dead||active===on)return;active=on;if(on)start();else{silence();host.hidden=true;rail.hidden=true;partial.style.display='none';win.cancelAnimationFrame(raf);raf=0;last=null;}},dispose(){dead=true;win.cancelAnimationFrame(raf);observer.disconnect();ro?.disconnect();host.remove();rail.remove();partial.remove();bubble.remove();if(motion){trimTracks(motion,[]);imgCache.clear();}delete pane.dataset.r247Ready;delete pane.dataset.r239Ready;},whenReady:()=>loaded};
 }
 
