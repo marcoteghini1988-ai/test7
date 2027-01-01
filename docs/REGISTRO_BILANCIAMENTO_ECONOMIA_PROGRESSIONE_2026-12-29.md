@@ -316,13 +316,13 @@ L'autore decide di sostituire la vendita ordinaria delle singole con offerte di 
 
 ## 29. Pacchetto standard progressivo (1° gennaio, 23:28)
 
-**Nuova decisione dell'autore:** invece di pacchetti separati per ogni rarità, il pacchetto standard contiene carte miste in base alla rarità massima già sbloccata nello Shop. Vanno mantenute cinque carte per pacchetto; quantità confermate per le prime tre fasce:
+**Nuova decisione dell'autore:** invece di pacchetti separati per ogni rarità, il pacchetto standard contiene carte miste in base alla rarità massima già sbloccata nello Shop. Vanno mantenute cinque carte per pacchetto; quantità confermate per tutte e quattro le fasce:
 
 | Rarità massima sbloccata | Comune | Rara | Epica | Leggendaria | Totale |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Comune | 5 | 0 | 0 | 0 | 5 |
 | Rara | 3 | 2 | 0 | 0 | 5 |
 | Epica | 1 | 2 | 2 | 0 | 5 |
-| Leggendaria | 0 | da definire | 2 | da definire | da definire |
+| Leggendaria | 0 | 1 | 2 | 2 | 5 |
 
-L'autore aveva indicato 2 rare, 2 epiche e 2 leggendarie nell'ultima fascia, per un totale di 6; richiesta conferma se preferisce 1 R + 2 E + 2 L, 2 R + 2 E + 1 L, oppure 6 carte nell'ultima fascia. Esatti costi e applicazione alla Home da definire; non vendere le esclusive dell'esplorazione nei pacchetti. Nessuna modifica runtime.
+Alle 23:29 l'autore ha confermato esplicitamente l'ultima fascia da cinque carte: 1 rara, 2 epiche, 2 leggendarie. La precedente composizione a sei carte è scartata. Esatti costi e applicazione alla Home da definire; non vendere le esclusive dell'esplorazione nei pacchetti. Nessuna modifica runtime.
