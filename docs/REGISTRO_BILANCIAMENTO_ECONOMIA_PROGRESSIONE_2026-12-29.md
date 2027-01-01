@@ -156,3 +156,25 @@ L'autore chiede di conservare, oltre ai costi, **tutti i prerequisiti** per cias
 - Usare il criterio già stabilito dei miglioramenti sequenziali e dell'effetto visivo comune. Conservare il preventivo; se mancano risorse, la conversione in Prismi richiede conferma esplicita, senza spesa se annullata.
 
 Questa tabella è una registrazione di design, non un'implementazione automatica. Aggiornare le righe man mano che l'autore decide nuovi criteri.
+
+## 15. Guadagni dei crediti normali — discussione del 1° gennaio 2027, NON applicare ancora
+
+**Obiettivo indicato dall'autore:** con un deposito iniziale di 20.000 crediti, dieci duelli vinti devono permettere di riempirlo partendo da zero. Anche a fine campagna, con capienza 70.000, mantenere il ritmo di 10–15 vittorie. Le sfide ai personaggi e ai boss danno il pieno guadagno una volta sola; il PvP diventa una fonte continuativa di crediti.
+
+**Criterio proposto e discusso:** premio proporzionale alla capienza massima attuale (non al saldo posseduto o al livello XP). La vittoria PvP normale vale il 10% della capienza: 2.000 iniziali, +500 per ciascun primo boss sconfitto, fino a 7.000 dopo dieci boss. Sempre dieci vittorie per riempire il deposito da zero.
+
+| Boss sconfitti | Capienza | Premio PvP normale proposto |
+| ---: | ---: | ---: |
+| 0 | 20.000 | 2.000 |
+| 1 | 25.000 | 2.500 |
+| 2 | 30.000 | 3.000 |
+| 3 | 35.000 | 3.500 |
+| 4 | 40.000 | 4.000 |
+| 5 | 45.000 | 4.500 |
+| 6 | 50.000 | 5.000 |
+| 7 | 55.000 | 5.500 |
+| 8 | 60.000 | 6.000 |
+| 9 | 65.000 | 6.500 |
+| 10 | 70.000 | 7.000 |
+
+Proposta separata, non confermata: premi normali delle sfide IA ripetibili facile 7%, media 8,5%, difficile 10% della capacità; 15, 12 e 10 vittorie circa. Da definire se e come queste percentuali si collegano ai crediti elementali nelle arene locali, ai premi campagna alla prima vittoria, alla ripetizione per stelle, agli importi del boss, alle sconfitte, alle altre modalità e alla prevenzione degli abusi nel PvP reale. Nessuna modifica runtime: attendere decisioni definitive e richiesta di integrazione.
