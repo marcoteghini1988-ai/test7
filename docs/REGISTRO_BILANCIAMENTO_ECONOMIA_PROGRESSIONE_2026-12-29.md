@@ -304,11 +304,25 @@ L'autore respinge la proposta di subordinare i depositi alla sconfitta di custod
 **Valuta confermata dall'autore:** i mazzi venduti nei villaggi si acquistano con crediti del rispettivo elemento, non crediti normali. Prezzi confermati alle 23:19: Comune 50, Raro 100, Epico 200, Leggendario 350 crediti elementali. La fascia leggendaria richiede almeno la capienza del quarto deposito (400). Proposta di design: mazzi giocabili e bilanciati per fascia di rarità, non 40 carte della stessa rarità; composizione, prezzi dei pacchetti e delle singole da definire. Non applicare ancora.
 
 
-## 27. Pacchetti degli Shop elementali — proposta del 1° gennaio, 23:19
+## 27. Pacchetti degli Shop elementali — vecchia proposta del 1° gennaio, 23:19 (superata)
 
-Proposta di prezzo in crediti del rispettivo elemento: Comune 10, Raro 20, Epico 40, Leggendario 70. Pacchetti misti con prezzi intermedi secondo quantità e rarità garantite, composizione e prezzi esatti da definire. Gli esclusivi ottenuti durante l'esplorazione restano fuori dai pacchetti venduti negli Shop. Prezzi da confermare e validare in relazione al numero di carte effettivamente contenute; non applicare ancora.
+La proposta di pacchetti separati per rarità (Comune 10, Raro 20, Epico 40, Leggendario 70) non è stata approvata ed è superata dal pacchetto unico progressivo della sezione 29. Pacchetti misti con prezzi intermedi secondo quantità e rarità garantite, composizione e prezzi esatti da definire. Gli esclusivi ottenuti durante l'esplorazione restano fuori dai pacchetti venduti negli Shop. Prezzi da confermare e validare in relazione al numero di carte effettivamente contenute; non applicare ancora.
 
 
 ## 28. Offerte di carte singole negli Shop — decisione del 1° gennaio, 23:22
 
 L'autore decide di sostituire la vendita ordinaria delle singole con offerte di carte specifiche, acquistabili direttamente usando esclusivamente Prismi. Lo Shop Home offre elementi misti; gli Shop delle città offrono solo carte del rispettivo elemento. Le carte in offerta sono quelle normalmente ottenibili nei pacchetti: il giocatore può ottenere la carta con la normale apertura oppure pagarla in Prismi per averla immediatamente, vedendo la carta prima dell'acquisto. Le esclusive dell'esplorazione restano escluse. **Precisazione dell'autore alle 23:24:** 4 o 5 offerte per Shop, che si rinnovano settimanalmente e includono esclusivamente carte Epiche e Leggendarie. Proposta da confermare: 5 offerte (3 Epiche e 2 Leggendarie) visibili ma acquistabili solo a rarità sbloccata nello Shop. Prezzi in Prismi e distribuzione finale da definire. Non applicare ancora.
+
+
+## 29. Pacchetto standard progressivo (1° gennaio, 23:28)
+
+**Nuova decisione dell'autore:** invece di pacchetti separati per ogni rarità, il pacchetto standard contiene carte miste in base alla rarità massima già sbloccata nello Shop. Vanno mantenute cinque carte per pacchetto; quantità confermate per le prime tre fasce:
+
+| Rarità massima sbloccata | Comune | Rara | Epica | Leggendaria | Totale |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Comune | 5 | 0 | 0 | 0 | 5 |
+| Rara | 3 | 2 | 0 | 0 | 5 |
+| Epica | 1 | 2 | 2 | 0 | 5 |
+| Leggendaria | 0 | da definire | 2 | da definire | da definire |
+
+L'autore aveva indicato 2 rare, 2 epiche e 2 leggendarie nell'ultima fascia, per un totale di 6; richiesta conferma se preferisce 1 R + 2 E + 2 L, 2 R + 2 E + 1 L, oppure 6 carte nell'ultima fascia. Esatti costi e applicazione alla Home da definire; non vendere le esclusive dell'esplorazione nei pacchetti. Nessuna modifica runtime.
