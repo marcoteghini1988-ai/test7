@@ -473,9 +473,9 @@ Esempio storico richiesto alle 00:21, con il tasso elementale precedente di 10 (
 
 Esempio aggiornato alle 00:24 con la correzione a 3 Prismi per unità locale: Shop Fulmine L3→L4, tutti i crediti normali e Fulmine mancanti: 150 + 750 = 900 Prismi di risorse; 1.920 per saltare 4 giorni; totale 2.820. L1→L4 già ricostruito: 300 + 1.275 + 3.360 = 4.935 Prismi. L'eventuale monetizzazione in euro resta una discussione futura, non un'attivazione.
 
-## 39. Pacchetti Prismi in euro — proposta ipotetica del 2 gennaio alle 00:24
+## 39. Pacchetti Prismi in euro — listino futuro approvato da conservare (2 gennaio alle 00:25)
 
-| Quantità Prismi | Prezzo proposto EUR |
+| Quantità Prismi | Prezzo futuro indicativo EUR |
 | ---: | ---: |
 | 100 | 0,99 € |
 | 550 | 4,99 € |
@@ -483,4 +483,4 @@ Esempio aggiornato alle 00:24 con la correzione a 3 Prismi per unità locale: Sh
 | 2.600 | 19,99 € |
 | 7.000 | 49,99 € |
 
-Proposta non ancora approvata. Convenienza crescente per quantità acquistate; conservare una via di guadagno dei Prismi con gioco gratuito e non attivare pagamenti/monetizzazione adesso. Verificare in futuro tutti i criteri economici, regole store, prezzi e ricompense prima dell'eventuale implementazione commerciale.
+**Approvato dall'autore come listino futuro da conservare alle 00:25, non da implementare ora.** Nessun acquisto in denaro reale al lancio: i Prismi si guadagnano gratuitamente giocando. Convenienza crescente per quantità acquistate quando e se l'autore richiederà la monetizzazione. Verificare in futuro tutti i criteri economici, regole store, prezzi e ricompense prima dell'eventuale implementazione commerciale.
