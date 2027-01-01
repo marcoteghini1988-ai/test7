@@ -96,7 +96,9 @@ Ogni baule delle sale della condivisione richiede 10 chiavi. Le chiavi sono una 
 
 Il livello 2 abilita il primo supporto; il livello 3 abilita il secondo. Tempi di costruzione e costi d’acquisto dei supporti da definire. Decisioni registrate soltanto: non applicare al gioco fino all’autorizzazione di integrazione.
 
-## 10. Arena Home — progressione e costi confermati, integrazione da autorizzare
+## 10. Arena Home — piano precedente (superato in parte il 1° gennaio alle 22:37)
+
+**Aggiornamento:** la progressione della modalità PvP legata ai boss è sostituita dal nuovo sistema di 10 leghe accessibile dal livello 1 (sezione 18). Le modalità e i costi per i livelli successivi dell'Arena sono da riesaminare; i valori storici qui sotto non sono richieste d'implementazione.
 
 | Livello | Modalità sbloccate | Momento | Capienza | Costo |
 | --- | --- | --- | ---: | ---: |
@@ -138,13 +140,11 @@ L'autore chiede di conservare, oltre ai costi, **tutti i prerequisiti** per cias
 | --- | --- | --- | --- | --- |
 | Shop 1, ricostruzione | Primo avvio, prima azione obbligatoria guidata | 500 crediti / 10 s | Scelta del primo mazzo | Confermato |
 | Hangar 1, ricostruzione | Completata la scelta del primo mazzo | 500 crediti / 10 s | Prima macchina madre, guida del tecnico | Confermato |
-| Arena 1, ricostruzione | Completato Hangar 1 e prima macchina madre ottenuta | 500 crediti / 10 s | Allenamento/prime battaglie e crediti; PvP normale reale quando il server è disponibile | Confermato |
+| Arena 1, ricostruzione | Completato Hangar 1 e prima macchina madre ottenuta | 500 crediti / 10 s | Allenamento iniziale e tutto il PvP a 10 leghe, classifica inclusa, quando il server è disponibile | Nuovo criterio confermato dall'autore, vedi sezione 18 |
 | Monitor, ricostruzione | Dopo Arena e primo apprendimento del duello (ordine finale del Monitor da confermare) | 500 crediti / 10 s | Obiettivi e, quando le modalità PvP saranno sbloccate, relative classifiche | Costo confermato; posizione tutorial proposta |
 | Hangar 2 | Boss Luce sconfitto, Hangar 1 ricostruito | 24.000 crediti / durata da definire | Primo slot supporto | Confermato |
 | Hangar 3 | Boss Ombra sconfitto, Hangar 2 completato | 32.000 crediti / durata da definire | Secondo slot supporto | Confermato |
-| Arena 2 | Boss Fulmine sconfitto, Arena 1 completata | 12.500 crediti / durata da definire | Sfide a puntata | Confermato |
-| Arena 3 | Boss Acqua sconfitto, Arena 2 completata | 17.500 crediti / durata da definire | PvP Arene + Sfida del Giorno | Confermato |
-| Arena 4 | Boss Fuoco sconfitto, Arena 3 completata, tutte le meccaniche necessarie introdotte | 30.000 crediti / durata da definire | PvP Elite | Criterio confermato |
+| Arena 2–4 | Da ridefinire, dopo la nuova organizzazione del PvP al livello 1 | Vecchi costi della sezione 10 da riesaminare; durate da definire | Nuove funzioni da decidere; PvP e Elite non sono bloccati per livello edificio o boss | In discussione |
 | Shop 2–5 | Boss specifici indicati nella sezione 2 e livello precedente completato | 15.000 / 18.000 / 27.000 / 36.000 crediti; durate da definire | Banco scambi e rarità secondo sequenza da definire definitivamente | Costi e criterio confermati, non applicare |
 | Biblioteca | Proposta: accessibile dopo scelta del primo mazzo, già integra; singoli album sbloccati inserendo le conoscenze donate dai collezionisti | Nessun prezzo per le conoscenze; costo edificio da confermare | Scoperta progressiva delle categorie di carte | Meccanica album confermata; accesso iniziale e collocazioni da definire |
 | Cripta | Porta accessibile solo con 10 gemme; ordine 1–10 delle macchine determinato da indizi | Costi/tempi di eventuali interventi da definire | Porta nascosta dopo sequenza corretta | Requisito gemme e sequenza confermati |
@@ -159,7 +159,9 @@ L'autore chiede di conservare, oltre ai costi, **tutti i prerequisiti** per cias
 
 Questa tabella è una registrazione di design, non un'implementazione automatica. Aggiornare le righe man mano che l'autore decide nuovi criteri.
 
-## 15. Guadagni dei crediti normali — discussione del 1° gennaio 2027, NON applicare ancora
+## 15. Guadagni dei crediti normali — criterio storico del 1° gennaio, NON applicare ancora
+
+**Aggiornamento delle 22:37:** il guadagno PvP seguirà la lega del giocatore anziché i boss o la capienza del deposito (vedi sezione 18). La tabella del 10% è mantenuta solo come storico e non va implementata per il PvP. Rimane confermata la capienza determinata dalla campagna; da rivalutare il numero di vittorie necessario a riempirla nei diversi incroci tra lega e campagna.
 
 **Obiettivo indicato dall'autore:** con un deposito iniziale di 20.000 crediti, dieci duelli vinti devono permettere di riempirlo partendo da zero. Anche a fine campagna, con capienza 70.000, mantenere il ritmo di 10–15 vittorie. Le sfide ai personaggi e ai boss danno il pieno guadagno una volta sola; il PvP diventa una fonte continuativa di crediti.
 
@@ -204,3 +206,13 @@ Proposta separata, non confermata: premi normali delle sfide IA ripetibili facil
 **Criterio confermato dall'autore:** sostituire l'idea delle chiavi degli album con personaggi collezionisti incontrati durante la campagna. Ognuno condivide la conoscenza di una categoria di carte. Esempio di dialogo stabilito dall'autore: «Questa è la mia conoscenza delle carte Robot Attack. Inseriscila nella Biblioteca per conoscerle tutte.» La stessa meccanica vale per le altre categorie di album.
 
 Il giocatore porta la conoscenza ricevuta in Biblioteca e la inserisce per aprire definitivamente il rispettivo album. Il catalogo permette di conoscere anche le carte non possedute, ma non le assegna al giocatore. La scoperta degli album è distinta dal possesso e dall'utilizzo delle carte, e dalle chiavi della condivisione dei bauli. Da definire: esatta distribuzione dei collezionisti fra le città e i traguardi, rappresentazione dell'oggetto/conoscenza e presentazione degli album prima dello sblocco. Non implementare ancora; registrazione di design per la futura integrazione.
+
+
+## 18. Arena Home e PvP a leghe — nuova direzione dell'autore, 1° gennaio 2027, ore 22:37
+
+- La ricostruzione dell'Arena al livello 1 sblocca tutto il PvP competitivo, compresa la classifica; non occorre salire di livello edificio o sconfiggere boss per parteciparvi.
+- 10 leghe in totale, con progressione di classifica mediante sfide contro giocatori reali. I primi 10 del gruppo accedono alla lega successiva; la decima è la Lega Elite. I primi tre di Elite vincono anche Prismi.
+- Il premio in crediti normali di una vittoria PvP dipende dalla lega raggiunta e non dal numero di boss sconfitti. La capienza normale resta 20.000 iniziali + 5.000 per boss; la nuova tabella dei premi per lega e la verifica dell'obiettivo di 10–15 vittorie sono da decidere.
+- Periodicità giornaliera o settimanale e dimensione del gruppo da stabilire; proposta non ancora confermata: cicli settimanali con gruppi da 50 giocatori. Da definire punteggio, spareggi, retrocessioni, premi esatti in Prismi, matchmaking, disconnessioni/abusi e funzioni eventuali dei livelli Arena 2–4. La promozione deve dipendere dal PvP, non dalla campagna.
+
+Registrazione di design, non implementazione: attendere la definizione completa e l'autorizzazione dell'autore. La vecchia progressione PvP per boss/Elite al livello 4 e il guadagno base PvP del 10% di capienza sono superati per questa nuova direzione.
