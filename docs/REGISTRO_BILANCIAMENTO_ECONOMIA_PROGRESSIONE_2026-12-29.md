@@ -98,7 +98,7 @@ Il livello 2 abilita il primo supporto; il livello 3 abilita il secondo. Tempi d
 
 ## 10. Arena Home — piano precedente (superato in parte il 1° gennaio alle 22:37)
 
-**Aggiornamento:** la progressione della modalità PvP legata ai boss è sostituita dal nuovo sistema di 10 leghe accessibile dal livello 1 (sezione 18). Le modalità e i costi per i livelli successivi dell'Arena sono da riesaminare; i valori storici qui sotto non sono richieste d'implementazione.
+**Aggiornamento:** la progressione della modalità PvP legata ai boss è sostituita dal nuovo sistema di 10 leghe accessibile dal livello 1 (sezione 18). Le modalità precedenti sono sostituite dalle attività PvE della sezione 19. Alle 23:52 l'autore ha ribadito che i costi dell'Arena Home erano già decisi: mantenere 12.500, 17.500 e 30.000 crediti fissi per L2, L3 e L4; non riproporre nuovi prezzi. I prerequisiti dei nuovi livelli PvE vanno allineati alle decisioni di campagna, non limitano mai l'accesso al PvP.
 
 | Livello | Modalità sbloccate | Momento | Capienza | Costo |
 | --- | --- | --- | ---: | ---: |
@@ -144,9 +144,9 @@ L'autore chiede di conservare, oltre ai costi, **tutti i prerequisiti** per cias
 | Monitor, ricostruzione | Dopo Arena e primo apprendimento del duello (ordine finale del Monitor da confermare) | 500 crediti / 10 s | Obiettivi e, quando le modalità PvP saranno sbloccate, relative classifiche | Costo confermato; posizione tutorial proposta |
 | Hangar 2 | Boss Luce sconfitto, Hangar 1 ricostruito | 24.000 crediti / 1 giorno | Primo slot supporto | Confermato |
 | Hangar 3 | Boss Ombra sconfitto, Hangar 2 completato | 32.000 crediti / 2 giorni | Secondo slot supporto | Confermato |
-| Arena 2 | Arena 1 completata, altri prerequisiti da definire | Costo da riesaminare / 1 giorno | Sala tattica (allenamento su mazzi e macchine contro IA configurabile) | Funzione e tempo confermati |
-| Arena 3 | Arena 2 completata, altri prerequisiti da definire | Costo da riesaminare / 2 giorni | Sfide giornaliere contro IA con obiettivi e ricompense variabili | Funzione e tempo confermati |
-| Arena 4 | Arena 3 completata, altri prerequisiti da definire | Costo da riesaminare / 4 giorni | Prove speciali settimanali contro IA, regole particolari e premi maggiori | Funzione e tempo confermati |
+| Arena 2 | Arena 1 completata, altri prerequisiti da definire | 12.500 crediti / 1 giorno | Sala tattica (allenamento su mazzi e macchine contro IA configurabile) | Funzione e tempo confermati |
+| Arena 3 | Arena 2 completata, altri prerequisiti da definire | 17.500 crediti / 2 giorni | Sfide giornaliere contro IA con obiettivi e ricompense variabili | Funzione e tempo confermati |
+| Arena 4 | Arena 3 completata, altri prerequisiti da definire | 30.000 crediti / 4 giorni | Prove speciali settimanali contro IA, regole particolari e premi maggiori | Funzione e tempo confermati |
 | Shop 2–5 | Boss specifici indicati nella sezione 2 e livello precedente completato | 15.000 / 18.000 / 27.000 / 36.000 crediti; 1 / 2 / 4 / 8 giorni | Banco scambi e rarità secondo sequenza da definire definitivamente | Costi e tempi confermati, non applicare |
 | Biblioteca | Proposta: accessibile dopo scelta del primo mazzo, già integra; singoli album sbloccati inserendo le conoscenze donate dai collezionisti | Nessun prezzo per le conoscenze; costo edificio da confermare | Scoperta progressiva delle categorie di carte | Meccanica album confermata; accesso iniziale e collocazioni da definire |
 | Cripta | Porta accessibile solo con 10 gemme; ordine 1–10 delle macchine determinato da indizi | Costi/tempi di eventuali interventi da definire | Porta nascosta dopo sequenza corretta | Requisito gemme e sequenza confermati |
@@ -232,7 +232,7 @@ Il livello 1 dell'Arena consente subito l'intero PvP e le 10 leghe, dopo la rico
 
 **Tempi confermati per la Home:** criterio di raddoppio dei tempi dopo il livello 1, uguale per Arena, Hangar e Shop. Hangar L2 1 giorno e L3 2 giorni; Shop L2 1 giorno, L3 2 giorni, L4 4 giorni, L5 8 giorni (raddoppio). Arena L2 1 giorno, L3 2 giorni, L4 4 giorni. Le funzioni del livello 1 sono disponibili appena completata la ricostruzione iniziale già stabilita a 500 crediti / 10 secondi. I tempi brevi proposti in precedenza per le modalità PvP non si applicano.
 
-Proposta da confermare: durante ogni miglioramento mantenere accessibili le funzioni già sbloccate. Da definire i dettagli e i premi delle nuove prove PvE, le condizioni di sblocco e gli importi dei miglioramenti Arena dopo il cambio delle funzioni. I costi precedentemente confermati dello Shop e dell'Hangar restano invariati. Solo registro, nessuna implementazione.
+Proposta da confermare: durante ogni miglioramento mantenere accessibili le funzioni già sbloccate. Da definire i dettagli e i premi delle nuove prove PvE, le condizioni di sblocco dei miglioramenti Arena dopo il cambio delle funzioni. L'autore alle 23:52 ribadisce il mantenimento dei costi Arena già decisi (12.500 / 17.500 / 30.000). I costi precedentemente confermati dello Shop e dell'Hangar restano invariati. Solo registro, nessuna implementazione.
 
 
 ## 20. Villaggi elementali — ricostruzione delle centrali (1° gennaio, 22:50)
@@ -370,3 +370,49 @@ Verifica del criterio: 30.000 + 30.000 + 10.000 = 70.000. Prezzi dei mazzi Home 
 | Arena locale, ricostruzione dopo il boss | Colonna Deposito 3 (Fulmine 10.000) | 50 crediti elementali | 1 giorno |
 
 Shop locali: tempi 12 ore alla ricostruzione L1 e 1/2/4 giorni per L2/L3/L4, confermati insieme agli altri tempi alle 23:42; costi e prerequisiti Shop già approvati nella sezione 24. Non applicare ancora al gioco.
+
+
+## 33. Guadagni PvP e campagna — decisioni del 1° gennaio alle 23:52
+
+L'autore conferma che i costi dell'Arena Home e la produzione delle centrali sono già decisi e non devono essere riaperti. Recuperare e verificare i parametri produttivi precedentemente convenuti (riferimento precedente: riempimento del deposito da vuoto in quattro giorni), senza adottare nuovi valori arbitrari. Prismi e macchine saranno bilanciati separatamente in un secondo momento.
+
+### PvP — dieci leghe
+Premio base di una vittoria indipendente dai boss: Lega 1 pari al 10% della capacità iniziale (2.000); Lega 10 Elite pari al 10% della capacità finale (7.000). L'autore richiede proporzioni fra questi estremi, calcolo lineare su nove intervalli e arrotondamento alle centinaia come proposta di importi fissi:
+
+| Lega | Crediti normali per vittoria |
+| --- | ---: |
+| 1 | 2.000 |
+| 2 | 2.600 |
+| 3 | 3.100 |
+| 4 | 3.700 |
+| 5 | 4.200 |
+| 6 | 4.800 |
+| 7 | 5.300 |
+| 8 | 5.900 |
+| 9 | 6.400 |
+| 10 Elite | 7.000 |
+
+Non ricalcolare i premi sulla capienza attuale del giocatore. La lega e la campagna sono progressioni separate. Rimangono da fissare gli importi per sconfitte, premi di classifica/Elite, cadenza e dimensione dei gruppi.
+
+### Prime vittorie della campagna
+Criterio dell'autore: premio fisso per ogni sfidante pre-boss e custode corrispondente al 10% della capacità prevista della città, non percentuale runtime. Boss: metà della capacità evoluta al momento previsto dopo la prima sconfitta. Tabella calcolata sui traguardi canonici:
+
+| Città | Ogni sfidante/custode (crediti normali) | Boss (crediti normali) |
+| --- | ---: | ---: |
+| Fulmine | 2.000 | 12.500 |
+| Luce | 2.500 | 15.000 |
+| Acqua | 3.000 | 17.500 |
+| Ombra | 3.500 | 20.000 |
+| Metallo | 4.000 | 22.500 |
+| Ghiaccio | 4.500 | 25.000 |
+| Vento | 5.000 | 27.500 |
+| Fuoco | 5.500 | 30.000 |
+| Terra | 6.000 | 32.500 |
+| Gravità | 6.500 | 35.000 |
+
+Prima del premio boss aumentare la capienza di 5.000 (una sola volta). Oltre ai crediti il boss conferisce la macchina madre Comune associata, un pacchetto misto e Prismi. Composizione del pacchetto e quantità di Prismi da definire; non assegnare la madre alla rarità dell'avversario. Pieno premio campagna per la prima vittoria, meccanica delle eventuali ripetizioni da decidere; PvP resta fonte continuativa di crediti normali. Da definire gestione dell'eccedenza dei premi rispetto al deposito disponibile, soprattutto se la città viene affrontata fuori ordine.
+
+### Crediti dell'elemento nelle sfide campagna — proposta da confermare
+Dare 10 crediti elementali alla prima vittoria contro uno sfidante o custode locale e 50 alla prima vittoria contro il boss. Consentire accumulo anche prima della centrale ricostruita, fino a 100 (capienza del primo deposito), ma nessuna spesa elementale finché la centrale della città non è operativa. Non perdere o duplicare il premio al completamento della centrale; i crediti elementali sono distinti dall'energia. Guadagni delle sfide IA ripetibili nelle arene locali e gestione eventuale eccedenza da definire.
+
+Solo registro: nessuna implementazione senza autorizzazione.
