@@ -237,6 +237,19 @@ Proposta da confermare: durante ogni miglioramento mantenere accessibili le funz
 
 ## 20. Villaggi elementali — ricostruzione delle centrali (1° gennaio, 22:50)
 
-**Confermato dall'autore:** la ricostruzione iniziale della centrale di ciascuna delle dieci città usa esclusivamente crediti normali, non crediti dell'elemento. La centrale avvia la produzione della valuta locale, distinta dai crediti normali. **Correzione dell'autore alle 22:53:** la prima centrale (Fulmine) costa 5.000 crediti normali e richiede 12 ore. Per ciascuna centrale successiva il costo segue la progressione, circa il 25% della capienza massima attuale dei crediti normali (non del saldo disponibile). Esempi: 25.000 di capienza → 6.250 crediti; 30.000 → 7.500; 40.000 → 10.000. Alle 22:54 l'autore ha confermato **12 ore per la ricostruzione di tutte e dieci le centrali**, indipendentemente dalla città e dal costo. Eventuali arrotondamenti dei costi da definire. Le precedenti proposte di 2.000 e di 20.000 uniformi sono superate. Prezzi e valuta dei successivi miglioramenti della centrale, costi degli altri edifici, capacità e produzione dei depositi da decidere separatamente.
+**Confermato dall'autore:** la ricostruzione iniziale della centrale di ciascuna delle dieci città usa esclusivamente crediti normali, non crediti dell'elemento. La centrale avvia la produzione della valuta locale, distinta dai crediti normali. **Correzione dell'autore alle 22:53:** la prima centrale (Fulmine) costa 5.000 crediti normali e richiede 12 ore. Per ciascuna centrale successiva il costo segue la progressione, circa il 25% della capienza massima attuale dei crediti normali (non del saldo disponibile). Esempi: 25.000 di capienza → 6.250 crediti; 30.000 → 7.500; 40.000 → 10.000. Alle 22:54 l'autore ha confermato **12 ore per la ricostruzione di tutte e dieci le centrali**, indipendentemente dalla città e dal costo. Eventuali arrotondamenti dei costi da definire. Le precedenti proposte di 2.000 e di 20.000 uniformi sono superate. Prezzi, valuta e capienza dei miglioramenti interni dei depositi decisi successivamente nella sezione 21. Costi degli altri edifici e produzione dei depositi da decidere separatamente.
 
 Non applicare ancora al gioco.
+
+
+## 21. Centrali — depositi interni e miglioramenti (1° gennaio, 22:56–22:59)
+
+**Confermato dall'autore:** aggiungere ciascuno dei depositi successivi richiede entrambe le valute: crediti normali e crediti del proprio elemento. Il primo deposito della centrale ricostruita ha capienza 100; ciascun nuovo deposito incrementa di 100 la capienza totale. Il costo elementale è pari al 25% della capienza precedente; il costo normale cresce di 5.000 per ogni aggiunta successiva. Questo è il criterio di riferimento delle centrali elementali.
+
+| Deposito nuovo | Capienza totale prima → dopo | Crediti normali | Crediti dell'elemento | Durata |
+| --- | --- | ---: | ---: | --- |
+| 2 | 100 → 200 | 5.000 | 25 | 1 giorno |
+| 3 | 200 → 300 | 10.000 | 50 | 2 giorni |
+| 4 | 300 → 400 | 15.000 | 75 | 4 giorni |
+
+Ogni miglioramento richiede il deposito precedente già completato. I prezzi di entrambi i tipi di risorsa sono quelli indicati dall'autore; non confondere il costo normali 5.000/10.000/15.000 con il costo ricostruzione delle centrali (sezione 20). Produzione oraria, guadagni da duelli e ulteriori prerequisiti da verificare/definire. Non applicare ancora.
