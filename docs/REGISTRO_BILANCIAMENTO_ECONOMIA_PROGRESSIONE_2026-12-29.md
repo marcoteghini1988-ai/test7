@@ -142,10 +142,12 @@ L'autore chiede di conservare, oltre ai costi, **tutti i prerequisiti** per cias
 | Hangar 1, ricostruzione | Completata la scelta del primo mazzo | 500 crediti / 10 s | Prima macchina madre, guida del tecnico | Confermato |
 | Arena 1, ricostruzione | Completato Hangar 1 e prima macchina madre ottenuta | 500 crediti / 10 s | Allenamento iniziale e tutto il PvP a 10 leghe, classifica inclusa, quando il server è disponibile | Nuovo criterio confermato dall'autore, vedi sezione 18 |
 | Monitor, ricostruzione | Dopo Arena e primo apprendimento del duello (ordine finale del Monitor da confermare) | 500 crediti / 10 s | Obiettivi e, quando le modalità PvP saranno sbloccate, relative classifiche | Costo confermato; posizione tutorial proposta |
-| Hangar 2 | Boss Luce sconfitto, Hangar 1 ricostruito | 24.000 crediti / durata da definire | Primo slot supporto | Confermato |
-| Hangar 3 | Boss Ombra sconfitto, Hangar 2 completato | 32.000 crediti / durata da definire | Secondo slot supporto | Confermato |
-| Arena 2–4 | Da ridefinire, dopo la nuova organizzazione del PvP al livello 1 | Vecchi costi della sezione 10 da riesaminare; durate da definire | Nuove funzioni da decidere; PvP e Elite non sono bloccati per livello edificio o boss | In discussione |
-| Shop 2–5 | Boss specifici indicati nella sezione 2 e livello precedente completato | 15.000 / 18.000 / 27.000 / 36.000 crediti; durate da definire | Banco scambi e rarità secondo sequenza da definire definitivamente | Costi e criterio confermati, non applicare |
+| Hangar 2 | Boss Luce sconfitto, Hangar 1 ricostruito | 24.000 crediti / 1 giorno | Primo slot supporto | Confermato |
+| Hangar 3 | Boss Ombra sconfitto, Hangar 2 completato | 32.000 crediti / 2 giorni | Secondo slot supporto | Confermato |
+| Arena 2 | Arena 1 completata, altri prerequisiti da definire | Costo da riesaminare / 1 giorno | Sala tattica (allenamento su mazzi e macchine contro IA configurabile) | Funzione e tempo confermati |
+| Arena 3 | Arena 2 completata, altri prerequisiti da definire | Costo da riesaminare / 2 giorni | Sfide giornaliere contro IA con obiettivi e ricompense variabili | Funzione e tempo confermati |
+| Arena 4 | Arena 3 completata, altri prerequisiti da definire | Costo da riesaminare / 4 giorni | Prove speciali settimanali contro IA, regole particolari e premi maggiori | Funzione e tempo confermati |
+| Shop 2–5 | Boss specifici indicati nella sezione 2 e livello precedente completato | 15.000 / 18.000 / 27.000 / 36.000 crediti; 1 / 2 / 4 / 8 giorni | Banco scambi e rarità secondo sequenza da definire definitivamente | Costi e tempi confermati, non applicare |
 | Biblioteca | Proposta: accessibile dopo scelta del primo mazzo, già integra; singoli album sbloccati inserendo le conoscenze donate dai collezionisti | Nessun prezzo per le conoscenze; costo edificio da confermare | Scoperta progressiva delle categorie di carte | Meccanica album confermata; accesso iniziale e collocazioni da definire |
 | Cripta | Porta accessibile solo con 10 gemme; ordine 1–10 delle macchine determinato da indizi | Costi/tempi di eventuali interventi da definire | Porta nascosta dopo sequenza corretta | Requisito gemme e sequenza confermati |
 
@@ -213,6 +215,21 @@ Il giocatore porta la conoscenza ricevuta in Biblioteca e la inserisce per aprir
 - La ricostruzione dell'Arena al livello 1 sblocca tutto il PvP competitivo, compresa la classifica; non occorre salire di livello edificio o sconfiggere boss per parteciparvi.
 - 10 leghe in totale, con progressione di classifica mediante sfide contro giocatori reali. I primi 10 del gruppo accedono alla lega successiva; la decima è la Lega Elite. I primi tre di Elite vincono anche Prismi.
 - Il premio in crediti normali di una vittoria PvP dipende dalla lega raggiunta e non dal numero di boss sconfitti. La capienza normale resta 20.000 iniziali + 5.000 per boss; la nuova tabella dei premi per lega e la verifica dell'obiettivo di 10–15 vittorie sono da decidere.
-- Periodicità giornaliera o settimanale e dimensione del gruppo da stabilire; proposta non ancora confermata: cicli settimanali con gruppi da 50 giocatori. Da definire punteggio, spareggi, retrocessioni, premi esatti in Prismi, matchmaking, disconnessioni/abusi e funzioni eventuali dei livelli Arena 2–4. La promozione deve dipendere dal PvP, non dalla campagna.
+- Periodicità giornaliera o settimanale e dimensione del gruppo da stabilire; proposta non ancora confermata: cicli settimanali con gruppi da 50 giocatori. Da definire punteggio, spareggi, retrocessioni, premi esatti in Prismi, matchmaking, disconnessioni/abusi. Funzioni dei livelli Arena 2–4 decise successivamente, vedi sezione 19. La promozione deve dipendere dal PvP, non dalla campagna.
 
 Registrazione di design, non implementazione: attendere la definizione completa e l'autorizzazione dell'autore. La vecchia progressione PvP per boss/Elite al livello 4 e il guadagno base PvP del 10% di capienza sono superati per questa nuova direzione.
+
+
+## 19. Arena Home: miglioramenti PvE e tempi degli edifici — confermati il 1° gennaio, ore 22:45
+
+Il livello 1 dell'Arena consente subito l'intero PvP e le 10 leghe, dopo la ricostruzione iniziale. I miglioramenti non limitano la partecipazione alla classifica. L'autore approva:
+
+| Livello Arena | Nuova funzione | Durata miglioramento |
+| --- | --- | --- |
+| 2 | Sala tattica: provare mazzi e macchine contro avversari IA configurabili, senza modificare la classifica PvP | 1 giorno |
+| 3 | Sfide giornaliere contro IA con obiettivi e ricompense variabili | 2 giorni |
+| 4 | Prove speciali settimanali contro IA con regole particolari e premi maggiori | 4 giorni |
+
+**Tempi confermati per la Home:** criterio di raddoppio dei tempi dopo il livello 1, uguale per Arena, Hangar e Shop. Hangar L2 1 giorno e L3 2 giorni; Shop L2 1 giorno, L3 2 giorni, L4 4 giorni, L5 8 giorni (raddoppio). Arena L2 1 giorno, L3 2 giorni, L4 4 giorni. Le funzioni del livello 1 sono disponibili appena completata la ricostruzione iniziale già stabilita a 500 crediti / 10 secondi. I tempi brevi proposti in precedenza per le modalità PvP non si applicano.
+
+Proposta da confermare: durante ogni miglioramento mantenere accessibili le funzioni già sbloccate. Da definire i dettagli e i premi delle nuove prove PvE, le condizioni di sblocco e gli importi dei miglioramenti Arena dopo il cambio delle funzioni. I costi precedentemente confermati dello Shop e dell'Hangar restano invariati. Solo registro, nessuna implementazione.
