@@ -20,17 +20,19 @@
 
 La capienza non deve obbligare il giocatore a salire di livello generale. L'aumento è legato alla progressione dei boss. Stato implementazione: da verificare/inserire su richiesta esplicita.
 
-## 2. Shop Home, livelli e sblocchi — proposta del 29 dicembre, NON applicare ancora
+## 2. Shop Home, livelli e sblocchi — costi confermati il 1° gennaio 2027, NON applicare ancora
 
-| Livello | Condizione proposta | Costo proposto in crediti normali |
+Criterio confermato dall'autore alle 22:17: costo di ciascun miglioramento pari al 60% della capienza massima disponibile al relativo traguardo della campagna (sei vittorie PvP standard). Sostituisce la vecchia proposta 20.000/25.000/30.000/35.000 del 29 dicembre.
+
+| Livello | Condizione confermata | Costo in crediti normali |
 | --- | --- | ---: |
-| 1 | Già sbloccato | 0 |
-| 2 | Dopo il primo boss | 20.000 |
-| 3 | Dopo il boss Luce | 25.000 |
-| 4 | Dopo il boss Metallo | 30.000 |
-| 5 | Dopo il boss del livello 80 | 35.000 |
+| 1 | Ricostruzione obbligatoria all'inizio | 500 |
+| 2 | Dopo il boss Fulmine | 15.000 |
+| 3 | Dopo il boss Luce | 18.000 |
+| 4 | Dopo il boss Metallo | 27.000 |
+| 5 | Dopo il boss Fuoco | 36.000 |
 
-Da definire: tempi dei miglioramenti, distribuzione esatta delle rarità in ciascun livello, contenuti del banco scambi, corrispondenza «boss di livello 80» nell'ordine della campagna effettivo, e differenze rispetto agli shop degli elementi. L'autore ha detto espressamente «aspetta a inserire questi parametri»; resta una proposta.
+Tempi dei miglioramenti, distribuzione definitiva delle rarità e contenuti del banco scambi ancora da definire; condizioni degli shop elementali separate. Nessuna implementazione senza espressa richiesta dell'autore.
 
 ## 3. Prezzi dei pacchetti — proposta, NON applicare ancora
 
@@ -143,7 +145,7 @@ L'autore chiede di conservare, oltre ai costi, **tutti i prerequisiti** per cias
 | Arena 2 | Boss Fulmine sconfitto, Arena 1 completata | 12.500 crediti / durata da definire | Sfide a puntata | Confermato |
 | Arena 3 | Boss Acqua sconfitto, Arena 2 completata | 17.500 crediti / durata da definire | PvP Arene + Sfida del Giorno | Confermato |
 | Arena 4 | Boss Fuoco sconfitto, Arena 3 completata, tutte le meccaniche necessarie introdotte | 30.000 crediti / durata da definire | PvP Elite | Criterio confermato |
-| Shop 2–5 | Boss specifici indicati nella sezione 2 e livello precedente completato | Valori indicati nella sezione 2 / durate da definire | Banco scambi e rarità secondo sequenza da definire definitivamente | Proposta, non applicare |
+| Shop 2–5 | Boss specifici indicati nella sezione 2 e livello precedente completato | 15.000 / 18.000 / 27.000 / 36.000 crediti; durate da definire | Banco scambi e rarità secondo sequenza da definire definitivamente | Costi e criterio confermati, non applicare |
 | Biblioteca | Proposta: accessibile dopo scelta del primo mazzo, già integra | Da confermare | Scoperta della collezione | Proposta |
 | Cripta | Porta accessibile solo con 10 gemme; ordine 1–10 delle macchine determinato da indizi | Costi/tempi di eventuali interventi da definire | Porta nascosta dopo sequenza corretta | Requisito gemme e sequenza confermati |
 
@@ -184,9 +186,9 @@ Proposta separata, non confermata: premi normali delle sfide IA ripetibili facil
 ## 16. Ulteriore bilanciamento Home — proposte, da confermare
 
 - Saldo iniziale proposto: 1.500 crediti per tre ricostruzioni obbligatorie da 500 (Shop, Hangar, Arena); prima vittoria guidata 2.000 crediti; Monitor altre 500, restano 1.500. Non ancora confermato esplicitamente; verificare disponibilità della prima sfida IA prima di collegare il PvP reale.
-- 1 gennaio: nuova proposta per Shop, costo pari al 60% della capienza al traguardo, quindi sei vittorie standard per livello. È alternativa alla proposta 20.000/25.000/30.000/35.000, non l'ha ancora sostituita.
+- 1 gennaio ore 22:17: l'autore ha confermato il criterio per lo Shop, 60% della capienza al traguardo (sei vittorie), che sostituisce la vecchia proposta. Vedi sezione 2.
 
-| Livello Shop Home | Dopo il boss | Capienza | Costo proposto (60%) |
+| Livello Shop Home | Dopo il boss | Capienza | Costo confermato (60%) |
 | --- | --- | ---: | ---: |
 | 2 | Fulmine | 25.000 | 15.000 |
 | 3 | Luce | 30.000 | 18.000 |
