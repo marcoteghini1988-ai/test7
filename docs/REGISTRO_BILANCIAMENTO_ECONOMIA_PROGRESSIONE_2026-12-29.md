@@ -237,14 +237,14 @@ Proposta da confermare: durante ogni miglioramento mantenere accessibili le funz
 
 ## 20. Villaggi elementali — ricostruzione delle centrali (1° gennaio, 22:50)
 
-**Confermato dall'autore:** la ricostruzione iniziale della centrale di ciascuna delle dieci città usa esclusivamente crediti normali, non crediti dell'elemento. La centrale avvia la produzione della valuta locale, distinta dai crediti normali. **Correzione dell'autore alle 22:53:** la prima centrale (Fulmine) costa 5.000 crediti normali e richiede 12 ore. Per ciascuna centrale successiva il costo segue la progressione, circa il 25% della capienza massima attuale dei crediti normali (non del saldo disponibile). Esempi: 25.000 di capienza → 6.250 crediti; 30.000 → 7.500; 40.000 → 10.000. Alle 22:54 l'autore ha confermato **12 ore per la ricostruzione di tutte e dieci le centrali**, indipendentemente dalla città e dal costo. Eventuali arrotondamenti dei costi da definire. Le precedenti proposte di 2.000 e di 20.000 uniformi sono superate. Prezzi, valuta e capienza dei miglioramenti interni dei depositi decisi successivamente nella sezione 21. Costi degli altri edifici e produzione dei depositi da decidere separatamente.
+**Confermato dall'autore:** la ricostruzione iniziale della centrale di ciascuna delle dieci città usa esclusivamente crediti normali, non crediti dell'elemento. La centrale avvia la produzione della valuta locale, distinta dai crediti normali. **Correzione dell'autore alle 22:53:** la prima centrale (Fulmine) costa 5.000 crediti normali e richiede 12 ore. Per ciascuna centrale successiva il costo segue la progressione, originariamente calcolato intorno a un quarto della capienza prevista. **Alle 23:04 l'autore richiede prezzi fissi per città:** utilizzare esclusivamente gli importi della sezione 22, senza ricalcolarli in base alla capienza effettiva del giocatore. Alle 22:54 l'autore ha confermato **12 ore per la ricostruzione di tutte e dieci le centrali**, indipendentemente dalla città e dal costo. Eventuali arrotondamenti dei costi da definire. Le precedenti proposte di 2.000 e di 20.000 uniformi sono superate. Prezzi, valuta e capienza dei miglioramenti interni dei depositi decisi successivamente nella sezione 21. Costi degli altri edifici e produzione dei depositi da decidere separatamente.
 
 Non applicare ancora al gioco.
 
 
 ## 21. Centrali — depositi interni e miglioramenti (1° gennaio, 22:56–22:59)
 
-**Confermato dall'autore:** aggiungere ciascuno dei depositi successivi richiede entrambe le valute: crediti normali e risorsa del proprio elemento. Il primo deposito ha capienza 100; ciascun nuovo deposito incrementa di 100 la capienza totale della rispettiva risorsa. **Precisazione dell'autore alle 23:01:** questo stesso schema di costi e tempi va applicato a entrambe le serie di depositi di ogni centrale, quella dei crediti elementali e quella dell'energia elementale. Per ciascuna serie si impiegano i crediti normali più la risorsa locale corrispondente al deposito (crediti elementali oppure energia elementale). Il costo elementale è pari al 25% della capienza precedente; i costi normali stabiliti per Fulmine sono 5.000, 10.000 e 15.000. **Precisazione alle 23:03:** applicare capienze, costi elementali, tempi e tecnico unico a tutte le centrali; i costi in crediti normali variano con la progressione. Proposta da confermare: rispettivamente 25%, 50%, 75% della capienza massima attuale dei crediti normali. Esempio a capienza 30.000: 7.500, 15.000, 22.500 crediti. I valori nella tabella sono il riferimento Fulmine, non costi fissi universali.
+**Confermato dall'autore:** aggiungere ciascuno dei depositi successivi richiede entrambe le valute: crediti normali e risorsa del proprio elemento. Il primo deposito ha capienza 100; ciascun nuovo deposito incrementa di 100 la capienza totale della rispettiva risorsa. **Precisazione dell'autore alle 23:01:** questo stesso schema di costi e tempi va applicato a entrambe le serie di depositi di ogni centrale, quella dei crediti elementali e quella dell'energia elementale. Per ciascuna serie si impiegano i crediti normali più la risorsa locale corrispondente al deposito (crediti elementali oppure energia elementale). Il costo elementale è pari al 25% della capienza precedente; i costi normali stabiliti per Fulmine sono 5.000, 10.000 e 15.000. **Precisazione alle 23:03:** applicare capienze, costi elementali, tempi e tecnico unico a tutte le centrali; i costi in crediti normali variano con la progressione. **Alle 23:04 l'autore conferma il criterio di progressione ma richiede importi fissi, non percentuali runtime.** La tabella completa dei prezzi fissi per città è nella sezione 22; i valori sotto sono il riferimento Fulmine.
 
 | Deposito nuovo (ciascuna serie) | Capienza della rispettiva risorsa prima → dopo | Crediti normali (Fulmine) | Crediti o energia dell'elemento | Durata |
 | --- | --- | ---: | ---: | --- |
@@ -253,3 +253,23 @@ Non applicare ancora al gioco.
 | 4 | 300 → 400 | 15.000 | 75 | 4 giorni |
 
 Ogni miglioramento richiede il deposito precedente già completato. **Decisione dell'autore alle 23:02:** un solo personaggio/tecnico per centrale, condiviso fra depositi crediti e depositi energia. Un solo miglioramento in corso per centrale in totale: mentre il tecnico lavora su un deposito non si può avviarne un altro nell'altra serie. Centrali di città differenti indipendenti (criterio locale). I prezzi di entrambi i tipi di risorsa sono quelli indicati dall'autore; non confondere il costo normali 5.000/10.000/15.000 con il costo ricostruzione delle centrali (sezione 20). Produzione oraria, guadagni da duelli e ulteriori prerequisiti da verificare/definire. Non applicare ancora.
+
+
+## 22. Centrali elementali — prezzi fissi per città (1° gennaio, 23:04)
+
+L'autore chiede esplicitamente valori fissi, non percentuali ricalcolate in gioco. Calcolati rispetto alla capienza prevista all'ingresso nella città lungo il percorso canonico; il giocatore può visitarne altre prima ma ciò non cambia il prezzo e non introduce blocchi sulla mappa. Per ogni città si applica ai depositi di crediti elementali e ai depositi di energia elementale la stessa riga.
+
+| Città | Capienza di riferimento (solo riferimento di design) | Ricostruzione centrale (12 h) | Deposito 2 (1 g) | Deposito 3 (2 g) | Deposito 4 (4 g) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fulmine | 20.000 | 5.000 | 5.000 | 10.000 | 15.000 |
+| Luce | 25.000 | 6.250 | 6.250 | 12.500 | 18.750 |
+| Acqua | 30.000 | 7.500 | 7.500 | 15.000 | 22.500 |
+| Ombra | 35.000 | 8.750 | 8.750 | 17.500 | 26.250 |
+| Metallo | 40.000 | 10.000 | 10.000 | 20.000 | 30.000 |
+| Ghiaccio | 45.000 | 11.250 | 11.250 | 22.500 | 33.750 |
+| Vento | 50.000 | 12.500 | 12.500 | 25.000 | 37.500 |
+| Fuoco | 55.000 | 13.750 | 13.750 | 27.500 | 41.250 |
+| Terra | 60.000 | 15.000 | 15.000 | 30.000 | 45.000 |
+| Gravità | 65.000 | 16.250 | 16.250 | 32.500 | 48.750 |
+
+Gli importi sono in crediti normali. La ricostruzione richiede soltanto crediti normali; ai depositi 2, 3 e 4 si aggiungono rispettivamente 25, 50, 75 della risorsa propria del deposito. Rimangono capienza +100 per deposito, entrambe le categorie, un tecnico e un solo miglioramento in corso per centrale. Tempi identici in tutte le città. Nessun parametro è stato applicato al gioco.
