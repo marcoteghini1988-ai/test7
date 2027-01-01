@@ -346,13 +346,13 @@ Proposta: mostrare il mirato Comune solo dopo lo sblocco delle rare, poiché pri
 
 **Confermato dall'autore:** lo Shop Home vende carte di elementi misti (non vincolate all'elemento di una città), utilizzando crediti normali per pacchetti e mazzi. Negli Shop dei villaggi si usano crediti elementali per carte dell'elemento locale. Le offerte di singole Epiche/Leggendarie si acquistano in Prismi in entrambi i tipi di Shop. Lo sblocco delle rarità resta legato al livello corrispondente; escludere sempre le carte esclusive dell'esplorazione.
 
-Proposta di prezzi Home, non ancora confermata: applicare la stessa composizione progressiva da cinque carte della sezione 29 e affiancare pacchetti mirati per rarità, ma in entrambi gli elementi possono essere misti.
+Applicare la stessa composizione progressiva da cinque carte della sezione 29 e affiancare pacchetti mirati per rarità, entrambi con elementi misti. **Criterio dell'autore alle 23:39:** con la capienza finale di 70.000 crediti, il giocatore deve poter acquistare due pacchetti mirati Leggendari e uno Comune. I prezzi precedenti (500–5.000) risultano troppo convenienti e sono superati. Nuova proposta fissa, da confermare:
 
 | Rarità massima o mirata | Progressivo (crediti normali) | Mirato (crediti normali) |
 | --- | ---: | ---: |
-| Comune | 500 | 500 |
-| Rara | 500 | 1.000 |
-| Epica | 1.250 | 2.500 |
-| Leggendaria | 2.500 | 5.000 |
+| Comune | 10.000 | 10.000 |
+| Rara | 10.000 | 20.000 |
+| Epica | 12.500 | 25.000 |
+| Leggendaria | 15.000 | 30.000 |
 
-Prezzi dei mazzi Home ancora da decidere; un primo mazzo è ottenuto nella guida iniziale. Nessuna modifica runtime.
+Verifica del criterio: 30.000 + 30.000 + 10.000 = 70.000. Prezzi dei mazzi Home ancora da decidere; un primo mazzo è ottenuto nella guida iniziale. Nessuna modifica runtime.
