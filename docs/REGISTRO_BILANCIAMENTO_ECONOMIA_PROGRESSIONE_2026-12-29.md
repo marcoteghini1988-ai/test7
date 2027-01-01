@@ -489,3 +489,14 @@ Esempio aggiornato alle 00:24 con la correzione a 3 Prismi per unità locale: Sh
 ## 40. Bauli con crediti normali — confermato il 2 gennaio alle 00:27
 
 Premio fisso una tantum per ciascun baule esplicitamente destinato ai crediti normali, confermato pari al premio di prima vittoria di uno sfidante della città (sezione 33): Fulmine 2.000, Luce 2.500, Acqua 3.000, Ombra 3.500, Metallo 4.000, Ghiaccio 4.500, Vento 5.000, Fuoco 5.500, Terra 6.000, Gravità 6.500. Non sostituire i bauli a lettere, frammenti, pacchetti o Prismi già decisi; nessuna duplicazione del premio al ritorno nel luogo. Importi confermati; quantità/posizioni dei bauli da verificare prima dell'integrazione. Non applicare ancora.
+
+
+## 41. Verifica del collegamento storico fra stelle e premi, 2 gennaio alle 00:31
+
+Verifica in sola lettura dei sorgenti del repository (non collaudo fisico):
+- `src/officialBossMotherShips.js` calcola attualmente tre obiettivi indipendenti in caso di vittoria: vittoria, tre componenti della madre integri/non scaduti e HP madre almeno 50%. Salva il miglior risultato di un singolo scontro; qualsiasi vittoria da 1–3 stelle conta fra le nove necessarie al boss.
+- `src/shipCampaignRewards.js`, `src/overhaul/campaignEncounterMothers.js` e `src/shipRarityShop.js`: vittoria pre-boss a tre stelle sblocca l'acquisto singolo della macchina pre-boss (non la dona); 1–2 stelle non lo sbloccano. Il vecchio criterio `approvedSpecialChestKeys` associa le tre stelle di specifici sfidanti alle chiavi di bauli speciali; non confondere questi vecchi oggetti con le nuove chiavi della condivisione.
+- `src/overhaul/villageProgression.js` e `src/overhaul/progressionBalance.js`: i crediti normali e XP della campagna dipendono da prima vittoria/ripetizione, non dal numero di stelle; il primo premio perfetto del boss conferisce valuta speciale (Prismi nel collaudo) 1/2/3 secondo l'ordine della città, totale 18 per i 10 boss, una tantum. La ricompensa base e macchina madre sono separate.
+- `src/overhaul/progressionBalance.js` contiene una regola provvisoria di PvP normale con 1 stella crediti, 2 anche materiali, 3 anche minerali; non è il nuovo sistema PvP per leghe e non presume importi di base. Il vecchio percorso di valutazione non-campagna in `src/OfficialFleetBattle3D.jsx` usa inoltre salute combinata delle macchine e soglie 65%/90%, non il nuovo 25%/50% della sola madre.
+
+Da decidere come ricollegare i nuovi risultati a stelle a ricompense e acquisizioni in modo coerente con la nuova economia. Non rimuovere o modificare adesso codice, salvataggi o sblocchi già ottenuti.
