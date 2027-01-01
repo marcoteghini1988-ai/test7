@@ -252,4 +252,4 @@ Non applicare ancora al gioco.
 | 3 | 200 → 300 | 10.000 | 50 | 2 giorni |
 | 4 | 300 → 400 | 15.000 | 75 | 4 giorni |
 
-Ogni miglioramento richiede il deposito precedente già completato. I prezzi di entrambi i tipi di risorsa sono quelli indicati dall'autore; non confondere il costo normali 5.000/10.000/15.000 con il costo ricostruzione delle centrali (sezione 20). Produzione oraria, guadagni da duelli e ulteriori prerequisiti da verificare/definire. Non applicare ancora.
+Ogni miglioramento richiede il deposito precedente già completato. **Decisione dell'autore alle 23:02:** un solo personaggio/tecnico per centrale, condiviso fra depositi crediti e depositi energia. Un solo miglioramento in corso per centrale in totale: mentre il tecnico lavora su un deposito non si può avviarne un altro nell'altra serie. Centrali di città differenti indipendenti (criterio locale). I prezzi di entrambi i tipi di risorsa sono quelli indicati dall'autore; non confondere il costo normali 5.000/10.000/15.000 con il costo ricostruzione delle centrali (sezione 20). Produzione oraria, guadagni da duelli e ulteriori prerequisiti da verificare/definire. Non applicare ancora.
