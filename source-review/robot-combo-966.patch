@@ -1,0 +1,2217 @@
+diff --git a/src/CinematicWeaponEffects.jsx b/src/CinematicWeaponEffects.jsx
+index abbc6a5..4e6decf 100644
+--- a/src/CinematicWeaponEffects.jsx
++++ b/src/CinematicWeaponEffects.jsx
+@@ -51,7 +51,7 @@ export default function CinematicWeaponEffects({paths,events=[],originalSides,sh
+  useEffect(()=>{
+   const element=host.current,root=element?.closest('.f3d-approved-layout');if(!root)return;
+   const camera=createProjectileCamera();
+-  const entries=paths.filter(p=>p.profile.approved&&p.profile.kind!=='alloy-collision'&&(p.profile.elementId!=='mineral'||p.shot.expansion))
++  const entries=paths.filter(p=>p.profile.approved&&p.profile.kind!=='alloy-collision'&&(p.profile.elementId!=='mineral'||p.shot.expansion||p.shot.pairedCombo))
+    .map(p=>prepareCinematicEntry(p,camera)).filter(Boolean);
+   const recoils=events.filter(event=>event.kind==='next-weapon-recoil'&&
+    event.cardId?.includes('aerial-boato-cosmico')&&event.loss?.some(item=>item.damage>0));
+diff --git a/src/FleetCollectionWorkshop.jsx b/src/FleetCollectionWorkshop.jsx
+index cedadb5..abbab13 100644
+--- a/src/FleetCollectionWorkshop.jsx
++++ b/src/FleetCollectionWorkshop.jsx
+@@ -120,7 +120,7 @@ export default function FleetCollectionWorkshop({initialTab='generic',approvedCa
+   const isEnergy=c.effectSpec?.type==='energy';
+   const isWeapon=!!NEXT_NEW_WEAPON_BY_ID[c.id];
+   const maxOwned=isWeapon?MAX_WEAPON_INVENTORY_COPIES:cardCopyLimit(c.id);
+-  const price=c.id==='fusion-ship-universal'||isEnergy&&c.rarita!=='Comune'?null:
++  const price=c.standaloneCombo||c.comboPairId||c.id==='fusion-ship-universal'||isEnergy&&c.rarita!=='Comune'?null:
+    ([...Object.values(GENERAL_CARDS),...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,...ENERGY_CARDS,...FUSION_SHIP_CARDS,...ALL_COUNTER_CARDS].some(def=>def.id===c.id)||NEXT_NEW_WEAPON_BY_ID[c.id])?NEXT_CARD_COSTS[c.rarita]:null;
+   return <div key={c.id} style={box}>
+    <FleetCardArt id={c.id} name={print?.name||c.nome||c.name} large/>
+@@ -233,7 +233,7 @@ export default function FleetCollectionWorkshop({initialTab='generic',approvedCa
+     {NEXT_STANDALONE_COMBO_COLLECTION_CARDS.filter(c=>c.elementId===weaponElement&&c.rarita===weaponRarity).map(genericCardTile)}
+    </div>
+    <h3 style={{fontSize:13}}>Robot Attack combinate · {NEXT_ROBOT_COMBO_COLLECTION_CARDS.length} carte Epiche e Leggendarie</h3>
+-   <p style={small}>Due elementi per coppia. Le sinergiche attaccano anche singolarmente; le simbiotiche richiedono entrambe le carte. Grafica e acquisizione da completare.</p>
++   <p style={small}>Due elementi per coppia. Le sinergiche attaccano anche singolarmente; le simbiotiche richiedono entrambe le carte. Pacchetto Combinata dedicato: le due carte si trovano insieme nello Shop Home per coppie miste o nello Shop del rispettivo elemento.</p>
+    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
+     {NEXT_ROBOT_COMBO_COLLECTION_CARDS.filter(c=>c.elementId===weaponElement&&c.rarita===weaponRarity).map(genericCardTile)}
+    </div>
+diff --git a/src/FullBleedCard.jsx b/src/FullBleedCard.jsx
+index d77731b..603aeb3 100644
+--- a/src/FullBleedCard.jsx
++++ b/src/FullBleedCard.jsx
+@@ -98,7 +98,7 @@ export function CardInk({fields:f,cardId,className='',style}){
+   {f.elementGlyph&&<Glyph kind={f.elementGlyph} slot="element" accent={f.elementColor||'#ffc075'} prefix={prefix}/>}
+   {f.combo&&f.patch&&<image href={f.patch} x="0" y="0" width="650" height="975"/>}
+   <g data-card-translatable-text="true">
+-   {(f.combo?f.locale==='it'?(cardId==='standalone-combo-miste-02'?[{slot:'title',value:f.name.toUpperCase(),x:325,y:98,size:31,width:545,anchor:'middle'}]:cardId==='standalone-combo-ghiaccio-03'?[{slot:'context',value:f.context,x:325,y:637,size:25,width:550,anchor:'middle'}]:[]):cardFrontLayout(f,false).filter(v=>v.slot!=='category'):cardFrontLayout(f,mini)).map(({slot,value,x,y,size,width,anchor})=>
++   {(f.pairBaked?[]:f.combo?f.locale==='it'?(cardId==='standalone-combo-miste-02'?[{slot:'title',value:f.name.toUpperCase(),x:325,y:98,size:31,width:545,anchor:'middle'}]:cardId==='standalone-combo-ghiaccio-03'?[{slot:'context',value:f.context,x:325,y:637,size:25,width:550,anchor:'middle'}]:[]):cardFrontLayout(f,false).filter(v=>v.slot!=='category'):cardFrontLayout(f,mini)).map(({slot,value,x,y,size,width,anchor})=>
+     <text key={slot} data-slot={slot} data-width={width} data-size={size}
+      lengthAdjust="spacingAndGlyphs" x={x} y={y} fontSize={size} fill={colors[slot]||'#fff4e5'} textAnchor={anchor}
+      dominantBaseline="central">{value}</text>)}
+diff --git a/src/MaglioBattleEffects.jsx b/src/MaglioBattleEffects.jsx
+index 492a056..4d61aab 100644
+--- a/src/MaglioBattleEffects.jsx
++++ b/src/MaglioBattleEffects.jsx
+@@ -1,5 +1,8 @@
++import PairedComboOverlay from './PairedComboOverlay.jsx';
+ import StandaloneComboOverlay from './StandaloneComboOverlay.jsx';
+-import {standaloneComboOrigin} from './standaloneComboMedia.js';
++import {standaloneComboOrigin,standaloneComboPose} from './standaloneComboMedia.js';
++import {STANDALONE_COMBO_BY_ID} from './fleetNext/standaloneComboData.js';
++import {isNewMixedCombo,mixedDirectedRoute} from './mixedComboDirection.js';
+ import {expansionSignature,expansionSound} from './robotExpansionVfx.js';
+ import {reviewedJawActive,jawHapticPhase,jawPhasePlan} from './terraMetalPresentation.js';
+ import {reviewedNine,reviewedNineDamage,reviewedNineAudio,preloadReviewedNine} from './robotNineMedia.js';
+@@ -167,7 +170,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
+     ref.current.dataset.hapticPhase=phase;ref.current.dataset.hapticPattern=JSON.stringify(result.pattern);}
+   });
+   for(const shot of shots){
+-   if(shot.standaloneCombo)continue; // per-contributor cues on native clock
++   if(shot.standaloneCombo||shot.pairedCombo)continue; // dedicated cues on native clock
+    if(!shot.fires&&!shot.defenseBlocked&&!shot.coreChargeLost&&!shot.energySpent)continue;
+    const profile=weaponEffectProfile(shot.cardId,shot);
+    if(!profile)continue;
+@@ -239,7 +242,8 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
+     const source=shot.cascadeTransfer?combatTargetElement(root,{...shot,
+      targetKind:shot.sourceTargetKind,targetId:shot.sourceTargetId}):null;
+     if(shot.cascadeTransfer&&!source)return [];
+-    const from=source?{...boardHullPoint(source,board),edge:'previous-hull'}:(standaloneComboOrigin(shot)||robotFigureOrigin(shot,figureEntries)||weaponLaunchOrigin(shot));
++    const row=STANDALONE_COMBO_BY_ID[shot.cardId];const directed=shot.standaloneCombo&&shot.contributor&&isNewMixedCombo(row)?{...mixedDirectedRoute(standaloneComboPose(row,shot.contributor,shot.who),to).from,edge:'standalone-combo-'+shot.who}:null;
++    const from=directed||(source?{...boardHullPoint(source,board),edge:'previous-hull'}:(standaloneComboOrigin(shot)||robotFigureOrigin(shot,figureEntries)||weaponLaunchOrigin(shot)));
+     if(!from||!profile)return [];
+     const start=shotStart+(shot.delayMs||0);
+     if(!profile.approved&&!shot.defenseBlocked&&!shot.counterPrevented){
+@@ -293,6 +297,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
+    </React.Fragment>;
+   })}
+   <StandaloneComboOverlay {...{events,shots,shotStart,startedAt,pace,clock}}/>
++  <PairedComboOverlay {...{events,paths,shotStart,startedAt,pace,clock}}/>
+   <RobotAttackFigureOverlay entries={figureEntries} shotStart={shotStart} startedAt={startedAt} pace={pace} clock={clock}/>
+   <WeaponCardInteractions events={events} paths={paths} startedAt={startedAt} pace={pace} clock={clock} originalSides={originalSides} resolvedSides={resolvedSides}/>
+   <CoreThunderCardState events={events} paths={paths} startedAt={startedAt} pace={pace} clock={clock} expiryAt={weaponExpiryStartMs(shots,shotStart)}/>
+diff --git a/src/OfficialFleetBattle3D.jsx b/src/OfficialFleetBattle3D.jsx
+index b2c7b88..5dda5c4 100644
+--- a/src/OfficialFleetBattle3D.jsx
++++ b/src/OfficialFleetBattle3D.jsx
+@@ -1,3 +1,5 @@
++import {preloadPairedCombo,pairedComboHas} from './pairedComboMedia.js';
++import {preloadPairedComboAudio} from './audio.js';
+ import {preloadStandaloneCombo} from './standaloneComboMedia.js';
+ import RobotExpansionChoices,{hasExpansionDecision,activeExpansionOptional} from './RobotExpansionChoices.jsx';
+ import {isIncarnateHeavy} from './overhaul/motherHeavyVfx.js';
+@@ -412,7 +414,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
+     const hit=impact?.machineSlot===slot&&impact?.machineDamage>0;
+     const selected=selectedTarget?.kind==='machine'&&selectedTarget.id===machine?.id;
+     const crystalLock=Number(unit.weaponSlotLocks?.[slot]||0)>ply;
+-    if(!machine)return !player&&crystalLock?<span key={slot} className={'f3d-machine-berth f3d-machine-berth--'+slot} data-weapon-actor="B" data-weapon-slot={slot}>{Number(unit.counterFrozenSlots?.[slot]||0)>ply?<CounterIceSlot/>:<EarthSlotCrust/>}</span>:null;
++    if(!machine)return !player&&crystalLock?<span key={slot} className={'f3d-machine-berth f3d-machine-berth--'+slot} data-weapon-actor="B" data-weapon-slot={slot}>{Math.max(Number(unit.counterFrozenSlots?.[slot]||0),Number(unit.comboFrozenSlots?.[slot]||0))>ply?<CounterIceSlot/>:<EarthSlotCrust/>}</span>:null;
+     return <button type="button" key={slot} className={'f3d-machine-berth f3d-machine-berth--'+slot+(selected?' f3d-unit--selected':'')+(hit?' f3d-machine--hit':'')+' f3d-machine-occupied'+(machine.pending?' f3d-machine-pending':'')}
+      data-weapon-card={machine.sourceCardId||machine.id}
+      data-weapon-actor={player?'A':'B'} data-weapon-slot={slot}
+@@ -423,7 +425,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
+        (unit.ruleset===HP_SYNC_RULESET?'Carta Robot Attack ':'Macchina d’assalto ')+(slot+1)+' · spazio libero'}
+      aria-pressed={!player&&selected}
+      onClick={()=>player?inspectEscort({machine}):onSelectTarget?.({kind:'machine',id:machine.id,slot})}>
+-     {!player&&crystalLock&&(Number(unit.counterFrozenSlots?.[slot]||0)>ply?<CounterIceSlot/>:<EarthSlotCrust/>)}
++     {!player&&crystalLock&&(Math.max(Number(unit.counterFrozenSlots?.[slot]||0),Number(unit.comboFrozenSlots?.[slot]||0))>ply?<CounterIceSlot/>:<EarthSlotCrust/>)}
+      <span className="f3d-weapon-position-label">{cardTextName(card(machine.sourceCardId))||machine.name||''}</span>
+     </button>;
+    })}
+@@ -704,7 +706,7 @@ export default function OfficialFleetBattle3D({
+   ...(side.hand||[]),...(side.machines||[]).map(m=>m.sourceCardId)
+  ]).filter(Boolean).join('|');
+  useEffect(()=>{
+-  for(const [who,side] of Object.entries(battle?.sides||{}))for(const id of new Set([...(side.hand||[]),...(side.machines||[]).map(m=>m.sourceCardId)])){preloadStandaloneCombo(id,who);preloadStandaloneAudio(id);}
++  for(const [who,side] of Object.entries(battle?.sides||{}))for(const id of new Set([...(side.hand||[]),...(side.machines||[]).map(m=>m.sourceCardId)])){preloadStandaloneCombo(id,who);preloadStandaloneAudio(id);if(pairedComboHas(id)){preloadPairedCombo(id);preloadPairedComboAudio(id,'combo');if(ROBOT_COMBO_BY_ID[id].comboMode==='synergy')preloadPairedComboAudio(id,'solo');}}
+   for(const id of new Set(robotPreloadKey.split('|').filter(Boolean))){
+    preloadElement(id);preloadFulmine(id);
+    preloadElementalAudio(id);preloadFulmineAudio(id);
+@@ -875,8 +877,8 @@ export default function OfficialFleetBattle3D({
+    // the particular direction and role sounds are decoded. A missing resource
+    // can never undo the already-authoritative gameplay transaction; after a
+    // bounded wait the available effects play, and controls still release.
+-   const media=item.events.filter(e=>e.standaloneCombo&&e.kind==='weapon-designed-shot'&&e.contributions?.length);
+-   if(!decoded&&media.length){const waits=media.flatMap(e=>[preloadStandaloneCombo(e.cardId,e.who),preloadStandaloneAudio(e.cardId)]);let finished=false;
++   const media=item.events.filter(e=>e.kind==='weapon-designed-shot'&&(e.standaloneCombo&&e.contributions?.length||e.pattern==='elemental-combo'&&e.impacts?.some(i=>i.projectileEmitted)));
++   if(!decoded&&media.length){const waits=media.flatMap(e=>e.standaloneCombo?[preloadStandaloneCombo(e.cardId,e.who),preloadStandaloneAudio(e.cardId)]:[preloadPairedCombo(e.cardId),...Array.from(new Set(e.impacts.map(i=>i.phase))).map(role=>preloadPairedComboAudio(e.cardId,role))]);let finished=false;
+     const resume=()=>{if(finished)return;finished=true;window.clearTimeout(resolutionTimeout.current);if(resolutionMediaToken.current===mediaToken&&resolutionInProgress.current)nextPhase(i,true);};
+     resolutionTimeout.current=window.setTimeout(resume,3000);Promise.allSettled(waits).then(resume);return;
+    }
+@@ -1026,7 +1028,7 @@ export default function OfficialFleetBattle3D({
+   setMessage('');
+   const combo=ROBOT_COMBO_BY_ID[type];
+   if(combo?.comboMode==='symbiosis'){
+-   if(!chosenCards.length){setChosenCards([index]);setMessage('Seleziona la carta '+(card(combo.comboMateId)?.name||combo.comboMateId));return;}
++   if(!chosenCards.length){setChosenCards([index]);setMessage('Seleziona la carta '+(cardTextName(card(combo.comboMateId))||combo.comboMateId));return;}
+    if(chosenCards.length===1&&battle.sides.A.hand[chosenCards[0]]===combo.comboMateId){
+     const indices=[chosenCards[0],index],result=playImmediateFleetComboPair(battle,'A',indices,{},Date.now());
+     if(result.ok){showResult(result,indices);return;}
+@@ -1627,7 +1629,7 @@ export default function OfficialFleetBattle3D({
+       title={name?slotLabel+' · '+name:slotLabel}
+       aria-label={name?slotLabel+' · '+name:slotLabel}
+       onClick={()=>machine&&setHelp({machine})}>
+-      {Number(player.weaponSlotLocks?.[slot]||0)>battle.ply&&(Number(player.counterFrozenSlots?.[slot]||0)>battle.ply?<CounterIceSlot/>:<EarthSlotCrust/>)}
++      {Number(player.weaponSlotLocks?.[slot]||0)>battle.ply&&(Math.max(Number(player.counterFrozenSlots?.[slot]||0),Number(player.comboFrozenSlots?.[slot]||0))>battle.ply?<CounterIceSlot/>:<EarthSlotCrust/>)}
+       {artwork?<><img src={artwork} alt="" draggable={false}/><WeaponSalvoCardMarks cardId={faceId}/></>:
+        <img className="f3d-weapon-icon" src={ROBOT_ATTACK_ICON} alt="" draggable={false}/>}
+       <span className="f3d-weapon-label">Robot Attack {slot+1}</span>
+diff --git a/src/ShipCollectionPanels.jsx b/src/ShipCollectionPanels.jsx
+index d970330..7f1089e 100644
+--- a/src/ShipCollectionPanels.jsx
++++ b/src/ShipCollectionPanels.jsx
+@@ -8,7 +8,7 @@ import {saveApprovedDeckSlot} from './fleetNext/nextDeckLoadout.js';
+ import {approvedVillageView} from './overhaul/villageProgression.js';
+ import {GUARDIAN_COMBO_CARDS,GUARDIAN_COMBO_BY_ID,guardianComboFacePath} from './overhaul/guardianComboCards.js';
+ import {cardDisplayFacePath,cardFacePath} from './fleetNext/rules.js';
+-import {approvedOrdinaryPackPool,quoteApprovedSingleCard,OFFICIAL_CARD_CATALOG,OFFICIAL_CARD_BY_ID,categoryOf,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck} from './overhaul/progressionCatalog.js';
++import {approvedOrdinaryPackPool,approvedOrdinarySinglePool,quoteApprovedSingleCard,OFFICIAL_CARD_CATALOG,OFFICIAL_CARD_BY_ID,categoryOf,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck} from './overhaul/progressionCatalog.js';
+ import LibraryRoom from './overhaul/LibraryRoom.jsx';
+ import {CollectionBook} from './overhaul/CollectionBook.jsx';
+ import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT as APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT_LOCAL} from './fleetNext/supportModelRegistry.js';
+@@ -337,7 +337,7 @@ function ApprovedCardShopOffers({shopRarity}){
+   };
+   refreshAtReset();return ()=>clearTimeout(timer);
+  },[]);
+- const available=approvedOrdinaryPackPool(rarity).map(id=>OFFICIAL_CARD_BY_ID[id]).filter(c=>categoryOf(c)===category);
++ const available=approvedOrdinarySinglePool(rarity).map(id=>OFFICIAL_CARD_BY_ID[id]).filter(c=>categoryOf(c)===category);
+  function commit(quote){
+   if(!quote.ok){setNotice(quote.reason);return;}
+   try{writeFleetInventory(quote.inventory);refresh(v=>v+1);window.dispatchEvent(new Event('eclissi-shop-changed'));setNotice('Acquisto completato · '+quote.price+' Crediti');}
+diff --git a/src/StandaloneComboOverlay.jsx b/src/StandaloneComboOverlay.jsx
+index 4cdabdc..fde2e07 100644
+--- a/src/StandaloneComboOverlay.jsx
++++ b/src/StandaloneComboOverlay.jsx
+@@ -4,9 +4,17 @@ import {standaloneComboPose,standaloneComboOrigin,standaloneFigureUrl,standalone
+ import {presentationAge,schedulePresentation} from './fleetNext/robotPresentationClock.js';
+ import {combatTargetElement,boardHullPoint} from './chainWeaponCanvas.js';
+ import {playStandaloneCue,preloadStandaloneAudio,cancelStandaloneAudio,playSound} from './audio.js';
++import {isNewMixedCombo,mixedDirectedRoute,mixedFlightTransform} from './mixedComboDirection.js';
+ import {requestWeaponHaptic,cancelWeaponHaptics} from './weaponHaptics.js';
+ const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x);};
+ const stamp=(ctx,url,x,y,w,a,rot=0)=>{const im=standaloneImage(url);if(!im||a<=0)return;const h=w*im.naturalHeight/im.naturalWidth;ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.globalAlpha=clamp(a);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();};
++// Most directional rasters have their own distinct native heading and leading point.
++const stampMixedFlight=(ctx,url,x,y,maxSize,a,transform)=>{
++ const im=standaloneImage(url);if(!im||a<=0||!transform)return;
++ const scale=maxSize/Math.max(im.naturalWidth,im.naturalHeight),w=im.naturalWidth*scale,h=im.naturalHeight*scale;
++ ctx.save();ctx.translate(x,y);ctx.rotate(transform.rotation);ctx.globalAlpha=clamp(a);
++ ctx.drawImage(im,-w*transform.headX,-h*transform.headY,w,h);ctx.restore();
++};
+ const nativeAngle={'fuoco-02':0,'fuoco-07':-.75,'fuoco-08':Math.PI,'fuoco-09':Math.PI,'fuoco-10':Math.PI,'fuoco-11':Math.PI};
+ // Actual robot bodies are two distinct authored WebPs. Never mirror a pose.
+ export default function StandaloneComboOverlay({events,shots,shotStart,startedAt,clock,pace}){
+@@ -33,21 +41,31 @@ export default function StandaloneComboOverlay({events,shots,shotStart,startedAt
+   const nodeFor=(activation,c)=>nodes.find(n=>n.dataset.activation===activation&&Number(n.dataset.comboContributor)===c);
+   function frame(now){
+    const age=presentationAge(clock,now,startedAt,pace);x.clearRect(0,0,450,800);let pending=false,fieldAlpha=0,fieldColor='#fff';
+-   for(const a of activations){const {row,event,offset}=a,who=event.who,t=age-shotStart-offset,dir=who==='A'?-1:1;pending||=t<row.durationMs;
++   for(const a of activations){const {row,event,offset}=a,who=event.who,t=age-shotStart-offset,dir=who==='A'?-1:1,mixed=isNewMixedCombo(row);pending||=t<row.durationMs;
+     for(const c of event.contributions){const p=standaloneComboPose(row,c.contributor,who),node=nodeFor(event.activationId,c.contributor),color=standaloneGlow[c.elementId]||'#a4d5ff',begin=c.start-230,end=Math.max(c.hit,...(c.contacts||[]).map(q=>q.contactMs))+240;
+      const alpha=ease((t-begin)/130)*(1-ease((t-end)/150)),enter=ease((t-begin)/165),pulse=reduce.matches?.5:.48+.52*Math.exp(-(((t-c.start)/100)**2));
+      if(node){node.style.opacity=String(alpha);node.style.transform=`translateY(${reduce.matches?0:(1-enter)*100*-dir}px) scale(${reduce.matches?1:.78+.22*enter+.05*pulse})`;node.style.filter=`drop-shadow(0 0 ${7+8*pulse}px ${color}) drop-shadow(0 0 3px ${color})`;node.dataset.figureActive=alpha>.05?'true':'false';}
+-     if(alpha>.005)stamp(x,standaloneRasterUrl(c.visual,'flight'),p.x,p.y,p.width*1.35,alpha*(.22+.24*pulse));
+-     const from=standaloneComboOrigin({...c,cardId:row.id,who}),next=standaloneComboPose(row,Math.min(c.contributor+1,row.beats.length),who);
++     if(!mixed&&alpha>.005)stamp(x,standaloneRasterUrl(c.visual,'flight'),p.x,p.y,p.width*1.35,alpha*(.22+.24*pulse));
++     const oldFrom=standaloneComboOrigin({...c,cardId:row.id,who}),next=standaloneComboPose(row,Math.min(c.contributor+1,row.beats.length),who);
+      const contacts=c.role==='attack'?c.contacts:[{launchMs:c.start,contactMs:c.hit,targetKind:c.targetKind,targetId:c.targetId,actualDamage:0,role:c.role}];
+-     for(const hit of contacts){let to=c.role==='prepare'?{x:next.x,y:next.y+dir*25}:destination(who,hit,c.role!=='attack');if(!to)continue;
++     for(const hit of contacts){const to=c.role==='prepare'?(mixed?{x:next.x,y:next.y}:{x:next.x,y:next.y+dir*25}):destination(who,hit,c.role!=='attack');if(!to)continue;
++      const route=mixed?mixedDirectedRoute(p,to):null,from=route?route.from:oldFrom;
+       const dt=t-hit.launchMs,flight=Math.max(100,hit.contactMs-hit.launchMs),u=ease(dt/flight),a2=hit.actualDamage>95?175:126;
+-      if(dt>=0&&dt<flight&&!reduce.matches){const px=from.x+(to.x-from.x)*u,py=from.y+(to.y-from.y)*u,rotation=Math.atan2(to.y-from.y,to.x-from.x)+(nativeAngle[c.visual]??Math.PI/2);stamp(x,standaloneRasterUrl(c.visual,'flight'),px,py,a2,Math.min(1,dt/50),rotation);}
++      if(dt>=0&&dt<flight&&!reduce.matches){
++       const px=from.x+(to.x-from.x)*u,py=from.y+(to.y-from.y)*u;
++       if(mixed){
++        const transform=mixedFlightTransform(c.visual,route.heading);
++        stampMixedFlight(x,standaloneRasterUrl(c.visual,'flight'),px,py,a2*(.68+.32*ease(dt/100)),Math.min(1,dt/50),transform);
++
++       }else{
++        const rotation=Math.atan2(to.y-from.y,to.x-from.x)+(nativeAngle[c.visual]??Math.PI/2);stamp(x,standaloneRasterUrl(c.visual,'flight'),px,py,a2,Math.min(1,dt/50),rotation);
++       }
++      }
+       const ct=t-hit.contactMs,validContact=hit.actualDamage>0&&!hit.defenseBlocked,protect=c.role==='shield'||c.role==='heal';
+       if(ct>=0&&ct<380&&(validContact||hit.defenseBlocked||protect||c.role==='prepare')){
+-       const q=ease(ct/380),w=(validContact?(hit.actualDamage>95?220:158):protect?110:75)*(1+.40*q),opacity=(1-q)*(validContact?1:.65);stamp(x,standaloneRasterUrl(c.visual,'contact'),to.x,to.y,w,opacity);
++       const q=ease(ct/380),w=(validContact?(hit.actualDamage>95?220:158):protect?110:75)*(1+.40*q),opacity=(1-q)*(validContact?1:.65);stamp(x,standaloneRasterUrl(mixed&&protect&&c.elementId==='metallic'?'metallo-guard':c.visual,'contact'),to.x,to.y,mixed&&protect?Math.max(w,(to.radius||32)*2.5):w,opacity);
+        if(validContact&&!reduce.matches&&ct<140){fieldAlpha=Math.max(fieldAlpha,(hit.actualDamage>90?.12:.07)*(1-ct/140));fieldColor=color;}
+-       if(validContact||protect){x.save();x.globalAlpha=opacity;x.fillStyle=protect?'#dcffe9':'#fff4db';x.font='bold 17px sans-serif';x.textAlign='center';x.strokeStyle='#07101c';x.lineWidth=3;const text=validContact?`−${hit.actualDamage} HP`:protect?`+${c.actualHealing??c.actualShield} ${c.role==='heal'?'HP':'◈'}`:'';x.strokeText(text,to.x,to.y-34-q*18);x.fillText(text,to.x,to.y-34-q*18);x.restore();}
++       if(validContact||protect){x.save();x.globalAlpha=opacity;x.fillStyle=protect?'#dcffe9':'#fff4db';x.font='bold 17px sans-serif';x.textAlign='center';x.strokeStyle='#07101c';x.lineWidth=3;const text=validContact?`−${hit.actualDamage} HP`:protect?(c.resultingShield!==undefined?`SCUDO ${c.resultingShield} HP`:`+${c.actualHealing??c.actualShield} ${c.role==='heal'?'HP':'◈'}`):'';x.strokeText(text,to.x,to.y-34-q*18);x.fillText(text,to.x,to.y-34-q*18);x.restore();}
+       }
+      }
+     }
+diff --git a/src/audio.js b/src/audio.js
+index 851022c..e5f4961 100644
+--- a/src/audio.js
++++ b/src/audio.js
+@@ -1305,3 +1305,15 @@ export function playStandaloneCue(id,contributor,phase,pan=0){const r=STANDALONE
+   const source=audioCtx.createBufferSource(),stereo=audioCtx.createStereoPanner(),gain=audioCtx.createGain(),t=audioCtx.currentTime;source.buffer=buffer;stereo.pan.value=Math.max(-1,Math.min(1,pan));gain.gain.setValueAtTime(.90,t);gain.gain.setValueAtTime(.90,t+Math.max(0,duration-.035));gain.gain.linearRampToValueAtTime(0,t+duration);source.connect(stereo);stereo.connect(gain);gain.connect(sfxGainNode||audioCtx.destination);standaloneSources.add(source);source.onended=()=>{standaloneSources.delete(source);source.disconnect();stereo.disconnect();gain.disconnect();};source.start(0,offset,duration);
+  });
+ }
++
++import {pairedComboCueUrl} from './pairedComboMedia.js';
++const pairedSources=new Set();let pairedGeneration=0;
++export function cancelPairedComboAudio(){pairedGeneration++;for(const src of pairedSources){try{src.stop();}catch{}}pairedSources.clear();}
++export function playPairedComboCue(id,role,phase,pan=0){const url=pairedComboCueUrl(id,role,phase);if(!url||isMutedSFX||typeof window==='undefined'||document.hidden)return;
++ const generation=pairedGeneration,now=performance.now();decodedElemental(url).then(buffer=>{
++  if(!buffer||generation!==pairedGeneration||isMutedSFX||document.hidden||audioCtx.state!=='running')return;
++  const offset=Math.max(0,(performance.now()-now)/1000),duration=buffer.duration-offset;if(duration<=.02)return;
++  const source=audioCtx.createBufferSource(),stereo=audioCtx.createStereoPanner(),gain=audioCtx.createGain(),t=audioCtx.currentTime;source.buffer=buffer;stereo.pan.value=Math.max(-1,Math.min(1,pan));gain.gain.setValueAtTime(.90,t);gain.gain.setValueAtTime(.90,t+Math.max(0,duration-.035));gain.gain.linearRampToValueAtTime(0,t+duration);source.connect(stereo);stereo.connect(gain);gain.connect(sfxGainNode||audioCtx.destination);pairedSources.add(source);source.onended=()=>{pairedSources.delete(source);source.disconnect();stereo.disconnect();gain.disconnect();};source.start(0,offset,duration);
++ });
++}
++export const preloadPairedComboAudio=(id,role)=>Promise.all(['launch','contact'].map(p=>decodedElemental(pairedComboCueUrl(id,role,p))));
+diff --git a/src/cardTextAssets.js b/src/cardTextAssets.js
+index abe5b60..be1ec68 100644
+--- a/src/cardTextAssets.js
++++ b/src/cardTextAssets.js
+@@ -1,3 +1,4 @@
++import {pairedComboHas,pairedComboFacePath} from './pairedComboMedia.js';
+ import {standaloneComboHas,standaloneComboFrontPath} from './standaloneComboMedia.js';
+ import {hasEnergy40Front} from './energy40Fronts.js';
+ import {hasExpansionFront,expansionFrontPath} from './robotExpansionFronts.js';
+@@ -33,7 +34,7 @@ export const APPROVED_STRATEGY_CARD_IDS=Object.freeze([
+  ...['21','22','25','31','32','34-c','34-r','34-e','34-l'].map(number=>'strategy-'+number)
+ ]);
+ export const robotAttackWords=Object.freeze({...gravityWords,...earthWords,...lightningWords,...waterWords,...lightWords,...metalWords});
+-export const hasCardTextLayer=id=>standaloneComboHas(id)||hasExpansionFront(id)||hasLegendaryFront(id)||hasEnergy40Front(id)||hasCounter40Front(id)||hasD02Front(id)||hasStrategyFront(id)||Object.hasOwn(robotAttackWords,id)||LOCALIZED_WEAPON_CARD_IDS.includes(id)||APPROVED_STRATEGY_CARD_IDS.includes(id);
++export const hasCardTextLayer=id=>pairedComboHas(id)||standaloneComboHas(id)||hasExpansionFront(id)||hasLegendaryFront(id)||hasEnergy40Front(id)||hasCounter40Front(id)||hasD02Front(id)||hasStrategyFront(id)||Object.hasOwn(robotAttackWords,id)||LOCALIZED_WEAPON_CARD_IDS.includes(id)||APPROVED_STRATEGY_CARD_IDS.includes(id);
+ const ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
+ export function robotAttackTextPath(id,locale){
+  if(Object.hasOwn(robotAttackWords,id)||WIND_APPROVED_CARD_IDS.includes(id)||
+@@ -44,6 +45,7 @@ export function robotAttackTextPath(id,locale){
+ export const gravityCardTextPath=(id,locale)=>Object.hasOwn(gravityWords,id)?robotAttackTextPath(id,locale):null;
+ export const strategyCardTextPath=(id,locale)=>APPROVED_STRATEGY_CARD_IDS.includes(id)?ASSET_ROOT+'/strategy-cards/text/'+locale+'/'+id+'.svg':null;
+ export function cardTextBasePath(id){
++ if(pairedComboHas(id))return pairedComboFacePath(id);
+  if(standaloneComboHas(id))return standaloneComboFrontPath(id);
+  if(hasExpansionFront(id))return expansionFrontPath(id);
+  if(hasLegendaryFront(id)||hasEnergy40Front(id)||hasCounter40Front(id)||hasD02Front(id)||hasStrategyFront(id))return fullBleedArt(id);
+diff --git a/src/cardTextPresentation.js b/src/cardTextPresentation.js
+index 200c0ee..397d1de 100644
+--- a/src/cardTextPresentation.js
++++ b/src/cardTextPresentation.js
+@@ -1,3 +1,4 @@
++import {pairedComboHas} from './pairedComboMedia.js';
+ import {standaloneComboHas} from './standaloneComboMedia.js';
+ import {legacyRobotEnergyCost} from './fleetNext/robotLegacyEnergy.js';
+ import {namedElemental} from './namedElementalVfx.js';
+@@ -154,7 +155,7 @@ export const cardTextRemainingEnergy=(charges,locale=getCardTextLocale())=>{
+  return charges===1?d.energyRemainingOne:format(d.energyRemaining,{charges});
+ };
+ export function cardTextFields(id,locale=getCardTextLocale()){
+- if(standaloneComboHas(id)||hasExpansionFront(id)||hasLegendaryFront(id)||hasEnergy40Front(id)||hasCounter40Front(id)||!hasCardTextLayer(id))return null;
++ if(pairedComboHas(id)||standaloneComboHas(id)||hasExpansionFront(id)||hasLegendaryFront(id)||hasEnergy40Front(id)||hasCounter40Front(id)||!hasCardTextLayer(id))return null;
+  const engraving=robotAttackWords[id]?.[normalizeCardTextLocale(locale)]?.printed;
+  if(engraving)return engraving.map(([text,x,y,size])=>({text,x,y,size}));
+  if(antilightVariant(id))return antilightTextFields(id,normalizeCardTextLocale(locale));
+@@ -183,7 +184,7 @@ export function cardTextFields(id,locale=getCardTextLocale()){
+ const colors={Comune:['#e5edf1','#a9b9c4','#d0dce2'],Rara:['#fff0d6','#d38c5b','#f3c393'],Epica:['#ffffff','#8799a9','#e4edf4'],Leggendaria:['#ffffff','#74dafa','#d99ff3']};
+ const xml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ export function cardTextSvgContents(id,locale=getCardTextLocale(),unique='card'){
+- if(standaloneComboHas(id))return ''; // handled by the native FullBleedInk patch and locale fields
++ if(pairedComboHas(id)||standaloneComboHas(id))return ''; // handled by the native FullBleedInk patch and locale fields
+  const engraving=robotAttackTextPath(id,normalizeCardTextLocale(locale));
+  if(engraving)return `<image href="${engraving}" x="0" y="0" width="3072" height="4608"/>`;
+  if(APPROVED_STRATEGY_CARD_IDS.includes(id))return `<image href="${strategyCardTextPath(id,normalizeCardTextLocale(locale))}" x="0" y="0" width="3072" height="4608"/>`;
+diff --git a/src/fleetNext/collection.js b/src/fleetNext/collection.js
+index 50923fd..9cf5a40 100644
+--- a/src/fleetNext/collection.js
++++ b/src/fleetNext/collection.js
+@@ -1,3 +1,4 @@
++import {dedicatedPackDefinition,dedicatedPackContentsValid} from './pairedComboAcquisition.js';
+ import {startApprovedEscalationAttempt,reserveApprovedEscalationMatch,settleApprovedEscalationMatch} from '../overhaul/escalationProgression.js';
+ import {startApprovedCryptRestoration,placeApprovedCryptMother,revealApprovedCryptPortal} from '../overhaul/cryptProgression.js';
+ import {discoverApprovedSpecialChest,openApprovedSpecialChest,discoverApprovedNormalChest,openApprovedNormalChest,discoverApprovedTerritorySecret} from '../overhaul/campaignTreasures.js';
+@@ -51,7 +52,7 @@ export function normalizeFleetInventory(value){
+   const {revision,pack}=value.market;
+   candidate.market={revision,pack:null};
+   if(pack&&['sealed','tray','cards','dispensed'].includes(pack.stage)&&
+-     Array.isArray(pack.cards)&&pack.cards.length===(pack.kind==='exchange'?1:5)&&
++     Array.isArray(pack.cards)&&(pack.kind==='exchange'?pack.cards.length===1:dedicatedPackDefinition(pack.id)?dedicatedPackContentsValid(pack.id,pack.cards.map(c=>c?.id)):pack.cards.length===5)&&
+      pack.cards.every(c=>typeof c?.id==='string'&&c.id.length<120&&generalCard(c.id))&&
+      Array.isArray(pack.turned)&&pack.turned.length<=pack.cards.length&&
+      pack.turned.every(i=>Number.isInteger(i)&&i>=0&&i<pack.cards.length)){
+diff --git a/src/fleetNext/combat.js b/src/fleetNext/combat.js
+index 17f22c8..125e236 100644
+--- a/src/fleetNext/combat.js
++++ b/src/fleetNext/combat.js
+@@ -1,4 +1,4 @@
+-import {spendStandalonePhysicalEnergy} from './standaloneComboEngine.js';
++import {spendStandalonePhysicalEnergy,standalonePhysicalCharges} from './standaloneComboEngine.js';
+ import {reviewedLegacyPlacement} from './robotLegacyEnergy.js';
+ import {isExpansionSpec,expansionRecipe,expansionPlacementReason,initExpansionMachine,resolveExpansionWeapons,expansionReady,applyExpansionWeakening} from './robotExpansionEngine.js';
+ import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
+@@ -807,6 +807,14 @@ export function validateFleetTurn(b,who,order){
+   const pair=robotComboPairFor(c.id),foe=b.sides[other(who)],target=selectedEnemyTarget(foe,order,b.ply);
+   if(pair.effect==='disableSupport'&&target?.kind!=='escort')return 'La coppia richiede un Supporto avversario operativo';
+   if(pair.effect==='mother'&&(target?.kind!=='part'||protectingFleetUnits(foe,b.ply).length))return 'La coppia richiede la Madre non protetta';
++  if(pair.cost>0){
++   // An actually paid pair still uses two plays. Only physical cards already
++   // charged, or selected before the second half, may supply the cost.
++   const preview=clone(side),last=Math.max(chosen.findIndex(x=>x.id===pair.cards[0].id),chosen.findIndex(x=>x.id===pair.cards[1].id));
++   for(const selected of chosen.slice(0,last))if(selected.effectSpec?.type==='energy')chargeElementalEnergy(preview,selected.effectSpec.elementId,selected.id);
++   if(energyLocked(b,who)||preview.counterEnergyLocked||standalonePhysicalCharges(preview,pair.costElement,expansionHooks())<pair.cost)
++    return 'La coppia richiede '+pair.cost+' Energia '+FLEET_ELEMENTS[pair.costElement].name;
++  }
+  }
+  const inheritChoice=order?.strategyChoices?.['strategy-inherit-robot-turns']?.machine;
+  if(chosen.some(c=>c.id==='strategy-inherit-robot-turns')&&inheritChoice&&!strategyInheritanceTargets(b,who).some(m=>m.id===inheritChoice))return 'Scegli un Robot Attack proprio attivo nello slot';
+@@ -4323,17 +4331,24 @@ function comboSuspendOne(b,who,cardId,events,temporary=false){
+  const foe=b.sides[other(who)],entry=foe.defenses.find(d=>!d.hidden&&(d.untilPly==null||d.untilPly>b.ply));
+  if(!entry)return null;
+  const protections=foe.protections.filter(x=>x.source===entry.source),reactions=foe.reactions.filter(x=>x.source===entry.source);
++ const original=temporary?{defenses:[...foe.defenses],protections:[...foe.protections],reactions:[...foe.reactions]}:null;
+  foe.defenses=foe.defenses.filter(x=>x!==entry);foe.protections=foe.protections.filter(x=>x.source!==entry.source);
+  foe.reactions=foe.reactions.filter(x=>x.source!==entry.source);foe.defenseSlots=foe.defenses.map(d=>d.id);
+  synchronizeRemainderSuppressions(b);
+  const data={zone:'defenses',cards:[entry],protections,reactions,sourceCardId:cardId,originActor:who,returnAtPly:b.ply+2,suspendedAtPly:b.ply};
+- if(!temporary)(foe.strategySuspensions??=[]).push(data);
++ if(!temporary)(foe.strategySuspensions??=[]).push(data);else data.original=original;
+  events.push(emit(b,who,'robot-combo-status','Counter sospesa',{cardId,defenseCardId:entry.id}));
+  return data;
+ }
+ function comboRestoreTemporary(b,who,data){
+  if(!data)return;
+- const foe=b.sides[other(who)];foe.defenses.push(...data.cards);foe.protections.push(...data.protections);foe.reactions.push(...data.reactions);
++ const foe=b.sides[other(who)];
++ const restore=(current,removed,original)=>{for(const entry of removed){
++   if(current.includes(entry)||(entry.untilPly!=null&&entry.untilPly<=b.ply))continue;
++   const pos=original.indexOf(entry),next=original.slice(pos+1).find(x=>current.includes(x));
++   if(next)current.splice(current.indexOf(next),0,entry);else current.push(entry);
++  }};
++ restore(foe.defenses,data.cards,data.original.defenses);restore(foe.protections,data.protections,data.original.protections);restore(foe.reactions,data.reactions,data.original.reactions);
+  foe.defenseSlots=foe.defenses.map(d=>d.id);synchronizeRemainderSuppressions(b);
+ }
+ function resolveElementalComboMachine(b,ctx,events,order,machine,shot){
+@@ -4349,7 +4364,17 @@ function resolveElementalComboMachine(b,ctx,events,order,machine,shot){
+  const mother=motherPart(foe.ships[0],'weapons');
+  const all=[...hologramCombatEscorts(foe,b.ply).filter(unitAlive).map(unit=>({kind:'escort',unit})),...(mother&&foe.ships[0].hp>0?[{kind:'part',unit:mother}]:[])];
+  if(primary&&!all.some(t=>t.kind===primary.kind&&t.unit.id===primary.unit.id))all.push(primary);
+- const plan=planRobotComboVolley(machine.sourceCardId,{target:primary?{kind:primary.kind,id:primary.unit.id}:null,targets:all.map(t=>({kind:t.kind,id:t.unit.id,hp:t.kind==='part'?foe.ships[0].hp:t.unit.hp})),matched,suppressed:blocked});
++ const planArgs={target:primary?{kind:primary.kind,id:primary.unit.id}:null,targets:all.map(t=>({kind:t.kind,id:t.unit.id,hp:t.kind==='part'?foe.ships[0].hp:t.unit.hp})),matched,suppressed:blocked};
++ let plan=planRobotComboVolley(machine.sourceCardId,planArgs);
++ if(plan.ok&&plan.combo&&p.cost>0){
++  const contributions=[];
++  const charged=!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)&&!energyLocked(b,ctx.who)&&standalonePhysicalCharges(side,p.costElement,expansionHooks())>=p.cost&&spendStandalonePhysicalEnergy(side,p.costElement,p.cost,expansionHooks(),{contributions});
++  if(charged)events.push(emit(b,ctx.who,'robot-combo-cost','Energia per '+p.name,{cardId:c.id,pairId:p.id,energyElement:p.costElement,energyCost:p.cost,energyContributions:contributions}));
++  else{
++   events.push(emit(b,ctx.who,'robot-combo-unavailable','Bonus non attivato: Energia fisica insufficiente o bloccata',{cardId:c.id,pairId:p.id,reason:'energy'}));
++   plan=planRobotComboVolley(machine.sourceCardId,{...planArgs,suppressed:true});
++  }
++ }
+  machine.comboActionPly=b.ply;
+  if(matched){machine.comboPairPly=b.ply;mate.comboPairPly=b.ply;if(p.mode==='symbiosis')mate.comboActionPly=b.ply;}
+  if(!plan.ok){events.push(emit(b,ctx.who,'robot-combo-unavailable','Robot Combo non attivata',{cardId:c.id,reason:plan.reason}));return;}
+@@ -4373,7 +4398,7 @@ function resolveElementalComboMachine(b,ctx,events,order,machine,shot){
+     shot.targets.push({kind,id:unit.id,damage,destroyed:unit.destroyed});
+     if(h.phase==='combo')affected.push({kind,unit});
+    }
+-   impacts.push({shot:impacts.length+1,actualDamage:damage,nominalDamage:raw,appliedPower:power,targetKind:kind,targetId:unit?.id,projectileEmitted:power>0&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply),defenseBlocked:!!hit.blocked,phase:h.phase,elementId:h.elementId});
++   impacts.push({shot:impacts.length+1,actualDamage:damage,nominalDamage:raw,appliedPower:power,targetKind:kind,targetId:unit?.id,destroyed:kind==='part'?foe.ships[0].hp<=0:!!unit?.destroyed,projectileEmitted:power>0&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply),defenseBlocked:!!hit.blocked,phase:h.phase,elementId:h.elementId});
+   }
+  }finally{comboRestoreTemporary(b,ctx.who,temporarily);}
+  if(plan.combo&&affected.length){
+@@ -4383,21 +4408,24 @@ function resolveElementalComboMachine(b,ctx,events,order,machine,shot){
+     (foe.robotComboBurns??=[]).push({kind:t.kind,id:t.unit.id,damage:p.burnDamage,remaining:p.burnTurns,cardId:c.id,actor:ctx.who,nextPly:b.ply+1});
+    }
+   }else if(effect==='freezeSlot'){
+-   const slot=[0,1].find(i=>!weaponSlotLocked(foe,i,b.ply));
+-   if(slot!==undefined){foe.weaponSlotLocks??={};foe.weaponSlotLocks[slot]=b.ply+2;}
++   const slot=availableWeaponSlots(foe,b.ply)[0];
++   if(slot!==undefined){foe.weaponSlotLocks??={};foe.weaponSlotLocks[slot]=b.ply+2;foe.comboFrozenSlots??={};foe.comboFrozenSlots[slot]=b.ply+2;events.push(emit(b,ctx.who,'robot-combo-slot-frozen','Gabbia di Brina: slot congelato',{cardId:c.id,pairId:p.id,machineSlot:slot,targetWho:other(ctx.who),untilPly:b.ply+2}));}
+   }else if(effect==='shield'){
+    const target=[side.ships[0],...side.escorts.filter(unitAlive)].sort((a,z)=>a.hp/a.maxHp-z.hp/z.maxHp)[0];
+    target.robotComboShield={amount:p.shieldHp,untilPly:b.ply+2,cardId:c.id};
++   events.push(emit(b,ctx.who,'robot-combo-shield','Scudo '+p.shieldHp+' HP',{cardId:c.id,pairId:p.id,targetKind:target===side.ships[0]?'part':'escort',targetId:target===side.ships[0]?'weapons':target.id,amount:p.shieldHp,untilPly:b.ply+2}));
+   }else if(effect==='suppressDefense'||effect==='weakenDefense')comboSuspendOne(b,ctx.who,c.id,events);
+   else if(effect==='disableSupport'){
+    const unit=affected.find(t=>t.kind==='escort'&&unitAlive(t.unit))?.unit;
+-   if(unit)unit.disabledUntilPly=Math.max(unit.disabledUntilPly||0,b.ply+2);
++   if(unit)unit.silencedUntilPly=Math.max(unit.silencedUntilPly||0,b.ply+2);
+   }else if(effect==='energyDrain'){
+    // Only actual physical cards, not a manufactured energy resource.
+    const removed=(foe.energyPile||[]).splice(0,p.energyDrain);
+    for(const item of removed){const id=typeof item==='string'?item:item.id,remaining=typeof item==='string'?1:item.remaining;
+-    const e=item.elementId||card(id)?.effectSpec?.elementId;foe.elementalCharges[e]=Math.max(0,(foe.elementalCharges[e]||0)-remaining);
+-    if(!foe.elementalCharges[e])delete foe.elementalCharges[e];foe.discard.push(id);}
++    const byElement={};if(item?.types){for(const e of item.types)byElement[e]=(byElement[e]||0)+1;}
++    else{const e=item.elementId||card(id)?.effectSpec?.elementId;if(e)byElement[e]=remaining;}
++    for(const [e,n] of Object.entries(byElement)){foe.elementalCharges[e]=Math.max(0,(foe.elementalCharges[e]||0)-n);if(!foe.elementalCharges[e])delete foe.elementalCharges[e];}
++    foe.discard.push(id);}
+   }
+   events.push(emit(b,ctx.who,'robot-combo-status',p.name+' · '+effect,{cardId:c.id,pairId:p.id,effect}));
+  }
+@@ -4974,7 +5002,7 @@ function blockHit(b,defender,targetKind,target,ctx,events){
+ function damageFleetUnit(side,kind,unit,amount,ply,overflow=null,feedback=null){
+  if(kind==='escort'&&waterHidden(side,unit,ply))return 0;
+  const shieldTarget=kind==='part'?side.ships[0]:unit,shield=shieldTarget.robotComboShield;
+- if(shield?.untilPly>ply&&shield.amount>0&&amount>0){const absorbed=Math.min(amount,shield.amount);shield.amount-=absorbed;amount-=absorbed;}
++ if(shield?.untilPly>ply&&shield.amount>0&&amount>0){const absorbed=Math.min(amount,shield.amount);shield.amount-=absorbed;amount-=absorbed;if(feedback&&absorbed)feedback.events.push(emit(feedback.b,feedback.who,'robot-combo-shield-absorb','Scudo combinata: '+absorbed+' HP',{actualAbsorbed:absorbed,targetKind:kind,targetId:shieldTarget.id,cardId:shield.cardId}));}
+  const expansionShield=shieldTarget.robotExpansionShield;
+  if(expansionShield?.untilPly>ply&&expansionShield.amount>0&&amount>0){const absorbed=Math.min(amount,expansionShield.amount);amount-=absorbed;expansionShield.amount-=absorbed;if(expansionShield.amount<=0)delete shieldTarget.robotExpansionShield;if(feedback&&absorbed)feedback.events.push(emit(feedback.b,feedback.who,'robot-expansion-shield-absorb','Scudo Robot Attack: '+absorbed+' HP',{actualAbsorbed:absorbed,targetId:shieldTarget.id,cardId:expansionShield.cardId}));}
+  const ownPeak=feedback&&!Object.hasOwn(feedback,'peakContact')?
+diff --git a/src/fleetNext/nextDeckLoadout.js b/src/fleetNext/nextDeckLoadout.js
+index 6a2318a..b67aac1 100644
+--- a/src/fleetNext/nextDeckLoadout.js
++++ b/src/fleetNext/nextDeckLoadout.js
+@@ -111,6 +111,7 @@ export function saveNextDeckSelection(inventory,shipId,level,ids,storage=globalT
+  }catch(e){return {ok:false,reason:e?.message||'Impossibile salvare il mazzo'};}
+ }
+ export function buyNextCommonCard(inventory,id){
++ if(STANDALONE_COMBO_CARD_BY_ID[id]||ROBOT_COMBO_BY_ID[id])return {ok:false,reason:'Disponibile soltanto nei pacchetti dedicati'};
+  if(systemCardPaused(id))return {ok:false,reason:'Carta temporaneamente sospesa'};
+  if(FUSION_SHIP_CARD_BY_ID[id]||FUSION_PAIR_BY_ID[id])return {ok:false,reason:'Acquisizione Fusione ancora da definire'};
+  const def=crew[id]||ELEMENTAL_COUNTER_BY_ID[id]||APPROVED_STRATEGY_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||ENERGY_CARD_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||NEXT_NEW_WEAPON_BY_ID[id];
+@@ -169,7 +170,7 @@ export function evolveNextCounterWithDuplicates(inventory,id){
+ }
+ export const NEXT_COMMON_AVAILABLE=Object.freeze([...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,
+  ...ENERGY_CARDS,
+- ...NEXT_WEAPON_COLLECTION_CARDS,...STANDALONE_COMBO_CARDS,...SIPHON_ATTACKS,...ELEMENTAL_TERRAIN_CARDS,...ALL_COUNTER_CARDS]);
++ ...NEXT_WEAPON_COLLECTION_CARDS,...STANDALONE_COMBO_CARDS,...ROBOT_COMBO_CARDS,...SIPHON_ATTACKS,...ELEMENTAL_TERRAIN_CARDS,...ALL_COUNTER_CARDS]);
+ 
+ // Exact, user-approved 80 identities excluded from every new premade deck.
+ // Acquisition channel assignment is deliberately pending (do not grant them).
+diff --git a/src/fleetNext/robotComboCards.js b/src/fleetNext/robotComboCards.js
+index c7ddbef..90aea73 100644
+--- a/src/fleetNext/robotComboCards.js
++++ b/src/fleetNext/robotComboCards.js
+@@ -1,5 +1,6 @@
+-// Robot Attack cross-element combos. Gameplay-only, no art or evolution assets.
+-// Numeric values are provisional pending the overall game balance pass.
++// Robot Attack cross-element combinations; approved print data and per-pair physical Energy cost.
++import approvedPrints from "./robotComboApprovedPrints.json" with {type:"json"};
++const printByPair=Object.freeze(Object.fromEntries(approvedPrints.map(x=>[x.id,x])));
+ const rows=[
+  // id, rarity, mode, name, cards [name, element, solo HP], bonus/combined nominal HP, effect
+  ['s01','Epica','synergy','Mare Elettrico',['Tidal Jet','refrigerant',48],['Arc Spark','ionic',52],30,'area','Extra 30 HP to each operational opposing machine, including Mother.'],
+@@ -25,22 +26,24 @@ const rows=[
+ ];
+ const freeze=Object.freeze;
+ export const ROBOT_COMBO_PAIRS=freeze(rows.map(([id,rarity,mode,name,a,b,damage,effect,description])=>freeze({
+- id,rarity,mode,name,damage,effect,description,comboElementId:b[1],
++ id,rarity,mode,name:printByPair[id].name,nameEn:printByPair[id].nameEn,damage,effect,description:printByPair[id].descriptionEn,descriptionIt:printByPair[id].descriptionIt,comboElementId:b[1],
++ cost:printByPair[id].cost, costElement:printByPair[id].costElement,
+  cards:freeze([a,b].map(([name,elementId,soloDamage],i)=>freeze({
+-  id:'robot-combo-'+id+'-'+(i?'b':'a'),name,elementId,soloDamage
++  ...printByPair[id].cards[i],elementId,soloDamage
+  }))),
+  durationTurns:1,burnDamage:effect==='burn'?18:effect==='areaBurn'?20:0,burnTurns:effect==='burn'?2:effect==='areaBurn'?1:0,
+  shieldHp:effect==='shield'?40:0,splitHits:effect==='split'?3:0,energyDrain:effect==='energyDrain'?2:0
+ })));
+ export const ROBOT_COMBO_BY_PAIR=freeze(Object.fromEntries(ROBOT_COMBO_PAIRS.map(p=>[p.id,p])));
+ export const ROBOT_COMBO_CARDS=freeze(ROBOT_COMBO_PAIRS.flatMap(p=>p.cards.map((c,i)=>freeze({
+- id:c.id,name:c.name,nome:c.name,elementId:c.elementId,
++ id:c.id,name:c.name,nome:c.nome,elementId:c.elementId,attackName:c.attackIt,attackNameEn:c.attackEn,
+  rarita:p.rarity,rarity:p.rarity,category:'Robot Attack',categoria:'Supporto',sottotipo:'Robot Attack',kind:'support',
+- nativeFace:true,visualPending:true,acquisitionPending:true,balancePending:true,
+- // Gameplay validated in the authoritative HP engine; art and acquisition remain pending.
+- playable:true,comboPairId:p.id,comboMateId:p.cards[1-i].id,comboMode:p.mode,
++ nativeFace:true,visualPending:false,acquisitionPending:false,balancePending:false,
++ // Gameplay validated in the authoritative HP engine; art and dedicated acquisition are approved.
++ playable:true,comboPairId:p.id,comboEnergyCost:p.cost,comboCostElement:p.costElement,comboMateId:p.cards[1-i].id,comboMode:p.mode,
+  maxCopiesPerDeck:p.rarity==='Epica'?3:2,
+- effectProposed:(p.mode==='synergy'?'Solo: '+c.soloDamage+' nominal HP. Play the matching card in the same own turn for the combo bonus. ':'No solo attack. Requires the matching card in the same action. ')+'Combo '+p.name+': '+p.description+' Combined element: '+p.comboElementId+' (same in either play order).',
++ effectProposed:(p.mode==='synergy'?'Da sola: '+c.soloDamage+' HP, senza Energia. Con '+p.cards[1-i].nome+' nello stesso turno: ':'Solo con '+p.cards[1-i].nome+' nella stessa azione: ')+p.name+'. '+p.descriptionIt+(p.cost?' Costo della coppia: '+p.cost+' Energia una sola volta.':''),
++ description:(p.mode==='synergy'?'Solo: '+c.soloDamage+' nominal HP. Match '+p.cards[1-i].name+' the same turn. ':'Requires '+p.cards[1-i].name+' together. ')+p.nameEn+': '+p.description+(p.cost?' Pair cost '+p.cost+' Energy once.':''),
+  effectSpec:freeze({type:'deployMachine',hp:1,power:0,damageMode:'designed-shot',elementId:c.elementId,durationTurns:1,
+   weaponProfile:freeze({pattern:'elemental-combo',comboPairId:p.id,comboMateId:p.cards[1-i].id,comboMode:p.mode,baseDamage:c.soloDamage,
+    comboDamage:p.damage,comboEffect:p.effect,durationTurns:1})})
+diff --git a/src/fleetNext/rules.js b/src/fleetNext/rules.js
+index 303e2e5..82ece55 100644
+--- a/src/fleetNext/rules.js
++++ b/src/fleetNext/rules.js
+@@ -1,3 +1,4 @@
++import {pairedComboFacePath} from '../pairedComboMedia.js';
+ import {STANDALONE_COMBO_CARD_BY_ID} from './standaloneComboCatalog.js';
+ import {standaloneComboFrontPath} from '../standaloneComboMedia.js';
+ import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
+@@ -163,6 +164,7 @@ const RESTORED_COUNTER_HD=new Set(["counter-d03-e", "counter-d04-e", "counter-d0
+ export function cardFacePath(id,level=1){
+  const definition=card(id);
+  if(STANDALONE_COMBO_CARD_BY_ID[id])return standaloneComboFrontPath(id);
++ if(ROBOT_COMBO_BY_ID[id])return pairedComboFacePath(id,getCardTextLocale());
+  if(EXPANSION_WEAPON_BY_ID[id])return expansionFrontPath(id);
+  if(!definition||definition.playable===false||isProgressionCard(id))return null;
+  if(GUARDIAN_COMBO_BY_ID[id])return guardianComboFacePath(id,getCardTextLocale());
+diff --git a/src/fleetNext/standaloneComboCatalog.js b/src/fleetNext/standaloneComboCatalog.js
+index af4e183..4c2d098 100644
+--- a/src/fleetNext/standaloneComboCatalog.js
++++ b/src/fleetNext/standaloneComboCatalog.js
+@@ -7,4 +7,4 @@ export const STANDALONE_COMBO_CARDS=Object.freeze(STANDALONE_COMBO_ROWS.map(r=>{
+  return Object.freeze({id:r.id,weaponFamilyId:r.id,name:r.nameEn,nome:r.name,rarita:r.rarity,rarity:r.rarity,kind:'support',category:'Robot Attack',categoria:'Supporto',sottotipo:'Robot Attack Combo',standaloneCombo:true,elementId:r.elementId,visualKey:element.vfx,visualSymbol:element.symbol,nativeFace:true,playable:true,acquisitionPending:false,fixtureOnly:false,expansion:true,visualPending:false,maxCopiesPerDeck:copies[r.rarity],balancePending:false,weaponValuesNearFinal:true,expansionRecipe:recipe,attackName:r.attackName,effectProposed:r.it,description:r.en,effectSpec:Object.freeze({type:'deployMachine',hp:1,power:0,damageMode:'designed-shot',elementId:r.elementId,durationTurns:1,weaponProfile:profile,expansionRecipe:recipe})});
+ }));
+ export const STANDALONE_COMBO_CARD_BY_ID=Object.freeze(Object.fromEntries(STANDALONE_COMBO_CARDS.map(c=>[c.id,c])));
+-if(STANDALONE_COMBO_CARDS.length!==53||Object.keys(STANDALONE_COMBO_CARD_BY_ID).length!==53)throw Error('Incomplete standalone Combo catalog');
++if(STANDALONE_COMBO_CARDS.length!==62||Object.keys(STANDALONE_COMBO_CARD_BY_ID).length!==62)throw Error('Incomplete standalone Combo catalog');
+diff --git a/src/fleetNext/standaloneComboData.js b/src/fleetNext/standaloneComboData.js
+index abd9457..4580426 100644
+--- a/src/fleetNext/standaloneComboData.js
++++ b/src/fleetNext/standaloneComboData.js
+@@ -83,6 +83,7 @@ const rows=Object.entries(definitions).flatMap(([group,defs])=>defs.map((d,i)=>{
+  const id=`standalone-combo-${group}-${String(i+1).padStart(2,'0')}`;
+  return {id,familyId:id,group,index:i+1,name,attackName,nameEn,attackNameEn,rarity:group==='miste'?(i===0?'Epica':'Leggendaria'):rarities[i],elementId,cost,primary,it,en,beats:beats.map((b,j)=>({...b,contributor:j+1,elementId:standaloneElements[b.visual.split('-')[0]]})),durationMs:2450};
+ }));
++rows.push(...[{"id": "standalone-combo-miste-04", "familyId": "standalone-combo-miste-04", "group": "miste", "index": 4, "name": "Condotta Folgorante", "attackName": "Scarica in Corrente", "nameEn": "Electrified Flow Conduit", "attackNameEn": "Current-Borne Surge", "rarity": "Rara", "elementId": "ionic", "cost": 0, "primary": "18 + 26 HP", "it": "18 al bersaglio; 26 a un altro valido solo dopo danno effettivo.", "en": "18 to the target, 26 to another legal target after actual damage.", "beats": [{"target": "primary", "amount": 18, "start": 470, "hit": 850, "visual": "acqua-01", "condition": null, "contributor": 1, "elementId": "refrigerant"}, {"target": "other1", "amount": 26, "start": 1120, "hit": 1510, "visual": "fulmine-arc", "condition": "lastDamage", "contributor": 2, "elementId": "ionic"}], "durationMs": 2450}, {"id": "standalone-combo-miste-05", "familyId": "standalone-combo-miste-05", "group": "miste", "index": 5, "name": "Colonna della Brace", "attackName": "Raffica di Braci", "nameEn": "Ember Column", "attackNameEn": "Ember Gust", "rarity": "Epica", "elementId": "aerial", "cost": 1, "primary": "43 + 28 × 2 HP", "it": "43 al bersaglio, 28 a ciascuno di altri due distinti e validi.", "en": "43 to the target, 28 to each of two other distinct legal targets.", "beats": [{"target": "primary", "amount": 43, "start": 470, "hit": 850, "visual": "fuoco-02", "condition": null, "contributor": 1, "elementId": "plasma"}, {"target": "others", "amount": 28, "start": 1120, "hit": 1510, "visual": "vento-06", "condition": null, "contributor": 2, "elementId": "aerial"}], "durationMs": 2450}, {"id": "standalone-combo-miste-06", "familyId": "standalone-combo-miste-06", "group": "miste", "index": 6, "name": "Crosta Ardente", "attackName": "Crepa di Basalto Infuocata", "nameEn": "Burning Crust", "attackNameEn": "Blazing Basalt Fissure", "rarity": "Epica", "elementId": "plasma", "cost": 0, "primary": "34 + 50 HP", "it": "34 al bersaglio; altri 50 allo stesso solo dopo danno e se sotto metà HP.", "en": "34 to the target; a further 50 only after actual damage and below half HP.", "beats": [{"target": "primary", "amount": 34, "start": 470, "hit": 850, "visual": "terra-02", "condition": null, "contributor": 1, "elementId": "mineral"}, {"target": "primary", "amount": 50, "start": 1120, "hit": 1510, "visual": "fuoco-07", "condition": "lastDamageBelowHalf", "contributor": 2, "elementId": "plasma"}], "durationMs": 2450}, {"id": "standalone-combo-miste-07", "familyId": "standalone-combo-miste-07", "group": "miste", "index": 7, "name": "Convergenza Speculare", "attackName": "Riflesso Corazzato", "nameEn": "Specular Convergence", "attackNameEn": "Armoured Reflection", "rarity": "Epica", "elementId": "metallic", "cost": 1, "primary": "58 HP • SCUDO 28", "it": "58 al bersaglio; dopo danno reale, scudo 28 HP non cumulabile al Supporto alleato più ferito fino al prossimo turno.", "en": "58 to the target; after actual damage, apply a non-stacking shield of 28 HP to the most injured living allied Support until next own turn.", "beats": [{"target": "primary", "amount": 58, "start": 470, "hit": 850, "visual": "luce-09", "condition": null, "contributor": 1, "elementId": "radiant"}, {"target": "shield-support", "amount": 28, "start": 1120, "hit": 1510, "visual": "metallo-02", "condition": "totalDamage", "contributor": 2, "elementId": "metallic"}], "durationMs": 2450}, {"id": "standalone-combo-miste-08", "familyId": "standalone-combo-miste-08", "group": "miste", "index": 8, "name": "Frattura delle Ombre Dense", "attackName": "Strappo di Penombra", "nameEn": "Dense Shadow Fracture", "attackNameEn": "Penumbra Rift", "rarity": "Epica", "elementId": "gravity", "cost": 0, "primary": "36 + 42 HP", "it": "36 al bersaglio; 42 al nemico valido più ferito, dopo danno effettivo.", "en": "36 to the target; 42 to the most injured legal enemy after actual damage.", "beats": [{"target": "primary", "amount": 36, "start": 470, "hit": 850, "visual": "ombra-04", "condition": null, "contributor": 1, "elementId": "void"}, {"target": "lowest", "amount": 42, "start": 1120, "hit": 1510, "visual": "gravita-05", "condition": "lastDamage", "contributor": 2, "elementId": "gravity"}], "durationMs": 2450}, {"id": "standalone-combo-miste-09", "familyId": "standalone-combo-miste-09", "group": "miste", "index": 9, "name": "Tornado Magmatico", "attackName": "Vortice di Lapilli", "nameEn": "Magmatic Tornado", "attackNameEn": "Lapilli Vortex", "rarity": "Leggendaria", "elementId": "aerial", "cost": 2, "primary": "26 + 34 + 44 × 2 HP", "it": "26 e 34 sul bersaglio; 44 a ciascuno di altri due. Prosegue solo se i colpi precedenti fanno danno effettivo.", "en": "26 and 34 to the target; 44 to each of two other legal targets; continues only after actual damage.", "beats": [{"target": "primary", "amount": 26, "start": 400, "hit": 750, "visual": "terra-05", "condition": null, "contributor": 1, "elementId": "mineral"}, {"target": "primary", "amount": 34, "start": 850, "hit": 1160, "visual": "fuoco-08", "condition": "lastDamage", "contributor": 2, "elementId": "plasma"}, {"target": "others", "amount": 44, "start": 1250, "hit": 1670, "visual": "vento-09", "condition": "allDamage", "contributor": 3, "elementId": "aerial"}], "durationMs": 2450}, {"id": "standalone-combo-miste-10", "familyId": "standalone-combo-miste-10", "group": "miste", "index": 10, "name": "Fronte di Grandine Cristallina", "attackName": "Grandine a Ventaglio", "nameEn": "Crystalline Hail Front", "attackNameEn": "Fan of Hailstones", "rarity": "Epica", "elementId": "cryogenic", "cost": 1, "primary": "48 + 28 × 2 HP", "it": "Acqua prepara. Ghiaccio: 48 al bersaglio. Dopo danno reale, Vento: 28 a ciascuno di altri due distinti e validi.", "en": "Water prepares, Ice 48 to the target, then Wind 28 to each of two others after actual damage.", "beats": [{"target": "prep", "amount": 0, "start": 400, "hit": 750, "visual": "acqua-05", "condition": null, "contributor": 1, "elementId": "refrigerant"}, {"target": "primary", "amount": 48, "start": 850, "hit": 1160, "visual": "ghiaccio-06", "condition": null, "contributor": 2, "elementId": "cryogenic"}, {"target": "others", "amount": 28, "start": 1250, "hit": 1670, "visual": "vento-03", "condition": "lastDamage", "contributor": 3, "elementId": "aerial"}], "durationMs": 2450}, {"id": "standalone-combo-miste-11", "familyId": "standalone-combo-miste-11", "group": "miste", "index": 11, "name": "Morsa del Nucleo", "attackName": "Compressione degli Strati", "nameEn": "Core Pincer", "attackNameEn": "Strata Under Pressure", "rarity": "Leggendaria", "elementId": "gravity", "cost": 2, "primary": "30 + 35 + 75 HP", "it": "30 al bersaglio, poi 35 a un altro. 75 al più ferito dei due colpiti e validi. Prosegue solo dopo danno effettivo.", "en": "30 to the target, 35 to another, then 75 to the most injured of the two actually hit and still legal, continues only after actual damage.", "beats": [{"target": "primary", "amount": 30, "start": 400, "hit": 750, "visual": "terra-04", "condition": null, "contributor": 1, "elementId": "mineral"}, {"target": "other1", "amount": 35, "start": 850, "hit": 1160, "visual": "metallo-07", "condition": "lastDamage", "contributor": 2, "elementId": "metallic"}, {"target": "injuredHit", "amount": 75, "start": 1250, "hit": 1670, "visual": "gravita-06", "condition": "lastDamage", "contributor": 3, "elementId": "gravity"}], "durationMs": 2450}, {"id": "standalone-combo-miste-12", "familyId": "standalone-combo-miste-12", "group": "miste", "index": 12, "name": "Diluvio Glaciale", "attackName": "Pressione della Marea Gelata", "nameEn": "Glacial Deluge", "attackNameEn": "Frozen Tide Pressure", "rarity": "Leggendaria", "elementId": "gravity", "cost": 2, "primary": "32 + 28 + 26 × 2 + 38 HP", "it": "32, 28 e 38 sul bersaglio scelto; 26 a ciascuno di altri due distinti. Solo bersagli ancora validi.", "en": "32,28,38 to selected legal target; 26 to each of two distinct other legal targets.", "beats": [{"target": "primary", "amount": 32, "start": 360, "hit": 670, "visual": "acqua-09", "condition": null, "contributor": 1, "elementId": "refrigerant"}, {"target": "primary", "amount": 28, "start": 720, "hit": 1010, "visual": "ghiaccio-08", "condition": null, "contributor": 2, "elementId": "cryogenic"}, {"target": "others", "amount": 26, "start": 1070, "hit": 1410, "visual": "vento-06", "condition": null, "contributor": 3, "elementId": "aerial"}, {"target": "primary", "amount": 38, "start": 1530, "hit": 1810, "visual": "gravita-06", "condition": null, "contributor": 4, "elementId": "gravity"}], "durationMs": 2450}]);
+ function freeze(x){if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x);}return x;}
+ export const STANDALONE_COMBO_ROWS=freeze(rows);
+ export const STANDALONE_COMBO_BY_ID=Object.freeze(Object.fromEntries(rows.map(r=>[r.id,r])));
+diff --git a/src/fleetNext/standaloneComboEngine.js b/src/fleetNext/standaloneComboEngine.js
+index e9a396e..37e44de 100644
+--- a/src/fleetNext/standaloneComboEngine.js
++++ b/src/fleetNext/standaloneComboEngine.js
+@@ -37,7 +37,7 @@ export function resolveStandaloneCombo(b,ctx,events,order,h,m,shot){
+  // target with a covered Mother or a new target after a missed contact.
+  const others=initial.filter(t=>key(t)!==key(primary)),supports=initial.filter(t=>t.kind==='escort');
+  const impacts=[],contributions=[],actualTargets=[],damageByBeat=new Map();let total=0,last=0,allDamage=true;
+- const condition=cond=>!cond||(cond==='lastDamage'?last>0:cond==='allDamage'?allDamage:cond==='totalDamage'?total>0:cond==='belowHalf'?fleetLegal(enemy,b,h).some(t=>key(t)===key(primary)&&t.hp*2<t.maxHp):false);
++ const condition=cond=>!cond||(cond==='lastDamage'?last>0:cond==='allDamage'?allDamage:cond==='totalDamage'?total>0:(cond==='belowHalf'||cond==='lastDamageBelowHalf'&&last>0)?fleetLegal(enemy,b,h).some(t=>key(t)===key(primary)&&t.hp*2<t.maxHp):false);
+  const liveMatch=t=>t&&fleetLegal(enemy,b,h).find(q=>key(q)===key(t));
+  function targets(sel){switch(sel){
+   case 'primary':case 'orbitPrimary':return [primary];case 'other1':return [others[0]];case 'other2':return [others[1]];
+@@ -60,7 +60,7 @@ export function resolveStandaloneCombo(b,ctx,events,order,h,m,shot){
+     record(beat,{role:'heal',targetKind:kind,targetId,actualHealing:n});events.push(h.emit(b,who,'robot-expansion-heal','Riparazione Robot Attack: '+n+' HP',{...base,targetKind:kind,targetId:ally.id,actualHealing:n,contributor:beat.contributor}));
+    }else{
+     const old=ally.robotExpansionShield;ally.robotExpansionShield={amount:Math.max(old?.untilPly>b.ply?old.amount:0,beat.amount),untilPly:b.ply+2,cardId:row.id};
+-    record(beat,{role:'shield',targetKind:kind,targetId,actualShield:beat.amount});events.push(h.emit(b,who,'robot-expansion-shield','Scudo Robot Attack: '+beat.amount+' HP',{...base,targetKind:kind,targetId:ally.id,amount:beat.amount,untilPly:b.ply+2,contributor:beat.contributor}));
++    const isNew=row.id==='standalone-combo-miste-07';const priorAmount=old?.untilPly>b.ply?old.amount:0;record(beat,{role:'shield',targetKind:kind,targetId,actualShield:isNew?Math.max(0,ally.robotExpansionShield.amount-priorAmount):beat.amount,...(isNew?{resultingShield:ally.robotExpansionShield.amount}:{})});events.push(h.emit(b,who,'robot-expansion-shield','Scudo Robot Attack: '+beat.amount+' HP',{...base,targetKind:kind,targetId:ally.id,amount:beat.amount,untilPly:b.ply+2,contributor:beat.contributor}));
+    }
+    continue;
+   }
+diff --git a/src/fullBleedCard.js b/src/fullBleedCard.js
+index 7923666..bd52f90 100644
+--- a/src/fullBleedCard.js
++++ b/src/fullBleedCard.js
+@@ -1,3 +1,4 @@
++import {pairedComboHas,pairedComboFacePath,pairedComboFields} from './pairedComboMedia.js';
+ import {standaloneComboHas,standaloneComboFrontPath,standaloneComboFields} from './standaloneComboMedia.js';
+ import {energy40Art,energy40Fields,hasEnergy40Front} from './energy40Fronts.js';
+ import {expansionFrontPath,expansionFrontFields,hasExpansionFront} from './robotExpansionFronts.js';
+@@ -17,7 +18,8 @@ import it from './fleetNext/fanFragmentTexts.it.json' with {type:'json'};
+ const approved54Root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/e402ccf5a12e9fc3432c60bddaef7c6f21aadf31/public/assets/';
+ const seventhRoot='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/94ef98cd8bacbecaf2adec56f1fa2854a66d12ea/public/assets/';
+ const strategy03Root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/7a3666f228102536ef48649c237bbfef7bc5e490/public/assets/';
+-export function fullBleedArt(id){
++export function fullBleedArt(id,language){
++ if(pairedComboHas(id))return pairedComboFacePath(id,language);
+  if(standaloneComboHas(id))return standaloneComboFrontPath(id);
+  if(hasExpansionFront(id))return expansionFrontPath(id);
+  if(hasEnergy40Front(id))return energy40Art(id);
+@@ -48,6 +50,7 @@ const copy={
+  en:{lines:['Hits the Mother and Supports.',"Ignores the Mother's cover."],energy:'Energy',turn:'turn'}
+ };
+ export function fullBleedFields(id,language){
++ if(pairedComboHas(id))return pairedComboFields(id,language);
+  if(standaloneComboHas(id))return standaloneComboFields(id,language);
+  if(hasExpansionFront(id))return expansionFrontFields(id,language);
+  if(!fullBleedArt(id))return null;
+diff --git a/src/legendaryFronts.js b/src/legendaryFronts.js
+index ecbacd1..916373f 100644
+--- a/src/legendaryFronts.js
++++ b/src/legendaryFronts.js
+@@ -249,7 +249,7 @@ export function fullBleedArt(id,language){
+  if(extraTerrain(id)){const key=id.slice(0,-1)+'L';return root+key+(key==='ET-IONIC-ATT-L'?'.png':'.webp')+finish['CRE'.indexOf(id.at(-1))];}
+  if(extraTrap(id)){const tier='cre'.indexOf(id.at(-1)),approved=Object.hasOwn(extraEpics,id.slice(8,-2));return approved?trapRecovery+id+(id==='counter-t24-e'?(normalizeCardTextLocale(language??getCardTextLocale())==='en'?'-en':'-it'):'')+'.webp':root+id.slice(0,-1)+'l.webp'+finish[tier];}
+  if(hasFusion40(id))return fusion40Art(id);
+- if(!hasLegendaryFront(id))return previousArt(id);
++ if(!hasLegendaryFront(id))return previousArt(id,language);
+  return root+id+(id==='ET-IONIC-ATT-L'?'.png':'.webp');
+ }
+ function wrap(description){
+diff --git a/src/maglioBattleVisuals.js b/src/maglioBattleVisuals.js
+index 8678e91..7c1647a 100644
+--- a/src/maglioBattleVisuals.js
++++ b/src/maglioBattleVisuals.js
+@@ -1,3 +1,6 @@
++import {pairedComboHas,pairedComboVisual} from './pairedComboMedia.js';
++import {ROBOT_COMBO_BY_ID} from './fleetNext/robotComboCards.js';
++import {standaloneGlow} from './standaloneComboMedia.js';
+ import {standaloneComboProfile} from './standaloneComboMedia.js';
+ import {expansionProfile,expansionCard,expansionSignature} from './robotExpansionVfx.js';
+ import {lightDescriptor} from './lightBattleSequence.js';
+@@ -41,7 +44,7 @@ export const maglioVariant=id=>MAGLIO_VARIANTS.find(v=>v.id===id)||null;
+ // Volo leggibile dei proiettili approvati; il timer del turno riparte a fine impatto.
+ export const MAGLIO_FLIGHT_MS=1400;
+ export const MAGLIO_IMPACT_MS=950;
+-export const weaponShotStartMs=(revealCount,shots=[])=>shots.length&&shots.every(s=>s.standaloneCombo)&&revealCount===1?350:980+revealCount*520;
++export const weaponShotStartMs=(revealCount,shots=[])=>shots.length&&((shots.every(s=>s.standaloneCombo)&&revealCount===1)||shots.every(s=>s.pairedCombo))?350:980+revealCount*520;
+ export const MAGLIO_FX_MS=weaponShotStartMs(1)+MAGLIO_FLIGHT_MS+MAGLIO_IMPACT_MS+150;
+ export const MAGLIO_SHOT_GAP_MS=260;
+ const ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
+@@ -62,6 +65,7 @@ const MAGLIO_FINISH=Object.freeze([
+ ]);
+ export function weaponEffectProfile(id,shot){
+  const standalone=standaloneComboProfile(id,shot);if(standalone)return standalone;
++ if(pairedComboHas(id)){const c=ROBOT_COMBO_BY_ID[id],elementId=shot?.elementId||c.elementId,glow=standaloneGlow[elementId]||'#fff';return {approved:true,kind:'paired-combo',cardId:id,familyId:id,elementId,rarity:c.rarita,tier:c.rarita==='Epica'?2:3,core:glow,glow,secondary:glow,flightMs:shot?.burnTick?1:440,impactMs:420,chargeMs:0,pairedCombo:true};}
+  if(expansionCard(id))return expansionProfile(id,shot);
+  const definition=WEAPON_NEAR_FINAL_BY_ID[id];
+  if(!definition)return null;
+@@ -133,7 +137,7 @@ export function maglioShots(events=[]){
+ // Ogni bersaglio e ogni danno vengono dagli eventi del motore, mai dal renderer.
+ function weaponEventPresentation(events=[]){
+  const shots=[],transfers=[];let reservedUntil=0;
+- const sequential=events.some(e=>e.standaloneCombo||metalRobotKind(e.cardId)||triphaseProfile(e.cardId)||earthEffectProfile(e.cardId)||antilightVariant(e.cardId)||iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId)||windWeaponVariant(e.cardId));
++ const sequential=events.some(e=>e.pattern==='elemental-combo'||e.standaloneCombo||metalRobotKind(e.cardId)||triphaseProfile(e.cardId)||earthEffectProfile(e.cardId)||antilightVariant(e.cardId)||iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId)||windWeaponVariant(e.cardId));
+  const nextAction=()=>Math.max(reservedUntil,0,...shots.map(s=>{
+   const p=weaponEffectProfile(s.cardId,s);return (s.delayMs||0)+(p?.flightMs||470)+(p?.impactMs||700)+(s.projectileHits?.at(-1)?.delayMs||0)+220;
+  }));
+@@ -162,6 +166,17 @@ function weaponEventPresentation(events=[]){
+     targetKind:hit.targetKind,targetId:hit.targetId,nominalDamage:hit.nominalDamage,
+     actualDamage:hit.actualDamage,defenseBlocked:!!hit.defenseBlocked,allyShipId:hit.allyShipId,
+     delayMs:groupStart,fires:hit.actualDamage>0&&!!hit.targetKind&&!!hit.targetId});
++  }else if(event.kind==='weapon-designed-shot'&&event.pattern==='elemental-combo'&&pairedComboHas(event.cardId)){
++   const start=nextAction();
++   const hits=(event.impacts||[]).filter(h=>h.projectileEmitted&&h.targetKind&&h.targetId);
++   for(const [impactIndex,h] of hits.entries()){
++    const visual=pairedComboVisual(event.cardId,h.phase);if(!visual)continue;
++    shots.push({...event,...h,impactIndex,visual,pairedCombo:true,delayMs:start+impactIndex*220,visualGroupId:event.who+':'+eventIndex+':'+impactIndex,fires:!h.defenseBlocked&&h.actualDamage>0,defenseBlocked:!!h.defenseBlocked});
++   }
++   if(hits.length)reservedUntil=start+(hits.length-1)*220+440+420;
++  }else if(event.kind==='robot-combo-burn'&&event.actualDamage>0&&pairedComboHas(event.cardId)){
++   const start=nextAction(),visual=pairedComboVisual(event.cardId,'combo');
++   shots.push({...event,pairedCombo:true,visual,phase:'combo',burnTick:true,elementId:'plasma',targetId:event.targetKind==='part'?'weapons':event.targetId,delayMs:start,fires:true,defenseBlocked:false});
+   }else if(event.kind==='weapon-designed-shot'&&event.standaloneCombo){
+    const start=nextAction();for(const [impactIndex,h] of (event.impacts||[]).entries()){if(!h.projectileEmitted||!h.targetKind||!h.targetId)continue;shots.push({...event,...h,impactIndex,activationStartMs:start,visualGroupId:event.activationId,delayMs:start+h.launchMs,fires:!h.defenseBlocked,defenseBlocked:!!h.defenseBlocked});}
+    reservedUntil=start+event.durationMs;
+@@ -325,7 +340,7 @@ export function maglioPresentationBerths(unit,chosenCards,ply,shots=[],resolvedU
+   if(!weaponEffectProfile(shot.cardId)?.approved)continue;
+   const machine=resolvedUnit?.machines?.find(m=>m.id===shot.machineId);
+   berths[shot.machineSlot]={...(machine||berths[shot.machineSlot]),
+-   id:shot.machineId,sourceCardId:shot.cardId,name:WEAPON_NEAR_FINAL_BY_ID[shot.cardId]?.name||expansionCard(shot.cardId)?.name,
++   id:shot.machineId,sourceCardId:shot.cardId,name:WEAPON_NEAR_FINAL_BY_ID[shot.cardId]?.name||expansionCard(shot.cardId)?.name||ROBOT_COMBO_BY_ID[shot.cardId]?.nome||machine?.name,
+    pending:false,maglioShot:shot};
+  }
+  return berths;
+diff --git a/src/overhaul/ShopTrialRoom.css b/src/overhaul/ShopTrialRoom.css
+index f65528d..c0c0629 100644
+--- a/src/overhaul/ShopTrialRoom.css
++++ b/src/overhaul/ShopTrialRoom.css
+@@ -244,3 +244,18 @@
+ .market-room .market-world [data-stall]:active{transform:none}
+ .market-room .market-walk .shelf .foil{transition:translate .2s}
+ .market-room .market-walk [data-stall]:active .foil{translate:0 -2px}
++
++/* The two dedicated pack shelves reuse the original sealed rigid case. */
++.market-room .pack-categories{display:flex;justify-content:center;gap:7px;flex-shrink:0;width:100%;padding:4px 3px}
++.market-room .pack-categories .jade-key{font-size:clamp(11px,2.7cqw,14px);padding:7px 10px;white-space:normal;max-width:48%}
++.market-room .pack-categories [aria-pressed=true]{border-color:#f6cb70;box-shadow:0 0 0 1px #eac578}
++.market-room .pack-table .rack{height:46%;min-height:0}
++.market-room .pack-table .offer{height:37%;min-height:0}
++.market-room .rack[data-dedicated=true]{grid-auto-rows:minmax(0,1fr)}
++.market-room .foil .combo-pack-label{display:block;font-size:.57em;letter-spacing:.04em;margin-bottom:3px}
++.market-room .unboxing[data-pair=true] .five[data-count="0"] button{width:min(36%,31cqh)}
++.market-room .unboxing[data-pair=true] .five[data-count="0"]{bottom:29%;gap:5%}
++.market-room .unboxing[data-pair=true] .five:not([data-count="0"]){gap:4%}
++@media(min-aspect-ratio:9/10){.market-room .pack-table .rack{height:35%}.market-room .pack-table .offer{height:48%}.market-room .rack[data-dedicated=true]{grid-template-columns:repeat(5,1fr)}}
++.market-room .ledger[data-layout=packs]>header h2,.market-room .ledger[data-layout=opening]>header h2{color:#ffeac6}
++.market-room .unboxing[data-pair=true] .five:not([data-count="0"]) button{width:min(24%,23cqh)}
+diff --git a/src/overhaul/ShopTrialRoom.jsx b/src/overhaul/ShopTrialRoom.jsx
+index 93d1130..e04c8fe 100644
+--- a/src/overhaul/ShopTrialRoom.jsx
++++ b/src/overhaul/ShopTrialRoom.jsx
+@@ -1,3 +1,4 @@
++import {dedicatedPackDefinition,dedicatedPackContentsValid} from '../fleetNext/pairedComboAcquisition.js';
+ import {FullBleedInk} from '../FullBleedCard.jsx';
+ import {fullBleedArt} from '../legendaryFronts.js';
+ import React,{useState,useRef,useEffect} from 'react';
+@@ -8,7 +9,7 @@ import {cardFacePath} from '../fleetNext/rules.js';
+ import {SHIP_RARITIES} from '../fleetNext/shipRarity.js';
+ import {APPROVED_VILLAGE_TRACKS,approvedVillageView,approvedVillageUpgradeOffer,startApprovedVillageUpgrade,approvedBuildingUpgradeMinutes} from './villageProgression.js';
+ import {normalizeApprovedShopPackPurchases} from './progressionBalance.js';
+-import {APPROVED_SHOP_PACKS,approvedOrdinaryPackPool,OFFICIAL_CARD_BY_ID as catalog,quoteApprovedSingleCard,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck,approvedDuplicateExchangeSpare,APPROVED_DUPLICATE_EXCHANGE_RECIPES as recipes,exchangeApprovedDuplicateCards} from './progressionCatalog.js';
++import {APPROVED_SHOP_PACKS,approvedShopPacksForMarket,approvedShopPackDefinition,approvedOrdinaryPackPool,approvedOrdinarySinglePool,OFFICIAL_CARD_BY_ID as catalog,quoteApprovedSingleCard,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck,approvedDuplicateExchangeSpare,APPROVED_DUPLICATE_EXCHANGE_RECIPES as recipes,exchangeApprovedDuplicateCards} from './progressionCatalog.js';
+ import {cardTextName,cardTextDescription,cardTextSvgContents,hasCardTextLayer,localizedCardText} from '../cardTextPresentation.js';
+ import {describeEffect} from '../fleetNext/simpleEffects.js';
+ import {albumFront} from './LibraryRoom.jsx';
+@@ -86,7 +87,8 @@ function receiptOf(inv,territory){
+  const pack=territory?inv.market?.pack:shopTrial?shopReceipt()?.pack:inv.market?.pack;
+  if(!pack)return null;
+  if(pack.kind==='exchange')return SHIP_RARITIES.includes(pack.rarity)?pack:null;
+- return pack.stage!=='dispensed'&&APPROVED_SHOP_PACKS.some(p=>p.id===pack.id)?pack:null;
++ if(dedicatedPackDefinition(pack.id)&&!dedicatedPackContentsValid(pack.id,pack.cards?.map(c=>c.id)))return null;
++ return pack.stage!=='dispensed'&&approvedShopPackDefinition(pack.id)?pack:null;
+ }
+ const exchangeable=(inv,id)=>Math.min(approvedDuplicateExchangeSpare(inv,id),Math.max(0,(inv.owned[id]||0)-(initialHand[id]||0)));
+ const cap=APPROVED_VILLAGE_TRACKS.shop.max;
+@@ -154,39 +156,44 @@ function Face({id,full=false,eager=false,cover=false}){
+   {!src&&<span className="missing-front">{title} · {shopWords(lang).missingArt}</span>}
+  </span>;
+ }
+-function Foil({rarity,mixed,label,market}){
+- return <span className="foil" aria-hidden="true" data-rank={rank(rarity)} data-mixed={mixed}>
+-  {market&&(market.glyph?<svg className="market-packet-glyph" viewBox="0 0 64 64" aria-hidden="true"><path d={market.glyph}/></svg>:<span className="market-packet-glyph" aria-hidden="true">{market.symbol}</span>)}<strong>{label(rarity)}</strong>
++function Foil({rarity,mixed,label,market,packType}){
++ return <span className="foil" aria-hidden="true" data-rank={rank(rarity)} data-mixed={mixed} data-combo-pack={packType||undefined}>
++  {market&&(market.glyph?<svg className="market-packet-glyph" viewBox="0 0 64 64" aria-hidden="true"><path d={market.glyph}/></svg>:<span className="market-packet-glyph" aria-hidden="true">{market.symbol}</span>)}<strong>{packType&&<small className="combo-pack-label">{packType==='combo'?'COMBO':'COMBINATA'}</small>}{label(rarity)}</strong>
+  </span>;
+ }
+ 
+-function PackTable({inv,r,level,t,label,cash,buy,chosen,pick,market}){
+- const rack=useRef(null),sample=useRef(null);
++function PackTable({inv,r,level,t,label,cash,buy,chosen,pick,market,language}){
++ const rack=useRef(null),sample=useRef(null),it=language==='it';
++ const all=approvedShopPacksForMarket(market);
++ const isDedicated=chosen.kind==='dedicated';
++ const visible=all.filter(p=>(p.kind==='dedicated')===isDedicated);
++ const title=p=>p.kind==='dedicated'?(p.type==='combo'?'Combo':it?'Combinata':'Linked pair')+' · '+label(p.rarity):label(p.rarity)+(p.kind==='mixed'?' · '+t.mixed:'');
++ const price=p=>p.kind==='dedicated'?p.price:market?.price(p.price)??p.price;
+  React.useLayoutEffect(()=>{
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+-  const from=rack.current.querySelector('[aria-pressed=true] .foil').getBoundingClientRect();
+-  const to=sample.current.getBoundingClientRect();
++  const from=rack.current?.querySelector('[aria-pressed=true] .foil')?.getBoundingClientRect();
++  const to=sample.current?.getBoundingClientRect();if(!from||!to||!to.height)return;
+   const dx=from.x-to.x+(from.width-to.width)/2,dy=from.y-to.y+(from.height-to.height)/2;
+-  sample.current.animate([
+-   {transform:`translate(${dx}px,${dy}px) scale(${from.height/to.height}) rotate(5deg)`},
+-   {transform:'none'}
+-  ],{duration:510,easing:'cubic-bezier(.25,.65,.24,1)'});
++  sample.current.animate([{transform:`translate(${dx}px,${dy}px) scale(${from.height/to.height}) rotate(5deg)`},{transform:'none'}],{duration:510,easing:'cubic-bezier(.25,.65,.24,1)'});
+  },[chosen]);
+  const q=quoteApprovedShopPack(inv,chosen.id,r,undefined,market);
+  const min=rank(chosen.minShopRarity)+1;
+  const exhausted=chosen.dailyLimit&&normalizeApprovedShopPackPurchases(inv.village?.shopPackPurchases).counts[chosen.id]>=chosen.dailyLimit;
+- const title=p=>label(p.rarity)+(p.kind==='mixed'?' · '+t.mixed:'');
+- return <div className="pack-table">
+-  <div className="rack" ref={rack}>{APPROVED_SHOP_PACKS.map(pack=>
+-   <button key={pack.id} data-pack={pack.id} aria-pressed={chosen===pack} onClick={()=>pick(pack)}>
+-    <Foil market={market} label={label} rarity={pack.rarity} mixed={pack.kind==='mixed'}/><span>{title(pack)}</span>
++ return <div className="pack-table" data-dedicated={isDedicated}>
++  <nav className="pack-categories" aria-label={it?'Tipi di pacchetto':'Pack types'}>
++   <button className="jade-key" aria-pressed={!isDedicated} onClick={()=>pick(APPROVED_SHOP_PACKS[rank(r)])}>{it?'Pacchetti normali':'Standard packs'}</button>
++   {all.some(p=>p.kind==='dedicated')&&<button className="jade-key" aria-pressed={isDedicated} onClick={()=>{const packs=all.filter(p=>p.kind==='dedicated');pick(packs.find(p=>p.rarity===r)||packs[0]);}}>{it?'Combo e Combinate':'Combo and linked pairs'}</button>}
++  </nav>
++  <div className="rack" data-dedicated={isDedicated} ref={rack}>{visible.map(pack=>
++   <button key={pack.id} data-pack={pack.id} aria-pressed={chosen.id===pack.id} onClick={()=>pick(pack)}>
++    <Foil market={market} label={label} rarity={pack.rarity} mixed={pack.kind==='mixed'} packType={pack.type}/><span>{title(pack)}</span>
+    </button>)}</div>
+   <div className="offer">
+-   <div key={chosen.id} ref={sample}><Foil market={market} label={label} rarity={chosen.rarity} mixed={chosen.kind==='mixed'}/></div>
++   <div key={chosen.id} ref={sample}><Foil market={market} label={label} rarity={chosen.rarity} mixed={chosen.kind==='mixed'} packType={chosen.type}/></div>
+    <div><h3>{title(chosen)}</h3>
+     <p>{grouped(chosen.slots).map(([k,n])=>n+' × '+label(k)).join(' + ')}</p>
+-    <small>{t.draw}{chosen.dailyLimit&&' · '+t.daily}</small>
+-    <button className="jade-key buy-pack" disabled={!q.ok} onClick={()=>buy(chosen)}>{q.ok?t.open+' · '+cash(market?.price(chosen.price)??chosen.price):min>level?t.unlock+' '+min:exhausted?t.limit:q.reason.includes('Crediti')?t.low+' · '+cash(market?.price(chosen.price)??chosen.price):t.empty}</button>
++    <small>{isDedicated?(chosen.type==='combo'?(it?'1 Combo da scoprire':'1 surprise Combo'):(it?'Coppia completa garantita · 2 carte da scoprire':'Guaranteed complete pair · 2 surprise cards')):t.draw}{chosen.dailyLimit&&' · '+t.daily}</small>
++    <button className="jade-key buy-pack" disabled={!q.ok} onClick={()=>buy(chosen)}>{q.ok?t.open+' · '+cash(price(chosen)):min>level?t.unlock+' '+min:exhausted?t.limit:q.reason.includes('Crediti')?t.low+' · '+cash(price(chosen)):t.empty}</button>
+    </div>
+   </div>
+  </div>;
+@@ -232,7 +239,7 @@ function Pull({seal,label,finish}){
+ 
+ function CaseOpening({market,pack,step,t,label,show,finish,name}){
+  const {cards,stage,turned}=pack;
+- const definition=pack.kind==='exchange'?{rarity:pack.rarity}:APPROVED_SHOP_PACKS.find(p=>p.id===pack.id);
++ const definition=pack.kind==='exchange'?{rarity:pack.rarity}:approvedShopPackDefinition(pack.id);
+  const current=turned.at(-1),count=turned.length;
+  const [retry,refresh]=useState(0),[broken,fail]=useState(false);
+  const [ready,loaded]=useState(false);
+@@ -263,12 +270,12 @@ function CaseOpening({market,pack,step,t,label,show,finish,name}){
+   else step({...pack,turned:[...turned,i]});
+  }
+  const hint=!opened?t.seal:!revealed?t.slide:!ready?t.loading:count===cards.length?t.view:t.turn;
+- return <div className="unboxing" data-single={cards.length===1} style={{'--back':'url('+import.meta.env.BASE_URL+'assets/deck-backs/neutral_starter.png)'}} data-stage={stage} data-ready={ready}>
++ return <div className="unboxing" data-single={cards.length===1} data-pair={cards.length===2} style={{'--back':'url('+import.meta.env.BASE_URL+'assets/deck-backs/neutral_starter.png)'}} data-stage={stage} data-ready={ready}>
+   {(!revealed||motion==='cards')&&<div className="slipcase" data-away={revealed} onAnimationEnd={e=>{if(e.animationName==='pack-away')animate(null)}} data-rank={rank(definition.rarity)}>
+    <div className="inner-tray"><div className="case-back"/>
+     {opened&&!revealed&&<Pull label={t.slide} finish={()=>advance('cards')}/>}
+    </div>
+-   <Foil market={market} rarity={definition.rarity} mixed={definition.kind==='mixed'} label={label}/>
++   <Foil market={market} rarity={definition.rarity} mixed={definition.kind==='mixed'} label={label} packType={definition.type}/>
+    {!opened?<div className="tamper"><Pull seal label={t.seal} finish={()=>advance('tray')}/></div>:motion==='tray'&&<span className="detached" aria-hidden="true" onAnimationEnd={()=>animate(null)}/>}
+   </div>}
+   <div className="five" ref={cardsRef} key={`fan-${retry}`} inert={!revealed} data-count={count}>
+@@ -474,7 +481,7 @@ export function ShopTrialRoom({words:w,market}){
+  const [confirm,ask]=useState(false);
+  const lock=useRef(false),scroll=useRef(null),returnTo=useRef(null);
+  const t={...shopWords(w.lang),...(market?{credits:'crediti centrale '+market.label,low:'Crediti della centrale insufficienti'}:{})},view=approvedVillageView(inv),level=view.shopLevel,r=view.shopRarity;
+- const [packChoice,choosePack]=useState(()=>APPROVED_SHOP_PACKS.find(p=>p.id===pending?.id)||APPROVED_SHOP_PACKS[rank(r)]);
++ const [packChoice,choosePack]=useState(()=>approvedShopPacksForMarket(market).find(p=>p.id===pending?.id)||APPROVED_SHOP_PACKS[rank(r)]);
+  const title={...t,swap:w.shopLevels[4]};
+  const language=w.lang==='it'?'it':'en';
+  const label=x=>w.shopLevels[rank(x)],name=id=>localizedCardText(catalog[id],language)?.name||cardTextName(catalog[id])||id;
+@@ -611,7 +618,7 @@ export function ShopTrialRoom({words:w,market}){
+  }
+  const role=d=>t[d.style==='assault'?'attack':d.style];
+  const quote=deck&&quoteApprovedShopDeck(inv,deck.id,r,market);
+- const ids=page==='singles'?approvedOrdinaryPackPool(rarity,market):[];
++ const ids=page==='singles'?approvedOrdinarySinglePool(rarity,market):[];
+  const single=inspect&&quoteApprovedSingleCard(inv,inspect,r,market);
+  const needed=Object.entries(recipes[rarity]).flatMap(([key,n])=>Array(n).fill(key));
+  const required=needed[inputs.length];
+@@ -631,7 +638,7 @@ export function ShopTrialRoom({words:w,market}){
+     {page==='singles'&&<button className="jade-key purchase" disabled={!single.ok} onClick={buyCard}>{single.ok?t.buy+' · '+cash(single.price):rank(catalog[inspect].rarita)>=level?t.unlock+' '+(rank(catalog[inspect].rarita)+1):single.reason.includes('Crediti')?t.low:t.empty}</button>}
+    </div>:reward?<Opening {...{reward,name,t,show,back}}/>:
+     opening?<CaseOpening pack={pending} {...{step,t,label,show,name,market}} finish={()=>step(null)}/>:
+-    page==='packs'&&pending?<button className="jade-key" onClick={()=>{move(3);go('swap')}}>{t.resume} · {title.swap}</button>:page==='packs'?<PackTable {...{inv,r,level,t,label,cash,market}} buy={packBuy} chosen={packChoice} pick={choosePack}/>:page==='singles'?<>
++    page==='packs'&&pending?<button className="jade-key" onClick={()=>{move(3);go('swap')}}>{t.resume} · {title.swap}</button>:page==='packs'?<PackTable {...{inv,r,level,t,label,cash,market}} buy={packBuy} chosen={packChoice} pick={choosePack} language={language}/>:page==='singles'?<>
+     {page==='singles'&&raritySelect}<input type="search" aria-label={t.filter} placeholder={t.filter} value={query} onChange={e=>search(e.target.value)}/>
+     {grid(ids.filter(id=>name(id).toLowerCase().includes(query.trim().toLowerCase())),id=>(page==='singles'?cash(market?.price(NEXT_CARD_COSTS[rarity])??NEXT_CARD_COSTS[rarity])+' · ':'')+t.count+' '+(inv.owned[id]||0))}
+    </>:page==='decks'?deck?<>
+diff --git a/src/overhaul/progressionCatalog.js b/src/overhaul/progressionCatalog.js
+index 6beb9db..f7bfb8e 100644
+--- a/src/overhaul/progressionCatalog.js
++++ b/src/overhaul/progressionCatalog.js
+@@ -1,4 +1,6 @@
+-import {ROBOT_COMBO_BY_ID} from '../fleetNext/robotComboCards.js';
++import {FLEET_ELEMENTS} from '../fleetNext/elementalAffinities.js';
++import {dedicatedComboInfo,pairedComboAcquisition,dedicatedPackDefinition,dedicatedPackPrice,dedicatedPackGroups,dedicatedPacksForShop} from '../fleetNext/pairedComboAcquisition.js';
++
+ import {APPROVED_TEN_GUARDIAN_ROSTER,APPROVED_TEN_CAMPAIGN_ENCOUNTERS} from '../officialBossMotherShips.js';
+ import {nativeMotherRarity} from '../fleetNext/shipRarity.js';
+ // Single public acquisition partition for the playable launch catalog.
+@@ -12,9 +14,9 @@ import {STARTER_CARD_IDS,validateOfficialDeck,APPROVED_TRAILFORGE_STARTER_DECKS}
+ import {prebuiltVirtualPrice,packVirtualPrice,shopPackVirtualPrice,normalizeApprovedShopPackPurchases} from './progressionBalance.js';
+ const canonical=[...new Map([...NEXT_COMMON_AVAILABLE,...characterList].map(c=>[c.id,card(c.id)||c])).values()]
+  .filter(c=>canSelectNewGeneric(c.id)&&c.playable!==false&&!c.archiveOnly&&cardCopyLimit(c.id)>0);
+-const legacyCatalog=Object.freeze(canonical.filter(c=>!c.expansion).sort((a,b)=>a.id.localeCompare(b.id)));
++const legacyCatalog=Object.freeze(canonical.filter(c=>!c.expansion&&!c.comboPairId).sort((a,b)=>a.id.localeCompare(b.id)));
+ // Append expansions; never shift legacy album numbers or progression assignments.
+-export const OFFICIAL_CARD_CATALOG=Object.freeze([...legacyCatalog,...canonical.filter(c=>c.expansion&&!c.standaloneCombo).sort((a,b)=>a.id.localeCompare(b.id)),...canonical.filter(c=>c.standaloneCombo).sort((a,b)=>a.id.localeCompare(b.id))]);
++export const OFFICIAL_CARD_CATALOG=Object.freeze([...legacyCatalog,...canonical.filter(c=>c.expansion&&!c.standaloneCombo).sort((a,b)=>a.id.localeCompare(b.id)),...canonical.filter(c=>c.standaloneCombo&&!/^standalone-combo-miste-(0[4-9]|1[0-2])$/.test(c.id)).sort((a,b)=>a.id.localeCompare(b.id)),...canonical.filter(c=>c.standaloneCombo&&/^standalone-combo-miste-(0[4-9]|1[0-2])$/.test(c.id)).sort((a,b)=>a.id.localeCompare(b.id)),...canonical.filter(c=>c.comboPairId).sort((a,b)=>a.id.localeCompare(b.id))]);
+ export const OFFICIAL_CARD_BY_ID=Object.freeze(Object.fromEntries(OFFICIAL_CARD_CATALOG.map(c=>[c.id,c])));
+ export function categoryOf(c){const raw=c?.kind==='character'?'Personaggio':c?.category||c?.categoria||'Altro';return ['Difesa','Trappola'].includes(raw)?'Counter':raw;}
+ const starterSet=new Set(STARTER_CARD_IDS);
+@@ -50,6 +52,7 @@ const prebuiltMap=new Map(Object.entries(PREBUILT_EXCLUSIVE_IDS).flatMap(([r,ids
+ const levelMap=new Map(LEVEL_CARD_REWARDS.map(x=>[x.cardId,x.level]));
+ const chestSet=new Set(Object.values(SECRET_REGION_CARD_REWARDS).map(x=>x.cardId));
+ export function acquisitionFor(id){
++ const pair=pairedComboAcquisition(id);if(pair)return {...pair,label:(pair.type==='combinata'?'Pacchetto Combinata (coppia completa)':'Pacchetto Combo')+' · '+(pair.shopElement?'Shop '+FLEET_ELEMENTS[pair.shopElement].name:'Shop Home')};
+  const c=OFFICIAL_CARD_BY_ID[id];if(!c)return null;
+  if(c.pool==='boss'||c.acquisition==='boss_victory')return {kind:'boss',planetId:c.planetId,label:'Vittoria contro il boss'};
+  if(starterSet.has(id))return {kind:'pack',starter:true,label:'Pacchetti (anche mazzi di partenza)'};
+@@ -60,7 +63,7 @@ export function acquisitionFor(id){
+  return {kind:'pack',label:'Pacchetti'};
+ }
+ export const PACK_POOL_BY_RARITY=Object.freeze(Object.fromEntries(SHIP_RARITIES.map(r=>[
+- r,Object.freeze(OFFICIAL_CARD_CATALOG.filter(c=>c.rarita===r&&acquisitionFor(c.id).kind==='pack').map(c=>c.id))
++ r,Object.freeze(OFFICIAL_CARD_CATALOG.filter(c=>c.rarita===r&&acquisitionFor(c.id).kind==='pack'&&!c.comboPairId).map(c=>c.id))
+ ])));
+ export const PREBUILT_DECKS=Object.freeze(Object.fromEntries(SHIP_RARITIES.map((rarity,i)=>{
+  const ids=[...PREBUILT_EXCLUSIVE_IDS[rarity]],counts=Object.fromEntries(ids.map(id=>[id,1]));
+@@ -222,7 +225,8 @@ export function approvedOpponentDeckForEncounter(encounter){
+ // Normal cards remain eligible for direct rarity acquisition; channel
+ // overrides for the reserved catalogue must be supplied by later decisions.
+ export function approvedCardAcquisitionStatus(id){
+- if(isApprovedReservedPrebuiltCard(id)||ROBOT_COMBO_BY_ID[id])return {kind:'pending-special',available:false};
++ const pair=pairedComboAcquisition(id);if(pair)return pair;
++ if(isApprovedReservedPrebuiltCard(id))return {kind:'pending-special',available:false};
+  if(!isApprovedPremadeEligible(id)||!OFFICIAL_CARD_BY_ID[id]||(OFFICIAL_CARD_BY_ID[id].pool==='boss'||OFFICIAL_CARD_BY_ID[id].acquisition==='boss_victory'))return {kind:'dedicated',available:false};
+  return {kind:'ordinary',available:true};
+ }
+@@ -233,9 +237,11 @@ export function quoteApprovedReferenceDeck(_inventory,_deckId,_context={}){
+  
+ export function approvedOrdinaryPackPool(rarity,market){
+  if(!SHIP_RARITIES.includes(rarity))return [];
+- return OFFICIAL_CARD_CATALOG.filter(c=>c.rarita===rarity&&(!market||c.elementId===market.element)&&approvedCardAcquisitionStatus(c.id).available).map(c=>c.id);
++ return OFFICIAL_CARD_CATALOG.filter(c=>c.rarita===rarity&&(!market||c.elementId===market.element)&&!dedicatedComboInfo(c.id)&&approvedCardAcquisitionStatus(c.id).available).map(c=>c.id);
+ }
++export function approvedOrdinarySinglePool(rarity,market){return approvedOrdinaryPackPool(rarity,market);}
+ export function quoteApprovedSingleCard(inventory,id,shopRarity,market){
++ if(dedicatedComboInfo(id))return {ok:false,reason:'Disponibile soltanto nei pacchetti dedicati'};
+  const c=OFFICIAL_CARD_BY_ID[id];
+  if(!c||!approvedCardAcquisitionStatus(id).available||(market&&c.elementId!==market.element))return {ok:false,reason:'Canale di acquisizione speciale da definire'};
+  if(!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(c.rarita))return {ok:false,reason:'Rarità Shop bloccata'};
+@@ -254,7 +260,7 @@ export function quoteApprovedSingleCard(inventory,id,shopRarity,market){
+  */
+ export function approvedWagerCardEligible(id){
+  const c=OFFICIAL_CARD_BY_ID[id],status=approvedCardAcquisitionStatus(id),acquisition=acquisitionFor(id);
+- return Boolean(c&&status.available&&acquisition?.kind==='pack'&&!c.unique&&!c.oneTime&&!c.archiveOnly&&c.playable!==false);
++ return Boolean(c&&!dedicatedComboInfo(id)&&status.available&&acquisition?.kind==='pack'&&!c.unique&&!c.oneTime&&!c.archiveOnly&&c.playable!==false);
+ }
+ const wagerCopyCap=c=>categoryOf(c)==='Robot Attack'?MAX_WEAPON_INVENTORY_COPIES:cardCopyLimit(c.id);
+ export function quoteApprovedCardWager(inventory,cardIds){
+@@ -304,7 +310,18 @@ export const APPROVED_SHOP_PACKS=Object.freeze([
+  shopPack('shop-pack-mixed-common','Comune','mixed',['Comune','Comune','Comune','Comune','Rara']),
+  shopPack('shop-pack-mixed-rare','Rara','mixed',['Rara','Rara','Rara','Epica','Epica'])
+ ]);
++export const approvedShopPacksForMarket=market=>[...APPROVED_SHOP_PACKS,...dedicatedPacksForShop(market)];
++export const approvedShopPackDefinition=id=>APPROVED_SHOP_PACKS.find(p=>p.id===id)||dedicatedPackDefinition(id);
++function quoteDedicatedPack(inventory,entry,shopRarity,market){
++ const pack={...entry,price:dedicatedPackPrice(entry,market)},fail=reason=>({ok:false,reason,inventory});
++ if(!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(pack.rarity))return fail('Si sblocca con la rarità '+pack.rarity);
++ const groups=dedicatedPackGroups(pack,market).filter(ids=>ids.every(id=>OFFICIAL_CARD_BY_ID[id]&&(inventory.owned?.[id]||0)<wagerCopyCap(OFFICIAL_CARD_BY_ID[id])));
++ if(!groups.length)return fail('Nessun pacchetto completo disponibile in questo Shop');
++ if(!Number.isFinite(inventory?.credits)||inventory.credits<pack.price)return fail('Crediti insufficienti');
++ return {ok:true,pack,groups};
++}
+ export function quoteApprovedShopPack(inventory,packId,shopRarity,now=Date.now(),market){
++ const special=dedicatedPackDefinition(packId);if(special)return quoteDedicatedPack(inventory,special,shopRarity,market);
+  const entry=APPROVED_SHOP_PACKS.find(p=>p.id===packId);
+  const pack=entry&&market?{...entry,price:market.price(entry.price)}:entry;
+  if(!pack||!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(pack.minShopRarity))
+@@ -325,6 +342,13 @@ export function quoteApprovedShopPack(inventory,packId,shopRarity,now=Date.now()
+ export function purchaseApprovedShopPack(inventory,packId,shopRarity,random=Math.random,now=Date.now(),market){
+  const quote=quoteApprovedShopPack(inventory,packId,shopRarity,now,market);
+  if(!quote.ok)return quote;
++ if(quote.pack.kind==='dedicated'){
++  const n=random();if(!Number.isFinite(n)||n<0||n>=1)return {ok:false,reason:'Estrazione non valida',inventory};
++  const cards=quote.groups[Math.floor(n*quote.groups.length)];
++  if(!cards)return {ok:false,reason:'Pacchetto non disponibile',inventory};
++  const owned={...inventory.owned};for(const id of cards)owned[id]=(owned[id]||0)+1;
++  return {ok:true,pack:quote.pack,cards:[...cards],inventory:{...inventory,owned,credits:inventory.credits-quote.pack.price,packsOpened:(inventory.packsOpened||0)+1}};
++ }
+  const owned={...inventory.owned},cards=[];
+  for(const rarity of quote.pack.slots){
+   const pool=quote.pools[rarity].filter(id=>(owned[id]||0)<wagerCopyCap(OFFICIAL_CARD_BY_ID[id]));
+diff --git a/src/robotComboCombat.test.js b/src/robotComboCombat.test.js
+index 87b5cab..c90cfbb 100644
+--- a/src/robotComboCombat.test.js
++++ b/src/robotComboCombat.test.js
+@@ -9,7 +9,8 @@ const target={targetKind:'part',targetId:'weapons'};
+ function fixture(p){
+  const b=createFleetNextBattle({shipA:'N00',shipB:'C01',levelA:1,levelB:1,mode:ROBOT_COMBO_BY_ID[p.cards[0].id].playable?'campaign':'robot-combo-review',ruleset:'hp-sync-v2',
+  newGeneratorCombat:true,strategicNoDeterioration:true,raritaA:'Comune',raritaB:'Comune',robotAttackOverhaul:true,supportRosterA:[],supportRosterB:[],nowMs:0});
+- b.sides.A.hand=p.cards.map(c=>c.id);b.sides.A.deck=[];b.sides.B.escorts=[];
++ b.sides.A.hand=p.cards.map(c=>c.id);
++ if(p.cost){const energy="energy-"+p.costElement+(p.cost===2?"-r":"");assert.ok(chargeElementalEnergy(b.sides.A,p.costElement,energy,{allowAnyElement:true}));}b.sides.A.deck=[];b.sides.B.escorts=[];
+  // Isolate combo sequencing from early low-HP tutorials: use a durable target.
+  for(const side of Object.values(b.sides)){side.ships[0].maxHp=10000;side.ships[0].hp=10000;}
+  return b;
+@@ -50,7 +51,7 @@ test('B08 genuine Support required and disabled when hit',()=>{
+  const r=playImmediateFleetComboPair(b,'A',[0,1],{targetKind:'escort',targetId:support.id},1);
+  assert.equal(r.ok,true,r.reason);
+  assert.ok(r.events.some(e=>e.pairId===p.id&&e.combo===true));
+- assert.ok(r.battle.sides.B.escorts[0].disabledUntilPly>0);
++ assert.ok(r.battle.sides.B.escorts[0].silencedUntilPly>0);assert.ok(!r.battle.sides.B.escorts[0].disabledUntilPly);
+ });
+ test('D25 suppresses synergy bonus while preserving the two solo attacks',()=>{
+  const p=ROBOT_COMBO_PAIRS[0],b=fixture(p);
+@@ -131,7 +132,7 @@ test('synergies can run in reverse order without repeating first attack',()=>{
+ 
+ for(const p of ROBOT_COMBO_PAIRS)test(p.id+' reverse order from side B uses fixed combined element',()=>{
+  const b=fixture(p);
+- b.turn='B';b.ply=1;b.sides.B.hand=[...p.cards].reverse().map(c=>c.id);
++ b.turn='B';b.ply=1;if(p.cost){const energy='energy-'+p.costElement+(p.cost===2?'-r':'');assert.ok(chargeElementalEnergy(b.sides.B,p.costElement,energy,{allowAnyElement:true}));}b.sides.B.hand=[...p.cards].reverse().map(c=>c.id);
+  b.sides.A.hand=[];b.sides.A.escorts=[];b.sides.B.escorts=[];
+  let order=target;
+  if(p.effect==='disableSupport'){
+@@ -153,3 +154,64 @@ for(const p of ROBOT_COMBO_PAIRS)test(p.id+' reverse order from side B uses fixe
+  assert.ok(combo.impacts.some(i=>i.phase==='combo'));
+  assert.ok(combo.impacts.filter(i=>i.phase==='combo').every(i=>i.elementId===p.comboElementId));
+ });
++
++test('all ten paid pair bonuses use the approved physical charge once, in either half order',()=>{
++ for(const p of ROBOT_COMBO_PAIRS.filter(p=>p.cost))for(const reverse of [false,true]){
++  let b=fixture(p);if(reverse)b.sides.A.hand.reverse();
++  const ledger=b.sides.A.energyPile.length;assert.equal(ledger,1);
++  let r;
++  if(p.mode==='synergy'){
++   const first=playImmediateFleetCard(b,'A',0,target,1);assert.ok(first.ok,first.reason);
++   assert.equal(first.battle.sides.A.energyPile.length,1);assert.ok(!first.events.some(e=>e.kind==='robot-combo-cost'));
++   r=playImmediateFleetCard(first.battle,'A',0,target,2);
++  }else{
++   if(p.effect==='disableSupport'){
++    const support=createFleetNextBattle({shipA:'N00',shipB:'C01',ruleset:'hp-sync-v2',newGeneratorCombat:true,supportRosterA:[],supportRosterB:[{supportId:'support-model-e03',instanceId:'cost-test',rarita:'Comune'}]}).sides.B.escorts[0];
++    support.hp=support.maxHp=10000;b.sides.B.escorts=[support];
++    r=playImmediateFleetComboPair(b,'A',[0,1],{targetKind:'escort',targetId:support.id},1);
++   }else r=playImmediateFleetComboPair(b,'A',[0,1],target,1);
++  }
++  assert.ok(r.ok,p.id+' '+r.reason);const costs=r.events.filter(e=>e.kind==='robot-combo-cost');assert.equal(costs.length,1,p.id);
++  assert.equal(costs[0].energyContributions.reduce((a,x)=>a+x.consumed,0),p.cost);
++  assert.equal(r.battle.sides.A.energyPile.length,0,p.id);assert.equal(r.battle.sides.A.sequentialPlayed.length,2);
++ }
++});
++test('paid synergy is free alone, both solo hits still resolve without physical Energy, never invents bonus',()=>{
++ const p=ROBOT_COMBO_PAIRS.find(p=>p.id==='s06'),b=fixture(p);b.sides.A.energyPile=[];b.sides.A.elementalCharges={[p.costElement]:99};
++ const first=playImmediateFleetCard(b,'A',0,target,1);assert.ok(first.ok,first.reason);
++ const r=playImmediateFleetCard(first.battle,'A',0,target,2);assert.ok(r.ok,r.reason);
++ const shots=r.events.filter(e=>e.pattern==='elemental-combo');assert.ok(shots.some(e=>e.actualDamage>0&&!e.combo));assert.ok(!r.events.some(e=>e.kind==='robot-combo-cost'));
++ assert.equal(r.battle.sides.A.elementalCharges[p.costElement],99);
++});
++test('paid symbiosis rejects absent or virtual-only Energy before consuming either physical card',()=>{
++ const p=ROBOT_COMBO_PAIRS.find(p=>p.id==='b07'),b=fixture(p);b.sides.A.energyPile=[];b.sides.A.elementalCharges={[p.costElement]:100};
++ const r=playImmediateFleetComboPair(b,'A',[0,1],target,1);assert.equal(r.ok,false);assert.match(r.reason,/Energia/);
++ assert.deepEqual(r.battle.sides.A.hand,b.sides.A.hand);assert.equal(r.battle.sides.A.elementalCharges[p.costElement],100);
++});
++test('D25 cancels paid bonus or paid indivisible combo without debiting Energy',()=>{
++ for(const id of ['s06','b06']){
++  const p=ROBOT_COMBO_PAIRS.find(p=>p.id===id),b=fixture(p);b.sides.B.defenses=[stageRemainderEntry('counter-d25-e','d25-test','B',0)];
++  let r;if(p.mode==='synergy'){const first=playImmediateFleetCard(b,'A',0,target,1);assert.ok(first.ok);r=playImmediateFleetCard(first.battle,'A',0,target,2);}else r=playImmediateFleetComboPair(b,'A',[0,1],target,1);
++  assert.ok(r.ok,r.reason);assert.equal(r.battle.sides.A.energyPile.length,1);assert.ok(!r.events.some(e=>e.kind==='robot-combo-cost'));assert.ok(!r.events.some(e=>e.pairId===id&&e.combo===true));
++ }
++});
++test('B06 temporary Counter restore retains original open-counter priority',()=>{
++ const p=ROBOT_COMBO_PAIRS.find(p=>p.id==='b06'),b=fixture(p);
++ b.sides.B.defenses=[stageRemainderEntry('counter-d24-e','original-first','B',0),stageRemainderEntry('counter-d24-e','original-second','B',0)];
++ const r=playImmediateFleetComboPair(b,'A',[0,1],target,1);assert.ok(r.ok,r.reason);
++ assert.deepEqual(r.battle.sides.B.defenses.map(d=>d.source),['original-first','original-second']);
++});
++test('B10 drains two physical cards with all their mixed and neutral remaining charges, not virtual balances',()=>{
++ const p=ROBOT_COMBO_PAIRS.find(p=>p.id==='b10'),b=fixture(p),f=b.sides.B;
++ f.energyPile=[{id:'energy-plasma-r',types:['ionic','neutral'],elementId:'ionic',remaining:2},{id:'energy-plasma-e',types:['plasma','neutral'],elementId:'plasma',remaining:2},'energy-ionic'];
++ f.elementalCharges={ionic:3,neutral:2,plasma:2};
++ const r=playImmediateFleetComboPair(b,'A',[0,1],target,1);assert.ok(r.ok,r.reason);
++ assert.deepEqual(r.battle.sides.B.energyPile,['energy-ionic']);assert.deepEqual(r.battle.sides.B.elementalCharges,{ionic:2,plasma:1});
++});
++test('Gabbia di Brina freezes the first actually unoccupied slot, with Ice provenance',()=>{
++ const p=ROBOT_COMBO_PAIRS.find(p=>p.id==='s03'),b=fixture(p);b.sides.B.machines=[{id:'occupied-ra',sourceCardId:'some-active-card',hp:50,maxHp:50,slot:0,deployedPly:-1,durationTurns:3}];
++ const first=playImmediateFleetCard(b,'A',0,target,1);assert.ok(first.ok,first.reason);
++ const r=playImmediateFleetCard(first.battle,'A',0,target,2);assert.ok(r.ok,r.reason);
++ assert.equal(r.battle.sides.B.weaponSlotLocks?.[0],undefined);assert.equal(r.battle.sides.B.weaponSlotLocks[1],2);
++ assert.equal(r.battle.sides.B.comboFrozenSlots[1],2);assert.ok(r.events.some(e=>e.kind==='robot-combo-slot-frozen'&&e.machineSlot===1));
++});
+diff --git a/src/standaloneComboMedia.js b/src/standaloneComboMedia.js
+index e3b1a93..3d1f0b8 100644
+--- a/src/standaloneComboMedia.js
++++ b/src/standaloneComboMedia.js
+@@ -1,18 +1,22 @@
++import {newComboAsset} from './newComboAssetRoot.js';
++import {isNewMixedCombo} from './mixedComboDirection.js';
+ import {STANDALONE_COMBO_BY_ID} from './fleetNext/standaloneComboData.js';
+ const local=(import.meta.env?.BASE_URL||'/').replace(/\/?$/,'/')+'assets/robot-standalone-combo/';
+ // Production can bind an immutable repository asset root separately from the Pages payload.
+ const root=(import.meta.env?.VITE_COMBO_ASSET_ROOT||local).replace(/\/?$/,'/');
+ export const standaloneAsset=file=>root+file;
+-export const standaloneComboFrontPath=id=>STANDALONE_COMBO_BY_ID[id]?standaloneAsset('faces/'+id+'.webp'):null;
++const rowAsset=(row,path)=>isNewMixedCombo(row)?newComboAsset(path):standaloneAsset(path);
++export const standaloneComboFrontPath=id=>STANDALONE_COMBO_BY_ID[id]?rowAsset(STANDALONE_COMBO_BY_ID[id],'faces/'+id+'.webp'):null;
+ export const standaloneComboHas=id=>Object.hasOwn(STANDALONE_COMBO_BY_ID,id);
+ export const standaloneGlow=Object.freeze({ionic:'#50adff',plasma:'#ff6114',refrigerant:'#2ae7f7',cryogenic:'#91caff',aerial:'#b1f6e0',mineral:'#ffb146',metallic:'#bedDff',radiant:'#ffe095',void:'#c896ff',gravity:'#bd51ff'});
+ const imageCache=new Map();
+ function load(url){if(typeof Image==='undefined')return null;if(!imageCache.has(url)){const im=new Image();im.decoding='async';im.src=url;const promise=im.decode().then(()=>im).catch(()=>null);imageCache.set(url,{im,promise});}return imageCache.get(url);}
+-export const standaloneFigureUrl=(row,contributor,who)=>standaloneAsset(`figures/${row.group}/${String(row.index).padStart(2,'0')}-${String(contributor).padStart(2,'0')}-${who==='A'?'rear':'front'}.webp`);
+-export const standaloneRasterUrl=(visual,phase)=>standaloneAsset(`vfx/${visual}-${phase}.webp`);
+-export const standaloneCueUrl=(row,contributor,phase)=>standaloneAsset(`audio/${row.id}-${contributor}-${phase}.mp3`);
++export const standaloneFigureUrl=(row,contributor,who)=>rowAsset(row,`figures/${row.group}/${String(row.index).padStart(2,'0')}-${String(contributor).padStart(2,'0')}-${who==='A'?'rear':'front'}.webp`);
++export const standaloneRasterUrl=(visual,phase)=>(visual==='metallo-guard'?newComboAsset:standaloneAsset)(`vfx/${visual}-${phase}.webp`);
++export const standaloneCueUrl=(row,contributor,phase)=>rowAsset(row,`audio/${row.id}-${contributor}-${phase}.mp3`);
++export const preloadStandaloneRasters=urls=>Promise.all(urls.map(load).filter(Boolean).map(x=>x.promise));
+ export const standaloneImage=url=>{const x=load(url);return x?.im.complete&&x.im.naturalWidth?x.im:null;};
+-export async function preloadStandaloneCombo(id,who){const r=STANDALONE_COMBO_BY_ID[id];if(!r)return true;const urls=r.beats.flatMap(b=>[standaloneFigureUrl(r,b.contributor,who),standaloneRasterUrl(b.visual,'flight'),standaloneRasterUrl(b.visual,'contact')]);const entries=urls.map(load).filter(Boolean);if(!entries.length)return false;return (await Promise.all(entries.map(e=>e.promise))).every(Boolean);}
++export async function preloadStandaloneCombo(id,who){const r=STANDALONE_COMBO_BY_ID[id];if(!r)return true;const urls=r.beats.flatMap(b=>[standaloneFigureUrl(r,b.contributor,who),standaloneRasterUrl(b.visual,'flight'),standaloneRasterUrl(b.visual,'contact')]);if(id==='standalone-combo-miste-07')urls.push(standaloneRasterUrl('metallo-guard','contact'));const entries=urls.map(load).filter(Boolean);if(!entries.length)return false;return (await Promise.all(entries.map(e=>e.promise))).every(Boolean);}
+ export function standaloneComboPose(row,c,who){const n=row.beats.length,lanes=n===2?[150,300]:n===3?[121,225,329]:[87,179,271,363];return {x:lanes[c-1],y:who==='A'?406+(c%2?-6:6):278+(c%2?-6:6),width:n===4?95:108,view:who==='A'?'rear':'front'};}
+ export function standaloneComboOrigin(s){const row=STANDALONE_COMBO_BY_ID[s.cardId];if(!row||!s.contributor)return null;const p=standaloneComboPose(row,s.contributor,s.who);return {...p,y:p.y+(s.who==='A'?-34:34),edge:'standalone-combo-'+s.who,view:p.view};}
+ export const standaloneComboProfile=(id,shot=null)=>{const r=STANDALONE_COMBO_BY_ID[id];if(!r)return null;const elementId=shot?.elementId||r.elementId,color=standaloneGlow[elementId]||'#fff';return {approved:true,kind:'standalone-combo',cardId:id,familyId:id,elementId,rarity:r.rarity,tier:['Comune','Rara','Epica','Leggendaria'].indexOf(r.rarity),core:color,glow:color,secondary:color,flightMs:Math.max(100,(shot?.contactMs??720)-(shot?.launchMs??350)),impactMs:390,chargeMs:0,standaloneCombo:true};};
+@@ -25,5 +29,5 @@ export function standaloneComboFields(id,language=getCardTextLocale()){
+  const r=STANDALONE_COMBO_BY_ID[id];if(!r)return null;const locale=normalizeCardTextLocale(language),it=locale==='it',name=it?r.name:r.nameEn,attack=it?r.attackName:r.attackNameEn,tier=['Comune','Rara','Epica','Leggendaria'].indexOf(r.rarity),body=it?r.it:r.en;
+  const elements=[...new Set(r.beats.map(b=>b.elementId))],labels=elements.map(e=>it?FLEET_ELEMENTS[e].name:enElement[e]);const cost=r.cost+(it?' Energia':' Energy')+(r.cost?' '+(it?FLEET_ELEMENTS[r.elementId].name:enElement[r.elementId]):'');
+  const lines=textLines(body);if(elements.length>1)lines.push(labels.join(' → '));
+- return {name,locale,category:'ROBOT ATTACK COMBO',context:attack.toUpperCase(),primary:'ATK '+r.primary,miniPrimary:r.primary,lines,cost,duration:it?'1 turno':'1 turn',rarity:(it?r.rarity:['Common','Rare','Epic','Legendary'][tier]).toUpperCase(),tier,accent:'#FF594C',labelColor:'#FF594C',fixed:true,combo:true,patch:it?(id==='standalone-combo-ghiaccio-03'||id==='standalone-combo-miste-02'?standaloneAsset('patches/'+id+'-it.webp'):null):standaloneAsset('patches/'+id+'-en.webp'),description:[r.primary,body,cost,it?'1 turno':'1 turn'].join(' · ')};
++ return {name,locale,category:'ROBOT ATTACK COMBO',context:attack.toUpperCase(),primary:'ATK '+r.primary,miniPrimary:r.primary,lines,cost,duration:it?'1 turno':'1 turn',rarity:(it?r.rarity:['Common','Rare','Epic','Legendary'][tier]).toUpperCase(),tier,accent:'#FF594C',labelColor:'#FF594C',fixed:true,combo:true,patch:it?(id==='standalone-combo-ghiaccio-03'||id==='standalone-combo-miste-02'?standaloneAsset('patches/'+id+'-it.webp'):null):rowAsset(r,'patches/'+id+'-en.webp'),description:[r.primary,body,cost,it?'1 turno':'1 turn'].join(' · ')};
+ }
+diff --git a/src/weaponCinematicRenderer.js b/src/weaponCinematicRenderer.js
+index 98b5e5c..7a9b4a8 100644
+--- a/src/weaponCinematicRenderer.js
++++ b/src/weaponCinematicRenderer.js
+@@ -51,7 +51,7 @@ const point=(ctx,p,first)=>first?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);
+ export function prepareCinematicEntry(path,camera){
+  const expansion=expansionSignature(path.shot);if(expansion)preloadExpansion(path.shot.cardId);
+  const authored=fulmineVfx(path.shot);if(authored)preloadFulmine(path.shot.cardId);const other=namedElemental(path.shot);if(other)preloadElement(path.shot.cardId);
+- const style=path.shot.standaloneCombo?{motif:'standalone-'+path.shot.visual,weight:1,version:4}:expansion?{motif:path.profile.signatureId,weight:1,version:4}:cinematicStyle(path.profile)||(authored||other?{motif:authored||other.mode,weight:1,version:3}:null);if(!style)return null;
++ const style=(path.shot.standaloneCombo||path.shot.pairedCombo)?{motif:'standalone-'+path.shot.visual,weight:1,version:4}:expansion?{motif:path.profile.signatureId,weight:1,version:4}:cinematicStyle(path.profile)||(authored||other?{motif:authored||other.mode,weight:1,version:3}:null);if(!style)return null;
+  if(path.profile.kind!=='alloy-collision'&&!path.shot.fires&&!path.shot.defenseBlocked)return null;
+  const a=boardPointToWorld(path.from,camera),b=boardPointToWorld(path.to,camera);
+  const axis=b.clone().sub(a).normalize(),side=new Vector3(axis.z,0,-axis.x);
+@@ -634,7 +634,7 @@ function impact(floor,air,entry,ms,reduced,contactPose){
+ }
+ export function drawCinematicWeapon(floor,air,e,age,options={}){
+  const {reduced=false,contactPose=null}=options;
+- if(e.shot.standaloneCombo)return; // actual raster is drawn by the contributor-layer renderer, not twice
++ if(e.shot.standaloneCombo||e.shot.pairedCombo)return; // actual raster is drawn by the contributor-layer renderer, not twice
+  if(e.shot.expansion&&drawExpansionShot(air,e,age,{reduced,contactPose}))return;
+  if(drawReviewedFulmineSpecial(air,e,age,{reduced,contactPose}))return;
+  if(drawAuthoredFulmine(air,e,age,{reduced,contactPose}))return;
+diff --git a/src/PairedComboOverlay.jsx b/src/PairedComboOverlay.jsx
+new file mode 100644
+index 0000000..9f25278
+--- /dev/null
++++ b/src/PairedComboOverlay.jsx
+@@ -0,0 +1,60 @@
++import React,{useEffect,useLayoutEffect,useRef} from 'react';
++import {presentationAge,schedulePresentation} from './fleetNext/robotPresentationClock.js';
++import {standaloneImage,standaloneRasterUrl,standaloneGlow} from './standaloneComboMedia.js';
++import {mixedFlightTransform} from './mixedComboDirection.js';
++import {playPairedComboCue,preloadPairedComboAudio,playSound,cancelPairedComboAudio} from './audio.js';
++import {requestWeaponHaptic,cancelWeaponHaptics} from './weaponHaptics.js';
++import {boardHullPoint,combatTargetElement} from './chainWeaponCanvas.js';
++const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x);};
++function stamp(ctx,url,x,y,size,opacity,transform=null){const im=standaloneImage(url);if(!im||opacity<=0)return;const s=size/Math.max(im.naturalWidth,im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
++ ctx.save();ctx.translate(x,y);ctx.rotate(transform?.rotation||0);ctx.globalAlpha=clamp(opacity);ctx.drawImage(im,-w*(transform?.headX??.5),-h*(transform?.headY??.5),w,h);ctx.restore();}
++export default function PairedComboOverlay({events,paths,startedAt,pace,clock}){
++ const ref=useRef(null);const pairs=paths.filter(p=>p.shot.pairedCombo);
++ useEffect(()=>{
++  if(!pairs.length)return;
++  const timers=[];const schedule=(t,fn)=>timers.push(schedulePresentation(clock,t,()=>{if(!document.hidden)fn();},startedAt,pace));
++  for(const p of pairs){const {shot,profile,start,to}=p,role=shot.phase==='solo'?'solo':'combo',pan=(to.x-225)/225;
++   preloadPairedComboAudio(shot.cardId,role);
++   if(!shot.burnTick)schedule(start,()=>playPairedComboCue(shot.cardId,role,'launch',pan));
++   schedule(start+profile.flightMs,()=>{if(shot.defenseBlocked){playSound('shield',0,pan,.3);requestWeaponHaptic('robot-expansion-v1','block',1);}else if(shot.actualDamage>0){playPairedComboCue(shot.cardId,role,'contact',pan);requestWeaponHaptic('robot-expansion-v1','impact',2);}});
++  }
++  const onHide=()=>{if(document.hidden){cancelPairedComboAudio();cancelWeaponHaptics();}};document.addEventListener('visibilitychange',onHide);return ()=>{timers.forEach(f=>f());document.removeEventListener('visibilitychange',onHide);cancelPairedComboAudio();cancelWeaponHaptics();};
++ },[paths,startedAt,pace,clock]);
++ useLayoutEffect(()=>{
++  const cv=ref.current,root=cv?.closest('.f3d-approved-layout');if(!cv||!root||!pairs.length)return;
++  const ctx=cv.getContext('2d');cv.width=675;cv.height=1200;ctx.setTransform(1.5,0,0,1.5,0,0);
++  const reduce=matchMedia('(prefers-reduced-motion: reduce)'),shieldEvents=events.filter(e=>e.kind==='robot-combo-shield');
++  let raf=0;
++  const hullFor=(who,ev,own)=>{const unit=combatTargetElement(root,{...ev,who:own?(who==='A'?'B':'A'):who});return unit?boardHullPoint(unit,root.getBoundingClientRect()):null;};
++  function frame(now){
++   const age=presentationAge(clock,now,startedAt,pace);ctx.clearRect(0,0,450,800);let pending=false,fieldAlpha=0,fieldColor='#fff';
++   for(const p of pairs){const {shot,from,to,profile,start}=p,t=age-start,hit=t-profile.flightMs;
++    pending||=t<profile.flightMs+profile.impactMs;
++    if(t<0||hit>=profile.impactMs)continue;
++    const c=standaloneGlow[shot.elementId]||'#fff';
++    if(t<profile.flightMs&&!shot.burnTick&&!reduce.matches){const u=ease(t/profile.flightMs),dx=to.x-from.x,dy=to.y-from.y;
++     stamp(ctx,standaloneRasterUrl(shot.visual,'flight'),from.x+dx*u,from.y+dy*u,126,Math.min(1,t/45),mixedFlightTransform(shot.visual,Math.atan2(dy,dx)));
++    }else if(hit>=0&&(shot.actualDamage>0||shot.defenseBlocked)){
++     const q=ease(hit/profile.impactMs),a=1-q;stamp(ctx,standaloneRasterUrl(shot.visual,'contact'),to.x,to.y,(shot.actualDamage>95?200:150)*(1+.35*q),a);
++     if(!reduce.matches&&hit<130){fieldAlpha=Math.max(fieldAlpha,.08*(1-hit/130));fieldColor=c;}
++     if(shot.actualDamage>0){ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#fff4db';ctx.strokeStyle='#07101c';ctx.lineWidth=3;ctx.textAlign='center';ctx.font='bold 17px sans-serif';const label='−'+shot.actualDamage+' HP';ctx.strokeText(label,to.x,to.y-34-18*q);ctx.fillText(label,to.x,to.y-34-18*q);ctx.restore();}
++    }
++   }
++   for(const ev of shieldEvents){
++    const hits=pairs.filter(p=>p.shot.cardId===ev.cardId&&p.shot.who===ev.who&&p.shot.phase==='combo');
++    if(!hits.length)continue;
++    const when=Math.max(...hits.map(p=>p.start+p.profile.flightMs)),t=age-when;
++    pending||=t<520;
++    if(t<0||t>=520)continue;
++    const to=hullFor(ev.who,ev,true);if(!to)continue;
++    const q=ease(t/520);stamp(ctx,standaloneRasterUrl('metallo-guard','contact'),to.x,to.y,Math.max(110,to.radius*2.7),1-q);
++    ctx.save();ctx.globalAlpha=1-q;ctx.font='bold 17px sans-serif';ctx.textAlign='center';ctx.fillStyle='#dcffe9';ctx.strokeStyle='#07101c';ctx.lineWidth=3;const l='SCUDO '+ev.amount+' HP';ctx.strokeText(l,to.x,to.y-35);ctx.fillText(l,to.x,to.y-35);ctx.restore();
++   }
++   if(fieldAlpha>0){ctx.save();ctx.globalAlpha=fieldAlpha;ctx.fillStyle=fieldColor;ctx.fillRect(0,45,450,590);ctx.restore();}
++   if(pending)raf=requestAnimationFrame(frame);
++  }
++  raf=requestAnimationFrame(frame);return ()=>{cancelAnimationFrame(raf);ctx.clearRect(0,0,450,800);};
++ },[paths,events,startedAt,pace,clock]);
++ if(!pairs.length)return null;
++ return <canvas ref={ref} aria-hidden="true" className="paired-combo-overlay" data-paired-contacts={pairs.length} style={{position:'absolute',inset:0,width:450,height:800,pointerEvents:'none',zIndex:4}}/>;
++}
+diff --git a/src/fleetNext/mixedPrivateReview.test.js b/src/fleetNext/mixedPrivateReview.test.js
+new file mode 100644
+index 0000000..92e4af3
+--- /dev/null
++++ b/src/fleetNext/mixedPrivateReview.test.js
+@@ -0,0 +1,27 @@
++import test from 'node:test';import assert from 'node:assert/strict';
++import {createFleetNextBattle,playImmediateFleetCard,resolveFleetNextTurn,availableFleetTargets,validateFleetTurn} from './combat.js';
++import {HP_SYNC_RULESET} from './hpSynchronization.js';import {STANDALONE_COMBO_CARDS} from './standaloneComboCatalog.js';
++import {STANDALONE_COMBO_BY_ID} from './standaloneComboData.js';import {chargeElementalEnergy} from './elementalAbilities.js';import {supportModelIdFor} from './supportCatalog.js';import {card} from './rules.js';
++const roster=(w,n)=>['C02','C03'].slice(0,n).map((m,slot)=>({id:supportModelIdFor(m),instanceId:'combo-'+w+'-'+slot,slot,rarita:'Comune'}));
++function fixture(id,w='A',n=2,r=2){
++ let b=createFleetNextBattle({shipA:'N00',shipB:'C01',raritaA:'Comune',raritaB:'Comune',ruleset:HP_SYNC_RULESET,robotExpansionReview:true,robotEnergyReview:true,robotAttackOverhaul:true,robotIndependentHits:true,newGeneratorCombat:true,strategicNoDeterioration:true,mode:'pvp',supportRosterA:roster('A',w==='A'?r:n),supportRosterB:roster('B',w==='A'?n:r),deckA:[],deckB:[],seed:61230});
++ for(const s of Object.values(b.sides)){s.hand=[];s.deck=[];s.energyPile=[];s.elementalCharges={};s.generatorReadyAtTurn=999;s.ships[0].hp=s.ships[0].maxHp=10000;for(const e of s.escorts){e.hp=e.maxHp=10000;e.skill={requires:[],action:'none'};e.supportSkillId=null;e.supportSkillIds=[];}}
++ if(w==='B'){const q=resolveFleetNextTurn(b,'A',{cards:[],pass:true},b.turnStartedAtMs+100);assert.ok(q.ok,q.reason);b=q.battle;}
++ b.sides[w].hand=[id];return b;
++}
++const order=(b,w)=>{const t=availableFleetTargets(b.sides[w==='A'?'B':'A'],b.ply).find(t=>!t.blocked&&['escort','part'].includes(t.kind));return {targetKind:t.kind,targetId:t.id};};
++const emit=(b,w,id)=>playImmediateFleetCard(b,w,b.sides[w].hand.indexOf(id),order(b,w),b.turnStartedAtMs+100);
++const combo=(r,id)=>r.events.find(e=>e.kind==='weapon-designed-shot'&&e.cardId===id&&e.standaloneCombo);
++const hp=b=>Object.values(b.sides).map(s=>[s.ships[0].hp,...s.escorts.map(x=>x.hp)]);
++const charge=(b,w,c,n)=>{for(let i=0;i<n;i++)assert.ok(chargeElementalEnergy(b.sides[w],c.elementId,'energy-'+c.elementId,{allowAnyElement:true}));};
++test('nine mixed combos resolve through native one-card transactions, each side / 0,1,2 enemy guards; no fabricated contacts',()=>{
++ let scenarios=0,contacts=0;const failures=[];
++ for(const c of STANDALONE_COMBO_CARDS.filter(c=>Number(c.id.split('-').at(-1))>=4&&c.id.startsWith('standalone-combo-miste-')))for(const w of ['A','B'])for(const n of [0,1,2]){
++  try{const b=fixture(c.id,w,n);charge(b,w,c,c.expansionRecipe.placementEnergy);const oldHp=hp(b),q=emit(b,w,c.id);assert.ok(q.ok,q.reason);const e=combo(q,c.id);assert.ok(e,'no event');assert.equal(q.battle.sides[w].sequentialPlayed.filter(x=>x===c.id).length,1);assert.equal(q.battle.sides[w].machines.filter(x=>x.sourceCardId===c.id).length,1);assert.ok(!q.battle.sides[w].hand.includes(c.id));assert.equal(q.battle.sides[w].energyPile.length,0);assert.equal(e.actualDamage,e.impacts.reduce((sum,h)=>sum+h.actualDamage,0));assert.equal(e.impacts.length,e.hitCount);assert.ok(e.contributions.every(z=>z.role==='prepare'?!z.contacts:z.role==='attack'?z.contacts?.length:true));assert.ok(e.impacts.every(x=>x.targetKind===(n?'escort':'part')&&x.nominalDamage>0&&x.projectileEmitted));assert.ok(e.impacts.every(x=>x.elementId===STANDALONE_COMBO_BY_ID[c.id].beats.find(z=>z.contributor===x.contributor).elementId));assert.ok(new Set(e.contributions.map(x=>x.contributor)).size===e.contributions.length,'duplicate contributor');assert.ok(e.impacts.length>0);const post=hp(q.battle);const k=w==='A'?1:0;assert.equal(oldHp[k].reduce((a,v,i)=>a+v-post[k][i],0),e.actualDamage,'native HP discrepancy');let next=q.battle;for(let i=0;i<2;i++){const f=resolveFleetNextTurn(next,next.turn,{cards:[],pass:true},next.turnStartedAtMs+100);assert.ok(f.ok,f.reason);assert.ok(!combo(f,c.id),'repeated same card');next=f.battle;}assert.ok(!next.sides[w].machines.some(x=>x.sourceCardId===c.id));scenarios++;contacts+=e.impacts.length;
++  }catch(e){failures.push([c.id,w,n,e.message]);}
++ }
++ console.log({scenarios,contacts,failures:failures.slice(0,30)});assert.equal(failures.length,0);assert.equal(scenarios,54);
++});
++
++test('new defensive combo does not stack shields',()=>{let id='standalone-combo-miste-07';for(let prior of [0,16,40]){let b=fixture(id,'A',2);charge(b,'A',card(id),1);let ally=b.sides.A.escorts[0];ally.hp=5000;if(prior)ally.robotExpansionShield={amount:prior,untilPly:b.ply+2,cardId:'old'};let res=emit(b,'A',id),event=combo(res,id);assert.ok(res.ok,res.reason);let shield=event.contributions.find(c=>c.role==='shield');assert.equal(shield.resultingShield,Math.max(28,prior));assert.equal(shield.actualShield,Math.max(28-prior,0));assert.equal(event.impacts.length,1);}});
++test('Crosta Ardente has conditional second contact after threshold',()=>{let id='standalone-combo-miste-06';let b=fixture(id,'A',0);b.sides.B.ships[0].hp=5020;let r=emit(b,'A',id);assert.ok(r.ok,r.reason);let e=combo(r,id);assert.equal(e.impacts.length,2);});
+diff --git a/src/fleetNext/oldStandalonePrivateReview.test.js b/src/fleetNext/oldStandalonePrivateReview.test.js
+new file mode 100644
+index 0000000..fa909b6
+--- /dev/null
++++ b/src/fleetNext/oldStandalonePrivateReview.test.js
+@@ -0,0 +1,58 @@
++import test from 'node:test';import assert from 'node:assert/strict';
++import {createFleetNextBattle,playImmediateFleetCard,resolveFleetNextTurn,availableFleetTargets,validateFleetTurn} from './combat.js';
++import {HP_SYNC_RULESET} from './hpSynchronization.js';import {STANDALONE_COMBO_CARDS} from './standaloneComboCatalog.js';
++import {STANDALONE_COMBO_BY_ID} from './standaloneComboData.js';import {chargeElementalEnergy} from './elementalAbilities.js';import {supportModelIdFor} from './supportCatalog.js';import {card} from './rules.js';
++const roster=(w,n)=>['C02','C03'].slice(0,n).map((m,slot)=>({id:supportModelIdFor(m),instanceId:'combo-'+w+'-'+slot,slot,rarita:'Comune'}));
++function fixture(id,w='A',n=2,r=2){
++ let b=createFleetNextBattle({shipA:'N00',shipB:'C01',raritaA:'Comune',raritaB:'Comune',ruleset:HP_SYNC_RULESET,robotExpansionReview:true,robotEnergyReview:true,robotAttackOverhaul:true,robotIndependentHits:true,newGeneratorCombat:true,strategicNoDeterioration:true,mode:'pvp',supportRosterA:roster('A',w==='A'?r:n),supportRosterB:roster('B',w==='A'?n:r),deckA:[],deckB:[],seed:61230});
++ for(const s of Object.values(b.sides)){s.hand=[];s.deck=[];s.energyPile=[];s.elementalCharges={};s.generatorReadyAtTurn=999;s.ships[0].hp=s.ships[0].maxHp=10000;for(const e of s.escorts){e.hp=e.maxHp=10000;e.skill={requires:[],action:'none'};e.supportSkillId=null;e.supportSkillIds=[];}}
++ if(w==='B'){const q=resolveFleetNextTurn(b,'A',{cards:[],pass:true},b.turnStartedAtMs+100);assert.ok(q.ok,q.reason);b=q.battle;}
++ b.sides[w].hand=[id];return b;
++}
++const order=(b,w)=>{const t=availableFleetTargets(b.sides[w==='A'?'B':'A'],b.ply).find(t=>!t.blocked&&['escort','part'].includes(t.kind));return {targetKind:t.kind,targetId:t.id};};
++const emit=(b,w,id)=>playImmediateFleetCard(b,w,b.sides[w].hand.indexOf(id),order(b,w),b.turnStartedAtMs+100);
++const combo=(r,id)=>r.events.find(e=>e.kind==='weapon-designed-shot'&&e.cardId===id&&e.standaloneCombo);
++const hp=b=>Object.values(b.sides).map(s=>[s.ships[0].hp,...s.escorts.map(x=>x.hp)]);
++const charge=(b,w,c,n)=>{for(let i=0;i<n;i++)assert.ok(chargeElementalEnergy(b.sides[w],c.elementId,'energy-'+c.elementId,{allowAnyElement:true}));};
++test('all 53 standalone combos resolve through native one-card transactions, each side / 0,1,2 enemy guards; no fabricated contacts',()=>{
++ let scenarios=0,contacts=0;const failures=[];
++ for(const c of STANDALONE_COMBO_CARDS.filter(c=>!(c.id.startsWith('standalone-combo-miste-')&&Number(c.id.split('-').at(-1))>=4)))for(const w of ['A','B'])for(const n of [0,1,2]){
++  try{const b=fixture(c.id,w,n);charge(b,w,c,c.expansionRecipe.placementEnergy);const oldHp=hp(b),q=emit(b,w,c.id);assert.ok(q.ok,q.reason);const e=combo(q,c.id);assert.ok(e,'no event');assert.equal(q.battle.sides[w].sequentialPlayed.filter(x=>x===c.id).length,1);assert.equal(q.battle.sides[w].machines.filter(x=>x.sourceCardId===c.id).length,1);assert.ok(!q.battle.sides[w].hand.includes(c.id));assert.equal(q.battle.sides[w].energyPile.length,0);assert.equal(e.actualDamage,e.impacts.reduce((sum,h)=>sum+h.actualDamage,0));assert.equal(e.impacts.length,e.hitCount);assert.ok(e.contributions.every(z=>z.role==='prepare'?!z.contacts:z.role==='attack'?z.contacts?.length:true));assert.ok(e.impacts.every(x=>x.targetKind===(n?'escort':'part')&&x.nominalDamage>0&&x.projectileEmitted));assert.ok(e.impacts.every(x=>x.elementId===c.elementId),'Mixed final damage element mismatch');assert.ok(new Set(e.contributions.map(x=>x.contributor)).size===e.contributions.length,'duplicate contributor');assert.ok(e.impacts.length>0);const post=hp(q.battle);const k=w==='A'?1:0;assert.equal(oldHp[k].reduce((a,v,i)=>a+v-post[k][i],0),e.actualDamage,'native HP discrepancy');let next=q.battle;for(let i=0;i<2;i++){const f=resolveFleetNextTurn(next,next.turn,{cards:[],pass:true},next.turnStartedAtMs+100);assert.ok(f.ok,f.reason);assert.ok(!combo(f,c.id),'repeated same card');next=f.battle;}assert.ok(!next.sides[w].machines.some(x=>x.sourceCardId===c.id));scenarios++;contacts+=e.impacts.length;
++  }catch(e){failures.push([c.id,w,n,e.message]);}
++ }
++ console.log({scenarios,contacts,failures:failures.slice(0,30)});assert.equal(failures.length,0);assert.equal(scenarios,318);
++});
++test('four-robot volcano has three harmless prep beats and exactly one damage contact',()=>{const id='standalone-combo-fuoco-05',b=fixture(id);charge(b,'A',card(id),2);const q=emit(b,'A',id),e=combo(q,id);assert.ok(q.ok,q.reason);assert.deepEqual(e.contributions.map(x=>x.role),['prepare','prepare','prepare','attack']);assert.deepEqual(e.impacts.map(x=>x.nominalDamage),[155]);});
++test('cold two-charge Combo: one common cannot activate; two commons or one rare pay in three or two ordinary plays',()=>{
++ const id='standalone-combo-fuoco-05';for(const ids of [['energy-plasma'],['energy-plasma','energy-plasma'],['energy-plasma-r']]){
++  let b=fixture(id);b.sides.A.hand=[...ids,id];for(let i=0;i<ids.length;i++){const q=playImmediateFleetCard(b,'A',0,{},b.turnStartedAtMs+100);assert.ok(q.ok,q.reason);b=q.battle;}
++  const old=JSON.stringify(b.sides.A),r=emit(b,'A',id);
++  if(ids.length===1&&ids[0]==='energy-plasma'){assert.equal(r.ok,false);assert.equal(JSON.stringify(r.battle.sides.A),old);assert.ok(!combo(r,id));continue;}
++  assert.ok(r.ok,r.reason);assert.ok(combo(r,id));assert.equal(r.battle.sides.A.sequentialPlayed.length,ids.length+1);assert.equal(r.battle.sides.A.energyPile.length,0);const spent=r.events.find(e=>e.kind==='robot-expansion-cost'&&e.cardId===id);assert.equal(spent.energyContributions.reduce((n,x)=>n+x.consumed,0),2);assert.equal(spent.energyContributions.length,ids.length);
++ }
++});
++import {activateElementalCounter} from './counterElementalEffects.js';
++function installCounter(b,w,id){const side=b.sides[w],entry={id,source:id};side.defenses.push(entry);activateElementalCounter(b,w,entry,card(id).effectSpec,{},[],(x,who,kind,text,detail)=>({who,kind,text,...detail}));}
++test('D04 and D25 respect actual standalone hits without treating setup as a legacy combination',()=>{
++ for(const id of ['standalone-combo-fuoco-05','standalone-combo-fuoco-01']){
++  const b=fixture(id,'A',0);charge(b,'A',card(id),card(id).expansionRecipe.placementEnergy);
++  const base=emit(b,'A',id);assert.ok(base.ok,base.reason);const a=combo(base,id);
++  for(const counter of ['counter-d04-e','counter-d25-e']){
++   const x=structuredClone(b);installCounter(x,'B',counter);const q=emit(x,'A',id);assert.ok(q.ok,q.reason);const e=combo(q,id);assert.ok(e);
++   if(counter.includes('d25')||id.endsWith('05'))assert.deepEqual(e.impacts.map(p=>p.actualDamage),a.impacts.map(p=>p.actualDamage));
++   else{assert.equal(e.impacts[0].actualDamage,a.impacts[0].actualDamage);assert.ok(e.impacts[1].actualDamage<a.impacts[1].actualDamage);}
++  }
++ }
++});
++test('D23 heals once per played standalone card, not per contributor or hit',()=>{
++ for(const id of ['standalone-combo-fuoco-05','standalone-combo-fulmine-05']){
++  const b=fixture(id,'A',0);charge(b,'A',card(id),card(id).expansionRecipe.placementEnergy);b.sides.B.ships[0].hp=5000;installCounter(b,'B','counter-d23-l');const q=emit(b,'A',id);assert.ok(q.ok,q.reason);const heals=q.events.filter(e=>e.family==='D23'&&e.healedUnits);assert.equal(heals.length,1,JSON.stringify(q.events));assert.equal(heals[0].healedUnits.filter(u=>u.kind==='part').length,1);
++ }
++});
++import {stageRemainderEntry} from '../overhaul/counterRemainderRules.js';
++test('standalone invalid target, full locked slots and T14 pre-launch interruption do not emit any combo impacts',()=>{
++ const id='standalone-combo-fuoco-05';const b=fixture(id,'A',2);charge(b,'A',card(id),2);
++ const invalid=playImmediateFleetCard(b,'A',0,{targetKind:'part',targetId:'weapons'},b.turnStartedAtMs+100);assert.equal(invalid.ok,false);assert.equal(invalid.battle.sides.A.hand[0],id);assert.ok(!combo(invalid,id));
++ const locked=structuredClone(b);locked.sides.A.weaponSlotLocks={0:locked.ply+2,1:locked.ply+2};const l=emit(locked,'A',id);assert.equal(l.ok,false);assert.ok(!combo(l,id));assert.equal(l.battle.sides.A.energyPile.length,2);
++ for(const c of ['counter-t14-c','counter-t14-l']){const q=structuredClone(b);q.sides.B.defenses.push(stageRemainderEntry(c,c,'B',q.ply-1));const r=emit(q,'A',id);assert.ok(r.ok,r.reason);assert.ok(r.events.some(e=>e.family==='T14'&&e.action==='robot-lock'),JSON.stringify(r.events));assert.ok(!combo(r,id));assert.deepEqual(hp(r.battle),hp(q));assert.equal(r.battle.sides.A.sequentialPlayed.filter(x=>x===id).length,1);assert.equal(r.battle.sides.A.energyPile.length,0);}
++});
+diff --git a/src/fleetNext/pairedComboAcquisition.js b/src/fleetNext/pairedComboAcquisition.js
+new file mode 100644
+index 0000000..faa861f
+--- /dev/null
++++ b/src/fleetNext/pairedComboAcquisition.js
+@@ -0,0 +1,49 @@
++import {ROBOT_COMBO_BY_ID,ROBOT_COMBO_BY_PAIR,ROBOT_COMBO_PAIRS} from './robotComboCards.js';
++import {STANDALONE_COMBO_BY_ID,STANDALONE_COMBO_ROWS} from './standaloneComboData.js';
++import {SHIP_RARITIES} from './shipRarity.js';
++
++// Dedicated discoverable packs only, approved 2 January. A combined card's
++// printed element is not its acquisition shop: use the whole pair or group.
++export const PAIRED_COMBO_ACQUISITION='dedicated-packs';
++export function dedicatedComboInfo(id){
++ const c=ROBOT_COMBO_BY_ID[id];
++ if(c){const pair=ROBOT_COMBO_BY_PAIR[c.comboPairId],elements=new Set(pair.cards.map(x=>x.elementId));
++  return {type:'combinata',rarity:pair.rarity,shopElement:elements.size===1?[...elements][0]:null,pairId:pair.id};}
++ const standalone=STANDALONE_COMBO_BY_ID[id];
++ if(standalone)return {type:'combo',rarity:standalone.rarity,shopElement:standalone.group==='miste'?null:standalone.elementId};
++ return null;
++}
++export function pairedComboAcquisition(id){
++ const info=dedicatedComboInfo(id);if(!info)return null;
++ return {...info,kind:'dedicated-pack',available:true,pack:false,pairMarket:false};
++}
++const entries=SHIP_RARITIES.flatMap(rarity=>['combo','combinata'].map(type=>({
++ id:'shop-pack-'+type+'-'+rarity.toLowerCase(),rarity,type,kind:'dedicated',minShopRarity:rarity,
++ slots:Object.freeze(Array(type==='combinata'?2:1).fill(rarity)),count:type==='combinata'?2:1,dailyLimit:null
++})));
++export const DEDICATED_COMBO_PACKS=Object.freeze(entries.map(Object.freeze));
++export const dedicatedPackDefinition=id=>DEDICATED_COMBO_PACKS.find(p=>p.id===id)||null;
++export function dedicatedPackGroups(pack,market){
++ if(!pack||pack.kind!=='dedicated'||market&&!market.element)return [];
++ const shop=market?.element??null;
++ if(pack.type==='combo')return STANDALONE_COMBO_ROWS.filter(c=>c.rarity===pack.rarity&&dedicatedComboInfo(c.id).shopElement===shop).map(c=>[c.id]);
++ return ROBOT_COMBO_PAIRS.filter(p=>p.rarity===pack.rarity&&dedicatedComboInfo(p.cards[0].id).shopElement===shop).map(p=>p.cards.map(c=>c.id));
++}
++export function dedicatedPackContentsValid(id,ids){
++ const pack=dedicatedPackDefinition(id);
++ if(!pack||!Array.isArray(ids)||ids.length!==pack.count)return false;
++ const info=ids.map(dedicatedComboInfo);
++ return info.every(c=>c&&c.rarity===pack.rarity&&c.type===pack.type)&&
++  (pack.type==='combo'||ids[0]!==ids[1]&&info[0].pairId===info[1].pairId);
++}
++// Author-approved price: proportional to the five-card targeted packs recorded in
++// the approved economy note, sections 30 and 31. Independent from old runtime
++// price conversion, since normal and elemental credits are separate currencies.
++const targetedHome={Comune:10000,Rara:20000,Epica:25000,Leggendaria:30000};
++const targetedElement={Comune:50,Rara:100,Epica:200,Leggendaria:300};
++export function dedicatedPackPrice(pack,market){
++ return (market?targetedElement:targetedHome)[pack.rarity]*pack.count/5;
++}
++export function dedicatedPacksForShop(market){
++ return DEDICATED_COMBO_PACKS.filter(p=>dedicatedPackGroups(p,market).length).map(p=>({...p,price:dedicatedPackPrice(p,market)}));
++}
+diff --git a/src/fleetNext/robotComboApprovedPrints.json b/src/fleetNext/robotComboApprovedPrints.json
+new file mode 100644
+index 0000000..21abffa
+--- /dev/null
++++ b/src/fleetNext/robotComboApprovedPrints.json
+@@ -0,0 +1,662 @@
++[
++  {
++    "id": "s01",
++    "name": "Mare Elettrico",
++    "nameEn": "Electrified Seawater",
++    "oldName": "Mare Elettrico",
++    "mode": "synergy",
++    "rarity": "Epica",
++    "cost": 0,
++    "costElement": null,
++    "cards": [
++      {
++        "id": "robot-combo-s01-a",
++        "nome": "Propulsore di Marea",
++        "name": "Tidewater Propulsor",
++        "elementId": "refrigerant",
++        "soloDamage": 48,
++        "attackIt": "Getto di Marea",
++        "attackEn": "Tidalcrest Jet"
++      },
++      {
++        "id": "robot-combo-s01-b",
++        "nome": "Emettitore a Scintilla",
++        "name": "Spark Arc Emitter",
++        "elementId": "ionic",
++        "soloDamage": 52,
++        "attackIt": "Scintilla ad Arco",
++        "attackEn": "Arcpoint Discharge"
++      }
++    ],
++    "descriptionIt": "Infligge 30 HP extra a ogni macchina nemica viva.",
++    "descriptionEn": "Extra 30 HP to each living enemy Mother and Support.",
++    "atk": null
++  },
++  {
++    "id": "s02",
++    "name": "Tornado di Braci",
++    "nameEn": "Emberwind Tornado",
++    "oldName": "Vortice Infernale",
++    "mode": "synergy",
++    "rarity": "Epica",
++    "cost": 0,
++    "costElement": null,
++    "cards": [
++      {
++        "id": "robot-combo-s02-a",
++        "nome": "Spirale di Brace",
++        "name": "Ember Helix Projector",
++        "elementId": "plasma",
++        "soloDamage": 48,
++        "attackIt": "Vortice di Brace",
++        "attackEn": "Coiled Ember Burst"
++      },
++      {
++        "id": "robot-combo-s02-b",
++        "nome": "Turbina a Spirale",
++        "name": "Spiral Gust Turbine",
++        "elementId": "aerial",
++        "soloDamage": 48,
++        "attackIt": "Raffica Elicoidale",
++        "attackEn": "Helical Gust"
++      }
++    ],
++    "descriptionIt": "Infligge 24 HP extra al bersaglio. Se fa danno: 18 HP per 2 turni nemici.",
++    "descriptionEn": "Extra 24 HP to target. If damage: 18 HP on its next 2 enemy turns.",
++    "atk": null
++  },
++  {
++    "id": "s03",
++    "name": "Gabbia di Brina",
++    "nameEn": "Frostweave Cage",
++    "oldName": "Prigione Cristallina",
++    "mode": "synergy",
++    "rarity": "Epica",
++    "cost": 0,
++    "costElement": null,
++    "cards": [
++      {
++        "id": "robot-combo-s03-a",
++        "nome": "Iniettore di Resina Acquosa",
++        "name": "Aqueous Resin Injector",
++        "elementId": "refrigerant",
++        "soloDamage": 50,
++        "attackIt": "Getto Resinoso",
++        "attackEn": "Resinous Jet"
++      },
++      {
++        "id": "robot-combo-s03-b",
++        "nome": "Reticolo di Ghiaccio",
++        "name": "Ice Lattice Unit",
++        "elementId": "cryogenic",
++        "soloDamage": 48,
++        "attackIt": "Reticolo di Cristalli",
++        "attackEn": "Crystalline Mesh Shot"
++      }
++    ],
++    "descriptionIt": "Infligge 25 HP extra. Se fa danno, blocca il primo slot Robot Attack disponibile per il prossimo turno nemico.",
++    "descriptionEn": "Extra 25 HP. If actual damage: lock first available enemy Robot Attack slot for next enemy turn.",
++    "atk": null
++  },
++  {
++    "id": "s04",
++    "name": "Scudo di Basalto e Lega",
++    "nameEn": "Basalt-Alloy Guard",
++    "oldName": "Scudo Tellurico",
++    "mode": "synergy",
++    "rarity": "Epica",
++    "cost": 0,
++    "costElement": null,
++    "cards": [
++      {
++        "id": "robot-combo-s04-a",
++        "nome": "Pulsatore di Basalto",
++        "name": "Basalt Pulsator",
++        "elementId": "mineral",
++        "soloDamage": 50,
++        "attackIt": "Impulso di Basalto",
++        "attackEn": "Basalt Shock Pulse"
++      },
++      {
++        "id": "robot-combo-s04-b",
++        "nome": "Bastione di Lega",
++        "name": "Alloy-Plate Bastion",
++        "elementId": "metallic",
++        "soloDamage": 52,
++        "attackIt": "Colpo di Lega",
++        "attackEn": "Plate Alloy Impact"
++      }
++    ],
++    "descriptionIt": "Infligge 25 HP extra; scudo di 40 HP all’alleata viva più ferita in proporzione, fino al prossimo turno proprio.",
++    "descriptionEn": "Extra 25 HP. Then on actual damage: 40 HP shield to most injured living ally until next own turn.",
++    "atk": null
++  },
++  {
++    "id": "s05",
++    "name": "Triplice Fronte Gelido",
++    "nameEn": "Threefold Frostfront",
++    "oldName": "Bufera Artica",
++    "mode": "synergy",
++    "rarity": "Epica",
++    "cost": 0,
++    "costElement": null,
++    "cards": [
++      {
++        "id": "robot-combo-s05-a",
++        "nome": "Dardiera di Cristalli",
++        "name": "Crystal Dart Rack",
++        "elementId": "cryogenic",
++        "soloDamage": 48,
++        "attackIt": "Raffica di Cristalli",
++        "attackEn": "Crystal Dart Burst"
++      },
++      {
++        "id": "robot-combo-s05-b",
++        "nome": "Soffiatore di Brina",
++        "name": "White Gust Blower",
++        "elementId": "aerial",
++        "soloDamage": 50,
++        "attackIt": "Raffica Bianca",
++        "attackEn": "Pale Windblast"
++      }
++    ],
++    "descriptionIt": "Infligge 3 impatti extra da 18 HP distribuiti sui nemici vivi.",
++    "descriptionEn": "Three extra 18 HP hits distributed among living enemy Mother and Supports.",
++    "atk": null
++  },
++  {
++    "id": "s06",
++    "name": "Sciame Fantasma",
++    "nameEn": "Phantom Swarm",
++    "oldName": "Sciame Fantasma",
++    "mode": "synergy",
++    "rarity": "Leggendaria",
++    "cost": 2,
++    "costElement": "metallic",
++    "cards": [
++      {
++        "id": "robot-combo-s06-a",
++        "nome": "Velario Spettrale",
++        "name": "Spectral Canopy Unit",
++        "elementId": "void",
++        "soloDamage": 76,
++        "attackIt": "Onda Velata",
++        "attackEn": "Veiled Shockwave"
++      },
++      {
++        "id": "robot-combo-s06-b",
++        "nome": "Dispersore di Lamine",
++        "name": "Metal Flake Disperser",
++        "elementId": "metallic",
++        "soloDamage": 80,
++        "attackIt": "Raffica di Lamine",
++        "attackEn": "Metal Flake Volley"
++      }
++    ],
++    "descriptionIt": "60 HP extra alla Madre nemica, ignorando la copertura dei Supporti. I Counter si applicano normalmente.",
++    "descriptionEn": "60 extra HP to enemy Mother, ignoring Support cover. Counters apply.",
++    "atk": null
++  },
++  {
++    "id": "s07",
++    "name": "Risveglio Magmatico",
++    "nameEn": "Magmatic Awakening",
++    "oldName": "Risveglio Magmatico",
++    "mode": "synergy",
++    "rarity": "Leggendaria",
++    "cost": 2,
++    "costElement": "mineral",
++    "cards": [
++      {
++        "id": "robot-combo-s07-a",
++        "nome": "Crogiolo di Brace",
++        "name": "Ember Crucible Unit",
++        "elementId": "plasma",
++        "soloDamage": 78,
++        "attackIt": "Fioritura di Braci",
++        "attackEn": "Ember Bloom Burst"
++      },
++      {
++        "id": "robot-combo-s07-b",
++        "nome": "Sollevatore di Basalto",
++        "name": "Basalt Raiser",
++        "elementId": "mineral",
++        "soloDamage": 82,
++        "attackIt": "Sollevamento Tellurico",
++        "attackEn": "Bedrock Uplift"
++      }
++    ],
++    "descriptionIt": "34 HP extra a Madre e Supporti nemici. Se colpiti e vivi: altri 20 HP al prossimo turno nemico.",
++    "descriptionEn": "34 extra HP to enemy Mother and Supports. Hit survivors: 20 HP next enemy turn.",
++    "atk": null
++  },
++  {
++    "id": "s08",
++    "name": "Rifrazione Abissale",
++    "nameEn": "Abyssal Refraction",
++    "oldName": "Rifrazione Abissale",
++    "mode": "synergy",
++    "rarity": "Leggendaria",
++    "cost": 2,
++    "costElement": "refrigerant",
++    "cards": [
++      {
++        "id": "robot-combo-s08-a",
++        "nome": "Prisma Rifrangente",
++        "name": "Refracting Prism Unit",
++        "elementId": "radiant",
++        "soloDamage": 78,
++        "attackIt": "Lampo Rifratto",
++        "attackEn": "Refracted Flare"
++      },
++      {
++        "id": "robot-combo-s08-b",
++        "nome": "Specchio di Marea",
++        "name": "Tide Mirror Unit",
++        "elementId": "refrigerant",
++        "soloDamage": 76,
++        "attackIt": "Riflesso di Marea",
++        "attackEn": "Tide Reflection"
++      }
++    ],
++    "descriptionIt": "3 impatti extra da 34 HP distribuiti tra i nemici vivi. Le difese valgono per ogni impatto.",
++    "descriptionEn": "Three extra 34 HP hits distributed among living enemy machines.",
++    "atk": null
++  },
++  {
++    "id": "s09",
++    "name": "Ciclone delle Orbite",
++    "nameEn": "Cyclone of Orbits",
++    "oldName": "Vortice Orbitale",
++    "mode": "synergy",
++    "rarity": "Leggendaria",
++    "cost": 1,
++    "costElement": "aerial",
++    "cards": [
++      {
++        "id": "robot-combo-s09-a",
++        "nome": "Attrattore Orbitale",
++        "name": "Orbital Attractor Unit",
++        "elementId": "gravity",
++        "soloDamage": 76,
++        "attackIt": "Trazione Orbitale",
++        "attackEn": "Orbital Traction"
++      },
++      {
++        "id": "robot-combo-s09-b",
++        "nome": "Turbina Ciclonica",
++        "name": "Cyclone Turbine Unit",
++        "elementId": "aerial",
++        "soloDamage": 80,
++        "attackIt": "Vortice di Turbina",
++        "attackEn": "Turbine Vortex"
++      }
++    ],
++    "descriptionIt": "76 HP extra concentrati sul bersaglio scelto.",
++    "descriptionEn": "76 extra HP to chosen legal target.",
++    "atk": null
++  },
++  {
++    "id": "s10",
++    "name": "Tempesta Crepuscolare",
++    "nameEn": "Twilight Storm",
++    "oldName": "Tempesta Crepuscolare",
++    "mode": "synergy",
++    "rarity": "Leggendaria",
++    "cost": 2,
++    "costElement": "void",
++    "cards": [
++      {
++        "id": "robot-combo-s10-a",
++        "nome": "Emettitore del Crepuscolo",
++        "name": "Twilight Arc Emitter",
++        "elementId": "ionic",
++        "soloDamage": 82,
++        "attackIt": "Saetta Crepuscolare",
++        "attackEn": "Twilight Arcstrike"
++      },
++      {
++        "id": "robot-combo-s10-b",
++        "nome": "Pulsatore di Penombra",
++        "name": "Penumbra Pulsator",
++        "elementId": "void",
++        "soloDamage": 76,
++        "attackIt": "Impulso di Penombra",
++        "attackEn": "Penumbra Burst"
++      }
++    ],
++    "descriptionIt": "55 HP extra. Se fa danno, sospende il primo Counter attivo scoperto per il prossimo turno nemico.",
++    "descriptionEn": "55 extra HP. If damage: suspend first active open Counter next enemy turn.",
++    "atk": null
++  },
++  {
++    "id": "b01",
++    "name": "Triplice Arco Magnetico",
++    "nameEn": "Threefold Magnetic Arc",
++    "oldName": "Tempesta Magnetica",
++    "mode": "symbiosis",
++    "rarity": "Epica",
++    "cost": 0,
++    "costElement": null,
++    "cards": [
++      {
++        "id": "robot-combo-b01-a",
++        "nome": "Anello Ferromagnetico",
++        "name": "Ferromagnetic Ring Unit",
++        "elementId": "metallic",
++        "soloDamage": 0,
++        "attackIt": "Triplice Arco Magnetico",
++        "attackEn": "Threefold Magnetic Arc"
++      },
++      {
++        "id": "robot-combo-b01-b",
++        "nome": "Anello a Ioni",
++        "name": "Ion Ring Unit",
++        "elementId": "ionic",
++        "soloDamage": 0,
++        "attackIt": "Triplice Arco Magnetico",
++        "attackEn": "Threefold Magnetic Arc"
++      }
++    ],
++    "descriptionIt": "Tre impatti da 46 HP, distribuiti fra Madre e Supporti nemici vivi.",
++    "descriptionEn": "Three 46 HP impacts distributed among living enemy Mother and Supports.",
++    "atk": "3 X 46 HP"
++  },
++  {
++    "id": "b02",
++    "name": "Cedimento della Crosta",
++    "nameEn": "Crustal Subsidence",
++    "oldName": "Collasso Tettonico",
++    "mode": "symbiosis",
++    "rarity": "Epica",
++    "cost": 0,
++    "costElement": null,
++    "cards": [
++      {
++        "id": "robot-combo-b02-a",
++        "nome": "Corona di Roccia",
++        "name": "Stone-Crown Automaton",
++        "elementId": "mineral",
++        "soloDamage": 0,
++        "attackIt": "Cedimento della Crosta",
++        "attackEn": "Crustal Subsidence"
++      },
++      {
++        "id": "robot-combo-b02-b",
++        "nome": "Corona Gravitazionale",
++        "name": "Gravity-Crown Automaton",
++        "elementId": "gravity",
++        "soloDamage": 0,
++        "attackIt": "Cedimento della Crosta",
++        "attackEn": "Crustal Subsidence"
++      }
++    ],
++    "descriptionIt": "Infligge 125 HP al bersaglio scelto.",
++    "descriptionEn": "125 HP to chosen legal target.",
++    "atk": "125 HP"
++  },
++  {
++    "id": "b03",
++    "name": "Frattura Caldo-Freddo",
++    "nameEn": "Heat-Frost Fracture",
++    "oldName": "Shock Termico",
++    "mode": "symbiosis",
++    "rarity": "Epica",
++    "cost": 0,
++    "costElement": null,
++    "cards": [
++      {
++        "id": "robot-combo-b03-a",
++        "nome": "Disgregatore di Lava",
++        "name": "Lava Disruptor Unit",
++        "elementId": "plasma",
++        "soloDamage": 0,
++        "attackIt": "Frattura Caldo-Freddo",
++        "attackEn": "Heat-Frost Fracture"
++      },
++      {
++        "id": "robot-combo-b03-b",
++        "nome": "Fratturatore di Gelo",
++        "name": "Frost Fracturer",
++        "elementId": "cryogenic",
++        "soloDamage": 0,
++        "attackIt": "Frattura Caldo-Freddo",
++        "attackEn": "Heat-Frost Fracture"
++      }
++    ],
++    "descriptionIt": "112 HP. Se fa danno, sospende il primo Counter attivo scoperto per il prossimo turno nemico.",
++    "descriptionEn": "112 HP. If damage: suspend first active open Counter next enemy turn.",
++    "atk": "112 HP"
++  },
++  {
++    "id": "b04",
++    "name": "Lame di Luce nel Vento",
++    "nameEn": "Windborne Light Blades",
++    "oldName": "Lama Aurora",
++    "mode": "symbiosis",
++    "rarity": "Epica",
++    "cost": 0,
++    "costElement": null,
++    "cards": [
++      {
++        "id": "robot-combo-b04-a",
++        "nome": "Intrecciatore di Raggi",
++        "name": "Ray Interlacer",
++        "elementId": "radiant",
++        "soloDamage": 0,
++        "attackIt": "Lame di Luce nel Vento",
++        "attackEn": "Windborne Light Blades"
++      },
++      {
++        "id": "robot-combo-b04-b",
++        "nome": "Intrecciatore di Raffiche",
++        "name": "Gust Interlacer",
++        "elementId": "aerial",
++        "soloDamage": 0,
++        "attackIt": "Lame di Luce nel Vento",
++        "attackEn": "Windborne Light Blades"
++      }
++    ],
++    "descriptionIt": "Tre impatti da 42 HP, distribuiti fra Madre e Supporti nemici vivi.",
++    "descriptionEn": "Three 42 HP impacts distributed among living enemy machines.",
++    "atk": "3 X 42 HP"
++  },
++  {
++    "id": "b05",
++    "name": "Marea Minerale",
++    "nameEn": "Mineral Tide",
++    "oldName": "Marea Minerale",
++    "mode": "symbiosis",
++    "rarity": "Epica",
++    "cost": 0,
++    "costElement": null,
++    "cards": [
++      {
++        "id": "robot-combo-b05-a",
++        "nome": "Canalizzatore Minerale",
++        "name": "Mineral Channeler",
++        "elementId": "mineral",
++        "soloDamage": 0,
++        "attackIt": "Marea Minerale",
++        "attackEn": "Mineral Tide"
++      },
++      {
++        "id": "robot-combo-b05-b",
++        "nome": "Convogliatore di Marea",
++        "name": "Tidal Flow Collector",
++        "elementId": "refrigerant",
++        "soloDamage": 0,
++        "attackIt": "Marea Minerale",
++        "attackEn": "Mineral Tide"
++      }
++    ],
++    "descriptionIt": "74 HP a ciascun Supporto nemico vivo. Se non ne resta nessuno, 74 HP alla Madre nemica.",
++    "descriptionEn": "74 HP to each living enemy Support; if none, 74 HP to enemy Mother.",
++    "atk": "74 HP"
++  },
++  {
++    "id": "b06",
++    "name": "Corona di Luce Eclissata",
++    "nameEn": "Eclipsed Light Crown",
++    "oldName": "Eclissi Assoluta",
++    "mode": "symbiosis",
++    "rarity": "Leggendaria",
++    "cost": 2,
++    "costElement": "void",
++    "cards": [
++      {
++        "id": "robot-combo-b06-a",
++        "nome": "Custode del Disco Solare",
++        "name": "Solar Disc Sentinel",
++        "elementId": "radiant",
++        "soloDamage": 0,
++        "attackIt": "Corona di Luce Eclissata",
++        "attackEn": "Eclipsed Light Crown"
++      },
++      {
++        "id": "robot-combo-b06-b",
++        "nome": "Custode del Disco Oscuro",
++        "name": "Dark Disc Sentinel",
++        "elementId": "void",
++        "soloDamage": 0,
++        "attackIt": "Corona di Luce Eclissata",
++        "attackEn": "Eclipsed Light Crown"
++      }
++    ],
++    "descriptionIt": "Se la coppia si attiva, sospende il primo Counter attivo scoperto solo per l’impatto.",
++    "descriptionEn": "Suspend first active open Counter for this impact only, if pair activates.",
++    "atk": "180 HP"
++  },
++  {
++    "id": "b07",
++    "name": "Prisma a Orbite Incrociate",
++    "nameEn": "Cross-Orbit Prism",
++    "oldName": "Prisma Orbitale",
++    "mode": "symbiosis",
++    "rarity": "Leggendaria",
++    "cost": 2,
++    "costElement": "gravity",
++    "cards": [
++      {
++        "id": "robot-combo-b07-a",
++        "nome": "Reticolo di Lenti",
++        "name": "Lens Lattice",
++        "elementId": "radiant",
++        "soloDamage": 0,
++        "attackIt": "Prisma a Orbite Incrociate",
++        "attackEn": "Cross-Orbit Prism"
++      },
++      {
++        "id": "robot-combo-b07-b",
++        "nome": "Reticolo di Orbite",
++        "name": "Orbit Lattice",
++        "elementId": "gravity",
++        "soloDamage": 0,
++        "attackIt": "Prisma a Orbite Incrociate",
++        "attackEn": "Cross-Orbit Prism"
++      }
++    ],
++    "descriptionIt": "Infligge 205 HP al bersaglio scelto.",
++    "descriptionEn": "205 HP to chosen legal target.",
++    "atk": "205 HP"
++  },
++  {
++    "id": "b08",
++    "name": "Sarcofago di Gelo e Lega",
++    "nameEn": "Frost-Alloy Vault",
++    "oldName": "Sarcofago Cristallino",
++    "mode": "symbiosis",
++    "rarity": "Leggendaria",
++    "cost": 1,
++    "costElement": "metallic",
++    "cards": [
++      {
++        "id": "robot-combo-b08-a",
++        "nome": "Cripta di Brina",
++        "name": "Frost Vault Unit",
++        "elementId": "cryogenic",
++        "soloDamage": 0,
++        "attackIt": "Sarcofago di Gelo e Lega",
++        "attackEn": "Frost-Alloy Vault"
++      },
++      {
++        "id": "robot-combo-b08-b",
++        "nome": "Cripta di Lega",
++        "name": "Alloy Vault Unit",
++        "elementId": "metallic",
++        "soloDamage": 0,
++        "attackIt": "Sarcofago di Gelo e Lega",
++        "attackEn": "Frost-Alloy Vault"
++      }
++    ],
++    "descriptionIt": "Solo contro un Supporto nemico vivo. Se fa danno, sospende il suo passivo fino a fine del prossimo turno nemico.",
++    "descriptionEn": "155 HP to chosen living Support. If damage: passive disabled until end of next enemy turn.",
++    "atk": "155 HP"
++  },
++  {
++    "id": "b09",
++    "name": "Fusione Solare e Ionica",
++    "nameEn": "Solar-Ionic Fusion",
++    "oldName": "Nucleo Solare",
++    "mode": "symbiosis",
++    "rarity": "Leggendaria",
++    "cost": 2,
++    "costElement": "ionic",
++    "cards": [
++      {
++        "id": "robot-combo-b09-a",
++        "nome": "Reattore di Brace Solare",
++        "name": "Solar Ember Reactor",
++        "elementId": "plasma",
++        "soloDamage": 0,
++        "attackIt": "Fusione Solare e Ionica",
++        "attackEn": "Solar-Ionic Fusion"
++      },
++      {
++        "id": "robot-combo-b09-b",
++        "nome": "Reattore di Tensione",
++        "name": "Voltage Reactor Unit",
++        "elementId": "ionic",
++        "soloDamage": 0,
++        "attackIt": "Fusione Solare e Ionica",
++        "attackEn": "Solar-Ionic Fusion"
++      }
++    ],
++    "descriptionIt": "185 HP alla Madre nemica. Si applicano normalmente la copertura dei Supporti e i Counter.",
++    "descriptionEn": "185 HP to enemy Mother. Ordinary cover and Counters apply.",
++    "atk": "185 HP"
++  },
++  {
++    "id": "b10",
++    "name": "Voragine della Penombra",
++    "nameEn": "Penumbra Sink",
++    "oldName": "Singolarità Oscura",
++    "mode": "symbiosis",
++    "rarity": "Leggendaria",
++    "cost": 2,
++    "costElement": "gravity",
++    "cards": [
++      {
++        "id": "robot-combo-b10-a",
++        "nome": "Portale di Penombra",
++        "name": "Penumbra Gate Unit",
++        "elementId": "void",
++        "soloDamage": 0,
++        "attackIt": "Voragine della Penombra",
++        "attackEn": "Penumbra Sink"
++      },
++      {
++        "id": "robot-combo-b10-b",
++        "nome": "Portale di Compressione",
++        "name": "Compression Gate Unit",
++        "elementId": "gravity",
++        "soloDamage": 0,
++        "attackIt": "Voragine della Penombra",
++        "attackEn": "Penumbra Sink"
++      }
++    ],
++    "descriptionIt": "170 HP al bersaglio scelto. Se fa danno, scarta fino a 2 carte Energia nemiche e le loro cariche.",
++    "descriptionEn": "170 HP. If damage: discard up to two enemy physical Energy cards and charges.",
++    "atk": "170 HP"
++  }
++]
+\ No newline at end of file
+diff --git a/src/mixedComboDirection.js b/src/mixedComboDirection.js
+new file mode 100644
+index 0000000..e532467
+--- /dev/null
++++ b/src/mixedComboDirection.js
+@@ -0,0 +1,29 @@
++// Calibrated against the actual authored transparent flight images.
++// Angles are in image coordinates, clockwise from right. Head is the leading
++// visible point in normalized texture coordinates; symmetric fields stay upright.
++const deg=x=>x*Math.PI/180;
++const asset=(degrees,headX=.5,headY=.5,worldAligned=false)=>Object.freeze({nativeHeading:deg(degrees),headX,headY,worldAligned});
++export const MIXED_FLIGHT_CALIBRATION=Object.freeze({
++ 'acqua-01':asset(0,.92,.52), 'acqua-05':asset(0,.88,.53), 'acqua-09':asset(0,.89,.34),
++ 'fulmine-arc':asset(72,.64,.91),
++ 'fuoco-02':asset(90,.52,.87), 'fuoco-07':asset(-66,.80,.14),'fuoco-08':asset(180,.10,.53),
++ 'ghiaccio-06':asset(-45,.94,.06),'ghiaccio-08':asset(-17,.91,.14),
++ 'gravita-05':asset(0,.5,.5,true),'gravita-06':asset(0,.5,.5,true),
++ 'luce-09':asset(36,.94,.86),
++ 'metallo-02':asset(0,.88,.46),'metallo-07':asset(0,.92,.50),
++ 'ombra-04':asset(164,.14,.67),
++ 'terra-02':asset(39,.89,.83),'terra-04':asset(-37,.96,.08),'terra-05':asset(-48,.79,.13),
++ 'vento-03':asset(-45,.94,.07),'vento-06':asset(180,.08,.53),'vento-09':asset(0,.86,.51)
++});
++export const isNewMixedCombo=row=>row?.group==='miste'&&row.index>=4&&row.index<=12;
++export function mixedDirectedRoute(p,to){
++ const dx=to.x-p.x,dy=to.y-p.y,d=Math.hypot(dx,dy),ux=d>.001?dx/d:0,uy=d>.001?dy/d:0;
++ // Start from the side of the projected machine facing the *actual* recipient;
++ // friendly shield moves backwards if necessary, preparation is lateral.
++ const edge=Math.min((p.width||100)*.29,d*.35);
++ return {from:{x:p.x+ux*edge,y:p.y+uy*edge},to,heading:Math.atan2(dy,dx),ux,uy};
++}
++export function mixedFlightTransform(visual,heading){
++ const a=MIXED_FLIGHT_CALIBRATION[visual];if(!a)return null;
++ return {...a,rotation:a.worldAligned?0:heading-a.nativeHeading};
++}
+diff --git a/src/mixedComboDirection.test.js b/src/mixedComboDirection.test.js
+new file mode 100644
+index 0000000..4b363d0
+--- /dev/null
++++ b/src/mixedComboDirection.test.js
+@@ -0,0 +1,22 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {MIXED_FLIGHT_CALIBRATION,mixedFlightTransform,mixedDirectedRoute,isNewMixedCombo} from './mixedComboDirection.js';
++import {STANDALONE_COMBO_ROWS} from './fleetNext/standaloneComboData.js';
++test('all 21 mixed rasters have individually calibrated axis; 126 direction cases',()=>{
++ const rows=STANDALONE_COMBO_ROWS.filter(isNewMixedCombo),keys=new Set(rows.flatMap(r=>r.beats.map(b=>b.visual)));assert.equal(rows.length,9);assert.equal(keys.size,21);
++ for(const key of keys)for(const theta of [-Math.PI/2,Math.PI/2,Math.PI/4,-2.1,0,Math.PI]){
++   const f=mixedFlightTransform(key,theta);assert.ok(f,key);assert.ok(f.headX>=0&&f.headX<=1&&f.headY>=0&&f.headY<=1);
++   if(!f.worldAligned)assert.ok(Math.abs(Math.cos(f.nativeHeading+f.rotation-theta)-1)<1e-10,key);
++   else assert.equal(f.rotation,0);
++ }
++ assert.equal(Object.keys(MIXED_FLIGHT_CALIBRATION).length,21);
++});
++test('launch reaches actual recipient, correct emitter side for up, down, friendly and transfer',()=>{
++ for(const [p,to] of [[{x:150,y:406,width:108},{x:75,y:160}],[{x:300,y:278,width:108},{x:75,y:490}],[{x:300,y:406,width:108},{x:75,y:490}],[{x:121,y:406,width:108},{x:225,y:406}]]){
++  const r=mixedDirectedRoute(p,to),dist=Math.hypot(to.x-p.x,to.y-p.y);assert.ok((r.from.x-p.x)*r.ux+(r.from.y-p.y)*r.uy>=0);
++  assert.ok(Math.hypot(to.x-r.from.x,to.y-r.from.y)<dist);
++  assert.ok(Math.abs((to.x-r.from.x)*r.uy-(to.y-r.from.y)*r.ux)<1e-9);
++  assert.equal(r.to,to);
++ }
++});
++test('prior 53 rows remain outside new direction override',()=>{assert.equal(STANDALONE_COMBO_ROWS.filter(r=>!isNewMixedCombo(r)).length,53);});
+diff --git a/src/newComboAssetRoot.js b/src/newComboAssetRoot.js
+new file mode 100644
+index 0000000..a9842ab
+--- /dev/null
++++ b/src/newComboAssetRoot.js
+@@ -0,0 +1,3 @@
++// Independent immutable media package for the new 49 cards. No change to old 53 paths.
++const local=(import.meta.env?.BASE_URL||'/').replace(/\/?$/,'/')+'assets/robot-combo-new/';
++export const newComboAsset=file=>(import.meta.env?.VITE_NEW_COMBO_ASSET_ROOT||local).replace(/\/?$/,'/')+file;
+diff --git a/src/pairedComboMedia.js b/src/pairedComboMedia.js
+new file mode 100644
+index 0000000..c1cc671
+--- /dev/null
++++ b/src/pairedComboMedia.js
+@@ -0,0 +1,37 @@
++import {newComboAsset} from './newComboAssetRoot.js';
++import {ROBOT_COMBO_BY_ID,robotComboPairFor} from './fleetNext/robotComboCards.js';
++import {FLEET_ELEMENTS} from './fleetNext/elementalAffinities.js';
++import {normalizeCardTextLocale,getCardTextLocale} from './cardTextLocale.js';
++export const pairedComboHas=id=>Object.hasOwn(ROBOT_COMBO_BY_ID,id);
++export function pairedComboFacePath(id,language=getCardTextLocale()){return pairedComboHas(id)?newComboAsset('pairs/faces/'+normalizeCardTextLocale(language)+'/'+id+'.webp'):null;}
++const enElement={ionic:'Lightning',plasma:'Fire',refrigerant:'Water',cryogenic:'Ice',aerial:'Wind',mineral:'Earth',metallic:'Metal',radiant:'Light',void:'Shadow',gravity:'Gravity'};
++const enRarity={Epica:'Epic',Leggendaria:'Legendary'};
++export function pairedComboFields(id,language=getCardTextLocale()){
++ const c=ROBOT_COMBO_BY_ID[id],p=robotComboPairFor(id);if(!c||!p)return null;
++ const locale=normalizeCardTextLocale(language),it=locale==='it',mate=ROBOT_COMBO_BY_ID[c.comboMateId],name=it?c.nome:c.name;
++ const cost=(it?'Coppia: ':'Pair: ')+p.cost+(it?' Energia':' Energy')+(p.cost?' '+(it?FLEET_ELEMENTS[p.costElement].name:enElement[p.costElement]):'');
++ const description=(p.mode==='synergy'?(it?'Da sola: '+c.effectSpec.weaponProfile.baseDamage+' HP, senza Energia. ':'Solo: '+c.effectSpec.weaponProfile.baseDamage+' HP, no Energy. '):(it?'Solo in coppia. ':'Pair only. '))+(it?'Con '+mate.nome+' nello stesso turno: '+p.name+'. '+p.descriptionIt:'With '+mate.name+' in the same turn: '+p.nameEn+'. '+p.description)+' '+cost;
++ return {name,locale,category:'ROBOT ATTACK',context:it?c.attackName:c.attackNameEn,primary:'ATK '+(p.mode==='synergy'?c.effectSpec.weaponProfile.baseDamage:p.damage)+' HP',description,lines:[],cost,duration:it?'1 turno':'1 turn',tier:p.rarity==='Epica'?2:3,rarity:(it?p.rarity:enRarity[p.rarity]).toUpperCase(),accent:'#FF594C',labelColor:'#FF594C',combo:true,pairBaked:true,patch:pairedComboFacePath(id,locale),fixed:true};
++}
++
++// Authored elemental flight/contact rasters are already approved building blocks.
++// Each physical half has a distinct solo audio identity; one shared bonus cue per pair.
++const visuals=Object.freeze({
++ s01:['acqua-01','fulmine-arc','fulmine-arc'],s02:['fuoco-02','vento-03','vento-09'],
++ s03:['acqua-05','ghiaccio-06','ghiaccio-08'],s04:['terra-02','metallo-02','metallo-07'],
++ s05:['ghiaccio-08','vento-06','vento-03'],s06:['ombra-04','metallo-07','metallo-02'],
++ s07:['fuoco-07','terra-04','terra-05'],s08:['luce-09','acqua-09','acqua-01'],
++ s09:['gravita-05','vento-09','vento-06'],s10:['fulmine-arc','ombra-04','ombra-04'],
++ b01:[null,null,'fulmine-arc'],b02:[null,null,'gravita-06'],b03:[null,null,'ghiaccio-08'],
++ b04:[null,null,'vento-03'],b05:[null,null,'acqua-09'],b06:[null,null,'ombra-04'],
++ b07:[null,null,'gravita-05'],b08:[null,null,'metallo-07'],b09:[null,null,'fulmine-arc'],
++ b10:[null,null,'gravita-06']
++});
++export function pairedComboVisual(id,phase='combo'){
++ const c=ROBOT_COMBO_BY_ID[id];if(!c)return null;return visuals[c.comboPairId]?.[phase==='solo'?id.endsWith('-a')?0:1:2]||null;
++}
++export function pairedComboCueKey(id,phase){const c=ROBOT_COMBO_BY_ID[id];return c?(phase==='solo'?id:'pair-'+c.comboPairId):null;}
++export function pairedComboCueUrl(id,role,phase){const key=pairedComboCueKey(id,role);return key?newComboAsset('pairs/audio/'+key+'-'+phase+'.mp3'):null;}
++
++import {standaloneRasterUrl,preloadStandaloneRasters} from './standaloneComboMedia.js';
++export function preloadPairedCombo(id){const c=ROBOT_COMBO_BY_ID[id];if(!c)return Promise.resolve([]);const v=[...new Set([pairedComboVisual(id,'solo'),pairedComboVisual(id,'combo')].filter(Boolean))];const urls=v.flatMap(key=>['flight','contact'].map(phase=>standaloneRasterUrl(key,phase)));if(c.comboPairId==='s04')urls.push(standaloneRasterUrl('metallo-guard','contact'));return preloadStandaloneRasters(urls);}
+diff --git a/src/pairedComboAcquisition.test.js b/src/pairedComboAcquisition.test.js
+new file mode 100644
+index 0000000..d2fd85b
+--- /dev/null
++++ b/src/pairedComboAcquisition.test.js
+@@ -0,0 +1,70 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {ROBOT_COMBO_PAIRS,ROBOT_COMBO_CARDS} from './fleetNext/robotComboCards.js';
++import {STANDALONE_COMBO_ROWS} from './fleetNext/standaloneComboData.js';
++import {dedicatedComboInfo,dedicatedPackGroups,dedicatedPackContentsValid} from './fleetNext/pairedComboAcquisition.js';
++import {approvedOrdinaryPackPool,approvedOrdinarySinglePool,approvedWagerCardEligible,quoteApprovedSingleCard,approvedShopPacksForMarket,quoteApprovedShopPack,purchaseApprovedShopPack,OFFICIAL_CARD_CATALOG,APPROVED_SHOP_PACKS,acquisitionFor,drawApprovedProgressionCards,approvedShopDecks} from './overhaul/progressionCatalog.js';
++import {buyNextCommonCard} from './fleetNext/nextDeckLoadout.js';
++import {createFleetInventory,normalizeFleetInventory} from './fleetNext/collection.js';
++const home=null,themes=['ionic','plasma','refrigerant','cryogenic','aerial','mineral','metallic','radiant','void','gravity'];
++const markets=[home,...themes.map(element=>({element,price:()=>1}))];
++const allIds=[...ROBOT_COMBO_CARDS.map(c=>c.id),...STANDALONE_COMBO_ROWS.map(c=>c.id)];
++const stock=()=>({...createFleetInventory(),credits:999999,owned:{}});
++test('all 102 combos and pair halves have exactly one dedicated acquisition shop; no ordinary acquisition',()=>{
++ assert.equal(allIds.length,102);
++ for(const id of allIds){
++  const c=OFFICIAL_CARD_CATALOG.find(x=>x.id===id);assert(c);const info=dedicatedComboInfo(id);
++  assert.equal(acquisitionFor(id).kind,'dedicated-pack');
++  assert.equal(markets.filter(m=>approvedShopPacksForMarket(m).filter(p=>p.kind==='dedicated').some(p=>dedicatedPackGroups(p,m).some(g=>g.includes(id)))).length,1,id);
++  for(const market of markets){
++   assert(!approvedOrdinaryPackPool(info.rarity,market).includes(id));
++   assert(!approvedOrdinarySinglePool(info.rarity,market).includes(id));
++   assert(!quoteApprovedSingleCard(stock(),id,'Leggendaria',market).ok);
++  }
++  assert(!approvedWagerCardEligible(id));assert(!buyNextCommonCard(stock(),id).ok);
++ }
++ assert.deepEqual(APPROVED_SHOP_PACKS.map(p=>p.price),[160,375,800,1600,205,545]);
++ for(const m of markets)assert(!approvedShopDecks(m).some(d=>d.cards.some(id=>allIds.includes(id))));
++});
++test('shop placement and prices use registered targeted price divided by five times guaranteed count and no old conversion',()=>{
++ for(const m of markets){
++  const list=approvedShopPacksForMarket(m).filter(p=>p.kind==='dedicated');
++  assert.equal(list.length,m?3:5);
++  for(const p of list){
++   const prices=m?{Rara:20,Epica:40,Leggendaria:60}:{Rara:4000,Epica:5000,Leggendaria:6000};
++   assert.equal(p.price,prices[p.rarity]*p.count);
++   const groups=dedicatedPackGroups(p,m);
++   assert(groups.every(g=>g.every(id=>dedicatedComboInfo(id).shopElement===(m?.element??null))));
++   if(m)assert.equal(p.type,'combo');
++   assert(!quoteApprovedShopPack(stock(),p.id,'Comune',0,m).ok);
++  }
++ }
++ assert(!quoteApprovedShopPack(stock(),'shop-pack-combinata-epica','Leggendaria',0,{element:'ionic',price:n=>n}).ok);
++ assert.equal(ROBOT_COMBO_PAIRS.length,20);
++});
++test('sealed random purchases: full matching two cards for each combinata, one whole Combo, exact cost, atomic state',()=>{
++ for(const m of markets)for(const p of approvedShopPacksForMarket(m).filter(p=>p.kind==='dedicated')){
++  const groups=dedicatedPackGroups(p,m);
++  for(let i=0;i<groups.length;i++){
++   const inv=stock(),a=purchaseApprovedShopPack(inv,p.id,'Leggendaria',()=> (i+.5)/groups.length,0,m);
++   assert(a.ok);assert.deepEqual(a.cards,groups[i]);assert(dedicatedPackContentsValid(p.id,a.cards));
++   assert.equal(a.inventory.credits,inv.credits-p.price);assert.equal(a.inventory.packsOpened,1);assert.deepEqual(inv.owned,{});
++   assert(a.cards.every(id=>a.inventory.owned[id]===1));
++   const receipt={id:p.id,stage:'sealed',cards:a.cards.map(id=>({id,fresh:true})),turned:[]};
++   const saved=normalizeFleetInventory({...a.inventory,market:{revision:1,pack:receipt}});
++   assert.deepEqual(saved.market.pack,receipt);assert.equal(saved.credits,a.inventory.credits);
++   assert.deepEqual(normalizeFleetInventory({...saved,market:{revision:2,pack:{...receipt,stage:'cards',turned:[0]}}}).market.pack.turned,[0]);
++   assert.equal(normalizeFleetInventory({...saved,market:{revision:2,pack:{...receipt,cards:receipt.cards.slice(1)}}}).market.pack,null);
++  }
++  const short={...stock(),credits:p.price-1};assert(!purchaseApprovedShopPack(short,p.id,'Leggendaria',()=>0,0,m).ok);
++  const full={...stock(),owned:Object.fromEntries(groups.map(g=>[g[0],12]))};
++  assert(!purchaseApprovedShopPack(full,p.id,'Leggendaria',()=>0,0,m).ok);
++  assert(!purchaseApprovedShopPack(stock(),p.id,'Leggendaria',()=>1,0,m).ok);
++ }
++});
++test('mispaired receipts cannot be resumed and normal rewards cannot leak special cards',()=>{
++ const ids=ROBOT_COMBO_PAIRS.filter(p=>p.rarity==='Epica');
++ assert(!dedicatedPackContentsValid('shop-pack-combinata-epica',[ids[0].cards[0].id,ids[1].cards[1].id]));
++ const reward=drawApprovedProgressionCards(stock(),20,'Leggendaria',()=>.9999);
++ assert(reward.ok);assert(!reward.cards.some(id=>allIds.includes(id)));
++});
+diff --git a/docs/ROBOT_ATTACK_PACCHETTI_DEDICATI_2027-01-02.md b/docs/ROBOT_ATTACK_PACCHETTI_DEDICATI_2027-01-02.md
+new file mode 100644
+index 0000000..8d69745
+--- /dev/null
++++ b/docs/ROBOT_ATTACK_PACCHETTI_DEDICATI_2027-01-02.md
+@@ -0,0 +1,24 @@
++# Robot Attack Combo e Combinate — canale esclusivo di acquisizione
++
++Decisioni dell'autore del 2 gennaio 2027, ore 00:59–01:03 (CET).
++
++- Shop delle città: pacchetti dedicati alle Combo/Combinate del solo elemento locale.
++- Shop Home: pacchetti dedicati a Combo/Combinate di elementi differenti.
++- Solo pacchetti da scoprire: una carta Combo completa per pacchetto, oppure le due metà della stessa Combinata nello stesso pacchetto. Nessuna vendita diretta di queste carte, nessuna estrazione nei pacchetti normali o ricompense casuali ordinarie. Nessun cambiamento a carte possedute, mazzi e premi fissi.
++- La rarità è garantita, l'identità delle carte si scopre aprendo il pacchetto. Il costo è addebitato una sola volta e l'inventario registra entrambe le metà prima della presentazione; la presentazione è riprendibile.
++- Al catalogo attuale si aggiungono 9 Combo miste e 40 carte combinate (20 coppie). Totale finale 966 Robot Attack: 864 base, 62 Combo (50 mono-elementali, 12 miste), 40 combinate (tutte e 20 le coppie attualmente miste). I pacchetti di combinata locale appaiono solo quando esiste una coppia del medesimo elemento.
++
++## Prezzi dedicati, approvati dall'autore alle 01:03
++
++Proporzione di 1/5 o 2/5 del prezzo del mirato da cinque carte della stessa rarità. Riferimento: sezioni 30–31 del registro di bilanciamento del 29 dicembre (decisioni del 1° gennaio). I prezzi sono fissi in valuta di gioco, non convertiti fra crediti normali ed elementali.
++
++| Rarità | Combo Home | Combinata Home | Combo locale | Combinata locale |
++| --- | ---: | ---: | ---: | ---: |
++| Comune | 2.000 | 4.000 | 10 | 20 |
++| Rara | 4.000 | 8.000 | 20 | 40 |
++| Epica | 5.000 | 10.000 | 40 | 80 |
++| Leggendaria | 6.000 | 12.000 | 60 | 120 |
++
++Nessuna offerta se la rarità non contiene carte/coppie compatibili. Il saldo deve essere sufficiente e nessuna delle carte può superare il limite inventario. La rarità garantita non supera quella sbloccata nello Shop. I pacchetti normali esistenti non vengono riprezzati né ricomposti da questa modifica: il nuovo bilanciamento complessivo del registro è un lavoro separato.
++
++Nota tecnica: oggi lo Shop locale riutilizza il livello Shop del salvataggio Home e il ponte della centrale non espone ancora un autonomo livello cittadino. Quando saranno implementati i livelli locali del registro, il ponte dovrà passare lo sblocco specifico del villaggio alla funzione di acquisto, senza cambiare la distribuzione e i prezzi qui approvati.
