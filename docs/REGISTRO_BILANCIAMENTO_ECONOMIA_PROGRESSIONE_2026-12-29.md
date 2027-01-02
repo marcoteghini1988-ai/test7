@@ -505,3 +505,27 @@ Verifica in sola lettura dei sorgenti del repository (non collaudo fisico):
 ## 42. Stelle come bonus giornaliero — decisione del 2 gennaio, 00:38
 
 **Confermato dall'autore:** una vittoria consegna la ricompensa massima prevista e la chiave, quando lo sfidante è il detentore designato (consegna permanente una sola volta per chiave), indipendentemente dal numero di stelle. Le stelle (nuove soglie della sezione 34) si sommano invece in un obiettivo giornaliero separato; raggiunte 10 stelle nel giorno, il giocatore ottiene un premio extra una sola volta. Il Monitor Home visualizza avanzamento 0/10, stato del bonus e ricompensa; obiettivo rinnovato ogni giorno. Premio extra (pacchetto oppure crediti), orario di azzeramento e modalità di duello valide per il conteggio (evitare abuso di ripetizioni semplici o sfide simulate) da decidere. Il premio base PvP rimane indipendente dalle stelle e legato alla lega. Non applicare ancora.
+
+
+## 43. Stima indicativa dei Prismi per completamento — 2 gennaio 2027, ore 10:15
+
+Calcolo richiesto dall'autore prima di fissare i Prismi dei bauli. **È una simulazione di design, non un nuovo prezzo, premio, drop rate o autorizzazione di implementazione.** Assunzioni: zero risorse iniziali, nessuna entrata gratuita sottratta, tutte le attese edilizie e tutte le evoluzioni saltate, 1 Prisma per 100 crediti normali mancanti (ancora in discussione), 3 Prismi per ogni unità locale mancante e 20 Prismi/ora. Arrotondamento per singola transazione all'intero superiore, solo ipotesi di calcolo. Gli sblocchi della campagna non sono acquistabili con Prismi.
+
+| Voce | Prismi |
+| --- | ---: |
+| Tutti gli edifici Home + 10 città e depositi: 29.795 conversione crediti normali + 27.000 locali + 141.604 tempi | 198.399 |
+| Dieci Madri da Comune a Leggendaria, inclusi tempi e risorse | 56.480 |
+| Dieci Supporti da Comune a Leggendaria, inclusi tempi e risorse (scenario prudenziale; rarità iniziali/acquisto da decidere) | 28.247 |
+| Dieci postazioni Cripta, 200 crediti elementali ciascuna, solo risorse | 6.000 |
+| Totale strutture, evoluzioni e risorse Cripta | 289.126 |
+| Un esemplare di ogni configurazione distinta di pacchetto in tutti gli undici Shop (non è collezione completa) | 29.725 |
+| Un mazzo per rarità in ciascuno dei dieci Shop elementali (40 mazzi, scenario iniziale) | 21.000 |
+| Totale del primo esempio | 339.851 |
+
+### Verifica dell'album e simulazione con tutti i mazzi effettivi
+
+Esecuzione locale in sola lettura dei moduli ufficiali `src/overhaul/progressionCatalog.js`, `src/fleetNext/rules.js`, `src/fleetNext/nextDeckLoadout.js` al commit main `94aa6b40a373bb804f3088a2f6527b77a5b1f969`: 1.321 carte di catalogo, **1.229 disponibili nei pacchetti ordinari** (227 C, 328 R, 372 E, 302 L); 92 altre carte con acquisizione dedicata o in attesa, non acquistabili tutte tramite i pacchetti. Il catalogo è uno snapshot, non la variante sperimentale 966. `approvedShopDecks` restituisce attualmente 12 mazzi per città (3 stili per ciascuna delle 4 fasce), cioè 120 nei dieci Shop; se il nuovo design manterrà tutti questi mazzi, il prezzo pieno cumulativo è 63.000 Prismi usando 50/100/200/350 crediti elementali per ciascun mazzo. La composizione corrente dei 120 mazzi copre 530 carte distinte, con copie mancanti aggiunte fino al fabbisogno del singolo mazzo.
+
+500 simulazioni Monte Carlo con il pool reale e cap di possesso attuali (Robot Attack massimo 12 copie, altre categorie 2–5 secondo carta), una copia di ciascuna carta come obiettivo, acquisti dei 120 mazzi già conteggiati, pacchetti Home mirati per Comuni e, finché conveniente, progressivo Leggendario (1R+2E+2L) più mirati per completare fasce mancanti. Estrazione uniforme nel pool sotto il cap, nuovi prezzi del registro, senza premi gratuiti, scambi, evoluzioni carte o offerte di singole; le regole finali potrebbero cambiare. Mediana 1.166 pacchetti, media 1.173,5; costo pacchetti mediano 181.450 Prismi (10°–90° percentile 158.950–207.250).
+
+**Stima di scenario completa per opere, evoluzioni e una copia di ogni carta da pacchetto, inclusi tutti i 120 mazzi:** 289.126 + 63.000 + 181.450 = **533.576 Prismi mediani** (circa 511.000–559.000 nel 10°–90° percentile). Non sommare anche i pacchetti dell'esempio precedente, già assorbiti in questa stima. Esclusi acquisto iniziale supporti, eventuali altre macchine, fusioni/riparazioni, tempo Cripta, mazzi Home ancora senza prezzo, carte esclusive e modalità non riscattabili con Prismi. I premi gratuiti e risorse accumulate ridurranno il fabbisogno effettivo. Non è un prezzo massimo garantito a causa dei doppioni e delle decisioni pendenti; nessun costo in euro introdotto, lancio gratuito come deciso. Quantità Prismi dei bauli da concordare separatamente.
