@@ -3,7 +3,11 @@
  'use strict';
  const progression=(()=>{try{if(parent!==window)return parent.__eclissiProgressionTrial===true||new URLSearchParams(location.search).get('progressione')==='1';}catch{}return new URLSearchParams(location.search).get('progressione')==='1';})();
  const finale=!progression&&(()=>{try{if(parent!==window&&parent.__eclissiStageStorage===true)return parent.__eclissiFinaleTrial===true;}catch{}return new URLSearchParams(location.search).get('finale')==='1';})();
- const scope=progression?'eclissi:collaudo-gioco:progressione:v1:':finale?'eclissi:collaudo-gioco:finale:v1:':'eclissi:collaudo-gioco:v1:';
+ // The 966 native branch must NEVER write to the older R259 collection.
+ const combo966=(()=>{try{if(top.__robotCombo966===true)return true;}catch{}return new URLSearchParams(location.search).get('robotCombo966')==='1'||location.pathname.endsWith('/robot-combo-966.html');})();
+ const oldScope=progression?'eclissi:collaudo-gioco:progressione:v1:':finale?'eclissi:collaudo-gioco:finale:v1:':'eclissi:collaudo-gioco:v1:';
+ const mode=progression?'progressione':finale?'finale':'base';
+ const scope=combo966?'eclissi:collaudo-gioco:robot-combo-966:'+mode+':v1:':oldScope;
  if(window.__eclissiStageStorage)return;
  // R147: visual policy is local to this document; no state or handlers changed.
  const r147Style=document.createElement('style');r147Style.id='eclissi-r147-tap-feedback';r147Style.textContent=`
@@ -45,7 +49,21 @@
   const methods={
    getItem:key=>replenish(String(key),native.getItem(scope+String(key)),native),
    setItem:(key,val)=>{
-    const k=String(key);native.setItem(scope+k,replenish(k,String(val),native));
+    const k=String(key);
+    let next=String(val);
+    // Preserve legacy city receipt fields inside the isolated 966 copy when
+    // the newer core normalizer omits them. Never read or merge the old profile here.
+    if(combo966&&k===fleetKey){
+     try {
+      const prev=JSON.parse(native.getItem(scope+k)||'null'),v=JSON.parse(next);
+      if(prev&&v&&[2,3,4].includes(v.schema)){
+       for(const field of ['fragmentPackCards','rimessaPackCards','stageVolteraCards','suggelliPackCards','caveauPackCards','rosaPackCards','gravitaPackCards','terraFaultPackCards','fuocoEmberPackCards'])
+        if(!Object.hasOwn(v,field)&&Object.hasOwn(prev,field))v[field]=prev[field];
+       next=JSON.stringify(v);
+      }
+     }catch{}
+    }
+    native.setItem(scope+k,replenish(k,next,native));
     if(k===fleetKey&&native.getItem(migratedKey)!=='1')native.setItem(migratedKey,'1');
    },
    removeItem:key=>native.removeItem(scope+String(key)),
@@ -66,7 +84,26 @@
   try{return window[name];}catch{const m=new Map();return {get length(){return m.size;},key:i=>[...m.keys()][i]??null,getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};}
  }
  const nativeLocal=getNative('localStorage'),nativeSession=getNative('sessionStorage');
+ // Copy only the matching collaudo namespace, once. Keep the marker outside
+ // both scopes so an explicit reset of the test copy cannot re-import it.
+ let comboCloneError=false;
+ if(combo966){
+  const imported='eclissi:robot-combo-966:imported:'+mode+':v1';
+  const written=[];
+  try{
+   if(nativeLocal.getItem(imported)!=='1'){
+    // Snapshot keys before writing. Copy, do not move, alter or remove old keys.
+    const snapshot=Array.from({length:nativeLocal.length},(_,i)=>nativeLocal.key(i)).filter(k=>k?.startsWith(oldScope)).map(k=>[scope+k.slice(oldScope.length),nativeLocal.getItem(k)]);
+    for(const [k,v] of snapshot)if(v!==null&&nativeLocal.getItem(k)===null){nativeLocal.setItem(k,v);written.push(k);}
+    nativeLocal.setItem(imported,'1');
+   }
+  }catch{
+   // Quota/disabled storage: keep an isolated empty namespace; never fall back to R259.
+   comboCloneError=true;for(const k of written)try{nativeLocal.removeItem(k);}catch{}
+  }
+ }
  const local=make(nativeLocal), session=make(nativeSession);
+ if(combo966)Object.defineProperty(window,'__robotCombo966Storage',{value:Object.freeze({isolated:true,copyFailed:comboCloneError}),enumerable:false});
  Object.defineProperties(window,{localStorage:{configurable:false,get:()=>local},sessionStorage:{configurable:false,get:()=>session},__eclissiStageStorage:{value:true},__eclissiDefinitiveCities:{value:!finale},__eclissiProgressionTrial:{value:progression},__eclissiFinaleTrial:{value:finale}});
  // R195 sharing keys: one persistent wallet for every city in this profile.
  // Social earning will be server-verified later; no fake share is generated.
