@@ -529,3 +529,20 @@ Esecuzione locale in sola lettura dei moduli ufficiali `src/overhaul/progression
 500 simulazioni Monte Carlo con il pool reale e cap di possesso attuali (Robot Attack massimo 12 copie, altre categorie 2–5 secondo carta), una copia di ciascuna carta come obiettivo, acquisti dei 120 mazzi già conteggiati, pacchetti Home mirati per Comuni e, finché conveniente, progressivo Leggendario (1R+2E+2L) più mirati per completare fasce mancanti. Estrazione uniforme nel pool sotto il cap, nuovi prezzi del registro, senza premi gratuiti, scambi, evoluzioni carte o offerte di singole; le regole finali potrebbero cambiare. Mediana 1.166 pacchetti, media 1.173,5; costo pacchetti mediano 181.450 Prismi (10°–90° percentile 158.950–207.250).
 
 **Stima di scenario completa per opere, evoluzioni e una copia di ogni carta da pacchetto, inclusi tutti i 120 mazzi:** 289.126 + 63.000 + 181.450 = **533.576 Prismi mediani** (circa 511.000–559.000 nel 10°–90° percentile). Non sommare anche i pacchetti dell'esempio precedente, già assorbiti in questa stima. Esclusi acquisto iniziale supporti, eventuali altre macchine, fusioni/riparazioni, tempo Cripta, mazzi Home ancora senza prezzo, carte esclusive e modalità non riscattabili con Prismi. I premi gratuiti e risorse accumulate ridurranno il fabbisogno effettivo. Non è un prezzo massimo garantito a causa dei doppioni e delle decisioni pendenti; nessun costo in euro introdotto, lancio gratuito come deciso. Quantità Prismi dei bauli da concordare separatamente.
+
+## 44. Prismi gratuiti, obiettivi e condivisione — discussione del 2 gennaio (da definire)
+
+L'autore intende distribuire i Prismi anche tramite obiettivi permanenti di gioco e un percorso di scoperta, non soltanto mediante bauli. Esempi indicati alle 10:32: ricostruire una centrale; completare la collezione delle carte comuni; raccogliere tutte le chiavi delle stanze con lucchetto; sconfiggere tutti i dieci boss. Ha proposto come riferimento un premio di **1.000 Prismi per la sconfitta dei dieci boss**, da inserire nella tabella definitiva degli obiettivi. Gli obiettivi semplici devono attribuire ricompense più contenute; quelli complessi più consistenti. Nessuna tabella di importi approvata per ora.
+
+Condivisione: l'autore alle 10:50 ha proposto un obiettivo giornaliero di passaparola tramite link (esempio 10 Prismi e 10 chiavi), e un bonus di benvenuto a chi installa il gioco da quel link (esempio 15 chiavi oppure Prismi). Sono esempi, non importi definitivi. L'intento è evitare attese per l'arrivo di nuovi giocatori e rendere semplice e non insistente l'invito. Prima di scegliere la meccanica, verificare regole delle piattaforme social e dello store, possibilità effettiva di attribuzione/vincita univoca, e separare un eventuale bonus gratuito giornaliero da azioni di condivisione opzionali. Non affermare che l'apertura del menu di condivisione provi la pubblicazione. Quantità chiavi per baule da riesaminare; il precedente criterio di 10 chiavi resta lo storico di sezione 8. Tema rinviato dall'autore; non implementare.
+
+### Scaletta per completare il bilanciamento
+
+1. Obiettivi permanenti, Prismi gratuiti di bauli e boss; fissare i valori.
+2. Premio giornaliero delle 10 stelle (pacchetto o crediti), orario di azzeramento e duelli validi.
+3. Chiavi, bonus giornalieri e benvenuto; eventuale meccanica di inviti conforme.
+4. Prezzi in Prismi di carte singole (epiche/leggendarie a rotazione) e conferma del tasso normale 1 Prisma/100 crediti, ancora proposto.
+5. Regole competitive delle 10 leghe: punti, dimensione gruppi, durata ciclo, promozione/retrocessione, premi classifica/Elite e sconfitte.
+6. Dettagli residui: acquisizione supporti e costi di riparazione/fusione, eventuali limiti dei lavori macchina, importi di crediti elementali delle sfide, premi ripetibili, pacchetti misti e Prismi boss, mazzi Home, saldo iniziale. Verificare anche la produzione delle centrali già concordata e l'ordine esatto degli sblocchi, senza riaprire valori già approvati.
+
+Registro di design soltanto. Nessuna variazione al gioco.
