@@ -546,3 +546,26 @@ Condivisione: l'autore alle 10:50 ha proposto un obiettivo giornaliero di passap
 6. Dettagli residui: acquisizione supporti e costi di riparazione/fusione, eventuali limiti dei lavori macchina, importi di crediti elementali delle sfide, premi ripetibili, pacchetti misti e Prismi boss, mazzi Home, saldo iniziale. Verificare anche la produzione delle centrali già concordata e l'ordine esatto degli sblocchi, senza riaprire valori già approvati.
 
 Registro di design soltanto. Nessuna variazione al gioco.
+
+## 45. Nuova progressione delle chiavi dei bauli — proposta del 2 gennaio, ore 15:13
+
+L'autore vuole che la prima città faccia comprendere i contenuti dei bauli (pacchetto/carta leggendaria, frammento, gemme e Prismi secondo il baule), mentre il costo delle aperture aumenta nelle nove successive. Ha indicato tre bauli per città, **5 chiavi ciascuno a Fulmine** e **30 ciascuno a Gravità**. Ha menzionato inizialmente 5 chiavi per condivisione, poi 3 per azione giornaliera per social, esplicitando 15 chiavi in 5 giorni con una sola azione al giorno: per questa simulazione uso l'ultimo valore, 3. Gli esempi non autorizzano ancora l'implementazione.
+
+Proposta lineare con arrotondamento all'intero più vicino fra 5 e 30. L'ordine è quello canonico delle dieci città; i costi per apertura sono fissi, le chiavi si accumulano e non scadono. I giorni sono tempi minimi di accumulo cumulativi partendo da zero (non includono ritardi di sblocco campagna, giorni saltati o altri eventuali utilizzi delle chiavi).
+
+| Città | Chiavi per baule | Chiavi per 3 bauli | Cumulato | Giorni con 1 azione/dì | Giorni con 2 azioni/dì | Giorni con 3 azioni/dì |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fulmine | 5 | 15 | 15 | 5 | 3 | 2 |
+| Luce | 8 | 24 | 39 | 13 | 7 | 5 |
+| Acqua | 11 | 33 | 72 | 24 | 12 | 8 |
+| Ombra | 13 | 39 | 111 | 37 | 19 | 13 |
+| Metallo | 16 | 48 | 159 | 53 | 27 | 18 |
+| Ghiaccio | 19 | 57 | 216 | 72 | 36 | 24 |
+| Vento | 22 | 66 | 282 | 94 | 47 | 32 |
+| Fuoco | 24 | 72 | 354 | 118 | 59 | 40 |
+| Terra | 27 | 81 | 435 | 145 | 73 | 49 |
+| Gravità | 30 | 90 | 525 | 175 | 88 | 59 |
+
+Totale: 525 chiavi per 30 bauli, equivalenti a 175 azioni premiate da 3 chiavi. Il ritmo di 2–3 azioni al giorno dà 59–88 giorni, coerente in linea di massima con la stima di progressione attiva in 2–3 mesi. L'ultima città, da sola, richiede 90 chiavi (=30 azioni).
+
+**Da confermare**: tabella costi, numero di azioni valide giornaliere, bonus iniziali, modalità per chi non usa social, limite per piattaforma, premio di benvenuto ed eventuali bonus aggiuntivi. Non collegare automaticamente alla condivisione un'assegnazione definitiva. La documentazione Meta aggiornata consente incentivazioni soltanto entro condizioni sulla qualità e impatto della condivisione ([App Development Guidelines](https://developers.facebook.com/docs/development/terms-and-policies/app-dev-guidelines/)); esistono inoltre esempi espliciti di divieto di premio per pubblicazione ([Platform Policy 3.2](https://developers.facebook.com/docs/apps/examples-platform-policy-4.4/)). Android Sharesheet comunica l'app selezionata, non prova una pubblicazione effettiva ([Android Developers](https://developer.android.com/develop/ui/compose/sharing/send?hl=en)). Proposta alternativa: almeno 3 chiavi al giorno ottenibili giocando, con accelerazioni da condivisioni/inviti solo quando consentiti e verificabili. Nessun obbligo di post personale e nessuna attesa per l'installazione di terzi per la progressione base. Verificare regole al momento di implementazione. Nessuna modifica runtime.
