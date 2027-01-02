@@ -919,18 +919,11 @@ function syncCentraleResidents(){
  const dialog=document.querySelector('.fc-room[open]');
  if(dialog!==centralDialog){for(const person of centralActors.values())person.dispose();centralActors.clear();centralDialog=dialog;}
  if(!dialog)return;
- for(const conf of centralPeople){
-  const [id,room]=conf,pane=dialog.querySelector('.fc-pane[data-room="'+room+'"]');
-  if(!pane)continue;
-  if(!centralActors.has(id)){
-    if(room==='crediti'){
-      let real=null,dead=false,active=false;
-      import(abs('arte/cf239/crew.mjs')).then(m=>{if(dead)return;real=m.mountCrew({dialog,pane,seen:()=>modeSeen(id),markSeen:()=>markSeen(id)});real.update(active);}).catch(e=>{pane.dataset.r239Error=String(e);console.error('Tecnici 2.5D R239',e)});
-      centralActors.set(id,{update(on){active=on;real?.update(on)},dispose(){dead=true;real?.dispose()}});
-    }else centralActors.set(id,makeCentraleResident(dialog,pane,conf));
-  }
-  centralActors.get(id).update(pane.getAttribute('aria-hidden')==='false');
+ if(!centralActors.has('centrale-r18')){
+   let real=null,dead=false;centralActors.set('centrale-r18',{update(){real?.update()},dispose(){dead=true;real?.dispose()}});
+   import(new URL('../centrale/worker-r18/worker.mjs',base).href).then(m=>{if(dead)return null;return m.mountWorker(dialog);}).then(worker=>{if(!worker)return;if(dead)worker.dispose();else real=worker;}).catch(err=>{if(!dead){dialog.dataset.r18Error=String(err);console.error('Tecnica 3D Centrale Fulmine',err)}});
  }
+ centralActors.get('centrale-r18').update();
 }
 
 

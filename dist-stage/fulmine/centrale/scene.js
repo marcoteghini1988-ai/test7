@@ -305,14 +305,15 @@ function open({onClose,treasureTotals,plant}={}){
    });
    const unit=i===0?'Crediti Fulmine':'Energia Fulmine';
    current.textContent=on?unit+' '+deposit.balance+'/'+deposit.capacity+' · +'+(key==='crediti'?new Intl.NumberFormat('it-IT',{maximumFractionDigits:2}).format(deposit.rate):deposit.rate)+'/ora':'Centrale non ancora ripristinata';
-   const working=deposit.remaining>0,finished=level>=3;
+   const working=deposit.remaining>0,finished=level>=3,otherWorking=snapshot.deposits[rooms[1-i].id]?.remaining>0;
    quote.textContent=!on?'Produzione ferma.':working?'Miglioramento '+(level+1)+' di 3 · '+timeLabel(deposit.remaining):finished?'Deposito al massimo':'Miglioramento '+(level+1)+' di 3 · '+deposit.nextCost+' Crediti Fulmine · '+deposit.nextMinutes+' min';
    command.hidden=!on||working||finished;
    speed.hidden=!on||!working;
    command.textContent='Migliora il deposito';
    speed.textContent='Accelera · '+deposit.prisms+(deposit.prisms===1?' Prisma':' Prismi');
    const p=snapshot.missingPrisms?.[key];if(snapshot.unlimitedPrisms&&p&&on&&!working&&!finished)quote.textContent+=' · Mancante: '+p+' Prismi di prova';
-   command.setAttribute('aria-disabled',String(!snapshot.unlimitedPrisms&&snapshot.credits<deposit.nextCost));
+   command.setAttribute('aria-disabled',String(otherWorking||!snapshot.unlimitedPrisms&&snapshot.credits<deposit.nextCost));
+   if(otherWorking&&!working&&!finished&&on)quote.textContent+=' · Tecnica impegnata nell’altro deposito';
    command.setAttribute('aria-label','Migliora '+rooms[i].title.toLowerCase()+' per '+deposit.nextCost+' Crediti Fulmine');
    speed.setAttribute('aria-label',speed.textContent);
    arrows[i].hidden=opened;
@@ -333,9 +334,10 @@ function open({onClose,treasureTotals,plant}={}){
   const action=(operation)=>()=>{
    if(ended||i!==active||performance.now()<mutedClickUntil)return;
    if(operation==='start'){
+    if(plant.status().deposits[rooms[1-i].id]?.remaining>0){show({ok:false,reason:'in-progress'},operation);return;}
     const read=()=>{
      const snap=plant.status(),deposit=snap.deposits?.[rooms[i].id],cost=deposit?.nextCost;
-     if(!snap.active||!Number.isSafeInteger(cost)||!deposit||deposit.remaining>0)return null;
+     if(!snap.active||!Number.isSafeInteger(cost)||!deposit||deposit.remaining>0||snap.deposits[rooms[1-i].id]?.remaining>0)return null;
      const label='Crediti Fulmine',paid=Math.min(snap.credits,cost),missing=cost-paid;
      if(missing>0&&!snap.unlimitedPrisms)return null;
      const prisms=Number(snap.missingPrisms?.[rooms[i].id]??0);

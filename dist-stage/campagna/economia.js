@@ -289,7 +289,8 @@ function createVoltera(options={}){
    if(!Object.hasOwn(rates,id))return response(false,'invalid');
    const s=tick(),isCredit=id==='crediti',level=isCredit?s.cLevel:s.eLevel,field=isCredit?'cDue':'eDue';
    if(!s.activeAt)return response(false,'inactive');
-   if(s[field])return response(false,'in-progress');
+   // Voltera has one technician for both deposit tracks.
+   if(s.cDue||s.eDue)return response(false,'in-progress');
    if(level>=3)return response(false,'max');
    const cost=costs[id][level];if(!testPrisms()&&s.credits<cost)return response(false,'credits');
    const paid=testPrisms()?Math.min(Math.floor(s.credits),cost):cost,missing={credits:cost-paid};
