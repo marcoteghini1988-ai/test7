@@ -167,13 +167,13 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  function showCodexFallback(){
   if(ended)return;spinFailed=true;spinReady=false;spinCanvas.hidden=true;
   notice='Visuale 3D non disponibile su questo dispositivo: anteprima frontale fissa.';
-  motherImage.src=new URL('eclisse-codex-front.webp',base).href;
+  motherImage.src=new URL('eclisse-meshy-front.webp',base).href;
   visibleActors();refresh();
  }
  function startSpin(){
   if(spinLoad)return spinLoad;
   // Load the model directly, keeping the already-authored Vamor and the Arena environment.
-  spinLoad=import(new URL('eclisse-codex-3d.js',base).href).then(({makeEclisse})=>makeEclisse(spinCanvas,encounterAbort.signal)).then(result=>{
+  spinLoad=import(new URL('eclisse-meshy-3d.js',base).href).then(({makeEclisse})=>makeEclisse(spinCanvas,encounterAbort.signal)).then(result=>{
    if(ended){result.dispose();return;}
    spinModel=result;spinReady=true;resize();visibleActors();paintSpin();
   }).catch(()=>showCodexFallback());
@@ -230,7 +230,7 @@ function open({progress,challenge,trial,onClose,onSorenoDuel,phaseControl}={}){
  // Fallback is immediately decoded from embedded approved assets, even if the
  // worker rejects the high-resolution GLB or the whole network goes offline.
  const prepared=(img,src)=>new Promise((resolve,reject)=>{img.onload=()=>resolve();img.onerror=reject;img.src=src;if(img.complete&&img.naturalWidth)resolve();});
- Promise.all([prepared(bossImage,r215Static.boss),prepared(motherImage,new URL('eclisse-codex-front.webp',base).href)]).then(()=>{if(!ended){staticReady=true;resize();refresh();}}).catch(()=>{});
+ Promise.all([prepared(bossImage,r215Static.boss),prepared(motherImage,new URL('eclisse-meshy-front.webp',base).href)]).then(()=>{if(!ended){staticReady=true;resize();refresh();}}).catch(()=>{});
  prepared(fieldFallback,r215FallbackField).then(()=>{if(!ended){fieldReady=true;resize();refresh();}}).catch(()=>{});
  document.addEventListener('visibilitychange',visibilityChanged);
  const observer=new ResizeObserver(resize);observer.observe(viewport);
