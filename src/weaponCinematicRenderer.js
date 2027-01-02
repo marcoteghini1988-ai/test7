@@ -51,7 +51,7 @@ const point=(ctx,p,first)=>first?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);
 export function prepareCinematicEntry(path,camera){
  const expansion=expansionSignature(path.shot);if(expansion)preloadExpansion(path.shot.cardId);
  const authored=fulmineVfx(path.shot);if(authored)preloadFulmine(path.shot.cardId);const other=namedElemental(path.shot);if(other)preloadElement(path.shot.cardId);
- const style=path.shot.standaloneCombo?{motif:'standalone-'+path.shot.visual,weight:1,version:4}:expansion?{motif:path.profile.signatureId,weight:1,version:4}:cinematicStyle(path.profile)||(authored||other?{motif:authored||other.mode,weight:1,version:3}:null);if(!style)return null;
+ const style=(path.shot.standaloneCombo||path.shot.pairedCombo)?{motif:'standalone-'+path.shot.visual,weight:1,version:4}:expansion?{motif:path.profile.signatureId,weight:1,version:4}:cinematicStyle(path.profile)||(authored||other?{motif:authored||other.mode,weight:1,version:3}:null);if(!style)return null;
  if(path.profile.kind!=='alloy-collision'&&!path.shot.fires&&!path.shot.defenseBlocked)return null;
  const a=boardPointToWorld(path.from,camera),b=boardPointToWorld(path.to,camera);
  const axis=b.clone().sub(a).normalize(),side=new Vector3(axis.z,0,-axis.x);
@@ -634,7 +634,7 @@ function impact(floor,air,entry,ms,reduced,contactPose){
 }
 export function drawCinematicWeapon(floor,air,e,age,options={}){
  const {reduced=false,contactPose=null}=options;
- if(e.shot.standaloneCombo)return; // actual raster is drawn by the contributor-layer renderer, not twice
+ if(e.shot.standaloneCombo||e.shot.pairedCombo)return; // actual raster is drawn by the contributor-layer renderer, not twice
  if(e.shot.expansion&&drawExpansionShot(air,e,age,{reduced,contactPose}))return;
  if(drawReviewedFulmineSpecial(air,e,age,{reduced,contactPose}))return;
  if(drawAuthoredFulmine(air,e,age,{reduced,contactPose}))return;

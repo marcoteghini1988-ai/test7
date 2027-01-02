@@ -1305,3 +1305,15 @@ export function playStandaloneCue(id,contributor,phase,pan=0){const r=STANDALONE
   const source=audioCtx.createBufferSource(),stereo=audioCtx.createStereoPanner(),gain=audioCtx.createGain(),t=audioCtx.currentTime;source.buffer=buffer;stereo.pan.value=Math.max(-1,Math.min(1,pan));gain.gain.setValueAtTime(.90,t);gain.gain.setValueAtTime(.90,t+Math.max(0,duration-.035));gain.gain.linearRampToValueAtTime(0,t+duration);source.connect(stereo);stereo.connect(gain);gain.connect(sfxGainNode||audioCtx.destination);standaloneSources.add(source);source.onended=()=>{standaloneSources.delete(source);source.disconnect();stereo.disconnect();gain.disconnect();};source.start(0,offset,duration);
  });
 }
+
+import {pairedComboCueUrl} from './pairedComboMedia.js';
+const pairedSources=new Set();let pairedGeneration=0;
+export function cancelPairedComboAudio(){pairedGeneration++;for(const src of pairedSources){try{src.stop();}catch{}}pairedSources.clear();}
+export function playPairedComboCue(id,role,phase,pan=0){const url=pairedComboCueUrl(id,role,phase);if(!url||isMutedSFX||typeof window==='undefined'||document.hidden)return;
+ const generation=pairedGeneration,now=performance.now();decodedElemental(url).then(buffer=>{
+  if(!buffer||generation!==pairedGeneration||isMutedSFX||document.hidden||audioCtx.state!=='running')return;
+  const offset=Math.max(0,(performance.now()-now)/1000),duration=buffer.duration-offset;if(duration<=.02)return;
+  const source=audioCtx.createBufferSource(),stereo=audioCtx.createStereoPanner(),gain=audioCtx.createGain(),t=audioCtx.currentTime;source.buffer=buffer;stereo.pan.value=Math.max(-1,Math.min(1,pan));gain.gain.setValueAtTime(.90,t);gain.gain.setValueAtTime(.90,t+Math.max(0,duration-.035));gain.gain.linearRampToValueAtTime(0,t+duration);source.connect(stereo);stereo.connect(gain);gain.connect(sfxGainNode||audioCtx.destination);pairedSources.add(source);source.onended=()=>{pairedSources.delete(source);source.disconnect();stereo.disconnect();gain.disconnect();};source.start(0,offset,duration);
+ });
+}
+export const preloadPairedComboAudio=(id,role)=>Promise.all(['launch','contact'].map(p=>decodedElemental(pairedComboCueUrl(id,role,p))));

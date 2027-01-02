@@ -1,4 +1,4 @@
-import {spendStandalonePhysicalEnergy} from './standaloneComboEngine.js';
+import {spendStandalonePhysicalEnergy,standalonePhysicalCharges} from './standaloneComboEngine.js';
 import {reviewedLegacyPlacement} from './robotLegacyEnergy.js';
 import {isExpansionSpec,expansionRecipe,expansionPlacementReason,initExpansionMachine,resolveExpansionWeapons,expansionReady,applyExpansionWeakening} from './robotExpansionEngine.js';
 import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
@@ -807,6 +807,14 @@ export function validateFleetTurn(b,who,order){
   const pair=robotComboPairFor(c.id),foe=b.sides[other(who)],target=selectedEnemyTarget(foe,order,b.ply);
   if(pair.effect==='disableSupport'&&target?.kind!=='escort')return 'La coppia richiede un Supporto avversario operativo';
   if(pair.effect==='mother'&&(target?.kind!=='part'||protectingFleetUnits(foe,b.ply).length))return 'La coppia richiede la Madre non protetta';
+  if(pair.cost>0){
+   // An actually paid pair still uses two plays. Only physical cards already
+   // charged, or selected before the second half, may supply the cost.
+   const preview=clone(side),last=Math.max(chosen.findIndex(x=>x.id===pair.cards[0].id),chosen.findIndex(x=>x.id===pair.cards[1].id));
+   for(const selected of chosen.slice(0,last))if(selected.effectSpec?.type==='energy')chargeElementalEnergy(preview,selected.effectSpec.elementId,selected.id);
+   if(energyLocked(b,who)||preview.counterEnergyLocked||standalonePhysicalCharges(preview,pair.costElement,expansionHooks())<pair.cost)
+    return 'La coppia richiede '+pair.cost+' Energia '+FLEET_ELEMENTS[pair.costElement].name;
+  }
  }
  const inheritChoice=order?.strategyChoices?.['strategy-inherit-robot-turns']?.machine;
  if(chosen.some(c=>c.id==='strategy-inherit-robot-turns')&&inheritChoice&&!strategyInheritanceTargets(b,who).some(m=>m.id===inheritChoice))return 'Scegli un Robot Attack proprio attivo nello slot';
@@ -4323,17 +4331,24 @@ function comboSuspendOne(b,who,cardId,events,temporary=false){
  const foe=b.sides[other(who)],entry=foe.defenses.find(d=>!d.hidden&&(d.untilPly==null||d.untilPly>b.ply));
  if(!entry)return null;
  const protections=foe.protections.filter(x=>x.source===entry.source),reactions=foe.reactions.filter(x=>x.source===entry.source);
+ const original=temporary?{defenses:[...foe.defenses],protections:[...foe.protections],reactions:[...foe.reactions]}:null;
  foe.defenses=foe.defenses.filter(x=>x!==entry);foe.protections=foe.protections.filter(x=>x.source!==entry.source);
  foe.reactions=foe.reactions.filter(x=>x.source!==entry.source);foe.defenseSlots=foe.defenses.map(d=>d.id);
  synchronizeRemainderSuppressions(b);
  const data={zone:'defenses',cards:[entry],protections,reactions,sourceCardId:cardId,originActor:who,returnAtPly:b.ply+2,suspendedAtPly:b.ply};
- if(!temporary)(foe.strategySuspensions??=[]).push(data);
+ if(!temporary)(foe.strategySuspensions??=[]).push(data);else data.original=original;
  events.push(emit(b,who,'robot-combo-status','Counter sospesa',{cardId,defenseCardId:entry.id}));
  return data;
 }
 function comboRestoreTemporary(b,who,data){
  if(!data)return;
- const foe=b.sides[other(who)];foe.defenses.push(...data.cards);foe.protections.push(...data.protections);foe.reactions.push(...data.reactions);
+ const foe=b.sides[other(who)];
+ const restore=(current,removed,original)=>{for(const entry of removed){
+   if(current.includes(entry)||(entry.untilPly!=null&&entry.untilPly<=b.ply))continue;
+   const pos=original.indexOf(entry),next=original.slice(pos+1).find(x=>current.includes(x));
+   if(next)current.splice(current.indexOf(next),0,entry);else current.push(entry);
+  }};
+ restore(foe.defenses,data.cards,data.original.defenses);restore(foe.protections,data.protections,data.original.protections);restore(foe.reactions,data.reactions,data.original.reactions);
  foe.defenseSlots=foe.defenses.map(d=>d.id);synchronizeRemainderSuppressions(b);
 }
 function resolveElementalComboMachine(b,ctx,events,order,machine,shot){
@@ -4349,7 +4364,17 @@ function resolveElementalComboMachine(b,ctx,events,order,machine,shot){
  const mother=motherPart(foe.ships[0],'weapons');
  const all=[...hologramCombatEscorts(foe,b.ply).filter(unitAlive).map(unit=>({kind:'escort',unit})),...(mother&&foe.ships[0].hp>0?[{kind:'part',unit:mother}]:[])];
  if(primary&&!all.some(t=>t.kind===primary.kind&&t.unit.id===primary.unit.id))all.push(primary);
- const plan=planRobotComboVolley(machine.sourceCardId,{target:primary?{kind:primary.kind,id:primary.unit.id}:null,targets:all.map(t=>({kind:t.kind,id:t.unit.id,hp:t.kind==='part'?foe.ships[0].hp:t.unit.hp})),matched,suppressed:blocked});
+ const planArgs={target:primary?{kind:primary.kind,id:primary.unit.id}:null,targets:all.map(t=>({kind:t.kind,id:t.unit.id,hp:t.kind==='part'?foe.ships[0].hp:t.unit.hp})),matched,suppressed:blocked};
+ let plan=planRobotComboVolley(machine.sourceCardId,planArgs);
+ if(plan.ok&&plan.combo&&p.cost>0){
+  const contributions=[];
+  const charged=!side.fireBlocked&&!(side.fireDisabledUntil>b.ply)&&!energyLocked(b,ctx.who)&&standalonePhysicalCharges(side,p.costElement,expansionHooks())>=p.cost&&spendStandalonePhysicalEnergy(side,p.costElement,p.cost,expansionHooks(),{contributions});
+  if(charged)events.push(emit(b,ctx.who,'robot-combo-cost','Energia per '+p.name,{cardId:c.id,pairId:p.id,energyElement:p.costElement,energyCost:p.cost,energyContributions:contributions}));
+  else{
+   events.push(emit(b,ctx.who,'robot-combo-unavailable','Bonus non attivato: Energia fisica insufficiente o bloccata',{cardId:c.id,pairId:p.id,reason:'energy'}));
+   plan=planRobotComboVolley(machine.sourceCardId,{...planArgs,suppressed:true});
+  }
+ }
  machine.comboActionPly=b.ply;
  if(matched){machine.comboPairPly=b.ply;mate.comboPairPly=b.ply;if(p.mode==='symbiosis')mate.comboActionPly=b.ply;}
  if(!plan.ok){events.push(emit(b,ctx.who,'robot-combo-unavailable','Robot Combo non attivata',{cardId:c.id,reason:plan.reason}));return;}
@@ -4373,7 +4398,7 @@ function resolveElementalComboMachine(b,ctx,events,order,machine,shot){
     shot.targets.push({kind,id:unit.id,damage,destroyed:unit.destroyed});
     if(h.phase==='combo')affected.push({kind,unit});
    }
-   impacts.push({shot:impacts.length+1,actualDamage:damage,nominalDamage:raw,appliedPower:power,targetKind:kind,targetId:unit?.id,projectileEmitted:power>0&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply),defenseBlocked:!!hit.blocked,phase:h.phase,elementId:h.elementId});
+   impacts.push({shot:impacts.length+1,actualDamage:damage,nominalDamage:raw,appliedPower:power,targetKind:kind,targetId:unit?.id,destroyed:kind==='part'?foe.ships[0].hp<=0:!!unit?.destroyed,projectileEmitted:power>0&&!side.fireBlocked&&!(side.fireDisabledUntil>b.ply),defenseBlocked:!!hit.blocked,phase:h.phase,elementId:h.elementId});
   }
  }finally{comboRestoreTemporary(b,ctx.who,temporarily);}
  if(plan.combo&&affected.length){
@@ -4383,21 +4408,24 @@ function resolveElementalComboMachine(b,ctx,events,order,machine,shot){
     (foe.robotComboBurns??=[]).push({kind:t.kind,id:t.unit.id,damage:p.burnDamage,remaining:p.burnTurns,cardId:c.id,actor:ctx.who,nextPly:b.ply+1});
    }
   }else if(effect==='freezeSlot'){
-   const slot=[0,1].find(i=>!weaponSlotLocked(foe,i,b.ply));
-   if(slot!==undefined){foe.weaponSlotLocks??={};foe.weaponSlotLocks[slot]=b.ply+2;}
+   const slot=availableWeaponSlots(foe,b.ply)[0];
+   if(slot!==undefined){foe.weaponSlotLocks??={};foe.weaponSlotLocks[slot]=b.ply+2;foe.comboFrozenSlots??={};foe.comboFrozenSlots[slot]=b.ply+2;events.push(emit(b,ctx.who,'robot-combo-slot-frozen','Gabbia di Brina: slot congelato',{cardId:c.id,pairId:p.id,machineSlot:slot,targetWho:other(ctx.who),untilPly:b.ply+2}));}
   }else if(effect==='shield'){
    const target=[side.ships[0],...side.escorts.filter(unitAlive)].sort((a,z)=>a.hp/a.maxHp-z.hp/z.maxHp)[0];
    target.robotComboShield={amount:p.shieldHp,untilPly:b.ply+2,cardId:c.id};
+   events.push(emit(b,ctx.who,'robot-combo-shield','Scudo '+p.shieldHp+' HP',{cardId:c.id,pairId:p.id,targetKind:target===side.ships[0]?'part':'escort',targetId:target===side.ships[0]?'weapons':target.id,amount:p.shieldHp,untilPly:b.ply+2}));
   }else if(effect==='suppressDefense'||effect==='weakenDefense')comboSuspendOne(b,ctx.who,c.id,events);
   else if(effect==='disableSupport'){
    const unit=affected.find(t=>t.kind==='escort'&&unitAlive(t.unit))?.unit;
-   if(unit)unit.disabledUntilPly=Math.max(unit.disabledUntilPly||0,b.ply+2);
+   if(unit)unit.silencedUntilPly=Math.max(unit.silencedUntilPly||0,b.ply+2);
   }else if(effect==='energyDrain'){
    // Only actual physical cards, not a manufactured energy resource.
    const removed=(foe.energyPile||[]).splice(0,p.energyDrain);
    for(const item of removed){const id=typeof item==='string'?item:item.id,remaining=typeof item==='string'?1:item.remaining;
-    const e=item.elementId||card(id)?.effectSpec?.elementId;foe.elementalCharges[e]=Math.max(0,(foe.elementalCharges[e]||0)-remaining);
-    if(!foe.elementalCharges[e])delete foe.elementalCharges[e];foe.discard.push(id);}
+    const byElement={};if(item?.types){for(const e of item.types)byElement[e]=(byElement[e]||0)+1;}
+    else{const e=item.elementId||card(id)?.effectSpec?.elementId;if(e)byElement[e]=remaining;}
+    for(const [e,n] of Object.entries(byElement)){foe.elementalCharges[e]=Math.max(0,(foe.elementalCharges[e]||0)-n);if(!foe.elementalCharges[e])delete foe.elementalCharges[e];}
+    foe.discard.push(id);}
   }
   events.push(emit(b,ctx.who,'robot-combo-status',p.name+' · '+effect,{cardId:c.id,pairId:p.id,effect}));
  }
@@ -4974,7 +5002,7 @@ function blockHit(b,defender,targetKind,target,ctx,events){
 function damageFleetUnit(side,kind,unit,amount,ply,overflow=null,feedback=null){
  if(kind==='escort'&&waterHidden(side,unit,ply))return 0;
  const shieldTarget=kind==='part'?side.ships[0]:unit,shield=shieldTarget.robotComboShield;
- if(shield?.untilPly>ply&&shield.amount>0&&amount>0){const absorbed=Math.min(amount,shield.amount);shield.amount-=absorbed;amount-=absorbed;}
+ if(shield?.untilPly>ply&&shield.amount>0&&amount>0){const absorbed=Math.min(amount,shield.amount);shield.amount-=absorbed;amount-=absorbed;if(feedback&&absorbed)feedback.events.push(emit(feedback.b,feedback.who,'robot-combo-shield-absorb','Scudo combinata: '+absorbed+' HP',{actualAbsorbed:absorbed,targetKind:kind,targetId:shieldTarget.id,cardId:shield.cardId}));}
  const expansionShield=shieldTarget.robotExpansionShield;
  if(expansionShield?.untilPly>ply&&expansionShield.amount>0&&amount>0){const absorbed=Math.min(amount,expansionShield.amount);amount-=absorbed;expansionShield.amount-=absorbed;if(expansionShield.amount<=0)delete shieldTarget.robotExpansionShield;if(feedback&&absorbed)feedback.events.push(emit(feedback.b,feedback.who,'robot-expansion-shield-absorb','Scudo Robot Attack: '+absorbed+' HP',{actualAbsorbed:absorbed,targetId:shieldTarget.id,cardId:expansionShield.cardId}));}
  const ownPeak=feedback&&!Object.hasOwn(feedback,'peakContact')?

@@ -1,3 +1,6 @@
+import {pairedComboHas,pairedComboVisual} from './pairedComboMedia.js';
+import {ROBOT_COMBO_BY_ID} from './fleetNext/robotComboCards.js';
+import {standaloneGlow} from './standaloneComboMedia.js';
 import {standaloneComboProfile} from './standaloneComboMedia.js';
 import {expansionProfile,expansionCard,expansionSignature} from './robotExpansionVfx.js';
 import {lightDescriptor} from './lightBattleSequence.js';
@@ -41,7 +44,7 @@ export const maglioVariant=id=>MAGLIO_VARIANTS.find(v=>v.id===id)||null;
 // Volo leggibile dei proiettili approvati; il timer del turno riparte a fine impatto.
 export const MAGLIO_FLIGHT_MS=1400;
 export const MAGLIO_IMPACT_MS=950;
-export const weaponShotStartMs=(revealCount,shots=[])=>shots.length&&shots.every(s=>s.standaloneCombo)&&revealCount===1?350:980+revealCount*520;
+export const weaponShotStartMs=(revealCount,shots=[])=>shots.length&&((shots.every(s=>s.standaloneCombo)&&revealCount===1)||shots.every(s=>s.pairedCombo))?350:980+revealCount*520;
 export const MAGLIO_FX_MS=weaponShotStartMs(1)+MAGLIO_FLIGHT_MS+MAGLIO_IMPACT_MS+150;
 export const MAGLIO_SHOT_GAP_MS=260;
 const ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
@@ -62,6 +65,7 @@ const MAGLIO_FINISH=Object.freeze([
 ]);
 export function weaponEffectProfile(id,shot){
  const standalone=standaloneComboProfile(id,shot);if(standalone)return standalone;
+ if(pairedComboHas(id)){const c=ROBOT_COMBO_BY_ID[id],elementId=shot?.elementId||c.elementId,glow=standaloneGlow[elementId]||'#fff';return {approved:true,kind:'paired-combo',cardId:id,familyId:id,elementId,rarity:c.rarita,tier:c.rarita==='Epica'?2:3,core:glow,glow,secondary:glow,flightMs:shot?.burnTick?1:440,impactMs:420,chargeMs:0,pairedCombo:true};}
  if(expansionCard(id))return expansionProfile(id,shot);
  const definition=WEAPON_NEAR_FINAL_BY_ID[id];
  if(!definition)return null;
@@ -133,7 +137,7 @@ export function maglioShots(events=[]){
 // Ogni bersaglio e ogni danno vengono dagli eventi del motore, mai dal renderer.
 function weaponEventPresentation(events=[]){
  const shots=[],transfers=[];let reservedUntil=0;
- const sequential=events.some(e=>e.standaloneCombo||metalRobotKind(e.cardId)||triphaseProfile(e.cardId)||earthEffectProfile(e.cardId)||antilightVariant(e.cardId)||iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId)||windWeaponVariant(e.cardId));
+ const sequential=events.some(e=>e.pattern==='elemental-combo'||e.standaloneCombo||metalRobotKind(e.cardId)||triphaseProfile(e.cardId)||earthEffectProfile(e.cardId)||antilightVariant(e.cardId)||iceWeaponVariant(e.cardId)||waterWeaponVariant(e.cardId)||coreTargetingVariant(e.cardId)||fireOverloadVariant(e.cardId)||thermalFireVariant(e.cardId)||fanFragmentVariant(e.cardId)||windWeaponVariant(e.cardId));
  const nextAction=()=>Math.max(reservedUntil,0,...shots.map(s=>{
   const p=weaponEffectProfile(s.cardId,s);return (s.delayMs||0)+(p?.flightMs||470)+(p?.impactMs||700)+(s.projectileHits?.at(-1)?.delayMs||0)+220;
  }));
@@ -162,6 +166,17 @@ function weaponEventPresentation(events=[]){
     targetKind:hit.targetKind,targetId:hit.targetId,nominalDamage:hit.nominalDamage,
     actualDamage:hit.actualDamage,defenseBlocked:!!hit.defenseBlocked,allyShipId:hit.allyShipId,
     delayMs:groupStart,fires:hit.actualDamage>0&&!!hit.targetKind&&!!hit.targetId});
+  }else if(event.kind==='weapon-designed-shot'&&event.pattern==='elemental-combo'&&pairedComboHas(event.cardId)){
+   const start=nextAction();
+   const hits=(event.impacts||[]).filter(h=>h.projectileEmitted&&h.targetKind&&h.targetId);
+   for(const [impactIndex,h] of hits.entries()){
+    const visual=pairedComboVisual(event.cardId,h.phase);if(!visual)continue;
+    shots.push({...event,...h,impactIndex,visual,pairedCombo:true,delayMs:start+impactIndex*220,visualGroupId:event.who+':'+eventIndex+':'+impactIndex,fires:!h.defenseBlocked&&h.actualDamage>0,defenseBlocked:!!h.defenseBlocked});
+   }
+   if(hits.length)reservedUntil=start+(hits.length-1)*220+440+420;
+  }else if(event.kind==='robot-combo-burn'&&event.actualDamage>0&&pairedComboHas(event.cardId)){
+   const start=nextAction(),visual=pairedComboVisual(event.cardId,'combo');
+   shots.push({...event,pairedCombo:true,visual,phase:'combo',burnTick:true,elementId:'plasma',targetId:event.targetKind==='part'?'weapons':event.targetId,delayMs:start,fires:true,defenseBlocked:false});
   }else if(event.kind==='weapon-designed-shot'&&event.standaloneCombo){
    const start=nextAction();for(const [impactIndex,h] of (event.impacts||[]).entries()){if(!h.projectileEmitted||!h.targetKind||!h.targetId)continue;shots.push({...event,...h,impactIndex,activationStartMs:start,visualGroupId:event.activationId,delayMs:start+h.launchMs,fires:!h.defenseBlocked,defenseBlocked:!!h.defenseBlocked});}
    reservedUntil=start+event.durationMs;
@@ -325,7 +340,7 @@ export function maglioPresentationBerths(unit,chosenCards,ply,shots=[],resolvedU
   if(!weaponEffectProfile(shot.cardId)?.approved)continue;
   const machine=resolvedUnit?.machines?.find(m=>m.id===shot.machineId);
   berths[shot.machineSlot]={...(machine||berths[shot.machineSlot]),
-   id:shot.machineId,sourceCardId:shot.cardId,name:WEAPON_NEAR_FINAL_BY_ID[shot.cardId]?.name||expansionCard(shot.cardId)?.name,
+   id:shot.machineId,sourceCardId:shot.cardId,name:WEAPON_NEAR_FINAL_BY_ID[shot.cardId]?.name||expansionCard(shot.cardId)?.name||ROBOT_COMBO_BY_ID[shot.cardId]?.nome||machine?.name,
    pending:false,maglioShot:shot};
  }
  return berths;

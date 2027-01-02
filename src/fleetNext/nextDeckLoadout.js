@@ -111,6 +111,7 @@ export function saveNextDeckSelection(inventory,shipId,level,ids,storage=globalT
  }catch(e){return {ok:false,reason:e?.message||'Impossibile salvare il mazzo'};}
 }
 export function buyNextCommonCard(inventory,id){
+ if(STANDALONE_COMBO_CARD_BY_ID[id]||ROBOT_COMBO_BY_ID[id])return {ok:false,reason:'Disponibile soltanto nei pacchetti dedicati'};
  if(systemCardPaused(id))return {ok:false,reason:'Carta temporaneamente sospesa'};
  if(FUSION_SHIP_CARD_BY_ID[id]||FUSION_PAIR_BY_ID[id])return {ok:false,reason:'Acquisizione Fusione ancora da definire'};
  const def=crew[id]||ELEMENTAL_COUNTER_BY_ID[id]||APPROVED_STRATEGY_BY_ID[id]||NEXT_COMMON_CARD_BY_ID[id]||ENERGY_CARD_BY_ID[id]||FUSION_SHIP_CARD_BY_ID[id]||NEXT_NEW_WEAPON_BY_ID[id];
@@ -169,7 +170,7 @@ export function evolveNextCounterWithDuplicates(inventory,id){
 }
 export const NEXT_COMMON_AVAILABLE=Object.freeze([...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,
  ...ENERGY_CARDS,
- ...NEXT_WEAPON_COLLECTION_CARDS,...STANDALONE_COMBO_CARDS,...SIPHON_ATTACKS,...ELEMENTAL_TERRAIN_CARDS,...ALL_COUNTER_CARDS]);
+ ...NEXT_WEAPON_COLLECTION_CARDS,...STANDALONE_COMBO_CARDS,...ROBOT_COMBO_CARDS,...SIPHON_ATTACKS,...ELEMENTAL_TERRAIN_CARDS,...ALL_COUNTER_CARDS]);
 
 // Exact, user-approved 80 identities excluded from every new premade deck.
 // Acquisition channel assignment is deliberately pending (do not grant them).

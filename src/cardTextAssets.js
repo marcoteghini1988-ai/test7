@@ -1,3 +1,4 @@
+import {pairedComboHas,pairedComboFacePath} from './pairedComboMedia.js';
 import {standaloneComboHas,standaloneComboFrontPath} from './standaloneComboMedia.js';
 import {hasEnergy40Front} from './energy40Fronts.js';
 import {hasExpansionFront,expansionFrontPath} from './robotExpansionFronts.js';
@@ -33,7 +34,7 @@ export const APPROVED_STRATEGY_CARD_IDS=Object.freeze([
  ...['21','22','25','31','32','34-c','34-r','34-e','34-l'].map(number=>'strategy-'+number)
 ]);
 export const robotAttackWords=Object.freeze({...gravityWords,...earthWords,...lightningWords,...waterWords,...lightWords,...metalWords});
-export const hasCardTextLayer=id=>standaloneComboHas(id)||hasExpansionFront(id)||hasLegendaryFront(id)||hasEnergy40Front(id)||hasCounter40Front(id)||hasD02Front(id)||hasStrategyFront(id)||Object.hasOwn(robotAttackWords,id)||LOCALIZED_WEAPON_CARD_IDS.includes(id)||APPROVED_STRATEGY_CARD_IDS.includes(id);
+export const hasCardTextLayer=id=>pairedComboHas(id)||standaloneComboHas(id)||hasExpansionFront(id)||hasLegendaryFront(id)||hasEnergy40Front(id)||hasCounter40Front(id)||hasD02Front(id)||hasStrategyFront(id)||Object.hasOwn(robotAttackWords,id)||LOCALIZED_WEAPON_CARD_IDS.includes(id)||APPROVED_STRATEGY_CARD_IDS.includes(id);
 const ASSET_ROOT=(import.meta.env?.VITE_ASSET_ROOT||'/assets').replace(/\/+$/,'');
 export function robotAttackTextPath(id,locale){
  if(Object.hasOwn(robotAttackWords,id)||WIND_APPROVED_CARD_IDS.includes(id)||
@@ -44,6 +45,7 @@ export function robotAttackTextPath(id,locale){
 export const gravityCardTextPath=(id,locale)=>Object.hasOwn(gravityWords,id)?robotAttackTextPath(id,locale):null;
 export const strategyCardTextPath=(id,locale)=>APPROVED_STRATEGY_CARD_IDS.includes(id)?ASSET_ROOT+'/strategy-cards/text/'+locale+'/'+id+'.svg':null;
 export function cardTextBasePath(id){
+ if(pairedComboHas(id))return pairedComboFacePath(id);
  if(standaloneComboHas(id))return standaloneComboFrontPath(id);
  if(hasExpansionFront(id))return expansionFrontPath(id);
  if(hasLegendaryFront(id)||hasEnergy40Front(id)||hasCounter40Front(id)||hasD02Front(id)||hasStrategyFront(id))return fullBleedArt(id);

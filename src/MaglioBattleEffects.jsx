@@ -1,5 +1,8 @@
+import PairedComboOverlay from './PairedComboOverlay.jsx';
 import StandaloneComboOverlay from './StandaloneComboOverlay.jsx';
-import {standaloneComboOrigin} from './standaloneComboMedia.js';
+import {standaloneComboOrigin,standaloneComboPose} from './standaloneComboMedia.js';
+import {STANDALONE_COMBO_BY_ID} from './fleetNext/standaloneComboData.js';
+import {isNewMixedCombo,mixedDirectedRoute} from './mixedComboDirection.js';
 import {expansionSignature,expansionSound} from './robotExpansionVfx.js';
 import {reviewedJawActive,jawHapticPhase,jawPhasePlan} from './terraMetalPresentation.js';
 import {reviewedNine,reviewedNineDamage,reviewedNineAudio,preloadReviewedNine} from './robotNineMedia.js';
@@ -167,7 +170,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
     ref.current.dataset.hapticPhase=phase;ref.current.dataset.hapticPattern=JSON.stringify(result.pattern);}
   });
   for(const shot of shots){
-   if(shot.standaloneCombo)continue; // per-contributor cues on native clock
+   if(shot.standaloneCombo||shot.pairedCombo)continue; // dedicated cues on native clock
    if(!shot.fires&&!shot.defenseBlocked&&!shot.coreChargeLost&&!shot.energySpent)continue;
    const profile=weaponEffectProfile(shot.cardId,shot);
    if(!profile)continue;
@@ -239,7 +242,8 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
     const source=shot.cascadeTransfer?combatTargetElement(root,{...shot,
      targetKind:shot.sourceTargetKind,targetId:shot.sourceTargetId}):null;
     if(shot.cascadeTransfer&&!source)return [];
-    const from=source?{...boardHullPoint(source,board),edge:'previous-hull'}:(standaloneComboOrigin(shot)||robotFigureOrigin(shot,figureEntries)||weaponLaunchOrigin(shot));
+    const row=STANDALONE_COMBO_BY_ID[shot.cardId];const directed=shot.standaloneCombo&&shot.contributor&&isNewMixedCombo(row)?{...mixedDirectedRoute(standaloneComboPose(row,shot.contributor,shot.who),to).from,edge:'standalone-combo-'+shot.who}:null;
+    const from=directed||(source?{...boardHullPoint(source,board),edge:'previous-hull'}:(standaloneComboOrigin(shot)||robotFigureOrigin(shot,figureEntries)||weaponLaunchOrigin(shot)));
     if(!from||!profile)return [];
     const start=shotStart+(shot.delayMs||0);
     if(!profile.approved&&!shot.defenseBlocked&&!shot.counterPrevented){
@@ -293,6 +297,7 @@ export default function MaglioBattleEffects({shots=[],events=[],selectedCards=[]
    </React.Fragment>;
   })}
   <StandaloneComboOverlay {...{events,shots,shotStart,startedAt,pace,clock}}/>
+  <PairedComboOverlay {...{events,paths,shotStart,startedAt,pace,clock}}/>
   <RobotAttackFigureOverlay entries={figureEntries} shotStart={shotStart} startedAt={startedAt} pace={pace} clock={clock}/>
   <WeaponCardInteractions events={events} paths={paths} startedAt={startedAt} pace={pace} clock={clock} originalSides={originalSides} resolvedSides={resolvedSides}/>
   <CoreThunderCardState events={events} paths={paths} startedAt={startedAt} pace={pace} clock={clock} expiryAt={weaponExpiryStartMs(shots,shotStart)}/>

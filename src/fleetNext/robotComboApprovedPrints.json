@@ -1,0 +1,662 @@
+[
+  {
+    "id": "s01",
+    "name": "Mare Elettrico",
+    "nameEn": "Electrified Seawater",
+    "oldName": "Mare Elettrico",
+    "mode": "synergy",
+    "rarity": "Epica",
+    "cost": 0,
+    "costElement": null,
+    "cards": [
+      {
+        "id": "robot-combo-s01-a",
+        "nome": "Propulsore di Marea",
+        "name": "Tidewater Propulsor",
+        "elementId": "refrigerant",
+        "soloDamage": 48,
+        "attackIt": "Getto di Marea",
+        "attackEn": "Tidalcrest Jet"
+      },
+      {
+        "id": "robot-combo-s01-b",
+        "nome": "Emettitore a Scintilla",
+        "name": "Spark Arc Emitter",
+        "elementId": "ionic",
+        "soloDamage": 52,
+        "attackIt": "Scintilla ad Arco",
+        "attackEn": "Arcpoint Discharge"
+      }
+    ],
+    "descriptionIt": "Infligge 30 HP extra a ogni macchina nemica viva.",
+    "descriptionEn": "Extra 30 HP to each living enemy Mother and Support.",
+    "atk": null
+  },
+  {
+    "id": "s02",
+    "name": "Tornado di Braci",
+    "nameEn": "Emberwind Tornado",
+    "oldName": "Vortice Infernale",
+    "mode": "synergy",
+    "rarity": "Epica",
+    "cost": 0,
+    "costElement": null,
+    "cards": [
+      {
+        "id": "robot-combo-s02-a",
+        "nome": "Spirale di Brace",
+        "name": "Ember Helix Projector",
+        "elementId": "plasma",
+        "soloDamage": 48,
+        "attackIt": "Vortice di Brace",
+        "attackEn": "Coiled Ember Burst"
+      },
+      {
+        "id": "robot-combo-s02-b",
+        "nome": "Turbina a Spirale",
+        "name": "Spiral Gust Turbine",
+        "elementId": "aerial",
+        "soloDamage": 48,
+        "attackIt": "Raffica Elicoidale",
+        "attackEn": "Helical Gust"
+      }
+    ],
+    "descriptionIt": "Infligge 24 HP extra al bersaglio. Se fa danno: 18 HP per 2 turni nemici.",
+    "descriptionEn": "Extra 24 HP to target. If damage: 18 HP on its next 2 enemy turns.",
+    "atk": null
+  },
+  {
+    "id": "s03",
+    "name": "Gabbia di Brina",
+    "nameEn": "Frostweave Cage",
+    "oldName": "Prigione Cristallina",
+    "mode": "synergy",
+    "rarity": "Epica",
+    "cost": 0,
+    "costElement": null,
+    "cards": [
+      {
+        "id": "robot-combo-s03-a",
+        "nome": "Iniettore di Resina Acquosa",
+        "name": "Aqueous Resin Injector",
+        "elementId": "refrigerant",
+        "soloDamage": 50,
+        "attackIt": "Getto Resinoso",
+        "attackEn": "Resinous Jet"
+      },
+      {
+        "id": "robot-combo-s03-b",
+        "nome": "Reticolo di Ghiaccio",
+        "name": "Ice Lattice Unit",
+        "elementId": "cryogenic",
+        "soloDamage": 48,
+        "attackIt": "Reticolo di Cristalli",
+        "attackEn": "Crystalline Mesh Shot"
+      }
+    ],
+    "descriptionIt": "Infligge 25 HP extra. Se fa danno, blocca il primo slot Robot Attack disponibile per il prossimo turno nemico.",
+    "descriptionEn": "Extra 25 HP. If actual damage: lock first available enemy Robot Attack slot for next enemy turn.",
+    "atk": null
+  },
+  {
+    "id": "s04",
+    "name": "Scudo di Basalto e Lega",
+    "nameEn": "Basalt-Alloy Guard",
+    "oldName": "Scudo Tellurico",
+    "mode": "synergy",
+    "rarity": "Epica",
+    "cost": 0,
+    "costElement": null,
+    "cards": [
+      {
+        "id": "robot-combo-s04-a",
+        "nome": "Pulsatore di Basalto",
+        "name": "Basalt Pulsator",
+        "elementId": "mineral",
+        "soloDamage": 50,
+        "attackIt": "Impulso di Basalto",
+        "attackEn": "Basalt Shock Pulse"
+      },
+      {
+        "id": "robot-combo-s04-b",
+        "nome": "Bastione di Lega",
+        "name": "Alloy-Plate Bastion",
+        "elementId": "metallic",
+        "soloDamage": 52,
+        "attackIt": "Colpo di Lega",
+        "attackEn": "Plate Alloy Impact"
+      }
+    ],
+    "descriptionIt": "Infligge 25 HP extra; scudo di 40 HP all’alleata viva più ferita in proporzione, fino al prossimo turno proprio.",
+    "descriptionEn": "Extra 25 HP. Then on actual damage: 40 HP shield to most injured living ally until next own turn.",
+    "atk": null
+  },
+  {
+    "id": "s05",
+    "name": "Triplice Fronte Gelido",
+    "nameEn": "Threefold Frostfront",
+    "oldName": "Bufera Artica",
+    "mode": "synergy",
+    "rarity": "Epica",
+    "cost": 0,
+    "costElement": null,
+    "cards": [
+      {
+        "id": "robot-combo-s05-a",
+        "nome": "Dardiera di Cristalli",
+        "name": "Crystal Dart Rack",
+        "elementId": "cryogenic",
+        "soloDamage": 48,
+        "attackIt": "Raffica di Cristalli",
+        "attackEn": "Crystal Dart Burst"
+      },
+      {
+        "id": "robot-combo-s05-b",
+        "nome": "Soffiatore di Brina",
+        "name": "White Gust Blower",
+        "elementId": "aerial",
+        "soloDamage": 50,
+        "attackIt": "Raffica Bianca",
+        "attackEn": "Pale Windblast"
+      }
+    ],
+    "descriptionIt": "Infligge 3 impatti extra da 18 HP distribuiti sui nemici vivi.",
+    "descriptionEn": "Three extra 18 HP hits distributed among living enemy Mother and Supports.",
+    "atk": null
+  },
+  {
+    "id": "s06",
+    "name": "Sciame Fantasma",
+    "nameEn": "Phantom Swarm",
+    "oldName": "Sciame Fantasma",
+    "mode": "synergy",
+    "rarity": "Leggendaria",
+    "cost": 2,
+    "costElement": "metallic",
+    "cards": [
+      {
+        "id": "robot-combo-s06-a",
+        "nome": "Velario Spettrale",
+        "name": "Spectral Canopy Unit",
+        "elementId": "void",
+        "soloDamage": 76,
+        "attackIt": "Onda Velata",
+        "attackEn": "Veiled Shockwave"
+      },
+      {
+        "id": "robot-combo-s06-b",
+        "nome": "Dispersore di Lamine",
+        "name": "Metal Flake Disperser",
+        "elementId": "metallic",
+        "soloDamage": 80,
+        "attackIt": "Raffica di Lamine",
+        "attackEn": "Metal Flake Volley"
+      }
+    ],
+    "descriptionIt": "60 HP extra alla Madre nemica, ignorando la copertura dei Supporti. I Counter si applicano normalmente.",
+    "descriptionEn": "60 extra HP to enemy Mother, ignoring Support cover. Counters apply.",
+    "atk": null
+  },
+  {
+    "id": "s07",
+    "name": "Risveglio Magmatico",
+    "nameEn": "Magmatic Awakening",
+    "oldName": "Risveglio Magmatico",
+    "mode": "synergy",
+    "rarity": "Leggendaria",
+    "cost": 2,
+    "costElement": "mineral",
+    "cards": [
+      {
+        "id": "robot-combo-s07-a",
+        "nome": "Crogiolo di Brace",
+        "name": "Ember Crucible Unit",
+        "elementId": "plasma",
+        "soloDamage": 78,
+        "attackIt": "Fioritura di Braci",
+        "attackEn": "Ember Bloom Burst"
+      },
+      {
+        "id": "robot-combo-s07-b",
+        "nome": "Sollevatore di Basalto",
+        "name": "Basalt Raiser",
+        "elementId": "mineral",
+        "soloDamage": 82,
+        "attackIt": "Sollevamento Tellurico",
+        "attackEn": "Bedrock Uplift"
+      }
+    ],
+    "descriptionIt": "34 HP extra a Madre e Supporti nemici. Se colpiti e vivi: altri 20 HP al prossimo turno nemico.",
+    "descriptionEn": "34 extra HP to enemy Mother and Supports. Hit survivors: 20 HP next enemy turn.",
+    "atk": null
+  },
+  {
+    "id": "s08",
+    "name": "Rifrazione Abissale",
+    "nameEn": "Abyssal Refraction",
+    "oldName": "Rifrazione Abissale",
+    "mode": "synergy",
+    "rarity": "Leggendaria",
+    "cost": 2,
+    "costElement": "refrigerant",
+    "cards": [
+      {
+        "id": "robot-combo-s08-a",
+        "nome": "Prisma Rifrangente",
+        "name": "Refracting Prism Unit",
+        "elementId": "radiant",
+        "soloDamage": 78,
+        "attackIt": "Lampo Rifratto",
+        "attackEn": "Refracted Flare"
+      },
+      {
+        "id": "robot-combo-s08-b",
+        "nome": "Specchio di Marea",
+        "name": "Tide Mirror Unit",
+        "elementId": "refrigerant",
+        "soloDamage": 76,
+        "attackIt": "Riflesso di Marea",
+        "attackEn": "Tide Reflection"
+      }
+    ],
+    "descriptionIt": "3 impatti extra da 34 HP distribuiti tra i nemici vivi. Le difese valgono per ogni impatto.",
+    "descriptionEn": "Three extra 34 HP hits distributed among living enemy machines.",
+    "atk": null
+  },
+  {
+    "id": "s09",
+    "name": "Ciclone delle Orbite",
+    "nameEn": "Cyclone of Orbits",
+    "oldName": "Vortice Orbitale",
+    "mode": "synergy",
+    "rarity": "Leggendaria",
+    "cost": 1,
+    "costElement": "aerial",
+    "cards": [
+      {
+        "id": "robot-combo-s09-a",
+        "nome": "Attrattore Orbitale",
+        "name": "Orbital Attractor Unit",
+        "elementId": "gravity",
+        "soloDamage": 76,
+        "attackIt": "Trazione Orbitale",
+        "attackEn": "Orbital Traction"
+      },
+      {
+        "id": "robot-combo-s09-b",
+        "nome": "Turbina Ciclonica",
+        "name": "Cyclone Turbine Unit",
+        "elementId": "aerial",
+        "soloDamage": 80,
+        "attackIt": "Vortice di Turbina",
+        "attackEn": "Turbine Vortex"
+      }
+    ],
+    "descriptionIt": "76 HP extra concentrati sul bersaglio scelto.",
+    "descriptionEn": "76 extra HP to chosen legal target.",
+    "atk": null
+  },
+  {
+    "id": "s10",
+    "name": "Tempesta Crepuscolare",
+    "nameEn": "Twilight Storm",
+    "oldName": "Tempesta Crepuscolare",
+    "mode": "synergy",
+    "rarity": "Leggendaria",
+    "cost": 2,
+    "costElement": "void",
+    "cards": [
+      {
+        "id": "robot-combo-s10-a",
+        "nome": "Emettitore del Crepuscolo",
+        "name": "Twilight Arc Emitter",
+        "elementId": "ionic",
+        "soloDamage": 82,
+        "attackIt": "Saetta Crepuscolare",
+        "attackEn": "Twilight Arcstrike"
+      },
+      {
+        "id": "robot-combo-s10-b",
+        "nome": "Pulsatore di Penombra",
+        "name": "Penumbra Pulsator",
+        "elementId": "void",
+        "soloDamage": 76,
+        "attackIt": "Impulso di Penombra",
+        "attackEn": "Penumbra Burst"
+      }
+    ],
+    "descriptionIt": "55 HP extra. Se fa danno, sospende il primo Counter attivo scoperto per il prossimo turno nemico.",
+    "descriptionEn": "55 extra HP. If damage: suspend first active open Counter next enemy turn.",
+    "atk": null
+  },
+  {
+    "id": "b01",
+    "name": "Triplice Arco Magnetico",
+    "nameEn": "Threefold Magnetic Arc",
+    "oldName": "Tempesta Magnetica",
+    "mode": "symbiosis",
+    "rarity": "Epica",
+    "cost": 0,
+    "costElement": null,
+    "cards": [
+      {
+        "id": "robot-combo-b01-a",
+        "nome": "Anello Ferromagnetico",
+        "name": "Ferromagnetic Ring Unit",
+        "elementId": "metallic",
+        "soloDamage": 0,
+        "attackIt": "Triplice Arco Magnetico",
+        "attackEn": "Threefold Magnetic Arc"
+      },
+      {
+        "id": "robot-combo-b01-b",
+        "nome": "Anello a Ioni",
+        "name": "Ion Ring Unit",
+        "elementId": "ionic",
+        "soloDamage": 0,
+        "attackIt": "Triplice Arco Magnetico",
+        "attackEn": "Threefold Magnetic Arc"
+      }
+    ],
+    "descriptionIt": "Tre impatti da 46 HP, distribuiti fra Madre e Supporti nemici vivi.",
+    "descriptionEn": "Three 46 HP impacts distributed among living enemy Mother and Supports.",
+    "atk": "3 X 46 HP"
+  },
+  {
+    "id": "b02",
+    "name": "Cedimento della Crosta",
+    "nameEn": "Crustal Subsidence",
+    "oldName": "Collasso Tettonico",
+    "mode": "symbiosis",
+    "rarity": "Epica",
+    "cost": 0,
+    "costElement": null,
+    "cards": [
+      {
+        "id": "robot-combo-b02-a",
+        "nome": "Corona di Roccia",
+        "name": "Stone-Crown Automaton",
+        "elementId": "mineral",
+        "soloDamage": 0,
+        "attackIt": "Cedimento della Crosta",
+        "attackEn": "Crustal Subsidence"
+      },
+      {
+        "id": "robot-combo-b02-b",
+        "nome": "Corona Gravitazionale",
+        "name": "Gravity-Crown Automaton",
+        "elementId": "gravity",
+        "soloDamage": 0,
+        "attackIt": "Cedimento della Crosta",
+        "attackEn": "Crustal Subsidence"
+      }
+    ],
+    "descriptionIt": "Infligge 125 HP al bersaglio scelto.",
+    "descriptionEn": "125 HP to chosen legal target.",
+    "atk": "125 HP"
+  },
+  {
+    "id": "b03",
+    "name": "Frattura Caldo-Freddo",
+    "nameEn": "Heat-Frost Fracture",
+    "oldName": "Shock Termico",
+    "mode": "symbiosis",
+    "rarity": "Epica",
+    "cost": 0,
+    "costElement": null,
+    "cards": [
+      {
+        "id": "robot-combo-b03-a",
+        "nome": "Disgregatore di Lava",
+        "name": "Lava Disruptor Unit",
+        "elementId": "plasma",
+        "soloDamage": 0,
+        "attackIt": "Frattura Caldo-Freddo",
+        "attackEn": "Heat-Frost Fracture"
+      },
+      {
+        "id": "robot-combo-b03-b",
+        "nome": "Fratturatore di Gelo",
+        "name": "Frost Fracturer",
+        "elementId": "cryogenic",
+        "soloDamage": 0,
+        "attackIt": "Frattura Caldo-Freddo",
+        "attackEn": "Heat-Frost Fracture"
+      }
+    ],
+    "descriptionIt": "112 HP. Se fa danno, sospende il primo Counter attivo scoperto per il prossimo turno nemico.",
+    "descriptionEn": "112 HP. If damage: suspend first active open Counter next enemy turn.",
+    "atk": "112 HP"
+  },
+  {
+    "id": "b04",
+    "name": "Lame di Luce nel Vento",
+    "nameEn": "Windborne Light Blades",
+    "oldName": "Lama Aurora",
+    "mode": "symbiosis",
+    "rarity": "Epica",
+    "cost": 0,
+    "costElement": null,
+    "cards": [
+      {
+        "id": "robot-combo-b04-a",
+        "nome": "Intrecciatore di Raggi",
+        "name": "Ray Interlacer",
+        "elementId": "radiant",
+        "soloDamage": 0,
+        "attackIt": "Lame di Luce nel Vento",
+        "attackEn": "Windborne Light Blades"
+      },
+      {
+        "id": "robot-combo-b04-b",
+        "nome": "Intrecciatore di Raffiche",
+        "name": "Gust Interlacer",
+        "elementId": "aerial",
+        "soloDamage": 0,
+        "attackIt": "Lame di Luce nel Vento",
+        "attackEn": "Windborne Light Blades"
+      }
+    ],
+    "descriptionIt": "Tre impatti da 42 HP, distribuiti fra Madre e Supporti nemici vivi.",
+    "descriptionEn": "Three 42 HP impacts distributed among living enemy machines.",
+    "atk": "3 X 42 HP"
+  },
+  {
+    "id": "b05",
+    "name": "Marea Minerale",
+    "nameEn": "Mineral Tide",
+    "oldName": "Marea Minerale",
+    "mode": "symbiosis",
+    "rarity": "Epica",
+    "cost": 0,
+    "costElement": null,
+    "cards": [
+      {
+        "id": "robot-combo-b05-a",
+        "nome": "Canalizzatore Minerale",
+        "name": "Mineral Channeler",
+        "elementId": "mineral",
+        "soloDamage": 0,
+        "attackIt": "Marea Minerale",
+        "attackEn": "Mineral Tide"
+      },
+      {
+        "id": "robot-combo-b05-b",
+        "nome": "Convogliatore di Marea",
+        "name": "Tidal Flow Collector",
+        "elementId": "refrigerant",
+        "soloDamage": 0,
+        "attackIt": "Marea Minerale",
+        "attackEn": "Mineral Tide"
+      }
+    ],
+    "descriptionIt": "74 HP a ciascun Supporto nemico vivo. Se non ne resta nessuno, 74 HP alla Madre nemica.",
+    "descriptionEn": "74 HP to each living enemy Support; if none, 74 HP to enemy Mother.",
+    "atk": "74 HP"
+  },
+  {
+    "id": "b06",
+    "name": "Corona di Luce Eclissata",
+    "nameEn": "Eclipsed Light Crown",
+    "oldName": "Eclissi Assoluta",
+    "mode": "symbiosis",
+    "rarity": "Leggendaria",
+    "cost": 2,
+    "costElement": "void",
+    "cards": [
+      {
+        "id": "robot-combo-b06-a",
+        "nome": "Custode del Disco Solare",
+        "name": "Solar Disc Sentinel",
+        "elementId": "radiant",
+        "soloDamage": 0,
+        "attackIt": "Corona di Luce Eclissata",
+        "attackEn": "Eclipsed Light Crown"
+      },
+      {
+        "id": "robot-combo-b06-b",
+        "nome": "Custode del Disco Oscuro",
+        "name": "Dark Disc Sentinel",
+        "elementId": "void",
+        "soloDamage": 0,
+        "attackIt": "Corona di Luce Eclissata",
+        "attackEn": "Eclipsed Light Crown"
+      }
+    ],
+    "descriptionIt": "Se la coppia si attiva, sospende il primo Counter attivo scoperto solo per l’impatto.",
+    "descriptionEn": "Suspend first active open Counter for this impact only, if pair activates.",
+    "atk": "180 HP"
+  },
+  {
+    "id": "b07",
+    "name": "Prisma a Orbite Incrociate",
+    "nameEn": "Cross-Orbit Prism",
+    "oldName": "Prisma Orbitale",
+    "mode": "symbiosis",
+    "rarity": "Leggendaria",
+    "cost": 2,
+    "costElement": "gravity",
+    "cards": [
+      {
+        "id": "robot-combo-b07-a",
+        "nome": "Reticolo di Lenti",
+        "name": "Lens Lattice",
+        "elementId": "radiant",
+        "soloDamage": 0,
+        "attackIt": "Prisma a Orbite Incrociate",
+        "attackEn": "Cross-Orbit Prism"
+      },
+      {
+        "id": "robot-combo-b07-b",
+        "nome": "Reticolo di Orbite",
+        "name": "Orbit Lattice",
+        "elementId": "gravity",
+        "soloDamage": 0,
+        "attackIt": "Prisma a Orbite Incrociate",
+        "attackEn": "Cross-Orbit Prism"
+      }
+    ],
+    "descriptionIt": "Infligge 205 HP al bersaglio scelto.",
+    "descriptionEn": "205 HP to chosen legal target.",
+    "atk": "205 HP"
+  },
+  {
+    "id": "b08",
+    "name": "Sarcofago di Gelo e Lega",
+    "nameEn": "Frost-Alloy Vault",
+    "oldName": "Sarcofago Cristallino",
+    "mode": "symbiosis",
+    "rarity": "Leggendaria",
+    "cost": 1,
+    "costElement": "metallic",
+    "cards": [
+      {
+        "id": "robot-combo-b08-a",
+        "nome": "Cripta di Brina",
+        "name": "Frost Vault Unit",
+        "elementId": "cryogenic",
+        "soloDamage": 0,
+        "attackIt": "Sarcofago di Gelo e Lega",
+        "attackEn": "Frost-Alloy Vault"
+      },
+      {
+        "id": "robot-combo-b08-b",
+        "nome": "Cripta di Lega",
+        "name": "Alloy Vault Unit",
+        "elementId": "metallic",
+        "soloDamage": 0,
+        "attackIt": "Sarcofago di Gelo e Lega",
+        "attackEn": "Frost-Alloy Vault"
+      }
+    ],
+    "descriptionIt": "Solo contro un Supporto nemico vivo. Se fa danno, sospende il suo passivo fino a fine del prossimo turno nemico.",
+    "descriptionEn": "155 HP to chosen living Support. If damage: passive disabled until end of next enemy turn.",
+    "atk": "155 HP"
+  },
+  {
+    "id": "b09",
+    "name": "Fusione Solare e Ionica",
+    "nameEn": "Solar-Ionic Fusion",
+    "oldName": "Nucleo Solare",
+    "mode": "symbiosis",
+    "rarity": "Leggendaria",
+    "cost": 2,
+    "costElement": "ionic",
+    "cards": [
+      {
+        "id": "robot-combo-b09-a",
+        "nome": "Reattore di Brace Solare",
+        "name": "Solar Ember Reactor",
+        "elementId": "plasma",
+        "soloDamage": 0,
+        "attackIt": "Fusione Solare e Ionica",
+        "attackEn": "Solar-Ionic Fusion"
+      },
+      {
+        "id": "robot-combo-b09-b",
+        "nome": "Reattore di Tensione",
+        "name": "Voltage Reactor Unit",
+        "elementId": "ionic",
+        "soloDamage": 0,
+        "attackIt": "Fusione Solare e Ionica",
+        "attackEn": "Solar-Ionic Fusion"
+      }
+    ],
+    "descriptionIt": "185 HP alla Madre nemica. Si applicano normalmente la copertura dei Supporti e i Counter.",
+    "descriptionEn": "185 HP to enemy Mother. Ordinary cover and Counters apply.",
+    "atk": "185 HP"
+  },
+  {
+    "id": "b10",
+    "name": "Voragine della Penombra",
+    "nameEn": "Penumbra Sink",
+    "oldName": "Singolarità Oscura",
+    "mode": "symbiosis",
+    "rarity": "Leggendaria",
+    "cost": 2,
+    "costElement": "gravity",
+    "cards": [
+      {
+        "id": "robot-combo-b10-a",
+        "nome": "Portale di Penombra",
+        "name": "Penumbra Gate Unit",
+        "elementId": "void",
+        "soloDamage": 0,
+        "attackIt": "Voragine della Penombra",
+        "attackEn": "Penumbra Sink"
+      },
+      {
+        "id": "robot-combo-b10-b",
+        "nome": "Portale di Compressione",
+        "name": "Compression Gate Unit",
+        "elementId": "gravity",
+        "soloDamage": 0,
+        "attackIt": "Voragine della Penombra",
+        "attackEn": "Penumbra Sink"
+      }
+    ],
+    "descriptionIt": "170 HP al bersaglio scelto. Se fa danno, scarta fino a 2 carte Energia nemiche e le loro cariche.",
+    "descriptionEn": "170 HP. If damage: discard up to two enemy physical Energy cards and charges.",
+    "atk": "170 HP"
+  }
+]

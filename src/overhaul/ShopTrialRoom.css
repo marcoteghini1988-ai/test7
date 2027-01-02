@@ -244,3 +244,18 @@
 .market-room .market-world [data-stall]:active{transform:none}
 .market-room .market-walk .shelf .foil{transition:translate .2s}
 .market-room .market-walk [data-stall]:active .foil{translate:0 -2px}
+
+/* The two dedicated pack shelves reuse the original sealed rigid case. */
+.market-room .pack-categories{display:flex;justify-content:center;gap:7px;flex-shrink:0;width:100%;padding:4px 3px}
+.market-room .pack-categories .jade-key{font-size:clamp(11px,2.7cqw,14px);padding:7px 10px;white-space:normal;max-width:48%}
+.market-room .pack-categories [aria-pressed=true]{border-color:#f6cb70;box-shadow:0 0 0 1px #eac578}
+.market-room .pack-table .rack{height:46%;min-height:0}
+.market-room .pack-table .offer{height:37%;min-height:0}
+.market-room .rack[data-dedicated=true]{grid-auto-rows:minmax(0,1fr)}
+.market-room .foil .combo-pack-label{display:block;font-size:.57em;letter-spacing:.04em;margin-bottom:3px}
+.market-room .unboxing[data-pair=true] .five[data-count="0"] button{width:min(36%,31cqh)}
+.market-room .unboxing[data-pair=true] .five[data-count="0"]{bottom:29%;gap:5%}
+.market-room .unboxing[data-pair=true] .five:not([data-count="0"]){gap:4%}
+@media(min-aspect-ratio:9/10){.market-room .pack-table .rack{height:35%}.market-room .pack-table .offer{height:48%}.market-room .rack[data-dedicated=true]{grid-template-columns:repeat(5,1fr)}}
+.market-room .ledger[data-layout=packs]>header h2,.market-room .ledger[data-layout=opening]>header h2{color:#ffeac6}
+.market-room .unboxing[data-pair=true] .five:not([data-count="0"]) button{width:min(24%,23cqh)}

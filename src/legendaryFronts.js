@@ -249,7 +249,7 @@ export function fullBleedArt(id,language){
  if(extraTerrain(id)){const key=id.slice(0,-1)+'L';return root+key+(key==='ET-IONIC-ATT-L'?'.png':'.webp')+finish['CRE'.indexOf(id.at(-1))];}
  if(extraTrap(id)){const tier='cre'.indexOf(id.at(-1)),approved=Object.hasOwn(extraEpics,id.slice(8,-2));return approved?trapRecovery+id+(id==='counter-t24-e'?(normalizeCardTextLocale(language??getCardTextLocale())==='en'?'-en':'-it'):'')+'.webp':root+id.slice(0,-1)+'l.webp'+finish[tier];}
  if(hasFusion40(id))return fusion40Art(id);
- if(!hasLegendaryFront(id))return previousArt(id);
+ if(!hasLegendaryFront(id))return previousArt(id,language);
  return root+id+(id==='ET-IONIC-ATT-L'?'.png':'.webp');
 }
 function wrap(description){

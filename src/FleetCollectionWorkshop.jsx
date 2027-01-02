@@ -120,7 +120,7 @@ export default function FleetCollectionWorkshop({initialTab='generic',approvedCa
   const isEnergy=c.effectSpec?.type==='energy';
   const isWeapon=!!NEXT_NEW_WEAPON_BY_ID[c.id];
   const maxOwned=isWeapon?MAX_WEAPON_INVENTORY_COPIES:cardCopyLimit(c.id);
-  const price=c.id==='fusion-ship-universal'||isEnergy&&c.rarita!=='Comune'?null:
+  const price=c.standaloneCombo||c.comboPairId||c.id==='fusion-ship-universal'||isEnergy&&c.rarita!=='Comune'?null:
    ([...Object.values(GENERAL_CARDS),...NEXT_COMMON_CARDS,...APPROVED_STRATEGY_CARDS,...ENERGY_CARDS,...FUSION_SHIP_CARDS,...ALL_COUNTER_CARDS].some(def=>def.id===c.id)||NEXT_NEW_WEAPON_BY_ID[c.id])?NEXT_CARD_COSTS[c.rarita]:null;
   return <div key={c.id} style={box}>
    <FleetCardArt id={c.id} name={print?.name||c.nome||c.name} large/>
@@ -233,7 +233,7 @@ export default function FleetCollectionWorkshop({initialTab='generic',approvedCa
     {NEXT_STANDALONE_COMBO_COLLECTION_CARDS.filter(c=>c.elementId===weaponElement&&c.rarita===weaponRarity).map(genericCardTile)}
    </div>
    <h3 style={{fontSize:13}}>Robot Attack combinate · {NEXT_ROBOT_COMBO_COLLECTION_CARDS.length} carte Epiche e Leggendarie</h3>
-   <p style={small}>Due elementi per coppia. Le sinergiche attaccano anche singolarmente; le simbiotiche richiedono entrambe le carte. Grafica e acquisizione da completare.</p>
+   <p style={small}>Due elementi per coppia. Le sinergiche attaccano anche singolarmente; le simbiotiche richiedono entrambe le carte. Pacchetto Combinata dedicato: le due carte si trovano insieme nello Shop Home per coppie miste o nello Shop del rispettivo elemento.</p>
    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:7}}>
     {NEXT_ROBOT_COMBO_COLLECTION_CARDS.filter(c=>c.elementId===weaponElement&&c.rarita===weaponRarity).map(genericCardTile)}
    </div>

@@ -51,7 +51,7 @@ export default function CinematicWeaponEffects({paths,events=[],originalSides,sh
  useEffect(()=>{
   const element=host.current,root=element?.closest('.f3d-approved-layout');if(!root)return;
   const camera=createProjectileCamera();
-  const entries=paths.filter(p=>p.profile.approved&&p.profile.kind!=='alloy-collision'&&(p.profile.elementId!=='mineral'||p.shot.expansion))
+  const entries=paths.filter(p=>p.profile.approved&&p.profile.kind!=='alloy-collision'&&(p.profile.elementId!=='mineral'||p.shot.expansion||p.shot.pairedCombo))
    .map(p=>prepareCinematicEntry(p,camera)).filter(Boolean);
   const recoils=events.filter(event=>event.kind==='next-weapon-recoil'&&
    event.cardId?.includes('aerial-boato-cosmico')&&event.loss?.some(item=>item.damage>0));

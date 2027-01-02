@@ -1,3 +1,4 @@
+import {pairedComboHas} from './pairedComboMedia.js';
 import {standaloneComboHas} from './standaloneComboMedia.js';
 import {legacyRobotEnergyCost} from './fleetNext/robotLegacyEnergy.js';
 import {namedElemental} from './namedElementalVfx.js';
@@ -154,7 +155,7 @@ export const cardTextRemainingEnergy=(charges,locale=getCardTextLocale())=>{
  return charges===1?d.energyRemainingOne:format(d.energyRemaining,{charges});
 };
 export function cardTextFields(id,locale=getCardTextLocale()){
- if(standaloneComboHas(id)||hasExpansionFront(id)||hasLegendaryFront(id)||hasEnergy40Front(id)||hasCounter40Front(id)||!hasCardTextLayer(id))return null;
+ if(pairedComboHas(id)||standaloneComboHas(id)||hasExpansionFront(id)||hasLegendaryFront(id)||hasEnergy40Front(id)||hasCounter40Front(id)||!hasCardTextLayer(id))return null;
  const engraving=robotAttackWords[id]?.[normalizeCardTextLocale(locale)]?.printed;
  if(engraving)return engraving.map(([text,x,y,size])=>({text,x,y,size}));
  if(antilightVariant(id))return antilightTextFields(id,normalizeCardTextLocale(locale));
@@ -183,7 +184,7 @@ export function cardTextFields(id,locale=getCardTextLocale()){
 const colors={Comune:['#e5edf1','#a9b9c4','#d0dce2'],Rara:['#fff0d6','#d38c5b','#f3c393'],Epica:['#ffffff','#8799a9','#e4edf4'],Leggendaria:['#ffffff','#74dafa','#d99ff3']};
 const xml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export function cardTextSvgContents(id,locale=getCardTextLocale(),unique='card'){
- if(standaloneComboHas(id))return ''; // handled by the native FullBleedInk patch and locale fields
+ if(pairedComboHas(id)||standaloneComboHas(id))return ''; // handled by the native FullBleedInk patch and locale fields
  const engraving=robotAttackTextPath(id,normalizeCardTextLocale(locale));
  if(engraving)return `<image href="${engraving}" x="0" y="0" width="3072" height="4608"/>`;
  if(APPROVED_STRATEGY_CARD_IDS.includes(id))return `<image href="${strategyCardTextPath(id,normalizeCardTextLocale(locale))}" x="0" y="0" width="3072" height="4608"/>`;

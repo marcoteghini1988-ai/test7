@@ -1,5 +1,6 @@
-// Robot Attack cross-element combos. Gameplay-only, no art or evolution assets.
-// Numeric values are provisional pending the overall game balance pass.
+// Robot Attack cross-element combinations; approved print data and per-pair physical Energy cost.
+import approvedPrints from "./robotComboApprovedPrints.json" with {type:"json"};
+const printByPair=Object.freeze(Object.fromEntries(approvedPrints.map(x=>[x.id,x])));
 const rows=[
  // id, rarity, mode, name, cards [name, element, solo HP], bonus/combined nominal HP, effect
  ['s01','Epica','synergy','Mare Elettrico',['Tidal Jet','refrigerant',48],['Arc Spark','ionic',52],30,'area','Extra 30 HP to each operational opposing machine, including Mother.'],
@@ -25,22 +26,24 @@ const rows=[
 ];
 const freeze=Object.freeze;
 export const ROBOT_COMBO_PAIRS=freeze(rows.map(([id,rarity,mode,name,a,b,damage,effect,description])=>freeze({
- id,rarity,mode,name,damage,effect,description,comboElementId:b[1],
+ id,rarity,mode,name:printByPair[id].name,nameEn:printByPair[id].nameEn,damage,effect,description:printByPair[id].descriptionEn,descriptionIt:printByPair[id].descriptionIt,comboElementId:b[1],
+ cost:printByPair[id].cost, costElement:printByPair[id].costElement,
  cards:freeze([a,b].map(([name,elementId,soloDamage],i)=>freeze({
-  id:'robot-combo-'+id+'-'+(i?'b':'a'),name,elementId,soloDamage
+  ...printByPair[id].cards[i],elementId,soloDamage
  }))),
  durationTurns:1,burnDamage:effect==='burn'?18:effect==='areaBurn'?20:0,burnTurns:effect==='burn'?2:effect==='areaBurn'?1:0,
  shieldHp:effect==='shield'?40:0,splitHits:effect==='split'?3:0,energyDrain:effect==='energyDrain'?2:0
 })));
 export const ROBOT_COMBO_BY_PAIR=freeze(Object.fromEntries(ROBOT_COMBO_PAIRS.map(p=>[p.id,p])));
 export const ROBOT_COMBO_CARDS=freeze(ROBOT_COMBO_PAIRS.flatMap(p=>p.cards.map((c,i)=>freeze({
- id:c.id,name:c.name,nome:c.name,elementId:c.elementId,
+ id:c.id,name:c.name,nome:c.nome,elementId:c.elementId,attackName:c.attackIt,attackNameEn:c.attackEn,
  rarita:p.rarity,rarity:p.rarity,category:'Robot Attack',categoria:'Supporto',sottotipo:'Robot Attack',kind:'support',
- nativeFace:true,visualPending:true,acquisitionPending:true,balancePending:true,
- // Gameplay validated in the authoritative HP engine; art and acquisition remain pending.
- playable:true,comboPairId:p.id,comboMateId:p.cards[1-i].id,comboMode:p.mode,
+ nativeFace:true,visualPending:false,acquisitionPending:false,balancePending:false,
+ // Gameplay validated in the authoritative HP engine; art and dedicated acquisition are approved.
+ playable:true,comboPairId:p.id,comboEnergyCost:p.cost,comboCostElement:p.costElement,comboMateId:p.cards[1-i].id,comboMode:p.mode,
  maxCopiesPerDeck:p.rarity==='Epica'?3:2,
- effectProposed:(p.mode==='synergy'?'Solo: '+c.soloDamage+' nominal HP. Play the matching card in the same own turn for the combo bonus. ':'No solo attack. Requires the matching card in the same action. ')+'Combo '+p.name+': '+p.description+' Combined element: '+p.comboElementId+' (same in either play order).',
+ effectProposed:(p.mode==='synergy'?'Da sola: '+c.soloDamage+' HP, senza Energia. Con '+p.cards[1-i].nome+' nello stesso turno: ':'Solo con '+p.cards[1-i].nome+' nella stessa azione: ')+p.name+'. '+p.descriptionIt+(p.cost?' Costo della coppia: '+p.cost+' Energia una sola volta.':''),
+ description:(p.mode==='synergy'?'Solo: '+c.soloDamage+' nominal HP. Match '+p.cards[1-i].name+' the same turn. ':'Requires '+p.cards[1-i].name+' together. ')+p.nameEn+': '+p.description+(p.cost?' Pair cost '+p.cost+' Energy once.':''),
  effectSpec:freeze({type:'deployMachine',hp:1,power:0,damageMode:'designed-shot',elementId:c.elementId,durationTurns:1,
   weaponProfile:freeze({pattern:'elemental-combo',comboPairId:p.id,comboMateId:p.cards[1-i].id,comboMode:p.mode,baseDamage:c.soloDamage,
    comboDamage:p.damage,comboEffect:p.effect,durationTurns:1})})

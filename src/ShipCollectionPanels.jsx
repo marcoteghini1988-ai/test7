@@ -8,7 +8,7 @@ import {saveApprovedDeckSlot} from './fleetNext/nextDeckLoadout.js';
 import {approvedVillageView} from './overhaul/villageProgression.js';
 import {GUARDIAN_COMBO_CARDS,GUARDIAN_COMBO_BY_ID,guardianComboFacePath} from './overhaul/guardianComboCards.js';
 import {cardDisplayFacePath,cardFacePath} from './fleetNext/rules.js';
-import {approvedOrdinaryPackPool,quoteApprovedSingleCard,OFFICIAL_CARD_CATALOG,OFFICIAL_CARD_BY_ID,categoryOf,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck} from './overhaul/progressionCatalog.js';
+import {approvedOrdinaryPackPool,approvedOrdinarySinglePool,quoteApprovedSingleCard,OFFICIAL_CARD_CATALOG,OFFICIAL_CARD_BY_ID,categoryOf,APPROVED_SHOP_PACKS,quoteApprovedShopPack,purchaseApprovedShopPack,approvedShopDecks,quoteApprovedShopDeck} from './overhaul/progressionCatalog.js';
 import LibraryRoom from './overhaul/LibraryRoom.jsx';
 import {CollectionBook} from './overhaul/CollectionBook.jsx';
 import {APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT as APPROVED_CAMPAIGN_SUPPORTS_BY_ELEMENT_LOCAL} from './fleetNext/supportModelRegistry.js';
@@ -337,7 +337,7 @@ function ApprovedCardShopOffers({shopRarity}){
   };
   refreshAtReset();return ()=>clearTimeout(timer);
  },[]);
- const available=approvedOrdinaryPackPool(rarity).map(id=>OFFICIAL_CARD_BY_ID[id]).filter(c=>categoryOf(c)===category);
+ const available=approvedOrdinarySinglePool(rarity).map(id=>OFFICIAL_CARD_BY_ID[id]).filter(c=>categoryOf(c)===category);
  function commit(quote){
   if(!quote.ok){setNotice(quote.reason);return;}
   try{writeFleetInventory(quote.inventory);refresh(v=>v+1);window.dispatchEvent(new Event('eclissi-shop-changed'));setNotice('Acquisto completato · '+quote.price+' Crediti');}

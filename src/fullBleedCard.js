@@ -1,3 +1,4 @@
+import {pairedComboHas,pairedComboFacePath,pairedComboFields} from './pairedComboMedia.js';
 import {standaloneComboHas,standaloneComboFrontPath,standaloneComboFields} from './standaloneComboMedia.js';
 import {energy40Art,energy40Fields,hasEnergy40Front} from './energy40Fronts.js';
 import {expansionFrontPath,expansionFrontFields,hasExpansionFront} from './robotExpansionFronts.js';
@@ -17,7 +18,8 @@ import it from './fleetNext/fanFragmentTexts.it.json' with {type:'json'};
 const approved54Root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/e402ccf5a12e9fc3432c60bddaef7c6f21aadf31/public/assets/';
 const seventhRoot='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/94ef98cd8bacbecaf2adec56f1fa2854a66d12ea/public/assets/';
 const strategy03Root='https://raw.githubusercontent.com/marcoteghini1988-ai/test7/7a3666f228102536ef48649c237bbfef7bc5e490/public/assets/';
-export function fullBleedArt(id){
+export function fullBleedArt(id,language){
+ if(pairedComboHas(id))return pairedComboFacePath(id,language);
  if(standaloneComboHas(id))return standaloneComboFrontPath(id);
  if(hasExpansionFront(id))return expansionFrontPath(id);
  if(hasEnergy40Front(id))return energy40Art(id);
@@ -48,6 +50,7 @@ const copy={
  en:{lines:['Hits the Mother and Supports.',"Ignores the Mother's cover."],energy:'Energy',turn:'turn'}
 };
 export function fullBleedFields(id,language){
+ if(pairedComboHas(id))return pairedComboFields(id,language);
  if(standaloneComboHas(id))return standaloneComboFields(id,language);
  if(hasExpansionFront(id))return expansionFrontFields(id,language);
  if(!fullBleedArt(id))return null;

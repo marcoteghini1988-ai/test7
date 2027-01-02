@@ -1,3 +1,4 @@
+import {pairedComboFacePath} from '../pairedComboMedia.js';
 import {STANDALONE_COMBO_CARD_BY_ID} from './standaloneComboCatalog.js';
 import {standaloneComboFrontPath} from '../standaloneComboMedia.js';
 import {APPROVED_STARTER_MOTHER,isTrailforge} from '../overhaul/starterMotherData.js';
@@ -163,6 +164,7 @@ const RESTORED_COUNTER_HD=new Set(["counter-d03-e", "counter-d04-e", "counter-d0
 export function cardFacePath(id,level=1){
  const definition=card(id);
  if(STANDALONE_COMBO_CARD_BY_ID[id])return standaloneComboFrontPath(id);
+ if(ROBOT_COMBO_BY_ID[id])return pairedComboFacePath(id,getCardTextLocale());
  if(EXPANSION_WEAPON_BY_ID[id])return expansionFrontPath(id);
  if(!definition||definition.playable===false||isProgressionCard(id))return null;
  if(GUARDIAN_COMBO_BY_ID[id])return guardianComboFacePath(id,getCardTextLocale());

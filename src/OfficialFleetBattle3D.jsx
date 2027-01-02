@@ -1,3 +1,5 @@
+import {preloadPairedCombo,pairedComboHas} from './pairedComboMedia.js';
+import {preloadPairedComboAudio} from './audio.js';
 import {preloadStandaloneCombo} from './standaloneComboMedia.js';
 import RobotExpansionChoices,{hasExpansionDecision,activeExpansionOptional} from './RobotExpansionChoices.jsx';
 import {isIncarnateHeavy} from './overhaul/motherHeavyVfx.js';
@@ -412,7 +414,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
     const hit=impact?.machineSlot===slot&&impact?.machineDamage>0;
     const selected=selectedTarget?.kind==='machine'&&selectedTarget.id===machine?.id;
     const crystalLock=Number(unit.weaponSlotLocks?.[slot]||0)>ply;
-    if(!machine)return !player&&crystalLock?<span key={slot} className={'f3d-machine-berth f3d-machine-berth--'+slot} data-weapon-actor="B" data-weapon-slot={slot}>{Number(unit.counterFrozenSlots?.[slot]||0)>ply?<CounterIceSlot/>:<EarthSlotCrust/>}</span>:null;
+    if(!machine)return !player&&crystalLock?<span key={slot} className={'f3d-machine-berth f3d-machine-berth--'+slot} data-weapon-actor="B" data-weapon-slot={slot}>{Math.max(Number(unit.counterFrozenSlots?.[slot]||0),Number(unit.comboFrozenSlots?.[slot]||0))>ply?<CounterIceSlot/>:<EarthSlotCrust/>}</span>:null;
     return <button type="button" key={slot} className={'f3d-machine-berth f3d-machine-berth--'+slot+(selected?' f3d-unit--selected':'')+(hit?' f3d-machine--hit':'')+' f3d-machine-occupied'+(machine.pending?' f3d-machine-pending':'')}
      data-weapon-card={machine.sourceCardId||machine.id}
      data-weapon-actor={player?'A':'B'} data-weapon-slot={slot}
@@ -423,7 +425,7 @@ function OriginalFleetFighter({side,unit,selectedVital,onSelectVital,canSelectOw
        (unit.ruleset===HP_SYNC_RULESET?'Carta Robot Attack ':'Macchina d’assalto ')+(slot+1)+' · spazio libero'}
      aria-pressed={!player&&selected}
      onClick={()=>player?inspectEscort({machine}):onSelectTarget?.({kind:'machine',id:machine.id,slot})}>
-     {!player&&crystalLock&&(Number(unit.counterFrozenSlots?.[slot]||0)>ply?<CounterIceSlot/>:<EarthSlotCrust/>)}
+     {!player&&crystalLock&&(Math.max(Number(unit.counterFrozenSlots?.[slot]||0),Number(unit.comboFrozenSlots?.[slot]||0))>ply?<CounterIceSlot/>:<EarthSlotCrust/>)}
      <span className="f3d-weapon-position-label">{cardTextName(card(machine.sourceCardId))||machine.name||''}</span>
     </button>;
    })}
@@ -704,7 +706,7 @@ export default function OfficialFleetBattle3D({
   ...(side.hand||[]),...(side.machines||[]).map(m=>m.sourceCardId)
  ]).filter(Boolean).join('|');
  useEffect(()=>{
-  for(const [who,side] of Object.entries(battle?.sides||{}))for(const id of new Set([...(side.hand||[]),...(side.machines||[]).map(m=>m.sourceCardId)])){preloadStandaloneCombo(id,who);preloadStandaloneAudio(id);}
+  for(const [who,side] of Object.entries(battle?.sides||{}))for(const id of new Set([...(side.hand||[]),...(side.machines||[]).map(m=>m.sourceCardId)])){preloadStandaloneCombo(id,who);preloadStandaloneAudio(id);if(pairedComboHas(id)){preloadPairedCombo(id);preloadPairedComboAudio(id,'combo');if(ROBOT_COMBO_BY_ID[id].comboMode==='synergy')preloadPairedComboAudio(id,'solo');}}
   for(const id of new Set(robotPreloadKey.split('|').filter(Boolean))){
    preloadElement(id);preloadFulmine(id);
    preloadElementalAudio(id);preloadFulmineAudio(id);
@@ -875,8 +877,8 @@ export default function OfficialFleetBattle3D({
    // the particular direction and role sounds are decoded. A missing resource
    // can never undo the already-authoritative gameplay transaction; after a
    // bounded wait the available effects play, and controls still release.
-   const media=item.events.filter(e=>e.standaloneCombo&&e.kind==='weapon-designed-shot'&&e.contributions?.length);
-   if(!decoded&&media.length){const waits=media.flatMap(e=>[preloadStandaloneCombo(e.cardId,e.who),preloadStandaloneAudio(e.cardId)]);let finished=false;
+   const media=item.events.filter(e=>e.kind==='weapon-designed-shot'&&(e.standaloneCombo&&e.contributions?.length||e.pattern==='elemental-combo'&&e.impacts?.some(i=>i.projectileEmitted)));
+   if(!decoded&&media.length){const waits=media.flatMap(e=>e.standaloneCombo?[preloadStandaloneCombo(e.cardId,e.who),preloadStandaloneAudio(e.cardId)]:[preloadPairedCombo(e.cardId),...Array.from(new Set(e.impacts.map(i=>i.phase))).map(role=>preloadPairedComboAudio(e.cardId,role))]);let finished=false;
     const resume=()=>{if(finished)return;finished=true;window.clearTimeout(resolutionTimeout.current);if(resolutionMediaToken.current===mediaToken&&resolutionInProgress.current)nextPhase(i,true);};
     resolutionTimeout.current=window.setTimeout(resume,3000);Promise.allSettled(waits).then(resume);return;
    }
@@ -1026,7 +1028,7 @@ export default function OfficialFleetBattle3D({
   setMessage('');
   const combo=ROBOT_COMBO_BY_ID[type];
   if(combo?.comboMode==='symbiosis'){
-   if(!chosenCards.length){setChosenCards([index]);setMessage('Seleziona la carta '+(card(combo.comboMateId)?.name||combo.comboMateId));return;}
+   if(!chosenCards.length){setChosenCards([index]);setMessage('Seleziona la carta '+(cardTextName(card(combo.comboMateId))||combo.comboMateId));return;}
    if(chosenCards.length===1&&battle.sides.A.hand[chosenCards[0]]===combo.comboMateId){
     const indices=[chosenCards[0],index],result=playImmediateFleetComboPair(battle,'A',indices,{},Date.now());
     if(result.ok){showResult(result,indices);return;}
@@ -1627,7 +1629,7 @@ export default function OfficialFleetBattle3D({
       title={name?slotLabel+' · '+name:slotLabel}
       aria-label={name?slotLabel+' · '+name:slotLabel}
       onClick={()=>machine&&setHelp({machine})}>
-      {Number(player.weaponSlotLocks?.[slot]||0)>battle.ply&&(Number(player.counterFrozenSlots?.[slot]||0)>battle.ply?<CounterIceSlot/>:<EarthSlotCrust/>)}
+      {Number(player.weaponSlotLocks?.[slot]||0)>battle.ply&&(Math.max(Number(player.counterFrozenSlots?.[slot]||0),Number(player.comboFrozenSlots?.[slot]||0))>battle.ply?<CounterIceSlot/>:<EarthSlotCrust/>)}
       {artwork?<><img src={artwork} alt="" draggable={false}/><WeaponSalvoCardMarks cardId={faceId}/></>:
        <img className="f3d-weapon-icon" src={ROBOT_ATTACK_ICON} alt="" draggable={false}/>}
       <span className="f3d-weapon-label">Robot Attack {slot+1}</span>

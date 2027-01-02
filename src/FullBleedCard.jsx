@@ -98,7 +98,7 @@ export function CardInk({fields:f,cardId,className='',style}){
   {f.elementGlyph&&<Glyph kind={f.elementGlyph} slot="element" accent={f.elementColor||'#ffc075'} prefix={prefix}/>}
   {f.combo&&f.patch&&<image href={f.patch} x="0" y="0" width="650" height="975"/>}
   <g data-card-translatable-text="true">
-   {(f.combo?f.locale==='it'?(cardId==='standalone-combo-miste-02'?[{slot:'title',value:f.name.toUpperCase(),x:325,y:98,size:31,width:545,anchor:'middle'}]:cardId==='standalone-combo-ghiaccio-03'?[{slot:'context',value:f.context,x:325,y:637,size:25,width:550,anchor:'middle'}]:[]):cardFrontLayout(f,false).filter(v=>v.slot!=='category'):cardFrontLayout(f,mini)).map(({slot,value,x,y,size,width,anchor})=>
+   {(f.pairBaked?[]:f.combo?f.locale==='it'?(cardId==='standalone-combo-miste-02'?[{slot:'title',value:f.name.toUpperCase(),x:325,y:98,size:31,width:545,anchor:'middle'}]:cardId==='standalone-combo-ghiaccio-03'?[{slot:'context',value:f.context,x:325,y:637,size:25,width:550,anchor:'middle'}]:[]):cardFrontLayout(f,false).filter(v=>v.slot!=='category'):cardFrontLayout(f,mini)).map(({slot,value,x,y,size,width,anchor})=>
     <text key={slot} data-slot={slot} data-width={width} data-size={size}
      lengthAdjust="spacingAndGlyphs" x={x} y={y} fontSize={size} fill={colors[slot]||'#fff4e5'} textAnchor={anchor}
      dominantBaseline="central">{value}</text>)}

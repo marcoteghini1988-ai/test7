@@ -1,3 +1,4 @@
+import {dedicatedPackDefinition,dedicatedPackContentsValid} from './pairedComboAcquisition.js';
 import {startApprovedEscalationAttempt,reserveApprovedEscalationMatch,settleApprovedEscalationMatch} from '../overhaul/escalationProgression.js';
 import {startApprovedCryptRestoration,placeApprovedCryptMother,revealApprovedCryptPortal} from '../overhaul/cryptProgression.js';
 import {discoverApprovedSpecialChest,openApprovedSpecialChest,discoverApprovedNormalChest,openApprovedNormalChest,discoverApprovedTerritorySecret} from '../overhaul/campaignTreasures.js';
@@ -51,7 +52,7 @@ export function normalizeFleetInventory(value){
   const {revision,pack}=value.market;
   candidate.market={revision,pack:null};
   if(pack&&['sealed','tray','cards','dispensed'].includes(pack.stage)&&
-     Array.isArray(pack.cards)&&pack.cards.length===(pack.kind==='exchange'?1:5)&&
+     Array.isArray(pack.cards)&&(pack.kind==='exchange'?pack.cards.length===1:dedicatedPackDefinition(pack.id)?dedicatedPackContentsValid(pack.id,pack.cards.map(c=>c?.id)):pack.cards.length===5)&&
      pack.cards.every(c=>typeof c?.id==='string'&&c.id.length<120&&generalCard(c.id))&&
      Array.isArray(pack.turned)&&pack.turned.length<=pack.cards.length&&
      pack.turned.every(i=>Number.isInteger(i)&&i>=0&&i<pack.cards.length)){

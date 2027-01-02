@@ -37,7 +37,7 @@ export function resolveStandaloneCombo(b,ctx,events,order,h,m,shot){
  // target with a covered Mother or a new target after a missed contact.
  const others=initial.filter(t=>key(t)!==key(primary)),supports=initial.filter(t=>t.kind==='escort');
  const impacts=[],contributions=[],actualTargets=[],damageByBeat=new Map();let total=0,last=0,allDamage=true;
- const condition=cond=>!cond||(cond==='lastDamage'?last>0:cond==='allDamage'?allDamage:cond==='totalDamage'?total>0:cond==='belowHalf'?fleetLegal(enemy,b,h).some(t=>key(t)===key(primary)&&t.hp*2<t.maxHp):false);
+ const condition=cond=>!cond||(cond==='lastDamage'?last>0:cond==='allDamage'?allDamage:cond==='totalDamage'?total>0:(cond==='belowHalf'||cond==='lastDamageBelowHalf'&&last>0)?fleetLegal(enemy,b,h).some(t=>key(t)===key(primary)&&t.hp*2<t.maxHp):false);
  const liveMatch=t=>t&&fleetLegal(enemy,b,h).find(q=>key(q)===key(t));
  function targets(sel){switch(sel){
   case 'primary':case 'orbitPrimary':return [primary];case 'other1':return [others[0]];case 'other2':return [others[1]];
@@ -60,7 +60,7 @@ export function resolveStandaloneCombo(b,ctx,events,order,h,m,shot){
     record(beat,{role:'heal',targetKind:kind,targetId,actualHealing:n});events.push(h.emit(b,who,'robot-expansion-heal','Riparazione Robot Attack: '+n+' HP',{...base,targetKind:kind,targetId:ally.id,actualHealing:n,contributor:beat.contributor}));
    }else{
     const old=ally.robotExpansionShield;ally.robotExpansionShield={amount:Math.max(old?.untilPly>b.ply?old.amount:0,beat.amount),untilPly:b.ply+2,cardId:row.id};
-    record(beat,{role:'shield',targetKind:kind,targetId,actualShield:beat.amount});events.push(h.emit(b,who,'robot-expansion-shield','Scudo Robot Attack: '+beat.amount+' HP',{...base,targetKind:kind,targetId:ally.id,amount:beat.amount,untilPly:b.ply+2,contributor:beat.contributor}));
+    const isNew=row.id==='standalone-combo-miste-07';const priorAmount=old?.untilPly>b.ply?old.amount:0;record(beat,{role:'shield',targetKind:kind,targetId,actualShield:isNew?Math.max(0,ally.robotExpansionShield.amount-priorAmount):beat.amount,...(isNew?{resultingShield:ally.robotExpansionShield.amount}:{})});events.push(h.emit(b,who,'robot-expansion-shield','Scudo Robot Attack: '+beat.amount+' HP',{...base,targetKind:kind,targetId:ally.id,amount:beat.amount,untilPly:b.ply+2,contributor:beat.contributor}));
    }
    continue;
   }

@@ -1,4 +1,6 @@
-import {ROBOT_COMBO_BY_ID} from '../fleetNext/robotComboCards.js';
+import {FLEET_ELEMENTS} from '../fleetNext/elementalAffinities.js';
+import {dedicatedComboInfo,pairedComboAcquisition,dedicatedPackDefinition,dedicatedPackPrice,dedicatedPackGroups,dedicatedPacksForShop} from '../fleetNext/pairedComboAcquisition.js';
+
 import {APPROVED_TEN_GUARDIAN_ROSTER,APPROVED_TEN_CAMPAIGN_ENCOUNTERS} from '../officialBossMotherShips.js';
 import {nativeMotherRarity} from '../fleetNext/shipRarity.js';
 // Single public acquisition partition for the playable launch catalog.
@@ -12,9 +14,9 @@ import {STARTER_CARD_IDS,validateOfficialDeck,APPROVED_TRAILFORGE_STARTER_DECKS}
 import {prebuiltVirtualPrice,packVirtualPrice,shopPackVirtualPrice,normalizeApprovedShopPackPurchases} from './progressionBalance.js';
 const canonical=[...new Map([...NEXT_COMMON_AVAILABLE,...characterList].map(c=>[c.id,card(c.id)||c])).values()]
  .filter(c=>canSelectNewGeneric(c.id)&&c.playable!==false&&!c.archiveOnly&&cardCopyLimit(c.id)>0);
-const legacyCatalog=Object.freeze(canonical.filter(c=>!c.expansion).sort((a,b)=>a.id.localeCompare(b.id)));
+const legacyCatalog=Object.freeze(canonical.filter(c=>!c.expansion&&!c.comboPairId).sort((a,b)=>a.id.localeCompare(b.id)));
 // Append expansions; never shift legacy album numbers or progression assignments.
-export const OFFICIAL_CARD_CATALOG=Object.freeze([...legacyCatalog,...canonical.filter(c=>c.expansion&&!c.standaloneCombo).sort((a,b)=>a.id.localeCompare(b.id)),...canonical.filter(c=>c.standaloneCombo).sort((a,b)=>a.id.localeCompare(b.id))]);
+export const OFFICIAL_CARD_CATALOG=Object.freeze([...legacyCatalog,...canonical.filter(c=>c.expansion&&!c.standaloneCombo).sort((a,b)=>a.id.localeCompare(b.id)),...canonical.filter(c=>c.standaloneCombo&&!/^standalone-combo-miste-(0[4-9]|1[0-2])$/.test(c.id)).sort((a,b)=>a.id.localeCompare(b.id)),...canonical.filter(c=>c.standaloneCombo&&/^standalone-combo-miste-(0[4-9]|1[0-2])$/.test(c.id)).sort((a,b)=>a.id.localeCompare(b.id)),...canonical.filter(c=>c.comboPairId).sort((a,b)=>a.id.localeCompare(b.id))]);
 export const OFFICIAL_CARD_BY_ID=Object.freeze(Object.fromEntries(OFFICIAL_CARD_CATALOG.map(c=>[c.id,c])));
 export function categoryOf(c){const raw=c?.kind==='character'?'Personaggio':c?.category||c?.categoria||'Altro';return ['Difesa','Trappola'].includes(raw)?'Counter':raw;}
 const starterSet=new Set(STARTER_CARD_IDS);
@@ -50,6 +52,7 @@ const prebuiltMap=new Map(Object.entries(PREBUILT_EXCLUSIVE_IDS).flatMap(([r,ids
 const levelMap=new Map(LEVEL_CARD_REWARDS.map(x=>[x.cardId,x.level]));
 const chestSet=new Set(Object.values(SECRET_REGION_CARD_REWARDS).map(x=>x.cardId));
 export function acquisitionFor(id){
+ const pair=pairedComboAcquisition(id);if(pair)return {...pair,label:(pair.type==='combinata'?'Pacchetto Combinata (coppia completa)':'Pacchetto Combo')+' · '+(pair.shopElement?'Shop '+FLEET_ELEMENTS[pair.shopElement].name:'Shop Home')};
  const c=OFFICIAL_CARD_BY_ID[id];if(!c)return null;
  if(c.pool==='boss'||c.acquisition==='boss_victory')return {kind:'boss',planetId:c.planetId,label:'Vittoria contro il boss'};
  if(starterSet.has(id))return {kind:'pack',starter:true,label:'Pacchetti (anche mazzi di partenza)'};
@@ -60,7 +63,7 @@ export function acquisitionFor(id){
  return {kind:'pack',label:'Pacchetti'};
 }
 export const PACK_POOL_BY_RARITY=Object.freeze(Object.fromEntries(SHIP_RARITIES.map(r=>[
- r,Object.freeze(OFFICIAL_CARD_CATALOG.filter(c=>c.rarita===r&&acquisitionFor(c.id).kind==='pack').map(c=>c.id))
+ r,Object.freeze(OFFICIAL_CARD_CATALOG.filter(c=>c.rarita===r&&acquisitionFor(c.id).kind==='pack'&&!c.comboPairId).map(c=>c.id))
 ])));
 export const PREBUILT_DECKS=Object.freeze(Object.fromEntries(SHIP_RARITIES.map((rarity,i)=>{
  const ids=[...PREBUILT_EXCLUSIVE_IDS[rarity]],counts=Object.fromEntries(ids.map(id=>[id,1]));
@@ -222,7 +225,8 @@ export function approvedOpponentDeckForEncounter(encounter){
 // Normal cards remain eligible for direct rarity acquisition; channel
 // overrides for the reserved catalogue must be supplied by later decisions.
 export function approvedCardAcquisitionStatus(id){
- if(isApprovedReservedPrebuiltCard(id)||ROBOT_COMBO_BY_ID[id])return {kind:'pending-special',available:false};
+ const pair=pairedComboAcquisition(id);if(pair)return pair;
+ if(isApprovedReservedPrebuiltCard(id))return {kind:'pending-special',available:false};
  if(!isApprovedPremadeEligible(id)||!OFFICIAL_CARD_BY_ID[id]||(OFFICIAL_CARD_BY_ID[id].pool==='boss'||OFFICIAL_CARD_BY_ID[id].acquisition==='boss_victory'))return {kind:'dedicated',available:false};
  return {kind:'ordinary',available:true};
 }
@@ -233,9 +237,11 @@ export function quoteApprovedReferenceDeck(_inventory,_deckId,_context={}){
  
 export function approvedOrdinaryPackPool(rarity,market){
  if(!SHIP_RARITIES.includes(rarity))return [];
- return OFFICIAL_CARD_CATALOG.filter(c=>c.rarita===rarity&&(!market||c.elementId===market.element)&&approvedCardAcquisitionStatus(c.id).available).map(c=>c.id);
+ return OFFICIAL_CARD_CATALOG.filter(c=>c.rarita===rarity&&(!market||c.elementId===market.element)&&!dedicatedComboInfo(c.id)&&approvedCardAcquisitionStatus(c.id).available).map(c=>c.id);
 }
+export function approvedOrdinarySinglePool(rarity,market){return approvedOrdinaryPackPool(rarity,market);}
 export function quoteApprovedSingleCard(inventory,id,shopRarity,market){
+ if(dedicatedComboInfo(id))return {ok:false,reason:'Disponibile soltanto nei pacchetti dedicati'};
  const c=OFFICIAL_CARD_BY_ID[id];
  if(!c||!approvedCardAcquisitionStatus(id).available||(market&&c.elementId!==market.element))return {ok:false,reason:'Canale di acquisizione speciale da definire'};
  if(!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(c.rarita))return {ok:false,reason:'Rarità Shop bloccata'};
@@ -254,7 +260,7 @@ export function quoteApprovedSingleCard(inventory,id,shopRarity,market){
  */
 export function approvedWagerCardEligible(id){
  const c=OFFICIAL_CARD_BY_ID[id],status=approvedCardAcquisitionStatus(id),acquisition=acquisitionFor(id);
- return Boolean(c&&status.available&&acquisition?.kind==='pack'&&!c.unique&&!c.oneTime&&!c.archiveOnly&&c.playable!==false);
+ return Boolean(c&&!dedicatedComboInfo(id)&&status.available&&acquisition?.kind==='pack'&&!c.unique&&!c.oneTime&&!c.archiveOnly&&c.playable!==false);
 }
 const wagerCopyCap=c=>categoryOf(c)==='Robot Attack'?MAX_WEAPON_INVENTORY_COPIES:cardCopyLimit(c.id);
 export function quoteApprovedCardWager(inventory,cardIds){
@@ -304,7 +310,18 @@ export const APPROVED_SHOP_PACKS=Object.freeze([
  shopPack('shop-pack-mixed-common','Comune','mixed',['Comune','Comune','Comune','Comune','Rara']),
  shopPack('shop-pack-mixed-rare','Rara','mixed',['Rara','Rara','Rara','Epica','Epica'])
 ]);
+export const approvedShopPacksForMarket=market=>[...APPROVED_SHOP_PACKS,...dedicatedPacksForShop(market)];
+export const approvedShopPackDefinition=id=>APPROVED_SHOP_PACKS.find(p=>p.id===id)||dedicatedPackDefinition(id);
+function quoteDedicatedPack(inventory,entry,shopRarity,market){
+ const pack={...entry,price:dedicatedPackPrice(entry,market)},fail=reason=>({ok:false,reason,inventory});
+ if(!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(pack.rarity))return fail('Si sblocca con la rarità '+pack.rarity);
+ const groups=dedicatedPackGroups(pack,market).filter(ids=>ids.every(id=>OFFICIAL_CARD_BY_ID[id]&&(inventory.owned?.[id]||0)<wagerCopyCap(OFFICIAL_CARD_BY_ID[id])));
+ if(!groups.length)return fail('Nessun pacchetto completo disponibile in questo Shop');
+ if(!Number.isFinite(inventory?.credits)||inventory.credits<pack.price)return fail('Crediti insufficienti');
+ return {ok:true,pack,groups};
+}
 export function quoteApprovedShopPack(inventory,packId,shopRarity,now=Date.now(),market){
+ const special=dedicatedPackDefinition(packId);if(special)return quoteDedicatedPack(inventory,special,shopRarity,market);
  const entry=APPROVED_SHOP_PACKS.find(p=>p.id===packId);
  const pack=entry&&market?{...entry,price:market.price(entry.price)}:entry;
  if(!pack||!SHIP_RARITIES.includes(shopRarity)||rarityRank(shopRarity)<rarityRank(pack.minShopRarity))
@@ -325,6 +342,13 @@ export function quoteApprovedShopPack(inventory,packId,shopRarity,now=Date.now()
 export function purchaseApprovedShopPack(inventory,packId,shopRarity,random=Math.random,now=Date.now(),market){
  const quote=quoteApprovedShopPack(inventory,packId,shopRarity,now,market);
  if(!quote.ok)return quote;
+ if(quote.pack.kind==='dedicated'){
+  const n=random();if(!Number.isFinite(n)||n<0||n>=1)return {ok:false,reason:'Estrazione non valida',inventory};
+  const cards=quote.groups[Math.floor(n*quote.groups.length)];
+  if(!cards)return {ok:false,reason:'Pacchetto non disponibile',inventory};
+  const owned={...inventory.owned};for(const id of cards)owned[id]=(owned[id]||0)+1;
+  return {ok:true,pack:quote.pack,cards:[...cards],inventory:{...inventory,owned,credits:inventory.credits-quote.pack.price,packsOpened:(inventory.packsOpened||0)+1}};
+ }
  const owned={...inventory.owned},cards=[];
  for(const rarity of quote.pack.slots){
   const pool=quote.pools[rarity].filter(id=>(owned[id]||0)<wagerCopyCap(OFFICIAL_CARD_BY_ID[id]));
