@@ -91,11 +91,22 @@
   const imported='eclissi:robot-combo-966:imported:'+mode+':v1';
   const written=[];
   try{
-   if(nativeLocal.getItem(imported)!=='1'){
-    // Snapshot keys before writing. Copy, do not move, alter or remove old keys.
-    const snapshot=Array.from({length:nativeLocal.length},(_,i)=>nativeLocal.key(i)).filter(k=>k?.startsWith(oldScope)).map(k=>[scope+k.slice(oldScope.length),nativeLocal.getItem(k)]);
-    for(const [k,v] of snapshot)if(v!==null&&nativeLocal.getItem(k)===null){nativeLocal.setItem(k,v);written.push(k);}
-    nativeLocal.setItem(imported,'1');
+   const status=nativeLocal.getItem(imported);
+   if(status==='retained'){
+    comboCloneError=true;
+   }else if(status!=='1'){
+    // A previous failed import may have been followed by new gameplay.
+    // Never blend an existing test profile with any portion of the old one.
+    const allKeys=Array.from({length:nativeLocal.length},(_,i)=>nativeLocal.key(i));
+    if(allKeys.some(k=>k?.startsWith(scope))){
+     comboCloneError=true;
+     nativeLocal.setItem(imported,'retained');
+    }else{
+     // Snapshot keys before writing. Copy, do not move, alter or remove old keys.
+     const snapshot=allKeys.filter(k=>k?.startsWith(oldScope)).map(k=>[scope+k.slice(oldScope.length),nativeLocal.getItem(k)]);
+     for(const [k,v] of snapshot)if(v!==null){nativeLocal.setItem(k,v);written.push(k);}
+     nativeLocal.setItem(imported,'1');
+    }
    }
   }catch{
    // Quota/disabled storage: keep an isolated empty namespace; never fall back to R259.
